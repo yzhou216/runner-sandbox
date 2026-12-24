@@ -1,0 +1,10 @@
+--- a/ftp/AlbenizIMF/O71/Rumores_de_la-caleta/Rumores_de_la-caleta.ly
++++ b/ftp/AlbenizIMF/O71/Rumores_de_la-caleta/Rumores_de_la-caleta.ly
+@@ -783,6 +783,7 @@
+   s4-\atempo s8
+   s4.
+   %%85
++  \once \override DynamicText.extra-offset = #'(2 . 2.5)
+   s4\mf s8
+   s4 s32 s16.-\rit
+   s4-\atempo s8

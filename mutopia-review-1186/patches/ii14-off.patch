@@ -1,0 +1,20 @@
+--- a/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/14-we-praise-thee.ly
++++ b/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/14-we-praise-thee.ly
+@@ -79,7 +79,7 @@
+   <<
+     \context Voice = ctnVoice {
+       \voiceOne \dynamicUp \autoBeamOff
+-      \once\override DynamicText #'extra-offset = #'(0 . -2) b8\f |
++      b8\f |
+       %14
+       fis'4 e'8 fis' dis'4 ~ | dis'8 dis' e'([ c']) b b |
+     }
+@@ -123,7 +123,7 @@
+     }
+   >> R2. |
+   %15
+-  r4 r8 \stemUp\slurDown \once\override DynamicText #'extra-offset = #'(0 . -2) <fis, fis>8\f <b, b>([ <a, a>]) \stemNeutral\slurNeutral |
++  r4 r8 \stemUp\slurDown <fis, fis>8\f <b, b>([ <a, a>]) \stemNeutral\slurNeutral |
+   %16
+   \once\override Hairpin #'extra-offset = #'(-2.5 . -1) <g, g>8\< <b, b> <e e'>\! <d d'> <c c'>([ <b, b>]) |
+   %17

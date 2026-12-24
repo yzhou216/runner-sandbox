@@ -1,0 +1,19 @@
+--- a/ftp/ArchangelskyA/archangelsky-let-us-hasten/archangelsky-let-us-hasten.ly
++++ b/ftp/ArchangelskyA/archangelsky-let-us-hasten/archangelsky-let-us-hasten.ly
+@@ -33,7 +33,6 @@
+ wideStaves   = { \overrideProperty #"Score.NonMusicalPaperColumn" #'line-break-system-details #'((alignment-offsets . (0 -6 -14   -20   -28 -34 -42   -48  ))) }
+ dtDown = { \once\override DynamicText #'extra-offset = #'(0 . -1.25) }
+ dtDownExtra = { \once\override DynamicText #'extra-offset = #'(0 . -1.75) }
+-hpDownExtra = { \once\override Hairpin     #'extra-offset = #'(-0.5 . -1.75) }
+ dtHalfDown = { \once\override DynamicText #'extra-offset = #'(0 . -0.5) }
+ 
+ sopNotes = {
+@@ -110,7 +109,7 @@
+   \global \clef bass
+   g4\p g |
+   %1
+-  g4. g8\< g4 g\! | \hpDownExtra g2\> <g, g>\! | d8\< d d d\! << { d2 } { s4\> s4\! } >> | d2. c4 |
++  g4. g8\< g4 g\! | g2\> <g, g>\! | d8\< d d d\! << { d2 } { s4\> s4\! } >> | d2. c4 |
+   %5
+   d2 d4 d | d2.\> g4\! | g4 c d d | g1 | f2 f | f4. f8 f4 f | bes2( a4 bes) |
+   %12

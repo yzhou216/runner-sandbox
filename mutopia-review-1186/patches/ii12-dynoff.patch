@@ -1,0 +1,36 @@
+--- a/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/12-nicene-creed.ly
++++ b/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/12-nicene-creed.ly
+@@ -104,14 +104,14 @@
+       \voiceOne \autoBeamOff \dynamicUp
+       \once\override DynamicText #'extra-offset = #'(-3 . -2.5)
+       b'4\mf | cis''!8 dis'' e'' fis''16 fis'' g''2 ~ |
+-      g''2 ~ g''8 r8 \once\override DynamicText #'extra-offset = #'(0.1 . -1.25) g'8\mf\< g'8\! | \break
++      g''2 ~ g''8 r8 g'8\mf\< g'8\! | \break
+       \divisiLayoutI
+       a'8([ b']) c'' d'' e''2 ~ |
+       %36
+       e''2 ~ e''8 e'' e'' e'' | f''2 e''8 e'' e'' e'' | \break
+-      \divisiLayoutII f''2( e''8) e'' \once\override DynamicText #'extra-offset = #'(3 . -7.25) e''\f e'' | d''2 c''8 b' a' b' |
++      \divisiLayoutII f''2( e''8) e'' e''\f e'' | d''2 c''8 b' a' b' |
+       % 40
+-      c''2. \once\override DynamicText #'extra-offset = #'(-2 . -2) g'8\mf a' | \break
++      c''2. g'8\mf a' | \break
+       \divisiLayoutIII
+       b'2. \dtDown fis'8\p g' | \noBreak a'4. a'8 fis'2 ~ | \noBreak fis'2
+     }
+@@ -216,12 +216,12 @@
+       \voiceOne \autoBeamOff \dynamicUp
+       \once\override DynamicText #'extra-offset = #'(-3 . -2.5)
+       b4\mf | cis'!8 dis' e' fis'16 fis' g'2 ~ |
+-      g'2 ~ g'8 r8 \once\override DynamicText #'extra-offset = #'(0.1 . -1.25) g8\mf\< g8\! |
++      g'2 ~ g'8 r8 g8\mf\< g8\! |
+       a8([ b]) c' d' e'2 ~ |
+       %36
+-      e'2 ~ e'8 e' e' e' | f'2 e'8 e' e' e' | f'2( e'8) e' \once\override DynamicText #'extra-offset = #'(3 . -7.25) e'\f e' | d'2 c'8 b a b |
++      e'2 ~ e'8 e' e' e' | f'2 e'8 e' e' e' | f'2( e'8) e' e'\f e' | d'2 c'8 b a b |
+       %40
+-      c'2. \once\override DynamicText #'extra-offset = #'(-2 . -2) g8\mf a | b2. \dtDown fis8\p g | a4. a8 fis2 ~ | fis2
++      c'2. g8\mf a | b2. \dtDown fis8\p g | a4. a8 fis2 ~ | fis2
+     }
+     \\
+     \context Voice = tenVoice {

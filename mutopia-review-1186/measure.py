@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-# Usage: measure.py PIECEDIR OUTDIR
+# Usage: measure.py PIECEDIR OUTDIR [LYDIR]
 #
 # Measures the published files of one engraved piece (the dist/ftp
 # directory of the piece): for each PDF, unpacked from the zip files where
@@ -11,7 +11,9 @@
 # systems of each page in staff spaces, and the ink outside the page; for
 # each MIDI file, its notes; and the SHA-256 of every file and zip member.
 # Each contact also names the source of each of its two objects, from the
-# point-and-click link whose rectangle covers most of the object.
+# point-and-click link whose rectangle covers most of the object, and,
+# with LYDIR, the copy of the piece that LilyPond read, the line before
+# and the line of each source.
 import sys
 import os
 import io
@@ -80,7 +82,7 @@ def page_links(page):
         path = m.group(1)
         # The copy that LilyPond read lies in a scratch directory; keep the
         # path below the directory of the piece
-        path = re.sub(r"^.*?/src/[^/]+/", "", path)
+        path = re.sub(r"^.*?/tmp\.[^/]+/(?:ly|src)/[^/]+/", "", path)
         out.append((tuple(l["from"]), f"{path}:{m.group(2)}:{m.group(3)}"))
     return out
 
@@ -100,15 +102,48 @@ def source(b, links):
     return best[1] if best else "-"
 
 
+def turned(page):
+    """True when the page has more long vertical lines than horizontal."""
+    h = v = 0
+    for d in page.get_drawings():
+        for it in d["items"]:
+            if it[0] == "l":
+                p, q = it[1], it[2]
+                h += abs(p.y - q.y) < 0.02 and abs(q.x - p.x) > 40
+                v += abs(p.x - q.x) < 0.02 and abs(q.y - p.y) > 40
+    return v >= 5 and v > 2 * h
+
+
+LYDIR = None
+LINES = {}
+
+
+def text(src):
+    """The line before and the line of SRC in LYDIR, tabs made spaces."""
+    if LYDIR is None or src == "-":
+        return "-"
+    path, line = src.rsplit(":", 2)[0], int(src.rsplit(":", 2)[1])
+    if path not in LINES:
+        try:
+            LINES[path] = open(os.path.join(LYDIR, path), encoding="utf-8", errors="replace").read().split("\n")
+        except OSError:
+            LINES[path] = []
+    ls = LINES[path]
+    t = " // ".join(ls[i].strip() for i in (line - 2, line - 1) if 0 <= i < len(ls))
+    return re.sub(r"\s+", " ", t)[:300] or "-"
+
+
 def main():
     piecedir, out = sys.argv[1], sys.argv[2]
+    global LYDIR
+    LYDIR = sys.argv[3] if len(sys.argv) > 3 else None
     os.makedirs(out, exist_ok=True)
     fcsv = open(os.path.join(out, "files.tsv"), "w")
     pcsv = open(os.path.join(out, "pages.tsv"), "w")
     ccsv = open(os.path.join(out, "contacts.tsv"), "w")
     gcsv = open(os.path.join(out, "gaps.tsv"), "w")
     mcsv = open(os.path.join(out, "midi.tsv"), "w")
-    print("key\tpage\tclsA\tnameA\tclsB\tnameB\tarea\tdist\tx0\ty0\tx1\ty1\tbboxA\tbboxB\tsrcA\tsrcB", file=ccsv)
+    print("key\tpage\tclsA\tnameA\tclsB\tnameB\tarea\tdist\tx0\ty0\tx1\ty1\tbboxA\tbboxB\tsrcA\tsrcB\ttextA\ttextB", file=ccsv)
     print("key\tpage\twidth\theight\trender_md5\tobjects\tstaves\tsystems\tink_x0\tink_y0\tink_x1\tink_y1\toutside", file=pcsv)
     scsv = open(os.path.join(out, "systems.tsv"), "w")
     print("key\tpage\tsystem\tstaves\tx0\tx1\ttop\tbottom\tss\tink_x1", file=scsv)
@@ -127,9 +162,19 @@ def main():
         elif k == "pdf":
             doc = pymupdf.open(stream=data, filetype="pdf")
             fonts = geom.FontCache(doc)
-            for page in doc:
-                pno = page.number + 1
-                objs, staves, ss, erasers = geom.page_objects(doc, page, fonts.page_fonts(page.number))
+            for page0 in doc:
+                pno = page0.number + 1
+                # A page whose music LilyPond printed turned by 90 degrees,
+                # as for set-default-paper-size with 'landscape, is measured
+                # on a copy turned back, without its links
+                if turned(page0):
+                    tdoc = pymupdf.open()
+                    page = tdoc.new_page(width=page0.rect.height, height=page0.rect.width)
+                    page.show_pdf_page(page.rect, doc, page0.number, rotate=90)
+                    objs, staves, ss, erasers = geom.page_objects(tdoc, page, geom.FontCache(tdoc).page_fonts(0))
+                else:
+                    page = page0
+                    objs, staves, ss, erasers = geom.page_objects(doc, page, fonts.page_fonts(page.number))
                 pix = page.get_pixmap(matrix=pymupdf.Matrix(1, 1), colorspace=pymupdf.csGRAY, alpha=False)
                 md5 = hashlib.md5(pix.samples).hexdigest()
                 if objs:
@@ -168,13 +213,14 @@ def main():
                         print(key, pno, si, "staff", ti, f"{(b['top'] - a['bottom']) / a['ss']:.3f}", f"{a['ss']:.3f}",
                               f"{a['bottom']:.2f}", f"{b['top']:.2f}", nb, sep="\t", file=gcsv)
                     prev_last = sy[-1]
-                links = page_links(page)
+                links = page_links(page) if page is page0 else []
                 for c in geom.contacts(objs, TOL, staves):
                     a, b = c["a"], c["b"]
+                    sa, sb = source(a["geom"].bounds, links), source(b["geom"].bounds, links)
                     fb = lambda g: ",".join(f"{v:.2f}" for v in g.bounds)
                     print(key, pno, a["cls"], a["name"], b["cls"], b["name"], f"{c['area']:.4f}", f"{c['dist']:.4f}",
                           *(f"{v:.2f}" for v in c["reg"]), fb(a["geom"]), fb(b["geom"]),
-                          source(a["geom"].bounds, links), source(b["geom"].bounds, links), sep="\t", file=ccsv)
+                          sa, sb, text(sa), text(sb), sep="\t", file=ccsv)
             doc.close()
     for f in (fcsv, pcsv, ccsv, gcsv, mcsv, scsv):
         f.close()

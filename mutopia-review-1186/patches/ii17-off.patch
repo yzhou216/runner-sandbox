@@ -1,0 +1,11 @@
+--- a/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/17-communion-verse.ly
++++ b/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/17-communion-verse.ly
+@@ -120,7 +120,7 @@
+   b8 r8 \dtHalfDown b8\mf b b4 a8([ gis]) | a8 r8 gis4 fis gis8 a | gis8 a16 a fis8 gis cis r8 r4 |
+ 
+   %21
+-  R1 | r2 r8 \once\override DynamicText #'extra-offset = #'(-1.5 . -3) d'!\f cis' b | a8\< g fis e d4\! e8 e |
++  R1 | r2 r8 d'!\f cis' b | a8\< g fis e d4\! e8 e |
+   %24
+   fis4-> e8 e a r8 \dtHalfDown g\f g | fis4. fis8 a a fis fis | a4( fis) a r4 |
+   %27

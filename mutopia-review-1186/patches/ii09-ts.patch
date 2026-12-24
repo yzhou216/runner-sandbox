@@ -1,0 +1,19 @@
+--- a/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/09-at-gospel.ly
++++ b/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/09-at-gospel.ly
+@@ -67,13 +67,13 @@
+   \override DynamicText #'X-offset = #-2
+ 
+   s2 s2\mf | s2\> s2\! \bar "||" \mark\markup{ \musicglyph #"scripts.ufermata" }
+-  \override DynamicText #'X-offset = #1.5 \once\override TextScript #'extra-offset = #'(1 . 0) s2\p^\markup{ \tiny "6 разъ" }\startGroup\< s4\!\> s4\!\stopGroup \bar "||" \mark\markup{ \musicglyph #"scripts.ufermata" }
++  \override DynamicText #'X-offset = #1.5 s2\p^\markup{ \tiny "6 разъ" }\startGroup\< s4\!\> s4\!\stopGroup \bar "||" \mark\markup{ \musicglyph #"scripts.ufermata" }
+   \override DynamicText #'X-offset = #-2 s4 s2.\mf | s2\> s2\! \bar "||" \break
+ 
+   s4 s2.\mf \bar "||" \mark\markup{ \musicglyph #"scripts.ufermata" }
+-  \override DynamicText #'X-offset = #0.5 \once\override TextScript #'extra-offset = #'(1 . 0) s2\mf\startGroup^\markup{ \tiny "2 раза" } s4\> s4\!\stopGroup \bar "||" \mark\markup{ \musicglyph #"scripts.ufermata" }
++  \override DynamicText #'X-offset = #0.5 s2\mf\startGroup^\markup{ \tiny "2 раза" } s4\> s4\!\stopGroup \bar "||" \mark\markup{ \musicglyph #"scripts.ufermata" }
+   \override DynamicText #'X-offset = #-2 s4 s4\p\< s2\! \bar "||" \mark\markup{ \musicglyph #"scripts.ufermata" }
+-  \override DynamicText #'X-offset = #0.5 \once\override TextScript #'extra-offset = #'(1 . 0) s2\p\startGroup^\markup{ \tiny "2 раза" }\< s4\!\> s4\!\stopGroup \bar "||" \mark\markup{ \musicglyph #"scripts.ufermata" }
++  \override DynamicText #'X-offset = #0.5 s2\p\startGroup^\markup{ \tiny "2 раза" }\< s4\!\> s4\!\stopGroup \bar "||" \mark\markup{ \musicglyph #"scripts.ufermata" }
+   \override DynamicText #'X-offset = #-2 s4 s2.\mf \bar "|." \mark\markup{ \musicglyph #"scripts.ufermata" }
+ }
+ text = \lyricmode {

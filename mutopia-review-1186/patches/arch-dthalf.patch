@@ -1,0 +1,19 @@
+--- a/ftp/ArchangelskyA/archangelsky-let-us-hasten/archangelsky-let-us-hasten.ly
++++ b/ftp/ArchangelskyA/archangelsky-let-us-hasten/archangelsky-let-us-hasten.ly
+@@ -34,7 +34,6 @@
+ dtDown = { \once\override DynamicText #'extra-offset = #'(0 . -1.25) }
+ dtDownExtra = { \once\override DynamicText #'extra-offset = #'(0 . -1.75) }
+ hpDownExtra = { \once\override Hairpin     #'extra-offset = #'(-0.5 . -1.75) }
+-dtHalfDown = { \once\override DynamicText #'extra-offset = #'(0 . -0.5) }
+ 
+ sopNotes = {
+   \global \clef treble
+@@ -99,7 +98,7 @@
+   %23
+   \dtDownExtra g'4(\f\> f' ees'2)\! | d'2 ees'4\p d' | c'1 | b2 g4\pp f | ees1 | d2.^\fermata r4 | R1 |
+   %30
+-  R1 | r2 r4 \dtHalfDown c'4\p | <b d'>2 <b d'>4 <b d'>\< | <b d'>2\! <c' ees'> | <d' f'>2 <b d'>4 d' | ees'2 c'4 d' |
++  R1 | r2 r4 c'4\p | <b d'>2 <b d'>4 <b d'>\< | <b d'>2\! <c' ees'> | <d' f'>2 <b d'>4 d' | ees'2 c'4 d' |
+   %36
+   ees'8([ f']) g'([ f']) ees'4( d') | c'2 r2 | r4 bes4\p bes des' | c'2. ces'4 | bes2. des'4 | c'!2( ces') |
+   %42

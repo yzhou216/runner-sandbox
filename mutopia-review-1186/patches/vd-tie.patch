@@ -1,0 +1,11 @@
+--- a/ftp/DuyseFv/vanduyse4/vanduyse4.ly
++++ b/ftp/DuyseFv/vanduyse4/vanduyse4.ly
+@@ -659,7 +659,7 @@
+   <<
+     { r4 bes'4(   | bes-> a a-> g | f2.) es4(     | d2 es        | f1 ~         | f4) f( bes c |  d1        | c1                 | bes1) ~ | bes1 | } \\
+     { r4 es,4     | bes1          | es4-> d d-> c | bes2.\< c4\! | d2   es      | bes4\p c d g |  f2 g4 bes | \voiceOne bes g a2 | \voiceTwo es4\> d c es\! | d1\fermata |} \\
+-    {   s2        | s1            | s1            | s1           | bes4\> g bes a\! | s1       |  \tieDown f'1 ~     | \voiceTwo f2 es    | s1\fz | s | }
++    {   s2        | s1            | s1            | s1           | bes4\> g bes a\! | s1       |  f'1 ~     | \voiceTwo f2 es    | s1\fz | s | }
+   >>
+   \bar"|."
+ }

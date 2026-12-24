@@ -34,5 +34,5 @@ for line in open(variants):
         continue
     name, piece, on, parent = line.rstrip("\n").split("\t")
     states.append(dict(state=name, sha=sha_of[on], piece=piece, kind="variant", parent=parent,
-                       patch=f"patches/{name}.patch", head=False))
+                       patch=f"patches/{name}.patch", head=False, fresh=True))
 json.dump(states, sys.stdout, indent=1)

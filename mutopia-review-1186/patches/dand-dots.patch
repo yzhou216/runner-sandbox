@@ -1,0 +1,19 @@
+--- a/ftp/DandrieuJ/Dandrieu_Offertoire/Dandrieu_Offertoire.ly
++++ b/ftp/DandrieuJ/Dandrieu_Offertoire/Dandrieu_Offertoire.ly
+@@ -49,14 +49,14 @@
+   la8^\mordent sol8 la8 < mi sol>8   <fa la>8^\markup{\small \musicglyph #"accidentals.-2" \hspace #0.2 \musicglyph #"scripts.prallprall"} <mi sol>8 <fa la>8 < mi sol>8
+   % 10 :
+   <<
+-    { \once\override Voice.Dots #'extra-offset = #'(0.6 . 0.0) la8. sol16 sol8.\prallprall fa16 fa4. la,8}\\
++    { la8. sol16 sol8.\prallprall fa16 fa4. la,8}\\
+     {s4 s4 s4 s4}\\
+     {\once \override TextScript #'extra-offset = #'(-1.3 . -3.8)  \once \override NoteColumn #'force-hshift = #0.4 fa'4 ^\markup {\musicglyph #"scripts.mordent" }  s4 s4 s4 }
+   >>
+   si,8^\mordent la8 si8 si8 dod8^\prallprall si8 dod8 mi8
+   fa8^\mordent  mi8 fa8 mi8  < re fa>8^\prallprall [ < dod mi>8  < re fa>8 < dod mi>8 ]
+   <<
+-    { \once\override Voice.Dots #'extra-offset = #'(0.6 . 0.5) fa8. mi16 \once\override Voice.Dots #'extra-offset = #'(0.4 . 0.0) mi8.\prallprall re16 re4 do4}\\
++    { fa8. mi16 mi8.\prallprall re16 re4 do4}\\
+     {s4 s4 s4 s4}\\
+     {\once \override TextScript #'extra-offset = #'(-1.3 . -3.8)  \once \override NoteColumn #'force-hshift = #0.4 re4 ^\markup {\musicglyph #"scripts.mordent" }  \once \override NoteColumn #'force-hshift = #0.3 dod4 s4 s4 }
+   >>

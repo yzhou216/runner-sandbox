@@ -1,0 +1,10 @@
+--- a/ftp/AlbenizIMF/O71/Rumores_de_la-caleta/Rumores_de_la-caleta.ly
++++ b/ftp/AlbenizIMF/O71/Rumores_de_la-caleta/Rumores_de_la-caleta.ly
+@@ -1035,6 +1035,7 @@
+     \context {
+       \PianoStaff
+       \accepts Dynamics
++      \override VerticalAlignment.forced-distance = #7
+     }
+   }
+ }

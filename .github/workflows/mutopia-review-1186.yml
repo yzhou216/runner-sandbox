@@ -26,14 +26,14 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}-run2
   cancel-in-progress: true
 env:
   PROJECT: MutopiaProject/MutopiaProject
   HEAD_SHA: 853506d6caad37943bf86af8f00e561738f91c65
   BASE_SHA: 3541cb1b86ff9532e145c0e9e90565157ece4aa5
-  REUSE_RUN: ""
-  ONLY: ""
+  REUSE_RUN: "51518634786"
+  ONLY: "ii12-nodt ii12-dynoff ii04-dt ii04-hp ii04-off ii07-hp ii09-ts ii09-hb ii11-dthp ii11-ts ii14-off ii17-off arch-dt arch-dtx arch-dthalf arch-hpx rum-pp rv-rum-forced rv-rum-cantando rv-rum-hairpins rv-rum-mf rv-rum-prall rv-rum-dims dand-ts dand-dots dand-hshift chopin-ts chopin-pos vd-tie ippolitov-ivanov-liturgy-14-f4e3e2a archangelsky-let-us-hasten-4-7868a0b Rumores_de_la-caleta-7-a8411cd Dandrieu_Offertoire-1-26f79ac chopin_nocturne_op9_n2-1-0b0008d vanduyse4-2-db0bec8 bwv721-1-26f79ac"
   PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-review-1186
 defaults:
@@ -137,7 +137,7 @@ jobs:
           cat report/status.txt
           grep --extended-regexp --ignore-case 'warning|error|assertion|programming|compress|not smart' report/piece.log | head -n 60 || true
           if [[ -d work/dist/ftp/$PIECE ]]; then
-            nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/measure.py" "work/dist/ftp/$PIECE" report
+            nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/measure.py" "work/dist/ftp/$PIECE" report "work/build/ly/$PIECE"
             wc -l report/*.tsv
           fi
       - if: always()
@@ -155,7 +155,7 @@ jobs:
           path: pdfs.tar
           retention-days: 14
   reproduce:
-    if: github.run_attempt == 1
+    if: github.run_attempt == 1 && !contains(github.event.head_commit.message, '[no-repro]')
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:

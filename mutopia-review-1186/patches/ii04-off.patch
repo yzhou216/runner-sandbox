@@ -1,0 +1,42 @@
+--- a/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/04-only-begotten.ly
++++ b/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/04-only-begotten.ly
+@@ -1,5 +1,5 @@
+-dtDown = { \once\override DynamicText #'extra-offset = #'(0 . -1) }
+-hpDown = { \once\override Hairpin #'extra-offset = #'(0 . -1) }
++dtDown = { }
++hpDown = { }
+ 
+ sopNotes = {
+   \time 3/4
+@@ -30,11 +30,11 @@
+   \dtDown g'4\f g'8 g'8 f'8 g'8 | g'8 g'8 g'8 g'8 f'8 g'8 | g'4\> g'8\! r8 \dtDown g'4\f | g'4\> g'8\! r8 g'4 |
+   a'4\> a'8\! r8 \dtDown a'8\f a'8 | b'2 a'8 a'8 | g'2 a'4 | gis'2 r4 | r4 e'4\mf e'4 e'4 | e'4 gis'4 a'4 gis'8 gis'8 |
+ 
+-  \dtDown a'4\f a'4 gis'4\> gis'8\! gis'8 | a'4. a'8 gis'4 gis'8 gis'8 | a'4 a'4 gis'4. \once\override DynamicText #'extra-offset = #'(0 . -0.75) gis'8\mf | a'4 f'8 f'8 e'4 e'8 e'8 |
++  \dtDown a'4\f a'4 gis'4\> gis'8\! gis'8 | a'4. a'8 gis'4 gis'8 gis'8 | a'4 a'4 gis'4. gis'8\mf | a'4 f'8 f'8 e'4 e'8 e'8 |
+   d'2\> b4\! r4 | g'4\p g'4 g'2 ~ | g'4 <g' b'>4 <g' c''>4 g'8 g'8 | f'2\< g'4 g'8 g'8\! |
+   \dtDown g'4\f c''4 b'8 b'8 b'8 b'8 | a'2 g'4 g'4 | g'4 g'8 r8 g'4\mf a'4 | fis'4\> fis'4\! r8 fis'8 gis'8 gis'8 |
+ 
+-  e'4 e'8 e'8 e'8 r8 \dtDown a'4\f | b'4. e'8 e'8 r8 b'8\< b'8 | b'2\! b'4 r4  | \once\override DynamicText #'extra-offset = #'(0 . -0.75) g'4\f g'8 g'8 b'4. b'8 |
++  e'4 e'8 e'8 e'8 r8 \dtDown a'4\f | b'4. e'8 e'8 r8 b'8\< b'8 | b'2\! b'4 r4  | g'4\f g'8 g'8 b'4. b'8 |
+   b'2\> b'8\! r8 b'4\f | b'2 b'4 b'4 | b'4\< b'4\! a'2 | b'8 r8 b'8 b'8 a'4. a'8 |
+   g'4 g'4 f'4 f'8 f'8 | e'4 e'4 c'2\> | c'8\! r8 \dtDown \hpDown f'4\mf\< a'2 | \hpDown f'2\!\> r4\! f'4\p | a'2( e'2) | << \context Voice = altVoice { e'1 } \\ { s2.^\> s4\! } >> |
+ }
+@@ -53,7 +53,7 @@
+ basNotes = {
+   \dtDown c4\f c8 e8 f8 e8 | c8 c8 c8 e8 f8 e8 | c4\> c8\! r8 \dtDown c4\f | c'4\> g8\! r8 g4 |
+   %5
+-  \once\override Hairpin #'extra-offset = #'(0 . -0.5) d'4\> a8\! r8 a8\f a8 | e2 f8 f8 | c2 f4 |
++  d'4\> a8\! r8 a8\f a8 | e2 f8 f8 | c2 f4 |
+   %8
+   e2 r4 | R1 | r2 a4\mf e8 e8 |
+   %11
+@@ -61,7 +61,7 @@
+   %14
+   d2\> g,4\! r4 | R1 | r2 r4 b8\p b8 | a2\< c'4 c'8 c'8\! |
+   %18
+-  \once\override DynamicText #'extra-offset = #'(0 . -0.75) b4\f a4 g8 g8 g8 g8 | d2 e4 g4 | c'4 c8 r8 \dtDown c4\mf a,4 | b,4\> b,4\! r8 b,8 e8 e8 |
++  b4\f a4 g8 g8 g8 g8 | d2 e4 g4 | c'4 c8 r8 \dtDown c4\mf a,4 | b,4\> b,4\! r8 b,8 e8 e8 |
+   %22
+   a,4 a,8 a,8 a,8 r8 a4\f | g4. g8 g8 r8 g8\< fis8 | e2\! g4 r4 |
+   %25

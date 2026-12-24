@@ -1,0 +1,26 @@
+--- a/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/04-only-begotten.ly
++++ b/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/04-only-begotten.ly
+@@ -1,5 +1,4 @@
+ dtDown = { \once\override DynamicText #'extra-offset = #'(0 . -1) }
+-hpDown = { \once\override Hairpin #'extra-offset = #'(0 . -1) }
+ 
+ sopNotes = {
+   \time 3/4
+@@ -36,7 +35,7 @@
+ 
+   e'4 e'8 e'8 e'8 r8 \dtDown a'4\f | b'4. e'8 e'8 r8 b'8\< b'8 | b'2\! b'4 r4  | \once\override DynamicText #'extra-offset = #'(0 . -0.75) g'4\f g'8 g'8 b'4. b'8 |
+   b'2\> b'8\! r8 b'4\f | b'2 b'4 b'4 | b'4\< b'4\! a'2 | b'8 r8 b'8 b'8 a'4. a'8 |
+-  g'4 g'4 f'4 f'8 f'8 | e'4 e'4 c'2\> | c'8\! r8 \dtDown \hpDown f'4\mf\< a'2 | \hpDown f'2\!\> r4\! f'4\p | a'2( e'2) | << \context Voice = altVoice { e'1 } \\ { s2.^\> s4\! } >> |
++  g'4 g'4 f'4 f'8 f'8 | e'4 e'4 c'2\> | c'8\! r8 \dtDown f'4\mf\< a'2 | f'2\!\> r4\! f'4\p | a'2( e'2) | << \context Voice = altVoice { e'1 } \\ { s2.^\> s4\! } >> |
+ }
+ tenNotes = {
+   e'4\f e'8 e'8 c'8 e'8 | e'8 e'8 e'8 e'8 c'8 e'8 | e'4\> e'8\! r8 e'4\f | c'4\> b8\! r8 b4 |
+@@ -69,7 +68,7 @@
+   %27
+   r4 a8\f a8 g4 fis4 | e4\< d4\! c2 | e8 r8 e8 e8 f4. f8 |
+   %30
+-  c4 c4 d4 d8 d8 | e4 e4 f2\> | f8\! r8 \dtDown \hpDown f4\mf\< c2 | \hpDown d2\!\> r4\! d4\p |
++  c4 c4 d4 d8 d8 | e4 e4 f2\> | f8\! r8 \dtDown f4\mf\< c2 | d2\!\> r4\! d4\p |
+   %34
+   \slurDown e2( ~ <e, e>2) | << \context Voice = basVoice { a,1 } \\ { s2.^\> s4\! } >> |
+ }
