@@ -25,6 +25,13 @@ mapfile -t drop < <(jq --raw-output '.drop // [] | .[]' <<<"$job")
 loc=$(jq --raw-output '.locale // "C"' <<<"$job")
 published=$(jq --raw-output 'if .published == true then "true" else "false" end' <<<"$job")
 mkdir -p evidence
+# Processor of the runner, for builds that differ between runners
+{
+  lscpu | grep --extended-regexp "^(Model name|Vendor ID|CPU\\(s\\)):"
+  for flag in fma avx2 avx512f; do
+    if grep --quiet --word-regexp "$flag" /proc/cpuinfo; then printf "%s yes\\n" "$flag"; else printf "%s no\\n" "$flag"; fi
+  done
+} >evidence/cpu.txt
 git config user.name sandbox
 git config user.email sandbox@example.org
 git fetch --quiet --depth=1 origin "$commit"
