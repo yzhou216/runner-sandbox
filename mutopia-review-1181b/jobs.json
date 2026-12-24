@@ -1,0 +1,668 @@
+[
+ {
+  "name": "base-all",
+  "commit": "eee2d24bb034d9d7bcdd36a0c28e6b970afeeeaf",
+  "pieces": [
+   "AmendolaA/Ernando",
+   "AriostiOA/Proserpina",
+   "BachJS/BWV1002/partita-1",
+   "BachJS/BWV1056/arioso",
+   "ChopinFF/O10/10-02-i",
+   "ChopinFF/O10/chopin-op-10-09-wfi",
+   "ChopinFF/O25/PS-chopin-25-02",
+   "ElveyGJ/Diademata",
+   "EmmettDD/bmh",
+   "GruberFX/stille-nacht",
+   "HandelGF/HWV197/HWV197",
+   "HastingsT/TopLady",
+   "HattonJ/DukeSt",
+   "HaydnFJ/Austria",
+   "HolstGT/Thaxted",
+   "JarmanT/Lyngham",
+   "JoplinS/eugenia",
+   "ManciniF/Arianna",
+   "Mendelssohn-BartholdyF/O23/Mendelssohn-BartholdyF_op_23_No_1",
+   "Mendelssohn-BartholdyF/O69/MWV60/Nunc-dimittis",
+   "MonteverdiC/SV111/Sestina",
+   "MozartWA/KV477/k477",
+   "PorporaN/Calcante_ed_Achille",
+   "RitterC/CRson",
+   "SardainL/complainte",
+   "ScheidemannH/HSpre3",
+   "ScheidemannH/HSpre4",
+   "ScheidemannH/HSpre5",
+   "SchubertF/D706/SchubertF-D706-Psalm23",
+   "SchubertF/D962/SchubertF-D962-TantumErgo",
+   "SchubertF/D983/SchubertF-D983A_Liebe",
+   "SchubertF/D983/SchubertF-D983B_ZumRundetanz",
+   "SchubertF/D983/SchubertF-D983C_DieNacht",
+   "SchubertF/D983/SchubertF-D983_Juenglingswonne",
+   "SorF/O2/sor_op2_1",
+   "SorF/O2/sor_op2_2",
+   "SorF/O2/sor_op2_3",
+   "SousaJP/TheGladiator",
+   "SousaJP/TheInvincibleEagle",
+   "SousaJP/TheLibertyBell",
+   "Traditional/Foundation",
+   "Traditional/soldiers-joy",
+   "Traditional/StColumba",
+   "WeckmannM/MWfan"
+  ]
+ },
+ {
+  "name": "ps-base-u",
+  "commit": "eee2d24bb034d9d7bcdd36a0c28e6b970afeeeaf",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps.diff"
+  ]
+ },
+ {
+  "name": "bmh-base-u",
+  "commit": "eee2d24bb034d9d7bcdd36a0c28e6b970afeeeaf",
+  "pieces": [
+   "EmmettDD/bmh"
+  ],
+  "convert": true,
+  "post": [
+   "post-bmh.diff"
+  ]
+ },
+ {
+  "name": "sor2-base-u",
+  "commit": "eee2d24bb034d9d7bcdd36a0c28e6b970afeeeaf",
+  "pieces": [
+   "SorF/O2/sor_op2_2"
+  ],
+  "convert": true,
+  "post": [
+   "post-sor2.diff"
+  ]
+ },
+ {
+  "name": "c-86fc783b8",
+  "commit": "86fc783b8b46bf4d2ed2610c0bb45352c0327457",
+  "pieces": [
+   "AmendolaA/Ernando",
+   "AriostiOA/Proserpina",
+   "HandelGF/HWV197/HWV197",
+   "ManciniF/Arianna",
+   "MonteverdiC/SV111/Sestina",
+   "PorporaN/Calcante_ed_Achille"
+  ]
+ },
+ {
+  "name": "c-20224e882",
+  "commit": "20224e88275a3924d50f78540cc78b18b8661427",
+  "pieces": [
+   "BachJS/BWV1002/partita-1"
+  ]
+ },
+ {
+  "name": "c-a7e8c7163",
+  "commit": "a7e8c71636d4edb4b171f2ed383790ff184f2472",
+  "pieces": [
+   "BachJS/BWV1056/arioso"
+  ]
+ },
+ {
+  "name": "c-db6d5511f",
+  "commit": "db6d5511f9e339259c799bfe8713f0016e3d59a0",
+  "pieces": [
+   "ChopinFF/O10/10-02-i"
+  ]
+ },
+ {
+  "name": "c-d92d11dfd",
+  "commit": "d92d11dfdd8390160512713bb58995b0419e3b6f",
+  "pieces": [
+   "ChopinFF/O10/chopin-op-10-09-wfi"
+  ]
+ },
+ {
+  "name": "c-8e527e5cc-u",
+  "commit": "8e527e5ccfeb5e6b2b1fb130778311491d51b096",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps.diff"
+  ]
+ },
+ {
+  "name": "c-7967113a9-u",
+  "commit": "7967113a992415f0f41c07134ddca584cbb704b0",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps.diff"
+  ]
+ },
+ {
+  "name": "c-e65fc9fb1-u",
+  "commit": "e65fc9fb1c193b5552037a9399a725f31e9c231d",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps.diff"
+  ]
+ },
+ {
+  "name": "c-5c03d042e-u",
+  "commit": "5c03d042e9af424c61821125c096b72ad9e07bf2",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps.diff"
+  ]
+ },
+ {
+  "name": "c-d39d3ce02-u",
+  "commit": "d39d3ce02886bf4897d223afb4c0edcbbdaee3b4",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps.diff"
+  ]
+ },
+ {
+  "name": "c-0709f48f5-u",
+  "commit": "0709f48f58573897e80d7f3a111acab894cfc7d4",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps.diff"
+  ]
+ },
+ {
+  "name": "c-618379361-u",
+  "commit": "618379361c39793625f7729395e66c91727cdf61",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps.diff"
+  ]
+ },
+ {
+  "name": "c-004172d0c-u",
+  "commit": "004172d0c995bde2fb52cf7999ad30025c855145",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps.diff"
+  ]
+ },
+ {
+  "name": "c-d50dfe698-u",
+  "commit": "d50dfe69873887e209826e0cb179ce23f6e6022f",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps.diff"
+  ]
+ },
+ {
+  "name": "c-42a4732bb-u",
+  "commit": "42a4732bb2ffcfab7aeb2372900aeb617081a445",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps.diff"
+  ]
+ },
+ {
+  "name": "c-6d8885063-u",
+  "commit": "6d888506340d9df1c2eb69e45b19718aaac6b017",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps.diff"
+  ]
+ },
+ {
+  "name": "c-52248f657-u",
+  "commit": "52248f65742bb5f2e7264424db5b90e2842670f5",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps.diff"
+  ]
+ },
+ {
+  "name": "c-c3c62ffee-u",
+  "commit": "c3c62ffee00236a3ed552b615496db2fec07d0bb",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps.diff"
+  ]
+ },
+ {
+  "name": "c-bd155ce0f-u",
+  "commit": "bd155ce0fe0e47a54afb89085cbb5dadfc529257",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps.diff"
+  ]
+ },
+ {
+  "name": "c-ea49c7a24-u",
+  "commit": "ea49c7a24561e55c1adfd5f3d37aee0087cef25d",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps.diff"
+  ]
+ },
+ {
+  "name": "c-611e3c2b9-u",
+  "commit": "611e3c2b9b4f94e4764228e648d9f3a05c7e3c19",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps.diff"
+  ]
+ },
+ {
+  "name": "c-364326ca0-u",
+  "commit": "364326ca072b81e653bc16da9c0ecd9efad01378",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps.diff"
+  ]
+ },
+ {
+  "name": "c-961810ec7-u",
+  "commit": "961810ec7e8172eee186887651822aa8e3b9a71e",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps.diff"
+  ]
+ },
+ {
+  "name": "c-e167d5a61-u",
+  "commit": "e167d5a611890fca7d064fb27ccae746f3e94648",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps.diff"
+  ]
+ },
+ {
+  "name": "c-34538b390-u",
+  "commit": "34538b3901b5273603b83f1da8bf4f6165e7b251",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps.diff"
+  ]
+ },
+ {
+  "name": "c-ebc193e9c",
+  "commit": "ebc193e9cf41382429899c502de5fef23e4ae699",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ]
+ },
+ {
+  "name": "c-c789d3724",
+  "commit": "c789d3724e20e1edd948aa593e3d4dfabdaef59e",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ]
+ },
+ {
+  "name": "c-ae0acdee3",
+  "commit": "ae0acdee362acf1774111347f2ec49760df77a23",
+  "pieces": [
+   "ElveyGJ/Diademata"
+  ]
+ },
+ {
+  "name": "c-97ff87f94-u",
+  "commit": "97ff87f9482cccc94c89d332982b93660f6b1f7d",
+  "pieces": [
+   "EmmettDD/bmh"
+  ],
+  "convert": true,
+  "post": [
+   "post-bmh.diff"
+  ]
+ },
+ {
+  "name": "c-9f62120de-u",
+  "commit": "9f62120defa5d02892e83556af131d5689f4c696",
+  "pieces": [
+   "EmmettDD/bmh"
+  ],
+  "convert": true,
+  "post": [
+   "post-bmh.diff"
+  ]
+ },
+ {
+  "name": "c-f583cbe35",
+  "commit": "f583cbe35617526a87875f37eb639a2a7f2c48dd",
+  "pieces": [
+   "EmmettDD/bmh"
+  ]
+ },
+ {
+  "name": "c-ba515a1e6",
+  "commit": "ba515a1e6edd0a1193296c91bc96dbcc740fed3d",
+  "pieces": [
+   "GruberFX/stille-nacht"
+  ]
+ },
+ {
+  "name": "c-9c5e99be7",
+  "commit": "9c5e99be730b2e5f2c773b28ebef7e1c1359d702",
+  "pieces": [
+   "HastingsT/TopLady"
+  ]
+ },
+ {
+  "name": "c-4ea474c85",
+  "commit": "4ea474c852ab481c89b5fa505b05386429033b30",
+  "pieces": [
+   "HattonJ/DukeSt"
+  ]
+ },
+ {
+  "name": "c-f1574cc59",
+  "commit": "f1574cc59e33c93b5f2399ab11fff3e7013377e7",
+  "pieces": [
+   "HaydnFJ/Austria"
+  ]
+ },
+ {
+  "name": "c-61ae12cea",
+  "commit": "61ae12cea79a6aacf55ac53373fe36d949b42291",
+  "pieces": [
+   "HolstGT/Thaxted"
+  ]
+ },
+ {
+  "name": "c-12e86e463",
+  "commit": "12e86e463a9f3b80a2ef7ae50824f70944fef24f",
+  "pieces": [
+   "JarmanT/Lyngham"
+  ]
+ },
+ {
+  "name": "c-83caea58d",
+  "commit": "83caea58d4590559e4caccbd032d7f62c3b79570",
+  "pieces": [
+   "JoplinS/eugenia"
+  ]
+ },
+ {
+  "name": "c-65aaa0c5f",
+  "commit": "65aaa0c5f059f8020c58bd6a1d840741ff10bcf5",
+  "pieces": [
+   "ManciniF/Arianna"
+  ]
+ },
+ {
+  "name": "c-2abf64818",
+  "commit": "2abf648186fef242653772849dd8387ce3013080",
+  "pieces": [
+   "Mendelssohn-BartholdyF/O23/Mendelssohn-BartholdyF_op_23_No_1",
+   "Mendelssohn-BartholdyF/O69/MWV60/Nunc-dimittis"
+  ]
+ },
+ {
+  "name": "c-9c7c693ee",
+  "commit": "9c7c693ee597c508b6edef8073c1f2b8cdf511fe",
+  "pieces": [
+   "Mendelssohn-BartholdyF/O23/Mendelssohn-BartholdyF_op_23_No_1",
+   "Mendelssohn-BartholdyF/O69/MWV60/Nunc-dimittis"
+  ]
+ },
+ {
+  "name": "c-44dd84c53",
+  "commit": "44dd84c5363214ef160a2c902c6ea5962787af0f",
+  "pieces": [
+   "MozartWA/KV477/k477"
+  ]
+ },
+ {
+  "name": "c-c400f3bd3",
+  "commit": "c400f3bd33ce227b66d1adcb9f5f7c9c39ab11f2",
+  "pieces": [
+   "RitterC/CRson"
+  ]
+ },
+ {
+  "name": "c-fee64c270",
+  "commit": "fee64c270f79bfb5b1f5df700bcb8874a23fff87",
+  "pieces": [
+   "SardainL/complainte"
+  ]
+ },
+ {
+  "name": "c-7b9d152f8",
+  "commit": "7b9d152f80bbd26db6433c5074b9670e339cc616",
+  "pieces": [
+   "ScheidemannH/HSpre3"
+  ]
+ },
+ {
+  "name": "c-8a5b20c1c",
+  "commit": "8a5b20c1c2b8aeae4a8fc1337b46a1b0726abb2d",
+  "pieces": [
+   "ScheidemannH/HSpre4"
+  ]
+ },
+ {
+  "name": "c-212048a76",
+  "commit": "212048a76c6aa7182f870f39d6b450d985a2b63f",
+  "pieces": [
+   "ScheidemannH/HSpre5"
+  ]
+ },
+ {
+  "name": "c-5b8b4fbd0",
+  "commit": "5b8b4fbd033dc007f7f60a14ff8a90e680494327",
+  "pieces": [
+   "SchubertF/D706/SchubertF-D706-Psalm23",
+   "SchubertF/D962/SchubertF-D962-TantumErgo",
+   "SchubertF/D983/SchubertF-D983A_Liebe",
+   "SchubertF/D983/SchubertF-D983B_ZumRundetanz",
+   "SchubertF/D983/SchubertF-D983C_DieNacht",
+   "SchubertF/D983/SchubertF-D983_Juenglingswonne"
+  ]
+ },
+ {
+  "name": "c-10a4ccce2",
+  "commit": "10a4ccce22271bbf748446b196c27cbbe8e7f559",
+  "pieces": [
+   "SchubertF/D706/SchubertF-D706-Psalm23"
+  ]
+ },
+ {
+  "name": "c-b2f373a33",
+  "commit": "b2f373a3323ef26d253124c06311be07a5d648e9",
+  "pieces": [
+   "SchubertF/D706/SchubertF-D706-Psalm23"
+  ]
+ },
+ {
+  "name": "c-b17e22828",
+  "commit": "b17e228281b4017f9ad8cd2567e89085757d963d",
+  "pieces": [
+   "SchubertF/D962/SchubertF-D962-TantumErgo"
+  ]
+ },
+ {
+  "name": "c-3c6b03df5",
+  "commit": "3c6b03df53aded7dd21512efddc0902159a66fa9",
+  "pieces": [
+   "SorF/O2/sor_op2_1"
+  ]
+ },
+ {
+  "name": "c-0dc6cc9fc-u",
+  "commit": "0dc6cc9fc47d17e65e97d9b1b1e12bf8522f0252",
+  "pieces": [
+   "SorF/O2/sor_op2_2"
+  ],
+  "convert": true,
+  "post": [
+   "post-sor2.diff"
+  ]
+ },
+ {
+  "name": "c-536688431",
+  "commit": "53668843142a3743769a5964b9c66808fe711157",
+  "pieces": [
+   "SorF/O2/sor_op2_2"
+  ]
+ },
+ {
+  "name": "c-7850abceb",
+  "commit": "7850abcebfd011a775e23fee00a7156e25865e48",
+  "pieces": [
+   "SorF/O2/sor_op2_3"
+  ]
+ },
+ {
+  "name": "c-6c5e1a12e",
+  "commit": "6c5e1a12e52295408c64e106714dc1bdd03ab2eb",
+  "pieces": [
+   "SousaJP/TheGladiator"
+  ]
+ },
+ {
+  "name": "c-011cd4550",
+  "commit": "011cd4550e658ade22b342465242687abb4f32db",
+  "pieces": [
+   "Traditional/Foundation"
+  ]
+ },
+ {
+  "name": "c-010d7c33a",
+  "commit": "010d7c33ab58dce4cea3b3af8c7faba9b3165c2d",
+  "pieces": [
+   "Traditional/soldiers-joy"
+  ]
+ },
+ {
+  "name": "c-501f56814",
+  "commit": "501f56814f952c19af720d1b77b188c17bbc3698",
+  "pieces": [
+   "Traditional/StColumba"
+  ]
+ },
+ {
+  "name": "c-21087350a",
+  "commit": "21087350ae7c645379666a9b1127e9b9525df8b9",
+  "pieces": [
+   "WeckmannM/MWfan"
+  ]
+ },
+ {
+  "name": "c-cdaa60224",
+  "commit": "cdaa60224457b857e0a09563423b0a8a1ce37492",
+  "pieces": [
+   "ChopinFF/O10/chopin-op-10-09-wfi"
+  ]
+ },
+ {
+  "name": "c-01df3af85",
+  "commit": "01df3af8591f1c8a779004732611c7df70cafdab",
+  "pieces": [
+   "ChopinFF/O10/chopin-op-10-09-wfi"
+  ]
+ },
+ {
+  "name": "c-f9588942a",
+  "commit": "f9588942afcec3dc726de79d9cb26a447867d3ee",
+  "pieces": [
+   "SousaJP/TheGladiator"
+  ]
+ },
+ {
+  "name": "c-cf83702e1",
+  "commit": "cf83702e1e3126f00d9445d4a1bc9c1c8e1d3ae5",
+  "pieces": [
+   "SousaJP/TheInvincibleEagle"
+  ]
+ },
+ {
+  "name": "c-beae94469",
+  "commit": "beae944698ee029cace6bdb198c5d0716962e5aa",
+  "pieces": [
+   "SousaJP/TheLibertyBell"
+  ]
+ },
+ {
+  "name": "plain-ps",
+  "commit": "34538b3901b5273603b83f1da8bf4f6165e7b251",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "color": false
+ },
+ {
+  "name": "plain-bmh",
+  "commit": "9f62120defa5d02892e83556af131d5689f4c696",
+  "pieces": [
+   "EmmettDD/bmh"
+  ],
+  "color": false
+ },
+ {
+  "name": "plain-sor2",
+  "commit": "0dc6cc9fc47d17e65e97d9b1b1e12bf8522f0252",
+  "pieces": [
+   "SorF/O2/sor_op2_2"
+  ],
+  "color": false
+ }
+]
