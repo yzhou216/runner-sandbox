@@ -1,0 +1,4599 @@
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/Common/Declarations.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/Common/Declarations.ly
+index 59bde0d..3491bd3 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/Common/Declarations.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/Common/Declarations.ly
+@@ -378,7 +378,7 @@ stretchDynamicText = \once \override DynamicText #'extra-spacing-width = #'(0 .
+ bindDynamics = -\tweak #'stencil ##f \<
+ % ajoute un crescendo invisible de manière à aligner des nuances diverses
+ % Remplace normalement un \!
+-dShort = \once \override Voice.Hairpin #'minimum-length = #1
++dShort =
+ % Permet de raccourcir au maximum le soufflet invisible créé par bindDynamics
+ % Se place AVANT la note ou le silence supportant bindDynamics
+ 
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/Common/Properties.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/Common/Properties.ly
+index 3a4491e..1798dac 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/Common/Properties.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/Common/Properties.ly
+@@ -15,7 +15,6 @@
+ \include "Common/Version.ly"
+ 
+ \tag #'partScore {
+-  \override Voice.Hairpin #'minimum-length = #2
+   % auparavant 4
+   % Si trop court, ajouter -\tweak #'minimum-lenght = #xx devant le soufflet
+ }
+@@ -33,7 +32,6 @@
+ \override Score.BarNumber #'padding = #1.8			% Augmente la distance des numéros de mesure
+ \override MultiMeasureRest #'expand-limit = #9			% groupe les silences multimesures de plus de 9 mesures
+ % en 1 bloc
+-\override Voice.MultiMeasureRest #'minimum-length = #12		% Taille minimum pour les silences multi-mesure
+ \override Score.FootnoteItem #'annotation-line = ##f		% Supprime la liaison entre la note référencée et le *
+ \dynamicLineSpannerStandard
+ %	== \override DynamicLineSpanner #'staff-padding = #1	% Alignement (min) des nuances par rapport à la portée
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Clarinetto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Clarinetto_G_I_II.ly
+index a59ce4f..d3612a5 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Clarinetto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Clarinetto_G_I_II.ly
+@@ -610,7 +610,7 @@ SgMaClarinettoII = \relative c {
+   c4 \p ( b8 ) b4 ( c8 )
+   b4 ( g8 ) g4 ( f8 )
+   g16 g ( b g a e b' g ) g ( b c a )
+-  <<{b ( g b g b g  a4. )}{s4. \<s4 \fz -\tweak #'minimum-length #9 \> s16 s \!}>>
++  <<{b ( g b g b g  a4. )}{s4. \<s4 \fz \> s16 s \!}>>
+   f2.  \pp
+   a4. ( f )
+   <<{a2.}{s4 \< s16 \! s16 s8 \> s8 s16 s \!}>>
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Clarinetto_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Clarinetto_I_II.ly
+index 802a3a3..6c46544 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Clarinetto_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Clarinetto_I_II.ly
+@@ -62,7 +62,7 @@ SgMaClarinettoI = \relative c'' {
+   \elseTag #'quoteFlautoI {
+     \tag #'quoteOboeI \tag #'quoteOboeII {
+       r4 r8 r4 c16-> \f a
+-      e'-> -\tweak #'minimum-length #2 \< c \! c'4-> -\tweak #'extra-offset #'(0 . -2.5) \ff ~ c8 b a
++      e'-> \< c \! c'4-> -\tweak #'extra-offset #'(0 . -2.5) \ff ~ c8 b a
+     }
+     \elseTag #'quoteOboeI \elseTag #'quoteOboeII {
+       r4 r8 r4 c,16-> \f a
+@@ -151,10 +151,10 @@ SgMaClarinettoI = \relative c'' {
+   \dynamicLineSpannerStandard
+   d4 ( c8 b4 a8 )
+   g16 ( b d b c e ) d ( g, b d e c )
+-  <<{d ( \< b d b d b \! c4. )}{s16 \< s s s s s s8 \fz -\tweak #'minimum-length #9 \>}>>
++  <<{d ( \< b d b d b \! c4. )}{s16 \< s s s s s s8 \fz \>}>>
+   b2. \pp
+   c4. ( b )
+-  <<{f'2.}{s4 -\tweak #'minimum-length #3 \< s16 \! s16 s8 -\tweak #'minimum-length #3 \> s8 s16 s \!}>>
++  <<{f'2.}{s4 \< s16 \! s16 s8 \> s8 s16 s \!}>>
+   b,2. \p ~
+   b16 gis,[-. ( \< b-. e-. gis-. b]-. ) e8 \! r r
+   R1 * 6/8
+@@ -172,13 +172,13 @@ SgMaClarinettoI = \relative c'' {
+   a c ees c a c ees8 ) r r
+   \override DynamicLineSpanner #'staff-padding = #2.1
+   r4 r8 c4 \p \> ( ~ c16 d ) \!
+-  <<{ees2.}{s4 -\tweak #'minimum-length #5 \dim s4 \!}>>
+-  d8 \bracketedPP ( -\tweak #'minimum-length #12 \< c b ) d \mf -\tweak #'minimum-length #7 \< ( c b ) \!
++  <<{ees2.}{s4 \dim s4 \!}>>
++  d8 \bracketedPP ( \< c b ) d \mf \< ( c b ) \!
+   f'4. \f \> ( e!4 ) d8 \! ~
+   \dynamicLineSpannerStandard
+   d ( \< cis e ~ e \! d c )
+   c2. \f ~
+-  <<{c}{s4 s -\tweak #'minimum-length #4 \> s8 s \!}>>
++  <<{c}{s4 s \> s8 s \!}>>
+   \bracketedHairpin \rightDynamic aes'8 \mp ( -\tweak #'X-offset #3.5 \> g c, ees4 d8 ) \!
+   aes' \pp ( g c, ees4 d8 )
+ 
+@@ -460,7 +460,7 @@ SgMaClarinettoII = \relative c {
+   d4.-> ) \> ~ d4 \! r8
+   R1 * 6/8 * 3
+   r4 r8 r4 c,16-> \f a
+-  e'-> -\tweak #'minimum-length #5 \< c c4-> \ff ( ~ c8 b a )
++  e'-> \< c c4-> \ff ( ~ c8 b a )
+   \override DynamicLineSpanner #'staff-padding = #0
+   gis4. ( ^\< a4 ais8 \! ) ~
+   ais c! ( b16 ^\dim g! e4 ) \! r8
+@@ -528,7 +528,7 @@ SgMaClarinettoII = \relative c {
+   \override DynamicLineSpanner #'staff-padding = #3.5
+   r d ( c ) c4. \fp (
+   b2. )
+-  <<{c4. ( b )}{s4. \bracketedPP s8 -\tweak #'minimum-length #4 \< s s16 s \!}>>
++  <<{c4. ( b )}{s4. \bracketedPP s8 \< s s16 s \!}>>
+   c2. \fz
+   b4. ( \> c ) \p
+   r8 r g'16 \< ( a g a b c b c \! )
+@@ -537,7 +537,7 @@ SgMaClarinettoII = \relative c {
+   \dynamicLineSpannerStandard
+   b4 ( g8 ) g4 ( f8 )
+   g16 g ( b g a e b' g ) g ( b c a )
+-  <<{b ( g b g b g a4. )}{s16 \< s s s s s s8 \fz -\tweak #'minimum-length #7 \>}>>
++  <<{b ( g b g b g a4. )}{s16 \< s s s s s s8 \fz \>}>>
+   f2. \pp
+   a4. ( f )
+   <<{a2.}{s4 \< s16 \! s16 s8 \> s8 s16 s \!}>>
+@@ -557,7 +557,7 @@ SgMaClarinettoII = \relative c {
+   \cueDuring #"scoreSgMaClarinettoI" #UP {s4 * 0 ^\markup { \fontsize #-3 "Clar I"} R1 * 6/8 * 2}
+   \oneMMRNumberOn
+ 
+-  \rightDynamic d8 \bracketedPP ( -\tweak #'minimum-length #10 \< c b )  b' \mf -\tweak #'minimum-length #5 \< ( a g ) \!
++  \rightDynamic d8 \bracketedPP ( \< c b )  b' \mf \< ( a g ) \!
+   <<{d'4. ( gis, )}{s4. \f \> s4 s8 \!}>>
+   <<{g!4. ( fis! )}{s8 \< s s s \!}>>
+   g4 \f ( fis!16 g aes8 g aes
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Contrabasso.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Contrabasso.ly
+index e7f7862..d2fd340 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Contrabasso.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Contrabasso.ly
+@@ -195,7 +195,7 @@ SgMaContrabasso =
+       s4.
+ 
+       \tag #'partScore {
+-        s4 \fp -\tweak #'minimum-length #8 \>
++        s4 \fp \>
+       }
+       \elseTag #'partScore {
+         s4 \fp \>
+@@ -215,7 +215,7 @@ SgMaContrabasso =
+   b8 \p r r b' r r
+   <<{a, r r a' r r}{s8 \< s s16 s \!}>>
+   \tag #'partScore {
+-    <<{g,8 r r g' r r}{s8 \mf -\tweak #'minimum-length #10 \< s s16 s \!}>>
++    <<{g,8 r r g' r r}{s8 \mf \< s s16 s \!}>>
+   }
+   \elseTag #'partScore {
+     <<{g,8 r r g' r r}{s8 \mf \< s s16 s \!}>>
+@@ -230,7 +230,7 @@ SgMaContrabasso =
+   \tag #'partScore {
+     \override DynamicLineSpanner #'staff-padding = #2
+     <<{a,4. ( d )}{s4 \f s \> s8 s16 s \!}>>
+-    <<{g,4. ( c )}{s4 -\tweak #'minimum-length #10 \< s16 s \!}>>
++    <<{g,4. ( c )}{s4 \< s16 s \!}>>
+     d8 \f r r ees \Pizz r r
+     \dynamicLineSpannerStandard
+   }
+@@ -386,9 +386,9 @@ SgMaContrabasso =
+   b:
+ 
+   \tag #'partScore {
+-    <<{b:}{s4. -\tweak #'minimum-length #6 \< s8 s8 s8 \!}>>
++    <<{b:}{s4. \< s8 s8 s8 \!}>>
+     b2.( \fz
+-    <<{bes2. )}{s4. -\tweak #'minimum-length #6 \< s8 s8 s16 s16 \!}>>
++    <<{bes2. )}{s4. \< s8 s8 s16 s16 \!}>>
+   }
+   \elseTag #'partScore {
+     <<{b:}{s4. \< s8 s8 s8 \!}>>
+@@ -412,7 +412,7 @@ SgMaContrabasso =
+   <<{e e ~}{s4. \> s8 s8 s16 s16 \!}>>
+ 
+   \tag #'partScore {
+-    <<{e2.}{s4 \p -\tweak #'minimum-length #8 \> s4 s8 s \!}>>
++    <<{e2.}{s4 \p \> s4 s8 s \!}>>
+   }
+   \elseTag #'partScore {
+     <<{e2.}{s4 \p \> s4 s8 s \!}>>
+@@ -439,7 +439,7 @@ SgMaContrabasso =
+   fis4 \Pizz r8 g4 r8
+   fis4 r8 g4 \dim r8
+   \tag #'partScore {
+-    f4 \p r8 g4 -\tweak #'minimum-length #9 \>  r8 \!
++    f4 \p r8 g4 \>  r8 \!
+   }
+   \elseTag #'partScore {
+     f4 \p r8 g4 \>  r8 \!
+@@ -455,7 +455,7 @@ SgMaContrabasso =
+   a4 ) d8 \p a4. ~
+ 
+   \tag #'partScore {
+-    a4 d8 a4. -\tweak #'minimum-length #9 \cresc
++    a4 d8 a4. \cresc
+   }
+   \elseTag #'partScore {
+     a4 d8 a4. \cresc
+@@ -472,7 +472,7 @@ SgMaContrabasso =
+   g: f:
+ 
+   \tag #'partScore {
+-    \leftDynamic f'4.-> \bracketedFzNconForza -\tweak #'minimum-length #11 ~ f8 d-> ees->
++    \leftDynamic f'4.-> \bracketedFzNconForza ~ f8 d-> ees->
+   }
+   \elseTag #'partScore {
+     \leftDynamic f4.-> \bracketedFzNconForza ~ f8 d-> ees->
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_G_I_II.ly
+index d21bf6a..1fcbf11 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_G_I_II.ly
+@@ -59,11 +59,11 @@ SgMaCornoI = \relative c'' {
+   r8 e4-> r8 f4->
+   \partcombineApartOnce e8 r r r4 r8
+   \repeat unfold 4 R1 * 6/8
+-  r8 \partcombineApart d %{\f%} d -\tweak #'minimum-length #4 ~ d d4
++  r8 \partcombineApart d %{\f%} d ~ d d4
+   c8 \partcombineAutomatic r r r4 r8
+   R1 * 6/8
+   r4 r8 c4. \f
+-  <<{bes}{s8 s s -\tweak #'minimum-length #5 \<}>> ees4. \fz \> ~
++  <<{bes}{s8 s s \<}>> ees4. \fz \> ~
+   ees8 \! r r r4 r8
+ 
+   \mark \default    % Mark B - mesure 42
+@@ -122,7 +122,7 @@ SgMaCornoI = \relative c'' {
+   c2. \pp ~
+   c4. ~ c4 d8
+   c2. \< ~
+-  c4. <<{bes}{s8 \fz -\tweak #'minimum-length #6 \> s s16 s \!}>>
++  c4. <<{bes}{s8 \fz \> s s16 s \!}>>
+   r8 c-. \pp c-. c4.
+   r4 r8 r c-. c-.
+   R1 * 6/8
+@@ -140,7 +140,7 @@ SgMaCornoI = \relative c'' {
+   \partcombineAutomatic
+   <<{c2.}{s4 \p \< s s8 s8 \!}>>
+   <<{\partcombineApartOnce bes2.}{s4%{\f \> s s8 s8 \!%}}>>
+-  <<{\partcombineApartOnce a4. \partcombineChords f ~}{s32 s32 \p -\tweak #'minimum-length #5 \> s4 s16 s4. \pp}>>
++  <<{\partcombineApartOnce a4. \partcombineChords f ~}{s32 s32 \p \> s4 s16 s4. \pp}>>
+   % pour la directrice
+   f2. ~
+   f
+@@ -363,7 +363,7 @@ SgMaCornoI = \relative c'' {
+   e'4.-> ~ e4 c16-. ( d-. )
+   e8 ( d \> e c d f ) \!
+   e ( d e ) c4 d16-. ( b-. )
+-  e4. ~ e4 d16-. ( -\tweak #'minimum-length #6 \dim b-. )
++  e4. ~ e4 d16-. ( \dim b-. )
+   e4. \pp ~ e4 d16-. \> ( b-. )
+ 
+   \TempoIPocoRit    % Mesure 309
+@@ -413,11 +413,11 @@ SgMaCornoII = \relative c' {
+   r8 c4-> r8 d4->
+   e8 r r r4 r8
+   \repeat unfold 4 R1 * 6/8
+-  r8 d \f d -\tweak #'minimum-length #4 ~ d d4
++  r8 d \f d ~ d d4
+   a8 r r r4 r8
+   R1 * 6/8
+   r4 r8 fis4. \f
+-  <<{g}{s8 s s -\tweak #'minimum-length #5 \<}>> c4. \fz \> ~
++  <<{g}{s8 s s \<}>> c4. \fz \> ~
+   c8 \! r r r4 r8
+ 
+   \mark \default    % Mark B - mesure 42
+@@ -460,7 +460,7 @@ SgMaCornoII = \relative c' {
+   c,2. \pp ~
+   c4. ~ c4 f8
+   c2. \< ~
+-  c4. <<{d}{s8 \fz -\tweak #'minimum-length #6 \> s s16 s \!}>>
++  c4. <<{d}{s8 \fz \> s s16 s \!}>>
+   r8 c-. \pp c-. c4.
+   r4 r8 r c-. c-.
+   R1 * 6/8
+@@ -474,7 +474,7 @@ SgMaCornoII = \relative c' {
+   bes'8 \ff r bes r4 r8
+   <<{c,2.}{s4 \p \< s s8 s8 \!}>>
+   <<{bes'2.}{s4 \f \> s s8 s8 \!}>>
+-  <<{a4. f, ~}{s32 s32 \p -\tweak #'minimum-length #5 \> s4 s16 s4. \pp}>>	% pour la directrice
++  <<{a4. f, ~}{s32 s32 \p \> s4 s16 s4. \pp}>>	% pour la directrice
+   %	a4. \p \> f \pp ~				% pour les parties
+   f2. ~
+   f
+@@ -665,7 +665,7 @@ SgMaCornoII = \relative c' {
+   c4.-> ~ c4 a16-. ( b-. )
+   c8 ( b \> c a b d ) \!
+   c ( b c ) a4 b16-. ( e,-. )
+-  c'4. ~ c4 b16-. ( -\tweak #'minimum-length #6 \dim e,-. )
++  c'4. ~ c4 b16-. ( \dim e,-. )
+   c'4. \pp ~ c4 b16-. \> ( e,-. )
+ 
+   \TempoIPocoRit    % Mesure 309
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_III_IV.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_III_IV.ly
+index 5f90d36..5d8f839 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_III_IV.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_III_IV.ly
+@@ -134,12 +134,12 @@ SgMaCornoIII = \relative c {
+   \oneMMRNumberOn
+ 
+   \override DynamicLineSpanner #'staff-padding = #2
+-  <<{g2.}{s4 \f -\tweak #'minimum-length #6 \> s4 s8 s16 s16 \!}>>
++  <<{g2.}{s4 \f \> s4 s8 s16 s16 \!}>>
+   c4. \< aes-> \!
+   r8 r aes \f ~ aes4. ~
+   <<{aes2.}{s4 \> s4 s8 s16 s16 \!}>>
+   <<
+-    {aes2. -\tweak #'minimum-length #11 ~}{
++    {aes2. ~}{
+       \rightDynamic s8 \p s8 \bracketedHairpin s -\tweak #'X-offset #-1.8 \> s
+       s s16 s16
+     }
+@@ -149,7 +149,6 @@ SgMaCornoIII = \relative c {
+ 
+   \mark \default    % Mark F - mesure 113
+ 
+-  \once \override Voice.MultiMeasureRest #'minimum-length = #20
+   <<{R1 * 6/8 * 10}{s1 * 0 ^\markup {"[Muta in B basso]"}}>>
+ 
+   \transposition bes,
+@@ -245,9 +244,9 @@ SgMaCornoIII = \relative c {
+   ces
+   des8 r r r4 r8
+   R1 * 6/8 * 7
+-  r4 r8 <<{d4. ~}{\rightDynamic s4 \fz -\tweak #'minimum-length #6 \> s8 \!}>>
++  r4 r8 <<{d4. ~}{\rightDynamic s4 \fz \> s8 \!}>>
+   d2. \dim ~
+-  <<{d2. ~}{s4 \p -\tweak #'minimum-length #6 \> s s8 s16 s \!}>>
++  <<{d2. ~}{s4 \p \> s s8 s16 s \!}>>
+   d2. \pp (
+ 
+   \bar "||"
+@@ -256,9 +255,9 @@ SgMaCornoIII = \relative c {
+ 
+   c8 ) r r r4 r8
+   R1 * 6/8 * 13
+-  <<{g'2.}{s4 \p -\tweak #'minimum-length #4 \< s s8 s8 \!}>>
+-  <<{f2.}{s4 \fz -\tweak #'minimum-length #6 \> s s8 s16 s \!}>>
+-  e4. \p c4. -\tweak #'minimum-length #6 \dim ~
++  <<{g'2.}{s4 \p \< s s8 s8 \!}>>
++  <<{f2.}{s4 \fz \> s s8 s16 s \!}>>
++  e4. \p c4. \dim ~
+   <<{c2.}{s4 \> s s8 s16 s \!}>>
+   c2. \pp ~
+   c8 r r r4 r8
+@@ -271,7 +270,7 @@ SgMaCornoIII = \relative c {
+   b2. \f
+   e,4.-> \< a8-> b-| c-| \!
+   c2.-^ ~
+-  <<{c}{s4 s8 s8 -\tweak #'minimum-length #6 \dim}>>
++  <<{c}{s4 s8 s8 \dim}>>
+   <<{c2. ~}{s4 \p \> s s8 s16 s \!}>>
+   c2. \pp
+   \dynamicLineSpannerStandard
+@@ -292,7 +291,7 @@ SgMaCornoIII = \relative c {
+     <<{g ~}{s4 s8 s8 \cresc}>>
+     g2. ~
+     g2. \mf ~
+-    <<{g2.}{s4 -\tweak #'minimum-length #7 \< s s8 s8 \!}>>
++    <<{g2.}{s4 \< s s8 s8 \!}>>
+   }
+ 
+   R1 * 6/8 * 3
+@@ -505,7 +504,7 @@ SgMaCornoIV = \relative c, {
+   }
+   \oneMMRNumberOn
+ 
+-  <<{g'2.}{s4 \f -\tweak #'minimum-length #5 \> s s8 s16 s16 \!}>>
++  <<{g'2.}{s4 \f \> s s8 s16 s16 \!}>>
+   c4. \< f,-> \!
+   r8 r aes, \f ~ aes4. ~
+   <<{aes2.}{s4 \> s s8 s16 s16 \!}>>
+@@ -607,7 +606,7 @@ SgMaCornoIV = \relative c, {
+   aes
+   bes8 r r r4 r8
+   R1 * 6/8 * 7
+-  r4 r8 <<{d,4. ~}{\rightDynamic s4 \fz -\tweak #'minimum-length #6 \> s8 \!}>>
++  r4 r8 <<{d,4. ~}{\rightDynamic s4 \fz \> s8 \!}>>
+   d2. \dim ~
+   <<{d4. ( g, )}{s4 \p \> s s8 s16 s \!}>>
+   g2. ~ \pp
+@@ -620,15 +619,15 @@ SgMaCornoIV = \relative c, {
+   R1 * 6/8 * 2
+   r4 r8 d'4. \fz \> ~
+   <<{d2. ~}{s4 s4 s8 s16 s \!}>>
+-  <<{d2. ~}{s4 \p -\tweak #'minimum-length #5 \> s4 s8 s \!}>>
++  <<{d2. ~}{s4 \p \> s4 s8 s \!}>>
+   d2. \pp ~
+   <<{d2. ~}{s4 \< s s8 s16 s \!}>>
+   <<{d2. ~}{s4 \< s s8 s16 s \!}>>
+   d8 r r r4 r8
+   R1 * 6/8 * 4
+-  <<{g2.}{s4 \p -\tweak #'minimum-length #5 \< s s8 s8 \!}>>
+-  <<{f'2.}{s4 \fz -\tweak #'minimum-length #6 \> s s8 s16 s \!}>>
+-  e4. \p c,4. -\tweak #'minimum-length #6 \dim ~
++  <<{g2.}{s4 \p \< s s8 s8 \!}>>
++  <<{f'2.}{s4 \fz \> s s8 s16 s \!}>>
++  e4. \p c,4. \dim ~
+   <<{c2.}{s4 \> s s8 s16 s \!}>>
+   c2. \pp ~
+   c8 r r r4 r8
+@@ -640,8 +639,8 @@ SgMaCornoIV = \relative c, {
+   b'2. \f
+   e,4.-> \< a8-> b-| c-| \!
+   c,2.-^ ~
+-  <<{c}{s4 s8 s8 -\tweak #'minimum-length #6 \dim}>>
+-  <<{c2.}{s4 \p -\tweak #'minimum-length #6 \> s s8 s16 s \!}>>
++  <<{c}{s4 s8 s8 \dim}>>
++  <<{c2.}{s4 \p \> s s8 s16 s \!}>>
+   R1 * 6/8 * 5
+ 
+   \bar "||"    % mesure 248
+@@ -650,7 +649,7 @@ SgMaCornoIV = \relative c, {
+   <<{g ~}{s4 s8 s8 ^\cresc}>>
+   g2. ~
+   g2. ^\mf ~
+-  <<{g2.}{s4 -\tweak #'minimum-length #5 ^\< s s8 s8 \!}>>
++  <<{g2.}{s4 ^\< s s8 s8 \!}>>
+   R1 * 6/8 * 3
+   c4.-> \ff f->
+   c'-> ~ c8 r r
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_I_II.ly
+index 1d003b2..4462c9e 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_I_II.ly
+@@ -65,7 +65,7 @@ SgMaCornoI = \relative c'' {
+   c8 r r r4 r8
+   R1 * 6/8
+   r4 r8 c4. \f
+-  <<{bes}{s8 s8 -\tweak #'minimum-length #4 \<}>> ees4. \fz \> ~
++  <<{bes}{s8 s8 \<}>> ees4. \fz \> ~
+   ees8 \! r r r4 r8
+ 
+   \mark \default    % Mark B - mesure 42
+@@ -117,7 +117,7 @@ SgMaCornoI = \relative c'' {
+   c2. \pp ~
+   c4. ~ c4 d8
+   c2. \< ~
+-  c4. <<{bes}{s8 \fz -\tweak #'minimum-length #6 \> s s16 s \!}>>
++  c4. <<{bes}{s8 \fz \> s s16 s \!}>>
+   r8 c-. \pp c-. c4.
+   r4 r8 r c-. c-.
+   R1 * 6/8
+@@ -135,21 +135,21 @@ SgMaCornoI = \relative c'' {
+ 
+   % Appel par le cor IV : on combine dans la citation les cors I et II
+   \tag #'quoteCornoIV {
+-    <<{<c c,>2.}{s4 \p -\tweak #'minimum-length #6 \< s s8 s8 \!}>>
++    <<{<c c,>2.}{s4 \p \< s s8 s8 \!}>>
+   }
+   \elseTag #'quoteCornoIV {
+-    <<{c2.}{s4 \p -\tweak #'minimum-length #6 \< s s8 s8 \!}>>
++    <<{c2.}{s4 \p \< s s8 s8 \!}>>
+   }
+-  <<{bes2.}{s4 \f -\tweak #'minimum-length #6 \> s s8 s8 \!}>>
++  <<{bes2.}{s4 \f \> s s8 s8 \!}>>
+ 
+   % Appel par le cor III et IV : on combine dans la citation les cors I et II
+   \tag #'quoteCornoIII \tag #'quoteCornoIV {
+-    <<{a4. <f f,> ~}{s32 s32 \p -\tweak #'minimum-length #6 \> s4 s16 s4. \pp}>>
++    <<{a4. <f f,> ~}{s32 s32 \p \> s4 s16 s4. \pp}>>
+     <f f,>2. ~
+     <f f,>
+   }
+   \elseTag #'quoteCornoIII \elseTag #'quoteCornoIV {
+-    <<{a4. f ~}{s32 s32 \p -\tweak #'minimum-length #6 \> s4 s16 s4. \pp}>>
++    <<{a4. f ~}{s32 s32 \p \> s4 s16 s4. \pp}>>
+     f2. ~
+     f
+   }
+@@ -270,11 +270,11 @@ SgMaCornoI = \relative c'' {
+   <<{des ~}{s4 s4 s8 s16 s \!}>>
+   des8 \pp r r r4 r8
+   R1 * 6/8 * 2
+-  <<{d!2. ( ~}{s4 \fz -\tweak #'minimum-length #6 \> s4 s8 s16 s \!}>>
++  <<{d!2. ( ~}{s4 \fz \> s4 s8 s16 s \!}>>
+   d4. \< dis ) \!
+   e4. \f ~ e4 \> d?8 \!
+   d2. \dim ~
+-  <<{d}{s4 \p -\tweak #'minimum-length #4 \> s4 s8 s16 s \!}>>
++  <<{d}{s4 \p \> s4 s8 s16 s \!}>>
+   d4 \pp ( b8 d4 b8 )
+ 
+   \bar "||"
+@@ -285,10 +285,10 @@ SgMaCornoI = \relative c'' {
+   R1 * 6/8 * 2
+   r4 r8 a4. \f ~
+   <<{a2.}{s4 \> s4 s8 s16 s \!}>>
+-  <<{gis2.}{s4 \p -\tweak #'minimum-length #5 \> s4 s8 s \!}>>
++  <<{gis2.}{s4 \p \> s4 s8 s \!}>>
+   a2. \pp
+   gis
+-  <<{gis2. ~}{s4 -\tweak #'minimum-length #3 \< s4 s8 s16 s \!}>>
++  <<{gis2. ~}{s4 \< s4 s8 s16 s \!}>>
+   gis8 r r r4 r8
+   R1 * 6/8 * 3
+   d'8 \ff r r r4 r8
+@@ -345,7 +345,7 @@ SgMaCornoI = \relative c'' {
+   r16 e \ff ( d c b c ) a4 b8 ~
+   b cis-> d-> dis-> e-> f-> ~
+   f e d! c f e
+-  <<{e4.:8 e:}{s8 s s s -\tweak #'minimum-length #4 \> s s \!}>>
++  <<{e4.:8 e:}{s8 s s s \> s s \!}>>
+   e b-. [c-.] b-. \dim c-. b-.\!
+   c r r r4 r8
+   R1 * 6/8
+@@ -356,7 +356,6 @@ SgMaCornoI = \relative c'' {
+   \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoITempoPrimo
+ 
+-  \once \override MultiMeasureRest #'minimum-length = #14
+   R1 * 6/8 * 14
+ 
+   \mark \default    % Mark Q - mesure 301
+@@ -373,7 +372,7 @@ SgMaCornoI = \relative c'' {
+   e'4.-> ~ e4 c16-. ( d-. )
+   e8 ( d \> e c d f ) \!
+   e ( d e ) c4 d16-. ( b-. )
+-  e4. ~ e4 d16-. -\tweak #'minimum-length #6 \dim ( b-. )
++  e4. ~ e4 d16-. \dim ( b-. )
+   e4. \pp ~ e4 d16-. \> ( b-. )
+   \dynamicLineSpannerStandard
+ 
+@@ -418,7 +417,7 @@ SgMaCornoII = \relative c' {
+   r8 f4-> \f ~ f8 ( e d )
+   \override DynamicLineSpanner #'staff-padding = #3.2
+   cis4. \< ( d4 dis8 ) \bindDynamics ~
+-  dis4 -\tweak #'minimum-length #5.5 \dim e8 \> ~ e \! r r
++  dis4 \dim e8 \> ~ e \! r r
+   R1 * 6/8 * 5
+   \dynamicLineSpannerStandard
+ 
+@@ -436,7 +435,7 @@ SgMaCornoII = \relative c' {
+   a8 r r r4 r8
+   R1 * 6/8
+   r4 r8 fis4. \f
+-  <<{g}{s8 s8 -\tweak #'minimum-length #5 \<}>> c4. \fz \> ~
++  <<{g}{s8 s8 \<}>> c4. \fz \> ~
+   c8 \! r r r4 r8
+ 
+   \mark \default    % Mark B - mesure 42
+@@ -481,7 +480,7 @@ SgMaCornoII = \relative c' {
+   c,2. \pp ~
+   c4. ~ c4 f8
+   c2. \< ~
+-  c4. <<{d}{s8 \fz -\tweak #'minimum-length #5 \> s s16 s \!}>>
++  c4. <<{d}{s8 \fz \> s s16 s \!}>>
+   r8 c-. \pp c-. c4.
+   r4 r8 r c-. c-.
+   R1 * 6/8
+@@ -497,15 +496,15 @@ SgMaCornoII = \relative c' {
+ 
+   bes'8 \ff [r bes] r4 r8
+   \override DynamicLineSpanner #'staff-padding = #2
+-  <<{c,2.}{s4 ^\p -\tweak #'minimum-length #5 ^\< s s8 s8 \!}>>
+-  <<{bes'2.}{s4 ^\f -\tweak #'minimum-length #5 ^\> s s8 s8 \!}>>
++  <<{c,2.}{s4 ^\p ^\< s s8 s8 \!}>>
++  <<{bes'2.}{s4 ^\f ^\> s s8 s8 \!}>>
+   %	<<{a4. f, ~}{s32 s32 \p \> s4 s16 s4. \pp}>>    % pour la directrice
+-  a4. ^\p -\tweak #'minimum-length #6 ^\> f, ^\pp ~        % pour les parties
++  a4. ^\p ^\> f, ^\pp ~        % pour les parties
+   f2. ~
+   f
+   R1 * 6/8 * 4
+-  <<{c'2.}{s4 \bracketedPP -\tweak #'minimum-length #10 \< s4 s8 s16 s \bindDynamics}>>
+-  <<{g'2. ~}{s4 \f -\tweak #'minimum-length #5 \> s4 s8 s16 s \!}>>
++  <<{c'2.}{s4 \bracketedPP \< s4 s8 s16 s \bindDynamics}>>
++  <<{g'2. ~}{s4 \f \> s4 s8 s16 s \!}>>
+   g8 ( \< fis8 c' )) b4.\!
+   \dynamicLineSpannerStandard
+   R1 * 6/8 * 4
+@@ -562,7 +561,7 @@ SgMaCornoII = \relative c' {
+ 
+   b8 r r r4 r8
+   R1 * 6/8 * 3
+-  <<{c,2.-> ~}{s4 \fp -\tweak #'minimum-length #7 \> s s8 s16 s \!}>>
++  <<{c,2.-> ~}{s4 \fp \> s s8 s16 s \!}>>
+   c8 r r r4 r8
+   R1 * 6/8 * 7
+   <<{ees4.:16 ees:}{s4. \p \< s4 s16 s \!}>>
+@@ -600,7 +599,7 @@ SgMaCornoII = \relative c' {
+   f8 r16 bes \f g8 des'4. \fp \> ~
+   des8 \! r r r4 r8
+   R1 * 6/8 * 4
+-  <<{d,2.}{s4 \fz -\tweak #'minimum-length #7 \> s4 s8 s16 s \!}>>
++  <<{d,2.}{s4 \fz \> s4 s8 s16 s \!}>>
+   <<{a'2.}{s4. \< s4. \!}>>
+   gis4. \f ~ gis4 \> r8 \!
+   R1 * 6/8 * 3
+@@ -612,7 +611,7 @@ SgMaCornoII = \relative c' {
+   R1 * 6/8 * 3
+   r4 r8 fis4. \f ~
+   <<{fis2.}{s4 \> s4 s8 s16 s \!}>>
+-  <<{e2.}{s4 \p -\tweak #'minimum-length #6 \> s4 s8 s \!}>>
++  <<{e2.}{s4 \p \> s4 s8 s \!}>>
+   fis2. \pp
+   e
+   <<{eis2. ~}{s4 \< s4 s8 s16 s \!}>>
+@@ -630,7 +629,7 @@ SgMaCornoII = \relative c' {
+ 
+   \mark \default    % Mark M - mesure 237
+ 
+-  <<{e2.}{\rightDynamic s4 \bracketedPP -\tweak #'minimum-length #9 \< s4 s8 s \!}>>
++  <<{e2.}{\rightDynamic s4 \bracketedPP \< s4 s8 s \!}>>
+   b'2.-^ \f ~
+   b8 ( ais cis ~ cis b a! )
+   R1 * 6/8 * 8
+@@ -697,7 +696,7 @@ SgMaCornoII = \relative c' {
+   \cueDuring #"scoreSgMaCornoIV" #DOWN {R1 * 6/8 * 2}
+   \oneMMRNumberOn
+ 
+-  <<{e4. a}{s4 \pp -\tweak #'minimum-length #7 \< s s8 s16 s \!}>>
++  <<{e4. a}{s4 \pp \< s s8 s16 s \!}>>
+   c4.-> ~ c4 a16-. ( b-. )
+   c8 ( b \> c a b d ) \!
+   c ( b c ) a4 b16-. ( e,-. )
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Fagotto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Fagotto_G_I_II.ly
+index 72a51e4..5f8422d 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Fagotto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Fagotto_G_I_II.ly
+@@ -135,7 +135,7 @@ SgMaFagottoI = \relative c {
+   \revert Flag #'transparent
+   \stemNeutral
+   ees'4 ( \< d8 ) ees4 ( d8 )
+-  ees4. <<{c}{s4 \fz -\tweak #'minimum-length #9 \> s16 s \!}>>
++  ees4. <<{c}{s4 \fz \> s16 s \!}>>
+   a2. \pp
+   bes4. ( a )
+   <<{ees'2.}{s4 \< s16 \! s16 s8 \> s8 s16 s \!}>>
+@@ -537,7 +537,7 @@ SgMaFagottoII = \relative c, {
+   bes'4 \p ( a8 ) a4 ( bes8 )
+   f4 ( d8 ) c4 ( ees8 )
+   ees4 ( \< d8 ) ees4 ( d8 )
+-  ees4. <<{c}{s4 \fz -\tweak #'minimum-length #9 \> s16 s \!}>>
++  ees4. <<{c}{s4 \fz \> s16 s \!}>>
+   ees2. \pp
+   g4. ( ees )
+   <<{g2.}{s4 \< s16 \! s16 s8 \> s8 s16 s \!}>>
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Fagotto_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Fagotto_I_II.ly
+index cc3b5f1..ded96c1 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Fagotto_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Fagotto_I_II.ly
+@@ -118,13 +118,13 @@ SgMaFagottoI = \relative c {
+   f2. ) \!
+   <<{g4. ( f )}{s4. \bracketedPP s4 \< s16 s \!}>>
+   g2. \fz
+-  f4. ( -\tweak #'minimum-length #4 \> g ) \p
++  f4. ( \> g ) \p
+   f2. \pp ~
+   f8 r r r4 r8
+   d'4 \p ( c8 ees4 d8 )
+   c4 ( bes8 a4 g8 )
+   ees'4 ( \< d8 ) ees4 ( d8 )
+-  ees4. <<{c}{s4 \fz -\tweak #'minimum-length #6 \> s16 s \!}>>
++  ees4. <<{c}{s4 \fz \> s16 s \!}>>
+   a2. \pp
+   bes4. ( a )
+   <<{ees'2.}{s4 \< s16 \! s16 s8 \> s8 s16 s \!}>>
+@@ -147,7 +147,7 @@ SgMaFagottoI = \relative c {
+   r4 r8 ees4 \p \> ees16 ( e ) \!
+   e!2. \pp ~
+   e
+-  <<{ees}{\rightDynamic s4. \bracketedPP -\tweak #'minimum-length #10 \< s4 s8 \!}>>
++  <<{ees}{\rightDynamic s4. \bracketedPP \< s4 s8 \!}>>
+   a,4. \f \> ( d, ) \!
+   g \< ( c, \! )
+   f \f ( ges )
+@@ -277,7 +277,7 @@ SgMaFagottoI = \relative c {
+   <<{a2. ~}{s4 s s \<}>>
+   <<{a4. b ~}{s4 s8 \! s4 \fz}>>
+   <<{b2.}{s4 \> s s8 s16 s \!}>>
+-  <<{a2.}{s4 \p -\tweak #'minimum-length #6 \> s s8 s16 s \!}>>
++  <<{a2.}{s4 \p \> s s8 s16 s \!}>>
+   b2. \pp
+   <<{a2.}{s4 \< s s8 s16 s \!}>>
+   <<{ais2. ~}{s4 \< s s8 s16 s \!}>>
+@@ -299,11 +299,11 @@ SgMaFagottoI = \relative c {
+ 
+   \mark \default    % Mark M - mesure 237
+ 
+-  <<{g2.}{\rightDynamic s4 \bracketedP -\tweak #'minimum-length #4 \< s s8 s \!}>>
++  <<{g2.}{\rightDynamic s4 \bracketedP \< s s8 s \!}>>
+   cis,4. \f ( fis, )
+   b ( e, )
+   a ( bes )
+-  a ( bes ) -\tweak #'minimum-length #6 \dim
++  a ( bes ) \dim
+   a \p ( bes )
+   a \pp ( bes )
+   R1 * 6/8 * 3
+@@ -490,16 +490,16 @@ SgMaFagottoII = \relative c, {
+   r ees ( d ) r ees \< ( d )
+   r ees \! ( d ) \rightDynamic c4.-> \fp \> ~
+   c2. \!
+-  <<{c2.}{s4 \bracketedPP -\tweak #'minimum-length #9 \< s s \!}>>
++  <<{c2.}{s4 \bracketedPP \< s s \!}>>
+   c2. \fz
+-  <<{c2.}{s4. -\tweak #'minimum-length #4 \> s \p}>>
++  <<{c2.}{s4. \> s \p}>>
+   f,2. \pp ~
+   \dynamicLineSpannerStandard
+   f8 r r r4 r8
+   bes'4 \p ( a8 ) a4 ( bes8 )
+   f4 ( d8 ) c4 ( ees8 )
+   ees4 ( \< d8 ) ees4 ( d8 )
+-  ees4. <<{c}{s4 \fz -\tweak #'minimum-length #7 \> s16 s \!}>>
++  ees4. <<{c}{s4 \fz \> s16 s \!}>>
+   ees2. \pp
+   g4. ( ees )
+   <<{g2.}{s4 \< s16 \! s16 s8 \> s8 s16 s \!}>>
+@@ -515,7 +515,7 @@ SgMaFagottoII = \relative c, {
+   ges \ff r r r ees r
+   R1 * 6/8 * 9
+   \override DynamicLineSpanner #'staff-padding = #3.5
+-  <<{ees2.}{\rightDynamic s4. \bracketedPP -\tweak #'minimum-length #11 \< s4 s8 \!}>>
++  <<{ees2.}{\rightDynamic s4. \bracketedPP \< s4 s8 \!}>>
+   a,4. \f \> ( d, ) \!
+   g \< ( c, \! )
+   d' \f ( ees )
+@@ -658,7 +658,7 @@ SgMaFagottoII = \relative c, {
+ 
+   \mark \default    % Mark M - mesure 237
+ 
+-  <<{g!2.}{\rightDynamic s4 \bracketedP -\tweak #'minimum-length #9 \< s s8 s \!}>>
++  <<{g!2.}{\rightDynamic s4 \bracketedP \< s s8 s \!}>>
+   cis,4. \f ( fis, )
+   b ( e, )
+   fis' ( g )
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Flauto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Flauto_G_I_II.ly
+index 228d5d8..8f4b8c9 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Flauto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Flauto_G_I_II.ly
+@@ -528,7 +528,7 @@ SgMaFlautoII = \relative c'' {
+   bes4 \p ( a8 ) a4 ( bes8 )
+   a4 ( f8 )  f4 ( ees8 )
+   c4 ( \< bes8 c4 bes8 \! )
+-  <<{c4.( bes}{s4. \< s8 \fp -\tweak #'minimum-length #9 \> s s16 s \!}>>
++  <<{c4.( bes}{s4. \< s8 \fp \> s s16 s \!}>>
+   a8 ) r r r4 r8
+   \override MultiMeasureRest #'staff-position = #-2
+   \repeat unfold 5 R1 * 6/8
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Flauto_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Flauto_I_II.ly
+index a674335..d4896e5 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Flauto_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Flauto_I_II.ly
+@@ -123,7 +123,7 @@ SgMaFlautoI = \relative c'' {
+   d4 \p ( c8 ees4 d8 )
+   c4 ( bes8 a4 g8 )
+   f4 ( \< g8 f4 g8 \! )
+-  <<{f8. ( g16 f g ees4. )  ~}{s4. \< s16 \bindDynamics s16 -\tweak #'minimum-length #7 \> s8 s16 s \!}>>
++  <<{f8. ( g16 f g ees4. )  ~}{s4. \< s16 \bindDynamics s16 \> s8 s16 s \!}>>
+   ees8. \! \rightDynamic f16 \pp ( d f ees!8 c' a )
+   ees8. ( f16 d f ees4. ) ~
+   \override DynamicLineSpanner #'staff-padding = #1.4
+@@ -335,7 +335,6 @@ SgMaFlautoI = \relative c'' {
+   \noBreak
+   \TempoIPaPAcc
+ 
+-  \once \override MultiMeasureRest #'minimum-length = #16
+   R1 * 6/8
+   \noBreak
+   r4 r8 r4 d16-. \ff e-.
+@@ -355,7 +354,7 @@ SgMaFlautoI = \relative c'' {
+   d4.-> \ff ( f4-> ) e!8 ~
+   e ees-. d-. d-. d-. d-.
+   ees ( d cis ) d ( bes a )
+-  <<{a2. ~}{s8 s s s -\tweak #'minimum-length #7 \> s s \!}>>
++  <<{a2. ~}{s8 s s s \> s s \!}>>
+   a8 r r r4 r8
+   R1 * 6/8 * 2
+ 
+@@ -474,7 +473,7 @@ SgMaFlautoII = \relative c'' {
+   bes-> \fz
+   ees8-. r r r4 r8
+   a,,!2. \p ~
+-  <<{a (}{s4 s4 -\tweak #'minimum-length #5 \> s8 s \!}>>
++  <<{a (}{s4 s4 \> s8 s \!}>>
+   bes4 ) \pp r8 r4 r8
+   R1 * 6/8 * 7
+ 
+@@ -489,14 +488,13 @@ SgMaFlautoII = \relative c'' {
+   \noBreak
+   \TempoIinTempo
+ 
+-  \once \override MultiMeasureRest #'minimum-length = #14
+   R1 * 6/8 * 8
+   r8 r f16 ( \p \< g f g a bes a bes \! )
+   a8 r r f''16 ( \mf \> ees c a ees' c ) \!
+   bes4 \p ( a8 ) a4 ( bes8 )
+   a4 ( f8 )  f4 ( ees8 )
+   c4 ( \< bes8 c4 bes8 \! )
+-  <<{c4.( bes}{s4. \< s8 \fp -\tweak #'minimum-length #7 \> s s16 s \!}>>
++  <<{c4.( bes}{s4. \< s8 \fp \> s s16 s \!}>>
+   a8 ) r r r4 r8
+   R1 * 6/8 * 5
+ 
+@@ -683,7 +681,7 @@ SgMaFlautoII = \relative c'' {
+   d4.-> \ff ( f4-> ) e!8 ~
+   e ees-. d-. d-. d-. d-.
+   ees ( d cis ) d ( bes a )
+-  <<{a2. ~}{s8 s s s -\tweak #'minimum-length #6 \> s s \!}>>
++  <<{a2. ~}{s8 s s s \> s s \!}>>
+   a8 r r r4 r8
+   R1 * 6/8 * 2
+ 
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Oboe_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Oboe_G_I_II.ly
+index 808bb57..ddd22ef 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Oboe_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Oboe_G_I_II.ly
+@@ -117,7 +117,7 @@ SgMaOboeI = \relative c' {
+   f4. ( a,4 bes8 )
+   \partcombineChords
+   a4 \bracketedP \< ( d8 a4 d8 ) \!
+-  a4. \< ( <<{bes4.}{s4 \fp -\tweak #'minimum-length #9 \> s16 s \!}>>
++  a4. \< ( <<{bes4.}{s4 \fp \> s16 s \!}>>
+   a8 ) r r r4 r8
+   \repeat unfold 5 R1 * 6/8
+ 
+@@ -463,7 +463,7 @@ SgMaOboeII = \relative c' {
+   \partcombineAutomatic
+   \repeat unfold 10 R1 * 6/8
+   f4 \bracketedP \< ( bes8 f4 bes8 ) \!
+-  f4. \< ( <<{g4.}{s4 \fp -\tweak #'minimum-length #9 \> s16 s \!}>>
++  f4. \< ( <<{g4.}{s4 \fp \> s16 s \!}>>
+   f8 ) r r r4 r8
+   \repeat unfold 5 R1 * 6/8
+ 
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Oboe_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Oboe_I_II.ly
+index b0e4e25..740c1a3 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Oboe_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Oboe_I_II.ly
+@@ -99,7 +99,7 @@ SgMaOboeI = \relative c' {
+   des-> \fz
+   bes'8-. r r r4 r8
+   a,!2. \p ~
+-  <<{a2. (}{s4 s4 -\tweak #'minimum-length #5 \> s8 s \!}>>
++  <<{a2. (}{s4 s4 \> s8 s \!}>>
+   bes4 \pp ) r8 r4 r8
+   R1 * 6/8 * 4
+   r4 r8 f'4. ( \fz ~
+@@ -121,7 +121,7 @@ SgMaOboeI = \relative c' {
+   f4. ( a,4 bes8 )
+   \override DynamicLineSpanner #'staff-padding = #2
+   a4 \bracketedP \< ( d8 a4 d8 ) \!
+-  a4. -\tweak #'minimum-length #5 \< ( <<{bes4.}{s4 \fp -\tweak #'minimum-length #7 \> s16 s \!}>>
++  a4. \< ( <<{bes4.}{s4 \fp \> s16 s \!}>>
+   a8 ) r r r4 r8
+   \dynamicLineSpannerStandard
+   R1 * 6/8 * 5
+@@ -462,7 +462,7 @@ SgMaOboeII = \relative c' {
+   f4. ~ f8 r r
+   R1 * 6/8 * 10
+   f4 \p \< ( bes8 f4 bes8 ) \!
+-  f4. -\tweak #'minimum-length #5 \< ( <<{g4.}{s4 \fp -\tweak #'minimum-length #7 \> s16 s \!}>>
++  f4. \< ( <<{g4.}{s4 \fp \> s16 s \!}>>
+   f8 ) r r r4 r8
+   R1 * 6/8 * 5
+ 
+@@ -602,12 +602,12 @@ SgMaOboeII = \relative c' {
+ 
+   \key d \major
+   \override DynamicLineSpanner #'staff-padding = #2.6
+-  <<{a2. ~ (}{s4 \p -\tweak #'minimum-length #6 \< s s8 s \!}>>
++  <<{a2. ~ (}{s4 \p \< s s8 s \!}>>
+   a4. e4 \> d8 ) \!
+   r cis fis r cis \< fis
+   r cis fis \! d4. \fz ~
+   <<{d2.}{s4 \> s s8 s \!}>>
+-  <<{cis2.}{s4 \p -\tweak #'minimum-length #7 \> s s8 s \!}>>
++  <<{cis2.}{s4 \p \> s s8 s \!}>>
+   d2. \pp
+   <<{cis2.}{s4 \< s s8 s16 s \!}>>
+   <<{cis2. ~}{s4 \< s s8 s16 s \!}>>
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Timpani.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Timpani.ly
+index 2ef151e..b002710 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Timpani.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Timpani.ly
+@@ -119,7 +119,6 @@ SgMaTimpani =
+   \noBreak
+ 
+   \tag #'partScore
+-  \once \override MultiMeasureRest #'minimum-length = #15
+   R1 * 6/8 * 13
+ 
+   \tag #'partScore
+@@ -216,7 +215,6 @@ SgMaTimpani =
+   bes r r bes ^\markup {"[muta in D & A]"} r r
+ 
+   \tag #'partScore
+-  \once \override MultiMeasureRest #'minimum-length = #15
+   R1 * 6/8 * 2
+ 
+   \tag #'partScore
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Tromba_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Tromba_I_II.ly
+index 69686bb..4456507 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Tromba_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Tromba_I_II.ly
+@@ -34,7 +34,6 @@ SgMaTrombaI = \relative c''{
+ 
+   \TempoI
+ 
+-  \once \override Voice.MultiMeasureRest #'minimum-length = #36
+   R1 * 6/8 * 24
+ 
+   \mark \default    % Mark A - mesure 25
+@@ -80,7 +79,6 @@ SgMaTrombaI = \relative c''{
+   \noBreak
+   \TempoIRit
+ 
+-  \once \override Voice.MultiMeasureRest #'minimum-length = #12
+   R1 * 6/8
+ 
+   \mark \default    % Mark D - mesure 73
+@@ -281,7 +279,6 @@ SgMaTrombaI = \relative c''{
+   \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoITempoPrimo
+ 
+-  \once \override Voice.MultiMeasureRest #'minimum-length = #14
+   R1 * 6/8 * 14
+ 
+   \mark \default    % Mark Q - mesure 301
+@@ -316,7 +313,6 @@ SgMaTrombaII = \relative c' {
+ 
+   \TempoI
+ 
+-  \once \override Voice.MultiMeasureRest #'minimum-length = #34
+   R1 * 6/8 * 24
+ 
+   \transposition d'	% Ligne à modifier pour obtenir une transposition vers une autre tonalité (bes)
+@@ -363,7 +359,6 @@ SgMaTrombaII = \relative c' {
+ 
+   \TempoIRit
+ 
+-  \once \override Voice.MultiMeasureRest #'minimum-length = #18
+   R1 * 6/8
+ 
+   \mark \default    % Mark D - mesure 73
+@@ -548,7 +543,6 @@ SgMaTrombaII = \relative c' {
+   \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoITempoPrimo
+ 
+-  \once \override Voice.MultiMeasureRest #'minimum-length = #14
+   R1 * 6/8 * 14
+ 
+   \mark \default    % Mark Q - mesure 301
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Trombone_III.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Trombone_III.ly
+index 6002577..8a2dcac 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Trombone_III.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Trombone_III.ly
+@@ -58,7 +58,6 @@ SgMaTromboneIII =
+   \mark \default    % Mark B - mesure 42
+ 
+   \tag #'partScore
+-  \once \override MultiMeasureRest #'minimum-length = #16
+ 
+   R1 * 6/8 * 12
+ 
+@@ -99,7 +98,6 @@ SgMaTromboneIII =
+   \tag #'partScore
+   \once \override Score.MetronomeMark #'X-offset = #3
+   \tag #'partScore
+-  \once \override MultiMeasureRest #'minimum-length = #16
+   R1 * 6/8 * 20
+ 
+   \mark \default    % Mark E - mesure 93
+@@ -196,7 +194,6 @@ SgMaTromboneIII =
+ 
+   \key d \major
+   \tag #'partScore
+-  \once \override MultiMeasureRest #'minimum-length = #20
+   R1 * 6/8 * 23
+ 
+   \mark \default    % Mark M - mesure 237
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Trombone_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Trombone_I_II.ly
+index 2399c1f..5f50d28 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Trombone_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Trombone_I_II.ly
+@@ -33,7 +33,6 @@ SgMaTromboneI = \relative c' {
+ 
+   \TempoI
+ 
+-  \once \override Voice.MultiMeasureRest #'minimum-length = #35
+   R1 * 6/8 * 24
+ 
+   \mark \default    % Mark A - mesure 25
+@@ -76,7 +75,6 @@ SgMaTromboneI = \relative c' {
+   \noBreak
+   \TempoIinTempo
+ 
+-  \once \override Voice.MultiMeasureRest #'minimum-length = #16
+   R1 * 6/8 * 20
+ 
+   \mark \default    % Mark E - mesure 93
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Viola.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Viola.ly
+index 1150c42..ef44899 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Viola.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Viola.ly
+@@ -47,7 +47,7 @@ SgMaViola =
+ 
+   \tag #'partScore {
+     \override DynamicLineSpanner #'staff-padding = #2.5
+-    <<{<fis a>2.:32 -\tweak #'minimum-length #6 \<}{s4 s s8 s \!}>>
++    <<{<fis a>2.:32 \<}{s4 s s8 s \!}>>
+   }
+   \elseTag #'partScore {
+     <<{<fis a>2.:32 \<}{s4 s s8 s \!}>>
+@@ -73,7 +73,7 @@ SgMaViola =
+   \leftDynamic d16 \< ^\Marcato ees d fis a g fis a d c bes-> _\ff [g]
+ 
+   \tag #'partScore {
+-    d'16-> -\tweak #'minimum-length #3 \< bes \! bes'4-> ~ bes8 a ( g )
++    d'16-> \< bes \! bes'4-> ~ bes8 a ( g )
+   }
+   \elseTag #'partScore {
+     d16-> \< bes \! bes'4-> ~ bes8 a ( g )
+@@ -194,7 +194,7 @@ SgMaViola =
+   ges4. ( f ) \!
+ 
+   \tag #'partScore {
+-    <<{e!2.}{s4 \fz -\tweak #'minimum-length #4 \> s4 s8 s8 \!}>>
++    <<{e!2.}{s4 \fz \> s4 s8 s8 \!}>>
+   }
+   \elseTag #'partScore {
+     <<{e!2.}{s4 \fz \> s4 s8 s8 \!}>>
+@@ -205,7 +205,7 @@ SgMaViola =
+   g ( \< a!bes \! ) ees4. \fz ~
+ 
+   \tag #'partScore {
+-    <<{ees2. ~}{s4. -\tweak #'minimum-length #4 \> s \!}>>
++    <<{ees2. ~}{s4. \> s \!}>>
+   }
+   \elseTag #'partScore {
+     <<{ees2. ~}{s4. \> s \!}>>
+@@ -278,7 +278,7 @@ SgMaViola =
+   f \p ( a a f a f a f a f a f )
+ 
+   \tag #'partScore {
+-    <<{<fis a>4. ~ q8 r a'}{s4 -\tweak #'minimum-length #4 \< s16 s \!}>>
++    <<{<fis a>4. ~ q8 r a'}{s4 \< s16 s \!}>>
+   }
+   \elseTag #'partScore {
+     <<{<fis, a>4. ~ q8 r a'}{s4 \< s16 s \!}>>
+@@ -318,8 +318,8 @@ SgMaViola =
+   c8 \p ( bes a \< ) a ( g! f ) \!
+ 
+   \tag #'partScore {
+-    ges4. \f -\tweak #'minimum-length #4 \> ( ees ) \!
+-    d4. \p ( -\tweak #'minimum-length #5 \> bes' ) \pp
++    ges4. \f \> ( ees ) \!
++    d4. \p ( \> bes' ) \pp
+   }
+   \elseTag #'partScore {
+     ges4. \f \> ( ees ) \!
+@@ -331,7 +331,7 @@ SgMaViola =
+ 
+   \tag #'partScore {
+     \override DynamicLineSpanner #'staff-padding = #2.5
+-    <<{f4. ) g ~}{s4 -\tweak #'minimum-length #4 \< s8 \! s \fz \>}>>
++    <<{f4. ) g ~}{s4 \< s8 \! s \fz \>}>>
+   }
+   \elseTag #'partScore {
+     <<{f4. ) g ~}{s4 \< s8 \! s \fz \>}>>
+@@ -481,9 +481,9 @@ SgMaViola =
+   e4. \pp ~ e16 \< e8 e8 e16 \!
+ 
+   \tag #'partScore {
+-    <<{e2. ~}{s4 \fp -\tweak #'minimum-length #6 \> s4 s8 s16 s \!}>>
+-    e4. ~ e16 \< e8 <<{e8}{s16 s -\tweak #'minimum-length #4.5 \>}>>e16 \!
+-    <<{f2.}{s4 \fp -\tweak #'minimum-length #6 \> s4 s8 s \!}>>
++    <<{e2. ~}{s4 \fp \> s4 s8 s16 s \!}>>
++    e4. ~ e16 \< e8 <<{e8}{s16 s \>}>>e16 \!
++    <<{f2.}{s4 \fp \> s4 s8 s \!}>>
+   }
+   \elseTag #'partScore {
+     <<{e2. ~}{s4 \fp  \> s4 s8 s16 s \!}>>
+@@ -536,7 +536,7 @@ SgMaViola =
+   ees2. \pp ~
+ 
+   \tag #'partScore {
+-    <<{ees2.}{s4 -\tweak #'minimum-length #4 \< s4 s8 s8 \!}>>
++    <<{ees2.}{s4 \< s4 s8 s8 \!}>>
+   }
+   \elseTag #'partScore {
+     <<{ees2.}{s4 \< s4 s8 s8 \!}>>
+@@ -579,8 +579,8 @@ SgMaViola =
+   r8 a16 ( g fis a ) b4. \fz ~
+ 
+   \tag #'partScore {
+-    <<{b2.}{s4 -\tweak #'minimum-length #5 \> s4 s8 s16 s \!}>>
+-    <<{a2. (}{s4 \p -\tweak #'minimum-length #5 \> s4 s8 s8 \!}>>
++    <<{b2.}{s4 \> s4 s8 s16 s \!}>>
++    <<{a2. (}{s4 \p \> s4 s8 s8 \!}>>
+   }
+   \elseTag #'partScore {
+     <<{b2.}{s4 \> s4 s8 s16 s \!}>>
+@@ -589,8 +589,8 @@ SgMaViola =
+   b2. \pp )
+ 
+   \tag #'partScore {
+-    <<{a2.}{s4 -\tweak #'minimum-length #5 \< s s8 s16 s \!}>>
+-    <<{ais2. ~}{s4 -\tweak #'minimum-length #5 \< s s8 s16 s \!}>>
++    <<{a2.}{s4 \< s s8 s16 s \!}>>
++    <<{ais2. ~}{s4 \< s s8 s16 s \!}>>
+   }
+   \elseTag #'partScore {
+     <<{a2.}{s4 \< s s8 s16 s \!}>>
+@@ -629,7 +629,7 @@ SgMaViola =
+   a8 \p ( b! cis \< ) cis ( b a ) \!
+ 
+   \tag #'partScore {
+-    <<{bes4. ( g )}{s4 \f s -\tweak #'minimum-length #5 \> s8 s16 s \!}>>
++    <<{bes4. ( g )}{s4 \f s \> s8 s16 s \!}>>
+   }
+   \elseTag #'partScore {
+     <<{bes4. ( g )}{s4 \f s \> s8 s16 s \!}>>
+@@ -640,8 +640,8 @@ SgMaViola =
+   a4. ( gis )
+ 
+   \tag #'partScore {
+-    a4. -\tweak #'minimum-length #4 \< b \fz ~
+-    <<{b g'4 g16 ( gis )}{s4 s8 -\tweak #'minimum-length #4 \> s s \!}>>
++    a4. \< b \fz ~
++    <<{b g'4 g16 ( gis )}{s4 s8 \> s s \!}>>
+   }
+   \elseTag #'partScore {
+     a,4. \< b \fz ~
+@@ -754,14 +754,12 @@ SgMaViola =
+   \mark \default    % Mark Q - mesure 301
+ 
+   \tag #'partScore
+-  \once \override MultiMeasureRest #'minimum-length = #18
+ 
+   R1 * 6/8 * 8
+ 
+   \TempoIPocoRit    % Mesure 309
+ 
+   \tag #'partScore
+-  \once \override MultiMeasureRest #'minimum-length = #18
+ 
+   R1 * 6/8 * 2
+   a4 \ppp r8 a4 r8
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violino_I.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violino_I.ly
+index 6adae1c..58b0842 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violino_I.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violino_I.ly
+@@ -143,7 +143,7 @@ SgMaViolinoI = \relative c'' {
+   d'4 \pp ( c8 ees4 d8 )
+   c4 ( bes8 a4 g8 )
+   f4 ( \< g8 f4 g8 )
+-  <<{f8. ( g16 f g ) ees4. ~}{s4. s4 \fp -\tweak #'minimum-length #8 \> s16 s \!}>>
++  <<{f8. ( g16 f g ) ees4. ~}{s4. s4 \fp \> s16 s \!}>>
+   ees8. f16 \pp ( d f ees8 c' a )
+   ees8. ( f16 d f ) ees4. ~
+   ees8 \< ees' ( bes \! <<{g ees bes'16 a )}{s16 s \> s8 s16 s \!}>>
+@@ -166,7 +166,7 @@ SgMaViolinoI = \relative c'' {
+   \tag #'partScore
+   \override DynamicLineSpanner #'staff-padding = #2.5
+ 
+-  g8 ) \< f ( bes, \! bes'4. \fz -\tweak #'minimum-length #9 \> ~
++  g8 ) \< f ( bes, \! bes'4. \fz \> ~
+   <<{bes4 ) bes16 ( des des4. )}{s4 \! s8 \> s4 s16 s \!}>>
+   des4. \pp ( ~ des4 des16 c )
+ 
+@@ -362,10 +362,10 @@ SgMaViolinoI = \relative c'' {
+   \elseTag #'quoteTimpani {
+     a'4. \< ( a' ) \!
+     % Le ais doit être allongé pour placer le F espressivo - on place une liaison invisible et longue
+-    \leftDynamic ais2. \Fespressivo -\tweak #'stencil ##f -\tweak #'minimum-length #15 (
++    \leftDynamic ais2. \Fespressivo -\tweak #'stencil ##f (
+     \ottava #1
+     \set Staff.ottavation = #"8"
+-    <<{b4. ) d8 ( cis b )}{s4 -\tweak #'minimum-length #9 \< s16 s \!}>>
++    <<{b4. ) d8 ( cis b )}{s4 \< s16 s \!}>>
+     b8  ( a d, ) fis4 ( e8 )
+     b'8 ( a d, ) fis4 \dim ( e8 ) \!
+     d \ottava #0 r r r4 r8
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violino_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violino_II.ly
+index 1e867ee..0626ee4 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violino_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violino_II.ly
+@@ -232,7 +232,7 @@ SgMaViolinoII =
+     f16 a f a f a)
+   }
+ 
+-  <<{<fis a>4. ~ q8 r c'}{s4 -\tweak #'minimum-length #7 \< s16 s \!}>>
++  <<{<fis a>4. ~ q8 r c'}{s4 \< s16 s \!}>>
+   r8 \dim fis r a \pp r d,16 ( e )
+ 
+   \mark \default    % Mark E - mesure 93
+@@ -268,7 +268,7 @@ SgMaViolinoII =
+   c'4. \f \> ( a \! )
+ 
+   \tag #'partScore {
+-    \rightDynamic f \p -\tweak #'minimum-length #5 \> \leftDynamic bes, \pp ~
++    \rightDynamic f \p \> \leftDynamic bes, \pp ~
+   }
+   \elseTag #'partScore {
+     f' \p \> bes, \pp ~
+@@ -446,7 +446,7 @@ SgMaViolinoII =
+   \override DynamicLineSpanner #'staff-padding = #2.8
+   r4 r8 d,4. \fz~
+   <<{d2.}{s4 \> s4 s8 s16 s \!}>>
+-  <<{cis2. (}{s4 \p -\tweak #'minimum-length #8 \> s4 s8 s \!}>>
++  <<{cis2. (}{s4 \p \> s4 s8 s \!}>>
+   d2. \pp )
+   <<{cis2.}{s4 \< s s8 s16 s \!}>>
+   <<{cis2. \< ~}{s4 \< s s8 s16 s \!}>>
+@@ -463,7 +463,7 @@ SgMaViolinoII =
+   d2. \dim ~
+   d \pp ~
+   d4. \< f \fz ~
+-  <<{f <b d> ~}{s4 s8 -\tweak #'minimum-length #8 \> s s \!}>>
++  <<{f <b d> ~}{s4 s8 \> s s \!}>>
+   q2. \pp
+   \dynamicLineSpannerStandard
+   f'2.
+@@ -482,7 +482,7 @@ SgMaViolinoII =
+     <<
+       {\leftDynamic ais2. \Fespressivo}{
+         \once \override MultiMeasureRest #'stencil = ##f
+-        \once \override MultiMeasureRest #'minimum-length = #15 \oneMMRNumberOff R2. \oneMMRNumberOn
++        \oneMMRNumberOff R2. \oneMMRNumberOn
+       }
+     >>
+   }
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violoncello.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violoncello.ly
+index bb331e9..e47edae 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violoncello.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violoncello.ly
+@@ -41,7 +41,7 @@ SgMaVioloncello =
+   \tag #'partScore {
+     \override DynamicLineSpanner #'staff-padding = #2.5
+     \poly {d4. ~ d4 \<}{bes4. ~ bes4} f'16-. ( d-. ) \!
+-    bes'4 -\tweak #'minimum-length #9 \cresc r8 bes,8. \< f'16-. <<{d8-.}{s16 s \!}>>
++    bes'4 \cresc r8 bes,8. \< f'16-. <<{d8-.}{s16 s \!}>>
+   }
+   \elseTag #'partScore {
+     \poly {d4. ~ d4 \<}{bes4. ~ bes4} f'16-. ( d-. ) \!
+@@ -95,7 +95,7 @@ SgMaVioloncello =
+   f-> b, \ff
+ 
+   \tag #'partScore {
+-    c4. \fz -\tweak #'minimum-length #8 \< ~ c8 \! r r
++    c4. \fz \< ~ c8 \! r r
+   }
+   \elseTag #'partScore {
+     c4. \fz \< ~ c8 \! r r
+@@ -124,7 +124,7 @@ SgMaVioloncello =
+   \clef bass
+ 
+   \tag #'partScore {
+-    <<{r8}{s32 s ^\markup {\italic "con forza"}}>> d,8-. -\tweak #'minimum-length #8 \< f!-. bes4-> \fz <a c>8-> ~
++    <<{r8}{s32 s ^\markup {\italic "con forza"}}>> d,8-. \< f!-. bes4-> \fz <a c>8-> ~
+   }
+   \elseTag #'partScore {
+     <<{r8}{s32 s ^\markup {\italic "con forza"}}>> d,8-. \< f!-. bes4-> \fz <a c>8-> ~
+@@ -135,7 +135,7 @@ SgMaVioloncello =
+   d des-. \< c-. b-. bes-. a-. \!
+ 
+   \tag #'partScore {
+-    d? d,-. \f -\tweak #'minimum-length #8 \< [f-.]bes4-> \! a8-> ~
++    d? d,-. \f \< [f-.]bes4-> \! a8-> ~
+   }
+   \elseTag #'partScore {
+     d? d,-. \f \< [f-.]bes4-> \! a8-> ~
+@@ -149,7 +149,7 @@ SgMaVioloncello =
+   ees4.-> \fz d-> \fz
+ 
+   \tag #'partScore {
+-    c16 \fz -\tweak #'minimum-length #9 \< ( ees g c ees8 ) \rightDynamic ees4. \bracketedFz \> (
++    c16 \fz \< ( ees g c ees8 ) \rightDynamic ees4. \bracketedFz \> (
+   }
+   \elseTag #'partScore {
+     c,16 \fz \< ( ees g c ees8 ) \rightDynamic ees4. \bracketedFz \> (
+@@ -201,13 +201,13 @@ SgMaVioloncello =
+   \override DynamicLineSpanner #'staff-padding = #4.0
+   ges \< ees ) d! ( c ) \!
+   <<{bes ( cis, )}{s4 \fz \> s4 s8 s8 \!}>>
+-  <<{d4. ( ees )}{s4\pp -\tweak #'minimum-length #9 \< s4 s8 s8 \!}>>
++  <<{d4. ( ees )}{s4\pp \< s4 s8 s8 \!}>>
+ 
+   \tag #'quoteContrabasso {
+     e!4. f4.
+   }
+   \elseTag #'quoteContrabasso {
+-    <<{e!4. (}{s8 -\tweak #'minimum-length #9 \< s8 s8 \!}>> f4. ) \fz -\tweak #'minimum-length #8 \> ~
++    <<{e!4. (}{s8 \< s8 s8 \!}>> f4. ) \fz \> ~
+   }
+ 
+   <<{f2. ~}{s4 s \!}>>
+@@ -253,7 +253,7 @@ SgMaVioloncello =
+ 
+   c,16 ( g' c ees g bes ) f8 ( c f, )
+   \tag #'partScore {
+-    <<{c'2. ~}{s8 -\tweak #'minimum-length #6 \< s s16 \! s s16 s -\tweak #'minimum-length #6 \> s s16 s \!}>>
++    <<{c'2. ~}{s8 \< s s16 \! s s16 s \> s s16 s \!}>>
+   }
+   \elseTag #'partScore {
+     <<{c2. ~}{s8 \< s s16 \! s s16 s \> s s16 s \!}>>
+@@ -268,7 +268,7 @@ SgMaVioloncello =
+ 
+   \tag #'partScore {
+     \once \override Voice.TextScript #'X-offset = #-5.4 \rightDynamic <b d> \Pizz \bracketedP
+-    -\tweak #'minimum-length #8 \<
++    \<
+   }
+   \elseTag #'partScore {
+     \once \override Voice.TextScript #'X-offset = #-5.4 \rightDynamic <b d> \Pizz \bracketedP \<
+@@ -276,8 +276,8 @@ SgMaVioloncello =
+ 
+   <g' b> \> <b! d> \! r r
+   \tag #'partScore {
+-    <<{r8 <a, c > <f'! a> <a c> r r}{s8 s -\tweak #'minimum-length #10 \< s16 s \!}>>
+-    <<{r8 <g, bes!> <ees' g> <g bes> r r}{s8 s \mf -\tweak #'minimum-length #9 \< s16 s \!}>>
++    <<{r8 <a, c > <f'! a> <a c> r r}{s8 s \< s16 s \!}>>
++    <<{r8 <g, bes!> <ees' g> <g bes> r r}{s8 s \mf \< s16 s \!}>>
+   }
+   \elseTag #'partScore {
+     <<{r8 <a, c > <f'! a> <a c> r r}{s8 s \< s16 s \!}>>
+@@ -293,7 +293,7 @@ SgMaVioloncello =
+   a4. \f \> ( ges4. ) \!
+ 
+   \tag #'partScore {
+-    f4. \p -\tweak #'minimum-length #8 \> ees \pp
++    f4. \p \> ees \pp
+   }
+   \elseTag #'partScore {
+     f4. \p \> ees \pp
+@@ -517,11 +517,11 @@ SgMaVioloncello =
+   <<{g'4. ( e )}{s4 \p s \< s8 s \!}>>
+   <<{cis4. ( bes )}{s4 \f s \> s8 s16 s \!}>>
+   \tag #'partScore {
+-    a4. ( -\tweak #'minimum-length #8 \dim g \p )
++    a4. ( \dim g \p )
+     \dynamicLineSpannerStandard
+-    fis -\tweak #'minimum-length #9 \dim ( e ) \pp
++    fis \dim ( e ) \pp
+     fis ( e )
+-    fis -\tweak #'minimum-length #9 \< g \fz \> ~
++    fis \< g \fz \> ~
+   }
+   \elseTag #'partScore {
+     a4. ( \dim g \p )
+@@ -574,7 +574,7 @@ SgMaVioloncello =
+ 
+   \tag #'partScore {
+     \override DynamicLineSpanner #'staff-padding = #2
+-    \leftDynamic d,4.-^ \FFconForza -\tweak #'minimum-length #13 \bindDynamics g-^
++    \leftDynamic d,4.-^ \FFconForza \bindDynamics g-^
+   }
+   \elseTag #'partScore {
+     \leftDynamic d4.-^ \FFconForza g-^
+@@ -604,7 +604,6 @@ SgMaVioloncello =
+   \TempoIPaPAcc
+ 
+   \tag #'partScore
+-  \once \override MultiMeasureRest #'minimum-length = #18
+ 
+   R1 * 6/8
+ 
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Clarinetto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Clarinetto_G_I_II.ly
+index 0481dc2..05bc7b5 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Clarinetto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Clarinetto_G_I_II.ly
+@@ -161,7 +161,7 @@ SgMbClarinettoI = \relative c'' {
+   c?8 r r4
+   c,16-^ \ff c-^ r8 r4 g'16-^ g-^ r8 r4
+   <<{a2 -> a'}{s2 s4 \ff \< s8 s16 s \!}>>
+-  <<{b1 (}{s2 \ffz \bindDynamics s4 -\tweak #'minimum-length #8 \> s8 s16 s \!}>>
++  <<{b1 (}{s2 \ffz \bindDynamics s4 \> s8 s16 s \!}>>
+   <<{g1 )}{s4 \p s %{\dim%}}>>
+   b,,1 %{\pp%} ~
+   b ~
+@@ -277,7 +277,7 @@ SgMbClarinettoII = \relative c' {
+   a, \fz ees' \fz a?8 r r4
+   a,16-^ \ff a-^ r8 r4 ees'16-^ ees-^ r8 r4
+   <<{fis2 -> fis'}{s2 s4 \ff \< s8 s16 s \!}>>
+-  <<{g1 (}{s2 \ffz \bindDynamics s4 -\tweak #'minimum-length #8 \> s8 s16 s \!}>>
++  <<{g1 (}{s2 \ffz \bindDynamics s4 \> s8 s16 s \!}>>
+   <<{b,1 )}{\dynamicSpannerOff s4 \p s \dim s \!}>>
+   g,1 \pp ~
+   g ~
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Clarinetto_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Clarinetto_I_II.ly
+index adf0bb2..622a22a 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Clarinetto_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Clarinetto_I_II.ly
+@@ -105,7 +105,7 @@ SgMbClarinettoI = \relative c'' {
+   cis ) ( d!4 \dim e16 fis ) cis8 ( \p a gis b )
+   a4 r r2
+   R1
+-  <<{r4 cis2.}{s4 s \bracketedFz -\tweak #'minimum-length #10 \< s s8 s16 s \!}>>
++  <<{r4 cis2.}{s4 s \bracketedFz \< s s8 s16 s \!}>>
+   e4-> \ff e-> dis-> dis->
+   d!-> d-> b-> f'!-> ~
+   f ees8. \dim bes16 des4 ( ces )
+@@ -158,8 +158,8 @@ SgMbClarinettoI = \relative c'' {
+   \dynamicLineSpannerStandard
+   c?8 r r4
+   c,16-^ \ff c-^ r8 r4 g'16-^ g-^ r8 r4
+-  <<{a2 -> a'}{s2 s4 \ff -\tweak #'minimum-length #5 \< s8 s16 s \!}>>
+-  <<{b1 (}{s2 \ffz -\tweak #'minimum-length #7 \> s8 s16 s \!}>>
++  <<{a2 -> a'}{s2 s4 \ff \< s8 s16 s \!}>>
++  <<{b1 (}{s2 \ffz \> s8 s16 s \!}>>
+   <<{g1 )}{s4 \p s \dim}>>
+   b,,1 \pp ~
+   b ~
+@@ -211,7 +211,7 @@ SgMbClarinettoII = \relative c' {
+   <<{f,2 ( e4 ees}{\rightDynamic s2 \fp \<  s4 \> s8 s16 s \!}>>
+   d8 ) r r4 r2
+   R1 * 2
+-  fis4 -\tweak #'minimum-length #5 \< g \f ( a ) r
++  fis4 \< g \f ( a ) r
+   R1
+   \override DynamicLineSpanner #'staff-padding = #0
+   r4 fis,-- ^\pp ( fis-- ) r
+@@ -232,7 +232,7 @@ SgMbClarinettoII = \relative c' {
+ 
+   \rightDynamic b1 \pp \<
+   \rightDynamic c1 \mf \>
+-  b1 \pp -\tweak #'minimum-length #5 \<
++  b1 \pp \<
+   \rightDynamic c1 \mf \>
+   b1 \pp ~
+   b8 r16 g' ( a g fis g ) r2
+@@ -241,7 +241,7 @@ SgMbClarinettoII = \relative c' {
+   bes4-> \ff d8.-> ( c32 d ) g,4-> c->
+   a4-> bes8. ( c32 d ) g,4-> aes->
+   \override DynamicLineSpanner #'staff-padding = #2
+-  \polyNeutral {\dynamicSpannerOff s4 s8 \rightDynamic s -\tweak #'minimum-length #6 \dim s8 s8 \> s4 \!}
++  \polyNeutral {\dynamicSpannerOff s4 s8 \rightDynamic s \dim s8 s8 \> s4 \!}
+   {ees d ees ees}
+   ees4 \p ees \> ( f4. ees8 \! )
+ 
+@@ -297,7 +297,6 @@ SgMbClarinettoII = \relative c' {
+     {g4-> \fz b-> \fz c,-> \fz gis'-> \fz}
+     {
+       \once \override MultiMeasureRest #'stencil = ##f
+-      \once \override MultiMeasureRest #'minimum-length = #15
+       \oneMMRNumberOff
+       R1
+       \oneMMRNumberOn
+@@ -306,10 +305,10 @@ SgMbClarinettoII = \relative c' {
+   a,4-> \fz ees'-> \fz a8 r r4
+   \dynamicLineSpannerStandard
+   a,16-^ \ff a-^ r8 r4 ees'16-^ ees-^ r8 r4
+-  <<{fis2 -> fis'}{s2 s4 \ff -\tweak #'minimum-length #7 \< s8 s16 s \!}>>
+-  <<{g1 (}{s2 \ffz -\tweak #'minimum-length #8 \> s8 s16 s \!}>>
++  <<{fis2 -> fis'}{s2 s4 \ff \< s8 s16 s \!}>>
++  <<{g1 (}{s2 \ffz \> s8 s16 s \!}>>
+   % on ajoute une liaison invisible pour assurer la place du "dim"
+-  <<{b,1 ) -\tweak #'stencil ##f -\tweak #'minimum-length #10 ( }{s4 \p s \dim s s \!}>>
++  <<{b,1 ) -\tweak #'stencil ##f ( }{s4 \p s \dim s s \!}>>
+   g,1 ) \pp ~
+   g ~
+   g4 r r2
+@@ -321,7 +320,7 @@ SgMbClarinettoII = \relative c' {
+   R1
+   \override DynamicLineSpanner #'staff-padding = #5
+   r2 r4 cis8 ( \p d
+-  ais -\tweak #'minimum-length #7 \cresc [b]) fis ( \< g e' \! d c? \f b )
++  ais \cresc [b]) fis ( \< g e' \! d c? \f b )
+   \time 2/4
+   \override DynamicLineSpanner #'staff-padding = #2.5
+   <<{r8 g' g4}{s8 s \< s s \!}>>
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Contrabasso.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Contrabasso.ly
+index 178e784..778bd2d 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Contrabasso.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Contrabasso.ly
+@@ -33,7 +33,6 @@ SgMbContrabasso =
+   \transposition c
+ 
+   \tag #'partScore
+-  \once \override MultiMeasureRest #'minimum-length = #25
+   \tag #'partScore {
+     R1 * 8
+     r4
+@@ -43,7 +42,7 @@ SgMbContrabasso =
+     \oneMMRNumberOn
+ 
+     \override DynamicLineSpanner #'staff-padding = #2
+-    <<{f2.}{s4 \f -\tweak #'minimum-length #8 \> s4 s8 s16 s16 \!}>>
++    <<{f2.}{s4 \f \> s4 s8 s16 s16 \!}>>
+     \dynamicLineSpannerStandard
+   }
+   \elseTag #'partScore {
+@@ -61,7 +60,7 @@ SgMbContrabasso =
+   <<{a8 r d r d r des r}{s4 s16 \< s4 s16 s32 s \!}>>
+ 
+   \tag #'partScore {
+-    <<{c8 r g4-> \Arco ( e'8. c16 ) c8 r}{s4 s8 \f -\tweak #'minimum-length #8 \< s16 s \! s8. \> s16 \! s8 \p}>>
++    <<{c8 r g4-> \Arco ( e'8. c16 ) c8 r}{s4 s8 \f \< s16 s \! s8. \> s16 \! s8 \p}>>
+   }
+   \elseTag #'partScore {
+     <<{c8 r g4-> \Arco ( e'8. c16 ) c8 r}{s4 s8 \f \< s16 s \! s8. \> s16 \! s8 \p}>>
+@@ -75,7 +74,7 @@ SgMbContrabasso =
+   r4 ees-- \pp \Arco ( ees-- ) r8 e8 \Pizz
+ 
+   \tag #'partScore {
+-    r <<{f8}{s16 s -\tweak #'minimum-length #8 \cresc}>> r8 g \< r a r bes \!
++    r <<{f8}{s16 s \cresc}>> r8 g \< r a r bes \!
+   }
+   \elseTag #'partScore {
+     r <<{f8}{s16 s \cresc}>> r8 g \< r a r bes \!
+@@ -92,9 +91,9 @@ SgMbContrabasso =
+   \mark \default    % Mark B - mesure 32
+ 
+   \tag #'partScore {
+-    <<{f2. f4 ~}{s2.\< s8 \fz -\tweak #'minimum-length #8 \> s16 s16 \!}>>
++    <<{f2. f4 ~}{s2.\< s8 \fz \> s16 s16 \!}>>
+     f8 \p \bindDynamics r f'\Pizz \pp r r4 f8 r
+-    <<{f,2. \Arco f4 ~}{s4 s -\tweak #'minimum-length #10 \< s s8 \fz \dim s16 s \!}>>
++    <<{f,2. \Arco f4 ~}{s4 s \< s s8 \fz \dim s16 s \!}>>
+   }
+   \elseTag #'partScore {
+     <<{f2. f4 ~}{s2.\< s8 \fz \> s16 s16 \!}>>
+@@ -139,7 +138,7 @@ SgMbContrabasso =
+   e ~
+ 
+   \tag #'partScore {
+-    <<{e1}{s4 s s -\tweak #'minimum-length #9 \cresc}>>
++    <<{e1}{s4 s s \cresc}>>
+   }
+   \elseTag #'partScore {
+     <<{e1}{s4 s s \cresc}>>
+@@ -155,11 +154,11 @@ SgMbContrabasso =
+   \pageTurn  % pour améliorer la mise en page
+ 
+   \tag #'partScore {
+-    r8. e16-. ( \p -\tweak #'minimum-length #8 \< [e16-.]) r r e-. ( \f [e-.]) r8. r4
++    r8. e16-. ( \p \< [e16-.]) r r e-. ( \f [e-.]) r8. r4
+     r2 r4 e,4 \fz ~
+-    <<{e1}{s8 s -\tweak #'minimum-length #8 \> s4 s8 s8. s16 \bindDynamics s16 \p \bindDynamics}>>
++    <<{e1}{s8 s \> s4 s8 s8. s16 \bindDynamics s16 \p \bindDynamics}>>
+     f2 \pp ( bes! )
+-    <<{c1}{s4 -\tweak #'minimum-length #8 \> s4 s4 s8 s8 \!}>>
++    <<{c1}{s4 \> s4 s4 s8 s8 \!}>>
+   }
+   \elseTag #'partScore {
+     r8. e16-. ( \p \< [e16-.]) r r e-. ( \f [e-.]) r8. r4
+@@ -180,7 +179,7 @@ SgMbContrabasso =
+ 
+   \tag #'partScore
+   {
+-    r4 des,-- \pp -\tweak #'minimum-length #6 ( ^\markup {\italic "ten."} des-- ) ^\markup {\italic "ten."} r
++    r4 des,-- \pp ( ^\markup {\italic "ten."} des-- ) ^\markup {\italic "ten."} r
+   }
+   \elseTag #'partScore
+   {
+@@ -200,9 +199,9 @@ SgMbContrabasso =
+ 
+   \tag #'partScore
+   {
+-    <<{f,1:32}{s4 \ffz -\tweak #'minimum-length #15 \dim}>>
+-    <<{f1}{s4 \p -\tweak #'minimum-length #15 \dim}>>
+-    <<{f1 ~}{s4 \pp -\tweak #'minimum-length #15 \dim}>>
++    <<{f,1:32}{s4 \ffz \dim}>>
++    <<{f1}{s4 \p \dim}>>
++    <<{f1 ~}{s4 \pp \dim}>>
+   }
+   \elseTag #'partScore
+   {
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_G_III_IV.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_G_III_IV.ly
+index d7be65c..77d3cd0 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_G_III_IV.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_G_III_IV.ly
+@@ -156,7 +156,7 @@ SgMbCornoIV = \relative c {
+   \transposition f
+   \repeat unfold 8 R1
+   \dynamicSpannerOff
+-  r4 fis8 \p ([g dis' -\tweak #'minimum-length #6 \cresc e]) b ( \< [c
++  r4 fis8 \p ([g dis' \cresc e]) b ( \< [c
+   a' g]) \!
+   \ignoreNoteCollision
+   \dynamicSpannerOff
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_G_I_II.ly
+index 0b0ddee..03c55d9 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_G_I_II.ly
+@@ -176,7 +176,7 @@ SgMbCornoII = \relative c {
+   \transposition f
+   \repeat unfold 8 R1
+   \dynamicSpannerOff
+-  r4 fis8 \p ([g dis' -\tweak #'minimum-length #6 \cresc e]) b ( \< [c
++  r4 fis8 \p ([g dis' \cresc e]) b ( \< [c
+   <<{a' g]) \! c2. ~}{s4 s4 \f s8 s \dim}>>
+   \dynamicSpannerOff
+ 
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_III_IV.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_III_IV.ly
+index 77a256a..192390a 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_III_IV.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_III_IV.ly
+@@ -57,7 +57,7 @@ SgMbCornoIII = \relative c'' {
+   R1 * 2
+   \override DynamicLineSpanner #'staff-padding = #3
+   r4 g,16-. \mf \Solo c-. e-. g-. c8-. e ~ e16 \> g e c \!
+-  e \dim c g c g8 \p e16 c <<{g2}{s4 -\tweak #'minimum-length #5 \> s4 \!}>>
++  e \dim c g c g8 \p e16 c <<{g2}{s4 \> s4 \!}>>
+   r2 aes'8 \f r r4
+   c16-> \ff c-> r8 r4 r2
+   \dynamicLineSpannerStandard
+@@ -76,12 +76,10 @@ SgMbCornoIII = \relative c'' {
+     }
+     {
+       \override MultiMeasureRest #'stencil = ##f
+-      \override MultiMeasureRest #'minimum-length = #15
+       \oneMMRNumberOff
+       R1 * 5
+       \oneMMRNumberOn
+       \revert MultiMeasureRest #'stencil
+-      \revert MultiMeasureRest #'minimum-length
+     }
+   >>
+ 
+@@ -195,7 +193,7 @@ SgMbCornoIV = \relative c {
+     a' g]) \!
+   }
+   \elseTag #'quoteCornoIII {
+-    fis,8 -\tweak #'X-offset #-4 \p ([ g dis' -\tweak #'minimum-length #6 \cresc e]) b ( \< [c
++    fis,8 -\tweak #'X-offset #-4 \p ([ g dis' \cresc e]) b ( \< [c
+     a' g]) \!
+   }
+ 
+@@ -217,15 +215,15 @@ SgMbCornoIV = \relative c {
+   \mark \default    % Mark B - mesure 32
+ 
+   \override DynamicLineSpanner #'staff-padding = #2.7
+-  <<{e2. c8. c16}{\rightDynamic s4 \pp -\tweak #'minimum-length #8 \< s s8 s16 s s \mf}>>
++  <<{e2. c8. c16}{\rightDynamic s4 \pp \< s s8 s16 s s \mf}>>
+   \polyNeutral {
+     \dynamicSpannerOff
+-    \once \override DynamicText #'stencil = ##f s4 \f -\tweak #'minimum-length #6 \> s s
+-    -\tweak #'minimum-length #6 \dim s4 \!
++    \once \override DynamicText #'stencil = ##f s4 \f \> s s
++    \dim s4 \!
+   }{c1}
+-  <<{e2. c8. c16}{\rightDynamic s4 \pp -\tweak #'minimum-length #8 \< s s8 s16 s s \mf}>>
+-  <<{c1}  {s4 -\tweak #'minimum-length #7 \> s8 s16 s \!} >>
+-  <<{c1 ~}{\rightDynamic s4 \pp -\tweak #'minimum-length #7 \> s s s8 s \!}>>
++  <<{e2. c8. c16}{\rightDynamic s4 \pp \< s s8 s16 s s \mf}>>
++  <<{c1}  {s4 \> s8 s16 s \!} >>
++  <<{c1 ~}{\rightDynamic s4 \pp \> s s s8 s \!}>>
+   \dynamicLineSpannerStandard
+   c8 r r4 r2
+   R1
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_I_II.ly
+index c9e69ee..38733ba 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_I_II.ly
+@@ -51,8 +51,8 @@ SgMbCornoI = \relative c'' {
+   R1 * 2
+   r4 bes2. \p
+   a4 ( bes b!2 )
+-  <<{c4 c2.}{s4 s -\tweak #'minimum-length #6 \< s s \!}>>
+-  b4 -\tweak #'minimum-length #6 \< c \f d r
++  <<{c4 c2.}{s4 s \< s s \!}>>
++  b4 \< c \f d r
+   R1 * 2
+ 
+   \oneMMRNumberOff
+@@ -119,7 +119,7 @@ SgMbCornoI = \relative c'' {
+   \oneMMRNumberOn
+ 
+   \override DynamicLineSpanner #'staff-padding = #2
+-  <<{b,1}{\rightDynamic s8 \fp \bindDynamics s -\tweak #'minimum-length #4 \> s4 s8. s16 \!}>>
++  <<{b,1}{\rightDynamic s8 \fp \bindDynamics s \> s4 s8. s16 \!}>>
+   c1 \pp ~
+   \bracketedHairpin c2 \> ( ~ c8 b a b \!
+   \dynamicLineSpannerStandard
+@@ -128,7 +128,7 @@ SgMbCornoI = \relative c'' {
+   \rightDynamic cis2 \fz \> ( \leftDynamic d ) \pp ~
+   d8 r r4 r2
+   R1 * 2
+-  r2 r4 d8.. ( \p -\tweak #'minimum-length #6 \> ees32
++  r2 r4 d8.. ( \p \> ees32
+   f8 \pp ) r8 r4 r2
+   R1
+   r4 c2 \pp r4
+@@ -182,7 +182,6 @@ SgMbCornoII = \relative c {
+   \TempoII
+ 
+   \transposition f
+-  \once \override Voice.MultiMeasureRest #'minimum-length = #29
+   R1 * 8
+ 
+   \oneMMRNumberOff
+@@ -199,7 +198,7 @@ SgMbCornoII = \relative c {
+   \elseTag #'quoteFlautoI \elseTag #'quoteFlautoII \elseTag #'quoteOboeI \elseTag #'quoteContrabasso
+   \elseTag #'quoteCornoI \elseTag #'quoteTrombaI \elseTag #'quoteTrombaII \elseTag #'quoteTromboneI
+   \elseTag #'quoteTromboneII \elseTag #'quoteTromboneIII \elseTag #'quoteTimpani {
+-    a g]) \bindDynamics <<{c2. ~}{s4 ^\f s8 s -\tweak #'minimum-length #6 ^\dim}>>
++    a g]) \bindDynamics <<{c2. ~}{s4 ^\f s8 s ^\dim}>>
+   }
+ 
+   \mark \default    % Mark A - mesure 11
+@@ -225,7 +224,7 @@ SgMbCornoII = \relative c {
+   f4 \p <<{f2.}{s4 \> s s8 s \!}>>
+   r2 r4 a8. \mf g16
+   f4 \p <<{f2.}{s4 \> s s \!}>>
+-  <<{c'1 -\tweak #'minimum-length #8 ~}{s4 -\pp \bindDynamics s4 \> s s8 s16 s \!}>>
++  <<{c'1 ~}{s4 -\pp \bindDynamics s4 \> s s8 s16 s \!}>>
+   c8 r r4 r2
+   \override DynamicLineSpanner #'staff-padding = #2
+   r4 g8 \p \< ( c ) g ( c g c ) \!
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Fagotto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Fagotto_G_I_II.ly
+index cf00d80..44f1b80 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Fagotto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Fagotto_G_I_II.ly
+@@ -310,7 +310,7 @@ SgMbFagottoII = \relative c' {
+   g, \fz des' \fz c8 r r4
+   c,16-^ \ff c-^ r8 r4 c16-^ c-^ r8 r4
+   <<{c2-> c8-> bes-> g'-> c,->}{s2 s4 \< s8 s16 s \!}>>
+-  <<{f1-^ ~}{s2 \ffz \bindDynamics s4 -\tweak #'minimum-length #8 \> s8 s16 s \!}>>
++  <<{f1-^ ~}{s2 \ffz \bindDynamics s4 \> s8 s16 s \!}>>
+   <<{f1 ~}{s4 \p s \dim}>>
+   <<{f1 ~}{s4 \pp s s \dim}>>
+   f1 ~
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Fagotto_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Fagotto_I_II.ly
+index 2c43621..4aea281 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Fagotto_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Fagotto_I_II.ly
+@@ -48,11 +48,11 @@ SgMbFagottoI = \relative c' {
+   \override DynamicLineSpanner #'staff-padding = #2
+   f2 \pp ( g4 a )
+   <<{bes ( f2. )}{s4 s \< s s8 s16 s \!}>>
+-  <<{fis2 ( g )}{s2 \fz -\tweak #'minimum-length #5 \< s4 \> s8 s16 s \!}>>
++  <<{fis2 ( g )}{s2 \fz \< s4 \> s8 s16 s \!}>>
+   g8 r c8. \bracketedP ( f,!16 fis2 )
+   g4 \pp ( ees'8. ees,16 e2 )
+   <<{f4 ( c' b2 )}{s4 s \< s s \!}>>
+-  c4 -\tweak #'minimum-length #6 \< ( g ) \f e,16 ( g c e g8 ) r
++  c4 \< ( g ) \f e,16 ( g c e g8 ) r
+   \dynamicLineSpannerStandard
+   R1
+   r4 aes-- \pp ( aes-- ) r
+@@ -77,10 +77,10 @@ SgMbFagottoI = \relative c' {
+ 
+   \mark \default    % Mark B - mesure 32
+ 
+-  <<{f'1 ~}{\rightDynamic s4 \pp -\tweak #'minimum-length #7 \< s s \! }>>
+-  <<{f1}{s4 \mf -\tweak #'minimum-length #7 \> s s8 s \! }>>
+-  <<{f1 ~}{s4 \pp -\tweak #'minimum-length #7 \< s s s \!}>>
+-  <<{f1}{s4 \mf -\tweak #'minimum-length #7 \> s s \!}>>
++  <<{f'1 ~}{\rightDynamic s4 \pp \< s s \! }>>
++  <<{f1}{s4 \mf \> s s8 s \! }>>
++  <<{f1 ~}{s4 \pp \< s s s \!}>>
++  <<{f1}{s4 \mf \> s s \!}>>
+   f1 \pp ~
+   f8 r16 a ( bes a g a ) r2
+   R1
+@@ -88,14 +88,14 @@ SgMbFagottoI = \relative c' {
+   f4-> \ff aes-> des,-> bes->
+   ees-> aes-> des,-> ges->
+   \override DynamicLineSpanner #'staff-padding = #2
+-  <<{bes aes des, ges}{s4 s8 \rightDynamic s -\tweak #'minimum-length #6 \dim s4 \> s \!}>>
++  <<{bes aes des, ges}{s4 s8 \rightDynamic s \dim s4 \> s \!}>>
+   <<{g!4 aes ( c4. bes8 )}{s4 \p s4 \> s s8 s \!}>>
+ 
+   \mark \default    % Mark C - mesure 44
+ 
+   aes8 r aes4 ( \pp f4. ) r8
+-  <<{f4 ( aes2. ) ~}{s4 s -\tweak #'minimum-length #6 \< s8 s \!}>>
+-  <<{aes1}{s16 s s s s s -\tweak #'minimum-length #5 \dim}>>
++  <<{f4 ( aes2. ) ~}{s4 s \< s8 s \!}>>
++  <<{aes1}{s16 s s s s s \dim}>>
+   <<{e!2 ~ e8 ( b' \dim c! a \! )}{s4 \p \> s s s \!}>>
+   gis4 r r2
+   \clef tenor
+@@ -133,13 +133,13 @@ SgMbFagottoI = \relative c' {
+   \cueDuring #"scoreSgMbVioloncello" #UP {s4 * 0 ^\markup { \fontsize #-3 "Vlc"} r4 r2 R1 r2 r4}
+   \oneMMRNumberOn
+ 
+-  e'8.. \p -\tweak #'minimum-length #5 \> ( f32
++  e'8.. \p \> ( f32
+   g8 ) \pp r r4 r2
+   r4 \textLengthOn aes, \pp ^\Tenuto aes ^\Tenuto r \textLengthOff
+   r g! ^\markup {\italic "[sim]"} g r
+   r aes aes r
+   <<{r des, des r}{s4 s8 s \cresc}>>
+-  r4 \rightDynamic d! \mf -\tweak #'minimum-length #4 \< d \! r
++  r4 \rightDynamic d! \mf \< d \! r
+   bes'16-> \ff aes-> ges!8-> des' c16 bes c bes aes8 \clef tenor ees' d!16 c
+   \override DynamicLineSpanner #'staff-padding = #2
+   d-> c-> bes!8-> f' e!16 d \clef bass a4 \ff ( bes )
+@@ -160,7 +160,7 @@ SgMbFagottoI = \relative c' {
+   c16-^ \ff c-^ r8 r4 c16-^ c-^ r8 r4
+   \dynamicLineSpannerStandard
+   <<{c2-> c8-> bes-> g-> c->}{s2 s4 \< s8 s16 s \!}>>
+-  <<{f1-^ ~}{s2 \ffz -\tweak #'minimum-length #7 \> s8 s16 s \!}>>
++  <<{f1-^ ~}{s2 \ffz \> s8 s16 s \!}>>
+   f1 \p \dim
+   <<{c4 ( b c b )}{s4 \pp s s \dim}>>
+   c ( b c b )
+@@ -174,7 +174,7 @@ SgMbFagottoI = \relative c' {
+   \time 2/4
+   R2
+   \time 4/4
+-  <<{f1 (}{s4 \f -\tweak #'minimum-length #5 \> s s s8 s \!}>>
++  <<{f1 (}{s4 \f \> s s s8 s \!}>>
+   a1 ) ~ \p \dim
+   a1 \pp ~
+   a8 r r4 c2 ~
+@@ -216,7 +216,7 @@ SgMbFagottoII = \relative c' {
+ 
+   f2 \pp ( g4 a )
+   <<{bes1}{s4 s \< s s8 s16 s \!}>>
+-  \polyNeutral {s2 \fz -\tweak #'minimum-length #7 \< s4 -\tweak #'minimum-length #4 \> s8 s16 s \!}{bes1}
++  \polyNeutral {s2 \fz \< s4 \> s8 s16 s \!}{bes1}
+   bes1 \p
+   bes1 \pp
+   <<{a4 d2 ( des4 )}{s4 s \< s s \!}>>
+@@ -229,7 +229,7 @@ SgMbFagottoII = \relative c' {
+   R1
+   r4 ees'-- \pp ( ees-- ) r8 e ~
+   <<{e ( f4 g a bes8 ~}{s4 s8 \< s4 s \!}>>
+-  <<{bes8 ) b-> c2.-> ~}{s8 \< s \! s4 \f s8 s -\tweak #'minimum-length #4 \> s s16 s \!}>>
++  <<{bes8 ) b-> c2.-> ~}{s8 \< s \! s4 \f s8 s \> s s16 s \!}>>
+   c8 r r4 r2
+   R1 * 2
+   r2 r8 g,16 \p ( f e4 ) ~
+@@ -238,9 +238,9 @@ SgMbFagottoII = \relative c' {
+ 
+   \mark \default    % Mark B - mesure 32
+ 
+-  <<{f1 ~}{s4 \pp -\tweak #'minimum-length #7 \< s s \bindDynamics}>>
+-  <<{f1}{s4 \mf -\tweak #'minimum-length #7 \> s s8 s \!}>>
+-  <<{f1 ~}{s4 \pp -\tweak #'minimum-length #7 \< s s s \!}>>
++  <<{f1 ~}{s4 \pp \< s s \bindDynamics}>>
++  <<{f1}{s4 \mf \> s s8 s \!}>>
++  <<{f1 ~}{s4 \pp \< s s s \!}>>
+   <<{f1}{\once \override Voice.Hairpin #'stencil = ##f s4 \mf \> s s \!}>>
+   f1 \pp ~
+   f8 r16 f' ( g f e f ) r2
+@@ -249,13 +249,13 @@ SgMbFagottoII = \relative c' {
+   f4-> \ff aes-> des,-> bes->
+   ees-> aes-> des,-> ges->
+   \override DynamicLineSpanner #'staff-padding = #3
+-  <<{bes aes des, ges}{s4 s8 \rightDynamic s -\tweak #'minimum-length #6 \dim  s4 \> s \!}>>
++  <<{bes aes des, ges}{s4 s8 \rightDynamic s \dim  s4 \> s \!}>>
+   <<{g!4 aes2.}{s4 \p s4 \> s s8 s \!}>>
+ 
+   \mark \default    % Mark C - mesure 44
+ 
+   des8 r f4 ( \pp des4. ) r8
+-  <<{des4 ( f2. ) ~}{s4 s -\tweak #'minimum-length #4 \< s8 s \!}>>
++  <<{des4 ( f2. ) ~}{s4 s \< s8 s \!}>>
+   <<{f1}{s16 s s s s s \dim}>>
+   <<{cis4. ( b16 a ) b2}{s4 \p \> s s s \!}>>
+   \dynamicLineSpannerStandard
+@@ -278,7 +278,7 @@ SgMbFagottoII = \relative c' {
+   e'16 \ff r8. r e16-. e-. r8. r4
+   R1 * 4
+   r4 \rightDynamic e8 \p \< ( dis d4 \f ) e,4 ~
+-  <<{e1}{s8 s -\tweak #'minimum-length #4 \> s4 s8. s16 \!}>>
++  <<{e1}{s8 s \> s4 s8. s16 \!}>>
+   f2 ( \pp bes! )
+   c!4 \> ( a' ) g2 \!
+   f8 r f,-. \p f'-. g, r a-. a'-.
+@@ -303,9 +303,9 @@ SgMbFagottoII = \relative c' {
+   c,16-^ \ff c-^ r8 r4 c16-^ c-^ r8 r4
+   \override DynamicLineSpanner #'staff-padding = #4.0
+   <<{c2-> c8-> bes-> g'-> c,->}{s2 s4 \< s8 s16 s \!}>>
+-  <<{f1-^ ~}{s2 \ffz \bindDynamics s4 -\tweak #'minimum-length #4 \> s8 s16 s \!}>>
++  <<{f1-^ ~}{s2 \ffz \bindDynamics s4 \> s8 s16 s \!}>>
+   \dynamicLineSpannerStandard
+-  \leftDynamic f1 \p -\tweak #'minimum-length #9 \dim ~
++  \leftDynamic f1 \p \dim ~
+   <<{f1 ~}{s4 \pp \bindDynamics s s \dim}>>
+   \dynamicLineSpannerStandard
+   f1 ~
+@@ -318,7 +318,7 @@ SgMbFagottoII = \relative c' {
+   \time 2/4
+   R2
+   \time 4/4
+-  <<{f,1 (}{s4 \f -\tweak #'minimum-length #4 \> s s s8 s \!}>>
++  <<{f,1 (}{s4 \f \> s s s8 s \!}>>
+   <<{f'1 ) ~}{s4 \p s \dim}>>
+   f1 \pp ~
+   f8 r r4 f2 ~
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Flauto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Flauto_G_I_II.ly
+index 22f5245..a244ef3 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Flauto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Flauto_G_I_II.ly
+@@ -327,7 +327,7 @@ SgMbFlautoII = \relative c'' {
+   s8 r r4
+   R1
+   <<{r2 bes}{s2 s4 \ff \< s8 s16 s \!}>>
+-  <<{f'1 ~}{s2 \ffz \bindDynamics s4 -\tweak #'minimum-length #8 \> s8 s16 s \!}>>
++  <<{f'1 ~}{s2 \ffz \bindDynamics s4 \> s8 s16 s \!}>>
+   <<{f1 ~}{\once \override Voice.Hairpin #'stencil = ##f s4 \p \> s \dim}>>
+   f8 \pp r r4 r2
+   \repeat unfold 8 R1
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Flauto_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Flauto_I_II.ly
+index 25b1643..bed6c04 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Flauto_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Flauto_I_II.ly
+@@ -33,7 +33,6 @@ SgMbFlautoI = \relative c'' {
+ 
+   \TempoII
+ 
+-  \once \override MultiMeasureRest #'minimum-length = #30
+   R1 * 8
+   r4
+ 
+@@ -109,7 +108,7 @@ SgMbFlautoI = \relative c'' {
+   }
+   g4 ) r r2
+   R1
+-  <<{r4 b2.}{s4 s \fz -\tweak #'minimum-length #7 \< s s8 s16 s \!}>>
++  <<{r4 b2.}{s4 s \fz \< s s8 s16 s \!}>>
+   d4-^ \ff d,-^ cis-^ cis'-^
+   c!-^ c,-^ dis-^ dis'-^ ~
+   dis cis8. \dim gis16 \! b4 ( a )
+@@ -162,8 +161,8 @@ SgMbFlautoI = \relative c'' {
+   \afterGrace {f4-> \fz \trill}{e!16 ([f])}
+   e8 r8 r4
+   R1
+-  <<{r2 e'}{s2 s4 \ff -\tweak #'minimum-length #10 \< s8 s16 s \!}>>
+-  <<{a1 (}{s2 \ffz s4 -\tweak #'minimum-length #10 \> s8 s16 s \!}>>
++  <<{r2 e'}{s2 s4 \ff \< s8 s16 s \!}>>
++  <<{a1 (}{s2 \ffz s4 \> s8 s16 s \!}>>
+   <<{f1 ) ~}{\once \override Voice.Hairpin #'stencil = ##f s4 \p \> s \dim}>>
+   f8 \pp r r4 r2
+   R1
+@@ -216,7 +215,6 @@ SgMbFlautoII = \relative c'' {
+ 
+   \TempoII
+ 
+-  \once \override MultiMeasureRest #'minimum-length = #30
+   R1 * 8
+   r4
+ 
+@@ -234,7 +232,7 @@ SgMbFlautoII = \relative c'' {
+ 
+   a2 \pp ( c4.\<  e,8 ) \!
+   c'2-> \> ( bes8 ) \! r bes8. \p \< ( d16 ) \!
+-  <<{ees2 ( \fz -\tweak #'minimum-length #8.5 \dim d4 \> des}{s8 s4. s4 s8 s16 s \!}>>
++  <<{ees2 ( \fz \dim d4 \> des}{s8 s4. s4 s8 s16 s \!}>>
+   c8 ) r8 a2 \p a4 (
+   \dynamicLineSpannerStandard
+   bes8 ) r g2 \pp g4 (
+@@ -316,9 +314,9 @@ SgMbFlautoII = \relative c'' {
+   \afterGrace {f4-> \fz \trill}{e!16 ([f])}
+   e8 r r4
+   R1
+-  <<{r2 bes'}{s2 s4 \ff -\tweak #'minimum-length #10 \< s8 s16 s \!}>>
++  <<{r2 bes'}{s2 s4 \ff \< s8 s16 s \!}>>
+   %%
+-  <<{f'1 ~}{s2 \ffz s4 -\tweak #'minimum-length #10 \> s8 s16 s \!}>>
++  <<{f'1 ~}{s2 \ffz s4 \> s8 s16 s \!}>>
+   <<{f1 ~}{\once \override Voice.Hairpin #'stencil = ##f s4 \p \> s \dim}>>
+   f8 \pp r r4 r2
+   R1 * 6
+@@ -330,7 +328,7 @@ SgMbFlautoII = \relative c'' {
+   b,,8 \bracketedP \<  ( c f4 \!
+   c4 ) \< gis'8 ( a ) \! e ( f gis \f a )
+   \time 2/4
+-  <<{b2}{s8 -\tweak #'minimum-length #7 \< s s s \!}>>
++  <<{b2}{s8 \< s s s \!}>>
+   \time 4/4
+   c2 \f \> ~ c8 \! r r4
+   R1 * 2
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Oboe_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Oboe_G_I_II.ly
+index c970c9f..90286ea 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Oboe_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Oboe_G_I_II.ly
+@@ -152,7 +152,7 @@ SgMbOboeI = \relative c'' {
+   \afterGrace {f4-> \startTrillSpan}{e!16 \stopTrillSpan ([f])} \partcombineChords e8 r r4
+   \partcombineApartOnce e,16-^ %{\ff%} \partcombineApartOnce e-^ r8 r4 bes'16-^ bes-^ r8 r4
+   <<{bes2-> bes'}{s2 s4 \ff \< s8 s16 s \!}>>
+-  <<{a1 ~}{s2 \ffz \bindDynamics s4 -\tweak #'minimum-length #8 \> s8 s16 s \!}>>
++  <<{a1 ~}{s2 \ffz \bindDynamics s4 \> s8 s16 s \!}>>
+   <<{a1 ~}{\once \override Voice.Hairpin #'stencil = ##f s4 \p \> s \dim}>>
+   a8 \pp r r4 r2
+   R1
+@@ -296,7 +296,7 @@ SgMbOboeII = \relative c' {
+   g4 \fz des' \fz bes8 r r4
+   e,16-^ \ff e-^ r8 r4 f16-^ f-^ r8 r4
+   <<{g2-> e'}{s2 s4 \ff \< s8 s16 s \!}>>
+-  <<{f1 ~}{s2 \ffz \bindDynamics s4 -\tweak #'minimum-length #8 \> s8 s16 s \!}>>
++  <<{f1 ~}{s2 \ffz \bindDynamics s4 \> s8 s16 s \!}>>
+   <<{f1 ~}{\once \override Voice.Hairpin #'stencil = ##f s4 \p \> s \dim}>>
+   f8 \pp r r4 r2
+   \repeat unfold 8 R1
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Oboe_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Oboe_I_II.ly
+index 001d71e..54095a4 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Oboe_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Oboe_I_II.ly
+@@ -43,13 +43,13 @@ SgMbOboeI = \relative c'' {
+   \oneMMRNumberOn
+ 
+   \override DynamicLineSpanner #'staff-padding = #2
+-  <<{f2.}{s4 \f -\tweak #'minimum-length #8 \dim}>>
++  <<{f2.}{s4 \f \dim}>>
+ 
+   \mark \default    % Mark A - mesure 11
+ 
+   f2 ( \pp e4. \< c8 ) \!
+   e2-> \> ( d8 ) \! r  \rightDynamic d8. \p \< bes'16 \!
+-  <<{bes4. ( a8 ~ a g f16 e f g}{s2 \fz -\tweak #'minimum-length #8 \dim s4 \> s8 s16 s \!}>>
++  <<{bes4. ( a8 ~ a g f16 e f g}{s2 \fz \dim s4 \> s8 s16 s \!}>>
+   \dynamicLineSpannerStandard
+   e8 ) r ees4. \p ( ees8 ~ ees16 d? ees f
+   d8 ) r des4 \pp ( ~ des8 des ~ des16 c des ees
+@@ -82,7 +82,7 @@ SgMbOboeI = \relative c'' {
+   a'4 \f \< ( bes ) bes2 \!
+   aes4-> \ff f-> f-> bes->
+   bes-> aes-> f-> ges->
+-  <<{des ees ( f des)}{s4 s8 s -\tweak #'minimum-length #8 \dim s4 \> s \!}>>
++  <<{des ees ( f des)}{s4 s8 s \dim s4 \> s \!}>>
+   <<{des4 ( aes2. ) ~}{s4 \p s \> s s8 s \!}>>
+ 
+   \mark \default    % Mark C - mesure 44
+@@ -92,12 +92,12 @@ SgMbOboeI = \relative c'' {
+   \override DynamicLineSpanner #'staff-padding = #2
+   gis1 \pp ~
+   <<{gis4 b2. ~}{s4 s \< s s8 s16 s32 s \!}>>
+-  <<{b1}{s4 \f -\tweak #'minimum-length #7 \> s s s8 s16 s \!}>>
++  <<{b1}{s4 \f \> s s s8 s16 s \!}>>
+   <<{g!2 ~ g8 d' ( ees c )}{s8 s \dim s4 s \p}>>
+   \dynamicLineSpannerStandard
+   b4  r r2
+   R1
+-  <<{r4  b'2.}{s4 s \fz -\tweak #'minimum-length #7 \< s s8 s16 s \!}>>
++  <<{r4  b'2.}{s4 s \fz \< s s8 s16 s \!}>>
+   d4-^ \ff d,-^ cis-^ cis'-^
+   c!-^ c,!-^ dis-^ a'-^
+   <<{gis2:16 a:}{s4 s \dim}>>
+@@ -117,7 +117,7 @@ SgMbOboeI = \relative c'' {
+   cis16 dis-. cis8 ~ cis16 bis-. \cresc cis8 ~ cis16 bis-. cis8 ~ cis16 e-. d!8 \! ~
+   d16 dis-. e8 ~ e16 eis-. fis8 \f ~ fis16 ( e! d! b! gis8 ) r
+   r4 \rightDynamic gis8 \p \< ( fis eis4 \f fis8 g! )
+-  <<{gis1 (}{s8 s -\tweak #'minimum-length #5 \> s4 s8. s16 \!}>>
++  <<{gis1 (}{s8 s \> s4 s8. s16 \!}>>
+   a8 ) r c4 \p ( d4. f8 ) a ( \> f c a c2 \! )
+   f16 \p ( c a ) r f' ( c a ) r c ( g e ) r c' ( a e ) r
+   e' ( cis g ) r e' ( cis g ) r d' ( \< bes f ) r f' ( d bes ) \! r
+@@ -151,8 +151,8 @@ SgMbOboeI = \relative c'' {
+   {cis16 ([d])}
+   \afterGrace {f4-> \fz \trill}{e!16 ([f])}  e8 r r4
+   e,16-^ \ff  e-^ r8 r4 bes'16-^ bes-^ r8 r4
+-  <<{bes2-> bes'}{s2 s4 \ff -\tweak #'minimum-length #7 \< s8 s16 s \!}>>
+-  <<{a1 ~}{s2 \ffz s4 -\tweak #'minimum-length #5 \> s8 s16 s \!}>>
++  <<{bes2-> bes'}{s2 s4 \ff \< s8 s16 s \!}>>
++  <<{a1 ~}{s2 \ffz s4 \> s8 s16 s \!}>>
+   a1 \p \dim ~
+   a8 \pp r r4 r2
+   R1
+@@ -178,7 +178,7 @@ SgMbOboeI = \relative c'' {
+ 
+   R1
+   \override DynamicLineSpanner #'staff-padding = #1.7
+-  r2 r4  <<{a4 (}{s8 \p -\tweak #'minimum-length #8 \< s16 s32 s \!}>>
++  r2 r4  <<{a4 (}{s8 \p \< s16 s32 s \!}>>
+   <<{e'8 f c4 ) gis'8 ( a e f )}{s4 \< s8 s \! s4 s \f} >>
+   \time 2/4
+   e8 ( \< [f g gis]) \!
+@@ -223,13 +223,13 @@ SgMbOboeII = \relative c' {
+   \dynamicLineSpannerStandard
+   R1
+   \override DynamicLineSpanner #'staff-padding = #2.5
+-  r4 a2. \f -\tweak #'minimum-length #8 \dim
++  r4 a2. \f \dim
+ 
+   \mark \default    % Mark A - mesure 11
+ 
+-  <<{a2 ( c ) \!}{s2 ( \pp s4. -\tweak #'minimum-length #5 \< s8 \!}>>
+-  c2-> \> ( bes8 ) \! r \rightDynamic bes8. ( \p -\tweak #'minimum-length #5 \< d16 ) \!
+-  <<{ees2 ( d4 des}{s8 \fz -\tweak #'minimum-length #9 \dim s4 \> s8 s16 s \!}>>
++  <<{a2 ( c ) \!}{s2 ( \pp s4. \< s8 \!}>>
++  c2-> \> ( bes8 ) \! r \rightDynamic bes8. ( \p \< d16 ) \!
++  <<{ees2 ( d4 des}{s8 \fz \dim s4 \> s8 s16 s \!}>>
+   \dynamicLineSpannerStandard
+   c8 ) r a2 \p a4 (
+   bes8 ) r g2 \pp g4 (
+@@ -249,9 +249,9 @@ SgMbOboeII = \relative c' {
+   \mark \default    % Mark B - mesure 32
+ 
+   \override DynamicLineSpanner #'staff-padding = #2
+-  <<{f1 ~}{\rightDynamic s4 \pp -\tweak #'minimum-length #7 \< s s s \!}>>
+-  f16 \mf ( e d e ) e2. -\tweak #'minimum-length #8 \dim
+-  <<{f1 ~}{\rightDynamic s4 \pp s -\tweak #'minimum-length #7 \< s s \!}>>
++  <<{f1 ~}{\rightDynamic s4 \pp \< s s s \!}>>
++  f16 \mf ( e d e ) e2. \dim
++  <<{f1 ~}{\rightDynamic s4 \pp s \< s s \!}>>
+   f16 \mf ( e d e ) e2. \dim
+   f1 \pp ~
+   f8 r r4 r8. f16 \pp ( g f e f )
+@@ -259,7 +259,7 @@ SgMbOboeII = \relative c' {
+   f'2 \f \< e \!
+   f4-> \ff c-> des-> des->
+   ees-> ees-> des-> des->
+-  <<{bes c ( des bes)}{s4 s8 s -\tweak #'minimum-length #7 \dim s4 \> s \!}>>
++  <<{bes c ( des bes)}{s4 s8 s \dim s4 \> s \!}>>
+   <<{bes4 ( f ges2}{s4 \p s \> s s8 s \!}>>
+   \dynamicLineSpannerStandard
+ 
+@@ -270,7 +270,7 @@ SgMbOboeII = \relative c' {
+   \override DynamicLineSpanner #'staff-padding = #2
+   e1 \pp ~
+   <<{e4 gis2. ~}{s4 s \< s s8 s16 s32 s \!}>>
+-  <<{gis1}{s4 \f -\tweak #'minimum-length #5 \> s s s8 s16 s \!}>>
++  <<{gis1}{s4 \f \> s s s8 s16 s \!}>>
+   <<{e4. ( d!16 c! ) d2 ~}{s8 s \dim s4 s \p}>>
+   d4 r r2
+   R1
+@@ -284,14 +284,14 @@ SgMbOboeII = \relative c' {
+   gis,2 ( \p g )
+   fis2 ( \p g ) ~
+   g1 ~
+-  <<{g1}{s4 \pp -\tweak #'minimum-length #9 \< s s \!}>>
++  <<{g1}{s4 \pp \< s s \!}>>
+ 
+   \mark \default    % Mark D - mesure 63
+ 
+   fis16 \ff r r8 r8. a16-. \ff ais-. r8. r4
+   R1 * 4
+   r4 \rightDynamic e8 \p ( \< dis d2 ) \f ~
+-  <<{d1}{s8 s -\tweak #'minimum-length #7 \> s4 s8. s16 \!}>>
++  <<{d1}{s8 s \> s4 s8. s16 \!}>>
+   c2 \pp ( d )
+   c1
+   c8 r r4 r2
+@@ -310,8 +310,8 @@ SgMbOboeII = \relative c' {
+   g4-> \fz des'-> \fz bes8 r r4
+   \dynamicLineSpannerStandard
+   e,16-^ \ff e-^ r8 r4 f16-^ f-^ r8 r4
+-  <<{g2-> ees'}{s2 s4 \ff -\tweak #'minimum-length #9 \< s8 s16 s \!}>>
+-  <<{f1 -\tweak #'minimum-length #8 ~}{s2 \ffz -\tweak #'minimum-length #8 \> s4 s8 s16 s \!}>>
++  <<{g2-> ees'}{s2 s4 \ff \< s8 s16 s \!}>>
++  <<{f1 ~}{s2 \ffz \> s4 s8 s16 s \!}>>
+   f1 \p \dim ~
+   f8 \pp r r4 r2
+   R1 * 7
+@@ -321,7 +321,7 @@ SgMbOboeII = \relative c' {
+   \cueDuring #"scoreSgMbFlautoI" #UP {s4 * 0 ^\markup { \fontsize #-3 "Fl I"} r2 r2}
+   \oneMMRNumberOn
+ 
+-  r4 <<{f,4 (}{s8 \p -\tweak #'minimum-length #8 \< s16 s32 s \!}>>
++  r4 <<{f,4 (}{s8 \p \< s16 s32 s \!}>>
+ 
+   % 2 lignes de dynamique
+   \polyNeutral {<<{c4 ) ( gis'8 a ) e'8 ( f c4 )}{s4 -\tweak #'Y-offset #1.5 \< s8 s \! s4 s \f} >>}
+@@ -330,7 +330,7 @@ SgMbOboeII = \relative c' {
+     s -\tweak #'extra-offset #'(0 . 2) \cresc s64 s32 s16 s8 \!
+   }
+   \time 2/4
+-  <<{b2}{s8 -\tweak #'minimum-length #9 \< s s s \!}>>
++  <<{b2}{s8 \< s s s \!}>>
+   \time 4/4
+   <<{c2 ~ c8 r r4}{s2 \f \> s8 \!}>>
+   R1 * 2
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Timpani.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Timpani.ly
+index 6f60a24..fd3e997 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Timpani.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Timpani.ly
+@@ -33,7 +33,6 @@ SgMbTimpani =
+   \tag #'partScore {
+     <<
+       {
+-        \once \override MultiMeasureRest #'minimum-length = #30
+         R1 * 8
+         r4
+ 
+@@ -54,10 +53,10 @@ SgMbTimpani =
+   }
+ 
+   \tag #'partScore {
+-    <<{f2.}{\rightDynamic s4 \fp -\tweak #'minimum-length #28 \> \startTrillSpan s4 s8 s16 s16 \stopTrillSpan \!}>>
++    <<{f2.}{\rightDynamic s4 \fp \> \startTrillSpan s4 s8 s16 s16 \stopTrillSpan \!}>>
+   }
+   \elseTag #'partScore {
+-    <<{f2.}{\rightDynamic s4 \fp -\tweak #'minimum-length #8 \> \startTrillSpan s4 s8 s16 s16 \stopTrillSpan \!}>>
++    <<{f2.}{\rightDynamic s4 \fp \> \startTrillSpan s4 s8 s16 s16 \stopTrillSpan \!}>>
+   }
+ 
+   \mark \default    % Mark A - mesure 11
+@@ -113,7 +112,7 @@ SgMbTimpani =
+   \tag #'partScore {
+     <<
+       {r2 c'2 \trill}{
+-        s4 s \bracketedHairpin s4 \f -\tweak #'minimum-length #6 -\tweak #'X-offset #2 \<
++        s4 s \bracketedHairpin s4 \f -\tweak #'X-offset #2 \<
+         s8 s \bindDynamics
+       }
+     >>
+@@ -168,7 +167,7 @@ SgMbTimpani =
+   }
+ 
+   <<
+-    {\once \override MultiMeasureRest #'minimum-length = #17 R1 * 20}
++    {R1 * 20}
+     {s1 * 0 ^\markup {"[E muta in C]"}}
+   >>
+ 
+@@ -189,10 +188,10 @@ SgMbTimpani =
+     <<
+       {f,1 \startTrillSpan}{
+         \rightDynamic s4 \ffz \bindDynamics \bracketedHairpin s4
+-        -\tweak #'minimum-length #4 -\tweak #'extra-offset #'(0.6 . 0) \> s4 s8 \bindDynamics
++        -\tweak #'extra-offset #'(0.6 . 0) \> s4 s8 \bindDynamics
+       }
+     >>
+-    <<{f1}{s8 \p -\tweak #'minimum-length #4 \> s s4 s4 s8 s16 s32 \bindDynamics}>>
++    <<{f1}{s8 \p \> s s4 s4 s8 s16 s32 \bindDynamics}>>
+     <<{f1}{s4 \pp  \bindDynamics s \> s4 s8 s16 s32}>>
+     <<{f1}{s4 s4 s4 s8 s16 s \stopTrillSpan \!}>>
+     f4 r r2
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Tromba_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Tromba_I_II.ly
+index 068f8fb..12ed72c 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Tromba_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Tromba_I_II.ly
+@@ -33,7 +33,6 @@ SgMbTrombaI = \relative c'' {
+   \TempoII
+ 
+   \transposition f'
+-  \once \override Voice.MultiMeasureRest #'minimum-length = #28
+   R1 * 8
+   r4
+ 
+@@ -96,7 +95,7 @@ SgMbTrombaI = \relative c'' {
+   <<
+     {r2 g}{
+       s2 s8.. -\tweak #'X-offset #-3 \ff
+-      \override DynamicLineSpanner #'staff-padding = #2 s32 -\tweak #'minimum-length #4 \< s8 s16 s \!
++      \override DynamicLineSpanner #'staff-padding = #2 s32 \< s8 s16 s \!
+     }
+   >>
+   g2-^ \ffz e'8. \> e,32 e e16 e e e \!
+@@ -128,7 +127,6 @@ SgMbTrombaII = \relative c'{
+   \TempoII
+ 
+   \transposition f'
+-  \once \override Voice.MultiMeasureRest #'minimum-length = #28
+   R1 * 8
+   r4
+ 
+@@ -194,7 +192,7 @@ SgMbTrombaII = \relative c'{
+   e2-> f4-> a,8. a16
+   a4-> f'-> d8 r r4
+   R1
+-  <<{r2 g,}{s2 s8.. -\tweak #'X-offset #-3 \ff s32 -\tweak #'minimum-length #4 \< s8 s16 s \!}>>
++  <<{r2 g,}{s2 s8.. -\tweak #'X-offset #-3 \ff s32 \< s8 s16 s \!}>>
+   e'2-^ \ffz c'8. \> c,32 c c16 c c c \!
+   c'8. \p c,32 c c16 \dim c c c c8 \pp r r4
+   \dynamicLineSpannerStandard
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Trombone_III.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Trombone_III.ly
+index 0d2a3f4..235c389 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Trombone_III.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Trombone_III.ly
+@@ -31,9 +31,7 @@ SgMbTromboneIII =
+   \TempoII
+ 
+   \tag #'partScore
+-  \once \override MultiMeasureRest #'minimum-length = #20
+ 
+-  \once \override MultiMeasureRest #'minimum-length = #'32
+   R1 * 8
+ 
+   \tag #'partScore {
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Trombone_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Trombone_I_II.ly
+index 212f7e0..8dc7aad 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Trombone_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Trombone_I_II.ly
+@@ -32,7 +32,6 @@ SgMbTromboneI = \relative c' {
+ 
+   \TempoII
+ 
+-  \once \override MultiMeasureRest #'minimum-length = #30
+   R1 * 8
+   r4
+ 
+@@ -101,7 +100,7 @@ SgMbTromboneI = \relative c' {
+   bes-> des-> bes8 r r4
+   R1
+   <<{c2 c8-^ bes-^ g-^ c-^}{s4 \ff s4 s4 \< s8 s16 s }>>
+-  <<{f1-^ ~}{s4 \ffz \bindDynamics s4 s4 -\tweak #'minimum-length #4 \> s8 s16 s16 \!}>>
++  <<{f1-^ ~}{s4 \ffz \bindDynamics s4 s4 \> s8 s16 s16 \!}>>
+   f4 r r2
+   R1 * 11
+   \time 2/4
+@@ -129,7 +128,6 @@ SgMbTromboneII = \relative c {
+ 
+   \TempoII
+ 
+-  \once \override MultiMeasureRest #'minimum-length = #28
+   R1 * 8
+   r4
+ 
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Viola.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Viola.ly
+index 95e2b6f..61d035a 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Viola.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Viola.ly
+@@ -36,7 +36,7 @@ SgMbViola =
+   g8 f e4 <f a> r
+ 
+   \tag #'partScore {
+-    <f a> \p -\tweak #'minimum-length #5 \< r c' \! r
++    <f a> \p \< r c' \! r
+   }
+   \elseTag #'partScore {
+     <f, a> \p \< r c' \! r
+@@ -47,7 +47,7 @@ SgMbViola =
+   a8 \pp bes c!4 c r
+ 
+   \tag #'partScore {
+-    r8 c,8 \Arco \p ( f4 ) -\tweak #'minimum-length #8 \cresc e8 \< ([f] gis [a])
++    r8 c,8 \Arco \p ( f4 ) \cresc e8 \< ([f] gis [a])
+   }
+   \elseTag #'partScore {
+     r8 c,8 \Arco \p ( f4 ) \cresc e8 \< ([f] gis [a])
+@@ -71,9 +71,9 @@ SgMbViola =
+   g4 \pp ( ees'8. ees,16 e2 )
+ 
+   \tag #'partScore {
+-    <<{f4 ( c'  b2 )}{s4 s16 -\tweak #'minimum-length #4 \< s4 s8 s \!}>>
+-    c4 -\tweak #'minimum-length #5 \< des \f ~ des16 ( c8 -\tweak #'minimum-length #6 \dim g16 )
+-    <<{bes?4 (}{s8. \p -\tweak #'minimum-length #5 \> s16 \!}>>
++    <<{f4 ( c'  b2 )}{s4 s16 \< s4 s8 s \!}>>
++    c4 \< des \f ~ des16 ( c8 \dim g16 )
++    <<{bes?4 (}{s8. \p \> s16 \!}>>
+   }
+   \elseTag #'partScore {
+     <<{f4 ( c'  b2 )}{s4 s16 \< s4 s8 s \!}>>
+@@ -96,11 +96,11 @@ SgMbViola =
+   \override DynamicLineSpanner #'staff-padding = #2.8
+ 
+   \tag #'partScore {
+-    r16 d, ( f d' )<<{c2.-> ~}{s2 \f s8 -\tweak #'minimum-length #6 \> s16 s \!}>>
+-    c8 \! r r a'16 -\tweak #'minimum-length #4 \> ( f ) r8 \! a,16 \p ( f ) r4
++    r16 d, ( f d' )<<{c2.-> ~}{s2 \f s8 \> s16 s \!}>>
++    c8 \! r r a'16 \> ( f ) r8 \! a,16 \p ( f ) r4
+   }
+   \elseTag #'partScore {
+-    r16 d ( f d' )<<{c2.-> ~}{s2 \f s8 -\tweak #'minimum-length #6 \> s16 s \!}>>
++    r16 d ( f d' )<<{c2.-> ~}{s2 \f s8 \> s16 s \!}>>
+     c8 \! r r a'16 \> ( f ) r8 \! a,16 \p ( f ) r4
+   }
+ 
+@@ -118,10 +118,10 @@ SgMbViola =
+   \override DynamicLineSpanner #'staff-padding = #3.3
+ 
+   \tag #'partScore {
+-    <<{f2. ( c4 ) \! ~}{s2. \pp -\tweak #'minimum-length #6.5 \< s8 \bracketedFz \dim}>>
++    <<{f2. ( c4 ) \! ~}{s2. \pp \< s8 \bracketedFz \dim}>>
+     \once \override Slur #'positions = #'(0.5 . 1.2)
+     c4 \! ( c'2. ) \pp ~
+-    c4 ( a -\tweak #'minimum-length #5 \< f c \fz -\tweak #'minimum-length #9 \dim ) ~
++    c4 ( a \< f c \fz \dim ) ~
+   }
+   \elseTag #'partScore {
+     <<{f2. ( c4 ) \! ~}{s2. \pp \< s8 \bracketedFz \dim}>>
+@@ -158,9 +158,9 @@ SgMbViola =
+   \tag #'partScore {
+     <<
+       {\repeat tremolo 4 {des32 ( f )} \repeat tremolo 12 {f32 ( aes )}}
+-      {s8 s -\tweak #'minimum-length #5 \< s8 s16 s \!}
++      {s8 s \< s8 s16 s \!}
+     >>
+-    \repeat tremolo 8 {\rightDynamic f32 \mf -\tweak #'minimum-length #6 \< ( aes \! )}
++    \repeat tremolo 8 {\rightDynamic f32 \mf \< ( aes \! )}
+     \repeat tremolo 8 {f32 \> ( aes \! )}
+   }
+   \elseTag #'partScore {
+@@ -192,8 +192,8 @@ SgMbViola =
+       \repeat tremolo 8 {b32 -\tweak #'X-offset #-4 \Div ^\markup {"Tutti"} \pp ( d )} \repeat tremolo 8 {b32 ( d )}
+       \repeat tremolo 8 {b32 ( dis ) \cresc} \repeat tremolo 8 {b32 ( dis)}
+       \override DynamicLineSpanner #'staff-padding = #3.3
+-      \repeat tremolo 8 {b32 \mf ( dis )} \repeat tremolo 4 {b32 \f ( -\tweak #'minimum-length #10 \< e)}
+-      \repeat tremolo 4 {b32 \f ( -\tweak #'minimum-length #10 \< g')}
++      \repeat tremolo 8 {b32 \mf ( dis )} \repeat tremolo 4 {b32 \f ( \< e)}
++      \repeat tremolo 4 {b32 \f ( \< g')}
+     }
+     {
+       \repeat tremolo 8 {g,32 ( b! )} \repeat tremolo 8 {g ( b )}
+@@ -238,7 +238,7 @@ SgMbViola =
+     \ignoreNoteCollision
+     \poly {
+       gis,8 \p \< ( a8 cis4 ) \! d! ~
+-      <<{d1}{s8 s -\tweak #'minimum-length #4 \> s4 s8. s16 \! \bindDynamics s4 \p}>>
++      <<{d1}{s8 s \> s4 s8. s16 \! \bindDynamics s4 \p}>>
+     }
+     {
+       \stemUp \tweak Flag #'stencil ##f \tweak Beam #'stencil ##f gis,8 (
+@@ -270,7 +270,7 @@ SgMbViola =
+   f8 \! r
+ 
+   \tag #'partScore {
+-    \poly {a4 -\tweak #'minimum-length #4 \< \leftDynamic c \mf ( e,}{\leftDynamic s4 ^\Espress s4 s4}
++    \poly {a4 \< \leftDynamic c \mf ( e,}{\leftDynamic s4 ^\Espress s4 s4}
+   }
+   \elseTag #'partScore {
+     \poly {a4 \< \rightDynamic  c \mf ( e,}{\leftDynamic s4 ^\Espress s4 s4}
+@@ -286,7 +286,7 @@ SgMbViola =
+   e2 ~ e8 \< g' ( aes bes \bindDynamics
+ 
+   \tag #'partScore {
+-    des,2 -\tweak #'minimum-length #4 \>  ~ des8 ) \!  [c ( \acciaccatura ees8 des8. e,!16])
++    des,2 \>  ~ des8 ) \!  [c ( \acciaccatura ees8 des8. e,!16])
+     \override DynamicLineSpanner #'staff-padding = #2.5
+   }
+   \elseTag #'partScore {
+@@ -298,7 +298,7 @@ SgMbViola =
+   d2 ( \< ~ d8 g! \! ) aes16 ( des ces d,! )
+ 
+   \tag #'partScore {
+-    bes2:32 \ff <c, c'>: -\tweak #'minimum-length #6 \ffz % pour éviter le chevauchement des ffz
++    bes2:32 \ff <c, c'>: \ffz % pour éviter le chevauchement des ffz
+   }
+   \elseTag #'partScore {
+     bes'2:32 \ff <c, c'>: \ffz
+@@ -320,7 +320,7 @@ SgMbViola =
+   c8. ^\markup {\lower #0.9 \tiny \flat}\startTrillSpan [des16-.] \stopTrillSpan
+   \revert TrillSpanner #'outside-staff-priority
+   <<{<c,, bes'>2:32 <e g>4: <c bes' e>:}{s2 \ff s4 \< s8 s16 s32 s \!}>>
+-  <<{<c a' f'>2: q:}{s4 \ffz s s s -\tweak #'minimum-length #7.5 \dim}>>
++  <<{<c a' f'>2: q:}{s4 \ffz s s s \dim}>>
+   a''8 \p ( f16 e32 f a,8 \dim d ) c ( a f32 a f a f a f a)
+   <f a>1:32 \pp
+   q:
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violino_I.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violino_I.ly
+index cdd380c..74ca9f7 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violino_I.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violino_I.ly
+@@ -50,7 +50,7 @@ SgMbViolinoI =
+   }
+ 
+   \tag #'partScore {
+-    gis8 \! ( a ) <<{f'2.}{s4 \f -\tweak #'minimum-length #5 \> s4 s8 s8 \!}>>
++    gis8 \! ( a ) <<{f'2.}{s4 \f \> s4 s8 s8 \!}>>
+   }
+   \elseTag #'partScore {
+     gis,8 \! ( a ) <<{f'2.}{s4 \f \> s4 s8 s8 \!}>>
+@@ -66,8 +66,8 @@ SgMbViolinoI =
+   <<{r16 c8 ( f,16 ) r c'8 ( f,16 ) r b8 ( f16 ) r b8 ( f16 )}{s4 s16 s4 \< s8 s \!}>>
+ 
+   \tag #'partScore {
+-    r16 c'8 -\tweak #'minimum-length #5 \< ( e, 16 ) r \! des'8 \f ( f,16 ) r c'8 \dim (
+-    g16 e8. ) \p -\tweak #'minimum-length #5 \> f16 ( \!
++    r16 c'8 \< ( e, 16 ) r \! des'8 \f ( f,16 ) r c'8 \dim (
++    g16 e8. ) \p \> f16 ( \!
+   }
+   \elseTag #'partScore {
+     r16 c'8 \< ( e, 16 ) r \! des'8 \f ( f,16 ) r c'8 \dim ( g16 e8. ) \p \> f16 ( \!
+@@ -78,15 +78,15 @@ SgMbViolinoI =
+   \tag #'partScore {
+     <<
+       {c4 ^\markup {\italic espressivo} ( des4. e,8 )}
+-      {\rightDynamic s4 \pp -\tweak #'minimum-length #5 \< s8 s8 \> s8 s8 \!}
++      {\rightDynamic s4 \pp \< s8 s8 \> s8 s8 \!}
+     >>
+-    <<{e2 ~}{s4 -\tweak #'minimum-length #5 \> s8 s16 s \!}>> e8 g' \< ( aes bes ) \bindDynamics
++    <<{e2 ~}{s4 \> s8 s16 s \!}>> e8 g' \< ( aes bes ) \bindDynamics
+     <<
+-      {des,2 -\tweak #'minimum-length #5 \> ~ \stemDown des8 [c \pp ( \acciaccatura ees8 des8. e,!16])}
+-      {s4 -\tweak #'minimum-length #5 \> s8 s16 s \!}
++      {des,2 \> ~ \stemDown des8 [c \pp ( \acciaccatura ees8 des8. e,!16])}
++      {s4 \> s8 s16 s \!}
+     >> \stemNeutral
+     e2 ~ e8 \< g' ( a!16 c bes \bindDynamics des, )
+-    <<{des2 ~}{s4 -\tweak #'minimum-length #5 \> s8 s16 s \!}>> des8 g ( a16 \pp c bes des, )
++    <<{des2 ~}{s4 \> s8 s16 s \!}>> des8 g ( a16 \pp c bes des, )
+   }
+   \elseTag #'partScore {
+     <<
+@@ -131,7 +131,7 @@ SgMbViolinoI =
+   c, ( f a c ~ c4 ~ c16 ) f ( a c ~ c4 ~
+ 
+   \tag #'partScore {
+-    <<{c1 )}{s4 -\tweak #'minimum-length #5 \< s4 s s8 s \!}>>
++    <<{c1 )}{s4 \< s4 s s8 s \!}>>
+   }
+   \elseTag #'partScore {
+     <<{c1 )}{s4 \< s4 s s8 s \!}>>
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violino_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violino_II.ly
+index 140f632..7e5f4e8 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violino_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violino_II.ly
+@@ -53,7 +53,7 @@ SgMbViolinoII =
+   \tag #'partScore {
+     r16 e8 \< ( c16 ) r \bindDynamics bes'8 \f ( des,16 ) r g8 \dim ( c,16 <<
+       {bes?4 ) ~}
+-      {s8. \p -\tweak #'minimum-length #6 \> s16 \!}
++      {s8. \p \> s16 \!}
+     >>
+   }
+   \elseTag #'partScore {
+@@ -69,7 +69,7 @@ SgMbViolinoII =
+   r8 a!16 ( f' \cresc ) r8 bes,16 ( e ) r8 c16 ( f ) r8 d?16 ( f ) \!
+ 
+   \tag #'partScore {
+-    r8 d16 ( f ) <<{f2.->  ~}{s2 \f s8 -\tweak #'minimum-length #5 \> s16 s \!}>>
++    r8 d16 ( f ) <<{f2.->  ~}{s2 \f s8 \> s16 s \!}>>
+   }
+   \elseTag #'partScore {
+     r8 d16 ( f ) <<{f2.->  ~}{s2 \f s8 \> s16 s \!}>>
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violoncello.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violoncello.ly
+index 19c4588..2ac842e 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violoncello.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violoncello.ly
+@@ -40,7 +40,7 @@ SgMbVioloncello =
+   c4 \pp c f, r
+ 
+   \tag #'partScore {
+-    b8 \Arco \p ( c a'4 ) -\tweak #'minimum-length #8 \cresc e8 \< ( f c'4 )
++    b8 \Arco \p ( c a'4 ) \cresc e8 \< ( f c'4 )
+   }
+   \elseTag #'partScore {
+     b,8 \Arco \p ( c a'4 ) \cresc e8 \< ( f c'4 )
+@@ -60,7 +60,7 @@ SgMbVioloncello =
+   bes, \p g' c r bes, f' c' r bes, fis' c' r bes, fis' c' r
+   bes, \pp g' bes r bes, ees des' r bes, e des' r bes, e des' r
+   <<{a, f' a r d,,! a' f' r d, g d' r des, g des' r}{s4 s16 \< s4 s16 s \!}>>
+-  c,16 \< g' c \! r g \f des' f r \Arco e, ( g \dim c e <<{g4 ) (}{s8. \p -\tweak #'minimum-length #8 \> s16 \!}>>
++  c,16 \< g' c \! r g \f des' f r \Arco e, ( g \dim c e <<{g4 ) (}{s8. \p \> s16 \!}>>
+   bes8 ) \! r <<{c4 ^\markup {\italic {[espressivo]}} ( des4. e,8 )}{\rightDynamic s4 \pp \< s8 s8 \> s8 s8 \!}>>
+   \tag #'partScore
+   \override DynamicLineSpanner #'staff-padding = #2.5
+@@ -73,14 +73,14 @@ SgMbVioloncello =
+   des1 ~
+ 
+   \tag #'partScore {
+-    des8 <<{c4 (}{s16 s -\tweak #'minimum-length #8 \cresc}>> e4 ) \< f4 g8 \! ~
++    des8 <<{c4 (}{s16 s \cresc}>> e4 ) \< f4 g8 \! ~
+   }
+   \elseTag #'partScore {
+     des8 <<{c4 (}{s16 s \cresc}>> e4 ) \< f4 g8 \! ~
+   }
+ 
+   \tag #'partScore {
+-    g8 gis -\tweak #'minimum-length #8 \< ( <<{a2.-> ) ~}{s2 \f s8 -\tweak #'minimum-length #6 \> s16 s \!}>>
++    g8 gis \< ( <<{a2.-> ) ~}{s2 \f s8 \> s16 s \!}>>
+   }
+   \elseTag #'partScore {
+     g8 gis \< ( <<{a2.-> ) ~}{s2 \f s8 \> s16 s \!}>>
+@@ -155,7 +155,7 @@ SgMbVioloncello =
+   f, \Pizz \pp c' f a c8 f, bes,!16 f' g bes? d8 f,
+   c,16 \dim c' f a c8 r c,2 \Arco
+   \clef tenor
+-  \leftDynamic f'4. \MFespress -\tweak #'minimum-length #13 \bindDynamics f8 \< e4 ( c ) \!
++  \leftDynamic f'4. \MFespress \bindDynamics f8 \< e4 ( c ) \!
+   e2 \> ( d4 ) \! d8. \< ( bes'16 ) \!
+   bes4. \f a8 ~ a \dim g f16 ( e f g
+   e8 ) \p r ees4. \> ees8 \acciaccatura f8 ees16 ( d ees f ) \!
+@@ -181,7 +181,7 @@ SgMbVioloncello =
+ 
+   <<{<c, g'>2:32 <c c'>8: [<c bes'>: <c g'>: <c c'>:]}{s2 s4 \< s8 s16 s32 s \!}>>
+   \tag #'partScore {
+-    <<{<f c'>2: q:}{s4 \ffz s4 s4 s8 -\tweak #'minimum-length #8 \dim s \!}>>
++    <<{<f c'>2: q:}{s4 \ffz s4 s4 s8 \dim s \!}>>
+   }
+   \elseTag #'partScore {
+     <<{<f c'>2: q:}{s4 \ffz s4 s4 s8 \dim s \!}>>
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Clarinetto_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Clarinetto_I_II.ly
+index e889965..f5c6cef 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Clarinetto_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Clarinetto_I_II.ly
+@@ -135,7 +135,7 @@ SgMcClarinettoI = \relative c''' {
+   aes \fz aes aes \fz aes aes \fz aes
+   aes \fz aes aes \fz aes aes \fz aes
+   aes r r f r r
+-  <<{f,1. ~}{s2. -\tweak #'minimum-length #10 \> s2 s4 \!}>>
++  <<{f,1. ~}{s2. \> s2 s4 \!}>>
+ 
+   \bar "||"
+ 
+@@ -157,7 +157,7 @@ SgMcClarinettoI = \relative c''' {
+ 
+   <<{bes1. ~}{\rightDynamic s4 \f \bindDynamics s \> s s s s8 s \!}>>
+   bes4 \bracketedP r r r2 r4
+-  <<{bes1.}{s4 \fz -\tweak #'minimum-length #6 \> s s s s s8 s \!}>>
++  <<{bes1.}{s4 \fz \> s s s s s8 s \!}>>
+   <<{b1.-> ~}{s4 \< s4. s8 \! s4 \> s s8 s \!}>>
+   b2 \p r4 r2 r4
+   \dynamicLineSpannerStandard
+@@ -180,12 +180,12 @@ SgMcClarinettoI = \relative c''' {
+ 
+   \mark \default  % Mark A
+ 
+-  <<{d2 ( c4 f2. )}{s2. s4 -\tweak #'minimum-length #5 \> s s8 s \!}>>
++  <<{d2 ( c4 f2. )}{s2. s4 \> s s8 s \!}>>
+   f,4 \p \< ( b4. f'8 f4 f,4. d'8 ) \!
+-  <<{d2 \f ( c4 f2.)}{s2. s4 -\tweak #'minimum-length #5 \> s s8 s \!}>>
++  <<{d2 \f ( c4 f2.)}{s2. s4 \> s s8 s \!}>>
+   c4 \p \< ( e4. c'8 c4 e,4. b'8 ) \!
+   <<{b2. ( a )}{s2. \f s4 \> s s8 s16 \! s}>>
+-  <<{g1.}{s4 \p \bindDynamics s s -\tweak #'minimum-length #5 \< s s s8 s \!}>>
++  <<{g1.}{s4 \p \bindDynamics s s \< s s s8 s \!}>>
+   <<{g1.}{s2 s4 \> s2 s4 \!}>>
+   g1. \pp
+   \dynamicLineSpannerStandard
+@@ -200,7 +200,7 @@ SgMcClarinettoI = \relative c''' {
+   \mark \default  % Mark A
+ 
+   ees4 \p \< ( aes4. c8 ) c4 ( ees4. aes8 \! )
+-  <<{aes1. ~}{s2. \f -\tweak #'minimum-length #5 \> s4 s s8 s \!}>>
++  <<{aes1. ~}{s2. \f \> s4 s s8 s \!}>>
+   aes4 \p r r r2 r4
+   R1 * 6/4 * 3
+   aes2 \pp ( f4 c aes4. des8 )
+@@ -294,7 +294,7 @@ SgMcClarinettoI = \relative c''' {
+   fes )
+   \override DynamicLineSpanner #'staff-padding = #2.8
+   des2. \< ( ees2 fes4 ) \!
+-  <<{fes1.-^ ~}{s4 \f -\tweak #'minimum-length #7 \> s s s s s8 s \!}>>
++  <<{fes1.-^ ~}{s4 \f \> s s s s s8 s \!}>>
+ 
+   \TempoIIIPPrB
+ 
+@@ -449,7 +449,7 @@ SgMcClarinettoII = \relative c'''{
+   f \fz f f \fz f f \fz f
+   f \fz f f \fz f f \fz f
+   f r r c r r
+-  <<{f,,1. ~}{s2. -\tweak #'minimum-length #10 ^\> s2 s4 \!}>>
++  <<{f,,1. ~}{s2. ^\> s2 s4 \!}>>
+ 
+   \bar "||"
+ 
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Contrabasso.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Contrabasso.ly
+index c6c609e..88a83f0 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Contrabasso.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Contrabasso.ly
+@@ -58,9 +58,9 @@ SgMcContrabasso =
+   d4 \mf \Pizz r r d' r r
+ 
+   \tag #'partScore {
+-    d,4 r <<{r}{s8 s -\tweak #'minimum-length #5.5 \<}>> d'4 r \!  r
+-    g,,4 r r g' -\tweak #'minimum-length #5.5 \> r \! r
+-    c,4 r r -\tweak #'minimum-length #5.5 \< c' r \! r
++    d,4 r <<{r}{s8 s \<}>> d'4 r \!  r
++    g,,4 r r g' \> r \! r
++    c,4 r r \< c' r \! r
+   }
+   \elseTag #'partScore {
+     d,4 r <<{r}{s8 s \<}>> d'4 r \!  r
+@@ -80,7 +80,7 @@ SgMcContrabasso =
+   d8 e c d bes c a bes g gis a a
+ 
+   \tag #'partScore {
+-    <<{d1. ~}{s4 \fp \bindDynamics s s s -\tweak #'minimum-length #8 \> s s8 s \!}>>
++    <<{d1. ~}{s4 \fp \bindDynamics s s s \> s s8 s \!}>>
+   }
+   \elseTag #'partScore {
+     <<{d1. ~}{s4 \fp \bindDynamics s s s \> s s8 s \!}>>
+@@ -155,7 +155,7 @@ SgMcContrabasso =
+   d4 r r d' r r
+ 
+   \tag #'partScore {
+-    <<{d,1.}{s4 -\tweak #'minimum-length #10 \> s2 s s4 \!}>>
++    <<{d,1.}{s4 \> s2 s s4 \!}>>
+   }
+   \elseTag #'partScore {
+     <<{d1.}{s4 \> s2 s s4 \!}>>
+@@ -331,8 +331,8 @@ SgMcContrabasso =
+ 
+   \tag #'partScore {
+     \override DynamicLineSpanner #'staff-padding = #2.6
+-    d4 r r d -\tweak #'minimum-length #5.5 \< r \! r
+-    g,4 \fz r r g -\tweak #'minimum-length #5.5 \> r \! r
++    d4 r r d \< r \! r
++    g,4 \fz r r g \> r \! r
+   }
+   \elseTag #'partScore {
+     d'4 r r d \< r \! r
+@@ -361,9 +361,9 @@ SgMcContrabasso =
+   d4 \Pizz \mf r r d' r r
+ 
+   \tag #'partScore {
+-    d,4 r r -\tweak #'minimum-length #5.5 \< d' r \! r
+-    g,,4 r r g' -\tweak #'minimum-length #5.5 \> r \! r
+-    c,4  r r c' -\tweak #'minimum-length #5.5 \< r \!  r
++    d,4 r r \< d' r \! r
++    g,,4 r r g' \> r \! r
++    c,4  r r c' \< r \!  r
+   }
+   \elseTag #'partScore {
+     d,4 r r \< d' r \! r
+@@ -382,7 +382,7 @@ SgMcContrabasso =
+   d4-. a-. d-. \dim a-. d-. a-.
+ 
+   \tag #'partScore {
+-    <<{d1. -\tweak #'minimum-length #11.5 ~}{s4 \mp \bindDynamics s s \dim}>>
++    <<{d1. ~}{s4 \mp \bindDynamics s s \dim}>>
+   }
+   \elseTag #'partScore {
+     <<{d1. ~}{s4 \mp \bindDynamics s s \dim}>>
+@@ -404,11 +404,11 @@ SgMcContrabasso =
+   <<{ges1.}{s4 \< s s s s s \!}>>
+ 
+   \tag #'partScore {
+-    <<{f1. ~}{s4 \f -\tweak #'minimum-length #10 \> s s s s s \!}>>
++    <<{f1. ~}{s4 \f \> s s s s s \!}>>
+ 
+     \TempoIIIPPrB
+ 
+-    f1. -\tweak #'minimum-length #15 \>
++    f1. \>
+     \noBreak
+   }
+   \elseTag #'partScore {
+@@ -422,7 +422,7 @@ SgMcContrabasso =
+   e1. \!
+ 
+   \tag #'partScore {
+-    <<{f1.}{s4 \p -\tweak #'minimum-length #8 \> s s s s s \!}>>
++    <<{f1.}{s4 \p \> s s s s s \!}>>
+   }
+   \elseTag #'partScore {
+     <<{f1.}{s4 \p \> s s s s s \!}>>
+@@ -431,7 +431,7 @@ SgMcContrabasso =
+   g2. \dim ( gis )
+   a1. \pp
+   \tag #'partScore {
+-    <<{a,1.}{s4 -\tweak #'minimum-length #8 \> s s s s s \!}>>
++    <<{a,1.}{s4 \> s s s s s \!}>>
+   }
+   \elseTag #'partScore {
+     <<{a1.}{s4 \> s s s s s \!}>>
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Corno_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Corno_G_I_II.ly
+index 1326bb9..a7439b1 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Corno_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Corno_G_I_II.ly
+@@ -203,7 +203,7 @@ SgMcCornoI = \relative c'' {
+   \repeat unfold 3 R1 * 6/4
+   \partcombineApart
+   \override Rest #'Y-offset = #1
+-  r2 r4 e2. \pp -\tweak #'minimum-length #9 \> ~
++  r2 r4 e2. \pp \> ~
+   e1. \!
+   \TempoIIIiT
+   \override Rest #'Y-offset = #0
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Corno_III_IV.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Corno_III_IV.ly
+index 5c49ea7..be2ec71 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Corno_III_IV.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Corno_III_IV.ly
+@@ -33,8 +33,8 @@ SgMcCornoIII = \relative c'' {
+   \transposition d
+   r2 r4
+   g4 \p r r g r r
+-  g r r g -\tweak #'minimum-length #4 \< r \! r
+-  c \fp r r c -\tweak #'minimum-length #4 \> r \! r
++  g r r g \< r \! r
++  c \fp r r c \> r \! r
+   f, \p r r f r r
+   bes2-\parenthesize-> \mf bes-\parenthesize-> r
+   aes-\parenthesize-> \f aes-\parenthesize-> r
+@@ -108,7 +108,7 @@ SgMcCornoIII = \relative c'' {
+   ees \fz ees ees \fz ees ees \fz ees
+   ees \fz ees ees \fz ees ees \fz ees
+   ees4 r r g r r
+-  <<{c,,1. ~}{s2. -\tweak #'minimum-length #10 \> s2 s4 \!}>>
++  <<{c,,1. ~}{s2. \> s2 s4 \!}>>
+ 
+   \bar "||"
+ 
+@@ -131,12 +131,12 @@ SgMcCornoIII = \relative c'' {
+   r r f,-. c'-. r r
+   r r aes-. d!-. r r
+   r r c-. c-. r r
+-  <<{c1.}{s4 \pp -\tweak #'minimum-length #5 \< s s s s s8 s8 \!}>>
++  <<{c1.}{s4 \pp \< s s s s s8 s8 \!}>>
+ 
+   \mark \default  % Mark A
+ 
+   <<{c1.->}{s4 s s s \> s s8 s16 s \!}>>
+-  <<{c1.}{s4 \pp -\tweak #'minimum-length #5 \< s s s s s8 s8 \!}>>
++  <<{c1.}{s4 \pp \< s s s s s8 s8 \!}>>
+   <<{c1.->}{s4 s s s \> s s8 s16 s \!}>>
+   e2. \p ~ e4 r r
+   R1 * 6/4
+@@ -216,8 +216,8 @@ SgMcCornoIII = \relative c'' {
+   c r c r c-. g-.
+   g-. g-. g-. g-. g-. g-.
+   g-. g-. g-. \dim g-. g-. g-.
+-  <<{c,1. ~}{s4 \mp -\tweak #'minimum-length #7 \> s s s s s8 s \!}>>
+-  <<{c1. ~}{s4 \p -\tweak #'minimum-length #5 \> s s s s s8 s \!}>>
++  <<{c,1. ~}{s4 \mp \> s s s s s8 s \!}>>
++  <<{c1. ~}{s4 \p \> s s s s s8 s \!}>>
+   c4 r r r2 r4
+   R1 * 6/4 * 3
+ 
+@@ -236,7 +236,7 @@ SgMcCornoIII = \relative c'' {
+   aes1. \pp ~
+   \override DynamicLineSpanner #'staff-padding = #2.2
+   <<{aes1.}{s4 \< s s s s s \!}>>
+-  <<{ees1.-^ ~}{s4 \f -\tweak #'minimum-length #5 \> s s s s s \!}>>
++  <<{ees1.-^ ~}{s4 \f \> s s s s s \!}>>
+   \dynamicLineSpannerStandard
+ 
+   \TempoIIIPPrB
+@@ -298,8 +298,8 @@ SgMcCornoIV = \relative c'{
+   r2 r4
+   g4 \p r r g r r
+   \override DynamicLineSpanner #'staff-padding = #3
+-  g r r g -\tweak #'minimum-length #3.4 \< r \! r
+-  c \fp r r c -\tweak #'minimum-length #4 \> r \! r
++  g r r g \< r \! r
++  c \fp r r c \> r \! r
+   \dynamicLineSpannerStandard
+   f, \p r r f r r
+   R1 * 6/4 * 7
+@@ -371,7 +371,7 @@ SgMcCornoIV = \relative c'{
+   c \fz c c \fz c c \fz c
+   c \fz c c \fz c c \fz c
+   c4 r r c r r
+-  <<{c,1. ~}{s2. -\tweak #'minimum-length #10 \> s2 s4 \!}>>
++  <<{c,1. ~}{s2. \> s2 s4 \!}>>
+ 
+   \bar "||"
+ 
+@@ -458,8 +458,8 @@ SgMcCornoIV = \relative c'{
+   c, r c r c-. g'-.
+   g,-. g-. g-. g-. g-. g-.
+   g-. g-. g-. \dim g-. g-. g-.
+-  <<{c,1. ~}{s4 ^\mp -\tweak #'minimum-length #8 ^\> s s s s s8 s \!}>>
+-  <<{c1. ~}{s4 ^\p -\tweak #'minimum-length #6 ^\> s s s s s8 s \!}>>
++  <<{c,1. ~}{s4 ^\mp ^\> s s s s s8 s \!}>>
++  <<{c1. ~}{s4 ^\p ^\> s s s s s8 s \!}>>
+   c4 r r r2 r4
+   R1 * 6/4 * 3
+ 
+@@ -471,7 +471,7 @@ SgMcCornoIV = \relative c'{
+   R1 * 6/4 * 12
+   aes1. ^\pp ~
+   <<{aes1.}{s4 ^\< s s s s s \!}>>
+-  <<{ees1.-^ ~}{s4 ^\f -\tweak #'minimum-length #5 ^\> s s s s s \!}>>
++  <<{ees1.-^ ~}{s4 ^\f ^\> s s s s s \!}>>
+ 
+   \TempoIIIPPrB
+ 
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Corno_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Corno_I_II.ly
+index c5de7ea..53825af 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Corno_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Corno_I_II.ly
+@@ -102,7 +102,7 @@ SgMcCornoI = \relative c'' {
+   c \fz c c \fz c c \fz c
+   c \fz c c \fz c c \fz c
+   c r r e r r
+-  <<{a,1. ~}{s2. -\tweak #'minimum-length #10 \> s2 s4 \!}>>
++  <<{a,1. ~}{s2. \> s2 s4 \!}>>
+ 
+   \bar "||"
+ 
+@@ -134,12 +134,12 @@ SgMcCornoI = \relative c'' {
+   r r a,-. d-. r r
+   r r d-. f-. r r
+   r r c!-. e-. r r
+-  <<{dis1. (}{s4 \p -\tweak #'minimum-length #6 \< s s s s s8 s \!}>>
++  <<{dis1. (}{s4 \p \< s s s s s8 s \!}>>
+ 
+   \mark \default  % Mark A
+ 
+-  fis2 e4 ~ <<{e2. )}{s4 -\tweak #'minimum-length #5 \> s s8 s \!}>>
+-  <<{dis1. (}{s4 \pp -\tweak #'minimum-length #7  \< s s s s s8 s \!}>>
++  fis2 e4 ~ <<{e2. )}{s4 \> s s8 s \!}>>
++  <<{dis1. (}{s4 \pp \< s s s s s8 s \!}>>
+   fis2 e4 ~ <<{e2. )}{s4 \> s s8 s \!}>>
+   e2. \p ~ e4 r r
+   R1 * 6/4 * 5
+@@ -150,7 +150,7 @@ SgMcCornoI = \relative c'' {
+   r2 r4 r a' \p ( g )
+   b1. ~
+   <<{b}{s4 \< s s s s s8 s \!}>>
+-  <<{cis1. (}{s4 \fz \bindDynamics s s s -\tweak #'minimum-length #4 \< s s \!}>>
++  <<{cis1. (}{s4 \fz \bindDynamics s s s \< s s \!}>>
+   <<{d2. f )}{\rightDynamic s4 \f s4 \< s s s s \!}>>
+   e2. ( b2 \dim cis4 )
+   d2. \p ( a2 \dim b4 )
+@@ -174,7 +174,6 @@ SgMcCornoI = \relative c'' {
+   \noBreak
+   \TempoIIIAcc
+ 
+-  \once \override Voice.MultiMeasureRest #'minimum-length = #16
+   R1 * 6/4 * 4
+ 
+   \TempoIIIViv
+@@ -227,7 +226,7 @@ SgMcCornoI = \relative c'' {
+   r2 r4 r r b4 \pp (
+   d c ) r r2 r4
+   R1 * 6/4 * 4
+-  <<{c1.-^ ~}{s4 \f -\tweak #'minimum-length #5 \> s s s s s8 s \!}>>
++  <<{c1.-^ ~}{s4 \f \> s s s s s8 s \!}>>
+ 
+   \TempoIIIPPrB
+ 
+@@ -284,8 +283,8 @@ SgMcCornoII = \relative c'{
+   r2 r4
+   a4 \p r r a r r
+   \override DynamicLineSpanner #'staff-padding = #3.5
+-  a r r a -\tweak #'minimum-length #4 \< r \bindDynamics r
+-  d \fp r r d -\tweak #'minimum-length #4 \> r \! r
++  a r r a \< r \bindDynamics r
++  d \fp r r d \> r \! r
+   \dynamicLineSpannerStandard
+   g,4 \p r r g r r
+   e'2-> \mf e-> r
+@@ -363,7 +362,7 @@ SgMcCornoII = \relative c'{
+   a \fz a a \fz a a \fz a
+   a \fz a a \fz a a \fz a
+   a r r a r r
+-  <<{a1. ~}{s2. -\tweak #'minimum-length #10 \> s2 s4 \!}>>
++  <<{a1. ~}{s2. \> s2 s4 \!}>>
+ 
+   \bar "||"
+ 
+@@ -422,7 +421,6 @@ SgMcCornoII = \relative c'{
+   \noBreak
+   \TempoIIIAcc
+ 
+-  \once \override Voice.MultiMeasureRest #'minimum-length = #15
+   R1 * 6/4 * 4
+ 
+   \TempoIIIViv
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Fagotto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Fagotto_G_I_II.ly
+index b140b0b..71f89ee 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Fagotto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Fagotto_G_I_II.ly
+@@ -38,7 +38,7 @@ SgMcFagottoI = \relative c' {
+   r d \< ( f a d c \bindDynamics bes \> a g f e d ) \!
+   \partcombineAutomatic
+   cis'2 %{\mf%} ( b4 ) \dynamicSpannerOff cis2 \dim ( b4 )
+-  <<{cis4 f ( e d c! b}{s4 -\tweak #'minimum-length #4 \< s \f \> s s s s8 s \!}>>
++  <<{cis4 f ( e d c! b}{s4 \< s \f \> s s s s8 s \!}>>
+   a4 ) %{\p%} \partcombineChords r r r2 r4
+   R1 * 6/4
+   e2. \pp ( f
+@@ -324,7 +324,7 @@ SgMcFagottoII = \relative c,{
+   <<{g,2 c1}{s8 s %{\<%} s s s s \! s %{\>%} s s s s s \!}>>
+   <<{f,2 bes g4-. gis-.}{s8 s %{\<%} s s s s \! s %{\>%} s s s s s \!}>>
+   a4 \mf a'2 \dynamicSpannerOff a,4 \dim a'2
+-  <<{a,4 a'2 ~ a2. ~}{s4 -\tweak #'minimum-length #4 \< s \f \> s s s s8 s \!}>>
++  <<{a,4 a'2 ~ a2. ~}{s4 \< s \f \> s s s s8 s \!}>>
+   a4 \p r r r2 r4
+   R1 * 6/4
+   cis,2. \pp ( c
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Fagotto_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Fagotto_I_II.ly
+index 3b675de..cf19d50 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Fagotto_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Fagotto_I_II.ly
+@@ -38,7 +38,7 @@ SgMcFagottoI = \relative c' {
+   r d ( \< g bes e d \bindDynamics c \> bes a g f e \! )
+   r d \< ( f a d c \bindDynamics bes \> a g f e d ) \!
+   cis'2 \mf ( b4 ) cis2 \dim ( b4 )
+-  <<{cis4 f ( e d c! b}{s4 -\tweak #'minimum-length #5 \< s \f \> s s s s8 s \!}>>
++  <<{cis4 f ( e d c! b}{s4 \< s \f \> s s s s8 s \!}>>
+   a4 ) \p r r r2 r4
+   R1 * 6/4
+   e2. \pp ( f
+@@ -117,7 +117,7 @@ SgMcFagottoI = \relative c' {
+   d, \fz f a \fz bes d \fz f
+   a \fz f d \fz bes a \fz f
+   d r r d' r r
+-  <<{d,,1. ~}{s2. -\tweak #'minimum-length #10 \> s2 s4 \!}>>
++  <<{d,,1. ~}{s2. \> s2 s4 \!}>>
+ 
+ 
+   \bar "||"
+@@ -158,10 +158,10 @@ SgMcFagottoI = \relative c' {
+   d )
+   e! (
+   f )
+-  <<{f (}{s4 \p -\tweak #'minimum-length #5 \< s s s s s8 s \!}>>
++  <<{f (}{s4 \p \< s s s s s8 s \!}>>
+   \mark \default  % Mark A
+   <<{fis1. )}{s4 s s \> s s s8 s \!}>>
+-  <<{f1. (}{s4 \p -\tweak #'minimum-length #5 \< s s s s s8 s \!}>>
++  <<{f1. (}{s4 \p \< s s s s s8 s \!}>>
+   <<{fis1. )}{s4 s \bracketedHairpin s \> s s s8 s \!}>>
+   cis2. \bracketedP ~ cis4 r r
+   R1 * 6/4
+@@ -181,7 +181,7 @@ SgMcFagottoI = \relative c' {
+   \mark \default  % Mark A
+   c4 r r r2 r4
+   R1 * 6/4 * 2
+-  <<{bes1. (}{s4 \fp -\tweak #'minimum-length #6 \> s s s s s8 s \!}>>
++  <<{bes1. (}{s4 \fp \> s s s s s8 s \!}>>
+   a4 ) r r r2 r4
+   R1 * 6/4 * 5
+   \TempoIIIAcc
+@@ -319,7 +319,7 @@ SgMcFagottoII = \relative c,{
+   <<{g,2 c1}{s8 s \< s s s s \! s \> s s s s s \!}>>
+   <<{f,2 bes g4-. gis-.}{s8 s \< s s s s s \> s s s s s \!}>>
+   a4 \mf a'2 \dynamicSpannerOff a,4 \dim a'2
+-  <<{a,4 a'2 ~ a2. ~}{s4 -\tweak #'minimum-length #4 \< s \f \> s s s s8 s \!}>>
++  <<{a,4 a'2 ~ a2. ~}{s4 \< s \f \> s s s s8 s \!}>>
+   a4 \p r r r2 r4
+   R1 * 6/4
+   cis,2. \pp ( c
+@@ -406,7 +406,7 @@ SgMcFagottoII = \relative c,{
+   a \fz f d \fz bes a \fz f
+   \dynamicLineSpannerStandard
+   d r r d' r r
+-  <<{d,1. ~}{s2. -\tweak #'minimum-length #10 \> s2 s4 \!}>>
++  <<{d,1. ~}{s2. \> s2 s4 \!}>>
+ 
+   \bar "||"
+ 
+@@ -445,12 +445,12 @@ SgMcFagottoII = \relative c,{
+   d-. r d-. r d-. r
+   d-. r r r2 r4
+   R1 * 6/4 * 5
+-  <<{b''1. (}{s4 \p -\tweak #'minimum-length #4 \< s s s s s8 s \!}>>
++  <<{b''1. (}{s4 \p \< s s s s s8 s \!}>>
+ 
+   \mark \default  % Mark A
+ 
+   <<{c!1. )}{s4 s s \> s s s8 s \!}>>
+-  <<{b1. (}{s4 \p -\tweak #'minimum-length #4 \< s s s s s8 s \!}>>
++  <<{b1. (}{s4 \p \< s s s s s8 s \!}>>
+   <<{c1. )}{s4 s \bracketedHairpin s \> s s s8 s \!}>>
+   cis2. \bracketedP ~ cis4 r r
+   d,,4 \p ( a' d fis a d)
+@@ -472,7 +472,7 @@ SgMcFagottoII = \relative c,{
+ 
+   c4 r r r2 r4
+   R1 * 6/4 * 2
+-  <<{bes,1. (}{s4 ^\fp -\tweak #'minimum-length #7 ^\> s s s s s8 s \!}>>
++  <<{bes,1. (}{s4 ^\fp ^\> s s s s s8 s \!}>>
+   a'4 ) r r r2 r4
+   R1 * 6/4 * 5
+   \TempoIIIAcc
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Flauto_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Flauto_I_II.ly
+index 4873a74..251a5ac 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Flauto_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Flauto_I_II.ly
+@@ -148,7 +148,7 @@ SgMcFlautoI = \relative c''' {
+   d!4 r r r2 r4
+   R1 * 6/4
+   d,4 ( \bracketedP \< g4. b8 b4 d4. g8 ) \!
+-  <<{g1.}{s4 \fz -\tweak #'minimum-length #7 \> s s s s s8 s \!}>>
++  <<{g1.}{s4 \fz \> s s s s s8 s \!}>>
+   gis2 \fz ( e4 b gis4. cis8 )
+   cis2 ( \> b4 gis2 e4 ) \!
+   gis,1. \p \dim ( ~
+@@ -173,10 +173,10 @@ SgMcFlautoI = \relative c''' {
+   d )
+   e! (
+   f )
+-  <<{f1.}{s4 \p -\tweak #'minimum-length #7 \< s s s s s8 s \!}>>
++  <<{f1.}{s4 \p \< s s s s s8 s \!}>>
+   \mark \default  % Mark F
+   fis!4 (\< b4. a8 \! a4 \> fis d ) \!
+-  <<{eis1.}{s4 \p -\tweak #'minimum-length #7 \< s s s s s8 s \!}>>
++  <<{eis1.}{s4 \p \< s s s s s8 s \!}>>
+   fis4 ( \< b4. a8 \! a4 \> fis d ) \!
+   cis r r r2 r4
+ 
+@@ -187,8 +187,8 @@ SgMcFlautoI = \relative c''' {
+     a,2. \< \startTrillSpan \times 6/8 {a8 ( \stopTrillSpan b cis d e fis gis a ) \!}
+   }
+ 
+-  <<{e1. ~}{s4 s s -\tweak #'minimum-length #7 \< s s s8 s \!}>>
+-  <<{e1.}{s4 s s -\tweak #'minimum-length #7 \> s s s8 s \!}>>
++  <<{e1. ~}{s4 s s \< s s s8 s \!}>>
++  <<{e1.}{s4 s s \> s s s8 s \!}>>
+   e1. ( \pp ~
+   e1.
+   c4 ) r r r2 r4
+@@ -210,7 +210,7 @@ SgMcFlautoI = \relative c''' {
+   \allowPageTurn
+   \override DynamicLineSpanner #'staff-padding = #2
+   c,4 \bracketedP ( \< f4. a8 ) a4 ( c4. f8 ) \!
+-  <<{f1.}{s4 \fz -\tweak #'minimum-length #9 \> s s s s s8 s \!}>>
++  <<{f1.}{s4 \fz \> s s s s s8 s \!}>>
+   fis2 \p ( d4 a fis?4. \> b8 )
+   \dynamicLineSpannerStandard
+   b2 ( a4 fis2 d4 ) \!
+@@ -301,7 +301,6 @@ SgMcFlautoI = \relative c''' {
+   \noBreak
+   \TempoIIIPPrB
+ 
+-  \once \override MultiMeasureRest #'minimum-length = #20
+   R1 * 6/4 * 6
+   \noBreak
+ 
+@@ -312,7 +311,7 @@ SgMcFlautoI = \relative c''' {
+   \cueDuringWithClef #"scoreSgMcVioloncello" #DOWN "bass" {s4 * 0 ^\markup { \fontsize #-3 "Vlc."} R1 * 6/4 * 2}
+   \oneMMRNumberOn
+ 
+-  <<{d''1. ~}{s4 \mp -\tweak #'minimum-length #8 \< s s s s s \!}>>
++  <<{d''1. ~}{s4 \mp \< s s s s s \!}>>
+   <<{d1.}{s4 \< s s s s s \!}>>
+ 
+   \mark \default  % Mark L
+@@ -454,9 +453,9 @@ SgMcFlautoII = \relative c''{
+   fis
+   \noBreak
+   \override DynamicLineSpanner #'staff-padding = #2
+-  <<{g ~}{s4 -\tweak #'minimum-length #7 \< s s s s s \!}>>
++  <<{g ~}{s4 \< s s s s s \!}>>
+   \noBreak
+-  <<{g1.  ~}{s4 s2 -\tweak #'minimum-length #7 \< s s4 \!}>>
++  <<{g1.  ~}{s4 s2 \< s s4 \!}>>
+   <<{g2. ( d )}{s4 s \> s s s s8 s \!}>>
+   \dynamicLineSpannerStandard
+   R1 * 6/4 * 7
+@@ -466,7 +465,7 @@ SgMcFlautoII = \relative c''{
+   R1 * 6/4 * 2
+   \override DynamicLineSpanner #'staff-padding = #2
+   b'4 ( \bracketedP \< b4. g'8 g4 b4. b8 ) \!
+-  <<{bes1.}{s4 \fz -\tweak #'minimum-length #7 \> s s s s s8 s \!}>>
++  <<{bes1.}{s4 \fz \> s s s s s8 s \!}>>
+   e2 \fz ( b!4 ~ b gis2 )
+   gis2. ( \> e2 gis,4 ) \!
+   e1. \p \dim ( ~
+@@ -584,7 +583,6 @@ SgMcFlautoII = \relative c''{
+   \noBreak
+   \TempoIIIPPrB
+ 
+-  \once \override MultiMeasureRest #'minimum-length = #18
+   R1 * 6/4 * 6
+   \noBreak
+ 
+@@ -598,7 +596,7 @@ SgMcFlautoII = \relative c''{
+   }
+   \oneMMRNumberOn
+ 
+-  <<{d'1. ~}{s4 \mp -\tweak #'minimum-length #8 \< s s s s s \!}>>
++  <<{d'1. ~}{s4 \mp \< s s s s s \!}>>
+   <<{d1.}{s4 \< s s s s s \!}>>
+ 
+   \mark \default  % Mark L
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Oboe_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Oboe_G_I_II.ly
+index 0c4650d..c77b163 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Oboe_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Oboe_G_I_II.ly
+@@ -408,7 +408,7 @@ SgMcOboeII = \relative c''{
+   \repeat unfold 7 R1 * 6/4
+   \dynamicSpannerOff
+   <<{a1.-> ~}{s4 \f s s s \dim}>>
+-  <<{a4}{s8 -\tweak #'minimum-length #4 \< s \bindDynamics}>> a4 ( \> g f e d \!
++  <<{a4}{s8 \< s \bindDynamics}>> a4 ( \> g f e d \!
+   e ) \p r r r2 r4
+   \repeat unfold 6 R1 * 6/4
+   d'4 \f \< ( cis f e bes' a ) \!
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Oboe_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Oboe_I_II.ly
+index 85e6088..9e41bf6 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Oboe_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Oboe_I_II.ly
+@@ -111,7 +111,7 @@ SgMcOboeI = \relative c'' {
+   f \fz f f \fz f f \fz f
+   f \fz f f \fz f f \fz f
+   a r r a r r
+-  <<{d,,1.}{s2. -\tweak #'minimum-length #10 \> s2 s4 \!}>>
++  <<{d,,1.}{s2. \> s2 s4 \!}>>
+ 
+   \bar "||"
+ 
+@@ -162,17 +162,17 @@ SgMcOboeI = \relative c'' {
+ 
+   fis4 ) r r r2 r4
+   R1 * 6/4 * 3
+-  <<{f1.}{s4 \p -\tweak #'minimum-length #6 \< s s s s s8 s \!}>>
++  <<{f1.}{s4 \p \< s s s s s8 s \!}>>
+ 
+   \mark \default  % Mark A
+ 
+   fis!4 ( \< b4. a8 \! a4 \> fis d ) \!
+-  <<{eis1.}{s4 \p -\tweak #'minimum-length #6 \< s s s s s8 s \!}>>
++  <<{eis1.}{s4 \p \< s s s s s8 s \!}>>
+   fis4 ( \< b4. a8 \! a4 \> fis d ) \!
+   cis4 r r r2 r4
+   R1 * 6/4
+-  <<{cis1. (}{s4 \p  \bindDynamics  s s -\tweak #'minimum-length #5 \< s s s8 s \!}>>
+-  <<{d1. )}{s4 s s -\tweak #'minimum-length #5 \> s s s8 s \!}>>
++  <<{cis1. (}{s4 \p  \bindDynamics  s s \< s s s8 s \!}>>
++  <<{d1. )}{s4 s s \> s s s8 s \!}>>
+   c!1. \pp
+   d (
+   c4 ) r r r2 r4
+@@ -294,9 +294,9 @@ SgMcOboeI = \relative c'' {
+   \override DynamicLineSpanner #'staff-padding = #2
+   d1. \p ~
+   \noBreak
+-  <<{d}{s4 -\tweak #'minimum-length #5 \< s s s s s \!}>>
+-  <<{d'1. ~}{s4 \mf -\tweak #'minimum-length #8 \< s s s s s \!}>>
+-  <<{d1.}{s4 -\tweak #'minimum-length #8 \< s s s s \!}>>
++  <<{d}{s4 \< s s s s s \!}>>
++  <<{d'1. ~}{s4 \mf \< s s s s s \!}>>
++  <<{d1.}{s4 \< s s s s \!}>>
+ 
+   \mark \default  % Mark A
+ 
+@@ -341,7 +341,7 @@ SgMcOboeII = \relative c''{
+   r2 r4
+   R1 * 6/4 * 7
+   \override DynamicLineSpanner #'staff-padding = #2
+-  <<{a1.-> ~}{s4 \f s s s -\tweak #'minimum-length #7 \dim}>>
++  <<{a1.-> ~}{s4 \f s s s \dim}>>
+   <<{a4}{s8 \< s }>> a4 ( \> g f e d \!
+   e ) \p r r r2 r4
+   R1 * 6/4 * 6
+@@ -422,7 +422,7 @@ SgMcOboeII = \relative c''{
+   d \fz d d \fz d d \fz d
+   d \fz d d \fz d d \fz d
+   f r r d r r
+-  <<{d,1. ~}{s2. -\tweak #'minimum-length #10 \> s2 s4 \!}>>
++  <<{d,1. ~}{s2. \> s2 s4 \!}>>
+ 
+   \bar "||"
+ 
+@@ -442,7 +442,7 @@ SgMcOboeII = \relative c''{
+   }
+   \oneMMRNumberOn
+ 
+-  <<{g1. ~}{s4 \f -\tweak #'minimum-length #8 \> s s s s s8 s \!}>>
++  <<{g1. ~}{s4 \f \> s s s s s8 s \!}>>
+   g4 r r r2 r4
+   \override DynamicLineSpanner #'staff-padding = #2
+   \rightDynamic e4 \p \< ( g4. c8 \! c4 \> g4. e8 ) \!
+@@ -491,9 +491,9 @@ SgMcOboeII = \relative c''{
+   }
+   \oneMMRNumberOn
+ 
+-  <<{f1. ~}{s4 \f -\tweak #'minimum-length #6 \> s s s s s8 s \!}>>
++  <<{f1. ~}{s4 \f \> s s s s s8 s \!}>>
+   f4 \p r r r2 r4
+-  <<{f'1.}{s4 \fz -\tweak #'minimum-length #7 \> s s s s s8 s \!}>>
++  <<{f'1.}{s4 \fz \> s s s s s8 s \!}>>
+   <<{fis!2. ( d ~}{s4 \p s s s s \>}>>
+   d2. a2 fis4 \! )
+   f2. \pp d ~
+@@ -586,7 +586,7 @@ SgMcOboeII = \relative c''{
+ 
+   R1 * 6/4 * 2
+   \override DynamicLineSpanner #'staff-padding = #2
+-  <<{e1.}{\rightDynamic s4 \bracketedPP -\tweak #'minimum-length #10 \< s s s s s8 s \!}>>
++  <<{e1.}{\rightDynamic s4 \bracketedPP \< s s s s s8 s \!}>>
+   <<{f1.-^ ~}{s4 \f \> s s s s s8 s \!}>>
+ 
+   \TempoIIIPPrB
+@@ -600,9 +600,9 @@ SgMcOboeII = \relative c''{
+   d1. \p ~
+   \noBreak
+   \hairpinToBarLineTrue
+-  <<{d1.}{s4 -\tweak #'minimum-length #8 \< s s s s \!}>>
+-  <<{d'1. ~}{s4 \mf -\tweak #'minimum-length #8 \< s s s s s \!}>>
+-  <<{d1.}{s4 -\tweak #'minimum-length #8 \< s s s s \!}>>
++  <<{d1.}{s4 \< s s s s \!}>>
++  <<{d'1. ~}{s4 \mf \< s s s s s \!}>>
++  <<{d1.}{s4 \< s s s s \!}>>
+   \hairpinToBarLineFalse
+ 
+   \mark \default  % Mark A
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Timpani.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Timpani.ly
+index adc24f3..0da7db8 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Timpani.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Timpani.ly
+@@ -49,8 +49,8 @@ SgMcTimpani =
+   d r d r d-. a-.
+ 
+   \tag #'partScore {
+-    <<{d1. \startTrillSpan}{s4 \fz -\tweak #'minimum-length #7 \> s s s s s8 s \!}>>
+-    <<{d1.}{s4 s s \p -\tweak #'minimum-length #7 \> s s s8 s \!}>>
++    <<{d1. \startTrillSpan}{s4 \fz \> s s s s s8 s \!}>>
++    <<{d1.}{s4 s s \p \> s s s8 s \!}>>
+     d1. \pp
+     <<{d1.}{s4 s s s s s8 s \stopTrillSpan}>>
+     d1. \f \startTrillSpan
+@@ -99,7 +99,7 @@ SgMcTimpani =
+   d4 r d r8 d d4-. a-.
+ 
+   \tag #'partScore {
+-    <<{d1. \startTrillSpan}{s4 \fp -\tweak #'minimum-length #7 \> s s s s s8 s \!}>>
++    <<{d1. \startTrillSpan}{s4 \fp \> s s s s s8 s \!}>>
+   }
+   \elseTag #'partScore {
+     <<{d1. \startTrillSpan}{s4 \fp \> s s s s s8 s \!}>>
+@@ -138,7 +138,7 @@ SgMcTimpani =
+   d4 r r d r r
+ 
+   \tag #'partScore {
+-    <<{d1. \trill}{s4 -\tweak #'minimum-length #10 \> s s s s s\!}>>
++    <<{d1. \trill}{s4 \> s s s s s\!}>>
+   }
+   \elseTag #'partScore {
+     <<{d1.}{s4 \startTrillSpan \> s s s s s \stopTrillSpan \!}>>
+@@ -297,7 +297,6 @@ SgMcTimpani =
+   \TempoIIIPPrB
+ 
+   \tag #'partScore
+-  \once \override MultiMeasureRest #'minimum-length = #16
+   R1 * 6/4 * 4
+   \tag #'partScore
+   \noBreak
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Tromba_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Tromba_I_II.ly
+index febb31f..29f71fb 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Tromba_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Tromba_I_II.ly
+@@ -106,7 +106,7 @@ SgMcTrombaI = \relative c'' {
+   d \fz d d \fz d d \fz d
+   d \fz d d \fz d d \fz d
+   d r r d r r
+-  <<{d,1. ~}{s2. -\tweak #'minimum-length #10 \> s2 s4 \!}>>
++  <<{d,1. ~}{s2. \> s2 s4 \!}>>
+ 
+   \bar "||"
+ 
+@@ -147,7 +147,6 @@ SgMcTrombaI = \relative c'' {
+   \noBreak
+   \TempoIIIAcc
+ 
+-  \once \override Voice.MultiMeasureRest #'minimum-length = #16
+   R1 * 6/4 * 4
+ 
+   \noBreak
+@@ -193,14 +192,12 @@ SgMcTrombaI = \relative c'' {
+   \noBreak
+   \TempoIIIPPrB
+ 
+-  \once \override Voice.MultiMeasureRest #'minimum-length = #20
+   R1 * 6/4 * 6
+   \noBreak
+   \once \override Score.MetronomeMark #'X-offset = #6
+ 
+   \TempoIIIiT
+ 
+-  \once \override Voice.MultiMeasureRest #'minimum-length = #16
+ 
+   \oneMMRNumberOff
+   \cueDuringWithClef #"scoreSgMcVioloncelloI" #DOWN "bass" {s4 * 0 ^\markup { \fontsize #-3 "Cello"} R1 * 6/4 * 4}
+@@ -321,7 +318,7 @@ SgMcTrombaII = \relative c'{
+   d \fz d d \fz d d \fz d
+   d \fz d d \fz d d \fz d
+   d r r d r r
+-  <<{d1. ~}{s2. -\tweak #'minimum-length #10 \> s2 s4 \!}>>
++  <<{d1. ~}{s2. \> s2 s4 \!}>>
+ 
+   \bar "||"
+ 
+@@ -354,7 +351,6 @@ SgMcTrombaII = \relative c'{
+   \noBreak
+   \TempoIIIAcc
+ 
+-  \once \override Voice.MultiMeasureRest #'minimum-length = #17
+   R1 * 6/4 * 4
+ 
+   \noBreak
+@@ -400,7 +396,6 @@ SgMcTrombaII = \relative c'{
+   \noBreak
+   \TempoIIIPPrB
+ 
+-  \once \override Voice.MultiMeasureRest #'minimum-length = #20
+   R1 * 6/4 * 6
+   \once \override Score.MetronomeMark #'X-offset = #6
+ 
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Viola.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Viola.ly
+index 8512dbc..efee679 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Viola.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Viola.ly
+@@ -48,13 +48,13 @@ SgMcViola =
+   \tag #'partScore {
+     <<
+       {a2. a ~}{
+-        \rightDynamic s4 \p -\tweak #'minimum-length #5 \< s4
+-        -\tweak #'minimum-length #4 \> s4 \! s4 \< s4 -\tweak #'minimum-length #4 \> s \!
++        \rightDynamic s4 \p \< s4
++        \> s4 \! s4 \< s4 \> s \!
+       }
+     >>
+   }
+   \elseTag #'partScore {
+-    <<{a2. a ~}{\rightDynamic s4 \p -\tweak #'minimum-length #5 \< s4 \> s4 \! s4 \< s4 \> s \!}>>
++    <<{a2. a ~}{\rightDynamic s4 \p \< s4 \> s4 \! s4 \< s4 \> s \!}>>
+   }
+ 
+   a4 r r r2 r4
+@@ -167,7 +167,7 @@ SgMcViola =
+   <f a> r r <a, d a'> r r
+ 
+   \tag #'partScore {
+-    <<{d,1.}{s4 -\tweak #'minimum-length #10 \> s2 s s4 \!}>>
++    <<{d,1.}{s4 \> s2 s s4 \!}>>
+   }
+   \elseTag #'partScore {
+     <<{d1.}{s4 \> s2 s s4 \!}>>
+@@ -207,7 +207,7 @@ SgMcViola =
+   a2. c \f
+ 
+   \tag #'partScore {
+-    <<{fis,2. ( ~ fis2 d4 )}{s4 -\tweak #'minimum-length #6 \dim s \> s4 s s s \!}>>
++    <<{fis,2. ( ~ fis2 d4 )}{s4 \dim s \> s4 s s s \!}>>
+   }
+   \elseTag #'partScore {
+     <<{fis2. ( ~ fis2 d4 )}{s4 \dim s \> s4 s s s \!}>>
+@@ -325,13 +325,13 @@ SgMcViola =
+   \tag #'partScore {
+     <<
+       {a2. a ~}{
+-        \rightDynamic s4 \p -\tweak #'minimum-length #5 \< s4
+-        -\tweak #'minimum-length #4 \> s4 \! s4 \< s4 -\tweak #'minimum-length #4 \> s \!
++        \rightDynamic s4 \p \< s4
++        \> s4 \! s4 \< s4 \> s \!
+       }
+     >>
+   }
+   \elseTag #'partScore {
+-    <<{a2. a ~}{\rightDynamic s4 \p -\tweak #'minimum-length #5 \< s4 \> s4 \! s4 \< s4 \> s \!}>>
++    <<{a2. a ~}{\rightDynamic s4 \p \< s4 \> s4 \! s4 \< s4 \> s \!}>>
+   }
+ 
+   a4 r r r2 r4
+@@ -381,7 +381,7 @@ SgMcViola =
+   \acciaccatura a8 d,1. \fp ~
+ 
+   \tag #'partScore {
+-    <<{d1.}{s2. s -\tweak #'minimum-length #7 \dim}>>
++    <<{d1.}{s2. s \dim}>>
+   }
+   \elseTag #'partScore {
+     <<{d1.}{s2. s \dim}>>
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Violino_I.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Violino_I.ly
+index 472bd42..4e75503 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Violino_I.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Violino_I.ly
+@@ -72,13 +72,13 @@ SgMcViolinoI =
+   \tag #'partScore {
+     <<
+       {c!4. ( d8 b d) c4. ( d8 b d )}{
+-        \rightDynamic s4 \p -\tweak #'minimum-length #5 \< s4
+-        -\tweak #'minimum-length #4 \> s4 \! s4 \< s4 -\tweak #'minimum-length #4 \> s \!
++        \rightDynamic s4 \p \< s4
++        \> s4 \! s4 \< s4 \> s \!
+       }
+     >>
+   }
+   \elseTag #'partScore {
+-    <<{c!4. ( d8 b d) c4. ( d8 b d )}{\rightDynamic s4 \p -\tweak #'minimum-length #5 \< s4 \> s4 \! s4 \< s4 \> s \!}>>
++    <<{c!4. ( d8 b d) c4. ( d8 b d )}{\rightDynamic s4 \p \< s4 \> s4 \! s4 \< s4 \> s \!}>>
+   }
+   c4 ( \< f e \bindDynamics d \> c bes! ) \!
+   a4. \pp ( bes8 gis a ) a4. ( bes8 gis a )
+@@ -122,7 +122,7 @@ SgMcViolinoI =
+     <<
+       {fis1.}{
+         s4 \fp s s s \< s s8 \once \override DynamicText #'self-alignment-X = #-1.3 s \ff
+-        -\tweak #'stencil ##f -\tweak #'minimum-length #3 \<
++        -\tweak #'stencil ##f \<
+       }
+     >>
+     \once \override DynamicText #'self-alignment-X = #-0.5 a4-> \fz g!4 fis a-> \fz g gis
+@@ -152,7 +152,7 @@ SgMcViolinoI =
+   r8 e a4-. a,-. r2 r4
+ 
+   \tag #'partScore {
+-    r8 a \p a b -\tweak #'minimum-length #8 \> b4-. r8 \! a a b b4-.
++    r8 a \p a b \> b4-. r8 \! a a b b4-.
+   }
+   \elseTag #'partScore {
+     r8 a \p a b \> b4-. r8 \! a a b b4-.
+@@ -209,7 +209,7 @@ SgMcViolinoI =
+   a4 r r <d,,, d' d'> r r
+ 
+   \tag #'partScore {
+-    <<{d1.}{s4 -\tweak #'minimum-length #10 \> s2 s s4 \!}>>
++    <<{d1.}{s4 \> s2 s s4 \!}>>
+   }
+   \elseTag #'partScore {
+     <<{d1.}{s4 \> s2 s s4 \!}>>
+@@ -236,7 +236,7 @@ SgMcViolinoI =
+     <<{gis1.}{s4 \p \bindDynamics s2 \< s s4 \!}>>
+     a2. ( c ) \f
+     \dynamicLineSpannerStandard
+-    <<{b2. ( fis2 gis4 )}{s -\tweak #'minimum-length #6 \dim s \> s s s s \!}>>
++    <<{b2. ( fis2 gis4 )}{s \dim s \> s s s s \!}>>
+   }
+   \elseTag #'partScore {
+     <<{gis1.}{s4 \p \< s2 s s4 \!}>>
+@@ -378,13 +378,13 @@ SgMcViolinoI =
+   \tag #'partScore {
+     <<
+       {c!4. ( d8 b d  c4. d8 b d )}{
+-        \rightDynamic s4 \p -\tweak #'minimum-length #5 \< s4
+-        -\tweak #'minimum-length #4 \> s4 \! s4 \< s4 -\tweak #'minimum-length #4 \> s \!
++        \rightDynamic s4 \p \< s4
++        \> s4 \! s4 \< s4 \> s \!
+       }
+     >>
+   }
+   \elseTag #'partScore {
+-    <<{c!4. ( d8 b d  c4. d8 b d )}{\rightDynamic s4 \p -\tweak #'minimum-length #5 \< s4 \> s4 \! s4 \< s4 \> s \!}>>
++    <<{c!4. ( d8 b d  c4. d8 b d )}{\rightDynamic s4 \p \< s4 \> s4 \! s4 \< s4 \> s \!}>>
+   }
+ 
+   c4 ( \< f e d \> c bes! ) \!
+@@ -413,7 +413,6 @@ SgMcViolinoI =
+       {\leftDynamic a2 (\MFespressivo <<{a ) ( b4 cis )}{s s -\tweak #'extra-offset #'(0 . 2) \< s s \!}>>}
+       {
+         \once \override MultiMeasureRest #'stencil = ##f
+-        \once \override MultiMeasureRest #'minimum-length = #20
+         \set restNumberThreshold = #0
+         R1.
+         \set restNumberThreshold = #1   % ou reset restNumberThreshold
+@@ -478,7 +477,6 @@ SgMcViolinoI =
+   \TempoIIIPPrB
+ 
+   \tag #'partScore
+-  \once \override MultiMeasureRest #'minimum-length = #22
+   R1. * 6
+ 
+   \TempoIIIiT
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Violino_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Violino_II.ly
+index ddb3b4e..f277fa9 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Violino_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Violino_II.ly
+@@ -48,13 +48,13 @@ SgMcViolinoII =
+   \tag #'partScore {
+     <<
+       {e4 ( f2 ) e4 ( f2 ) (}{
+-        \rightDynamic s4 \p -\tweak #'minimum-length #5 \< s4
+-        -\tweak #'minimum-length #4 \> s4 \! s4 \< s4 -\tweak #'minimum-length #4 \> s \!
++        \rightDynamic s4 \p \< s4
++        \> s4 \! s4 \< s4 \> s \!
+       }
+     >>
+   }
+   \elseTag #'partScore {
+-    <<{e4 ( f2 ) e4 ( f2 ) (}{\rightDynamic s4 \p -\tweak #'minimum-length #5 \< s4 \> s4 \! s4 \< s4 \> s \! }>>
++    <<{e4 ( f2 ) e4 ( f2 ) (}{\rightDynamic s4 \p \< s4 \> s4 \! s4 \< s4 \> s \! }>>
+   }
+ 
+   e4 ) r r r2 r4
+@@ -121,7 +121,7 @@ SgMcViolinoII =
+     <<
+       {fis1.}{
+         s4 \fp s s s \< s s8 \once \override DynamicText #'self-alignment-X = #-1.3 s \ff
+-        -\tweak #'stencil ##f -\tweak #'minimum-length #3 \<
++        -\tweak #'stencil ##f \<
+       }
+     >>
+     \once \override DynamicText #'self-alignment-X = #-0.5 a4-> \fz g!4 fis a-> \fz g gis
+@@ -203,7 +203,7 @@ SgMcViolinoII =
+   f' r r <d,, d' d'> r r
+ 
+   \tag #'partScore {
+-    <<{d1.}{s4 -\tweak #'minimum-length #10 \> s2 s s4 \!}>>
++    <<{d1.}{s4 \> s2 s s4 \!}>>
+   }
+   \elseTag #'partScore {
+     <<{d1.}{s4 \> s2 s s4 \!}>>
+@@ -229,7 +229,7 @@ SgMcViolinoII =
+   dis4 ( e4. g?8 ) g4 \f ( fis? e )
+ 
+   \tag #'partScore {
+-    <<{dis2. ( d )}{s4 -\tweak #'minimum-length #6 \dim s \> s4 s s s \!}>>
++    <<{dis2. ( d )}{s4 \dim s \> s4 s s s \!}>>
+   }
+   \elseTag #'partScore {
+     <<{dis2. ( d )}{s4 \dim s \> s4 s s s \!}>>
+@@ -377,13 +377,13 @@ SgMcViolinoII =
+   \tag #'partScore {
+     <<
+       {e4 ( f2 ) e4 ( f2}{
+-        \rightDynamic s4 \p -\tweak #'minimum-length #5 \< s4
+-        -\tweak #'minimum-length #4 \> s4 \! s4 \< s4 -\tweak #'minimum-length #4 \> s \!
++        \rightDynamic s4 \p \< s4
++        \> s4 \! s4 \< s4 \> s \!
+       }
+     >>
+   }
+   \elseTag #'partScore {
+-    <<{e4 ( f2 ) e4 ( f2}{\rightDynamic s4 \p -\tweak #'minimum-length #5 \< s4 \> s4 \! s4 \< s4 \> s \!}>>
++    <<{e4 ( f2 ) e4 ( f2}{\rightDynamic s4 \p \< s4 \> s4 \! s4 \< s4 \> s \!}>>
+   }
+ 
+   e4 ) r r r2 r4
+@@ -410,7 +410,6 @@ SgMcViolinoII =
+       {\leftDynamic a2 ~ \MFBracketedEspressivo <<{a2 ( b4 cis )}{s4 s \< s s \!}>>}
+       {
+         \once \override MultiMeasureRest #'stencil = ##f
+-        \once \override MultiMeasureRest #'minimum-length = #31
+         R1 * 6/4
+       }
+     >>
+@@ -469,7 +468,6 @@ SgMcViolinoII =
+   \TempoIIIPPrB
+ 
+   \tag #'partScore
+-  \once \override MultiMeasureRest #'minimum-length = #18
+ 
+   R1. * 4
+ 
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-VioloncelloI.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-VioloncelloI.ly
+index 72ff854..a6ad776 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-VioloncelloI.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-VioloncelloI.ly
+@@ -51,7 +51,7 @@ SgMcVioloncelloI = {
+     c4 ( \> g e ) c2. \!
+ 
+     \tag #'partScore {
+-      r8 \mf -\tweak #'minimum-length #9 \< f ( a c f-> \fz e ) d ( c \> bes a g f ) \!
++      r8 \mf \< f ( a c f-> \fz e ) d ( c \> bes a g f ) \!
+     }
+     \elseTag #'partScore {
+       r8 \mf \< f ( a c f-> \fz e ) d ( c \> bes a g f ) \!
+@@ -68,13 +68,13 @@ SgMcVioloncelloI = {
+     \tag #'partScore {
+       <<
+         {a4 ( d2 ) a4 ( d2}{
+-          \rightDynamic s4 \p -\tweak #'minimum-length #5 \< s4
+-          -\tweak #'minimum-length #4 \> s4 \! s4 \< s4 -\tweak #'minimum-length #4 \> s \!
++          \rightDynamic s4 \p \< s4
++          \> s4 \! s4 \< s4 \> s \!
+         }
+       >>
+     }
+     \elseTag #'partScore {
+-      <<{a4 ( d2 ) a4 ( d2}{\rightDynamic s4 \p -\tweak #'minimum-length #5 \< s4 \> s4 \! s4 \< s4 \> s \!}>>
++      <<{a4 ( d2 ) a4 ( d2}{\rightDynamic s4 \p \< s4 \> s4 \! s4 \< s4 \> s \!}>>
+     }
+ 
+     \tag #'partScore
+@@ -101,7 +101,7 @@ SgMcVioloncelloI = {
+     d' e c d bes c a bes g gis a a,
+     d \ff e c d bes c a bes g! gis a a
+     d e c d bes c a bes g! gis a a
+-    <<{d,1. ~}{s4 \fp \bindDynamics s s s -\tweak #'minimum-length #5 \> s s8 s \!}>>
++    <<{d,1. ~}{s4 \fp \bindDynamics s s s \> s s8 s \!}>>
+     d1. \dim
+     d ~
+     d4 r r r2 r4
+@@ -202,7 +202,7 @@ SgMcVioloncelloI = {
+ 
+     d r r d' r r
+     \tag #'partScore {
+-      <<{d,1.}{s4 -\tweak #'minimum-length #10 \> s2 s s4 \!}>>
++      <<{d,1.}{s4 \> s2 s s4 \!}>>
+     }
+     \elseTag #'partScore {
+       <<{d1.}{s4 \> s2 s s4 \!}>>
+@@ -259,7 +259,7 @@ SgMcVioloncelloI = {
+     dis4 ( e4. g8 ) g4 ( \f fis? e )
+ 
+     \tag #'partScore {
+-      <<{dis2. ( d )}{s4 -\tweak #'minimum-length #6 \dim s \> s4 s s s \!}>>
++      <<{dis2. ( d )}{s4 \dim s \> s4 s s s \!}>>
+     }
+     \elseTag #'partScore {
+       <<{dis2. ( d )}{s4 \dim s \> s4 s s s \!}>>
+@@ -348,7 +348,7 @@ SgMcVioloncelloI = {
+     c!2. \> ~ c4 \! fis8 \p ( d ) c4-.
+ 
+     \tag #'partScore {
+-      <<{b1.}{s4 \pp -\tweak #'minimum-length #8 \< s s s s s8 s8 \!}>>
++      <<{b1.}{s4 \pp \< s s s s s8 s8 \!}>>
+     }
+     \elseTag #'partScore {
+       <<{b1.}{s4 \pp \< s s s s s8 s8 \!}>>
+@@ -464,13 +464,13 @@ SgMcVioloncelloI = {
+     \tag #'partScore {
+       <<
+         {a4 ( d2 ) a4 ( d2}{
+-          \rightDynamic s4 \p -\tweak #'minimum-length #5 \< s4
+-          -\tweak #'minimum-length #4 \> s4 \! s4 \< s4 -\tweak #'minimum-length #4 \> s \!
++          \rightDynamic s4 \p \< s4
++          \> s4 \! s4 \< s4 \> s \!
+         }
+       >>
+     }
+     \elseTag #'partScore {
+-      <<{a4 ( d2 ) a4 ( d2}{\rightDynamic s4 \p -\tweak #'minimum-length #5 \< s4 \> s4 \! s4 \< s4 \> s \!}>>
++      <<{a4 ( d2 ) a4 ( d2}{\rightDynamic s4 \p \< s4 \> s4 \! s4 \< s4 \> s \!}>>
+     }
+ 
+     a4 ) r r r2 r4
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Clarinetto_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Clarinetto_I_II.ly
+index 124799d..2f5ad00 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Clarinetto_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Clarinetto_I_II.ly
+@@ -213,14 +213,14 @@ SgMdClarinettoI = \relative c' {
+     \times 2/3 {g c ees} g8. ) \! [g16-.]
+   }
+ 
+-  <<{fis1}{s4 \fz -\tweak #'minimum-length #7 \> s s s8 s \!}>>
++  <<{fis1}{s4 \fz \> s s s8 s \!}>>
+   r4 \times 2/3 {g,,8 ( \dim c ees} \times 2/3 {g \! c ees} g8. ) [g16-.]
+ 
+   \tag #'quoteClarinettoII {
+     <<{fis1}{ s4 \p \> s s s \!}>>
+   }
+   \elseTag #'quoteClarinettoII {
+-    <<{fis1}{ s4 \p -\tweak #'minimum-length #7 \> ( s s s \!}>>
++    <<{fis1}{ s4 \p \> ( s s s \!}>>
+   }
+ 
+   \oneMMRNumberOff
+@@ -232,7 +232,6 @@ SgMdClarinettoI = \relative c' {
+   \noBreak
+   \TempoIVPRit
+ 
+-  \once \override MultiMeasureRest #'minimum-length = #16
+   R1 * 4
+ 
+   \mark \default
+@@ -300,7 +299,7 @@ SgMdClarinettoI = \relative c' {
+   a,2 ( \mf \< e'
+   ees2. \> c4 \! )
+   a ( \> b c \< a8 e \! )
+-  <<{f1}{s4 \fz -\tweak #'minimum-length #5 \> s s s \!}>>
++  <<{f1}{s4 \fz \> s s s \!}>>
+   <<{a2 ( e'}{s4 \< s s s8 s \!}>>
+   g2 \p \> ) ( f4 e \!
+   g2 \pp f4 \dim ees ) \!
+@@ -414,7 +413,7 @@ SgMdClarinettoI = \relative c' {
+   R1
+   r4 f \bracketedP \< ( g f8 ees!\!
+   d4 ) r r2
+-  r4 \rightDynamic f4 \mf -\tweak #'minimum-length #5 \< ( ges \! f8 \> ees! \!
++  r4 \rightDynamic f4 \mf \< ( ges \! f8 \> ees! \!
+   d4 ) r r2
+   r2 a-> \ff
+   a,-> aes->
+@@ -585,7 +584,7 @@ SgMdClarinettoII = \relative c' {
+   \noBreak
+   g1 \fz )
+   <<{e2 ( f )}{s4 \< s s s8 s \!}>>
+-  <<{d'1-^ \fz -\tweak #'minimum-length #7 \> (}{s4 s8 s8 s4 s8 s16 s \!}>>
++  <<{d'1-^ \fz \> (}{s4 s8 s8 s4 s8 s16 s \!}>>
+   c2. ) \p r4
+   r4 \times 2/3 {c,8 ( \f \< f aes} \times 2/3 {c f aes} c,8 ) \! [r16 c-.]
+   b1 \fp \> ~
+@@ -744,7 +743,7 @@ SgMdClarinettoII = \relative c' {
+   }
+   \oneMMRNumberOn
+ 
+-  <<{g1-> ~}{s4 \pp -\tweak #'minimum-length #8 \> s s s8 s \!}>>
++  <<{g1-> ~}{s4 \pp \> s s s8 s \!}>>
+   g1 ~
+   g4 r r2
+   R1 * 2
+@@ -752,7 +751,6 @@ SgMdClarinettoII = \relative c' {
+   \noBreak
+   \TempoIVPRit
+ 
+-  \once \override MultiMeasureRest #'minimum-length = #14
+   R1 * 4
+ 
+   \mark \default
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Contrabasso.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Contrabasso.ly
+index b2da75c..c6d5e60 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Contrabasso.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Contrabasso.ly
+@@ -37,7 +37,7 @@ SgMdContrabasso =
+   <<{q1}{s4 s s s8 s \!}>>
+   q1 \dim ~
+   \tag #'partScore {
+-    <<{q1}{s4 -\tweak #'minimum-length #8 \> s s s8 s \!}>>
++    <<{q1}{s4 \> s s s8 s \!}>>
+   }
+   \elseTag #'partScore {
+     <<{q1}{s4 \> s s s8 s \!}>>
+@@ -54,7 +54,7 @@ SgMdContrabasso =
+   a2-- ( a-- ) \<
+ 
+   \tag #'partScore {
+-    <<{a2.-- ( a4-- )}{\dShort s8 \! \bindDynamics s -\tweak #'minimum-length #8 \> s4 s s8 s \!}>>
++    <<{a2.-- ( a4-- )}{\dShort s8 \! \bindDynamics s \> s4 s s8 s \!}>>
+   }
+   \elseTag #'partSore {
+     <<{a2.-- ( a4-- )}{\dShort s8 \! \bindDynamics s \> s4 s s8 s \!}>>
+@@ -68,14 +68,14 @@ SgMdContrabasso =
+   a2-. \pp a-.
+ 
+   \tag #'partScore
+-  <<{a1}{s8 \fz \bindDynamics s s -\tweak #'minimum-length #8 \> s s s \!}>>
++  <<{a1}{s8 \fz \bindDynamics s s \> s s s \!}>>
+   \elseTag #'partScore
+   <<{a1}{s8 \fz s s \> s s s \!}>>
+ 
+   a2-. a-.
+ 
+   \tag #'partScore
+-  <<{a1}  {s8 \fz \bindDynamics s -\tweak #'minimum-length #6 \> s s s s \!}>>
++  <<{a1}  {s8 \fz \bindDynamics s \> s s s s \!}>>
+   \elseTag #'partScore
+   <<{a1}  {s8 \fz s \> s s s s \!}>>
+ 
+@@ -143,7 +143,7 @@ SgMdContrabasso =
+   \mark \default
+ 
+   \tag #'partScore {
+-    d8 r \rightDynamic d4 \ff -\tweak #'minimum-length #8 \< ( bes' ) \! a8 a
++    d8 r \rightDynamic d4 \ff \< ( bes' ) \! a8 a
+   }
+   \elseTag #'partScore {
+     d,8 r \rightDynamic d4 \ff \< ( bes' ) \! a8 a
+@@ -183,7 +183,7 @@ SgMdContrabasso =
+   R1
+   r2 r4 e8 \mf e
+   \tag #'partScore {
+-    a,2-. \p -\tweak #'minimum-length #8 \> b-. \!
++    a,2-. \p \> b-. \!
+   }
+   \elseTag #'partScore {
+     a2-. \p \> b-. \!
+@@ -216,8 +216,8 @@ SgMdContrabasso =
+   b'-> \fz b, \fz ~
+   b bes
+   \tag #'partScore {
+-    <<{a2 ( g )}{s8 s -\tweak #'minimum-length #8 \< s4 s s8 s \!}>>
+-    <<{fis!2 ( f )}{s8 s -\tweak #'minimum-length #8 \< s4 s s8 s \!}>>
++    <<{a2 ( g )}{s8 s \< s4 s s8 s \!}>>
++    <<{fis!2 ( f )}{s8 s \< s4 s s8 s \!}>>
+   }
+   \elseTag #'partScore {
+     <<{a2 ( g )}{s8 s \< s4 s s8 s \!}>>
+@@ -280,7 +280,6 @@ SgMdContrabasso =
+ 
+   % allonger le silence multimesure pour placer correctementle tempo
+   \tag #'partScore {
+-    \once \override Voice.MultiMeasureRest #'minimum-length = #18
+   }
+ 
+   R1 * 4
+@@ -317,13 +316,13 @@ SgMdContrabasso =
+ 
+       \tag #'partScore {
+         \override DynamicLineSpanner #'staff-padding = #2
+-        s4 -\tweak #'minimum-length #8 \< s8 s16 s s8 -\tweak #'minimum-length #8 \> s s s8 \!
++        s4 \< s8 s16 s s8 \> s s s8 \!
+         s1
+-        s4 -\tweak #'minimum-length #8 \< s8 s16 s s8 -\tweak #'minimum-length #8 \> s s s8 \!
++        s4 \< s8 s16 s s8 \> s s s8 \!
+         s1
+-        s4 -\tweak #'minimum-length #8 \< s8 s16 s s8 -\tweak #'minimum-length #8 \> s s s8 \!
++        s4 \< s8 s16 s s8 \> s s s8 \!
+         s1
+-        s4 -\tweak #'minimum-length #8 \< s8 s16 s s8 -\tweak #'minimum-length #8 \> s s s8
++        s4 \< s8 s16 s s8 \> s s s8
+         \dynamicLineSpannerStandard
+       }
+       \elseTag #'partScore {
+@@ -348,7 +347,7 @@ SgMdContrabasso =
+         \hairpinToBarLineFalse
+         s1
+         \once \override DynamicText #'self-alignment-X = #1.2
+-        s4 -\tweak #'transparent ##t \p -\tweak #'minimum-length #12 -\tweak #'extra-offset #'(-0.8 . 2) \< s s \!
++        s4 -\tweak #'transparent ##t \p -\tweak #'extra-offset #'(-0.8 . 2) \< s s \!
+       }
+     }
+   >>
+@@ -558,7 +557,7 @@ SgMdContrabasso =
+   d1-^ \ffz ~
+ 
+   \tag #'partScore {
+-    <<{d1}{s4 -\tweak #'minimum-length #8 \> s s s8 s \!}>>
++    <<{d1}{s4 \> s s s8 s \!}>>
+   }
+   \elseTag #'partScore {
+     <<{d1}{s4 \> s s s8 s \!}>>
+@@ -568,7 +567,7 @@ SgMdContrabasso =
+   d4.-> fis8 d4.-> fis8
+   d1-^ \ffz ~
+   \tag #'partScore {
+-    <<{d1}{s4 -\tweak #'minimum-length #8 \> s s s8 s \!}>>
++    <<{d1}{s4 \> s s s8 s \!}>>
+   }
+   \elseTag #'partScore {
+     <<{d1}{s4 \> s s s8 s \!}>>
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_G_III_IV.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_G_III_IV.ly
+index 1be2dad..6d19548 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_G_III_IV.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_G_III_IV.ly
+@@ -59,7 +59,7 @@ SgMdCornoIII = \relative c' {
+   <<{c1 ~}{s4 \p \< s s s8 s \!}>>
+   <<{c1 ~}{s4 \fz \> s s \!}>>
+   <<{c1 ~}{s4 \p \< s s s8 s \!}>>
+-  <<{c1}{s4 \fz -\tweak #'minimum-length #8 \> s s \!}>>
++  <<{c1}{s4 \fz \> s s \!}>>
+   <<{c1 ~}{s4 \p \< s s s8 s \!}>>
+   <<{c1~}{s4 \fz \> s s s8 s \!}>>
+   c4 r r2
+@@ -406,7 +406,7 @@ SgMdCornoIV = \relative c {
+   <<{c1 ~}{s4 \p \< s s s8 s \!}>>
+   <<{c1 ~}{s4 \fz \> s s \!}>>
+   <<{c1 ~}{s4 \p \< s s s8 s \!}>>
+-  <<{c1}{s4 \fz -\tweak #'minimum-length #8 \> s s \!}>>
++  <<{c1}{s4 \fz \> s s \!}>>
+   <<{c1 ~}{s4 \p \< s s s8 s \!}>>
+   <<{c1~}{s4 \fz \> s s s8 s \!}>>
+   c4 r r2
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_III_IV.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_III_IV.ly
+index 39ba5d4..0fe5e62 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_III_IV.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_III_IV.ly
+@@ -62,12 +62,12 @@ SgMdCornoIII = \relative c' {
+   aes1 ~
+   aes4 ) r r2
+   R1 * 3
+-  <<{c1 ~}{s4 \p -\tweak #'minimum-length #4 \< s s s8 s \!}>>
+-  <<{c1 ~}{s4 \fz -\tweak #'minimum-length #6 \> s s \!}>>
+-  <<{c1 ~}{s4 \p -\tweak #'minimum-length #4 \< s s s8 s \!}>>
+-  <<{c1}{s4 \fz -\tweak #'minimum-length #6 \> s s \!}>>
+-  <<{c1 ~}{s4 \p -\tweak #'minimum-length #4 \< s s s8 s \!}>>
+-  <<{c1~}{s4 \fz -\tweak #'minimum-length #6 \> s s s8 s \!}>>
++  <<{c1 ~}{s4 \p \< s s s8 s \!}>>
++  <<{c1 ~}{s4 \fz \> s s \!}>>
++  <<{c1 ~}{s4 \p \< s s s8 s \!}>>
++  <<{c1}{s4 \fz \> s s \!}>>
++  <<{c1 ~}{s4 \p \< s s s8 s \!}>>
++  <<{c1~}{s4 \fz \> s s s8 s \!}>>
+   c4 r r2
+   R1
+ 
+@@ -206,7 +206,6 @@ SgMdCornoIII = \relative c' {
+   \noBreak
+   \TempoIVPRit
+ 
+-  \once \override Voice.MultiMeasureRest #'minimum-length = #16
+   R1 * 4
+ 
+   \noBreak
+@@ -377,10 +376,10 @@ SgMdCornoIII = \relative c' {
+   ees r r2
+   R1
+   ees1 \fz ( ~
+-  <<{ees}{s4 -\tweak #'minimum-length #6 \> s s s8 s \!}>>
++  <<{ees}{s4 \> s s s8 s \!}>>
+   e!4 ) \p r r2
+   R1
+-  <<{ees1 ~}{s4 \fz -\tweak #'minimum-length #7 \> s s s8 s \!}>>
++  <<{ees1 ~}{s4 \fz \> s s s8 s \!}>>
+   ees1 ~
+   ees4 \f r r2
+   \override DynamicLineSpanner #'staff-padding = #2
+@@ -518,12 +517,12 @@ SgMdCornoIV = \relative c {
+   g1 \pp ~
+   g4 r r2
+   R1 * 6
+-  <<{c1 ~}{s4 \p -\tweak #'minimum-length #6 \< s s s8 s \!}>>
+-  <<{c1 ~}{s4 \fz -\tweak #'minimum-length #6 \> s s \!}>>
+-  <<{c1 ~}{s4 \p -\tweak #'minimum-length #6 \< s s s8 s \!}>>
+-  <<{c1}{s4 \fz -\tweak #'minimum-length #6 \> s s \!}>>
+-  <<{c1 ~}{s4 \p -\tweak #'minimum-length #6 \< s s s8 s \!}>>
+-  <<{c1~}{s4 \fz -\tweak #'minimum-length #6 \> s s s8 s \!}>>
++  <<{c1 ~}{s4 \p \< s s s8 s \!}>>
++  <<{c1 ~}{s4 \fz \> s s \!}>>
++  <<{c1 ~}{s4 \p \< s s s8 s \!}>>
++  <<{c1}{s4 \fz \> s s \!}>>
++  <<{c1 ~}{s4 \p \< s s s8 s \!}>>
++  <<{c1~}{s4 \fz \> s s s8 s \!}>>
+   c4 r r2
+   R1
+ 
+@@ -661,7 +660,6 @@ SgMdCornoIV = \relative c {
+   \noBreak
+   \TempoIVPRit
+ 
+-  \once \override Voice.MultiMeasureRest #'minimum-length = #16
+   R1 * 4
+ 
+   \once \override Score.MetronomeMark #'X-offset = #2
+@@ -822,7 +820,7 @@ SgMdCornoIV = \relative c {
+   <<{ees}{s4 \> s s s8 s \!}>>
+   e!4 ) \p r r2
+   R1
+-  <<{ees1 ~}{s4 \fz -\tweak #'minimum-length #6 \> s s s8 s \!}>>
++  <<{ees1 ~}{s4 \fz \> s s s8 s \!}>>
+   ees1 ~
+   ees4 \f r r2
+   fis,1-> \ffz
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_I_II.ly
+index d77fc43..bf3bef4 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_I_II.ly
+@@ -80,7 +80,6 @@ SgMdCornoI = \relative c' {
+   \noBreak
+   \TempoIVRit
+ 
+-  \once \override Voice.MultiMeasureRest #'minimum-length = #12
+   R1
+ 
+   \once \override Score.MetronomeMark #'X-offset = #2
+@@ -185,7 +184,6 @@ SgMdCornoI = \relative c' {
+   \noBreak
+   \TempoIVPRit
+ 
+-  \once \override Voice.MultiMeasureRest #'minimum-length = #16
+   R1 * 4
+ 
+   \mark \default
+@@ -455,7 +453,7 @@ SgMdCornoII = \relative c'' {
+ 
+   \transposition f
+   R1
+-  <<{a1~}{s4 \fz -\tweak #'minimum-length #7 \> s s s8 s16 s \!}>>
++  <<{a1~}{s4 \fz \> s s s8 s16 s \!}>>
+   a4 r r2
+   R1 * 18
+ 
+@@ -606,7 +604,6 @@ SgMdCornoII = \relative c'' {
+   \noBreak
+   \TempoIVPRit
+ 
+-  \once \override Voice.MultiMeasureRest #'minimum-length = #16
+   R1 * 4
+ 
+   \mark \default
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Fagotto_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Fagotto_I_II.ly
+index 0326528..55381f3 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Fagotto_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Fagotto_I_II.ly
+@@ -67,10 +67,10 @@ SgMdFagottoI = \relative c' {
+   \override DynamicLineSpanner #'staff-padding = #2.2
+   r2 r4 \times 2/3 {bes,,8 ( \p ees g )}
+   bes2 \p ( a \<
+-  <<{gis2. ) r4}{s4 \fz -\tweak #'minimum-length #6 \> s s \!}>>
++  <<{gis2. ) r4}{s4 \fz \> s s \!}>>
+   R1 * 2
+   a,2 \p \< ( bes!4 b ) \!
+-  c2 \f -\tweak #'minimum-length #6 \> d, \p
++  c2 \f \> d, \p
+   b' \< ( d ) \!
+   a4 \ff r r2
+   \dynamicLineSpannerStandard
+@@ -215,7 +215,6 @@ SgMdFagottoI = \relative c' {
+ 
+   \noBreak
+   \TempoIVPRit
+-  \once \override Voice.MultiMeasureRest #'minimum-length = #16
+   R1 * 4
+ 
+   \once \override Score.MetronomeMark #'X-offset = #2
+@@ -241,7 +240,7 @@ SgMdFagottoI = \relative c' {
+   b2 ais )
+   b4 \mf ( d cis d8 e
+   ais,1 )
+-  b4 -\tweak #'minimum-length #8 \cresc ( d e \< d8 cis )
++  b4 \cresc ( d e \< d8 cis )
+   fis4 \! ( e8 d cis4 b )
+   g' \f ( f!8 ees f4. d8 )
+   g4-. g,-. f!-. \cresc f'-.
+@@ -345,8 +344,8 @@ SgMdFagottoI = \relative c' {
+   \clef tenor
+   f''1-> \fz \> ~
+   <<{f1}{s4 s s s8 s16 s \!}>>
+-  <<{f1 ~}{s4 \p -\tweak #'minimum-length #9 \> s s s8 s16 s \!}>>
+-  <<{f1 ~}{s4 \fp -\tweak #'minimum-length #12 \dim s s  -\tweak #'minimum-length #10 \>}>>
++  <<{f1 ~}{s4 \p \> s s s8 s16 s \!}>>
++  <<{f1 ~}{s4 \fp \dim s s  \>}>>
+   <<{f1}{s4 s s s8 s16 s \!}>>
+   g2 \pp ( f ~
+   f e )
+@@ -558,7 +557,7 @@ SgMdFagottoII = \relative c {
+     s1 s \fz
+   }
+   a'2 \p \< ( bes!4 b ) \!
+-  c2 \f -\tweak #'minimum-length #6 \> d, \p
++  c2 \f \> d, \p
+   b \< ( d ) \!
+   a'4 \ff r r2
+   \dynamicLineSpannerStandard
+@@ -705,7 +704,6 @@ SgMdFagottoII = \relative c {
+ 
+   \noBreak
+   \TempoIVPRit
+-  \once \override Voice.MultiMeasureRest #'minimum-length = #14
+ 
+   R1 * 4
+ 
+@@ -830,8 +828,8 @@ SgMdFagottoII = \relative c {
+ 
+   d'1-> \fz \> ~
+   <<{d1}{s4 s s s8 s16 s \!}>>
+-  <<{d1 ~}{s4 \p -\tweak #'minimum-length #5 \> s s s8 s16 s \!}>>
+-  <<{d1 ~}{s4 \fp -\tweak #'minimum-length #9 \dim s s \>}>>
++  <<{d1 ~}{s4 \p \> s s s8 s16 s \!}>>
++  <<{d1 ~}{s4 \fp \dim s s \>}>>
+   <<{d1}{s4 s s s8 s16 s \!}>>
+   e2 \pp ( d ~
+   d cis )
+@@ -857,7 +855,7 @@ SgMdFagottoII = \relative c {
+   R1 * 3
+   r4 \rightDynamic b' \p \< ( c b8 a \!
+   g4 ) r r2
+-  r4 \rightDynamic b \mf -\tweak #'minimum-length #4 \< ( c \! b8 \> a \!
++  r4 \rightDynamic b \mf \< ( c \! b8 \> a \!
+   g4 ) r r2
+   r fis-> \ff
+   fis,-> f->
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Flauto_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Flauto_I_II.ly
+index 5d7b4d4..be5f13f 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Flauto_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Flauto_I_II.ly
+@@ -35,7 +35,6 @@ SgMdFlautoI = \relative c''' {
+ 
+   \TempoIV
+ 
+-  \once \override MultiMeasureRest #'minimum-length = #32
+   R1 * 16
+ 
+   \TempoIVPPCresc
+@@ -50,7 +49,7 @@ SgMdFlautoI = \relative c''' {
+   \override DynamicLineSpanner #'staff-padding = #2.6
+   r4 \times 2/3 {a,,8 ( \f \< d f} \times 2/3 {a d f} a8 ) \! [r16 a-.]
+   gis2. \fp \> ( f4
+-  d \! e -\tweak #'minimum-length #8 \dim f d8 \p a
++  d \! e \dim f d8 \p a
+   \dynamicLineSpannerStandard
+   cis2. ) d4 (
+   bes \dim gis a a ) \!
+@@ -190,7 +189,6 @@ SgMdFlautoI = \relative c''' {
+   \noBreak
+   \TempoIVPRit
+ 
+-  \once \override MultiMeasureRest #'minimum-length = #15
+   R1 * 4
+ 
+   \mark \default
+@@ -515,7 +513,6 @@ SgMdFlautoII = \relative c'' {
+ 
+   \TempoIV
+ 
+-  \once \override MultiMeasureRest #'minimum-length = #25
+   R1 * 16
+ 
+   \oneMMRNumberOff
+@@ -572,7 +569,6 @@ SgMdFlautoII = \relative c'' {
+   \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoIVIT
+ 
+-  \once \override MultiMeasureRest #'minimum-length = #14
+   R1 * 4
+   g2-> \f gis->
+   a-> r
+@@ -652,7 +648,6 @@ SgMdFlautoII = \relative c'' {
+   \noBreak
+   \TempoIVPRit
+ 
+-  \once \override MultiMeasureRest #'minimum-length = #16
+   R1 * 4
+ 
+   \noBreak
+@@ -714,11 +709,11 @@ SgMdFlautoII = \relative c'' {
+   \oneMMRNumberOn
+ 
+   R1 * 5
+-  <<{g,2 ( d'}{s2 \p s4 -\tweak #'minimum-length #5 \< s8 s \!}>>
++  <<{g,2 ( d'}{s2 \p s4 \< s8 s \!}>>
+   des2. \> bes4 \! )
+   \override DynamicLineSpanner #'staff-padding = #2.3
+   g4 ( a bes \< g8 d! \!
+-  <<{ees1 )}{\rightDynamic s4 \fp -\tweak #'minimum-length #7 \> s s s \!}>>
++  <<{ees1 )}{\rightDynamic s4 \fp \> s s s \!}>>
+   g2 \< ( d'
+   f \! ees4 \> d )
+   f2 ( ees4 \! des
+@@ -802,7 +797,7 @@ SgMdFlautoII = \relative c'' {
+   fis \!
+   r4 \rightDynamic b' \p \< ( c b8 a \!
+   g4 ) r r2
+-  r4 \rightDynamic b \mf -\tweak #'minimum-length #7 \< ( c \! b8 \> a \!
++  r4 \rightDynamic b \mf \< ( c \! b8 \> a \!
+   g4 ) r r2
+   R1 * 4
+   r2 d'2 \f ~
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Oboe_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Oboe_G_I_II.ly
+index 215332e..be95143 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Oboe_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Oboe_G_I_II.ly
+@@ -309,7 +309,7 @@ SgMdOboeI = \relative c'' {
+   gis'1 -\parenthesize-> \fz ( \> ~
+   <<{gis1}{s4 s s s8 s16 s \!}>>
+   <<{a1}{s4 \p \> s s s8 s16 s \!}>>
+-  <<{f1 ~}{s4 \fp -\tweak #'minimum-length #10 \dim s s \> s8 s16 s \!}>>
++  <<{f1 ~}{s4 \fp \dim s s \> s8 s16 s \!}>>
+   f1 ) \pp
+   \repeat unfold 10 R1
+   \bar "||"
+@@ -681,7 +681,7 @@ SgMdOboeII = \relative c'' {
+   d1 -\parenthesize-> \fz ( \> ~
+   <<{d1}{s4 s s s8 s16 s \!}>>
+   <<{a1}{s4 \p \> s s s8 s16 s \!}>>
+-  <<{d1 ~}{s4 \fp -\tweak #'minimum-length #10 \dim s s \> s8 s16 s \!}>>
++  <<{d1 ~}{s4 \fp \dim s s \> s8 s16 s \!}>>
+   d1 ) \pp
+   \repeat unfold 10 R1
+   \bar "||"
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Oboe_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Oboe_I_II.ly
+index b4a8a3f..15a8ebf 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Oboe_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Oboe_I_II.ly
+@@ -31,7 +31,6 @@ SgMdOboeI = \relative c'' {
+ 
+   \TempoIV
+ 
+-  \once \override MultiMeasureRest #'minimum-length = #28
+   R1 * 16
+ 
+   \TempoIVPPCresc
+@@ -41,7 +40,7 @@ SgMdOboeI = \relative c'' {
+   <<{r4 a r bes}{s4 s \< s s8 s \!}>>
+   r4 e r2
+   r4 a, \cresc r bes \!
+-  <<{f'1-^ ~}{\rightDynamic s4 \fz s8 s8 -\tweak #'minimum-length #7 \> s4 s8 s16 s \!}>>
++  <<{f'1-^ ~}{\rightDynamic s4 \fz s8 s8 \> s4 s8 s16 s \!}>>
+   f2. \p r4
+   R1
+   d1-> \fp \> (
+@@ -202,7 +201,6 @@ SgMdOboeI = \relative c'' {
+   \noBreak
+   \TempoIVPRit
+ 
+-  \once \override MultiMeasureRest #'minimum-length = #16
+   R1 * 4
+ 
+   \mark \default
+@@ -288,7 +286,7 @@ SgMdOboeI = \relative c'' {
+   R1 * 2
+   \override DynamicLineSpanner #'staff-padding = #2
+   r4 \times 2/3 {cis,8 \p \< ( fis a} \times 2/3 {cis fis a} cis8. ) [cis16-.] \!
+-  <<{c!2. ( a4 )}{s4 \fz -\tweak #'minimum-length #6 \> s s s8 s \!}>>
++  <<{c!2. ( a4 )}{s4 \fz \> s s s8 s \!}>>
+   fis4 ( gis a fis8 cis
+   <<{c!1 ) ~}{\bracketedHairpin \rightDynamic  s4  \p -\tweak #'X-offset #2 \> s s s8 s \!}>>
+   c1 \pp ~
+@@ -296,7 +294,7 @@ SgMdOboeI = \relative c'' {
+   g2 \p ( d' \<
+   <<{des2. bes4 )}{s4 \bindDynamics s \> s s \!}>>
+   g4 ( a bes \< g8 d! \!
+-  <<{ees1 )}{s4 \fp -\tweak #'minimum-length #8 \> s s s \!}>>
++  <<{ees1 )}{s4 \fp \> s s s \!}>>
+   g2 ( \< d'
+   f\! ees4 \> d )
+   f2 ( ees4 \! des
+@@ -357,7 +355,7 @@ SgMdOboeI = \relative c'' {
+   gis'1 -\parenthesize-> \fz ( \> ~
+   <<{gis1}{s4 s s s8 s16 s \!}>>
+   <<{a1}{s4 \p \> s s s8 s16 s \!}>>
+-  <<{f1 ~}{s4 \fp -\tweak #'minimum-length #10 \dim s s  -\tweak #'minimum-length #10 \> s8 s16 s \!}>>
++  <<{f1 ~}{s4 \fp \dim s s  \> s8 s16 s \!}>>
+   f1 ) \pp
+   R1 * 10
+ 
+@@ -514,7 +512,6 @@ SgMdOboeII = \relative c'' {
+ 
+   \TempoIV
+ 
+-  \once \override MultiMeasureRest #'minimum-length = #28
+   R1 * 16
+ 
+   \TempoIVPPCresc
+@@ -524,7 +521,7 @@ SgMdOboeII = \relative c'' {
+   \oneMMRNumberOn
+ 
+   \override DynamicLineSpanner #'staff-padding = #2
+-  <<{d1-^ ~}{\rightDynamic s4 \fz s8 s8 -\tweak #'minimum-length #5 \> s4 s8 s16 s \!}>>
++  <<{d1-^ ~}{\rightDynamic s4 \fz s8 s8 \> s4 s8 s16 s \!}>>
+   d2. \p r4
+   R1
+   b1-> \fp \> ~
+@@ -613,7 +610,7 @@ SgMdOboeII = \relative c'' {
+   eis4 ( fis8 eis b'4-. ) b-.
+   ais r r2
+   R1 * 3
+-  r4 \rightDynamic fis' \bracketedPP -\tweak #'minimum-length #9 \< ( g \! fis8 \> e
++  r4 \rightDynamic fis' \bracketedPP \< ( g \! fis8 \> e
+   d4 \! ) r r2
+   r4 fis \< ( g \! fis8 \> e
+   d4 \! ) r r2
+@@ -658,7 +655,6 @@ SgMdOboeII = \relative c'' {
+   \noBreak
+   \TempoIVPRit
+ 
+-  \once \override MultiMeasureRest #'minimum-length = #16
+   R1 * 4
+ 
+   \mark \default
+@@ -790,8 +786,8 @@ SgMdOboeII = \relative c'' {
+ 
+   d1 -\parenthesize-> \fz ( \> ~
+   <<{d1}{s4 s s s8 s16 s \!}>>
+-  <<{a1}{s4 \p -\tweak #'minimum-length #5 \> s s s8 s16 s \!}>>
+-  <<{d1 ~}{s4 \fp -\tweak #'minimum-length #9 \dim s s  -\tweak #'minimum-length #10 \> s8 s16 s \!}>>
++  <<{a1}{s4 \p \> s s s8 s16 s \!}>>
++  <<{d1 ~}{s4 \fp \dim s s  \> s8 s16 s \!}>>
+   d1 ) \pp
+   R1 * 10
+ 
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Timpani.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Timpani.ly
+index 92315e1..ef7dc66 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Timpani.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Timpani.ly
+@@ -34,7 +34,6 @@ SgMdTimpani =
+   \tag #'partScore {
+     <<
+       {
+-        \once \override MultiMeasureRest #'minimum-length = #14
+         R1
+       }
+       {s2 s1 * 0 ^\markup {"[in D & A]"}}
+@@ -45,7 +44,7 @@ SgMdTimpani =
+   }
+ 
+   \tag #'partScore {
+-    <<{a1 \startTrillSpan}{s4 \fz -\tweak #'minimum-length #8 \> s4 s4 s8 s16 \!}>>
++    <<{a1 \startTrillSpan}{s4 \fz \> s4 s4 s8 s16 \!}>>
+     a1
+     a1 \dim
+     <<{a1}{s4 s4 s4 s8 s16 \stopTrillSpan}>>
+@@ -259,7 +258,6 @@ SgMdTimpani =
+   \TempoIVPRit
+ 
+   \tag #'partScore
+-  \once \override MultiMeasureRest #'minimum-length = #16
+ 
+   R1 * 4
+ 
+@@ -272,7 +270,6 @@ SgMdTimpani =
+   \TempoIVIT
+ 
+   \tag #'partScore
+-  \once \override MultiMeasureRest #'minimum-length = #16
+   R1 * 39
+ 
+   \mark \default
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Tromba_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Tromba_I_II.ly
+index 725ff53..65cec4a 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Tromba_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Tromba_I_II.ly
+@@ -140,7 +140,6 @@ SgMdTrombaI = \relative c'' {
+   \noBreak
+   \TempoIVPRit
+ 
+-  \once \override Voice.MultiMeasureRest #'minimum-length = #16
+   R1 * 4
+ 
+   \mark \default
+@@ -149,7 +148,6 @@ SgMdTrombaI = \relative c'' {
+   \once \override Score.MetronomeMark #'X-offset = #2
+   \TempoIVIT
+ 
+-  \once \override Voice.MultiMeasureRest #'minimum-length = #15
+   R1 * 39
+ 
+   \mark \default
+@@ -341,7 +339,6 @@ SgMdTrombaII = \relative c'' {
+   \TempoIV
+ 
+   \transposition d'	% Ligne à modifier pour obtenir une transposition vers une autre tonalité (bes)
+-  \once \override Voice.MultiMeasureRest #'minimum-length = #19
+   R1 * 41
+ 
+   \oneMMRNumberOff
+@@ -450,7 +447,6 @@ SgMdTrombaII = \relative c'' {
+   \noBreak
+   \TempoIVPRit
+ 
+-  \once \override Voice.MultiMeasureRest #'minimum-length = #16
+   R1 * 4
+ 
+   \mark \default
+@@ -459,7 +455,6 @@ SgMdTrombaII = \relative c'' {
+   \noBreak
+   \TempoIVIT
+ 
+-  \once \override Voice.MultiMeasureRest #'minimum-length = #16
+   R1 * 39
+ 
+   \once \override Score.RehearsalMark #'X-offset = #-2
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Trombone_III.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Trombone_III.ly
+index dafca83..a8e9c7e 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Trombone_III.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Trombone_III.ly
+@@ -76,7 +76,6 @@ SgMdTromboneIII =
+   \mark \default
+ 
+   \tag #'partScore
+-  \once \override MultiMeasureRest #'minimum-length = #16
+   \tag #'partScore
+   \once \override Score.MetronomeMark #'X-offset = #2
+ 
+@@ -157,7 +156,6 @@ SgMdTromboneIII =
+   \TempoIVPRit
+ 
+   \tag #'partScore
+-  \once \override MultiMeasureRest #'minimum-length = #16
+   R1 * 4
+ 
+   \mark \default
+@@ -169,7 +167,6 @@ SgMdTromboneIII =
+   \TempoIVIT
+ 
+   \tag #'partScore
+-  \once \override MultiMeasureRest #'minimum-length = #19
+ 
+   R1 * 3
+ 
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Trombone_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Trombone_I_II.ly
+index b347335..4844431 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Trombone_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Trombone_I_II.ly
+@@ -139,7 +139,6 @@ SgMdTromboneI = \relative c' {
+   \noBreak
+   \TempoIVPRit
+ 
+-  \once \override MultiMeasureRest #'minimum-length = #16
+ 
+   R1 * 4
+ 
+@@ -252,7 +251,7 @@ SgMdTromboneI = \relative c' {
+   <<{gis1}{s4 \> s s s8 s8 \!}>>
+   a4 \p ) r r2
+   R1
+-  <<{gis1 ( ~}{s4 \fz -\tweak #'minimum-length #7 \> s s s8 s \!}>>
++  <<{gis1 ( ~}{s4 \fz \> s s s8 s \!}>>
+   gis1
+   a4 ) \f r8 f d4. f8
+   cis1-^
+@@ -347,7 +346,6 @@ SgMdTromboneII = \relative c' {
+ 
+   \TempoIV
+ 
+-  \once \override MultiMeasureRest #'minimum-length = #22
+ 
+   R1 * 41
+ 
+@@ -458,7 +456,6 @@ SgMdTromboneII = \relative c' {
+   \noBreak
+   \TempoIVPRit
+ 
+-  \once \override Voice.MultiMeasureRest #'minimum-length = #16
+   R1 * 4
+ 
+   \mark \default
+@@ -568,7 +565,7 @@ SgMdTromboneII = \relative c' {
+   <<{b1}{s4 \> s s s8 s \!}>>
+   c4 \p ) r r2
+   R1
+-  <<{bes! ( ~}{s4 \fz -\tweak #'minimum-length #6 \> s s s8 s \!}>>
++  <<{bes! ( ~}{s4 \fz \> s s s8 s \!}>>
+   bes1
+   a4 ) \f r8 f' d4. f8
+   cis1-^
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Viola.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Viola.ly
+index b90d5bd..be6f6ea 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Viola.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Viola.ly
+@@ -279,7 +279,6 @@ SgMdViola =
+   \TempoIVPRit
+ 
+   \tag #'partScore
+-  \once \override MultiMeasureRest #'minimum-length = #15
+ 
+   R1 * 4
+ 
+@@ -339,17 +338,17 @@ SgMdViola =
+       }
+       {
+         \override DynamicLineSpanner #'staff-padding = #2.5
+-        s4 \< s8 s16 s s8 -\tweak #'minimum-length #5 \> s s s8 \!
++        s4 \< s8 s16 s s8 \> s s s8 \!
+         s1
+-        s4 \< s8 s16 s s8 -\tweak #'minimum-length #5 \> s s s8 \!
++        s4 \< s8 s16 s s8 \> s s s8 \!
+         s1
+-        s4 \< s8 s16 s s8 -\tweak #'minimum-length #5 \> s s s8 \!
++        s4 \< s8 s16 s s8 \> s s s8 \!
+         s1
+         s2 \< s2 \!
+-        s2 -\tweak #'minimum-length #5 \> s2 \!
+-        s4 \< s8 s16 s s8 -\tweak #'minimum-length #5 \> s s s8 \!
++        s2 \> s2 \!
++        s4 \< s8 s16 s s8 \> s s s8 \!
+         s1
+-        s4 \< s8 s16 s s8 -\tweak #'minimum-length #5 \> s s s8 \!
++        s4 \< s8 s16 s s8 \> s s s8 \!
+         \dynamicLineSpannerStandard
+       }
+     >>
+@@ -574,7 +573,7 @@ SgMdViola =
+   fis \pp ( b dis b cis4. fis,8 )
+   fis ( b d! b cis4. fis,8 )
+   fis <d' fis> \< ( <cis e> <b d> ) r <c e> ( <b d> <a c!> ) \!
+-  <<{<b d> r b'4 ( c b8 a}{s8 s \mf \bindDynamics s4 \< s s8 \! s -\tweak #'minimum-length #7.5 \>}>>
++  <<{<b d> r b'4 ( c b8 a}{s8 s \mf \bindDynamics s4 \< s s8 \! s \>}>>
+   b4 ) \! r  r2
+   r4 b \< ( c b8 a \!
+   b ) r r4 r2
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violino_I.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violino_I.ly
+index 2ef9811..ad52341 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violino_I.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violino_I.ly
+@@ -54,7 +54,6 @@ SgMdViolinoI =
+       {e1 }{s8 \fz \> s s s s s \!}
+       {
+         \once \override MultiMeasureRest #'stencil = ##f
+-        \once \override MultiMeasureRest #'minimum-length = #12
+         R1
+       }
+     >>
+@@ -80,11 +79,11 @@ SgMdViolinoI =
+   d1 \pp \< ~
+ 
+   \tag #'partScore {
+-    <<{d1}{s4 \f -\tweak #'minimum-length #6 \> s4 s \p}>>
++    <<{d1}{s4 \f \> s4 s \p}>>
+     <<{d1 ~}{s4 s \< s s \!}>>
+-    <<{d1}{s4 \f -\tweak #'minimum-length #6 \> s s \p}>>
+-    <<{d1 ~}{s4 \p -\tweak #'minimum-length #3 \< s s s\!}>>
+-    <<{d1}{s4 \f -\tweak #'minimum-length #5 \> s4 s s8 s \p}>>
++    <<{d1}{s4 \f \> s s \p}>>
++    <<{d1 ~}{s4 \p \< s s s\!}>>
++    <<{d1}{s4 \f \> s4 s s8 s \p}>>
+     <<{f2:16 gis:}{s4 \< s s s8 s \!}>>
+   }
+   \elseTag #'partScore {
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violino_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violino_II.ly
+index dc31071..3feedce 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violino_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violino_II.ly
+@@ -66,9 +66,9 @@ SgMdViolioII =
+   bes2:16 \pp \< a:
+ 
+   \tag #'partScore {
+-    gis2: \f -\tweak #'minimum-length #6 \> gis: \p
++    gis2: \f \> gis: \p
+     <<{bes2: a4: gis:}{s4 s \< s s \!}>>
+-    gis2: \f -\tweak #'minimum-length #6 \> gis: \p
++    gis2: \f \> gis: \p
+   }
+   \elseTag #'partScore {
+     gis2: \f \> gis: \p
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violoncello.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violoncello.ly
+index 44e2b34..e16c8de 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violoncello.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violoncello.ly
+@@ -39,7 +39,7 @@ SgMdVioloncello =
+     \leftDynamic a2 \Pespress ( a' )
+   }
+   {
+-    \once \override DynamicText #'stencil = ##f s128 \p  s -\tweak #'minimum-length #12 \< s64 s32 s16 s8 s4 s s \!
++    \once \override DynamicText #'stencil = ##f s128 \p  s \< s64 s32 s16 s8 s4 s s \!
+   }
+   \revert DynamicText #'outside-staff-priority
+   gis2. \fz ( f4 )
+@@ -56,7 +56,7 @@ SgMdVioloncello =
+     a2-- ( a-- )  \<
+     <<
+       {a2.-- ( a4-- )}
+-      {s8 \! \bindDynamics s  -\tweak #'minimum-length #5 \> s4 s s8 s \!}
++      {s8 \! \bindDynamics s  \> s4 s s8 s \!}
+     >>
+   }
+   {
+@@ -94,11 +94,11 @@ SgMdVioloncello =
+   \override DynamicLineSpanner #'staff-padding = #3.5
+ 
+   gis2 ( \pp \< a?
+-  bes2 \fz -\tweak #'minimum-length #9 \> d, ) \p
++  bes2 \fz \> d, ) \p
+   <<{gis2 ( a4 bes )}{s4 s \< s s \!}>>
+-  b2 ( \f -\tweak #'minimum-length #8 \> d, ) \p
++  b2 ( \f \> d, ) \p
+   a'2 \p \<  ( bes4  b ) \!
+-  c2 ( \f -\tweak #'minimum-length #8 \> d, ) \p
++  c2 ( \f \> d, ) \p
+   <<{b'2 ( d )}{s4 \< s s s8 s \!}>>
+   a4 \ff r r2
+ 
+@@ -148,7 +148,7 @@ SgMdVioloncello =
+ 
+   \mark \default
+ 
+-  d,8 r \rightDynamic d'4 \ff -\tweak #'minimum-length #7 \< ( bes' ) \! a8 a
++  d,8 r \rightDynamic d'4 \ff \< ( bes' ) \! a8 a
+   d,4-. e-. f-. a8 ( g )
+   f4-. c-. d ( bes )
+   a-. d-. a2->
+@@ -183,9 +183,9 @@ SgMdVioloncello =
+   a!-. \ff c,!-. fis-. a,-.
+   dis-. fis,-. b-. b,-.
+   e r r e'8-. \f e-.
+-  a,2-. b-. -\tweak #'minimum-length #7 \dim
+-  e,4 \rightDynamic gis8-. \mf a-. -\tweak #'minimum-length #8 \> b4 c8-. b-. \!
+-  a2-. \p -\tweak #'minimum-length #7 \> a-. \!
++  a,2-. b-. \dim
++  e,4 \rightDynamic gis8-. \mf a-. \> b4 c8-. b-. \!
++  a2-. \p \> a-. \!
+   gis4 a,-> ( b \dim e, )
+   a-> ( b e, ) a-> (
+   c2 \pp b4 ) \times 2/3 {b8 ( c b}
+@@ -220,9 +220,9 @@ SgMdVioloncello =
+   fis' r fis r
+   fis r fis, r
+   fis' r cis r
+-  d8 r fis'4 ( -\tweak #'minimum-length #5 \< <<{g fis8 e )}{s4 s16 s \>}>>
++  d8 r fis'4 ( \< <<{g fis8 e )}{s4 s16 s \>}>>
+   fis4 \! r r2
+-  r4 fis -\tweak #'minimum-length #5 \< ( <<{g4 fis8 e )}{s4 s16 s \>}>>
++  r4 fis \< ( <<{g4 fis8 e )}{s4 s16 s \>}>>
+   fis8 \! r r4 r2
+   r g,4 ( \f fis8 e )
+   b'4 r b,8 \fz e fis g
+@@ -531,7 +531,7 @@ SgMdVioloncello =
+     }
+     {
+       s64 \once \override DynamicText #'stencil = ##f
+-      s64 \p s32 -\tweak #'minimum-length #6 \< s16 s8 s4 s \!
++      s64 \p s32 \< s16 s8 s4 s \!
+     }
+   }
+   \elseTag #'partScore {

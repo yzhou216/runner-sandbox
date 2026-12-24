@@ -1,0 +1,440 @@
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Clarinetto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Clarinetto_G_I_II.ly
+index a59ce4f..db0cfe5 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Clarinetto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Clarinetto_G_I_II.ly
+@@ -160,12 +160,10 @@ SgMaClarinettoI = \relative c'' {
+   % La séquence qui suit est intermédiaire entre la notation accordique (notes) et la notation polyphonique (liaisons)
+   % On modifie donc la direction des hampes.
+   \stemDown
+-  \override NoteColumn #'force-hshift = #-0.5
+   \override Flag #'transparent = ##t
+   e4 %{\p%} \( d8 f4 e8 \)
+   d4 \( c8 b4 a8 \)
+   \stemUp
+-  \revert NoteColumn #'force-hshift
+   \revert Flag #'transparent
+   g16 ( b d b c e ) d ( g, b d e c )
+   \partcombineApart
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_G_III_IV.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_G_III_IV.ly
+index b6791ed..3d58c51 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_G_III_IV.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_G_III_IV.ly
+@@ -229,7 +229,6 @@ SgMaCornoIII = \relative c {
+   c4. ~ c4 g8
+   g4.-^ ~ g8 [r16 g g8]
+   \partcombineApart
+-  \once \override NoteColumn #'force-hshift = #0.5
+   g4.-^ ~ g8 [s16 c c8]
+   \partcombineAutomatic
+   ces2. \ff ~
+@@ -447,7 +446,7 @@ SgMaCornoIV = \relative c {
+ 
+   \repeat unfold 14 {R1 * 6/8}
+   <<{g'2.}{s4 \f \> s s8 s16 s16 \!}>>
+-  c4. \< \once \override NoteColumn #'force-hshift = #-0 \tweak Stem #'direction #UP f,-> \!
++  c4. \< f,-> \!
+   r8 r aes, \f ~ aes4. ~
+   <<{aes2.}{s4 \> s s8 s16 s16 \!}>>
+   aes2. \p
+@@ -556,7 +555,7 @@ SgMaCornoIV = \relative c {
+   c4. ~ c4 g,8
+   g4.-^ ~ g8 [r16 g g8]
+   \partcombineApart
+-  \tweak Stem #'direction #UP g4.%{-^%} ~ g8 [\once \override Voice.Rest #'Y-extent = #'(0.0 . 1.6 ) r16 c' c8]
++  g4.%{-^%} ~ g8 [\once \override Voice.Rest #'Y-extent = #'(0.0 . 1.6 ) r16 c' c8]
+   \partcombineAutomatic
+   aes2. \ff ~
+   aes
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Fagotto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Fagotto_G_I_II.ly
+index 72a51e4..0b11c58 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Fagotto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Fagotto_G_I_II.ly
+@@ -126,12 +126,10 @@ SgMaFagottoI = \relative c {
+   % La séquence qui suit est intermédiaire entre la notation accordique (notes) et la notation polyphonique (liaisons)
+   % On modifie donc la direction des hampes.
+   \stemDown
+-  \override NoteColumn #'force-hshift = #-0.5
+   \override Flag #'transparent = ##t
+   d'4 %{\p%} \( c8 ees4 d8 \)
+   c4 \( bes8 a4 g8 \)
+   % Nécessaire de répéter cette séquence de \revert
+-  \revert NoteColumn #'force-hshift
+   \revert Flag #'transparent
+   \stemNeutral
+   ees'4 ( \< d8 ) ees4 ( d8 )
+@@ -141,7 +139,6 @@ SgMaFagottoI = \relative c {
+   <<{ees'2.}{s4 \< s16 \! s16 s8 \> s8 s16 s \!}>>
+   \partcombineApart
+   \stemUp
+-  \revert NoteColumn #'force-hshift
+   \revert Flag #'transparent
+   a,2. ~
+   a8 \partcombineAutomaticOnce r \partcombineAutomaticOnce r fis' r r
+@@ -192,7 +189,6 @@ SgMaFagottoI = \relative c {
+   d!8 r r f4.-> \f
+   \partcombineApart
+   \stemDown
+-  \tweak NoteColumn #'force-hshift #-0.5
+   fis4. ( ~ \stemUp fis16 cis a fis! cis! a )
+ 
+   \mark \default    % Mark G - mesure 127
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Flauto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Flauto_G_I_II.ly
+index 228d5d8..cb4f821 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Flauto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Flauto_G_I_II.ly
+@@ -166,7 +166,7 @@ SgMaFlautoI = \relative c'' {
+ 
+   \mark \default    % Mark G - mesure 127
+ 
+-  \once \override NoteColumn #'force-hshift = #-0.5 \tweak Stem #'direction #DOWN ges!4 ) -> des!-> bes->
++  ges!4 ) -> des!-> bes->
+   bes4. ~ bes4 bes16-. c-.
+   d!4 \ff ( c8 ees4 d8 )
+   g!4 ( f8 ees!4 d8 )
+@@ -242,10 +242,9 @@ SgMaFlautoI = \relative c'' {
+   ces4 \fz ces16 g! aes4 \fz aes16 e!
+   \partcombineApart
+   \acciaccatura {\once \slurUp \once \stemDown \once \override Slur #'positions = #'(4 . 2) f8 }
+-  \stemDown \override NoteColumn #'force-hshift = #-0.5 des'2. %{\ff%} ~
++  \stemDown des'2. %{\ff%} ~
+   des4. ~ des4
+   d8 %{\fz%}
+-  \revert NoteColumn #'force-hshift
+   \partcombineUnisono
+   \repeat unfold 2 R1 * 6/8
+   bes2.-> \ff ~
+@@ -283,7 +282,7 @@ SgMaFlautoI = \relative c'' {
+   f ( e f ) d4 e16-. c-.
+   d4.-^ ~ d8 [r16 e c8]
+   \partcombineApart
+-  \tweak #'force-hshift #-0.5 \tweak Stem #'direction #DOWN d4.-^ ~
++  d4.-^ ~
+   % le fa et le ré qui suivent sont décalés et impossibles à recaler.
+   % Ils sont donc remplacés par des silences invisibles
+   \tweak Flag #'stencil ##f d8 \tweak #'extra-offset #'(0 . 2) r16 s16 s8
+@@ -292,7 +291,6 @@ SgMaFlautoI = \relative c'' {
+   f
+   ges8 r r r4 r8 \partcombineAutomatic
+   \stemUp
+-  \revert NoteColumn #'force-hshift
+   \once \override Dots #'extra-offset = #'(-2.5 . -1.2)  a,,4. \p -\tweak #'positions #'( 4 . 0 ) ( b4 c8
+   c4 \> d8 ~ d4 dis8 ) \!
+   dis4 \partcombineUnisono r8 r4 r8
+@@ -503,7 +501,7 @@ SgMaFlautoII = \relative c'' {
+   des2.-> \fz
+   bes-> \fz
+   ees8-. r r r4 r8
+-  \once \override NoteColumn #'force-hshift = #1.2 a,,!2. %{\p%} ~
++  a,,!2. %{\p%} ~
+   <<{a (}{s4 s4 \> s8 s \!}>>
+   bes4 ) \pp r8 r4 r8
+   \repeat unfold 7 R1 * 6/8
+@@ -661,8 +659,7 @@ SgMaFlautoII = \relative c'' {
+   des2. \ff ~
+   des
+   ees8 r r r4 r8
+-  \once \override NoteColumn #'force-hshift = #1.2 a,,2. \p ~
+-  \revert NoteColumn #'force-hshift
++  a,,2. \p ~
+   <<{a2. ~}{s4. \> s4 s8 \!}>>
+   a4 r8 r4 r8
+   \repeat unfold 8 R1 * 6/8
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Oboe_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Oboe_G_I_II.ly
+index 808bb57..ef2b88c 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Oboe_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Oboe_G_I_II.ly
+@@ -132,7 +132,7 @@ SgMaOboeI = \relative c' {
+   \repeat unfold 9 R1 * 6/8
+   r4 r8 <<{a8 ( g f )}{\rightDynamic s4 %{\mf \<%} s16 s \!}>>
+   <<{fis2.}{s4 %{\f \>%} s s8 s \!}>>
+-  f!4. ( %{\<%} \tweak NoteColumn #'force-hshift #-2 e! ) \!
++  f!4. ( %{\<%} e! ) \!
+   f8 r e!16 -\tweak #'extra-offset #'(-3 . -3) \f ( f ges8 f ges
+   f ) r e!16 ( \> f ges8 f ges \!
+   f8 ) r e!16 \> ( f ges8 f ges \!  ~
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Clarinetto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Clarinetto_G_I_II.ly
+index 0481dc2..9ff386a 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Clarinetto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Clarinetto_G_I_II.ly
+@@ -108,7 +108,7 @@ SgMbClarinettoI = \relative c'' {
+   <<{\partcombineAutomatic r4 \partcombineApart cis2.}{s4 s \bracketedFz \< s s8 s16 s \!}>>
+   \partcombineAutomatic
+   e4-> \ff e-> dis-> dis->
+-  d!-> d-> b-> \partcombineApart \once \override NoteColumn #'force-hshift = #-0.5 \tweak Stem #'direction #DOWN f'!-> ~
++  d!-> d-> b-> \partcombineApart f'!-> ~
+   f ees8. %{\dim%} bes!16 des4 ( ces )
+   bes2 %{\p \>%} ( bes'4.. ) \! bes16
+   bes4.  %{\p%} r8 a!4 \fz \> (  fis!8. dis16 \!
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Fagotto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Fagotto_G_I_II.ly
+index cf00d80..e8db1bb 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Fagotto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Fagotto_G_I_II.ly
+@@ -254,8 +254,8 @@ SgMbFagottoII = \relative c' {
+   f1 \pp ~
+   f8 r16 f' ( g f e f ) r2
+   R1
+-  <<{d'4-> bes->}{s4 \f \< s8 s8 \!}>> \once \override NoteColumn #'force-hshift = #-0
+-  \tweak Stem #'direction #UP g,4-> \ff c,->
++  <<{d'4-> bes->}{s4 \f \< s8 s8 \!}>>
++  g,4-> \ff c,->
+   f4-> \ff aes-> des,-> bes->
+   ees-> aes-> des,-> ges->
+   <<{bes aes des, ges}{s4 s8 \rightDynamic s \dim s4 \> s \!}>>
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Flauto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Flauto_G_I_II.ly
+index 22f5245..1b30e23 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Flauto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Flauto_G_I_II.ly
+@@ -96,13 +96,12 @@ SgMbFlautoI = \relative c'' {
+   >>
+   <<
+     {
+-      \once \override NoteColumn #'force-hshift = #0.7
+-      g!4. ( fis16 e \once \override NoteColumn #'force-hshift = #0.7
++      g!4. ( fis16 e
+       \once \override Beam #'positions = #'(5.0 . 5.9) d8 [b' c!8. fis,!16]
+     }
+     {s8 s %{\>%} s4 s %{\p%}}
+   >>
+-  \once \override NoteColumn #'force-hshift = #0.4 g4 ) r r2
++  g4 ) r r2
+   \partcombineUnisono
+   R1
+   \partcombineApart
+@@ -112,11 +111,11 @@ SgMbFlautoI = \relative c'' {
+   d4-^ \ff d,-^ cis-^ cis'-^
+   \unset Staff.aDueText
+   c!-^ c,?-^ dis-^ \partcombineApart
+-  \once \override NoteColumn #'force-hshift = #-0.5 \tweak Stem #'direction #DOWN dis'-^ ~
++  dis'-^ ~
+   \dynamicSpannerOff
+   dis cis8. %{\dim%} gis!16 \! b4 ( a )
+   \partcombineAutomatic
+-  \once \override NoteColumn #'force-hshift = #-0.55 gis2 %{\p \>%} ( gis'4.. ) \! gis16
++  gis2 %{\p \>%} ( gis'4.. ) \! gis16
+   gis4 %{\p%} ( e8. bis16 cis!4. ) r8
+   \partcombineApart
+   fis4 ( \< cis8. ais16 b4. ) \! r8
+@@ -293,7 +292,7 @@ SgMbFlautoII = \relative c'' {
+   b4-^ \ff b,-^ ais-^ ais'-^
+   a!-^ a,?-^ a-^ a'%{-^%}
+   <<{gis2:16 a:}{\dynamicSpannerOff s4 s \dim s \!}>>
+-  <<{\once \override NoteColumn #'force-hshift = #0.55 gis2: bis:}{s2 \p \> s4 \!}>>
++  <<{gis2: bis:}{s2 \p \> s4 \!}>>
+   cis8 \p r r4 r2
+   \repeat unfold 3 R1
+ 
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Clarinetto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Clarinetto_G_I_II.ly
+index 16cdc78..f353ace 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Clarinetto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Clarinetto_G_I_II.ly
+@@ -537,7 +537,7 @@ SgMcClarinettoII = \relative c'''{
+   r4 cis8 \pp ( d ) r4 fis8 ( g ) r4 a8 ( bes )
+   \partcombineAutomatic
+   \mark \default  % Mark A
+-  \once \override NoteColumn #'force-hshift = #1.2 f!4 \Solo \bracketedPP \< (
++  f!4 \Solo \bracketedPP \< (
+   d4. _\markup {\italic "legato"} bes'8 bes4 d4. d8 ) \!
+   <<{bes1. ~}{s4 \f s \> s s s s8 s \!}>>
+   bes4 \bracketedP r r r2 r4
+@@ -560,7 +560,7 @@ SgMcClarinettoII = \relative c'''{
+   \repeat unfold 5 R1 * 6/4
+   \mark \default  % Mark A
+   \repeat unfold 3 R1 * 6/4
+-  \once \override NoteColumn #'force-hshift = #1.1 c4 \p \< ( c4. e!8 e4 c4. g'8 ) \!
++  c4 \p \< ( c4. e!8 e4 c4. g'8 ) \!
+   <<{g2. \f ( f )}{s2. \f s4 \> s s8 s16 \! s}>>
+   <<{g,4 ( c4. e8 e4 g,4. e'8 )}{s4 \p s s \< s s s8 s \!}>>
+   <<{g2 r4 r2 r4}{s2 s4 %{\>%} s2 s4 \!}>>
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Flauto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Flauto_G_I_II.ly
+index e89769d..c4d7075 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Flauto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Flauto_G_I_II.ly
+@@ -102,10 +102,10 @@ SgMcFlautoI = \relative c''' {
+ 
+   \mark \default  % Mark B
+ 
+-  \once \override NoteColumn #'force-hshift = #-0.5 \tweak Stem #'direction #DOWN e'4. %{\mf%} (
+-  \once \override NoteColumn #'force-hshift = #-0.5 \tweak Stem #'direction #DOWN \tweak Beam #'stencil ##f f8
+-  \once \override NoteColumn #'force-hshift = #-0.5 \tweak Stem #'direction #DOWN d
+-  \once \override NoteColumn #'force-hshift = #-0.5 \tweak Stem #'direction #DOWN f )
++  e'4. %{\mf%} (
++  \tweak Beam #'stencil ##f f8
++  d
++  f )
+   \partcombineAutomatic
+   e4. \p ( f8 d f )
+   e4 \< ( a g \dim f e \> d ) \!
+@@ -473,8 +473,8 @@ SgMcFlautoII = \relative c''{
+   bes2-> \fz e,4.-> \fz e8 f4-. g-.
+   a2-> \aII  \fz d,4.-> \fz d8 e4-. f-.
+   \acciaccatura {
+-    \once \override NoteColumn #'force-hshift = #-0 \slurUp
+-    \tweak Stem #'direction #DOWN e8
++    \slurUp
++    e8
+   }
+ 
+   \mark \default  % Mark B
+@@ -556,7 +556,7 @@ SgMcFlautoII = \relative c''{
+   \repeat unfold 2 R1 * 6/4
+   b'4 ( \bracketedP \< b4. g'8 g4 b4. b8 ) \!
+   <<{bes1.}{s4 \fz \> s s s s s8 s \!}>>
+-  e2 \fz ( b!4 ~ b \once \override NoteColumn #'force-hshift = #2.2 gis2 )
++  e2 \fz ( b!4 ~ b gis2 )
+   gis2. ( \> e2 gis,4 ) \!
+   \dynamicSpannerOff
+   e1. \p \dim ( ~
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Tromba_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Tromba_G_I_II.ly
+index 2c8cc40..bf8a376 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Tromba_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Tromba_G_I_II.ly
+@@ -286,12 +286,12 @@ SgMcTrombaII = \relative c'{
+   d, \! r r r2 r4
+   \repeat unfold 5 R1 * 6/4
+   \mark \default  % Mark A
+-  \once \override NoteColumn #'force-hshift = #0 \tweak Stem #'direction #UP d4-. \pp \< a'-.
+-  \once \override NoteColumn #'force-hshift = #0 \tweak Stem #'direction #UP d,-. a'-.
+-  \once \override NoteColumn #'force-hshift = #0 \tweak Stem #'direction #UP d,-. a'-.
+-  \once \override NoteColumn #'force-hshift = #0 \tweak Stem #'direction #UP d,-. a'-.
+-  \once \override NoteColumn #'force-hshift = #0 \tweak Stem #'direction #UP d,-. a'-.
+-  \once \override NoteColumn #'force-hshift = #0 \tweak Stem #'direction #UP d,-. a'-. \!
++  d4-. \pp \< a'-.
++  d,-. a'-.
++  d,-. a'-.
++  d,-. a'-.
++  d,-. a'-.
++  d,-. a'-. \!
+   d, \f r r r2 r4
+   \repeat unfold 15 R1 * 6/4
+   \TempoIIIPPr
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Viola.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Viola.ly
+index 8512dbc..6c3c9cc 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Viola.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Viola.ly
+@@ -422,7 +422,7 @@ SgMcViola =
+       <<{a1. )}{s4 \> s s s s s \!}>>
+     }
+     {
+-      \once \override NoteColumn #'force-hshift = #0.75 f1. ( ~
++      f1. ( ~
+       f2. e )
+     }
+   }
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Clarinetto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Clarinetto_G_I_II.ly
+index 83171f6..26712c1 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Clarinetto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Clarinetto_G_I_II.ly
+@@ -54,7 +54,7 @@ SgMdClarinettoI = \relative c' {
+   bes1 \fz )
+   <<{g2 ( aes )}{s4 \< s s s8 s \!}>>
+   <<{f'1-^ ~}{\rightDynamic s4 %{\fz%} s8 s8 %{\>%} s4 s8 s16 s \!}>>
+-  \once \override NoteColumn #'force-hshift = #-0.5 \tweak Stem #'direction #DOWN f2. %{\p%} r4
++  f2. %{\p%} r4
+   r4 \partcombineApart \times 2/3 {c,8 ( %{\f \<%} f aes} \times 2/3 {c f aes} c8 ) \! [
+   \once \override Voice.Rest #'extra-offset = #'(0.0 . 3 ) r16 c-.]
+   b2. %{\fp \>%} ( aes4 )
+@@ -63,7 +63,7 @@ SgMdClarinettoI = \relative c' {
+   des %{\dim%} ( b c ) c \!
+   a2 ( %{\pp%} bes!
+   aes! ges )
+-  \once \override NoteColumn #'force-hshift = #-0.5 \tweak Stem #'direction #DOWN des'4
++  des'4
+   \partcombineAutomaticOnce r \partcombineAutomaticOnce r2
+   r r4 \times 2/3 {des,8 \mp ( ges bes}
+   des2. ) \> r4 \!
+@@ -521,7 +521,7 @@ SgMdClarinettoII = \relative c' {
+   \once \override Voice.Rest #'extra-offset = #'(0.0 . 2.0 ) r16 c-.]
+   b1 \fp \> ~
+   b2 \! ( c \p )
+-  \tweak NoteColumn #'force-hshift #1.7 des!2 ( c
++  des!2 ( c
+   aes \dim g ) \!
+   c,2 \pp des ~
+   des1 ~
+@@ -677,9 +677,9 @@ SgMdClarinettoII = \relative c' {
+   e )
+   d4 r r2
+   \repeat unfold 11 R1
+-  r2 \once \override Voice.DynamicText #'extra-offset = #'(-2 . 3) \once \override NoteColumn #'force-hshift = #1.1
++  r2 \once \override Voice.DynamicText #'extra-offset = #'(-2 . 3)
+   d'8 \f d, d r
+-  r2 \once \override Voice.DynamicText #'extra-offset = #'(-2 . 3) \once \override NoteColumn #'force-hshift = #1.1
++  r2 \once \override Voice.DynamicText #'extra-offset = #'(-2 . 3)
+   d'8 \f d, d r
+   ees'8-> \fz c r4 a'8-> \fz fis r4
+   c8-> \fz a r4 ees'8-> \fz c r4
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_G_III_IV.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_G_III_IV.ly
+index 1be2dad..50dce0c 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_G_III_IV.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_G_III_IV.ly
+@@ -261,7 +261,7 @@ SgMdCornoIII = \relative c' {
+   \repeat unfold 3 R1
+   r2 g,2-^ ~
+   g1 ~
+-  \once \override NoteColumn #'force-hshift = #0.5 g2 g-^ ~
++  g2 g-^ ~
+   g2. r4
+   r2 c \f ~
+   c2. \< c4 \fz
+@@ -468,7 +468,7 @@ SgMdCornoIV = \relative c {
+   r4 c' \p %{(%} b2
+   c4 %{)%} r r2
+   r4 c %{(%} b2
+-  c4 \! %{)%} r \once \override NoteColumn #'force-hshift = #1.1 \once \override Slur #'positions = #'(0 . -5) d,2-^
++  c4 \! %{)%} r \once \override Slur #'positions = #'(0 . -5) d,2-^
+   -\tweak #'X-offset #-3.5 \f (
+   d,1 )
+   r2 d-> -\tweak #'X-offset #-4 \fz ~
+@@ -591,7 +591,7 @@ SgMdCornoIV = \relative c {
+   \repeat unfold 8 R1
+   r2 \once \override Slur #'positions = #'(0 . -5) g'2-^ ( \f
+   g,1 ) ~
+-  \tweak Stem #'direction #UP g2 g-^ ~
++  g2 g-^ ~
+   g2. r4
+   r2 c \f ~
+   c2. \< a'4 \fz
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_G_I_II.ly
+index 704e5c2..65ef827 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_G_I_II.ly
+@@ -352,7 +352,7 @@ SgMdCornoII = \relative c'' {
+   \override MultiMeasureRest #'staff-position = #-6
+   R1
+   <<{a1~}{s4 \fz \> s s s8 s16 s \!}>>
+-  \once \override NoteColumn #'force-hshift = #1.1 a4 r \once \override Rest #'staff-position = #-6 r2
++  a4 r \once \override Rest #'staff-position = #-6 r2
+   R1
+   \override MultiMeasureRest #'staff-position = #-7.5
+   \repeat unfold 2 R1
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Fagotto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Fagotto_G_I_II.ly
+index ba7a70e..73c5824 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Fagotto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Fagotto_G_I_II.ly
+@@ -55,8 +55,8 @@ SgMdFagottoI = \relative c' {
+   r2 \clef tenor f2 \p (
+   g a )
+   f ( \dim e ) \!
+-  \once \override NoteColumn #'force-hshift = #-0.5 \tweak Stem #'direction #DOWN ees %{\pp%} ~
+-  \once \override NoteColumn #'force-hshift = #-0.5 \tweak Stem #'direction #DOWN ees
++  ees %{\pp%} ~
++  ees
+   d ( ees )
+   f4 r r2
+   \clef bass
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Flauto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Flauto_G_I_II.ly
+index 5c907ff..16d9438 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Flauto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Flauto_G_I_II.ly
+@@ -609,9 +609,9 @@ SgMdFlautoII = \relative c'' {
+   d ) r r2
+   \repeat unfold 16 R1
+   r2 \once \override Voice.DynamicText #'extra-offset = #'(-2.5 . 1.5)
+-  \once \override NoteColumn #'force-hshift = #1.1 b''8 \f b, b r
++  b''8 \f b, b r
+   r2 \once \override Voice.DynamicText #'extra-offset = #'(-2.5 . 1.5)
+-  \once \override NoteColumn #'force-hshift = #1.1 b'8 \f b, b r
++  b'8 \f b, b r
+   \partcombineAutomatic
+   c'8-> \fz a r4 fis'8-> \fz dis r4
+   a'8-> \fz fis r4 c'8-> \fz a r4

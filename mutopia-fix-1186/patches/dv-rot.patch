@@ -1,0 +1,571 @@
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Clarinetto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Clarinetto_G_I_II.ly
+index a59ce4f..20142a0 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Clarinetto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Clarinetto_G_I_II.ly
+@@ -89,7 +89,7 @@ SgMaClarinettoI = \relative c'' {
+   % partcombine ne peut fonctionner - 3 voix nécessaires. On triche en regroupant les deux voix sur la première
+   % en faisant taire la seconde voix
+   \set Staff.soloText = #""
+-  \polyNeutral {dis4-> \fz fis-> \fz b8 r}{s4 -\tweak #'stencil ##f \f -\tweak #'rotation #'(5 0 0) \< s s \!}
++  \polyNeutral {dis4-> \fz fis-> \fz b8 r}{s4 -\tweak #'stencil ##f \f \< s s \!}
+   \set Staff.soloText = #"1."
+ 
+   \mark \default    % Mark C - mesure 54
+@@ -155,7 +155,7 @@ SgMaClarinettoI = \relative c'' {
+   f8 f' ( \< c a f c'16 b \! )
+   f8. ( \> g16 e g f4. ) \p
+   f16 \< ( a g a b c b c d e d e \! )
+-  f \mf ( e g f d b ) \once \override Hairpin #'rotation = #'(-4 -1 0) b' \> ( a f d c d ) \!
++  f \mf ( e g f d b ) b' \> ( a f d c d ) \!
+ 
+   % La séquence qui suit est intermédiaire entre la notation accordique (notes) et la notation polyphonique (liaisons)
+   % On modifie donc la direction des hampes.
+@@ -353,7 +353,7 @@ SgMaClarinettoI = \relative c'' {
+   des8 r r r4 r8
+   \partcombineApart
+   c,4. \p -\tweak #'positions #'( 4 . 0 ) ( d4 ees!8
+-  ees!4 -\tweak #'rotation #'(-3 0 0 ) \> f8 ~ f4 fis8 \! )
++  ees!4 \> f8 ~ f4 fis8 \! )
+   fis4 r8 r4 r8
+   \partcombineAutomatic
+   \repeat unfold 2 R1 * 6/8
+@@ -615,7 +615,7 @@ SgMaClarinettoII = \relative c {
+   a4. ( f )
+   <<{a2.}{s4 \< s16 \! s16 s8 \> s8 s16 s \!}>>
+   f2. \p (
+-  e16 ) \once \override Hairpin #'rotation = #'(8 -2 0) e,[-. ( \< gis-. b-. e-. gis!]-. ) b8 \! r r
++  e16 ) e,[-. ( \< gis-. b-. e-. gis!]-. ) b8 \! r r
+   R1 * 6/8
+ 
+   \mark \default    % Mark E - mesure 93
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Fagotto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Fagotto_G_I_II.ly
+index 72a51e4..a9b933b 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Fagotto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Fagotto_G_I_II.ly
+@@ -99,7 +99,7 @@ SgMaFagottoI = \relative c {
+   \clef bass
+   \partcombineApart
+   ges4. \p ( ees ~
+-  <<{ees4. d}{s8 s  s -\tweak #'rotation #'(-3 0 0) \> s s s \!}>>
++  <<{ees4. d}{s8 s  s \> s s s \!}>>
+   c4 ) \pp \partcombineAutomatic \override Voice.Rest #'Y-offset = #3.0 r8 r4 r8 \revert Voice.Rest #'Y-offset
+   \repeat unfold 6 R1 * 6/8
+   r4 r8 r8 \partcombineApartOnce f,4 %{\pp%} ~
+@@ -289,7 +289,7 @@ SgMaFagottoI = \relative c {
+   ees8 r r r4 r8
+   \partcombineApart
+   ges4. \p ( ees
+-  <<{d c}{s4 -\tweak #'rotation #'(-6 0 0 ) \> s s8 s \!}>>
++  <<{d c}{s4 \> s s8 s \!}>>
+   b4 ) r8 r4 r8
+   \partcombineAutomatic
+   R1 * 6/8
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Flauto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Flauto_G_I_II.ly
+index 228d5d8..58cd441 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Flauto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Flauto_G_I_II.ly
+@@ -100,7 +100,7 @@ SgMaFlautoI = \relative c'' {
+   \TempoIinTempo
+ 
+   \leftDynamic d4 ( \Pdolce \< c8 ees4 d8 \! )
+-  c4 ( bes8 a4 -\tweak #'rotation #'(-3 0 0) -\tweak #'rotation #'(-3 0 0) \> g8 ) \!
++  c4 ( bes8 a4 \> g8 ) \!
+   f4 ( g8 f4 \< g8 )
+   \hairpinToBarLineFalse
+   f8. ( g16 f g ) \! ees4.-> \fp \> ~
+@@ -197,7 +197,7 @@ SgMaFlautoI = \relative c'' {
+   \repeat unfold 2 R1 * 6/8
+   \partcombineApart
+   b,16 \p b ais b r8 g16 e' dis e r8
+-  \once \override Hairpin #'rotation = #'(5.5 0 0) b16 \< [g' fis g] e[ b' ais b] b[ e dis e] \!
++  b16 \< [g' fis g] e[ b' ais b] b[ e dis e] \!
+   \once \override Slur #'outside-staff-priority = #200 fis4 \fz ( eis8 \> g!4 fis8
+   <<{e!4}{s16 s32 s64 \! \once \override DynamicLineSpanner #'outside-staff-priority = #150 s \dim}>>
+   cis8 ais4 d!8 \!
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Viola.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Viola.ly
+index 1150c42..ea3339a 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Viola.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Viola.ly
+@@ -157,7 +157,7 @@ SgMaViola =
+   }
+   {
+     \once \override DynamicText #'stencil = ##f
+-    \once \override Hairpin #'rotation = #'(3 -1 0) s8 \fz \< s s s s s16 s \!
++    s8 \fz \< s s s s s16 s \!
+   }
+ 
+   \tag #'partScore
+@@ -377,7 +377,7 @@ SgMaViola =
+   r4 \times 2/3 {f,16 ( bes d} f8 ) r r
+   r r16 f,16-. \cresc \times 2/3 {f16 ([bes d])} f8 \! r r
+   r r16 \< f,16-. \times 2/3 {f16([bes d])} f8 \! r r
+-  \once \override Hairpin #'rotation = #'(7 -2 0) f,16 \f \< bes ees ges bes des \! <ees, c'>8 r r
++  f,16 \f \< bes ees ges bes des \! <ees, c'>8 r r
+   <bes d!>4:32 \ff<f c'>32 q q q <c' ees>4: <bes d>32 q q q
+   cis4: bis32 bis bis bis dis4: cis32 cis cis cis
+   <bes! d>8 r bes'16-. c!-. d8 ( cis d )
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violino_I.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violino_I.ly
+index 6adae1c..e2cf104 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violino_I.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violino_I.ly
+@@ -96,7 +96,7 @@ SgMaViolinoI = \relative c'' {
+   }
+   {
+     \once \override DynamicText #'stencil = ##f
+-    \once \override Hairpin #'rotation = #'(3 -1 0) s8 \fz \< s s s s s16 s \!
++    s8 \fz \< s s s s s16 s \!
+   }
+ 
+   \tag #'partScore
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violino_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violino_II.ly
+index 1e867ee..8563ddc 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violino_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violino_II.ly
+@@ -108,7 +108,7 @@ SgMaViolinoII =
+   }
+   {
+     \once \override DynamicText #'stencil = ##f
+-    \once \override Hairpin #'rotation = #'(3 -1 0) s8 \fz \< s s s s s16 s \!
++    s8 \fz \< s s s s s16 s \!
+   }
+ 
+   \tag #'partScore
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violoncello.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violoncello.ly
+index bb331e9..318d60f 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violoncello.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violoncello.ly
+@@ -342,7 +342,7 @@ SgMaVioloncello =
+   \times 2/3 {f16 ([bes d]} f8 ) r f-> \< f,16 f f8 \!
+   \times 2/3 {f16 \cresc ([bes d])} f16-. r \times 2/3 {f16 ([bes d])} f8 \! r r
+   \times 2/3 {f,,16 \< ([bes d])} f16-. r \times 2/3 {f16 ([bes d])} f8 \! r r
+-  \once \override Hairpin #'rotation = #'(7 -2 0) f,,16 \f \< ( bes ees ges bes des ) \! <f, c'>8 r r
++  f,,16 \f \< ( bes ees ges bes des ) \! <f, c'>8 r r
+   bes,4.-> \ff bes'->
+   a2.
+   bes4.-> f'->
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Clarinetto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Clarinetto_G_I_II.ly
+index 0481dc2..bd50199 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Clarinetto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Clarinetto_G_I_II.ly
+@@ -89,7 +89,7 @@ SgMbClarinettoI = \relative c'' {
+   % ne pas employer le \Espressivo qui est une marque dynamique, non compatible avec le \<
+   g'4 \p -\tweak #'extra-offset #'(0 . -1.5) \Solo
+   f8. \< -\tweak #'extra-offset #'(0 . -1.5) ^\markup {\large \italic "espressivo"} ( ees16 bes8. [g16 ees!8. c16]) \!
+-  bes2 \mf ~ \times 2/3 {\once \override Hairpin #'rotation = #'(8 1 0) bes8 \< ( ees g} bes16 [ees aes r32 g]) \!
++  bes2 \mf ~ \times 2/3 {bes8 \< ( ees g} bes16 [ees aes r32 g]) \!
+   g16-> ( %{\f%} f ) \partcombineChordsOnce r ees! ees-> ( d ) \dim
+   \partcombineChordsOnce r c c-> ( bes! ) \partcombineChordsOnce r aes aes ( g f ees! )
+   ges4. \p \> ( f16 ees des8 [bes' ces8. \! f,!16]
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Flauto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Flauto_G_I_II.ly
+index 22f5245..366b63e 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Flauto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Flauto_G_I_II.ly
+@@ -44,7 +44,7 @@ SgMbFlautoI = \relative c'' {
+   e8 ) r r4 r2
+   \repeat unfold 8 R1
+   \partcombineApart
+-  r8.. \once \override Hairpin #'rotation = #'(8 0 0) bes'32 \p \< ( c8.. des32 ) \! g,8-. \f r16. e'32 \< f8.. g32 \!
++  r8.. bes'32 \p \< ( c8.. des32 ) \! g,8-. \f r16. e'32 \< f8.. g32 \!
+   des8 \ff r16. g32 a8.. bes32 e,16 ( f g bes, c \> des! e, f \!
+   g8 ) r r4 r2
+   \partcombineAutomatic
+@@ -54,11 +54,11 @@ SgMbFlautoI = \relative c'' {
+ 
+   R1
+   \partcombineApart
+-  r4 bes'8. ( \mp \once \override Hairpin #'rotation = #'(-5 0 0) g16 \> e8. c16 bes8. c16 \!
++  r4 bes'8. ( \mp g16 \> e8. c16 bes8. c16 \!
+   a8 ) \pp r r4 r2
+   <<
+     {r4 bes'8. ( g16 e8. c16 bes8. d32 c )}
+-    {s4 \once \override Hairpin #'rotation = #'(-5 0 0) s4 \mp \> s4 s16 s16 \! s16 s \pp}
++    {s4 s4 \mp \> s4 s16 s16 \! s16 s \pp}
+   >>
+   a'8. ( f16 c4 ) r2
+   \partcombineAutomatic
+@@ -80,7 +80,6 @@ SgMbFlautoI = \relative c'' {
+   \once \override Slur #'positions = #'(2 . 9.5)
+   \once \override Slur #'extra-offset = #'(0 . 1.3)
+   b2 ( ~ \times 2/3 {
+-    \once \override Hairpin #'rotation = #'(13.6 0 0)
+     \once \override DynamicLineSpanner #'avoid-slur = #'inside
+     \once \override Hairpin #'extra-offset = #'(0 . -1.76)
+     %\once \override Hairpin #'Y-extent = #'(-0.0 . 0.0)
+@@ -138,7 +137,7 @@ SgMbFlautoI = \relative c'' {
+   R1
+   \partcombineApart
+   r4 c'4 \p ( d4. f8 )
+-  \once \override Hairpin #'rotation = #'(-8 -0.6 0) a ( \> f c a c2 ) \!
++  a ( \> f c a c2 ) \!
+   \partcombineAutomatic
+   c16 \p ( a f ) r c' ( a f ) r c' ( e, c ) r c' ( e, c ) r
+   cis' ( g e ) r cis' ( g e ) r d' (\< f, d ) r d' ( bes f ) \! r
+@@ -153,7 +152,7 @@ SgMbFlautoI = \relative c'' {
+   e ( f g e )
+   g ( aes bes des )
+   ces8 ( g! aes \< des ces4 aes8. bes16 ) \!
+-  \once \override Hairpin #'rotation = #'(8 0 -20) ces8 ( \< g! aes ges' f g! \times 2/3 {aes8 \f [a bes!])}
++  ces8 ( \< g! aes ges' f g! \times 2/3 {aes8 \f [a bes!])}
+   \override Rest #'staff-position = #9
+   bes8 r r4 r2
+   \revert Rest #'staff-position
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Oboe_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Oboe_G_I_II.ly
+index c970c9f..c6b2d78 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Oboe_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Oboe_G_I_II.ly
+@@ -113,7 +113,7 @@ SgMbOboeI = \relative c'' {
+   <fis dis> eis4 %{\f%} fis8 g! )	% directice
+   %	r4 \rightDynamic gis8 \p \< ( fis eis4 \f fis8 g! )	% parties
+   <<{gis1 (}{s8 s %{\>%} s4 s8. s16 \!}>>
+-  a8 ) r c4 \p ( d4. f8 ) \once \override Hairpin #'rotation = #'(-8 -1 0) a ( \> f c a c2 \! )
++  a8 ) r c4 \p ( d4. f8 ) a ( \> f c a c2 \! )
+   \partcombineApart
+   f16 \p ( c a ) r f' ( c a ) r c ( g e ) r c' ( a e ) r
+   e' ( cis g ) r e' ( cis g ) r d' ( \< bes f ) r f' ( d bes ) \! r
+@@ -127,7 +127,7 @@ SgMbOboeI = \relative c'' {
+   e ( f g e )
+   g ( aes bes des )
+   ces8 ( g! aes \< des ces4 aes8. bes16 ) \!
+-  \once \override Hairpin #'rotation = #'(6 0 -20) ces8 ( \< g! aes ges' f g! \times 2/3 {aes8 \f [a bes!])}
++  ces8 ( \< g! aes ges' f g! \times 2/3 {aes8 \f [a bes!])}
+   bes8 r r4 r2
+   \partcombineChordsOnce
+   r a4 ( bes )
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violino_I.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violino_I.ly
+index cdd380c..c38b795 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violino_I.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violino_I.ly
+@@ -137,7 +137,7 @@ SgMbViolinoI =
+     <<{c1 )}{s4 \< s4 s s8 s \!}>>
+   }
+ 
+-  f4 \f \< ( bes ) ~ bes8 \! \times 4/5 {\once \override Hairpin #'rotation = #'(6 -2 0) bes,,32([\< a bes c d])}
++  f4 \f \< ( bes ) ~ bes8 \! \times 4/5 {bes,,32([\< a bes c d])}
+   e32 ( f g a bes c d e ) \!
+   f4-> \ff c8. ( bes32 c ) <f, aes>4-> <des des'>->
+   ees'-> c8. ( bes32 c ) aes4-> bes->
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violino_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violino_II.ly
+index 140f632..cb0d2a9 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violino_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violino_II.ly
+@@ -91,7 +91,7 @@ SgMbViolinoII =
+   <f a,>2 ~ q16 f ( a c ~ c4 ~
+   <<{c1 )}{s4 \< s4 s s8 s \!}>>
+   f4 \f \< ( bes ) ~ bes8 \! \times 4/5 {
+-    \once \override Hairpin #'rotation = #'(5 -1.8 0)bes,,32 \< ([a bes c d])
++    bes,,32 \< ([a bes c d])
+   } e32 ( f g a bes c d e ) \!
+   f4-> \ff r f-> \fz f8. ( e32 f )
+   g4-> aes8. ( g32 aes ) f4-> des8. ( c32 des )
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Clarinetto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Clarinetto_G_I_II.ly
+index 16cdc78..922e6b0 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Clarinetto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Clarinetto_G_I_II.ly
+@@ -179,7 +179,7 @@ SgMcClarinettoI = \relative c''' {
+   ges2-> f4 ges2-> ges4
+   a r a r a r
+   g r f r g r
+-  g \once \override Hairpin #'rotation = #'(3 0.8 0) e,8 \< ( fis g a b cis dis e! fis g ) \!
++  g e,8 \< ( fis g a b cis dis e! fis g ) \!
+   gis2.-> a4-. bes!-. \partcombineApartOnce c!-.
+   \partcombineAutomatic
+   c2.-^ \ff des!-^
+@@ -246,7 +246,7 @@ SgMcClarinettoI = \relative c''' {
+   \repeat unfold 4 R1 * 6/4
+   \repeat unfold 2 R1 * 6/4
+   \mark \default  % Mark A
+-  ees4 -\tweak #'extra-offset #'(0 . -2) \p -\tweak #'rotation #'(5.5 0.5 0) \< ( aes4. c8 ) c4 ( ees4. aes8 \! )
++  ees4 -\tweak #'extra-offset #'(0 . -2) \p \< ( aes4. c8 ) c4 ( ees4. aes8 \! )
+   <<{aes1. ~}{s2. \f \> s4 s s8 s \!}>>
+   aes4 \p r r r2 r4
+   \partcombineAutomatic
+@@ -513,7 +513,7 @@ SgMcClarinettoII = \relative c'''{
+   ges2-> f4 ges2-> ges4
+   c, r c r c r
+   e r c r e r
+-  e \once \override Hairpin #'rotation = #'(4.5 0 0) e,8 \< ( fis g a b cis dis e! fis g ) \!
++  e e,8 \< ( fis g a b cis dis e! fis g ) \!
+   e2.-> ~ e2 e4-.
+   c2.-^ \ff des!-^
+   des-^ c-^
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Flauto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Flauto_G_I_II.ly
+index e89769d..7b76a93 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Flauto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Flauto_G_I_II.ly
+@@ -282,7 +282,7 @@ SgMcFlautoI = \relative c''' {
+   \revert Rest #'Y-offset
+   \partcombineAutomaticOnce
+   R1 * 6/4
+-  c,4 -\tweak #'extra-offset #'(0 . -2) \bracketedP ( -\tweak #'rotation #'(4.5 0.5 0) \< f4. a8 ) a4 ( c4. f8 ) \!
++  c,4 -\tweak #'extra-offset #'(0 . -2) \bracketedP ( \< f4. a8 ) a4 ( c4. f8 ) \!
+   <<{f1.}{s4 \fz \> s s s s s8 s \!}>>
+   fis2 %{\p%} ( d4 a fis?4. \> b8 )
+   b2 ( a4 fis2 d4 ) \!
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Violino_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Violino_II.ly
+index ddb3b4e..c2a6e4c 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Violino_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Violino_II.ly
+@@ -160,7 +160,7 @@ SgMcViolinoII =
+   f (  \stopTextSpan e d cis bes' g )
+   f ( e d ) cis8 \f ( a' bes a bes a )
+   d-> ([cis d cis] \< ) f-> ([e f e]) bes'-> ([a bes a]) \!
+-  \once \override Hairpin #'rotation = #'(3 -1 0) d,, \ff \< ( cis f e bes' a ) d ( cis f e bes'-> a ) \!
++  d,, \ff \< ( cis f e bes' a ) d ( cis f e bes'-> a ) \!
+ 
+   \mark \default  % Mark A
+ 
+@@ -189,7 +189,7 @@ SgMcViolinoII =
+   d' \fz cis b \fz a gis \fz fis
+   e \fz dis d \fz cis b \fz a
+   <gis cis e> r r <gis cis>8 q r4 q8 q
+-  <e cis' a'>4 \arpeggio \once \override Hairpin #'rotation = #'(3 -1.6 0) a8-> \< ( b cis d e fis g! a b cis ) \!
++  <e cis' a'>4 \arpeggio a8-> \< ( b cis d e fis g! a b cis ) \!
+   <d, d'>2.:16 \ff q:
+   q: <e cis'>:
+   <d d'>4 r \times 2/3 {a'8 ( gis a} bes!4 ) a-. f-.
+@@ -514,7 +514,7 @@ SgMcViolinoII =
+   d' \fz cis b \fz a gis \fz fis
+   e \fz dis d \fz cis b \fz a
+   <e cis' e> r r <gis cis>8 q r4 q8 q
+-  <e cis' a'>4 \once \override Hairpin #'rotation = #'(3 -2 0) a8 \< ( b cis d! e fis g! a b cis \! )
++  <e cis' a'>4 a8 \< ( b cis d! e fis g! a b cis \! )
+   <d, d'>2.:32 \fff q:
+   q: <e cis'>:
+   <d d'>4 \ff r \times 2/3 {a'8 ( gis a} bes!4 ) a-. f-.
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Clarinetto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Clarinetto_G_I_II.ly
+index 83171f6..50f2d69 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Clarinetto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Clarinetto_G_I_II.ly
+@@ -108,7 +108,7 @@ SgMdClarinettoI = \relative c' {
+   g4-. g2-> r4
+   ees2-> \ff ees->
+   ees8 r \times 2/3 {
+-    \once \override Hairpin #'rotation = #'(6 0.6 0)  c,8 ( \<
++    c,8 ( \<
+     ees ges
+   } \times 2/3 {a c ees \!} ges8. ) [ges16-.]
+   ees4-. r c-. r
+@@ -194,7 +194,7 @@ SgMdClarinettoI = \relative c' {
+   g-. \! fis-. ees-. \dim c-. aes-. g-. fis-. ees-. \!
+   c4 r r2
+   \partcombineApart
+-  r4 \times 2/3 {\once \override Hairpin #'rotation = #'(10 0.6 0) g8 ( \< c ees} \times 2/3 {g c ees} g8. ) \! [g16-.]
++  r4 \times 2/3 {g8 ( \< c ees} \times 2/3 {g c ees} g8. ) \! [g16-.]
+   <<{fis1}{s4 \fz \> s s s8 s \!}>>
+   r4 \times 2/3 {g,,8 ( \dim c ees} \times 2/3 {g \! c ees} g8. ) [g16-.]
+   fis1 \p \> (
+@@ -281,7 +281,7 @@ SgMdClarinettoI = \relative c' {
+   R1
+   \partcombineApart
+   r4 \times 2/3 {f,8 \bracketedP ( bes des} \times 2/3 {
+-    \once \override Hairpin #'rotation = #'(8 0.24 0) f \< bes des
++    f \< bes des
+   } f8. ) [f16-.] \!
+   e2. \fz \> ( des4 ) \!
+   bes ( \p c des bes8 f )
+@@ -327,7 +327,7 @@ SgMdClarinettoI = \relative c' {
+   f'1-> \fz \> ~
+   <<{f1}{s4 s s s8 s16 s \!}>>
+   f8-. r \times 2/3 {
+-    \once \override Hairpin #'rotation = #'(7 0.8 0) \once \override Voice.DynamicText #'extra-offset = #'(0.0 . -4.0 )
++    \once \override Voice.DynamicText #'extra-offset = #'(0.0 . -4.0 )
+     c,8 \f \< ( f aes
+   } \times 2/3 {c f aes} c8 ) \! [\tweak #'staff-position #10 r16 c-.]
+   <<{b2. ( aes4 ) ~}{s4 \> s s s8 s16 s \!}>>
+@@ -565,7 +565,7 @@ SgMdClarinettoII = \relative c' {
+   e-> ees->
+   d4-. des2-> r4
+   c2-> \ff c->
+-  c8 r \times 2/3 {\once \override Hairpin #'rotation = #'(6 0.6 0) c,8 ( \< ees ges}
++  c8 r \times 2/3 {c,8 ( \< ees ges}
+   \times 2/3 {a c ees \!} ges8. ) [ges16-.]
+   ees4-. r c-. r
+   R1
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Clarinetto_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Clarinetto_I_II.ly
+index 124799d..00b8237 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Clarinetto_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Clarinetto_I_II.ly
+@@ -204,12 +204,11 @@ SgMdClarinettoI = \relative c' {
+   c4 r r2
+   \tag #'quoteClarinettoII {
+     r4 \times 2/3 {
+-      \once \override Hairpin #'rotation = #'(7 0 -6)
+       g8 ( -\tweak #'stencil ##f \p \< c ees
+     } \times 2/3 {g c ees} g8. ) \! [g16-.]
+   }
+   \elseTag #'quoteClarinettoII {
+-    r4 \times 2/3 {\once \override Hairpin #'rotation = #'(6 -2.5 0) g,,8 ( \< c ees}
++    r4 \times 2/3 {g,,8 ( \< c ees}
+     \times 2/3 {g c ees} g8. ) \! [g16-.]
+   }
+ 
+@@ -369,7 +368,7 @@ SgMdClarinettoI = \relative c' {
+ 
+   f'1-> \fz \> ~
+   <<{f1}{s4 s s s8 s16 s \!}>>
+-  f8-. r \times 2/3 {\once \override Hairpin #'rotation = #'(5.5 -2 0) c,8 \f \< ( f aes}
++  f8-. r \times 2/3 {c,8 \f \< ( f aes}
+ 
+   \tag #'quoteCornoI {
+     \times 2/3 {c8 f aes} c8 ) \! [ \tweak #'extra-offset #'(0 . 3 ) r16 c-.]
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Fagotto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Fagotto_G_I_II.ly
+index ba7a70e..97bf7b4 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Fagotto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Fagotto_G_I_II.ly
+@@ -106,7 +106,7 @@ SgMdFagottoI = \relative c' {
+   a,-> bes->
+   b4-. c!2-> \partcombineAutomatic r4
+   f,2-> \ff f->
+-  fis8 r \times 2/3 {\once \override Hairpin #'rotation = #'(6 0.6 0) a,8 ( \< c ees}
++  fis8 r \times 2/3 {a,8 ( \< c ees}
+   \times 2/3 {fis! a c \!} ees8. ) [ees16-.]
+   c4-. r a-. r
+   R1
+@@ -558,7 +558,7 @@ SgMdFagottoII = \relative c {
+   a-> bes->
+   b4-. c!2-> r4
+   f,,2-> \ff f->
+-  fis8 r \times 2/3 {\once \override Hairpin #'rotation = #'(6 0.6 0) a ( \< c ees} \times 2/3 {fis! a c \!} ees8. )
++  fis8 r \times 2/3 {a ( \< c ees} \times 2/3 {fis! a c \!} ees8. )
+   [ees16-.]
+   c4-. r a-. r
+   R1
+@@ -820,7 +820,6 @@ SgMdFagottoII = \relative c {
+   \key d \minor
+   d,4 r r2
+   R1
+-  \once \override Hairpin #'rotation = #'(4 0 0)
+   d8 \aII \aIIP \f \< f gis a b d f gis \! %  facultatif
+   a  gis f d b a gis f
+   d4 r r2
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Flauto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Flauto_G_I_II.ly
+index 5c907ff..7336245 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Flauto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Flauto_G_I_II.ly
+@@ -245,7 +245,7 @@ SgMdFlautoI = \relative c''' {
+   \partcombineApart
+   \override Rest #'staff-position = #4
+   r4 \times 2/3 {
+-    \once \override Hairpin #'rotation = #'(10 0 3) \override DynamicText #'extra-offset = #'(0.0 . -4.2 )
++    \override DynamicText #'extra-offset = #'(0.0 . -4.2 )
+     cis,,8 ( \p \< \revert DynamicText #'extra-offset  fis a
+   }
+   \times 2/3 {cis fis a} cis8. ) [cis16-.] \!
+@@ -312,7 +312,7 @@ SgMdFlautoI = \relative c''' {
+   R1
+   \partcombineApart
+   r4 \times 2/3 {
+-    \once \override Hairpin #'rotation = #'(7 0.8 0) \once \override Voice.DynamicText #'extra-offset = #'(0.0 . -4.0 )
++    \once \override Voice.DynamicText #'extra-offset = #'(0.0 . -4.0 )
+     a,,8 \f \< ( d f
+   } \times 2/3 {a d f} a8 ) \! [ \tweak #'staff-position #13 r16 a-.]
+   gis2. ( \> f4 \! )
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Oboe_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Oboe_G_I_II.ly
+index 215332e..b817b54 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Oboe_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Oboe_G_I_II.ly
+@@ -250,7 +250,7 @@ SgMdOboeI = \relative c'' {
+   \repeat unfold 2 R1
+   \partcombineApart
+   r4 \times 2/3 {
+-    \once \override Hairpin #'rotation = #'(10 0 3) \once \override DynamicText #'extra-offset = #'(0.0 . -4.2 )
++    \once \override DynamicText #'extra-offset = #'(0.0 . -4.2 )
+     cis,8 \p \< ( fis a
+   }
+   \times 2/3 {cis fis a} cis8. ) [cis16-.] \!
+@@ -357,7 +357,6 @@ SgMdOboeI = \relative c'' {
+   % partcombine ne peut reproduire le crescendo
+   % on place la seconde partie sur la première
+   \set Staff.soloText = #""						% directrice
+-  \once \override Hairpin #'rotation = #'(7 -0.3 0.)			% directrice
+   \rightDynamic <d' d,>8 \f \< <f f,> <gis gis,> <a a,>			% directrice
+   \poly {b8 r8 <<{r4}{s8 s \!}>>}{b,8 d f gis!}				% directrice
+   \set Staff.aDueText = ""
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Viola.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Viola.ly
+index b90d5bd..5c852a9 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Viola.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Viola.ly
+@@ -95,7 +95,7 @@ SgMdViola =
+   <<{f2: f:}{s4 \p \< s s s \!}>>
+   \rightDynamic f2: \f \> f: \p
+   <<{gis2: b:}{s4 \< s s s8 s \!}>>
+-  <a d>8 r \times 2/3 {\once \override Hairpin #'rotation = #'(3 0 0) a8 \f \< d, f a d f} a8 \! [r16 a]
++  <a d>8 r \times 2/3 {a8 \f \< d, f a d f} a8 \! [r16 a]
+ 
+   \mark \default
+ 
+@@ -141,7 +141,7 @@ SgMdViola =
+   \tag #'partScore
+   \pageTurn  % pour améliorer la mise en page
+ 
+-  r2 \times 2/3 {\once \override Hairpin #'rotation = #'(10 0 0) a8 \f \< ( cis e} a8-. \! ) [r16 a16-.]
++  r2 \times 2/3 {a8 \f \< ( cis e} a8-. \! ) [r16 a16-.]
+   r4 d,2:16-^ \ff cis4:
+   d2.: e4:
+   f: e: a,: d:
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violino_I.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violino_I.ly
+index 2ef9811..ba161af 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violino_I.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violino_I.ly
+@@ -100,10 +100,10 @@ SgMdViolinoI =
+   \set tupletSpannerDuration = #(ly:make-moment 1 4)
+ 
+   \tag #'partScore \tag #'conductorScore \tag #'pocketScore {
+-    <f a>8 r \times 2/3 {\once \override Hairpin #'rotation = #'(5 -2.5 0)  a8 \f \< d f a d f} a8 \! [r16 a16]
++    <f a>8 r \times 2/3 {a8 \f \< d f a d f} a8 \! [r16 a16]
+   }
+   \elseTag #'partScore \tag #'conductorScore \tag #'pocketScore {
+-    <f,, a>8 r \times 2/3 {\once \override Hairpin #'rotation = #'(5 -2.5 0)  a8 \f \< d f a d f} a8 \! [
++    <f,, a>8 r \times 2/3 {a8 \f \< d f a d f} a8 \! [
+     \tweak #'extra-offset #'(0 . 4) r16 a16]
+   }
+ 
+@@ -151,7 +151,7 @@ SgMdViolinoI =
+   a-. ( a-. g4-> ) f ( g )
+   <a, e'>4-. <a f'>-. <a g'>2->
+   R1
+-  r4 \times 2/3 {\once \override Hairpin #'rotation = #'(7 -1.5 0) a'8 \f \< ( cis e a cis e} a8-. ) \! [r16 a-.]
++  r4 \times 2/3 {a'8 \f \< ( cis e a cis e} a8-. ) \! [r16 a-.]
+   r4 \times 2/3 {a8 \ff ( bes a )} d,4-> e8-. ( e-. )
+   f-. ( f-. g4-> ) a c8 ( bes )
+   a-. ( a-. ) g4-> f-. g-.
+@@ -654,7 +654,7 @@ SgMdViolinoI =
+   fis \< ( a c! d ees fis a \! c? )
+   ees ( d c a fis \> ees c a ) \!
+   fis: \< a: cis: d: fis: a: cis: d: \!
+-  \once \override Hairpin #'rotation = #'(-6 1.2 0 ) fis: \> d: cis: a: fis: d: a: fis: \!
++  fis: \> d: cis: a: fis: d: a: fis: \!
+   g ( bes! d fis g bes d fis )
+   g ( d bes a g d bes g )
+   aes'': f!: d: aes: f: d: aes: f:
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violino_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violino_II.ly
+index dc31071..ecb5778 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violino_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violino_II.ly
+@@ -85,7 +85,7 @@ SgMdViolioII =
+ 
+   <a, f'>8 r
+   \set tupletSpannerDuration = #(ly:make-moment 1 4)
+-  \times 2/3 {\once \override Hairpin #'rotation = #'(8 -1.3 0) a8 \f \< d f a [d f]} a8[ r16 \! a]
++  \times 2/3 {a8 \f \< d f a [d f]} a8[ r16 \! a]
+ 
+   \mark \default
+ 
+@@ -131,7 +131,7 @@ SgMdViolioII =
+   c8-. ( c-. c4-. ) a ( d )
+   cis-. d-. <cis e>2->
+   R1
+-  r4 \times 2/3 {\once \override Hairpin #'rotation = #'(7 -1.3 0) a8 \f \< ( cis e a cis e} a8-. ) \! [r16 a-.]
++  r4 \times 2/3 {a8 \f \< ( cis e a cis e} a8-. ) \! [r16 a-.]
+   r4 \times 2/3 {a8 \ff ( bes a )} d,4-> e8-. ( e-. )
+   f-. ( f-. g4-> ) a c8 ( bes )
+   a-. ( a-. ) g4-> f-. g-.
+@@ -573,7 +573,7 @@ SgMdViolioII =
+   fis: \< a: c!: d: ees: fis: a: c?: \!
+   ees: d: c: a: fis: \> ees: c: a: \!
+   fis \< ( a cis d fis a cis d ) \!
+-  \once \override Hairpin #'rotation = #'(-8 1.3 0 ) fis ( \> d cis a fis d a fis ) \!
++  fis ( \> d cis a fis d a fis ) \!
+   g: bes!: d: fis: g: bes: d: fis:
+   g: d: bes: a: g: d: bes: g:
+   aes': f!: d: aes: f: d: aes: f':

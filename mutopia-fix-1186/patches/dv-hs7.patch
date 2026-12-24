@@ -1,0 +1,30 @@
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Flauto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Flauto_G_I_II.ly
+index e89769d..89177d6 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Flauto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Flauto_G_I_II.ly
+@@ -102,10 +102,10 @@ SgMcFlautoI = \relative c''' {
+ 
+   \mark \default  % Mark B
+ 
+-  \once \override NoteColumn #'force-hshift = #-0.5 \tweak Stem #'direction #DOWN e'4. %{\mf%} (
+-  \once \override NoteColumn #'force-hshift = #-0.5 \tweak Stem #'direction #DOWN \tweak Beam #'stencil ##f f8
+-  \once \override NoteColumn #'force-hshift = #-0.5 \tweak Stem #'direction #DOWN d
+-  \once \override NoteColumn #'force-hshift = #-0.5 \tweak Stem #'direction #DOWN f )
++  e'4. %{\mf%} (
++  f8
++  d
++  f )
+   \partcombineAutomatic
+   e4. \p ( f8 d f )
+   e4 \< ( a g \dim f e \> d ) \!
+@@ -473,8 +473,8 @@ SgMcFlautoII = \relative c''{
+   bes2-> \fz e,4.-> \fz e8 f4-. g-.
+   a2-> \aII  \fz d,4.-> \fz d8 e4-. f-.
+   \acciaccatura {
+-    \once \override NoteColumn #'force-hshift = #-0 \slurUp
+-    \tweak Stem #'direction #DOWN e8
++    \slurUp
++    e8
+   }
+ 
+   \mark \default  % Mark B

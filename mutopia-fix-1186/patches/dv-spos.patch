@@ -1,0 +1,1134 @@
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Clarinetto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Clarinetto_G_I_II.ly
+index a59ce4f..160b596 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Clarinetto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Clarinetto_G_I_II.ly
+@@ -383,7 +383,6 @@ SgMaClarinettoI = \relative c'' {
+   bes8. ( \< c16 a c bes8. d16 c bes ) \!
+   a8. \< ( b16 gis a ) a8. ( b16 gis a ) \!
+   a8 r r r4 r8
+-  \once \override MultiMeasureRest #'staff-position = #6
+   \repeat unfold 3 R1 * 6/8
+   \partcombineAutomatic
+   f'8 \f r r r4 r8
+@@ -625,7 +624,6 @@ SgMaClarinettoII = \relative c {
+   a16 \mf ( \< f a f a f a8 \! ) r r
+   f8 \ff r aes r aes, r
+   R1 * 6/8
+-  \once \override MultiMeasureRest #'staff-position = #-8
+   \repeat unfold 6 R1 * 6/8
+   \repeat unfold 2 R1 * 6/8
+   \rightDynamic d8 \bracketedPP ( \< c b ) \! b' \mf \< ( a g ) \!
+@@ -674,7 +672,6 @@ SgMaClarinettoII = \relative c {
+   r8. c16-. \ff b-. c-. b8 r ^\markup {"Muta in A"} r
+   \set Staff.shortInstrumentName = \markup {\center-column {"Clar. in A" I+II}}
+   \repeat unfold 3 R1 * 6/8
+-  \once \override MultiMeasureRest #'staff-position = #-8
+   \repeat unfold 2 R1 * 6/8
+ 
+   \transposition a
+@@ -850,7 +847,6 @@ SgMaClarinettoII = \relative c {
+   aes!4. ~ aes
+   aes ~ aes4 r8
+   \repeat unfold 2 R1 * 6/8
+-  \override MultiMeasureRest #'staff-position = #-6
+   R1 * 6/8
+   \repeat unfold 2 R1 * 6/8
+ 
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_G_III_IV.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_G_III_IV.ly
+index b6791ed..ee62eae 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_G_III_IV.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_G_III_IV.ly
+@@ -67,7 +67,7 @@ SgMaCornoIII = \relative c {
+   %\voiceOne
+   \partcombineApart
+   r c \f c c c f
+-  e \override Rest #'staff-position = #2 r r r4 r8 \revert Rest #'staff-position
++  e r r r4 r8
+   %\oneVoice
+   \partcombineAutomatic
+   \repeat unfold 2 R1 * 6/8
+@@ -192,7 +192,6 @@ SgMaCornoIII = \relative c {
+   R1 * 6/8
+   R1 * 6/8
+   R1 * 6/8
+-  \once \override MultiMeasureRest #'staff-position = #2
+   R1 * 6/8
+   \partcombineAutomatic
+   \repeat unfold 8 {R1 * 6/8}
+@@ -378,11 +377,9 @@ SgMaCornoIV = \relative c {
+ 
+   \transposition d
+   \partcombineApartOnce
+-  \override MultiMeasureRest #'staff-position = #-8
+   R1 * 6/8
+   \partcombineApartOnce
+   R1 * 6/8
+-  \revert MultiMeasureRest #'staff-position
+   \repeat unfold 4 R1 * 6/8
+   r4 r8 des''4. \f
+   <<{c2.}{s4 \< s s8 s8 \!}>>
+@@ -404,7 +401,6 @@ SgMaCornoIV = \relative c {
+   g4. ~ g4 g8
+   c r r r4 r8
+   \partcombineApart
+-  \override MultiMeasureRest #'staff-position = #-2
+   \repeat unfold 2 R1 * 6/8
+   \partcombineAutomatic
+   \repeat unfold 2 R1 * 6/8
+@@ -495,7 +491,6 @@ SgMaCornoIV = \relative c {
+   r4 r8 r e'4 \dim
+   <<{\repeat unfold 3 R1 * 6/8}{s1 * 0 \!}>>
+   \partcombineApart
+-  \override MultiMeasureRest #'staff-position = #-2
+   \repeat unfold 4 {R1 * 6/8}
+   \partcombineAutomatic
+ 
+@@ -581,7 +576,7 @@ SgMaCornoIV = \relative c {
+   d2. \pp ~
+   <<{d2. ~}{s4 \< s s8 s16 s \!}>>
+   <<{d2. ~}{s4 \< s s8 s16 s \!}>>
+-  d8 \override Rest #'staff-position = #-5 r r r4 r8 \revert Rest #'staff-position
++  d8 r r r4 r8
+   \partcombineAutomatic
+   \repeat unfold 4 R1 * 6/8
+   <<{g2.}{s4 \p \< s s8 s8 \!}>>
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_G_I_II.ly
+index d21bf6a..86e7c4f 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_G_I_II.ly
+@@ -276,8 +276,7 @@ SgMaCornoI = \relative c'' {
+ 
+   \mark \default    % Mark L - mesure 214
+ 
+-  a8 \partcombineAutomatic \override Rest #'staff-position = #0 r r r4 r8
+-  \revert Rest #'staff-position
++  a8 \partcombineAutomatic r r r4 r8
+   \repeat unfold 1 R1 * 6/8
+   \repeat unfold 1 R1 * 6/8
+   r4 r8 a4. \f ~
+@@ -398,7 +397,7 @@ SgMaCornoII = \relative c' {
+   r8 f4-> \f ~ f8 ( e d )
+   cis4. \< ( d4 dis8 ) \! ~
+   \dynamicSpannerOff
+-  dis4 \dim e8 \> ~ e \! \override Rest #'staff-position = #-3 r r \revert Rest #'staff-position
++  dis4 \dim e8 \> ~ e \! r r
+   R1 * 6/8
+   \repeat unfold 3 R1 * 6/8
+   R1 * 6/8
+@@ -439,7 +438,7 @@ SgMaCornoII = \relative c' {
+   a4.-^ ~ a8 [r16 c16-. a8-.]
+   c,2.-^ \fz
+   c2.-^ \fz
+-  c8-. \override Rest #'staff-position = #-7 r8 r r4 r8 \revert Rest #'staff-position
++  c8-. r8 r r4 r8
+   \repeat unfold 7 R1 * 6/8
+   r4 r8
+   c4. \fz ~
+@@ -539,7 +538,7 @@ SgMaCornoII = \relative c' {
+   b8 r r r4 r8
+   \repeat unfold 3 R1 * 6/8
+   <<{c,2.-> ~}{s4 \fp \> s s8 s16 s \!}>>
+-  c8 \override Rest #'staff-position = #-7 r8 r r4 r8
++  c8 r8 r r4 r8
+   %\revert Rest #'Y-offset
+   \repeat unfold 7 R1 * 6/8
+   ees16 \p \<
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_III_IV.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_III_IV.ly
+index 5f90d36..cc93689 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_III_IV.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_III_IV.ly
+@@ -419,9 +419,8 @@ SgMaCornoIV = \relative c, {
+ 
+   \cueDuring #"scoreSgMaCornoIII" #DOWN {
+     s4 * 0 ^\markup { \fontsize #-3 "Corno III"}
+-    \override MultiMeasureRest #'staff-position = #6 R1 * 6/8 * 2
++    R1 * 6/8 * 2
+   }
+-  \revert MultiMeasureRest #'staff-position
+   \oneMMRNumberOn
+ 
+   R1 * 6/8 * 4
+@@ -490,8 +489,8 @@ SgMaCornoIV = \relative c, {
+   \oneMMRNumberOff
+   \cueDuring #"scoreSgMaCornoI" #DOWN {
+     s4 * 0 ^\markup { \fontsize #-3 "Corni I & II"}
+-    \override MultiMeasureRest #'staff-position = #6 R1 * 6/8 * 2
+-    \override MultiMeasureRest #'staff-position = #4 R1 * 6/8 * 3
++    R1 * 6/8 * 2
++    R1 * 6/8 * 3
+   }
+   \oneMMRNumberOn
+ 
+@@ -501,7 +500,7 @@ SgMaCornoIV = \relative c, {
+   \oneMMRNumberOff
+   \cueDuring #"scoreSgMaCornoI" #DOWN {
+     s4 * 0 ^\markup { \fontsize #-3 "Corni I & II"}
+-    \override MultiMeasureRest #'staff-position = #6 R1 * 6/8 * 2
++    R1 * 6/8 * 2
+   }
+   \oneMMRNumberOn
+ 
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Fagotto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Fagotto_G_I_II.ly
+index 72a51e4..0e616e2 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Fagotto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Fagotto_G_I_II.ly
+@@ -417,7 +417,6 @@ SgMaFagottoI = \relative c {
+   \partcombineAutomatic
+   \repeat unfold 2 R1 * 6/8
+   \partcombineApart
+-  \override MultiMeasureRest #'staff-position = #8
+   R1 * 6/8
+   r4 r8 d'4. \pp ~
+   d ( e
+@@ -425,7 +424,6 @@ SgMaFagottoI = \relative c {
+   \mark \default    % Mark Q - mesure 301
+ 
+   d8 ) \partcombineAutomatic r r r4 r8
+-  \revert MultiMeasureRest #'staff-position
+   \repeat unfold 7 R1 * 6/8
+ 
+   \TempoIPocoRit    % Mesure 309
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Flauto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Flauto_G_I_II.ly
+index 228d5d8..3dcd07e 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Flauto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Flauto_G_I_II.ly
+@@ -43,21 +43,14 @@ SgMaFlautoI = \relative c'' {
+   d,4.-> \f bes'->
+   bes-> ~ bes8 r r
+   \partcombineApart
+-  \once \override MultiMeasureRest #'staff-position = #10
+   R1 * 6/8
+-  \override Rest #'staff-position = #10
+   r16 e \f ( d a g f ) r4 r8
+-  \revert Rest #'staff-position
+   a'8 \partcombineAutomatic r r r4 r16 a,16  (
+   d cis c b bes a g f e g bes a )
+   d,8 r r r4 r8
+   \repeat unfold 4 R1 * 6/8
+-  \override MultiMeasureRest #'staff-position = #12
+-  \override Rest #'staff-position = #14
+   \repeat unfold 2 R1 * 6/8
+   r4 r8 ees'!4. \f %{\>%} (
+-  \revert MultiMeasureRest #'staff-position
+-  \revert Rest #'staff-position
+   d8 \! ) r r r4 r8
+ 
+   \mark \default    % Mark B - mesure 42
+@@ -188,7 +181,6 @@ SgMaFlautoI = \relative c'' {
+   fis' \pp ([fis,]) fis' ([fis,]) fis' ([fis,])
+   \partcombineAutomatic
+   R1 * 6/8
+-  \once \override MultiMeasureRest #'staff-position = #6
+   \repeat unfold 2 R1 * 6/8
+ 
+   \bar "||"    % mesure 149
+@@ -298,14 +290,12 @@ SgMaFlautoI = \relative c'' {
+   dis4 \partcombineUnisono r8 r4 r8
+   R1 * 6/8
+   \partcombineAutomatic
+-  \override Rest #'staff-position = #8
+   r8. b'16 \p fis8-. dis'-. r r
+   \partcombineUnisono
+   R1 * 6/8
+   \partcombineAutomatic
+   r8. d16 \p g,!8-. gis'-. r r
+   a r r r4 r8
+-  \revert Rest #'staff-position
+   \partcombineUnisono
+   \repeat unfold 3 R1 * 6/8
+ 
+@@ -405,14 +395,12 @@ SgMaFlautoI = \relative c'' {
+ 
+   \repeat unfold 6 R1 * 6/8
+   \partcombineApart
+-  \override Rest #'staff-position = #6
+   r4 r8 r4 f16-. \pp d-.
+   a'-. f-. f'4 ~ f8 r r
+   r4 f,16-. \< d-. bes'-. f-. f'4 \fz ~
+   f4. \> ( fis ) \! ~
+   fis \pp ( ~ fis8 g8. cis,16 )
+   d8 r r r4 r8
+-  \revert Rest #'staff-position
+   \partcombineUnisono
+   R1 * 6/8
+   \partcombineApart
+@@ -466,12 +454,11 @@ SgMaFlautoII = \relative c'' {
+   \repeat unfold 2 R1 * 6/8
+   bes,4.-> \f g'->
+   g-> ~ g8 r r
+-  \override Rest #'staff-position = #0
+   r4 r8 r16 d' \f ( cis bes a g )
+   r4 r8 r16 f' ( e bes a g )
+   a'8 r r r4 r16 a,16  (
+   d \aII  cis c b bes a g f e g bes a )
+-  d,8 \revert Rest #'staff-position r r r4 r8
++  d,8 r r r4 r8
+   \repeat unfold 3 R1 * 6/8
+   R1 * 6/8
+   \partcombineApart
+@@ -517,31 +504,23 @@ SgMaFlautoII = \relative c'' {
+   \TempoIinTempo
+ 
+   \repeat unfold 2 R1 * 6/8
+-  \override MultiMeasureRest #'staff-position = #-7
+   \repeat unfold 6 R1 * 6/8
+-  \override Rest #'staff-position = #-8
+   r8 r f16 ( \p \< g f g a bes a bes \! )
+-  \override Rest #'staff-position = #-4
+   a8 r r f''16 ( \mf \> ees c a ees' c ) \!
+-  \revert MultiMeasureRest #'staff-position
+-  \revert Rest #'staff-position
+   bes4 \p ( a8 ) a4 ( bes8 )
+   a4 ( f8 )  f4 ( ees8 )
+   c4 ( \< bes8 c4 bes8 \! )
+   <<{c4.( bes}{s4. \< s8 \fp -\tweak #'minimum-length #9 \> s s16 s \!}>>
+   a8 ) r r r4 r8
+-  \override MultiMeasureRest #'staff-position = #-2
+   \repeat unfold 5 R1 * 6/8
+ 
+   \mark \default    % Mark E - mesure 93
+ 
+-  \override Rest #'staff-position = #-3
+   b'4. \p ~ b8 r r
+   \dynamicSpannerOff
+   a4. \< ~ a8 \cresc r r \!
+   g4. \mf \< ~ g8 \! r r
+   bes8 \f r r r4 r8
+-  \revert Rest #'staff-position
+   \repeat unfold 9 R1 * 6/8
+   \rightDynamic a8 \bracketedPP ( \< g  f ) \! a \mf \< ( g f ) \!
+   <<{c'4. ( fis,4. )}{s4. \f \> s4 s8 \!}>>
+@@ -592,9 +571,8 @@ SgMaFlautoII = \relative c'' {
+ 
+   \key a \minor
+   \repeat unfold 2 R1 * 6/8
+-  \once \override MultiMeasureRest #'staff-position = #-6
+   R1 * 6/8
+-  \tweak #'staff-position #-6 r4 r8 r \bracketedHairpin g'16 \bracketedMF -\tweak #'X-offset #6 \< b b b \!
++  r4 r8 r \bracketedHairpin g'16 \bracketedMF -\tweak #'X-offset #6 \< b b b \!
+   ais8 %{\fz%} r r r4 r8
+   \repeat unfold 2 R1 * 6/8
+   r4 r8 r4 d,16 \f ( e
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Tromba_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Tromba_G_I_II.ly
+index 88205ce..b6a1eeb 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Tromba_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Tromba_G_I_II.ly
+@@ -65,7 +65,7 @@ SgMaTrombaI = \relative c''{
+     \italic
+     "3 - Rest according to N. Simrock 1885 and our reference O. Šourek"
+   }
+-  \tweak #'staff-position #0 r16 g-. g8-.]
++  r16 g-. g8-.]
+   g4.-^ ~ g8 [r16 g-. g8-.]
+   g4.-^ ~ g8 \partcombineAutomatic r r
+   ees'2.-^ \fz
+@@ -367,7 +367,6 @@ SgMaTrombaII = \relative c' {
+   \repeat unfold 8 R1 * 6/8
+   \partcombineApart
+   \tieDown
+-  \override Rest #'staff-position = #-5
+   d,4. \f ~ d8 r d16-. d-.
+   d4.-> ~ d8 r d16-. d-.
+   d4.-> ~ d8 r d16-. d-.
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Trombone_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Trombone_G_I_II.ly
+index a199053..48e5bd4 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Trombone_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Trombone_G_I_II.ly
+@@ -242,8 +242,8 @@ SgMaTromboneII = \relative c {
+   \repeat unfold 18 R1 * 6/8
+   \partcombineApart
+   r4 r8 r d4 \pp ~
+-  d8 \tweak #'staff-position #-2 r \tweak #'staff-position #-2 r
+-  \tweak #'staff-position #-2 r4 \tweak #'staff-position #-2 r8
++  d8 r r
++  r4 r8
+   \partcombineAutomatic
+   \repeat unfold 4 R1 * 6/8
+ 
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Clarinetto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Clarinetto_G_I_II.ly
+index 0481dc2..fc783d4 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Clarinetto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Clarinetto_G_I_II.ly
+@@ -241,10 +241,8 @@ SgMbClarinettoII = \relative c' {
+   \mark \default    % Mark C - mesure 44
+ 
+   ees r r4 r2
+-  \once \override MultiMeasureRest #'staff-position = #-8
+   R1
+   ees'16-> ( \f bes ) r g g-> ( bes ) \dim r ees, ees-> ( g ) r bes, bes4
+-  \once \override MultiMeasureRest #'staff-position = #-8
+   R1
+   R1
+   \partcombineChords
+@@ -262,7 +260,6 @@ SgMbClarinettoII = \relative c' {
+ 
+   bis16 \ff r8. r8. a!16-. \ff gis-. r8. r4
+   \repeat unfold 7 R1
+-  \once \override MultiMeasureRest #'staff-position = #-6
+   R1
+   \repeat unfold 7 R1
+   r2 r4 fis, \pp (
+@@ -295,7 +292,6 @@ SgMbClarinettoII = \relative c' {
+   \time 4/4
+   <<{g1 ~ }{s4 \f \> s s s8 s \!}>>
+   g8 \p r r4 r2
+-  \override MultiMeasureRest #'staff-position = #-8
+   R1
+   g2 \pp d' ~
+   d r
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_G_III_IV.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_G_III_IV.ly
+index d7be65c..0930085 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_G_III_IV.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_G_III_IV.ly
+@@ -33,19 +33,19 @@ SgMbCornoIII = \relative c'' {
+   \partcombineApart
+   R1
+   \dynamicSpannerOff
+-  \tweak #'staff-position #2.7 r4 g2. ~
++  r4 g2. ~
+ 
+   \mark \default    % Mark A - mesure 11
+ 
+-  g2 \pp ~ g4 ~ g8 \tweak #'staff-position #0 r
++  g2 \pp ~ g4 ~ g8 r
+   \partcombineAutomatic
+   \repeat unfold 8 R1
+   \partcombineApart
+-  \tweak #'staff-position #0 r4 f-- \pp ( f-- ) \tweak #'staff-position #0 r4
++  r4 f-- \pp ( f-- ) r4
+   \partcombineAutomatic
+   R1
+   \partcombineApart
+-  \tweak #'staff-position #0 r4 f-- \pp ( f-- ) \tweak #'staff-position #0 r4
++  r4 f-- \pp ( f-- ) r4
+   \partcombineAutomatic
+   \repeat unfold 2 R1
+   \partcombineApart
+@@ -99,7 +99,7 @@ SgMbCornoIII = \relative c'' {
+   \repeat unfold 4 R1
+   r2 r4 a \f \> ~
+   <<{a1}{s8 s s4 s8. s16 \!}>>
+-  g4 \tweak #'staff-position #0 r \tweak #'staff-position #0 r2
++  g4 r r2
+   \partcombineApart
+   R1
+   R1
+@@ -165,20 +165,15 @@ SgMbCornoIV = \relative c {
+ 
+   \mark \default    % Mark A - mesure 11
+ 
+-  g8 \! r r4 \tweak #'staff-position #-7 r2
++  g8 \! r r4 r2
+   \repeat unfold 8 R1
+-  \once \override MultiMeasureRest #'staff-position = #-6
+-  R1
+-  R1
+-  \once \override MultiMeasureRest #'staff-position = #-6
+   R1
+   R1
+   R1
+-  \override MultiMeasureRest #'staff-position = #-7
+   R1
+-  \once \override MultiMeasureRest #'staff-position = #-11
+   R1
+-  \revert MultiMeasureRest #'staff-position
++  R1
++  R1
+   r2 d'8 \f r r4
+   d16-> \ff d-> r8 r4 r2
+   \repeat unfold 3 R1
+@@ -202,10 +197,8 @@ SgMbCornoIV = \relative c {
+ 
+   ees8 \pp r r4 r2
+   \repeat unfold 7 R1
+-  \override MultiMeasureRest #'staff-position = #-6
+   R1
+   R1
+-  \revert MultiMeasureRest #'staff-position
+   r16 <<{d8 d fis! fis16 r}{s16 \mf s8 s8 \cresc}>> fis8 fis fis fis16
+   fis4-> \ff fis-> eis4.-> r8
+   e!4-> e-> e-> cis->
+@@ -246,12 +239,10 @@ SgMbCornoIV = \relative c {
+   r2 c, \pp ~
+   c1 ~
+   c2 ~ c8 r r4
+-  \override MultiMeasureRest #'staff-position = #-6
+   R1
+   \time 2/4
+   R2
+   \time 4/4
+-  \revert MultiMeasureRest #'staff-position
+   c'1 \f \> ~
+   c8 \! r r4 r2
+   \repeat unfold 3 R1
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_G_I_II.ly
+index 0b0ddee..09c4919 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_G_I_II.ly
+@@ -34,7 +34,7 @@ SgMbCornoI = \relative c'' {
+   \partcombineApart
+   R1
+   \dynamicSpannerOff
+-  <<{\tweak #'staff-position #2.7 r4}{s8 s8\partcombineAutomatic}>>
++  <<{r4}{s8 s8\partcombineAutomatic}>>
+   <<{e2. ~}{s4 \f s8 s \dim}>>
+ 
+   \mark \default    % Mark A - mesure 11
+@@ -195,9 +195,9 @@ SgMbCornoII = \relative c {
+ 
+   \mark \default    % Mark B - mesure 32
+ 
+-  \tweak #'staff-position #-7 r2 r4 a8. \mf g16
++  r2 r4 a8. \mf g16
+   f4 <<{f2.}{s4 \> s s8 s \!}>>
+-  \tweak #'staff-position #-7 r2 r4 a8. \mf g16
++  r2 r4 a8. \mf g16
+   f4 \p <<{f2.}{s4 \> s s \!}>>
+   <<{c'1 ~}{s4 \pp s4 \> s s8 s16 s \!}>>
+   c8 r r4 r2
+@@ -212,9 +212,7 @@ SgMbCornoII = \relative c {
+   \mark \default    % Mark C - mesure 44
+ 
+   c8 \pp r r4 r2
+-  \override MultiMeasureRest #'staff-position = #-6
+   \repeat unfold 4 R1
+-  \override MultiMeasureRest #'staff-position = #-4
+   \repeat unfold 3 R1
+   r16 d,8 \pp d d d16 r d8 d \< d \! d16
+   r16 d8 d \cresc d d16 r16 d8 d d d16
+@@ -240,10 +238,8 @@ SgMbCornoII = \relative c {
+   g2-> <<{d'2->}{s4 \< s8 s16 s \!}>>
+   <<{c1-^ ~}{s4 \ffz s s \> s8 s16 s \!}>>
+   <<{c2 c8. [c,32 c] c16 c c c}{s4 \mp s \dim s \!}>>
+-  c4 \pp r \tweak #'staff-position #-7 r2
+-  \override MultiMeasureRest #'staff-position = #-6
++  c4 \pp r r2
+   \repeat unfold 2 R1
+-  \override MultiMeasureRest #'staff-position = #-4
+   \repeat unfold 7 R1
+   r2 r4 c \mf
+   \time 2/4
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Fagotto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Fagotto_G_I_II.ly
+index cf00d80..8008970 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Fagotto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Fagotto_G_I_II.ly
+@@ -71,7 +71,6 @@ SgMbFagottoI = \relative c' {
+   r2 r8 \partcombineApart bes,16 %{\p%} ( a g8 ) r
+   R1
+   \partcombineAutomatic
+-  \once \override MultiMeasureRest #'staff-position = #2
+   R1
+ 
+   \mark \default    % Mark B - mesure 32
+@@ -130,9 +129,7 @@ SgMbFagottoI = \relative c' {
+   a1 \pp ~
+   a2 \> ( bes ) \!
+   a8 r r4 r2
+-  \override MultiMeasureRest #'staff-position = #8
+   \repeat unfold 5 R1
+-  \revert MultiMeasureRest #'staff-position
+   \hairpinToBarLineFalse
+   r2 r4 e'8.. \p \> ( f32
+   g8 ) \pp r r4 r2
+@@ -179,9 +176,7 @@ SgMbFagottoI = \relative c' {
+   bes! ( a )
+   gis ( a )
+   gis (a4 ) r
+-  \override MultiMeasureRest #'staff-position = #4
+   \repeat unfold 2 R1
+-  \revert MultiMeasureRest #'staff-position
+   \partcombineAutomatic
+   R1
+   \time 2/4
+@@ -242,7 +237,6 @@ SgMbFagottoII = \relative c' {
+   r2 r8 g,16 \p ( f e4 ) ~
+   <<{e2. ~ e8 r}{s4 s \dim s s \!}>>
+   \partcombineAutomatic
+-  \once \override MultiMeasureRest #'staff-position = #2
+   R1
+ 
+   \mark \default    % Mark B - mesure 32
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Flauto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Flauto_G_I_II.ly
+index 22f5245..aaefe87 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Flauto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Flauto_G_I_II.ly
+@@ -154,9 +154,7 @@ SgMbFlautoI = \relative c'' {
+   g ( aes bes des )
+   ces8 ( g! aes \< des ces4 aes8. bes16 ) \!
+   \once \override Hairpin #'rotation = #'(8 0 -20) ces8 ( \< g! aes ges' f g! \times 2/3 {aes8 \f [a bes!])}
+-  \override Rest #'staff-position = #9
+   bes8 r r4 r2
+-  \revert Rest #'staff-position
+   \partcombineAutomatic
+   r2 \partcombineApart e,! %{\ff%}
+ 
+@@ -218,7 +216,6 @@ SgMbFlautoI = \relative c'' {
+   f8 %{\pp%} \partcombineChords r r4 r2
+   \repeat unfold 6 R1
+   \partcombineApart
+-  \override Rest #'staff-position = #4
+   r2 b,,8 \p ( c f4 )
+   b,8 ( c f4 ) b,16 ( c b c f4 )
+   b,16 ( c b c f4) b,!8 %{\bracketedP \<%}  ( c a'4 ) \!
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Oboe_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Oboe_G_I_II.ly
+index c970c9f..6de3c5e 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Oboe_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Oboe_G_I_II.ly
+@@ -273,15 +273,9 @@ SgMbOboeII = \relative c' {
+   <<{d1}{s8 s \> s4 s8. s16 \!}>>
+   c2 \pp ( d )
+   c1
+-  \override MultiMeasureRest #'staff-position = #-4
+-  \override Rest #'staff-position = #-8
+   c8 r r4 r2
+-  \revert Rest #'staff-position
+-  \override MultiMeasureRest #'staff-position = #-4
+   \repeat unfold 3 R1
+-  \override MultiMeasureRest #'staff-position = #-6
+   \repeat unfold 10 R1
+-  \override  MultiMeasureRest #'staff-position = #-4
+   r2 e'2 \ff
+   f4 \fz
+   \afterGrace {
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Trombone_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Trombone_G_I_II.ly
+index b33f07f..d19a38e 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Trombone_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Trombone_G_I_II.ly
+@@ -35,10 +35,8 @@ SgMbTromboneI = \relative c' {
+ 
+   a8 \pp r r4 r2
+   \repeat unfold 7 R1
+-  \once \override MultiMeasureRest #'staff-position = #2
+   R1
+   R1
+-  \once \override MultiMeasureRest #'staff-position = #2
+   R1
+   \repeat unfold 10 R1
+ 
+@@ -106,11 +104,11 @@ SgMbTromboneII = \relative c {
+   f8 \pp r r4 r2
+   \repeat unfold 7 R1
+   \partcombineApart
+-  \tweak #'staff-position #-7 r4 des-- \pp ( des-- ) \tweak #'staff-position #-7 r
++  r4 des-- \pp ( des-- ) r
+   \partcombineAutomatic
+   R1
+   \partcombineApart
+-  \tweak #'staff-position #-7 r4 des-- \pp ( des-- ) \tweak #'staff-position #-7 r
++  r4 des-- \pp ( des-- ) r
+   \partcombineAutomatic
+   \repeat unfold 10 R1
+ 
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Clarinetto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Clarinetto_G_I_II.ly
+index 16cdc78..13822bb 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Clarinetto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Clarinetto_G_I_II.ly
+@@ -166,9 +166,7 @@ SgMcClarinettoI = \relative c''' {
+   \partcombineApart
+   f4 r r r2 r4
+   c4-. \p d-. \< ees!-. f-. g-. a-. \!
+-  \override Rest #'staff-position = #6
+   bes \f r r r2 r4
+-  \once \override MultiMeasureRest #'staff-position = #7
+   R1.
+   \partcombineAutomatic
+   \mark \default  % Mark A
+@@ -652,7 +650,6 @@ SgMcClarinettoII = \relative c'''{
+   aes ( \f g f \dim ees des c ) \!
+   bes \bracketedP r r r2 r4
+   \repeat unfold 6 R1 * 6/4
+-  \override Rest #'staff-position = #-4
+   r2 r4 c2. ( \pp
+   aes1. ) ~
+   aes ~
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Corno_G_III_IV.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Corno_G_III_IV.ly
+index 95e1088..ea1d45b 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Corno_G_III_IV.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Corno_G_III_IV.ly
+@@ -35,7 +35,6 @@ SgMcCornoIII = \relative c'' {
+   f, \p r r f r r
+   \override Rest #'Y-offset = #'0
+   \partcombineApart
+-  \override MultiMeasureRest #'staff-position = #0
+   bes2-\parenthesize-> \mf bes-\parenthesize-> r
+   aes-\parenthesize-> \f aes-\parenthesize-> r
+   g-\parenthesize-> \f g-\parenthesize-> r
+@@ -176,9 +175,8 @@ SgMcCornoIII = \relative c'' {
+   f,2-> bes1->
+   ees,2->  aes-> \< f4-. fis-. \!
+   \override Rest #'extra-offset = #'(0 . 1)
+-  g4 \tweak #'staff-position #0 r \tweak #'staff-position #0 r
+-  \tweak #'staff-position #0 r2 \tweak #'staff-position #0 r4
+-  \override MultiMeasureRest #'staff-position = #4
++  g4 r r
++  r2 r4
+   \revert Rest #'extra-offset
+   R1.
+   \repeat unfold 2 R1 * 6/4
+@@ -258,7 +256,6 @@ SgMcCornoIV = \relative c'{
+   c \fp r r c \> r \! r
+   f, \p r r f r r
+   \repeat unfold 3 {R1 * 6/4}
+-  \override MultiMeasureRest #'staff-position = #-11
+   \repeat unfold 4 {R1 * 6/4}
+   g4 \pp r r g r r
+   \repeat unfold 12 {R1 * 6/4}
+@@ -333,7 +330,6 @@ SgMcCornoIV = \relative c'{
+   r4 e-. \pp r e-. r e-.
+   r f-. r f-. r f-.
+   \repeat unfold 2 R1 * 6/4
+-  \override MultiMeasureRest #'staff-position = #-4
+   \repeat unfold 5 R1 * 6/4
+   \mark \default  % Mark A
+   \repeat unfold 20 {R1 * 6/4}
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Corno_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Corno_G_I_II.ly
+index 1326bb9..45400fd 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Corno_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Corno_G_I_II.ly
+@@ -332,7 +332,6 @@ SgMcCornoII = \relative c'{
+   R1 * 6/4
+   \mark \default  % Mark A
+   \repeat unfold 11 R1 * 6/4
+-  \once \override MultiMeasureRest #'staff-position = #-8
+   R1 * 6/4
+   \repeat unfold 7 R1 * 6/4
+   c,1. \pp
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Fagotto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Fagotto_G_I_II.ly
+index b140b0b..fef7a7a 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Fagotto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Fagotto_G_I_II.ly
+@@ -164,14 +164,11 @@ SgMcFagottoI = \relative c' {
+   <<{fis1. )}{s4 s %{\bracketedHairpin%} s %{\>%} s s s8 s \!}>>
+   cis2. ~ cis4 \partcombineAutomatic r r
+   \partcombineApart
+-  \once \override MultiMeasureRest #'staff-position = #8
+   R1 * 6/4
+   cis,4 \bracketedP ( e a cis e a
+-  e ) \override Rest #'staff-position = #9 r r r2 r4
++  e ) r r r2 r4
+   c,!4 \bracketedPP ( e a c e a
+   e ) r r r2 r4
+-  \revert Rest #'staff-position
+-  \once \override MultiMeasureRest #'staff-position = #8
+   R1 * 6/4
+   \partcombineAutomatic
+   \repeat unfold 2 R1 * 6/4
+@@ -446,7 +443,6 @@ SgMcFagottoII = \relative c,{
+   r e' \bracketedPP ( gis d' e e, )
+   e r r r2 r4
+   \repeat unfold 2 R1 * 6/4
+-  \once \override MultiMeasureRest #'staff-position = #-10
+   R1 * 6/4
+   r2 r4 r e4 \p ( d )
+   d2. ( \< c2 bes4 ) \!
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Flauto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Flauto_G_I_II.ly
+index e89769d..ef13edf 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Flauto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Flauto_G_I_II.ly
+@@ -168,7 +168,6 @@ SgMcFlautoI = \relative c''' {
+   % les reports de la seconde flûte sur le piccolo
+   \break
+   \set Staff.shortInstrumentName = \markup {"Fl.I"}
+-  \override Rest #'staff-position = #0
+   d-. r r r2 r4
+   a-. \p \< b-. c!-. d-. e-. fis-. \!
+   g \f r r r2 r4
+@@ -649,7 +648,6 @@ SgMcFlautoII = \relative c''{
+   d \f ( c bes \dim a g f )
+   e2 ( \p d4 c2 bes4 )
+   a r r r2 r4
+-  \override MultiMeasureRest #'staff-position = #-7
+   \repeat unfold 6 R1 * 6/4
+   \repeat unfold 7 R1 * 6/4
+   \TempoIIIPPr
+@@ -660,7 +658,6 @@ SgMcFlautoII = \relative c''{
+   <<{d1.}{s4 \< s s s s s \!}>>
+   \mark \default  % Mark L
+   d,4 \ff r r2 r2
+-  \override MultiMeasureRest #'staff-position = #-4
+   \repeat unfold 4 R1 * 6/4
+   fis'4 \bracketedFF r b, r bis r
+   cis \aIIP r a r b-. a-.
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Oboe_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Oboe_G_I_II.ly
+index 0c4650d..75f4e80 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Oboe_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Oboe_G_I_II.ly
+@@ -216,16 +216,13 @@ SgMcOboeI = \relative c'' {
+   d'4-. \p \Solo a'8 ( ees ) d4-. a'8 ( ees ) d2-> ~
+   d4 bes'8 ( a g fis! g a c bes a g
+   fis4 ) r r r2 r4
+-  \override MultiMeasureRest #'staff-position = #6
+   \repeat unfold 3 R1 * 6/4
+-  \revert MultiMeasureRest #'staff-position
+   <<{f1.}{s4 \p \< s s s s s8 s \!}>>
+   \mark \default  % Mark A
+   fis!4 ( \< b4. a8 \! a4 \> fis d ) \!
+   <<{eis1.}{s4 \p \< s s s s s8 s \!}>>
+   fis4 ( \< b4. a8 \! a4 \> fis d ) \!
+   cis4 r r r2 r4
+-  \once \override MultiMeasureRest #'staff-position = #6
+   R1 * 6/4
+   <<{cis1. (}{s4 %{\p%} s s %{\<%} s s s8 s \!}>>
+   <<{d1. )}{s4 s s %{\>%} s s s8 s \!}>>
+@@ -346,7 +343,6 @@ SgMcOboeI = \relative c'' {
+   f ( \f  e d \dim c bes a )
+   \partcombineApart
+   g2 ( \p f4 e2 f4 )
+-  \override Rest #'staff-position = #0
+   f r r r2 r4
+   \partcombineAutomatic
+   \repeat unfold 5 R1 * 6/4
+@@ -358,7 +354,6 @@ SgMcOboeI = \relative c'' {
+   \partcombineAutomatic
+   \repeat unfold 4 R1 * 6/4
+   \TempoIIIPPr
+-  \revert Rest #'staff-position
+   r2 \partcombineApart r4 gis2. \p ~
+   gis4 ( a8 gis fisis gis b2. ) ~
+   b \dim a2 ( f4 )
+@@ -494,9 +489,7 @@ SgMcOboeII = \relative c''{
+   \key g \major
+   d4 r r r2 r4
+   \repeat unfold 3 R1 * 6/4
+-  \once \override MultiMeasureRest #'staff-position = #-7
+   R1 * 6/4
+-  \once \override MultiMeasureRest #'staff-position = #-7
+   \repeat unfold 7 R1 * 6/4
+   \mark \default  % Mark A
+   R1 * 6/4
+@@ -612,21 +605,16 @@ SgMcOboeII = \relative c''{
+   d ( \f c! bes \dim a g f \! )
+   g4 \bracketedP r r r2 r4
+   \repeat unfold 6 R1 * 6/4
+-  \override MultiMeasureRest #'staff-position = #-6
+   \repeat unfold 4 R1 * 6/4
+-  \revert MultiMeasureRest #'staff-position
+   \repeat unfold 2 R1 * 6/4
+   \partcombineApart
+   <<{e1.}{s4 \bracketedPP \< s s s s s8 s \!}>>
+   <<{f1.-^ ~}{s4 \f \> s s s s s8 s \!}>>
+   \TempoIIIPPr
+-  f4 \partcombineAutomatic \override Rest #'staff-position = #-6 r r r2 r4
+-  \override MultiMeasureRest #'staff-position = #-6
++  f4 \partcombineAutomatic r r r2 r4
+   \repeat unfold 2 R1 * 6/4
+-  \once \override MultiMeasureRest #'staff-position = #-9
+   R1 * 6/4
+   \repeat unfold 2 R1 * 6/4
+-  \revert MultiMeasureRest #'staff-position
+   \TempoIIIiT
+   d1. \p ~
+   <<{d1.}{s4 \< s s s s s \!}>>
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Clarinetto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Clarinetto_G_I_II.ly
+index 83171f6..4c7d05d 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Clarinetto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Clarinetto_G_I_II.ly
+@@ -329,7 +329,7 @@ SgMdClarinettoI = \relative c' {
+   f8-. r \times 2/3 {
+     \once \override Hairpin #'rotation = #'(7 0.8 0) \once \override Voice.DynamicText #'extra-offset = #'(0.0 . -4.0 )
+     c,8 \f \< ( f aes
+-  } \times 2/3 {c f aes} c8 ) \! [\tweak #'staff-position #10 r16 c-.]
++  } \times 2/3 {c f aes} c8 ) \! [r16 c-.]
+   <<{b2. ( aes4 ) ~}{s4 \> s s s8 s16 s \!}>>
+   aes1 \p
+   bes?2 \pp ( aes ~
+@@ -526,7 +526,6 @@ SgMdClarinettoII = \relative c' {
+   c,2 \pp des ~
+   des1 ~
+   des4 r r2
+-  \once \override MultiMeasureRest #'staff-position = #-8
+   R1
+   \repeat unfold 9 R1
+   r2 r4 c'4 \ff (
+@@ -582,16 +581,13 @@ SgMdClarinettoII = \relative c' {
+   ees4-. r d-. r
+   g!8 r r4 r2
+   \repeat unfold 2 R1
+-  \once \override MultiMeasureRest #'staff-position = #-8
+   \repeat unfold 2 R1
+   \repeat unfold 2 R1
+-  \override MultiMeasureRest #'staff-position = #-6
+   R1
+   \bar "||"
+   \key c \major
+   \mark \default
+   R1
+-  \revert MultiMeasureRest #'staff-position
+   \repeat unfold 7 R1
+   a,1 \fp ~
+   a ~
+@@ -642,13 +638,9 @@ SgMdClarinettoII = \relative c' {
+   \dynamicSpannerOff
+   g-. \aII \! fis-. ees-. \dim c-. aes-. g-. fis-. ees-. \!
+   c4 r r2
+-  \once \override MultiMeasureRest #'staff-position = #-8
+   R1
+-  \once \override MultiMeasureRest #'staff-position = #-4
+   R1
+-  \once \override MultiMeasureRest #'staff-position = #-8
+   R1
+-  \once \override MultiMeasureRest #'staff-position = #-2
+   R1
+   <<{g1-> ~}{s4 \pp \> s s s8 s16 s \!}>>
+   g1 ~
+@@ -715,15 +707,10 @@ SgMdClarinettoII = \relative c' {
+   ges4 \aIIP r r2
+   \repeat unfold 11 R1
+   \mark \default
+-  \override MultiMeasureRest #'staff-position = #-4
+   \repeat unfold 7 R1
+-  \override MultiMeasureRest #'staff-position = #-5.5
+   \repeat unfold 2 R1
+-  \revert MultiMeasureRest #'staff-position
+   R1
+-  \override MultiMeasureRest #'staff-position = #-4
+   \repeat unfold 3 R1
+-  \revert MultiMeasureRest #'staff-position
+   des1 \fp ~
+   <<{des1 ~}{s4 \> s s s8 s \!}>>
+   des1 \pp (
+@@ -774,7 +761,7 @@ SgMdClarinettoII = \relative c' {
+   \mark \default
+   d'1-> \fz \> ~
+   <<{d1}{s4 s s s8 s16 s \!}>>
+-  c8-. r r4 r c8 \bracketedF [\tweak #'staff-position #-1 r16 c-.]	% transformer le s en r pour les parties
++  c8-. r r4 r c8 \bracketedF [r16 c-.]	% transformer le s en r pour les parties
+   b1 ( \fp \> ~
+   <<{b2 c )}{s4 s s s8 s16 s \!}>>
+   g'2 \pp ( f ~
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Clarinetto_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Clarinetto_I_II.ly
+index 124799d..803c935 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Clarinetto_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Clarinetto_I_II.ly
+@@ -740,7 +740,7 @@ SgMdClarinettoII = \relative c' {
+   \oneMMRNumberOff
+   \cueDuring #"scoreSgMdClarinettoI" #DOWN {
+     s4 * 0 ^\markup { \fontsize #-3 "Clar I"}
+-    \override MultiMeasureRest #'staff-position = #7 R1 * 4
++    R1 * 4
+   }
+   \oneMMRNumberOn
+ 
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_G_III_IV.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_G_III_IV.ly
+index 1be2dad..e726f03 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_G_III_IV.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_G_III_IV.ly
+@@ -167,8 +167,7 @@ SgMdCornoIII = \relative c' {
+   g ~
+   g ~
+   g
+-  d4 \override Rest #'staff-position = #0 r r2
+-  \override MultiMeasureRest #'staff-position = #0
++  d4 r r2
+   \repeat unfold 4 R1
+   \TempoIVPRit
+   \repeat unfold 4 R1
+@@ -199,10 +198,8 @@ SgMdCornoIII = \relative c' {
+   \repeat unfold 5 R1
+   \mark \default
+   \partcombineApart
+-  \override MultiMeasureRest #'staff-position = #2
+   R1
+   R1
+-  \revert MultiMeasureRest #'staff-position
+   \partcombineAutomatic
+   \repeat unfold 5 R1
+   r4 e8 \ff e a,4 cis8 cis
+@@ -241,14 +238,11 @@ SgMdCornoIII = \relative c' {
+   g ~
+   g ~
+   g ~
+-  \override Rest #'staff-position = #4
+   g4 r r2
+-  \override MultiMeasureRest #'staff-position = #4
+   \repeat unfold 7 R1
+   \bar "||"
+   R1
+   \partcombineAutomatic
+-  \revert MultiMeasureRest #'staff-position
+   \repeat unfold 7 R1
+   \partcombineApart
+   \TempoIVTran
+@@ -512,7 +506,6 @@ SgMdCornoIV = \relative c {
+   g
+   d ~
+   d ~
+-  \override Rest #'staff-position = #-6
+   d4 r r2
+   \repeat unfold 2 R1
+   \TempoIVPRit
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_G_I_II.ly
+index 704e5c2..5a70173 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_G_I_II.ly
+@@ -349,19 +349,13 @@ SgMdCornoII = \relative c'' {
+   \include "Common/Properties.ly"
+   \TempoIV
+   \transposition f
+-  \override MultiMeasureRest #'staff-position = #-6
+   R1
+   <<{a1~}{s4 \fz \> s s s8 s16 s \!}>>
+-  \once \override NoteColumn #'force-hshift = #1.1 a4 r \once \override Rest #'staff-position = #-6 r2
++  \once \override NoteColumn #'force-hshift = #1.1 a4 r r2
+   R1
+-  \override MultiMeasureRest #'staff-position = #-7.5
+   \repeat unfold 2 R1
+-  \override MultiMeasureRest #'staff-position = #-8.5
+   \repeat unfold 2 R1
+-  \revert MultiMeasureRest #'staff-position
+-  \override MultiMeasureRest #'staff-position = #-4
+   \repeat unfold 13 R1
+-  \override MultiMeasureRest #'staff-position = #-4
+   \repeat unfold 2 R1
+   R1
+   \hairpinToBarLineFalse
+@@ -461,7 +455,6 @@ SgMdCornoII = \relative c'' {
+   \repeat unfold 18 R1
+   \repeat unfold 2 R1
+   \repeat unfold 2 R1
+-  \override MultiMeasureRest #'staff-position = #-6
+   \repeat unfold 2 R1
+   \repeat unfold 4 R1
+   \mark \default
+@@ -482,9 +475,7 @@ SgMdCornoII = \relative c'' {
+   cis4 r r2
+   r4 des8 \f des g,4 bes8 bes
+   a4 r r2
+-  \revert MultiMeasureRest #'staff-position
+   \repeat unfold 6 R1
+-  \override MultiMeasureRest #'staff-position = #-4
+   \repeat unfold 4 R1
+   \mark \default
+   \repeat unfold 30 R1
+@@ -500,7 +491,6 @@ SgMdCornoII = \relative c'' {
+   \repeat unfold 13 R1
+   \mark \default
+   \repeat unfold 3 R1
+-  \override MultiMeasureRest #'staff-position = #-4
+   \repeat unfold 4 R1
+   \repeat unfold 8 R1
+   \bar "||"
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_I_II.ly
+index d77fc43..20f382a 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_I_II.ly
+@@ -129,7 +129,7 @@ SgMdCornoI = \relative c' {
+     \cueDuring #"scoreSgMdCornoIII" #UP {
+       s4 * 0
+       ^\markup { \fontsize #-3 "Corni III IV"}
+-      \poly {\override MultiMeasureRest #'staff-position = #-6 R1 * 3}
++      \poly {R1 * 3}
+       {
+         \override NoteHead #'font-size = #-4
+         \override Stem #'length = #3
+@@ -552,7 +552,7 @@ SgMdCornoII = \relative c'' {
+     \oneMMRNumberOff
+     \cueDuring #"scoreSgMdCornoIII" #UP {
+       s4 * 0 ^\markup { \fontsize #-3 "Corni III IV"}
+-      \poly {\override MultiMeasureRest #'staff-position = #-6 R1 * 3}
++      \poly {R1 * 3}
+       {
+         \override NoteHead #'font-size = #-4
+         \override Stem #'length = #3
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Flauto_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Flauto_G_I_II.ly
+index 5c907ff..edf3807 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Flauto_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Flauto_G_I_II.ly
+@@ -30,12 +30,10 @@ SgMdFlautoI = \relative c''' {
+   \TempoIVPPCresc
+   \partcombineApart
+   r4 a \p r bes
+-  \override Rest #'staff-position = #6
+   r cis r2
+   <<{r4 a r bes}{s4 s \< s s8 s \!}>>
+   r4 e r2
+   \dynamicSpannerOff
+-  \override Rest #'staff-position = #8
+   r4 a, \cresc r bes \!
+   f' %{\fz%} r r2
+   \once \override MultiMeasureRest #'Y-offset = #4 R1
+@@ -51,7 +49,6 @@ SgMdFlautoI = \relative c''' {
+   d4 ) r r2
+   \repeat unfold 4 R1
+   \partcombineApart
+-  \override Rest #'staff-position = #6
+   r4 f'8-. \mf f-. bes,4-> c8-. c-.
+   d2. r4
+   r f8 \cresc f b,!4-> c8 c \!
+@@ -133,7 +130,6 @@ SgMdFlautoI = \relative c''' {
+   gis ( fis8 eis! d'4-. ) d-.
+   cis \partcombineAutomatic r r2
+   \partcombineApart
+-  \override Rest #'staff-position = #4
+   r4 ais \p ( cis b8 ais )
+   ais4 r r2
+   r4 a! \pp ( cis b8 a )
+@@ -213,7 +209,6 @@ SgMdFlautoI = \relative c''' {
+   <<{dis'-. fis,-. dis'-. e!-.}{s4 s8 s \cresc s \!}>>
+   bes'4-. \< bes,-. ges'-. ges,-.
+   <<{e'!-. g,!-. e'-. f-.}{s4 s8 s \!}>>
+-  \override Rest #'staff-position = #10
+   \once \override Voice.DynamicText #'extra-offset = #'(-2 . -3) b8-.-> \f fis-. b-. b,-. b4 r
+   b'8-.-> e,-. b'-. b,-. b4 r
+   c8-> \fz a r4 fis'8-> \fz dis r4
+@@ -243,7 +238,6 @@ SgMdFlautoI = \relative c''' {
+   \mark \default
+   \repeat unfold 2 R1
+   \partcombineApart
+-  \override Rest #'staff-position = #4
+   r4 \times 2/3 {
+     \once \override Hairpin #'rotation = #'(10 0 3) \override DynamicText #'extra-offset = #'(0.0 . -4.2 )
+     cis,,8 ( \p \< \revert DynamicText #'extra-offset  fis a
+@@ -314,7 +308,7 @@ SgMdFlautoI = \relative c''' {
+   r4 \times 2/3 {
+     \once \override Hairpin #'rotation = #'(7 0.8 0) \once \override Voice.DynamicText #'extra-offset = #'(0.0 . -4.0 )
+     a,,8 \f \< ( d f
+-  } \times 2/3 {a d f} a8 ) \! [ \tweak #'staff-position #13 r16 a-.]
++  } \times 2/3 {a d f} a8 ) \! [ r16 a-.]
+   gis2. ( \> f4 \! )
+   d4 \p \> ( e f d8 a
+   cis2. \! d4 )
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Oboe_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Oboe_G_I_II.ly
+index 215332e..f555b40 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Oboe_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Oboe_G_I_II.ly
+@@ -523,7 +523,6 @@ SgMdOboeII = \relative c'' {
+   d4 r8. ees16 ees4 r8. c!16
+   c4-. \aIIP r b-. r
+   e!8 \aII r r4 r2
+-  \once \override MultiMeasureRest #'staff-position = #-9
+   R1
+   \repeat unfold 6 R1
+   \bar "||"
+@@ -631,7 +630,6 @@ SgMdOboeII = \relative c'' {
+   a
+   g4 r r2
+   \repeat unfold 6 R1
+-  \once \override MultiMeasureRest #'staff-position = #-7
+   R1
+   r2 aes \pp ~
+   aes aes ~
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Trombone_G_I_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Trombone_G_I_II.ly
+index 4e34233..af99b0b 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Trombone_G_I_II.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Trombone_G_I_II.ly
+@@ -359,18 +359,14 @@ SgMdTromboneII = \relative c' {
+   \repeat unfold 5 R1
+   \mark \default
+   \repeat unfold 6 R1
+-  \override MultiMeasureRest #'staff-position = #-4
+   \repeat unfold 4 R1	% citation de trombone I
+-  \revert MultiMeasureRest #'staff-position
+   ees,1 \fz
+   a! \fz
+   aes \fz
+   d! \fz
+-  \override Rest #'staff-position = #-0.5
+   cis4 \aIIP \f r cis r
+   cis \aII r cis r
+-  \override Rest #'staff-position = #-0.5
+-  cis r \override Rest #'staff-position = #-2 r2
++  cis r r2
+   \repeat unfold 7 R1
+   \mark \default
+   cis,1 \ppp (
