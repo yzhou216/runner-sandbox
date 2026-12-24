@@ -13,7 +13,7 @@
     composer = "Fernando Sor"
     tagline = ##f
   }
-  \markup \null
+  \markup \nosuchmarkupcommand
 }
 
 \piece "SorF/O1/sor_op1_1/sor_op1_1.ly"

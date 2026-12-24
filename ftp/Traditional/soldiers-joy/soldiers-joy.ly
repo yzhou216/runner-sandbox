@@ -24,6 +24,7 @@
 melody = \relative c'
 {
   \key d \major
+  \nosuchcommand
   \partial 8*2 fis8( g8 )
 
   \repeat volta 2 {

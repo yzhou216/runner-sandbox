@@ -7,6 +7,7 @@
 
   year = "circa 1868"
   style = "Hymn"
+  mutopiainstrument = "Zzyzxophone"
   mutopiacomposer = "Traditional"
   source = "Book of Common Praise, 1906"
   license = "CC0-1.0"

@@ -9,7 +9,7 @@
   mutopiainstrument = "Voice (SATB)"
   date = "1665"
 
-  style = "Hymn"
+  style = "Zzyzxstyle"
   license = "CC0-1.0"
   maintainer = "Peter Chubb"
   maintainerEmail = "mutopia@chubb.wattle.id.au"

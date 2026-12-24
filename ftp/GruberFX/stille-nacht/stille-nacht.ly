@@ -1,7 +1,7 @@
 \version "2.26.0"
 \header {
   title = "Stille Nacht"
-  subtitle = "Silent Night"
+  subtitle = "Silent Night ગ"
 
   mutopiatitle = "Silent Night"
   mutopiacomposer = "GruberFX"

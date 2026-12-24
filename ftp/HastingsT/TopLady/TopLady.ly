@@ -42,7 +42,7 @@ global={
 
 soppartone=\relative c' {
   f8. g16 |
-  f4. d8 bes'8. g16 |
+  f4. | d8 bes'8. g16 |
   f2
 
   bes8 c |
