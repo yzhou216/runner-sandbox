@@ -132,7 +132,8 @@ jobs:
           fi
           printf 'piece directories that differ from the head:\n' | tee --append ../check.txt
           sed --expression='s|^|ftp/|' ../sandbox/mutopia-review-1191/pieces.txt >../dirs.txt
-          git diff --stat "$HEAD_SHA" HEAD --pathspec-from-file=../dirs.txt | tail -n 5 | tee --append ../check.txt
+          mapfile -t dirs <../dirs.txt
+          git diff --stat "$HEAD_SHA" HEAD -- "${dirs[@]}" | tail -n 5 | tee --append ../check.txt
           pieces=$(tr '\n' ' ' <../sandbox/mutopia-review-1191/pieces.txt)
           printf 'pieces: %s\n' "$pieces" | tee --append ../check.txt
           # shellcheck disable=SC2016
