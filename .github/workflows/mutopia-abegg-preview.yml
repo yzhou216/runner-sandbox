@@ -20,6 +20,8 @@ permissions:
   # For actions/download-artifact from a run of another repository
   actions: read
   contents: read
+  # For the commit status that carries the address of the preview
+  statuses: write
 defaults:
   run:
     shell: bash
@@ -178,6 +180,12 @@ jobs:
             echo "Preview: <$PREVIEW_URL/piece/$piece/>" >>"$GITHUB_STEP_SUMMARY"
             # An annotation can be read through the API without a token
             echo "::notice title=Preview::$PREVIEW_URL/piece/$piece/"
+            # So can a commit status, even while the job runs
+            gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" \
+              --raw-field state=success --raw-field context=preview \
+              --raw-field target_url="$PREVIEW_URL/piece/$piece/" \
+              --raw-field description="Up for $MINUTES minutes from $(date --utc +%H:%M) UTC" \
+              >/dev/null
           done
       # Artifacts can be downloaded while the run is still going, unlike the
       # job's log, so the logs so far go with the URL
