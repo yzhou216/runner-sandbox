@@ -1,0 +1,146 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+#
+# Round 4 of the fixes of MutopiaProject/MutopiaProject#1189
+# (treewide/guile), with LilyPond 2.26.0 and the build of the tree.
+#
+# engrave  engraves each job of mutopia-fix-1189a/v4/jobs.json (all, or
+#          those of run.txt) with engrave.sh, copied from the review
+#          branch: a commit of the project with patches applied, both
+#          papers, C locale, and a second, colored run of each score whose
+#          contacts scan.py measures and classify.py sorts.
+# check    applies patches/head.patch to the commit of HEAD_SHA, merges
+#          the result into strict-ci, taking the 35 piece directories from
+#          it, and runs make --keep-going check for them in the C locale.
+name: mutopia fix 1189a v4
+on:
+  push:
+    paths:
+      - .github/workflows/mutopia-fix-1189a-v4.yml
+      - mutopia-fix-1189a/v4/**
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  HEAD_SHA: aa02afd30467c4db909178049118c91bc6345c2c
+  D: mutopia-fix-1189a/v4
+defaults:
+  run:
+    shell: bash
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    outputs:
+      names: ${{ steps.names.outputs.names }}
+      tasks: ${{ steps.names.outputs.tasks }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: names
+        run: |
+          if [[ -f $D/run.txt ]]; then
+            names=$(grep -v '^#' "$D/run.txt" | jq --raw-input --slurp --compact-output 'split("\n") | map(select(length > 0))')
+          else
+            names=$(jq --compact-output 'map(.name)' "$D/jobs.json")
+          fi
+          tasks=$(if [[ -f $D/tasks.txt ]]; then cat "$D/tasks.txt"; else printf 'engrave check'; fi)
+          printf 'names=%s\n' "$names" | tee --append "$GITHUB_OUTPUT"
+          printf 'tasks=%s\n' "$tasks" | tee --append "$GITHUB_OUTPUT"
+  engrave:
+    needs: setup
+    if: contains(needs.setup.outputs.tasks, 'engrave') && needs.setup.outputs.names != '[]'
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        name: ${{ fromJSON(needs.setup.outputs.names) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Engrave and scan
+        working-directory: mutopia
+        run: bash "../sandbox/$D/engrave.sh" "${{ matrix.name }}"
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ev-${{ matrix.name }}
+          path: mutopia/evidence.tgz
+          retention-days: 14
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: raw-${{ matrix.name }}
+          path: mutopia/raw.tgz
+          retention-days: 14
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pdf-${{ matrix.name }}
+          path: mutopia/pdfs.tar
+          retention-days: 14
+  check:
+    needs: setup
+    if: contains(needs.setup.outputs.tasks, 'check')
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: strict-ci
+          fetch-depth: 0
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Merge the new head into strict-ci and run the check
+        working-directory: mutopia
+        run: |
+          git config user.name sandbox
+          git config user.email sandbox@example.org
+          into=$(git rev-parse HEAD)
+          git fetch --quiet origin "$HEAD_SHA"
+          git checkout --quiet --detach "$HEAD_SHA"
+          git am --quiet "../sandbox/$D/patches/head.mbox"
+          new=$(git rev-parse HEAD)
+          git checkout --quiet --detach "$into"
+          git merge --no-commit --no-ff "$new" >../check.txt 2>&1 || true
+          sed --expression='s|^|ftp/|' "../sandbox/$D/pieces.txt" >../dirs.txt
+          git restore --source="$new" --staged --worktree --pathspec-from-file=../dirs.txt
+          git add --all
+          printf 'unmerged after take:\n' | tee --append ../check.txt
+          git diff --name-only --diff-filter=U | tee --append ../check.txt
+          git commit --quiet --no-verify --allow-empty --message="merge new head into strict-ci"
+          printf 'strict-ci %s, new head %s, merge %s\n' "$into" "$new" "$(git rev-parse HEAD)" | tee --append ../check.txt
+          printf 'paths that differ from the new head:\n' | tee --append ../check.txt
+          git diff --stat "$new" HEAD | tail -n 40 | tee --append ../check.txt
+          pieces=$(tr '\n' ' ' <"../sandbox/$D/pieces.txt")
+          # shellcheck disable=SC2016
+          LC_ALL=C LANG=C PIECES=$pieces nix develop --command bash -c '
+            export LC_ALL=C LANG=C
+            make --keep-going --jobs="$(nproc)" PIECES_UNDER="$PIECES" pieces || true
+            status=0
+            make --keep-going check PIECES_UNDER="$PIECES" || status=$?
+            printf "make --keep-going check %s\n" "$status"' 2>&1 | tail -n 60 | tee --append ../check.txt
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: check
+          path: check.txt
+          retention-days: 14

@@ -1,0 +1,70 @@
+[
+ {
+  "name": "a-head9",
+  "commit": "aa02afd30467c4db909178049118c91bc6345c2c",
+  "pieces": [
+   "CouperinF/AspiratioMentisAdDeum",
+   "CouperinF/DialogusInterJesumEtHominem",
+   "CouperinF/PrecatioAdDeum",
+   "CouperinF/SalveRegina",
+   "CouperinF/SalvumMeFacDeus",
+   "CouperinF/UsquequoDomine",
+   "LullyJB/LWV43/lwv43",
+   "LullyJB/LWV71/lwv71",
+   "RameauJP/lesFetesDeRamire"
+  ],
+  "color": false
+ },
+ {
+  "name": "a-midi9",
+  "commit": "aa02afd30467c4db909178049118c91bc6345c2c",
+  "pieces": [
+   "CouperinF/AspiratioMentisAdDeum",
+   "CouperinF/DialogusInterJesumEtHominem",
+   "CouperinF/PrecatioAdDeum",
+   "CouperinF/SalveRegina",
+   "CouperinF/SalvumMeFacDeus",
+   "CouperinF/UsquequoDomine",
+   "LullyJB/LWV43/lwv43",
+   "LullyJB/LWV71/lwv71",
+   "RameauJP/lesFetesDeRamire"
+  ],
+  "color": false,
+  "patches": [
+   "var-midi-head.patch"
+  ]
+ },
+ {
+  "name": "a-0036b-sc",
+  "commit": "aa02afd30467c4db909178049118c91bc6345c2c",
+  "pieces": [
+   "BachJS/BWV36b/bwv0036b"
+  ],
+  "color": false,
+  "patches": [
+   "var-0036b-sc.patch"
+  ]
+ },
+ {
+  "name": "a-0036b-scmin",
+  "commit": "aa02afd30467c4db909178049118c91bc6345c2c",
+  "pieces": [
+   "BachJS/BWV36b/bwv0036b"
+  ],
+  "color": false,
+  "patches": [
+   "var-0036b-scmin.patch"
+  ]
+ },
+ {
+  "name": "a-rameau-inline",
+  "commit": "aa02afd30467c4db909178049118c91bc6345c2c",
+  "pieces": [
+   "RameauJP/lesFetesDeRamire"
+  ],
+  "color": false,
+  "patches": [
+   "var-rameau-inline.patch"
+  ]
+ }
+]

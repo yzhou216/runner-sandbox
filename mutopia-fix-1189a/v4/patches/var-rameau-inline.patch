@@ -1,0 +1,53 @@
+diff --git i/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HOduo/score.ily w/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HOduo/score.ily
+index 0ba654aa6..17a5019be 100644
+--- i/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HOduo/score.ily
++++ w/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/lesFetesDeRamire/HOduo/score.ily
+@@ -6,7 +6,47 @@
+         s2^"Deux suivants de Ramire"
+       >>\includeLyrics "paroles-dessus"
+       \newStaffWithLyrics <<
+-        \global \includeNotes "voix-haute-contre"
++        \global \context Voice = "" \notemode {
++\utTrois R2 |
++R2.*18 |
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++r4 la'8 la' sol' la' |
++\appoggiatura la' si'4. la'8 la'4 |
++la' sol' fad' |
++dod' mi' la ~|
++la8 la re'4. mi'8 |
++dod'4 la'8 la' sol' la' |
++\appoggiatura la' si'4. la'8 la'4 |
++la' sol' fad' |
++dod' mi' la |
++la re'4. mi'8 |
++dod'4. r8 r4 |
++R2.*3 |
++
++
++r4 r8 la' la' la' |
++la'4. sol'8 sol' sol' |
++sol'4 fad'8 sol' la' fad' |
++si'2 la'8 si' |
++la'2. |
++fad'4
++
++}
+       >>\includeLyrics "paroles-haute-contre"
+       \newStaffWithLyrics <<
+         \global \includeNotes "voix-taille"

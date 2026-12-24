@@ -1,0 +1,220 @@
+diff --git i/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_conductor.ly w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_conductor.ly
+index 8f082f47a..6d34597e7 100644
+--- i/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_conductor.ly
++++ w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_conductor.ly
+@@ -42,9 +42,6 @@ fluteOboeMarkup = \markup {
+ 
+ \include "parts/bwv0036b_02.ily"
+ \bookpart {
+-  \paper {
+-    system-count = #5
+-  }
+   \score {
+     \header { piece = \pieceName }
+     <<
+@@ -79,9 +76,6 @@ fluteOboeMarkup = \markup {
+ \include "parts/bwv0036b_04.ily"
+ \include "common/stringStaves.ily"
+ \bookpart {
+-  \paper {
+-    system-count = #5
+-  }
+   \score {
+     \header { piece = \pieceName }
+     <<
+@@ -165,9 +159,6 @@ fluteOboeMarkup = \markup {
+ 
+ \include "parts/bwv0036b_06.ily"
+ \bookpart {
+-  \paper {
+-    system-count = #5
+-  }
+   \score {
+     \header { piece = \pieceName }
+     <<
+diff --git i/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_continuo.ly w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_continuo.ly
+index 24b38ee89..3388d8a16 100644
+--- i/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_continuo.ly
++++ w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_continuo.ly
+@@ -1,7 +1,6 @@
+ #(ly:set-option 'relative-includes #t)
+ 
+ layoutStaffSize = #16.5
+-#(set-global-staff-size layoutStaffSize)
+ \include "common/bwv0036b.ily"
+ \include "common/singleInstScore.ily"
+ 
+@@ -22,9 +21,6 @@ layoutStaffSize = #16.5
+ 
+ \include "parts/bwv0036b_02.ily"
+ \bookpart {
+-  \paper {
+-    system-count = #5
+-  }
+   \score {
+     \header { piece = \pieceName }
+     <<
+@@ -87,9 +83,6 @@ layoutStaffSize = #16.5
+ 
+ \include "parts/bwv0036b_06.ily"
+ \bookpart {
+-  \paper {
+-    system-count = #5
+-  }
+   \score {
+     \header { piece = \pieceName }
+     <<
+@@ -117,9 +110,6 @@ layoutStaffSize = #16.5
+ \include "parts/bwv0036b_07.ily"
+ music = << \continuoMusic \continuoMarks >>
+ \bookpart {
+-  \paper {
+-    system-count = #17
+-  }
+   \singleInstScore \layoutStaffSize \pieceName
+   << \continuoMusic \globalMarksBreaks >>
+ }
+diff --git i/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_flute.ly w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_flute.ly
+index 6dd76a12e..d10e120ea 100644
+--- i/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_flute.ly
++++ w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_flute.ly
+@@ -1,7 +1,6 @@
+ #(ly:set-option 'relative-includes #t)
+ 
+ layoutStaffSize = #17.5
+-#(set-global-staff-size layoutStaffSize)
+ \include "common/bwv0036b.ily"
+ \include "common/singleInstScore.ily"
+ 
+@@ -55,9 +54,6 @@ music = \fluteMusic
+ 
+ \include "parts/bwv0036b_08.ily"
+ \bookpart {
+-  \paper {
+-    system-count = #17
+-  }
+   \singleInstScore \layoutStaffSize \pieceName
+   << \fluteMusic \globalMarksBreaks >>
+ }
+diff --git i/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_oboe.ly w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_oboe.ly
+index 8065cc031..6dd773481 100644
+--- i/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_oboe.ly
++++ w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_oboe.ly
+@@ -1,7 +1,6 @@
+ #(ly:set-option 'relative-includes #t)
+ 
+ layoutStaffSize = #17.5
+-#(set-global-staff-size layoutStaffSize)
+ \include "common/bwv0036b.ily"
+ \include "common/singleInstScore.ily"
+ 
+diff --git i/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_viola.ly w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_viola.ly
+index a9657a7c7..3a273743c 100644
+--- i/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_viola.ly
++++ w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_viola.ly
+@@ -1,7 +1,6 @@
+ #(ly:set-option 'relative-includes #t)
+ 
+ layoutStaffSize = #17.5
+-#(set-global-staff-size layoutStaffSize)
+ \include "common/bwv0036b.ily"
+ \include "common/singleInstScore.ily"
+ 
+@@ -16,9 +15,6 @@ layoutStaffSize = #17.5
+ \include "parts/bwv0036b_01.ily"
+ \bookpart {
+   \include "common/title_section.ily"
+-  \paper {
+-    system-count = #17
+-  }
+   \singleInstScore \layoutStaffSize \pieceName
+   << \violaMusic \globalMarksBreaks >>
+ }
+diff --git i/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_violinI.ly w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_violinI.ly
+index a092a5621..13448e443 100644
+--- i/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_violinI.ly
++++ w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_violinI.ly
+@@ -1,7 +1,6 @@
+ #(ly:set-option 'relative-includes #t)
+ 
+ layoutStaffSize = #17.5
+-#(set-global-staff-size layoutStaffSize)
+ \include "common/bwv0036b.ily"
+ \include "common/singleInstScore.ily"
+ 
+@@ -70,9 +69,6 @@ pieceNameSeven = \pieceName
+ instInfoSeven = \instInfo
+ \include "parts/bwv0036b_08.ily"
+ \bookpart {
+-  \paper {
+-    system-count = #19
+-  }
+   \tacet \pieceNameSix \instInfoSix
+   \markup { \vspace #3 }
+   \tacet \pieceNameSeven \instInfoSeven
+diff --git i/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_violinII.ly w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_violinII.ly
+index 02247aa89..4f46e898f 100644
+--- i/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_violinII.ly
++++ w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_violinII.ly
+@@ -1,7 +1,6 @@
+ #(ly:set-option 'relative-includes #t)
+ 
+ layoutStaffSize = #17.5
+-#(set-global-staff-size layoutStaffSize)
+ \include "common/bwv0036b.ily"
+ \include "common/singleInstScore.ily"
+ 
+@@ -16,9 +15,6 @@ layoutStaffSize = #17.5
+ \include "parts/bwv0036b_01.ily"
+ \bookpart {
+   \include "common/title_section.ily"
+-  \paper {
+-    system-count = #17
+-  }
+   \singleInstScore \layoutStaffSize \pieceName
+   << \violinIIMusic \globalMarksBreaks >>
+ }
+diff --git i/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_violin_solo.ly w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_violin_solo.ly
+index 4cc623f2e..d037ced8c 100644
+--- i/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_violin_solo.ly
++++ w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_violin_solo.ly
+@@ -1,7 +1,6 @@
+ #(ly:set-option 'relative-includes #t)
+ 
+ layoutStaffSize = #16.5
+-#(set-global-staff-size layoutStaffSize)
+ \include "common/bwv0036b.ily"
+ \include "common/singleInstScore.ily"
+ 
+diff --git i/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_vocal.ly w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_vocal.ly
+index 03b1517d1..aa5ce2714 100644
+--- i/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_vocal.ly
++++ w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_vocal.ly
+@@ -1,7 +1,6 @@
+ #(ly:set-option 'relative-includes #t)
+ 
+ layoutStaffSize = #13.5
+-#(set-global-staff-size layoutStaffSize)
+ \include "common/bwv0036b.ily"
+ 
+ \include "common/woodwindStaves.ily"
+@@ -50,9 +49,6 @@ keybMarkup = \markup {
+ 
+ \include "parts/bwv0036b_02.ily"
+ \bookpart {
+-  \paper {
+-    system-count = #5
+-  }
+   \score {
+     \header { piece = \pieceName }
+     <<
+@@ -131,9 +127,6 @@ keybMarkup = \markup {
+ 
+ \include "parts/bwv0036b_06.ily"
+ \bookpart {
+-  \paper {
+-    system-count = #5
+-  }
+   \score {
+     \header { piece = \pieceName }
+     <<

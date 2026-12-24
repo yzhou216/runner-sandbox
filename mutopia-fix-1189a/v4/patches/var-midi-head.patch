@@ -1,0 +1,243 @@
+diff --git i/ftp/CouperinF/AspiratioMentisAdDeum/AspiratioMentisAdDeum-lys/common/common.ily w/ftp/CouperinF/AspiratioMentisAdDeum/AspiratioMentisAdDeum-lys/common/common.ily
+index 9c694b35c..beb5c4b9d 100644
+--- i/ftp/CouperinF/AspiratioMentisAdDeum/AspiratioMentisAdDeum-lys/common/common.ily
++++ w/ftp/CouperinF/AspiratioMentisAdDeum/AspiratioMentisAdDeum-lys/common/common.ily
+@@ -37,6 +37,22 @@
+   }
+ }
+ 
++\midi {
++  \context {
++    \Score
++    \accepts "StaffGroupNoBar"
++  }
++  \context {
++    \StaffGroup
++    \name StaffGroupNoBar
++    \accepts "StaffGroupNoBracket"
++  }
++  \context {
++    \StaffGroup
++    \name StaffGroupNoBracket
++  }
++}
++
+ %% Paper size
+ #(set-default-paper-size (if (*use-letter-paper*)
+                              "letter"
+diff --git i/ftp/CouperinF/DialogusInterJesumEtHominem/DialogusInterJesumEtHominem-lys/common/common.ily w/ftp/CouperinF/DialogusInterJesumEtHominem/DialogusInterJesumEtHominem-lys/common/common.ily
+index 9c694b35c..beb5c4b9d 100644
+--- i/ftp/CouperinF/DialogusInterJesumEtHominem/DialogusInterJesumEtHominem-lys/common/common.ily
++++ w/ftp/CouperinF/DialogusInterJesumEtHominem/DialogusInterJesumEtHominem-lys/common/common.ily
+@@ -37,6 +37,22 @@
+   }
+ }
+ 
++\midi {
++  \context {
++    \Score
++    \accepts "StaffGroupNoBar"
++  }
++  \context {
++    \StaffGroup
++    \name StaffGroupNoBar
++    \accepts "StaffGroupNoBracket"
++  }
++  \context {
++    \StaffGroup
++    \name StaffGroupNoBracket
++  }
++}
++
+ %% Paper size
+ #(set-default-paper-size (if (*use-letter-paper*)
+                              "letter"
+diff --git i/ftp/CouperinF/PrecatioAdDeum/PrecatioAdDeum-lys/common/common.ily w/ftp/CouperinF/PrecatioAdDeum/PrecatioAdDeum-lys/common/common.ily
+index 9c694b35c..beb5c4b9d 100644
+--- i/ftp/CouperinF/PrecatioAdDeum/PrecatioAdDeum-lys/common/common.ily
++++ w/ftp/CouperinF/PrecatioAdDeum/PrecatioAdDeum-lys/common/common.ily
+@@ -37,6 +37,22 @@
+   }
+ }
+ 
++\midi {
++  \context {
++    \Score
++    \accepts "StaffGroupNoBar"
++  }
++  \context {
++    \StaffGroup
++    \name StaffGroupNoBar
++    \accepts "StaffGroupNoBracket"
++  }
++  \context {
++    \StaffGroup
++    \name StaffGroupNoBracket
++  }
++}
++
+ %% Paper size
+ #(set-default-paper-size (if (*use-letter-paper*)
+                              "letter"
+diff --git i/ftp/CouperinF/SalveRegina/SalveRegina-lys/common/common.ily w/ftp/CouperinF/SalveRegina/SalveRegina-lys/common/common.ily
+index 9c694b35c..beb5c4b9d 100644
+--- i/ftp/CouperinF/SalveRegina/SalveRegina-lys/common/common.ily
++++ w/ftp/CouperinF/SalveRegina/SalveRegina-lys/common/common.ily
+@@ -37,6 +37,22 @@
+   }
+ }
+ 
++\midi {
++  \context {
++    \Score
++    \accepts "StaffGroupNoBar"
++  }
++  \context {
++    \StaffGroup
++    \name StaffGroupNoBar
++    \accepts "StaffGroupNoBracket"
++  }
++  \context {
++    \StaffGroup
++    \name StaffGroupNoBracket
++  }
++}
++
+ %% Paper size
+ #(set-default-paper-size (if (*use-letter-paper*)
+                              "letter"
+diff --git i/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/common/common.ily w/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/common/common.ily
+index 9c694b35c..beb5c4b9d 100644
+--- i/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/common/common.ily
++++ w/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/common/common.ily
+@@ -37,6 +37,22 @@
+   }
+ }
+ 
++\midi {
++  \context {
++    \Score
++    \accepts "StaffGroupNoBar"
++  }
++  \context {
++    \StaffGroup
++    \name StaffGroupNoBar
++    \accepts "StaffGroupNoBracket"
++  }
++  \context {
++    \StaffGroup
++    \name StaffGroupNoBracket
++  }
++}
++
+ %% Paper size
+ #(set-default-paper-size (if (*use-letter-paper*)
+                              "letter"
+diff --git i/ftp/CouperinF/UsquequoDomine/UsquequoDomine-lys/common/common.ily w/ftp/CouperinF/UsquequoDomine/UsquequoDomine-lys/common/common.ily
+index 9c694b35c..beb5c4b9d 100644
+--- i/ftp/CouperinF/UsquequoDomine/UsquequoDomine-lys/common/common.ily
++++ w/ftp/CouperinF/UsquequoDomine/UsquequoDomine-lys/common/common.ily
+@@ -37,6 +37,22 @@
+   }
+ }
+ 
++\midi {
++  \context {
++    \Score
++    \accepts "StaffGroupNoBar"
++  }
++  \context {
++    \StaffGroup
++    \name StaffGroupNoBar
++    \accepts "StaffGroupNoBracket"
++  }
++  \context {
++    \StaffGroup
++    \name StaffGroupNoBracket
++  }
++}
++
+ %% Paper size
+ #(set-default-paper-size (if (*use-letter-paper*)
+                              "letter"
+diff --git i/ftp/LullyJB/LWV43/lwv43/lwv43-lys/common/common.ily w/ftp/LullyJB/LWV43/lwv43/lwv43-lys/common/common.ily
+index 14b931fab..b1d1d6416 100644
+--- i/ftp/LullyJB/LWV43/lwv43/lwv43-lys/common/common.ily
++++ w/ftp/LullyJB/LWV43/lwv43/lwv43-lys/common/common.ily
+@@ -40,6 +40,22 @@
+   }
+ }
+ 
++\midi {
++  \context {
++    \Score
++    \accepts "StaffGroupNoBar"
++  }
++  \context {
++    \StaffGroup
++    \name StaffGroupNoBar
++    \accepts "StaffGroupNoBracket"
++  }
++  \context {
++    \StaffGroup
++    \name StaffGroupNoBracket
++  }
++}
++
+ \includeTweaks
+ 
+ %% Paper size
+diff --git i/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/common.ily w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/common.ily
+index 149254620..9cda8f8df 100644
+--- i/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/common.ily
++++ w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/common.ily
+@@ -119,6 +119,22 @@
+   }
+ }
+ 
++\midi {
++  \context {
++    \Score
++    \accepts "StaffGroupNoBar"
++  }
++  \context {
++    \StaffGroup
++    \name StaffGroupNoBar
++    \accepts "StaffGroupNoBracket"
++  }
++  \context {
++    \StaffGroup
++    \name StaffGroupNoBracket
++  }
++}
++
+ \header {
+   maintainer = "Nicolas Sceaux"
+   maintainerEmail = "nicolas.sceaux@free.fr"
+diff --git i/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/common/common.ily w/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/common/common.ily
+index af2a25cc3..9b9da5aaf 100644
+--- i/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/common/common.ily
++++ w/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/common/common.ily
+@@ -120,6 +120,22 @@
+   }
+ }
+ 
++\midi {
++  \context {
++    \Score
++    \accepts "StaffGroupNoBar"
++  }
++  \context {
++    \StaffGroup
++    \name StaffGroupNoBar
++    \accepts "StaffGroupNoBracket"
++  }
++  \context {
++    \StaffGroup
++    \name StaffGroupNoBracket
++  }
++}
++
+ \header {
+   maintainer = "Nicolas Sceaux"
+   maintainerEmail = "nicolas.sceaux@free.fr"
