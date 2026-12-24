@@ -1,0 +1,13 @@
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FFCchoeur/score-voix.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FFCchoeur/score-voix.ily
+index ebfd32e38..719a3c6e3 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FFCchoeur/score-voix.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FFCchoeur/score-voix.ily
+@@ -9,7 +9,7 @@
+       >> \includeLyrics "paroles12"
+       \new Staff \withLyrics <<
+         \global \clef "vbasse" \includeNotes "voix1-basse"
+-        { s1*92 }
++        { s1*92 \break }
+       >> \includeLyrics "paroles13"
+     >>
+     \new ChoirStaff <<

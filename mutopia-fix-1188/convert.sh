@@ -45,6 +45,6 @@ run() {
   git checkout --quiet --force -- .
   git clean --quiet -d --force -- "$dir"
 }
-run D c4d15c4d2824a36f52dd2e349f7049c4c5153196 ftp/CharpentierMA/H490/DavidEtJonathas
-run H e55774655bec44d1d54d1256d1395b84bb701ca5 ftp/RameauJP/HippolyteEtAricie
+run D 4173d3deee404972bedf2fc0119ad5bc8e296cab ftp/CharpentierMA/H490/DavidEtJonathas
+run H ff506edf2d12dd3ce69d5824fe0883e8b4c6dcc2 ftp/RameauJP/HippolyteEtAricie
 ls -l "$out"

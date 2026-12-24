@@ -1,0 +1,12 @@
+diff --git i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/marks.ily w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/marks.ily
+index 0e7a584e4..a65979cf3 100644
+--- i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/marks.ily
++++ w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/marks.ily
+@@ -15,6 +15,7 @@
+    #{ <<
+      {
+        \set Staff.forceClef = ##t \clef #clefs
++       \once \override Staff.Clef.full-size-change = ##t
+      }
+      s1*0 ^\markup \character $name
+    >> #})
