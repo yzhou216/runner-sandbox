@@ -1,0 +1,141 @@
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-08-time.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-08-time.ily
+@@ -55,10 +55,10 @@
+       c''64
+       \unHideNotes
+       \set Timing.measureLength = #4/4
+-      c''1 \noBreak
+-      c''2 c''2 \noBreak
+-      c''2. c''4 \noBreak
+-      c''8[ c''8 c''8 c''8] c''4 c''4 \noBreak
++      c''1
++      c''2 c''2
++      c''2. c''4
++      c''8[ c''8 c''8 c''8] c''4 c''4
+       \cadenzaOn
+       c''1   \bar "||"
+     }
+@@ -91,10 +91,10 @@
+       \set Staff.instrumentName = #'"Example"
+       \time 2/4
+       \clef treble
+-      c''2 \noBreak
+-      c''4 c''4 \noBreak
+-      c''4. c''8 \noBreak
+-      c''16[ c''16 c''16 c''16] c''8[ c''8] \noBreak
++      c''2
++      c''4 c''4
++      c''4. c''8
++      c''16[ c''16 c''16 c''16] c''8[ c''8]
+       c''2   \bar "||"
+     }
+     \layout {
+@@ -114,8 +114,8 @@
+         \relative c''{
+           \time 12/8
+           \clef treble
+-          c1. \noBreak
+-          c2. c4. c \noBreak
++          c1.
++          c2. c4. c
+           c4. c4 \autoBeamOff c8 c[ c c] c4.
+           \bar "||"
+         }
+@@ -144,8 +144,8 @@
+         \relative c''{
+           \time 6/8
+           \clef treble
+-          c2. \noBreak
+-          c4. c4 c8 \noBreak
++          c2.
++          c4. c4 c8
+           \autoBeamOff c8[ c c] c4.
+           \bar "||"
+         }
+@@ -173,8 +173,8 @@
+         \relative c''{
+           \time 12/4
+           \clef treble
+-          c1. c1. \noBreak
+-          c2 c4 c c c c2. c2. \noBreak
++          c1. c1.
++          c2 c4 c c c c2. c2.
+           \bar "||"
+         }
+       }
+@@ -196,8 +196,8 @@
+         \relative c''{
+           \time 6/4
+           \clef treble
+-          c2. c2 c4 \noBreak
+-          \repeat unfold 6 {c4} \noBreak
++          c2. c2 c4
++          \repeat unfold 6 {c4}
+           \bar "||"
+         }
+       }
+@@ -218,8 +218,8 @@
+         \relative c''{
+           \time 3/2
+           \clef treble
+-          c1. \noBreak
+-          \repeat unfold 3 {c2} \noBreak
++          c1.
++          \repeat unfold 3 {c2}
+           \bar "||"
+         }
+       }
+@@ -245,8 +245,8 @@
+         \relative c''{
+           \time 3/4
+           \clef treble
+-          \repeat unfold 3 {c4} \noBreak
+-          c4. c8 c[ c] \noBreak
++          \repeat unfold 3 {c4}
++          c4. c8 c[ c]
+           c2.
+           \bar "||"
+         }
+@@ -273,8 +273,8 @@
+         \relative c''{
+           \time 3/8
+           \clef treble
+-          c4 c8 \noBreak
+-          c8 c16[ c c c] \noBreak
++          c4 c8
++          c8 c16[ c c c]
+           c4.
+           \bar "||"
+         }
+@@ -302,7 +302,7 @@
+         \relative c''{
+           \time 9/4
+           \clef treble
+-          c2 \repeat unfold 7 {c4} \noBreak
++          c2 \repeat unfold 7 {c4}
+           \repeat unfold 3 {c2.} \bar "||"
+         }
+       }
+@@ -328,7 +328,7 @@
+         \relative c''{
+           \time 9/8
+           \clef treble
+-          c4. c4 c8 c[ c c] \noBreak
++          c4. c4 c8 c[ c c]
+           c4. c4 c8 c4. \bar "||"
+         }
+       }
+@@ -405,11 +405,11 @@
+ 
+       \override TupletBracket.stencil = #ly:slur::print
+       \hideNotes c16 \unHideNotes  \tuplet 3/2 {c4 e g,}
+-      \tuplet 3/2 {b d g,} \bar "|" \noBreak
++      \tuplet 3/2 {b d g,} \bar "|"
+       \override TupletBracket.control-points = #'( ( 1.5774 . 3.819) ( 3.3208 . 4.483) ( 5.3134 . 4.068) ( 6.0606 . 2.822) )
+       \override TupletNumber.extra-offset = #'(1.5 . -1 )
+       \hideNotes b4-\markup{\whiteout \pad-markup #0.4 "or"} \unHideNotes
+-      \tuplet 3/2 {c8[ e g,]} \tuplet  3/2 {b[ d g,]} \bar "|"  \noBreak
++      \tuplet 3/2 {c8[ e g,]} \tuplet  3/2 {b[ d g,]} \bar "|"
+       \override TupletNumber.extra-offset = #'(1.1 . -1.1 )
+       \override TupletBracket.control-points = #'( ( 1.2453 . 3.819) ( 2.4076 . 4.483) ( 3.819 . 4.317) ( 4.4832 . 3.486) )
+       \hideNotes b4-\markup{\whiteout \pad-markup #0.4 "or"} \unHideNotes

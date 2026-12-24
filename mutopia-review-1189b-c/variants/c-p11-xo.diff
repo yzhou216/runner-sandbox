@@ -1,0 +1,106 @@
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-11-abbrevs.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-11-abbrevs.ily
+@@ -12,7 +12,7 @@
+       \cadenzaOn
+       \stemDown
+       c1:8 \bar "|" \noBreak
+-      \override TextScript.extra-offset = #'(1 . 4.8)
++      
+       \hideNotes b2-\markup{\whiteout \pad-markup #0.4 "to be played thus"} b1 b1 b2 \unHideNotes
+       \sameSizeClef \forceClef
+       c8[ c c c] c[ c c c] \bar "||"
+@@ -43,7 +43,7 @@
+ 
+ 
+       \bar "|" \noBreak
+-      \override TextScript.extra-offset = #'(1 . 4.8)
++      
+       \hideNotes b2-\markup{\whiteout \pad-markup #0.4 " thus"} b4 \unHideNotes
+       \sameSizeClef \forceClef
+       c8[ c c c] c16[ c c c] c[ c c c] \bar "||"
+@@ -67,7 +67,7 @@
+       \repeat percent 2 {g8[ b d g]}
+ 
+       \bar "|" \noBreak
+-      \override TextScript.extra-offset = #'(1 . 4.8)
++      
+       \hideNotes b,2-\markup{\whiteout \pad-markup #0.4 " thus"} b4 \unHideNotes
+       \sameSizeClef \forceClef
+       g8[ b d g] g,8[ b d g] \bar "||"
+@@ -91,13 +91,13 @@
+       \repeat percent 4 {
+         \override TupletBracket.stencil = #ly:slur::print
+         \override TupletBracket.control-points = #'( ( 0.3486 . 2.092) ( 1.6936 . 3.188) ( 2.9389 . 3.586) ( 4.4832 . 3.287) )
+-        %\override TupletNumber.extra-offset = #'(1.5 . -0.6 )
+-        \override Voice.TupletNumber.extra-offset = #'(-0.2 . 6.1 )
++        %
++        
+         \tuplet 3/2 {g8[ b d]}
+       }
+ 
+       \bar "|" \noBreak
+-      \override TextScript.extra-offset = #'(0 . 4.8)
++      
+       \hideNotes b2-\markup{\whiteout \pad-markup #0.4 " thus"} b4 \unHideNotes
+       \sameSizeClef \forceClef
+       \tuplet 3/2 {g8[ b d]} \tuplet 3/2 {g,[ b d]}
+@@ -125,7 +125,7 @@
+       \repeat percent 2 {g16[ b d b]}
+ 
+       \bar "|" \noBreak
+-      \override TextScript.extra-offset = #'(1 . 4.8)
++      
+       \hideNotes b2-\markup{\whiteout \pad-markup #0.4 " thus"} b4 \unHideNotes
+       \sameSizeClef \forceClef
+       g16[ b d b] g[ b d b] \bar "||"
+@@ -149,12 +149,12 @@
+       \repeat percent 2 {
+         \override TupletBracket.stencil = #ly:slur::print
+         \override TupletBracket.control-points = #'( ( 0.2717 . 0.543) ( 4.0756 . 5.071) ( 9.8721 . 4.256) ( 13.132 . 1.992) )
+-        \override Voice.TupletNumber.extra-offset = #'(-0.4 . 7.3 )
++        
+         \tuplet 6/2 {g16[ b d g d b]}
+       }
+ 
+       \bar "|" \noBreak
+-      \override TextScript.extra-offset = #'(0 . 4.8)
++      
+       \hideNotes b4-\markup{\whiteout \pad-markup #0.4 " thus"} b8 \unHideNotes
+       \sameSizeClef \forceClef
+       \tuplet 6/2 {g16[ b d g d b]} \tuplet 6/2 {g[ b d g d b]} \bar "||"
+@@ -185,7 +185,7 @@
+       \revert  NoteHead.text
+       \revert  NoteHead.X-offset
+       \bar "|" \noBreak
+-      \override TextScript.extra-offset = #'(1 . 4.8)
++      
+       \hideNotes b2-\markup{\whiteout \pad-markup #0.4 " played thus"} b1 b2 \unHideNotes
+       \sameSizeClef \forceClef
+       \repeat unfold 4 { c16[ e c e] }
+@@ -216,7 +216,7 @@
+       \revert  NoteHead.text
+       \revert  NoteHead.X-offset
+       \bar "|" \noBreak
+-      \override TextScript.extra-offset = #'(1 . 4.8)
++      
+       \hideNotes b2-\markup{\whiteout \pad-markup #0.4 " thus"} b1 \unHideNotes
+       \sameSizeClef \forceClef
+       \repeat unfold 4 { e16[ c e c] }
+@@ -249,7 +249,7 @@
+       <c f a>1:8 \bar"|"
+ 
+       \bar "|" \noBreak
+-      \override TextScript.extra-offset = #'(1 . 4.8)
++      
+       \hideNotes b2-\markup{\whiteout \pad-markup #0.4 " thus"} b4 \unHideNotes
+       \sameSizeClef \forceClef
+       c8[ e g e] c8[ e g e] \bar "|"
+@@ -273,7 +273,7 @@
+       <c e c'>1:16 \bar"|"
+ 
+       \bar "|" \noBreak
+-      \override TextScript.extra-offset = #'(1 . 4.8)
++      
+       \hideNotes b2-\markup{\whiteout \pad-markup #0.4 " thus"} b4 \unHideNotes
+       \sameSizeClef \forceClef
+       \repeat unfold 4 {<e c'>16[ c <e c'> c] } \bar "||"

@@ -1,0 +1,60 @@
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-05-intervals.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-05-intervals.ily
+@@ -1,7 +1,7 @@
+ \version "2.26.0"
+ 
+ inlineScoreSemitones = \markup {
+-  " " \general-align #Y #CENTER
++  \general-align #Y #CENTER
+   \score
+   {
+     \new Staff \with {
+@@ -19,11 +19,11 @@
+       indent = 0\in
+       ragged-right = ##t
+     }
+-  } " "
++  }
+ }
+ 
+ inlineScoreDiatonicScale = \markup {
+-  " " \general-align #Y #CENTER
++  \general-align #Y #CENTER
+   \score
+   {
+     \new Staff \with {
+@@ -54,10 +54,10 @@
+       indent = 0\in
+       ragged-right = ##f
+     }
+-  } " "
++  }
+ }
+ inlineScoreIntervals = \markup {
+-  " " \general-align #Y #CENTER
++  \general-align #Y #CENTER
+   \score
+   {
+     \new Staff \with {
+@@ -83,10 +83,10 @@
+       indent = 0\in
+       ragged-right = ##f
+     }
+-  } " "
++  }
+ }
+ inlineScoreHarmonyExample = \markup {
+-  " " \general-align #Y #CENTER
++  \general-align #Y #CENTER
+   \score
+   {
+     \new Staff \with {
+@@ -109,7 +109,7 @@
+       ragged-right = ##t
+       %	#(layout-set-staff-size 25)
+     }
+-  } " "
++  }
+ }
+ 
+ 

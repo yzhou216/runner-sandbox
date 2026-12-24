@@ -1,0 +1,17 @@
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/book-titling.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/book-titling.ily
+@@ -5,14 +5,6 @@
+ 
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ %%% Utility markups
+-
+-%% vertical space skip
+-#(define-markup-command (vspace layout props amount) (number?)
+-   "This produces an invisible object taking vertical space."
+-   (let ((amount (* amount 3.0)))
+-     (if (> amount 0)
+-         (ly:make-stencil "" (cons -1 1) (cons 0 amount))
+-         (ly:make-stencil "" (cons -1 1) (cons amount amount)))))
+ 
+ #(define-markup-command (when-property layout props symbol markp) (symbol? markup?)
+    (if (chain-assoc-get symbol props)

@@ -1,0 +1,77 @@
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L34-cramer-theme.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L34-cramer-theme.ily
+@@ -15,7 +15,7 @@
+     <<
+       {
+         \stemUp d-4[
+-        \once \override Slur.control-points = #'( ( 1.4944 . 1.162) ( 1.9095 . 1.494) ( 2.3246 . 1.494) ( 2.9888 . 1.245) )
++        
+         bes-2^( c-3^) a-1]
+       }
+       \\{
+@@ -28,7 +28,7 @@
+     >>
+     \autoBeamOff \stemUp bes'-2([ d-4] f,-1)\> \autoBeamOn <f ees c>\!|
+     \stemNeutral
+-    \once \override Slur.control-points = #'( ( 2.717 . -2.1736) ( 3.4416 . -2.717) ( 4.7096 . -2.8076) ( 6.0681 . -2.5359) )
++    
+     <f d>8.( a32 g)-\tweak stencil ##f \p f8-. <d'bes>-.|<d bes>4( <c a>8)\> <d a>\!|
+     <d bes>8.-2-3-\tweak stencil ##f \p f32-5 ees-4 <d bes>8-2-3( <ees c>-1-4)|
+     %LINE 2
+@@ -94,7 +94,7 @@
+         \once \override Stem.cross-staff = ##t
+         \once \override Stem.length = #16
+         \once \override Flag.style = #'no-flag
+-        \once \override Slur.control-points = #'( ( 2.117 . 8.966) ( 4.3586 . 8.219) ( 6.4757 . 6.102) ( 7.0984 . 3.237) )
++        
+         <a ees>(
+         bes,,4  <bes'' d,>8)
+       }\\
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L34-cramer-v2.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L34-cramer-v2.ily
+@@ -23,7 +23,7 @@
+     >>
+     \stemNeutral
+     bes'8
+-    %\once \override Slur.control-points = #'( ( 0.6641 . 2.546) ( 2.1032 . 4.095) ( 5.8669 . 3.652) ( 7.0845 . 2.213) )
++    %
+     d32([ f d bes)] f8 g32[ a bes g]|f8 g32([ a bes g)] f8-! <d'bes>
+     %LINE 2
+     <d bes>4( <c a>8) d32[\fz fis a d]|bes8-4 a32[-3\p g-2 f-1 ees-3] d8-2 \grace f32 ees[ d ees g]|
+@@ -44,7 +44,7 @@
+       %LINE 3
+       <d bes>8 ees32[ c ees c] \autoBeamOff<f d>8 \stemNeutral <bes g>^(\fz|
+       <a f>^)
+-      \once \override Slur.control-points = #'( ( 0.8966 . 3.586) ( 4.0847 . 4.881) ( 10.361 . 4.881) ( 13.15 . 2.889) )
++      
+       <g ees>^(\fz[ <f d>-!]^) \autoBeamOn \grace c'32 bes a bes c|
+       \stemUp bes8 \grace c32 bes[ a bes c] bes8 \grace c32
+       <<
+@@ -93,10 +93,10 @@
+       >>
+       c'32[ bes a g] \autoBeamOff f8 <f ees> \autoBeamOn|
+       <f d>
+-      \once \override Slur.control-points = #'( ( 0.4981 . -3.5865) ( 3.4869 . -4.782) ( 9.5641 . -4.3835) ( 11.955 . -2.9888) )
++      
+       <d bes'>([ <g ees>-!)] a,32\p[ c ees a]|
+       \partial 4.
+-      \once \override Slur.control-points = #'( ( 1.8818 . 2.324) ( 6.3097 . 4.206) ( 13.726 . 4.317) ( 17.711 . 2.435) )
++      
+       <a ees c>4^( <bes d, bes>8^)
+     }
+   }
+@@ -125,12 +125,12 @@
+     f <f ees> <f d> \change Staff = "lower" bes,,32[ bes' bes, bes']
+     bes,8 bes32[ bes' bes, bes'] \autoBeamOff bes,8 bes' \autoBeamOn
+     \change Staff = "upper" <bes' g>_\p
+-    \once \override Slur.control-points = #'( ( 1.2951 . 0.199) ( 3.4869 . 0.996) ( 8.5679 . 0.996) ( 10.261 . -0.3985) )
++    
+     <aes f>[( <g ees>])-! \change Staff = "lower" bes,8
+     bes4 g8 \change Staff = "upper" f'32[ g f g]
+     ees8 f32[ g f g] \autoBeamOff ees8 \change Staff = "lower" fis,8
+     g
+-    \once \override Slur.control-points = #'( ( 0.8966 . 3.486) ( 3.8854 . 4.881) ( 8.5679 . 5.08) ( 11.357 . 3.686) )
++    
+     <bes g>[( <a c>)]-! \autoBeamOn \stemUp a,32( bes c a)
+     bes8 bes,32[ d f bes] ees,8 f
+     \partial 4.

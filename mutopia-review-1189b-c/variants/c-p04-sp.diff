@@ -1,0 +1,56 @@
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-04-scale.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-04-scale.ily
+@@ -6,7 +6,7 @@
+ sinkNoteTwo = \once \override Voice.TextScript.extra-offset = #'(0.0 . -2.8 )
+ 
+ inlineScoreScale = \markup {
+-  " " \general-align #Y #CENTER
++  \general-align #Y #CENTER
+   \score{
+     <<
+       \new PianoStaff \with {
+@@ -71,7 +71,7 @@
+       indent = 5\mm
+       ragged-right = ##t
+     }
+-  } " "
++  }
+ }
+ inlineScoreScaleLines = \markup {
+   \general-align #Y #CENTER
+@@ -98,7 +98,7 @@
+       indent = 0\in
+       ragged-right = ##t
+     }
+-  } " "
++  }
+ }
+ inlineScoreScaleSpaces = \markup {
+   \general-align #Y #CENTER
+@@ -126,7 +126,7 @@
+       indent = 0\in
+       ragged-right = ##t
+     }
+-  } " "
++  }
+ }
+ exerciseTrebleText = \markup { \right-align \huge \bold "Exercise for treble notes:" }
+ inlineScoreExerciseTreble = \markup {
+@@ -146,7 +146,7 @@
+       indent = 0\in
+       ragged-right = ##t
+     }
+-  } " "
++  }
+ }
+ exerciseBassText = \markup { \right-align \huge \bold "Exercise for bass notes:" }
+ inlineScoreExerciseBass = \markup {
+@@ -168,7 +168,7 @@
+       indent = 0\in
+       ragged-right = ##t
+     }
+-  } " "
++  }
+ }
+ 
+ #(define-markup-list-command (paragraph layout props args) (markup-list?)

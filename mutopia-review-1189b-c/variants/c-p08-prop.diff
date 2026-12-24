@@ -1,0 +1,11 @@
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-08-time.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-08-time.ily
+@@ -109,7 +109,7 @@
+   \column{
+     \score {
+       \new Staff{
+-        \setProportionalScore
++        
+         \set Staff.instrumentName = \markup{ \concat { "1" \super "st" " sort"} }
+         \relative c''{
+           \time 12/8

@@ -1,0 +1,59 @@
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-21-exercise-rh.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-21-exercise-rh.ily
+@@ -281,12 +281,12 @@
+       \bar "|" \noBreak
+       fis16-2[ a-3 d-5 c] b[ a g f-2]
+       \once \override Stem.transparent = ##t
+-      \once \override TextScript.extra-offset = #'(2.1 . 3.8 )
++      
+       e4*2-1-\markup{"&"}
+       \bar "|." \noBreak
+       \time 12/8
+       e8-1[ g-2 c-5] f,-1[ a-2 d-5] g,-1[ b e] a,[ c
+-      \once \override TextScript.extra-offset = #'(1.1 . 4.6 )
++      
+       f]-\markup{"&"}
+       \bar "|." \noBreak
+     }
+@@ -306,7 +306,7 @@
+       \time 18/8
+       \key ees \major
+       g8-1[ bes-3 ees-5] aes,-2[ c-3 f-5] bes,-2[ d-3 g-5] c,-1[ ees-3 aes-5] d,-1[ f-3 bes-5] ees,-2[ g-3
+-      \once \override TextScript.extra-offset = #'(0.8 . 3.0 )
++      
+       c-5]-\markup{"&"}
+       \bar "|." \noBreak
+       \set Staff.lastKeyAlterations = #'()
+@@ -319,7 +319,7 @@
+       \time 4/4
+       c'16-5[ g-2 e-1 c'-5] b-4[ f-2 d-1 b'-5] a-4[ e-2 c-1 a'-5]
+       \once \override Stem.transparent = ##t
+-      \once \override TextScript.extra-offset = #'(0.4 . 3.4 )
++      
+       g4-4-\markup{"&"}
+       \bar "|."
+     }
+@@ -544,12 +544,12 @@
+       \phrasingSlurDown
+       g16-1[\( bes-2 des-3 e!-4]_\markup {\smaller bis} g-5[ e des bes]\)
+       \bar "|" \noBreak
+-      \override TextScript.extra-offset = #'(2.1 . 3.8 )
++      
+       \cadenzaOn
+       \hideNotes
+       c8-\markup{"&"} c8
+       \stopStaff
+-      \override TextScript.extra-offset = #'(1.6 . 7.0 )
++      
+       c-\markup{
+         \column{
+           \line{"downward 9 or 10 bars longer, keeping down the thumb"}
+@@ -586,7 +586,7 @@
+       \bar "|." \noBreak
+       \stopStaff
+       \hideNotes
+-      \once \override TextScript.extra-offset = #'(1.1 . 7.7 )
++      
+       c'4-\markup{
+         \column{
+           \smaller

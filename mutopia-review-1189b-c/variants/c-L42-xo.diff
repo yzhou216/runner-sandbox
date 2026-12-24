@@ -1,0 +1,42 @@
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily
+@@ -27,10 +27,10 @@
+ 
+   \stemUp as[-2 as as as] \stemNeutral \staffUp
+   <d' f c'>4^\markup{\tiny ten} \grace es8
+-  \override TextScript.extra-offset = #'(0.9 . -2.2 )
++  
+   \once \override Script.script-priority = #-100
+   d4\trill\turn
+-  \revert TextScript.extra-offset
++  
+   \once \override Script.script-priority = #-100
+   es16 bes c as g8-1 f\trill\turn
+   es4 r8 \stemUp bes'\p
+@@ -243,7 +243,7 @@
+ 
+   \stemNeutral es([ des c bes)]
+   as4(
+-  \once \override  DynamicText.extra-offset = #'(1.8 . -2.9 )
++  
+   \once \override Beam.damping = #+inf.0
+   g8)_\f \staffDown ees,
+   s2
+@@ -676,7 +676,7 @@
+   <bes bes'> r r4
+   r8 a''8-1^([ bes-2)] <bes,, bes'>^\ff
+   <bes bes'> r r4
+-  r8 d''[( es]) \override Stem.length-fraction = #(magstep -3.5) \once \override TextScript.extra-offset = #'(-2.8 . 2.1 ) <as,,, as'>\ff
++  r8 d''[( es]) \override Stem.length-fraction = #(magstep -3.5)  <as,,, as'>\ff
+   \revert Stem.length-fraction
+ 
+   <as as'>[ <as as'> <as as'> <as as'>]
+@@ -1222,7 +1222,7 @@
+   des2_~
+   des4. b8\rest
+ 
+-  \revert Rest.extra-offset s2
++   s2
+   f8\rest d'!4._~
+   d2_~
+   d8 d4.

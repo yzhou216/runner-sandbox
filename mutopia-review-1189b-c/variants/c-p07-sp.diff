@@ -1,0 +1,238 @@
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-07-notes.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-07-notes.ily
+@@ -3,7 +3,7 @@
+ %\include "definitions.ily"
+ 
+ inlineScoreNotesRests = \markup {
+-  " " \general-align #Y #CENTER
++  \general-align #Y #CENTER
+   \score {
+     \new GrandStaff
+     <<
+@@ -43,10 +43,10 @@
+       indent = 0.3\in
+       ragged-right = ##f
+     }
+-  } " "
++  }
+ }
+ inlineScoreSemibreve = \markup {
+-  " " \general-align #Y #CENTER
++  \general-align #Y #CENTER
+   \column{
+     \score {
+       \new Staff
+@@ -67,7 +67,7 @@
+         line-width = 3.5\in
+         ragged-right = ##t
+       }
+-    } "  "
++    }
+   }
+   \column {
+     \left-align \general-align #Y #-1 " Is equal in length"
+@@ -75,7 +75,7 @@
+   }
+ }
+ inlineScoreMinims = \markup {
+-  " " \general-align #Y #CENTER
++  \general-align #Y #CENTER
+   \column{
+     \score {
+       \new Staff
+@@ -97,12 +97,12 @@
+         line-width = 3.5\in
+         ragged-right = ##t
+       }
+-    } "  "
++    }
+   }
+   \column {\left-align \general-align #Y #-0.5 " Which are equal to" }
+ }
+ inlineScoreCrotchets = \markup {
+-  " " \general-align #Y #CENTER
++  \general-align #Y #CENTER
+   \column{
+     \score {
+       \new Staff
+@@ -126,12 +126,12 @@
+         line-width = 3.5\in
+         ragged-right = ##t
+       }
+-    } "  "
++    }
+   }
+   \column {\left-align \general-align #Y #-0.5 " Which are equal to" }
+ }
+ inlineScoreQuavers = \markup {
+-  " " \general-align #Y #CENTER
++  \general-align #Y #CENTER
+   \column{
+     \score {
+       \new Staff
+@@ -153,12 +153,12 @@
+         line-width = 3.5\in
+         ragged-right = ##t
+       }
+-    } "  "
++    }
+   }
+   \column {\left-align \general-align #Y #-0.5 " Which are equal to" }
+ }
+ inlineScoreSemiQuavers = \markup {
+-  " " \general-align #Y #CENTER
++  \general-align #Y #CENTER
+   \column{
+     \score {
+       \new Staff
+@@ -181,12 +181,12 @@
+         line-width = 3.5\in
+         ragged-right = ##t
+       }
+-    } "  "
++    }
+   }
+   \column {\left-align \general-align #Y #-0.5 " Which are equal to" }
+ }
+ inlineScoreDemiSemiQuavers = \markup {
+-  " " \general-align #Y #CENTER
++  \general-align #Y #CENTER
+   \column{
+     \score {
+       \new Staff
+@@ -209,7 +209,7 @@
+         line-width = 3.5\in
+         % ragged-right = ##t
+       }
+-    } "  "
++    }
+   }
+   \column {
+     \left-align
+@@ -220,7 +220,7 @@
+ }
+ 
+ inlineScoreDottedMinim = \markup {
+-  " " \general-align #Y #CENTER
++  \general-align #Y #CENTER
+   \score
+   {
+     \new Staff \with {
+@@ -240,10 +240,10 @@
+       ragged-right = ##t
+       #(layout-set-staff-size 18)
+     }
+-  } " "
++  }
+ }
+ inlineScoreDottedCrotchetRest = \markup {
+-  " " \general-align #Y #CENTER
++  \general-align #Y #CENTER
+   \score
+   {
+     \new Staff \with {
+@@ -267,7 +267,7 @@
+   }
+ }
+ inlineScoreCrotchetQuaverRests = \markup {
+-  " " \general-align #Y #CENTER
++  \general-align #Y #CENTER
+   \score
+   {
+     \new Staff \with {
+@@ -288,10 +288,10 @@
+       ragged-right = ##t
+       %	#(layout-set-staff-size 25)
+     }
+-  } " "
++  }
+ }
+ inlineScoreDoubleDottedCrotchet = \markup {
+-  " " \general-align #Y #CENTER
++  \general-align #Y #CENTER
+   \score
+   {
+     \new Staff \with {
+@@ -310,7 +310,7 @@
+       ragged-right = ##t
+       %	#(layout-set-staff-size 25)
+     }
+-  } " "
++  }
+ }
+ inlineScoreTie = \markup {
+   \general-align #Y #CENTER
+@@ -334,10 +334,10 @@
+       ragged-right = ##t
+       %	#(layout-set-staff-size 25)
+     }
+-  } " "
++  }
+ }
+ inlineScoreDottedMinimDown = \markup {
+-  " " \general-align #Y #CENTER
++  \general-align #Y #CENTER
+   \score
+   {
+     \new Staff \with {
+@@ -357,10 +357,10 @@
+       ragged-right = ##t
+       %	#(layout-set-staff-size 25)
+     }
+-  } " "
++  }
+ }
+ inlineScoreTiedMinimCrotchet = \markup {
+-  " " \general-align #Y #CENTER
++  \general-align #Y #CENTER
+   \score
+   {
+     \new Staff \with {
+@@ -380,10 +380,10 @@
+       ragged-right = ##t
+       %	#(layout-set-staff-size 25)
+     }
+-  } " "
++  }
+ }
+ inlineScoreTiedCrotchets = \markup {
+-  " " \general-align #Y #CENTER
++  \general-align #Y #CENTER
+   \score
+   {
+     \new Staff \with {
+@@ -403,10 +403,10 @@
+       ragged-right = ##t
+       %	#(layout-set-staff-size 25)
+     }
+-  } " "
++  }
+ }
+ inlineScoreDoubleDottedMinim = \markup {
+-  " " \general-align #Y #CENTER
++  \general-align #Y #CENTER
+   \score
+   {
+     \new Staff \with {
+@@ -425,10 +425,10 @@
+       ragged-right = ##t
+       %	#(layout-set-staff-size 25)
+     }
+-  } " "
++  }
+ }
+ inlineScoreTiedMinimCrotchetQuaver = \markup {
+-  " " \general-align #Y #CENTER
++  \general-align #Y #CENTER
+   \score
+   {
+     \new Staff \with {
+@@ -448,7 +448,7 @@
+       ragged-right = ##t
+       %	#(layout-set-staff-size 25)
+     }
+-  } " "
++  }
+ }
+ 
+ #(define-markup-list-command (paragraph layout props args) (markup-list?)

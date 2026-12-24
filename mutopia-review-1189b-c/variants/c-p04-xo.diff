@@ -1,0 +1,44 @@
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-04-scale.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-04-scale.ily
+@@ -1,9 +1,5 @@
+ \version "2.26.0"
+ 
+-liftNoteOne = \override Voice.TextScript.extra-offset = #'(0.0 . 2.2 )
+-liftNoteTwo = \once \override Voice.TextScript.extra-offset = #'(0.0 . 2.8 )
+-sinkNoteOne = \override Voice.TextScript.extra-offset = #'(0.0 . -2.3 )
+-sinkNoteTwo = \once \override Voice.TextScript.extra-offset = #'(0.0 . -2.8 )
+ 
+ inlineScoreScale = \markup {
+   " " \general-align #Y #CENTER
+@@ -22,11 +18,11 @@
+             \clef treble
+             \cadenzaOn
+             \repeat unfold 15 {s4}
+-            \sinkNoteOne \sinkNoteTwo
++             
+             g^\markup{ \larger g } a^\markup{ \larger a }
+             b_\(^\markup{ \larger b } c\)^\markup{ \larger c }
+             d^\markup{ \larger d } e_\(^\markup{ \larger e }
+-            f\)^\markup{ \larger f } \sinkNoteTwo g^\markup{ \larger g }
++            f\)^\markup{ \larger f }  g^\markup{ \larger g }
+             a b\( c\) d e\( f\) g a
+             b\( c\) d e\( f\)
+             \bar "||"
+@@ -48,13 +44,13 @@
+             \clef bass
+             f g a b_\( c\) d e_\(
+             f\) g a b_\( c\) d e\( f\)
+-            \liftNoteOne
++            
+             g_\markup{ \larger g } a_\markup{ \larger a }
+-            \liftNoteTwo
++            
+             b\(_\markup{ \larger b } c\)_\markup{ \larger c }
+-            \liftNoteTwo
++            
+             d_\markup{ \larger d } e\(_\markup{ \larger e }
+-            \liftNoteTwo
++            
+             f\)_\markup{ \larger f }
+             g_\markup{ \larger g }
+             \repeat unfold 13 { s4 }

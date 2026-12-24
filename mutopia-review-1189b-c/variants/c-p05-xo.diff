@@ -1,0 +1,20 @@
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-05-intervals.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-05-intervals.ily
+@@ -34,7 +34,7 @@
+         \clef bass
+         \cadenzaOn
+         \stemDown
+-        \override TextScript.extra-offset = #'(2 . 4)
++        
+         \stemDown
+         c4(_\markup{whole}_\markup{tone}
+         d)(_\markup{whole}_\markup{tone}
+@@ -68,7 +68,7 @@
+         \clef bass
+         \cadenzaOn
+         \stemDown
+-        \override TextScript.extra-offset = #'(2 . 4)
++        
+         \stemDown
+         c4(_\markup{" 2" \super d} d) \bar "|"
+         c(_\markup{" 3" \super d} e)  \bar "|"

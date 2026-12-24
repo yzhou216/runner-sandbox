@@ -1,0 +1,488 @@
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-13-turns.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-13-turns.ily
+@@ -1,14 +1,14 @@
+ \version "2.26.0"
+ 
+ %-----------Extra Definitions --------------------
+-moveTupletNumOne = \once \override Voice.TupletNumber.extra-offset = #'( 0.7 . 6.9 )
+-moveTupletNumTwo = \once \override Voice.TupletNumber.extra-offset = #'( 0.9 . 7.3 )
+-moveTupletNumThree  = \once \override Voice.TupletNumber.extra-offset = #'( 0.7 . 6.6 )
+-moveTupletNumFour  = \once \override Voice.TupletNumber.extra-offset = #'( -0.2 . -6.5 )
+-moveTupletNumFive = \once \override Voice.TupletNumber.extra-offset = #'(0.0 . -0.2 )
+-moveTupletNumSix  = \once \override Voice.TupletNumber.extra-offset = #'( 0.7 . 6.1 )
++moveTupletNumOne = {}
++moveTupletNumTwo = {}
++moveTupletNumThree  = {}
++moveTupletNumFour  = {}
++moveTupletNumFive = {}
++moveTupletNumSix  = {}
+ lessScriptPadding = \once \override Voice.Script.padding = #0.1
+-revertTupNumOffset = \revert TupletNumber.extra-offset
++revertTupNumOffset = {}
+ %-------------------------------------------------
+ 
+ inlineScoreTurnsOne = \markup {
+@@ -22,8 +22,8 @@
+       \cadenzaOn
+       c\turn \bar "|"
+       \hideNotes
+-      \revert TextScript.extra-offset
+-      \override TextScript.extra-offset = #'(1 . 6.2)
++      
++      
+       b32-\markup{\whiteout \pad-markup #0.4 \small "played thus"} b2
+       \unHideNotes
+       \override TupletBracket.stencil = #ly:slur::print
+@@ -31,8 +31,8 @@
+       \moveTupletNumOne
+       \tuplet 3/2 {d32[ c b} c8.]
+       \bar "||"
+-      \revert TextScript.extra-offset
+-      \override TextScript.extra-offset = #'(1 . 7.2)
++      
++      
+       \hideNotes
+       b32-\markup{\whiteout \pad-markup #0.3 \small "It is sometimes writ- "}_\markup{\whiteout \pad-markup #0.3 \small "_ten in small notes "}
+       b1 b2 \unHideNotes
+@@ -53,8 +53,8 @@
+     \relative c''{
+       \clef treble
+       \cadenzaOn
+-      \revert TextScript.extra-offset
+-      \override TextScript.extra-offset = #'(0.2 . -2.2 )
++      
++      
+       s8 d4^\markup \override #'(baseline-skip . 1) {
+         \halign #-.5 \teeny
+         \center-column {
+@@ -64,8 +64,8 @@
+       }
+       \bar "|" \noBreak
+       \hideNotes
+-      \revert TextScript.extra-offset
+-      \override TextScript.extra-offset = #'(1 . 6.2)
++      
++      
+       b64-\markup{\whiteout \pad-markup #0.1 \small " thus "} b8
+       \unHideNotes
+       \override TupletBracket.stencil = #ly:slur::print
+@@ -78,15 +78,15 @@
+       b64 \unHideNotes
+       d8[ e\turn f] \bar "|" \noBreak
+       \hideNotes
+-      \revert TextScript.extra-offset
+-      \override TextScript.extra-offset = #'(1 . 3.5)
++      
++      
+       b64-\markup{\whiteout \pad-markup #0.1 \small " thus "} b8
+       \unHideNotes
+       d,8[ f32 e d e f8] \bar "||" \noBreak
+       \hideNotes b64
+       \sameSizeClef \forceClef
+       b64 \unHideNotes
+-      \revert TextScript.extra-offset
++      
+       d,4^\markup \override #'(baseline-skip . 1) {
+         \halign #-.5 \teeny
+         \center-column {
+@@ -96,8 +96,8 @@
+         }
+       }
+       \hideNotes
+-      \revert TextScript.extra-offset
+-      \override TextScript.extra-offset = #'(1 . 7.3)
++      
++      
+       b128-\markup{\whiteout \pad-markup #0.3 \small " thus "} b8
+       \unHideNotes
+       \override TupletBracket.stencil = #ly:slur::print
+@@ -128,17 +128,17 @@
+       \set Staff.instrumentName = \markup{\column{{\small "The plain"} \line{\small "note and turn"}}}
+       \clef treble
+       \cadenzaOn
+-      \revert TextScript.extra-offset
++      
+       \hideNotes c64 \unHideNotes
+       c4^\markup{\musicglyph "scripts.tenuto" \tiny " " \musicglyph "scripts.turn"}
+-      \revert TextScript.extra-offset
+-      \override TextScript.extra-offset = #'(-1.1 . 6.2)
++      
++      
+       \hideNotes b64-\markup{\whiteout \pad-markup #0.4 \small "or"} \unHideNotes
+       \grace c8 c4\turn
+       \bar "|" \noBreak
+       \hideNotes
+-      \revert TextScript.extra-offset
+-      \override TextScript.extra-offset = #'(1 . 6.2)
++      
++      
+       b32-\markup{\whiteout \pad-markup #0.4 \small "thus"} b4
+       \unHideNotes
+       \override TupletBracket.stencil = #ly:slur::print
+@@ -146,19 +146,19 @@
+       c16[
+       \tuplet 3/2 { \moveTupletNumOne d32 c b } c8]
+       \bar "||"  \noBreak
+-      \revert TextScript.extra-offset
+-      \override TextScript.extra-offset = #'(1 . 7.2)
++      
++      
+       \hideNotes
+       b32-\markup{\whiteout \pad-markup #0.3 \small "The dotted "}_\markup{\whiteout \pad-markup #0.3 \small "note turned"}
+       b1 b2
+       \sameSizeClef \forceClef
+       b64 \unHideNotes
+-      \override TextScript.extra-offset = #'(2.8 . 0.0 )
++      
+       c4.^\markup{ \musicglyph "scripts.turn"} d8 e4
+       \bar "|" \noBreak
+       \hideNotes
+-      \revert TextScript.extra-offset
+-      \override TextScript.extra-offset = #'(1 . 6.2)
++      
++      
+       b32-\markup{\whiteout \pad-markup #0.4 \small "thus"} b4
+       \unHideNotes
+       \override TupletBracket.stencil = #ly:slur::print
+@@ -184,14 +184,14 @@
+       \cadenzaOn
+       \hideNotes b64 \unHideNotes
+       c4^\markup{ \tiny " " \rotate #90 \musicglyph "scripts.turn"}
+-      \revert TextScript.extra-offset
+-      \override TextScript.extra-offset = #'(-1.4 . 6.3 )
++      
++      
+       \hideNotes b64-\markup{\whiteout \pad-markup #0.4 \small "or"} \unHideNotes
+-      \revert TextScript.extra-offset
++      
+       c4^\markup{" " \musicglyph "scripts.reverseturn"} \bar "|" \noBreak
+       \hideNotes
+-      \revert TextScript.extra-offset
+-      \override TextScript.extra-offset = #'(1 . 6.2)
++      
++      
+       b32-\markup{\whiteout \pad-markup #0.4 \small "thus"} b2
+       \unHideNotes
+       \override TupletBracket.stencil = #ly:slur::print
+@@ -201,19 +201,19 @@
+       \hideNotes b64
+       \sameSizeClef \forceClef
+       b64 \unHideNotes
+-      \revert TextScript.extra-offset
+-      \override TextScript.extra-offset = #'(0.4 . 0.0 )
++      
++      
+       \lessScriptPadding
+       g4^\markup{ \left-align \teeny \sharp }^\markup { \left-align \tiny \rotate #90 \musicglyph "scripts.turn" }
+-      \override TextScript.extra-offset = #'(-2.0 . 6.3 )
++      
+       \hideNotes b64-\markup{\whiteout \pad-markup #0.4 \small "or"} \unHideNotes
+-      \revert TextScript.extra-offset
+-      \override TextScript.extra-offset = #'(-0.4 . 0.0 )
++      
++      
+       g4^\markup{ \teeny \sharp \rotate #90 \musicglyph "scripts.turn" }
+       \bar "|" \noBreak
+       \hideNotes
+-      \revert TextScript.extra-offset
+-      \override TextScript.extra-offset = #'(1 . 6.2)
++      
++      
+       b32-\markup{\whiteout \pad-markup #0.4 \small "thus"} b2
+       \unHideNotes
+       \override TupletBracket.stencil = #ly:slur::print
+@@ -239,23 +239,23 @@
+       \hideNotes d32 \unHideNotes
+       d4\turn
+       \hideNotes
+-      \revert TextScript.extra-offset
+-      \override TextScript.extra-offset = #'(1 . 6.2)
++      
++      
+       b32-\markup{\whiteout \pad-markup #0.4 \small "thus"} b2
+       \unHideNotes
+       \override TupletBracket.stencil = #ly:slur::print
+       \override TupletBracket.control-points =  #'( ( 1.3283 . 3.542) ( 3.4315 . 4.095) ( 5.092 . 3.874) ( 6.4203 . 2.656) )
+       \tuplet 3/2 { \moveTupletNumTwo e32[ d cis } d8.]
+       \bar "||"
+-      \revert TextScript.extra-offset
++      
+       \hideNotes
+       b2 b2^\markup{"Ex: 2" \super "d"} b2
+       \sameSizeClef \forceClef
+       b64 \unHideNotes
+       d4^\markup{\tiny " " \rotate #90 \musicglyph "scripts.turn"}
+       \hideNotes
+-      \revert TextScript.extra-offset
+-      \override TextScript.extra-offset = #'(1 . 6.2)
++      
++      
+       b32-\markup{\whiteout \pad-markup #0.4 \small "thus"} b2
+       \unHideNotes
+       \override TupletBracket.control-points =  #'( ( 0.7748 . 2.435) ( 1.7711 . 3.431) ( 4.0957 . 4.095) ( 5.5348 . 3.32) )
+@@ -281,13 +281,13 @@
+       \cadenzaOn
+       <<
+         {
+-          \revert TextScript.extra-offset
++          
+           d4^\markup{\tiny \sharp}^\markup{ \small \musicglyph "scripts.turn"}
+         }\\{b4}
+       >>
+       \hideNotes
+-      \revert TextScript.extra-offset
+-      \override TextScript.extra-offset = #'(0.1 . -5.4 )
++      
++      
+       b32-\markup{\whiteout \pad-markup #0.4 \small "thus"} b2
+       \unHideNotes
+       <<
+@@ -304,14 +304,14 @@
+       b64 \unHideNotes
+       <<
+         {
+-          \revert TextScript.extra-offset
+-          \override TextScript.extra-offset = #'(0.5 . -2.9 )
++          
++          
+           b4^\markup{\rotate #90 \musicglyph "scripts.turn"}
+         }\\{g4}
+       >>
+       \hideNotes
+-      \revert TextScript.extra-offset
+-      \override TextScript.extra-offset = #'(0.1 . -5.4 )
++      
++      
+       b32-\markup{\whiteout \pad-markup #0.4 \small "thus"} c8
+       \unHideNotes
+       <<
+@@ -327,15 +327,15 @@
+       b64 \unHideNotes
+       <<
+         {
+-          \override TextScript.extra-offset = #'(3.1 . -2.9 )
++          
+           b4.^\markup{\musicglyph "scripts.turn"} c8 d4
+         }\\{
+           g,4. a8 b4
+         }
+       >>
+       \hideNotes
+-      \revert TextScript.extra-offset
+-      \override TextScript.extra-offset = #'(0.1 . -5.4 )
++      
++      
+       b32-\markup{\whiteout \pad-markup #0.4 \small "thus"} c8
+       \unHideNotes
+       <<
+@@ -364,17 +364,17 @@
+       \clef treble
+       \cadenzaOn
+       d4^\markup{\concat{\rotate #40 \musicglyph "scripts.rvarcomma" \rotate #40 \musicglyph "scripts.rvarcomma"}}
+-      \override TextScript.extra-offset = #'(1 . 6.9)
++      
+       \hideNotes b32-\markup{\whiteout \pad-markup #0.4 \small "played"}_\markup{\whiteout \pad-markup #0.4 \small "thus  "}
+       b2 b2 \unHideNotes
+       e32[ d e d e d e d]
+       \hideNotes
+-      \override TextScript.extra-offset = #'(1 . 5.5)
++      
+       b32-\markup{\whiteout \pad-markup #0.4 \small "or"}
+       b4 \unHideNotes
+       e32[ d e d e d8.]
+       \bar "||"
+-      \override TextScript.extra-offset = #'(1 . 6.9)
++      
+       \hideNotes b32-\markup{\whiteout \pad-markup #0.4 \small "Some Authors"}_\markup{\whiteout \pad-markup #0.4 \small "mark it thus"}
+       b2 b2 \unHideNotes
+       d4\prallprall
+@@ -396,7 +396,7 @@
+       \clef treble
+       \cadenzaOn
+       d8[^\markup{\concat{\rotate #40 \musicglyph "scripts.rvarcomma" \rotate #40 \musicglyph "scripts.rvarcomma"}} c]
+-      \override TextScript.extra-offset = #'(1 . 5.5)
++      
+       \hideNotes b32-\markup{\whiteout \pad-markup #0.4 \small "played thus"}
+       b2 b2 \unHideNotes
+       d32[ e d16 c8]
+@@ -405,9 +405,9 @@
+       b64
+       \sameSizeClef \forceClef
+       b64 \unHideNotes
+-      \revert TextScript.extra-offset
++      
+       f'4 e^\markup{\concat{\rotate #40 \musicglyph "scripts.rvarcomma" \rotate #40 \musicglyph "scripts.rvarcomma"}}
+-      \override TextScript.extra-offset = #'(1 . 5.5)
++      
+       \hideNotes b32-\markup{\whiteout \pad-markup #0.4 \small "thus"}
+       b2 \unHideNotes
+       f'4( e32[ f e8.])
+@@ -429,26 +429,26 @@
+       \clef treble
+       \cadenzaOn
+       \stemDown
+-      \override TextScript.extra-offset = #'(0.3 . -0.8 )
++      
+       c16[^\markup{\concat{\rotate #40 \musicglyph "scripts.rvarcomma" \rotate #40 \musicglyph "scripts.rvarcomma"}}
+       b
+-      \override TextScript.extra-offset = #'(0.3 . -1.6 )
++      
+       a^\markup{\concat{\rotate #40 \musicglyph "scripts.rvarcomma" \rotate #40 \musicglyph "scripts.rvarcomma"}}
+       g]
+-      \override TextScript.extra-offset = #'(1 . 5.5)
++      
+       \hideNotes b32-\markup{\whiteout \pad-markup #0.4 \small "or"}
+       b8 \unHideNotes
+       c16[\prall b
+-      \override TextScript.extra-offset =  #'(0.6 . -1.3 )
++      
+       a^\markup{\musicglyph "scripts.prall"} g]
+-      \override TextScript.extra-offset = #'(1 . 5.5)
++      
+       \hideNotes b32-\markup{\whiteout \pad-markup #0.4 \small "thus"}
+       b8 \unHideNotes
+       c64[ d c32 b16] a64[ b a32 g16]
+       \bar "||" \noBreak
+       \hideNotes
+-      \revert TextScript.extra-offset
+-      \override TextScript.extra-offset = #'(1 . 9.5)
++      
++      
+       b64-\markup{\whiteout \pad-markup #0.1 \column{{\small "Sometimes ex-"} \line{\small "-pressed in small"} \line{\small "notes."}}}
+       b1 b1 b1
+       \sameSizeClef \forceClef
+@@ -473,22 +473,22 @@
+       \cadenzaOn
+       \stemDown
+       d4\trill
+-      \override TextScript.extra-offset = #'(1 . 5.5)
++      
+       \hideNotes b32-\markup{\whiteout \pad-markup #0.4 \small "or"}
+       b16 \unHideNotes
+-      \revert TextScript.extra-offset
++      
+       d4^\markup{\musicglyph "scripts.turn"}^\markup{\concat{\rotate #40 \musicglyph "scripts.rvarcomma" \rotate #40 \musicglyph "scripts.rvarcomma"}}
+-      \override TextScript.extra-offset = #'(1 . 5.5)
++      
+       \hideNotes b32-\markup{\whiteout \pad-markup #0.4 \small "or"}
+       b16 \unHideNotes
+-      \revert TextScript.extra-offset
++      
+       d4^\markup{\concat{\rotate #40 \musicglyph "scripts.rvarcomma" \rotate #40 \musicglyph "scripts.rvarcomma"}}^\markup{\musicglyph "scripts.turn"}
+-      \override TextScript.extra-offset = #'(1 . 5.5)
++      
+       \hideNotes b32-\markup{\whiteout \pad-markup #0.4 \small "or"}
+       b16 \unHideNotes
+-      \override TextScript.extra-offset = #'(0.5 . 0.0 )
++      
+       d4^\markup{\musicglyph "scripts.prallprall"}^\markup{\musicglyph "scripts.turn"}
+-      \override TextScript.extra-offset = #'(1 . 6.9)
++      
+       \hideNotes b32-\markup{\whiteout \pad-markup #0.2 \small "played"}_\markup{\whiteout \pad-markup #0.2 \small "thus  "}
+       b2. \unHideNotes
+       e32[ d e d e d c d]
+@@ -516,10 +516,10 @@
+       \stemDown
+       d4(\startTrillSpan \bar "|"
+       d4)
+-      \override TextScript.extra-offset = #'(-0.7 . 5.5)
++      
+       \hideNotes b32-\markup{\whiteout \pad-markup #0.4 \small "thus"}\stopTrillSpan
+       b8 \unHideNotes
+-      \revert TextScript.extra-offset
++      
+       e32[ d e d e d e d]
+       \bar "|"
+       e32[ d e d e d cis d]
+@@ -530,7 +530,7 @@
+       \unHideNotes
+       \grace {c16[ d]} d4\trill
+       \bar "|"
+-      \override TextScript.extra-offset = #'(1 . 5.5)
++      
+       \hideNotes b32-\markup{\whiteout \pad-markup #0.4 \small "thus"}
+       b8 \unHideNotes
+       \override TupletBracket.stencil = #ly:slur::print
+@@ -554,12 +554,12 @@
+     \relative c''{
+       \clef treble
+       \cadenzaOn
+-      \override TextScript.extra-offset = #'(1.6 . -1.1 )
++      
+       e4( d)^\markup{\small \musicglyph "scripts.trill"} c \bar "|" \noBreak
+-      \override TextScript.extra-offset = #'(0.0 . 3.2 )
++      
+       \hideNotes b64_\markup{\small thus} \unHideNotes
+       e4( e32)[ d e d e d c d] c4 \bar "|" \noBreak
+-      \override TextScript.extra-offset = #'(-2.0 . 3.2 )
++      
+       \hideNotes b64_\markup{\whiteout \pad-markup #0.1 \small "or thus"} \unHideNotes
+       \override TupletBracket.stencil = #ly:slur::print
+       \override TupletBracket.control-points =  #'( ( 0.5977 . 2.689) ( 1.3947 . 3.188) ( 2.7895 . 3.188) ( 3.8854 . 2.391) )
+@@ -568,9 +568,9 @@
+       \hideNotes b64 \sameSizeClef \forceClef
+       \unHideNotes
+       \once \override Slur.control-points = #'( ( 0.797 . 4.184) ( 2.1917 . 5.678) ( 4.6824 . 5.778) ( 6.1768 . 4.881) )
+-      \override TextScript.extra-offset = #'(0.7 . -3.1 )
++      
+       e4( f^\markup{\small \musicglyph "scripts.trill"}
+-      \override TextScript.extra-offset = #'(0.6 . 3.4 )
++      
+       g)-\markup{\whiteout \pad-markup #0.1 \small "thus"} \hideNotes d8 \unHideNotes
+       \override TupletBracket.control-points = #'( ( 0.6973 . 3.586) ( 1.4944 . 4.184) ( 3.2876 . 4.184) ( 3.7858 . 3.387) )
+       e4( f32[ g f g f g \tuplet 3/2 { \moveTupletNumSix f e f] } g4)
+@@ -591,14 +591,14 @@
+       \set Staff.instrumentName = \markup { "The "\caps "beat"}
+       \clef treble
+       \cadenzaOn
+-      \once \override TextScript.extra-offset = #'(0.4 . -0.9 )
++      
+       c4^\markup{\rotate #-25 \musicglyph "scripts.rvarcomma" \rotate #-25 \musicglyph "scripts.rvarcomma"}
+-      \override TextScript.extra-offset =  #'(-2.3 . 6.0 )
++      
+       \hideNotes b64-\markup{\whiteout \pad-markup #0.1 \small "or"} \unHideNotes
+       c4\prallmordent \bar "|"
+-      \override TextScript.extra-offset =  #'(0.0 . 6.4 )
++      
+       \hideNotes b64-\markup{\whiteout \pad-markup #0.1 \small "thus"} b16 \unHideNotes
+-      \override TextScript.extra-offset = #'(2.2 . 4.0 )
++      
+       b32[ c b c b c8.]-\markup{\whiteout \pad-markup #0.1 \small "or"}
+       \override TupletBracket.stencil = #ly:slur::print
+       \override TupletBracket.control-points =  #'( ( 0.8855 . 2.324) ( 2.1032 . 3.431) ( 4.3171 . 3.542) ( 5.6455 . 2.546) )
+@@ -625,7 +625,7 @@
+       \cadenzaOn
+       \hideNotes b32 \unHideNotes
+       b4( c)\prallmordent \bar "|"
+-      \override TextScript.extra-offset = #'(1 . 6.9)
++      
+       \hideNotes b32-\markup{\whiteout \pad-markup #0.4 \small "played"}_\markup{\whiteout \pad-markup #0.4 \small "thus  "}
+       b2 \unHideNotes
+       b4( c32[b c8.)]
+@@ -635,7 +635,7 @@
+       \unHideNotes
+       f4( g)\prallmordent
+       \bar "|"
+-      \override TextScript.extra-offset =  #'(0.0 . 6.4 )
++      
+       \hideNotes b64-\markup{\whiteout \pad-markup #0.1 \small "thus"} b16 \unHideNotes
+       f4( g32[ f g8.])
+       \bar "||"
+@@ -657,7 +657,7 @@
+       \cadenzaOn
+       \hideNotes b32 \unHideNotes
+       a4\prallmordent b8[ e,] \bar "|" \noBreak
+-      \override TextScript.extra-offset =  #'(0.0 . 6.4 )
++      
+       \hideNotes b64-\markup{\whiteout \pad-markup #0.1 \small "thus"} b16 \unHideNotes
+       a'32[ gis a gis a8] b[ e,]
+       \bar "||" \noBreak
+@@ -667,7 +667,7 @@
+       \stemDown
+       a4 d\prallmordent
+       \bar "|" \noBreak
+-      \override TextScript.extra-offset =  #'(0.0 . 6.4 )
++      
+       \hideNotes b64-\markup{\whiteout \pad-markup #0.1 \small "thus"} b16 \unHideNotes
+       a4 d32[ cis d cis d8]
+       \bar "||"

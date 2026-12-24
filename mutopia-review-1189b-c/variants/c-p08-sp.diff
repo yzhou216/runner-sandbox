@@ -1,0 +1,171 @@
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-08-time.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-08-time.ily
+@@ -1,7 +1,7 @@
+ \version "2.26.0"
+ 
+ inlineScoreBarExample = \markup {
+-  " " \general-align #Y #CENTER
++  \general-align #Y #CENTER
+   \score {
+     \new Staff
+     \with {
+@@ -16,10 +16,10 @@
+       indent = 0\in
+       ragged-right = ##t
+     }
+-  } "  "
++  }
+ }
+ inlineScoreSimpleCommon = \markup {
+-  " " \general-align #Y #CENTER
++  \general-align #Y #CENTER
+   \score {
+     \new Staff
+     {
+@@ -37,10 +37,10 @@
+       indent = 0\in
+       ragged-right = ##t
+     }
+-  } "  "
++  }
+ }
+ inlineScoreSimpleCommonExample = \markup {
+-  " " \general-align #Y #CENTER
++  \general-align #Y #CENTER
+   \score {
+     \new Staff
+     {
+@@ -69,7 +69,7 @@
+   }
+ }
+ inlineScoreSimpleTwoFourths = \markup {
+-  " " \general-align #Y #CENTER
++  \general-align #Y #CENTER
+   \score {
+     \new Staff
+     {
+@@ -81,10 +81,10 @@
+       indent = 0\in
+       ragged-right = ##t
+     }
+-  } "  "
++  }
+ }
+ inlineScoreSimpleTwoFourthsExample = \markup {
+-  " " \general-align #Y #CENTER
++  \general-align #Y #CENTER
+   \score {
+     \new Staff
+     {
+@@ -105,7 +105,7 @@
+ }
+ 
+ inlineScoreTwelveEigthsCompound = \markup {
+-  " " \general-align #Y #CENTER
++  \general-align #Y #CENTER
+   \column{
+     \score {
+       \new Staff{
+@@ -136,7 +136,7 @@
+   }
+ }
+ inlineScoreSixEigthsCompound = \markup {
+-  " " \general-align #Y #CENTER
++  \general-align #Y #CENTER
+   \column{
+     \score {
+       \new Staff{
+@@ -165,7 +165,7 @@
+   }
+ }
+ inlineScoreTwelveFourthsCompound = \markup {
+-  " " \general-align #Y #CENTER
++  \general-align #Y #CENTER
+   \column{
+     \score {
+       \new Staff{
+@@ -188,7 +188,7 @@
+   \column {\left-align \general-align #Y #0 \smaller \concat { \hspace #2 "12 crotchets in a bar, etc." } }
+ }
+ inlineScoreSixFourthsCompound = \markup {
+-  " " \general-align #Y #CENTER
++  \general-align #Y #CENTER
+   \column{
+     \score {
+       \new Staff{
+@@ -211,7 +211,7 @@
+   \column {\left-align \general-align #Y #0 \smaller\concat { \hspace #2 "6 crotchets in a bar, etc." } }
+ }
+ inlineScoreThreeSecondsSimple = \markup {
+-  " " \general-align #Y #CENTER
++  \general-align #Y #CENTER
+   \column{
+     \score {
+       \new Staff{
+@@ -238,7 +238,7 @@
+   }
+ }
+ inlineScoreThreeFourthsSimple = \markup {
+-  " " \general-align #Y #CENTER
++  \general-align #Y #CENTER
+   \column{
+     \score {
+       \new Staff{
+@@ -266,7 +266,7 @@
+   }
+ }
+ inlineScoreThreeEighthsSimple = \markup {
+-  " " \general-align #Y #CENTER
++  \general-align #Y #CENTER
+   \column{
+     \score {
+       \new Staff{
+@@ -295,7 +295,7 @@
+ 
+ }
+ inlineScoreNineFourthsCompound = \markup {
+-  " " \general-align #Y #CENTER
++  \general-align #Y #CENTER
+   \column{
+     \score {
+       \new Staff{
+@@ -321,7 +321,7 @@
+   }
+ }
+ inlineScoreNineEigthsCompound = \markup {
+-  " " \general-align #Y #CENTER
++  \general-align #Y #CENTER
+   \column{
+     \score {
+       \new Staff{
+@@ -364,7 +364,7 @@
+       indent = 0\in
+       ragged-right = ##t
+     }
+-  } " "
++  }
+ }
+ inlineScoreTwoEigthsSymbol = \markup {
+   \general-align #Y #-0.4
+@@ -384,10 +384,10 @@
+       indent = 0\in
+       ragged-right = ##t
+     }
+-  } " "
++  }
+ }
+ inlineScoreTripletsExample = \markup {
+-  " " \general-align #Y #CENTER
++  \general-align #Y #CENTER
+   \score {
+     \new Staff
+     \with{
+@@ -420,7 +420,7 @@
+       line-width = 2.5\in
+       ragged-right = ##t
+     }
+-  } "  "
++  }
+ }
+ 
+ #(define-markup-list-command (paragraph layout props args) (markup-list?)

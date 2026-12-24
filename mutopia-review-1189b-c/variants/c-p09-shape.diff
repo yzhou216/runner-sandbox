@@ -1,0 +1,11 @@
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-09-sharps-flats.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-09-sharps-flats.ily
+@@ -11,7 +11,7 @@
+       \relative c'{
+         \set Staff.instrumentName = #"Ex:"
+         \cadenzaOn
+-        \shapeSlur #'(0.2 0 0 0 0 0 0 -0.2)
++        
+         c4( cis)( d)( dis)( e)( f)( fis)( g)( gis)( a)( ais)( b)( c)
+         \bar "||"
+       }
