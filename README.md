@@ -11,7 +11,7 @@ after the review on mutopia/2026-12-24-review-1220.  The new commits are
 not pushed to MutopiaProject: `mutopia-fix-1220/fix1220.bundle` holds them
 on master d3de81b29, as `refs/heads/tmp-fix1220-bundle` at e060686ce.  The
 messages were reworded afterwards to cite the run; every commit keeps its
-tree, and the head with the final messages is dda9a9735.  The scripts in
+tree, and the head with the final messages is 36a5ebfd9.  The scripts in
 `mutopia-fix-1220/` come from mutopia/2026-12-24-review-1220, except
 classify.py and `local/`.  All jobs run on ubuntu-latest (GNU/Linux
 amd64) in the Nix dev shell of the project, with LilyPond 2.26.0.
