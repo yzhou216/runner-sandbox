@@ -1,0 +1,13 @@
+diff --git i/ftp/GottschalkLM/O100/TheDyingSwan/TheDyingSwan.ly w/ftp/GottschalkLM/O100/TheDyingSwan/TheDyingSwan.ly
+index 96ed206..506b81d 100644
+--- i/ftp/GottschalkLM/O100/TheDyingSwan/TheDyingSwan.ly
++++ w/ftp/GottschalkLM/O100/TheDyingSwan/TheDyingSwan.ly
+@@ -500,7 +500,7 @@ ksf = { \override Staff.KeySignature #'transparent = ##f }
+ 
+ 
+         \times 2/3 {sol,8 [re fad]} \times 2/3 {do' [fad re]} do'4
+-        \times 2/3 {sol,8^\f ([re sol]} \times 2/3 {si4-.) r8} \times 2/3 {r4 \stemDown mi8}
++        \times 2/3 {sol,8^\f ([re sol]} \times 2/3 {si4-.) r8} \times 2/3 {r4 mi8}
+ 
+         <<{<sol si>2}\\{<sol, re>}>>
+         <sol mi'>4\arpeggio

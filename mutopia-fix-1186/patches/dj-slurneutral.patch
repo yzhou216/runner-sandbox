@@ -1,0 +1,22 @@
+diff --git i/ftp/FaureG/O12/djinns/djinns.ly w/ftp/FaureG/O12/djinns/djinns.ly
+index f22ec58..72c7d2f 100644
+--- i/ftp/FaureG/O12/djinns/djinns.ly
++++ w/ftp/FaureG/O12/djinns/djinns.ly
+@@ -736,7 +736,7 @@ pianoDroite = \relative do' {
+       \dynamicUp r4 reb'8.(\< mib16 |
+       fa4 mib8. reb16 do4\! lab8. sol16 |
+       fa2\> ~ <sib, fa'> |
+-      \slurNeutral <fa' sol>\!~)( <mi sol>4) do8. do16 |
++      <fa' sol>\!~)( <mi sol>4) do8. do16 |
+     }
+     \\ {
+       s2 |
+@@ -940,7 +940,7 @@ pianoDroite = \relative do' {
+       \dynamicUp r4 reb'8.(\< mib16 |
+       fa4 mib8. reb16 do4\! lab8. sol16 |
+       fa2\> ~ <sib, fa'> |
+-      \slurNeutral <fa' sol>\!~)( <mi sol>8) do16\rest do_\markup{\italic sempre \dynamic p} do8 do16\rest do16 |
++      <fa' sol>\!~)( <mi sol>8) do16\rest do_\markup{\italic sempre \dynamic p} do8 do16\rest do16 |
+     }
+     \\ {
+       s2 |

@@ -1,0 +1,12 @@
+diff --git i/ftp/AlyabyevA/alyabyev-cherubic/alyabyev-cherubic.ly w/ftp/AlyabyevA/alyabyev-cherubic/alyabyev-cherubic.ly
+index 8126f9e..4ee2b46 100644
+--- i/ftp/AlyabyevA/alyabyev-cherubic/alyabyev-cherubic.ly
++++ w/ftp/AlyabyevA/alyabyev-cherubic/alyabyev-cherubic.ly
+@@ -239,7 +239,6 @@ basText = \lyricmode {
+   \layout {
+     \context {
+       \Score
+-      \override NonMusicalPaperColumn #'line-break-system-details = #'((alignment-offsets . (0 -6 -11.5 -17.5 -23 -29 -34.5 -40.5)))
+     }
+     \context {
+       \Voice

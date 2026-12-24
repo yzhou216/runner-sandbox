@@ -1,0 +1,32 @@
+diff --git i/ftp/FaureG/O12/djinns/djinns.ly w/ftp/FaureG/O12/djinns/djinns.ly
+index f22ec58..c52fe80 100644
+--- i/ftp/FaureG/O12/djinns/djinns.ly
++++ w/ftp/FaureG/O12/djinns/djinns.ly
+@@ -725,12 +725,12 @@ pianoDroite = \relative do' {
+   \slurUp do2( reb |
+   <sib re>~ <sib mib>) |
+   s1*5
+-  sol''2\rest sol4\rest \stemUp sib,8.( do16 |
++  sol''2\rest sol4\rest sib,8.( do16 |
+   % A
+   reb4 fa,8) r r2 |
+-  r2 r4 \stemUp sib8.( do16 |
++  r2 r4 sib8.( do16 |
+   reb4 fa,8) r r2 |
+-  r2 r4 \stemUp sib8.( do16 |
++  r2 r4 sib8.( do16 |
+   reb4 fa,8) r <<
+     {
+       \dynamicUp r4 reb'8.(\< mib16 |
+@@ -932,9 +932,9 @@ pianoDroite = \relative do' {
+   % M
+   <do, fa la>8-. r16 <do fa la> <do fa la>8-. r r4 sib'8.(^\markup{\italic dolce} do16 |
+   reb4 fa,8) r r2 |
+-  r2 r4 \stemUp sib8.( do16 |
++  r2 r4 sib8.( do16 |
+   reb4 fa,8) r r2 |
+-  r2 r4 \stemUp sib8.( do16 |
++  r2 r4 sib8.( do16 |
+   reb4 fa,8) r <<
+     {
+       \dynamicUp r4 reb'8.(\< mib16 |

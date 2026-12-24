@@ -1,0 +1,40 @@
+diff --git i/ftp/BrownCJ/september/september.ly w/ftp/BrownCJ/september/september.ly
+index 46e5a2e..78bfba1 100644
+--- i/ftp/BrownCJ/september/september.ly
++++ w/ftp/BrownCJ/september/september.ly
+@@ -46,7 +46,7 @@ fluteMus={
+   f''2. \> r4 \!| e''4 \( g''2 \< c'''4 \)| e'''4. \( \! f'''8 d'''4. \< e'''16 f'''16 \) \!|\time 7/4 g'''2 \pocof c'''4 \( e'''4. f'''8 \) d'''4. \( e'''16 f'''16 \)
+   g'''2 c'''4 \( a''4. c'''8 \) g''2 ~ \dim|\time 4/4 g''2. r4|e'4 \( \p g'2 \< c''4 \)|f'2. \> r4|e''4 \( \! g''2 \< c''4 \)
+   f''2 \! r8 e''8 \( f''8 e''16 \< f''16 \)|\time 5/4 g''4 \! c'''2 a''4. \( e''16 f''16|\time 4/4 g''2 a''2 \)|g''4. \( f''8 \poco d''4. e''16 f''16|g''4 \apocodim c''4 a'4. c''8 \)
+-  g'2. ~ \( \mp g'8 f'8 \)| g'2. ~ \( \p g'8 f'8 \)|\time 5/4 c''1 ~ \pp c''4 ~|\set Score.timeSignature = #'(4 . 4) \once \override Hairpin.circled-tip = ##t c''1 \> \fermata s4 \! \bar "|."
++  g'2. ~ \( \mp g'8 f'8 \)| g'2. ~ \( \p g'8 f'8 \)|\time 5/4 c''1 ~ \pp c''4 ~|\once \override Hairpin.circled-tip = ##t c''1 \> \fermata s4 \! \bar "|."
+ }
+ 
+ pianoA={
+@@ -69,7 +69,7 @@ pianoA={
+   <a b>4 <a c'>4 <a d'>4 <a c'>4| <c' e'>4 \cresc <c' d'>4 <c' e'>4 \< <c' d'>4| <a c'>4 \! <b d'>4 <b d'>4 <a c'>4|\time 7/4 <b d'>4 \mf <c' e'>4 <c' e'>4 <a c'>4 <a b>4 <b d'>4 <b c'>4
+   <c' e'>4 <e' g'>4 <e' g'>4 <a' c''>4 <e' g'>4 <c' e'>4 <c' e'>4 \dim|\time 4/4 <c' e'>4 \> <c' e'>4 <c' e'>4 <a c'>4 \pp|<c' e'>4 d'2 <a c'>4|<a b>4 <a c'>4 <a d'>4 <a c'>4|<a b>4 <c' e'>4 \< <c' e'>4 <c' d'>4 \!
+   <b f'>4 \mp <f' a'>4 <a' c''>4 <d' f'>4 \<|\time 5/4 <e' g'>4 <c' e'>4 \mf <e' g'>4 <a' c''>4 <d' f'>4|\time 4/4 <c' e'>4 <c' d'>4 <c' d'>4 \< <c' e'>4|e'4. \! d'8 \poco <b d'>4 <b c'>4|<b d'>4 \apocodim <b c'>4 <a c'>4 <c' e'>4
+-  e'4. d'8 e'4. d'8| e'4. d'8 e'4. d'8|\time 5/4 e'4. d'8 <c' e'>4\tenuto <c' d'>4\tenuto <c' e'>4\tenuto|\set Score.timeSignature = #'(4 . 4) \once \override Hairpin.circled-tip = ##t <a c'>2 <e' g'>2\fermata s4
++  e'4. d'8 e'4. d'8| e'4. d'8 e'4. d'8|\time 5/4 e'4. d'8 <c' e'>4\tenuto <c' d'>4\tenuto <c' e'>4\tenuto|\once \override Hairpin.circled-tip = ##t <a c'>2 <e' g'>2\fermata s4
+ }
+ 
+ pianoB={
+@@ -92,7 +92,7 @@ pianoB={
+   s1| s1| s1|\time 7/4 s1 s2 s4
+   s1 s2 s4|\time 4/4 s1|s4 c'4 \( b4 \) s4|s1|s1
+   s1|\time 5/4 s1 s4|\time 4/4 s1|c'2 s2|s1
+-  c'2\tenuto c'2\tenuto| c'2\tenuto c'2\tenuto|\time 5/4 c'2 s2 s4|\set Score.timeSignature = #'(4 . 4) \once \override Hairpin.circled-tip = ##t s1 s4
++  c'2\tenuto c'2\tenuto| c'2\tenuto c'2\tenuto|\time 5/4 c'2 s2 s4|\once \override Hairpin.circled-tip = ##t s1 s4
+ }
+ 
+ pianoC={
+@@ -115,7 +115,7 @@ pianoC={
+   <a, f>4 <a, f>4 <a, g>4 <a, f>4| <a, f>4 <a, g>4 <a, f>4 <a, g>4| <g, e>4 <a, f>4 <a, g>4 <a, f>4|\time 7/4 <g, g>4 <a, g>4 <g, g>4 <a, g>4 <g, f>4 <a, f>4 <g, f>4
+   <g, g>4 <a, g>4 <g, g>4 <f, f>4 <a, g>4 <a, g>4 <b, g>4|\time 4/4 <c g>4 <c g>4 <c g>4 <a, f>4|<g, g>4 <a, g>2 <a, f>4|<a, f>4 <a, f>4 <a, g>4 <a, f>4|<a, e>4 <a, e>4 <g, e>4 <g, f>4
+   <f, f>4 <d c'>4 <d c'>4 <c b>4|\time 5/4 <c b>4 <c a>4 <c b>4 <c a>4 <a, g>4|\time 4/4 <g, g>4 <a, g>4 <a, g>4 <a, f>4|<g, g>2 <a, f>4 <a, g>4|<a, f>4 <a, g>4 <a, f>4 <a, g>4
+-  <g, g>2\tenuto <a, f>2\tenuto| <g, g>2\tenuto <a, f>2\tenuto|\time 5/4 <g, g>2\tenuto <g, g>4\tenuto <a, g>4\tenuto <g, g>4\tenuto|\set Score.timeSignature = #'(4 . 4) \once \override Hairpin.circled-tip = ##t <a, f>2 <c, c>2\fermata s4
++  <g, g>2\tenuto <a, f>2\tenuto| <g, g>2\tenuto <a, f>2\tenuto|\time 5/4 <g, g>2\tenuto <g, g>4\tenuto <a, g>4\tenuto <g, g>4\tenuto|\once \override Hairpin.circled-tip = ##t <a, f>2 <c, c>2\fermata s4
+ }
+ 
+ #(set-global-staff-size 20) % piano

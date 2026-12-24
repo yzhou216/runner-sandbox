@@ -1,0 +1,12 @@
+diff --git i/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/HornNotes.ily w/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/HornNotes.ily
+index ce7fdaa..9eaa279 100644
+--- i/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/HornNotes.ily
++++ w/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/HornNotes.ily
+@@ -4,7 +4,6 @@ hornNotes = \relative c''
+ {
+   %6/8
+   \transposition f
+-  \override Script.avoid-slur = #'inside
+   r4._"(sans les Pistons)" r4\f \tuplet 3/2 {r16 g( d')} |
+   c4.-^ g-^ |
+   c,2.~-^\fp^\dimMolto | c~\pp | c~ |

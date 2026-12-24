@@ -1,0 +1,152 @@
+diff --git i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy.ly w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy.ly
+index 8e92cae..9e593f8 100644
+--- i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy.ly
++++ w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy.ly
+@@ -5,8 +5,6 @@
+ \paper {
+   %#(define page-breaking optimal-page-breaks)
+   ragged-last-bottom = ##f
+-  between-system-padding = 0\in
+-  between-system-spacing = 0\in
+   print-page-number = ##t
+   print-first-page-number = ##f
+ 
+diff --git i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/01-great-litany.ly w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/01-great-litany.ly
+index 47e364b..21a89de 100644
+--- i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/01-great-litany.ly
++++ w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/01-great-litany.ly
+@@ -127,7 +127,7 @@ text = \lyricmode {
+     \new Staff = trebStaff {
+       \clef treble \time 4/4 \key c \major
+       <<
+-        \new Voice { \dynamicUp \override DynamicText #'X-offset = #1 \dyn }
++        \new Voice { \dynamicUp \dyn }
+         \new Voice = sopVoice { \override Rest #'staff-position = #0 \autoBeamOff \voiceOne \sopNotes }
+         \new Voice = altVoice { \override Rest #'transparent = ##t   \autoBeamOff \voiceTwo \altNotes }
+       >>
+diff --git i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/04-only-begotten.ly w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/04-only-begotten.ly
+index ad88324..a3d158d 100644
+--- i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/04-only-begotten.ly
++++ w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/04-only-begotten.ly
+@@ -150,7 +150,6 @@ basText = \lyricmode {
+     \context {
+       \Voice
+       hairpinToBarline = ##f
+-      \override DynamicText #'X-offset = #-1.75
+     }
+   }
+   \header{ piece = "4. „Единородный Сынѣ“" }
+diff --git i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/09-at-gospel.ly w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/09-at-gospel.ly
+index 731ed55..348921a 100644
+--- i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/09-at-gospel.ly
++++ w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/09-at-gospel.ly
+@@ -114,7 +114,6 @@ text = \lyricmode {
+       \Staff
+       \consists Horizontal_bracket_engraver
+       \override RehearsalMark #'outside-staff-priority = #-1000
+-      \override HorizontalBracket #'direction = #UP
+       \override HorizontalBracket #'outside-staff-priority = #1000
+     }
+   }
+diff --git i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/11-after-cherubic.ly w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/11-after-cherubic.ly
+index 07f26f4..4b9eb9a 100644
+--- i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/11-after-cherubic.ly
++++ w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/11-after-cherubic.ly
+@@ -85,9 +85,7 @@ text = \lyricmode {
+       \Staff
+       \consists Horizontal_bracket_engraver
+       \override RehearsalMark #'outside-staff-priority = #-1000
+-      \override HorizontalBracket #'direction = #UP
+       \override HorizontalBracket #'outside-staff-priority = #1000
+-      \override HorizontalBracket #'extra-offset = #'(0 . -1)
+     }
+   }
+   \header { piece = "11. Послѣ Херувимской Пѣсни." }
+diff --git i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/12-nicene-creed.ly w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/12-nicene-creed.ly
+index 0a5c781..82cc346 100644
+--- i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/12-nicene-creed.ly
++++ w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/12-nicene-creed.ly
+@@ -100,7 +100,6 @@ sopNotes = {
+   <<
+     \new Voice = sopVoiceII {
+       \voiceOne \autoBeamOff \dynamicUp
+-      \once\override DynamicText #'extra-offset = #'(-3 . -2.5)
+       b'4\mf | cis''!8 dis'' e'' fis''16 fis'' g''2 ~ |
+       g''2 ~ g''8 r8 g'8\mf\< g'8\! | \break
+       \divisiLayoutI
+@@ -212,7 +211,6 @@ tenNotes = {
+   <<
+     \new Voice = tenVoiceII {
+       \voiceOne \autoBeamOff \dynamicUp
+-      \once\override DynamicText #'extra-offset = #'(-3 . -2.5)
+       b4\mf | cis'!8 dis' e' fis'16 fis' g'2 ~ |
+       g'2 ~ g'8 r8 g8\mf\< g8\! |
+       a8([ b]) c' d' e'2 ~ |
+@@ -476,7 +474,6 @@ basText = \lyricmode {
+     \context {
+       \Voice
+       hairpinToBarline = ##f
+-      \override DynamicText #'X-offset = #-2
+     }
+   }
+   \header { piece = "12. Символъ Вѣры." }
+diff --git i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/13-a-mercy-of-peace.ly w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/13-a-mercy-of-peace.ly
+index fad788c..8b2b61e 100644
+--- i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/13-a-mercy-of-peace.ly
++++ w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/13-a-mercy-of-peace.ly
+@@ -192,9 +192,7 @@ text = \lyricmode {
+ 
+   Святъ, Святъ, Святъ Гос -- подь Богъ __ Са -- ва -- офъ.
+   Ис -- полнь не -- бо и зем -- ля сла -- вы Тво -- е -- я,
+-  \override LyricText #'extra-offset = #'(0 . 1) \override LyricHyphen #'extra-offset = #'(0 . 1)
+   въ~выш -- нихъ, бла -- го -- сло -- венъ гря -- дый во и -- мя Гос -- под --
+-  \revert LyricText #'extra-offset \revert LyricHyphen #'extra-offset
+   не, о -- сан -- на въ~выш -- нихъ.
+ 
+   А -- минь.
+diff --git i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/15-it-is-truly-meet.ly w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/15-it-is-truly-meet.ly
+index f1a91f8..64e1191 100644
+--- i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/15-it-is-truly-meet.ly
++++ w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/15-it-is-truly-meet.ly
+@@ -401,7 +401,6 @@ text = \lyricmode {
+     \context {
+       \Staff
+       \consists Horizontal_bracket_engraver
+-      \override HorizontalBracket #'direction = #UP
+       \override HorizontalBracket #'outside-staff-priority = #1000
+       \override RehearsalMark #'outside-staff-priority = #-1000
+       \override RehearsalMark #'break-visibility = #begin-of-line-invisible
+diff --git i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/17-communion-verse.ly w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/17-communion-verse.ly
+index da2b287..9bd70d9 100644
+--- i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/17-communion-verse.ly
++++ w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/17-communion-verse.ly
+@@ -248,7 +248,6 @@ basText = \lyricmode {
+     \context {
+       \Voice
+       hairpinToBarline = ##f
+-      \override DynamicText #'X-offset = #-2
+     }
+   }
+   \header {
+diff --git i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/18-blessed-is-he.ly w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/18-blessed-is-he.ly
+index 1280a96..762ff7c 100644
+--- i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/18-blessed-is-he.ly
++++ w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/18-blessed-is-he.ly
+@@ -255,7 +255,7 @@ text = \lyricmode {
+     \new Staff = trebStaff \with { \consists Mark_engraver } {
+       \clef treble \time 4/4 \key fis \minor
+       <<
+-        \new Voice = sopVoice { \override Rest #'staff-position = #0 \autoBeamOff \voiceOne \dynamicUp \sopNotes }
++        \new Voice = sopVoice { \autoBeamOff \voiceOne \dynamicUp \sopNotes }
+         \new Voice = altVoice { \override Rest #'transparent = ##t   \autoBeamOff \voiceTwo \altNotes }
+       >>
+     }
+@@ -264,7 +264,7 @@ text = \lyricmode {
+       \clef bass \time 4/4 \key fis \minor
+       <<
+         \new Voice = tenVoice { \override Rest #'transparent = ##t   \autoBeamOff \voiceOne \tenNotes }
+-        \new Voice = basVoice { \override Rest #'staff-position = #0 \autoBeamOff \voiceTwo \basNotes }
++        \new Voice = basVoice { \autoBeamOff \voiceTwo \basNotes }
+       >>
+     }
+   >>

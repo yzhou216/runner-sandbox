@@ -1,0 +1,20 @@
+diff --git i/ftp/AlbenizIMF/O71/Rumores_de_la-caleta/Rumores_de_la-caleta.ly w/ftp/AlbenizIMF/O71/Rumores_de_la-caleta/Rumores_de_la-caleta.ly
+index d8a5b53..ef716e4 100644
+--- i/ftp/AlbenizIMF/O71/Rumores_de_la-caleta/Rumores_de_la-caleta.ly
++++ w/ftp/AlbenizIMF/O71/Rumores_de_la-caleta/Rumores_de_la-caleta.ly
+@@ -46,7 +46,6 @@ voicea = \relative c {
+   \key d \minor
+   \time 3/4
+   \change Staff = lower
+-  \override TupletBracket.transparent = ##t
+   a32*8/7( e' a \change Staff = upper cs e a cs a'2)\fermata
+   \bar "||"
+   \time 3/8
+@@ -332,7 +331,6 @@ voiceb = \relative c {
+   \clef bass
+   \key d \minor
+   \time 3/4
+-  \override TupletBracket.transparent = ##t
+   \skip 4*3
+   \time 3/8
+   <<

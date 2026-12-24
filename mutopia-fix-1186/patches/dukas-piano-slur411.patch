@@ -1,0 +1,13 @@
+diff --git i/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/PianoNotes.ily w/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/PianoNotes.ily
+index 7923e29..4f40d12 100644
+--- i/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/PianoNotes.ily
++++ w/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/PianoNotes.ily
+@@ -408,7 +408,7 @@ leftHand = \relative c''
+       <a f c>2. |
+       \change Staff=RH
+       \stemDown
+-      s8 <a f>-._( <a e>-. <a f>-. <a d,>-. <a c,>-. |
++      s8 <a f>-.( <a e>-. <a f>-. <a d,>-. <a c,>-. |
+       <f d>-. <f c>-. <f a,>-. \change Staff=LH \stemUp <c bes>-. <c a>-. <c g>-. |
+       <c f,>-.) <a e>-.( <a d,>-. <a c,>-. <a d,>-. <a c,>-. |
+       \stemNeutral

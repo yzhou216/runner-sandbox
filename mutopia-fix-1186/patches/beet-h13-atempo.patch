@@ -1,0 +1,13 @@
+diff --git i/ftp/BeethovenLv/O81b/beethoven_sextet/beethoven_sextet-lys/beet_sexteth1_3.ly w/ftp/BeethovenLv/O81b/beethoven_sextet/beethoven_sextet-lys/beet_sexteth1_3.ly
+index e1be7d0..9a90aa0 100644
+--- i/ftp/BeethovenLv/O81b/beethoven_sextet/beethoven_sextet-lys/beet_sexteth1_3.ly
++++ w/ftp/BeethovenLv/O81b/beethoven_sextet/beethoven_sextet-lys/beet_sexteth1_3.ly
+@@ -125,7 +125,7 @@ firstHornIII = \relative f
+   d4 _\markup{\italic calando}d8-. ees4-. c8-.
+   d4 d8-. ees4-. c8
+   d4.\fermata r4 \fermata r8
+-  _\markup{\italic a tempo}
++  -\markup{\italic a tempo}
+   R2.
+   r4 r8 r4 g,8
+   c (e) g-.

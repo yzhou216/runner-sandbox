@@ -1,0 +1,13 @@
+diff --git i/ftp/GottschalkLM/O100/TheDyingSwan/TheDyingSwan.ly w/ftp/GottschalkLM/O100/TheDyingSwan/TheDyingSwan.ly
+index 96ed206..7927b22 100644
+--- i/ftp/GottschalkLM/O100/TheDyingSwan/TheDyingSwan.ly
++++ w/ftp/GottschalkLM/O100/TheDyingSwan/TheDyingSwan.ly
+@@ -316,7 +316,7 @@ ksf = { \override Staff.KeySignature #'transparent = ##f }
+         <re' fad' la' re''>4..\arpeggio <mi' mi''>16 <re' fad' la' re''>4\arpeggio
+ 
+ 
+-        si'_"lento cresc."^\< ~\times 2/3 {si'8\! [(sol' <do' mi'>]} \times 2/3 {\stemUp <si re'>[ \change Staff = down \stemUp <sol si> sol])} \change Staff = up
++        si'_"lento cresc."^\< ~\times 2/3 {si'8\! [(sol' <do' mi'>]} \times 2/3 {<si re'>[ \change Staff = down <sol si> sol])} \change Staff = up
+ 
+         s2
+         \set PianoStaff.connectArpeggios = ##t

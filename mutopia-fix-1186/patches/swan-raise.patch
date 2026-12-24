@@ -1,0 +1,22 @@
+diff --git i/ftp/GottschalkLM/O100/TheDyingSwan/TheDyingSwan.ly w/ftp/GottschalkLM/O100/TheDyingSwan/TheDyingSwan.ly
+index 96ed206..4d9ce86 100644
+--- i/ftp/GottschalkLM/O100/TheDyingSwan/TheDyingSwan.ly
++++ w/ftp/GottschalkLM/O100/TheDyingSwan/TheDyingSwan.ly
+@@ -198,7 +198,7 @@ ksf = { \override Staff.KeySignature #'transparent = ##f }
+ 
+ 
+         \override Score.RehearsalMark #'break-align-symbol = #'time-signature \mark \markup {\hspace #0 \raise #3.5 "Tempo Primo"}
+-        s4_\markup {\hspace #0 \raise #-2.5 " Ben cantanto"}\p <re'-. sol'>^"M.G." s4 <mib'-. fad'>
++        s4_\markup {" Ben cantanto"}\p <re'-. sol'>^"M.G." s4 <mib'-. fad'>
+         <<
+           {s <sol'' sib'' sol'''>-. s <sol'' sib'' sol'''>-.} \\
+           {s <sol' sib' re''> s <sib' mib''>}
+@@ -366,7 +366,7 @@ ksf = { \override Staff.KeySignature #'transparent = ##f }
+         <re'' fad'' la''>2\arpeggio <re'' sol'' sib''>4\arpeggio <re'' mi'' sol''>4\arpeggio <re'' fad'' la''>2\arpeggio~ <re'' fad'' la''>4 r
+         \clef bass
+         <<
+-          { sol la8 [sib^\markup {\hspace#0 \raise#1.2 "cantabile e doloroso"}] do' \times 2/3 {do'16 re' do'} sib8 [la] re'2 sol r8 la [sib do'] do' \times 2/3 {do'16 re' do'} sib8 [la] sib8 r8 } \\
++          { sol la8 [sib^\markup {"cantabile e doloroso"}] do' \times 2/3 {do'16 re' do'} sib8 [la] re'2 sol r8 la [sib do'] do' \times 2/3 {do'16 re' do'} sib8 [la] sib8 r8 } \\
+           { sol,4 s4 sol, s sol, s mib, s do, s re, s sol,}
+         >>
+ 

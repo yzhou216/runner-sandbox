@@ -1,0 +1,20 @@
+diff --git i/ftp/FaureG/O12/djinns/djinns.ly w/ftp/FaureG/O12/djinns/djinns.ly
+index f22ec58..8f6c5c7 100644
+--- i/ftp/FaureG/O12/djinns/djinns.ly
++++ w/ftp/FaureG/O12/djinns/djinns.ly
+@@ -1025,13 +1025,13 @@ pianoGauche = \relative do {
+     }
+   >>
+   % C
+-  \stemDown <do, do'>2 fa4 r |
++  <do, do'>2 fa4 r |
+   fa'( solb sol lab) |
+   <la do>( <sib reb> <si re> <do mib> |
+   <reb fa>) <sib,, sib'> <dob dob'> <mib mib'> |
+   <reb reb'>2 <solb, solb'>4 r |
+   sib''4( si do dod) |
+-  \clef treble \stemNeutral <re fa>( <mib solb> <mi sol> <fa lab> |
++  \clef treble <re fa>( <mib solb> <mi sol> <fa lab> |
+   <solb sib>) \clef bass <mib,, mib'> <fab fab'> <lab lab'> |
+   <solb solb'>2 <dob, dob'>4 r |
+   \clef treble mib''4( mi fa fad) |

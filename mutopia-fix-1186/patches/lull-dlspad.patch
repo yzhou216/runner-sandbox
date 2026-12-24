@@ -1,0 +1,28 @@
+diff --git i/ftp/BrownCJ/lullaby/lullaby.ly w/ftp/BrownCJ/lullaby/lullaby.ly
+index fb919ce..c73a58b 100644
+--- i/ftp/BrownCJ/lullaby/lullaby.ly
++++ w/ftp/BrownCJ/lullaby/lullaby.ly
+@@ -2,7 +2,6 @@
+ 
+ overrides = {
+   \override TextScript.padding = #2.0
+-  \override DynamicLineSpanner.padding = #2.0
+   \override Staff.TimeSignature.style = #'numbered
+   \override Score.Hairpin.after-line-breaking = ##t
+   \accidentalStyle modern-cautionary
+@@ -133,7 +132,6 @@ theSubtitle=\markup { Inspired by the Mongolian folksong \italic { Grassland Ode
+         \new TabStaff {
+           \set Staff.instrumentName = "Guitar"
+           \override TextScript.padding = #2.0
+-          \override DynamicLineSpanner.padding = #2.0
+           \override Staff.TimeSignature.style = #'numbered
+           \override Score.Hairpin.after-line-breaking = ##t
+           \keepWithTag #'guitar \celloMus
+@@ -143,7 +141,6 @@ theSubtitle=\markup { Inspired by the Mongolian folksong \italic { Grassland Ode
+ \set Staff.instrumentName = "Mandolin"
+ \set TabStaff.stringTunings = #mandolin-tuning
+ \override TextScript.padding = #2.0
+-\override DynamicLineSpanner.padding = #2.0
+ \override Staff.TimeSignature.style = #'numbered
+ \override Score.Hairpin.after-line-breaking = ##t
+ \keepWithTag #'guitar \transpose c c' { \celloMus } } %}

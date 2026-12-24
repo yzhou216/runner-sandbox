@@ -1,0 +1,71 @@
+diff --git i/ftp/KumarR/jeanne/jeanne.ly w/ftp/KumarR/jeanne/jeanne.ly
+index 2e24ec2..6c945f4 100644
+--- i/ftp/KumarR/jeanne/jeanne.ly
++++ w/ftp/KumarR/jeanne/jeanne.ly
+@@ -49,7 +49,7 @@
+           aes'1 ges'4 ees' | \once \override DynamicLineSpanner.padding = #3.5
+           ges'2.\f ees'4. des' |
+           \time 4/4 ees'1 |
+-          \key a \major \time 6/4 dis'2.\rest dis'4.\cresc b |
++          \key a \major \time 6/4 r2. dis'4.\cresc b |
+           d'2. a'4. fis' |
+           gis'2. d''4. b' |
+           cis''2. ~ cis''4. a' \! |
+@@ -93,7 +93,7 @@
+           \clef treble aes2 ges2 ~ ges4\fermata |
+           \key e \major \time 6/4 ais2 b1 |
+           dis'2. d'4\fermata ~ d'2 |
+-          fis'2. f'4\fermata ~ f' a\rest |
++          fis'2. f'4\fermata ~ f' r |
+           \key ges \major b2. cis'2\fermata b4 |
+           aes2. ges\fermata |
+           aes2. <ges bes des'> |
+@@ -101,7 +101,7 @@
+           b2. bes |
+           \time 4/4 b2\mp^\fermata bes4\p g |
+           \key a \major \time 6/4 a2.\pp g |
+-          e'2.\rest e' |
++          r2. e' |
+           d'2. a' |
+           g'2. ~ g' |
+           <e' gis'>2. ~ <e' g'>4. e' |
+@@ -112,7 +112,7 @@
+           \key ees \major ges2 aes ~ aes4. bes8 |
+           ges2 aes ~ aes4. bes8 |
+           \time 3/4 ges2 aes4 |
+-          bes2 g4\rest |
++          bes2 r4 |
+           ees'2 r4 |
+           aes'2 bes'4\fermata |
+           \time 9/4 \key d \major s4*9 |
+@@ -154,9 +154,9 @@
+         e4 a b cis'4\fermata ~ cis'2 |
+         \key ges \major ees4 aes bes c'\fermata bes2 |
+         ges,4 des d ees2.\fermata |
+-        << {e4\rest e c ees2.} \\ {f,2. r} >> |
+-        << {bes4\rest bes ges aes2.} \\ {b,2. r} >> |
+-        << {aes4\rest aes fes fes ges2} \\ {des2. r} >> |
++        << {r4 e c ees2.} \\ {f,2. r} >> |
++        << {r4 bes ges aes2.} \\ {b,2. r} >> |
++        << {r4 aes fes fes ges2} \\ {des2. r} >> |
+         \time 4/4 g2. r4 |
+         \key a \major \time 6/4 dis,4 ais, bis, cisis2. |
+         g,4 d a b2. |
+@@ -172,7 +172,7 @@
+         \time 3/4 << {b,4\< ees f} \\ {b,,2.} >> |
+         << {ges4 aes bes} \\ {ges,2 bes,4} >> |
+         << {ces'4 des' ees'\!} \\ {ces2 ees4} >> |
+-        << {f'4\> g' aes'\fermata \!} \\ {f2 a4\rest} >> |
++        << {f'4\> g' aes'\fermata \!} \\ {f2 r4} >> |
+         \time 9/4 \key d \major << {r4 a2 r4 fis2.\fermata ~ fis2} \\ {<f, c>2. <d, a,>1.} >> |
+         << {r4 a2 r4 fis2.\fermata ~ fis2} \\ {<f, c>2. <d, a,>1.} >> |
+         << {r4 a2 r4 fis2 r4 d bes,} \\ {<f, c>2. <d, a,> <bes,, f,>} >> |
+@@ -182,7 +182,7 @@
+         << {r4 a2 r4 fis2 r4 d bes,} \\ {<f, c>2. <d, a,> <bes,, f,>} >> |
+         << {s4 aes s4 s4 f f'1\fermata} \\ {<des, des>2. <bes,, f,> ~ <bes,, f,>} >> |
+         \time 6/4 << {s4 aes s4 s4 d bes,} \\ {<des, des>2. <bes,, f,>} >> |
+-        \time 9/4 << {r4 <ges, b,>2 ~ <ges, b,>2._\fermata ~ <ges, b,>_\fermata} \\ {ees,,1. ees,,2.\rest} >> |
++        \time 9/4 << {r4 <ges, b,>2 ~ <ges, b,>2._\fermata ~ <ges, b,>_\fermata} \\ {ees,,1. r2.} >> |
+         \key ges \major \time 5/4 ges,4 des c bes, ~ <bes, f>\fermata^\markup{\italic m.d.} |
+         ees,4 bes, ees f\fermata ees\fermata |
+         \time 6/4 gis,4 dis eis fis2.\fermata |

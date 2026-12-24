@@ -1,0 +1,52 @@
+diff --git i/ftp/FaureG/O12/djinns/djinns.ly w/ftp/FaureG/O12/djinns/djinns.ly
+index f22ec58..64d16b1 100644
+--- i/ftp/FaureG/O12/djinns/djinns.ly
++++ w/ftp/FaureG/O12/djinns/djinns.ly
+@@ -1006,17 +1006,17 @@ pianoGauche = \relative do {
+   % B
+   <<
+     {
+-      <fa, fa'>1 \stemDown |
++      <fa, fa'>1 |
+       <fab fab'>2 <mib mib'>~ |
+       <mib mib'> <re re'> |
+-      <reb reb'> \stemUp <lab lab'> |
+-      <sol sol'> \acciaccatura lab8 \stemDown lab'2 |
+-      \stemUp <solb, solb'> \acciaccatura fa8 \stemDown fa'2 |
+-      \stemUp <sib, sib'> \acciaccatura reb8 \stemDown reb'2 |
++      <reb reb'> <lab lab'> |
++      <sol sol'> \acciaccatura lab8 lab'2 |
++      <solb, solb'> \acciaccatura fa8 fa'2 |
++      <sib, sib'> \acciaccatura reb8 reb'2 |
+     }
+     \\ {
+       s1 |
+-      \stemUp sib8^. sib16\rest sib^. sib8^. sib\rest s2 |
++      sib8^. sib16\rest sib^. sib8^. sib\rest s2 |
+       <solb' sib>8^. solb16\rest <solb sib>^. <solb sib>8^. sol\rest sol2\rest |
+       lab,8^. la16\rest lab^. lab8^. la\rest s2 |
+       s2 do8^. do16\rest do^. do8^. do\rest |
+@@ -1123,17 +1123,17 @@ pianoGauche = \relative do {
+   <lab do> <do, sol' sib> |
+   <<
+     {
+-      <fa, fa'>1 \stemDown |
++      <fa, fa'>1 |
+       <fab fab'>2 <mib mib'>~ |
+       <mib mib'> <re re'> |
+-      <reb reb'> \stemUp <lab lab'> |
+-      <sol sol'> \acciaccatura lab8 \stemDown lab'2 |
+-      \stemUp <solb, solb'> \acciaccatura fa8 \stemDown fa'2 |
+-      \stemUp <sib, sib'> \stemDown mib2 |
++      <reb reb'> <lab lab'> |
++      <sol sol'> \acciaccatura lab8 lab'2 |
++      <solb, solb'> \acciaccatura fa8 fa'2 |
++      <sib, sib'> mib2 |
+     }
+     \\ {
+       s1 |
+-      \stemUp sib'8^. sib16\rest sib^. sib8^. sib\rest s2 |
++      sib'8^. sib16\rest sib^. sib8^. sib\rest s2 |
+       <solb' sib>8^. solb16\rest <solb sib>^. <solb sib>8^. sol\rest sol2\rest |
+       lab,8^. la16\rest lab^. lab8^. la\rest s2 |
+       s2 do8^. do16\rest do^. do8^. do\rest |

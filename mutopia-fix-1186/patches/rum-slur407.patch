@@ -1,0 +1,13 @@
+diff --git i/ftp/AlbenizIMF/O71/Rumores_de_la-caleta/Rumores_de_la-caleta.ly w/ftp/AlbenizIMF/O71/Rumores_de_la-caleta/Rumores_de_la-caleta.ly
+index d8a5b53..6aa8c75 100644
+--- i/ftp/AlbenizIMF/O71/Rumores_de_la-caleta/Rumores_de_la-caleta.ly
++++ w/ftp/AlbenizIMF/O71/Rumores_de_la-caleta/Rumores_de_la-caleta.ly
+@@ -404,7 +404,7 @@ voiceb = \relative c {
+   %%30
+   a,8 \tuplet 3/2 {e'16( a cs} e8)-.
+   <<
+-    {r8 bf_( d)}
++    {r8 bf( d)}
+     \\ {a,8 <d f>4 }
+   >>
+   <<

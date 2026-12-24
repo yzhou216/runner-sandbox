@@ -1,0 +1,13 @@
+diff --git i/ftp/BeethovenLv/O81b/beethoven_sextet/beethoven_sextet-lys/beet_sexteth1_1.ly w/ftp/BeethovenLv/O81b/beethoven_sextet/beethoven_sextet-lys/beet_sexteth1_1.ly
+index 99329d7..44eaa90 100644
+--- i/ftp/BeethovenLv/O81b/beethoven_sextet/beethoven_sextet-lys/beet_sexteth1_1.ly
++++ w/ftp/BeethovenLv/O81b/beethoven_sextet/beethoven_sextet-lys/beet_sexteth1_1.ly
+@@ -116,7 +116,7 @@ firstHornI = \relative f
+   c8 d16 e fis g a b c8 a g fis
+   g4 r4 r2
+   R1*3
+-  r2 r4 c,8. _\markup{\italic dolce}(e16)
++  r2 r4 c,8. -\markup{\italic dolce}(e16)
+   g2 (fis8 g a g)
+   g1\sfzp
+   (g1)

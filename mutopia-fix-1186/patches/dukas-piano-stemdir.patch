@@ -1,0 +1,57 @@
+diff --git i/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/PianoNotes.ily w/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/PianoNotes.ily
+index 7923e29..d03dc34 100644
+--- i/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/PianoNotes.ily
++++ w/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/PianoNotes.ily
+@@ -8,9 +8,8 @@ rightHand = \relative c''
+   r4. \acciaccatura d8 <a' f c>4.~\shortfermata |
+   \revert Script.avoid-slur
+   <a f c>2. |
+-  \stemUp
+   r8 <c f,>-.( <c f,>-. <d f,>-. <c f,>-. <a f>-. |
+-  <bes f>-. <a f>-. <f c>-. \stemNeutral <g c,>-. <f c>-. <c bes>-. |
++  <bes f>-. <a f>-. <f c>-. <g c,>-. <f c>-. <c bes>-. |
+   <c a>-.) <c f,>-.( <c f,>-. <d f,>-. <c f,>-. <a f>-. |
+   <bes f>-. <a f>-. <f c>-. <g c,>-. <f c>-. <c bes>-.) |
+   <ees a,>2.~ |
+@@ -75,11 +74,11 @@ rightHand = \relative c''
+   << {aes4 aes8}\\{<f ces>4.} >> <ces' ces,>8 <des des,> <ees ees,> |
+   <f bes, f>4 <ees ees,>8 <des des,>8) r <ces,, aes>^( |
+   \change Staff=LH \stemUp <c fis,>4. <bes e,>) \stemNeutral | \change Staff=RH
+-  r8 \stemUp <c'' f,>-.^( <c f,>-. <d f,>-. <c f,>-. <a f>-. |
++  r8 <c'' f,>-.^( <c f,>-. <d f,>-. <c f,>-. <a f>-. |
+   <bes f>-. <a f>-. <f c>-. <g c,>-. <f c>-. <c bes>-. |
+   %EDIT: Surely the phrase mark here should be same as beginning and bass
+   %below it.
+-  \stemNeutral <c a>-.) <c f,>-.( <c f,>-. <d f,>-. <c f,>-. <a f>-. |
++  <c a>-.) <c f,>-.( <c f,>-. <d f,>-. <c f,>-. <a f>-. |
+   <bes f>-. <a f>-. <f c>-. <g c,>-. <f c>-. <c bes>-.) |
+ 
+   %4/4
+@@ -407,11 +406,9 @@ leftHand = \relative c''
+       r4. <a f c>~ |
+       <a f c>2. |
+       \change Staff=RH
+-      \stemDown
+       s8 <a f>-._( <a e>-. <a f>-. <a d,>-. <a c,>-. |
+-      <f d>-. <f c>-. <f a,>-. \change Staff=LH \stemUp <c bes>-. <c a>-. <c g>-. |
++      <f d>-. <f c>-. <f a,>-. \change Staff=LH <c bes>-. <c a>-. <c g>-. |
+       <c f,>-.) <a e>-.( <a d,>-. <a c,>-. <a d,>-. <a c,>-. |
+-      \stemNeutral
+       <f d>-. <f c>-. <f a,>-. <f bes,>-. <f a,>-. <f g,>-.) |
+     }
+     \\
+@@ -484,11 +481,11 @@ leftHand = \relative c''
+   <<
+     {
+       \change Staff=RH
+-      s8 \stemDown <a'' f>-._( <a e>-. <a f>-. <a d,>-. <a c,>-. |
++      s8 <a'' f>-._( <a e>-. <a f>-. <a d,>-. <a c,>-. |
+       <f d>-. <f c>-. <f a,>-. <c bes>-. <c a>-. <c g>-. |
+       \change Staff=LH
+-      \stemUp <c f,>-.) <a e>-.( <a d,>-. <a c,>-. <a d,>-. <a c,>-. |
+-      <f d>-. <f c>-. <f a,>-. <f bes,>-. <f a,>-. <f g,>-.) | \stemNeutral
++      <c f,>-.) <a e>-.( <a d,>-. <a c,>-. <a d,>-. <a c,>-. |
++      <f d>-. <f c>-. <f a,>-. <f bes,>-. <f a,>-. <f g,>-.) |
+     }
+     \\
+     {

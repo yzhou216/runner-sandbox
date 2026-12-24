@@ -1,0 +1,13 @@
+diff --git i/ftp/BeethovenLv/O81b/beethoven_sextet/beethoven_sextet-lys/beet_sextetv1_3.ly w/ftp/BeethovenLv/O81b/beethoven_sextet/beethoven_sextet-lys/beet_sextetv1_3.ly
+index ba71631..e311404 100644
+--- i/ftp/BeethovenLv/O81b/beethoven_sextet/beethoven_sextet-lys/beet_sextetv1_3.ly
++++ w/ftp/BeethovenLv/O81b/beethoven_sextet/beethoven_sextet-lys/beet_sextetv1_3.ly
+@@ -148,7 +148,7 @@ firstViolinIII = \relative c
+   r8 r4 r8
+   bes4 r8 r4 r8
+   bes4.\fermata r4 \fermata r8
+-  _\markup{\italic {a tempo}}
++  -\markup{\italic {a tempo}}
+   R2.*2
+   g'4.\p (aes
+   g f4) r8
