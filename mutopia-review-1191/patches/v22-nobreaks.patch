@@ -1,0 +1,309 @@
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/AAsonnetRoi.ily w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/AAsonnetRoi.ily
+index 619959c72..828877841 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/AAsonnetRoi.ily
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/AAsonnetRoi.ily
+@@ -74,7 +74,7 @@
+ }
+ 
+ %%%%%%
+-\pageBreak
++
+ \tocJournee "Première journée"
+ \markup \act \line { PREMIÈRE JOURNÉE }
+ \tocSpectacle "Course de bague"
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/ACcollation.ily w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/ACcollation.ily
+index 9b0ae4008..9a117ce12 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/ACcollation.ily
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/ACcollation.ily
+@@ -1,5 +1,5 @@
+ \tocSpectacle "Collation"
+-\pageBreak
++
+ \pieceTocTitle "Ouverture"
+ \includeScore "AAAouverture"
+ 
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BAEdialogue/lyciscas.ily w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BAEdialogue/lyciscas.ily
+index 9f5b7c2d9..908afa82e 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BAEdialogue/lyciscas.ily
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BAEdialogue/lyciscas.ily
+@@ -19,14 +19,14 @@ s2.-\markup \column {
+ s2.*3 s4
+ \once \override Voice.TextScript.extra-spacing-height = #'(0 . 0)
+ s2-\markup { Hé ! }
+-\noBreak
++
+ s2.-\markup { je vous prie ?  }
+ s4
+ \override Voice.TextScript.extra-spacing-height = #'(0 . 0)
+ s2-\markup { Un moment. }
+ s2. s4
+ s2-\markup { De grâce. }
+-\noBreak
++
+ s2. s4
+ s2-\markup { Eh. }
+ s2. s4
+@@ -61,7 +61,7 @@ s1-\markup \override #'(line-width . 50) \wordwrap {
+   un peu quel diable d'enthousiasme il leur prend, de me venir chanter
+   aux oreilles comme cela. Je...
+ }
+-\noBreak s1 \noBreak s1
++ s1  s1
+ s2.*3
+ s2.*2-\markup { Encore ? }
+ s2.*2
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BAintermedeI.ily w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BAintermedeI.ily
+index 16208174e..5651ea2ad 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BAintermedeI.ily
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BAintermedeI.ily
+@@ -52,7 +52,7 @@
+   }
+ }
+ \markup \act "LA PRINCESSE D'ÉLIDE"
+-\noPageBreak
++
+ \pieceTocTitle "Ouverture"
+ \includeScore "BAAouverture"
+ 
+@@ -61,7 +61,7 @@
+   \act "PREMIER INTERMÈDE"
+   \scene "SCÈNE PREMIÈRE"
+ }
+-\noPageBreak
++
+ \pieceTocTitle "Ritournelle pour le récit de l'Aurore"
+ \includeScore "BABritournelle"
+ \pieceTocTitle "Récit de l'Aurore"
+@@ -72,7 +72,7 @@
+   \scene-description \wordwrap-center { Valets de chiens et musiciens }
+ }
+ \tocPiece "Valets de chiens et musiciens"
+-\noPageBreak
++
+ \markuplist \paragraph \italic {
+   Pendant que l'Aurore chantait ce récit, quatre valets de chiens
+   étaient couchés sur l'herbe, dont l'un (sous la figure de Lyciscas,
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BBacteI.ily w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BBacteI.ily
+index ed7103a34..0e46a4464 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BBacteI.ily
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BBacteI.ily
+@@ -1,4 +1,4 @@
+-\pageBreak
++
+ \markup \column {
+   \combine \null \vspace #10
+   \fill-line { \scene \line { NOMS DES ACTEURS DE LE COMÉDIE } }
+@@ -22,7 +22,7 @@
+     }
+   }
+ }
+-\pageBreak
++
+ \tocPartie "Acte Premier"
+ \tocPiece "Scène Première"
+ \markuplist {
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BCintermedeII.ily w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BCintermedeII.ily
+index 8ea2550a5..f43071323 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BCintermedeII.ily
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BCintermedeII.ily
+@@ -1,4 +1,4 @@
+-\pageBreak
++
+ \tocPartie "Deuxième intermède"
+ \markuplist {
+   \act "DEUXIÈME INTERMÈDE"
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BDacteII.ily w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BDacteII.ily
+index e6980eb14..874455eb7 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BDacteII.ily
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BDacteII.ily
+@@ -1,4 +1,4 @@
+-\pageBreak
++
+ \tocPartie "Acte Deuxième"
+ \tocPiece "Scène Première"
+ \markuplist {
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BEBsatyre/score.ily w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BEBsatyre/score.ily
+index cc3717c58..70f24d323 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BEBsatyre/score.ily
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BEBsatyre/score.ily
+@@ -3,8 +3,8 @@
+     \new StaffGroupNoBracket <<
+       \newHaraKiriStaff <<
+         {
+-          s1_"Violons" s1*17 \break
+-          s1*11 \break
++          s1_"Violons" s1*17 
++          s1*11 
+         }
+         \global \clef "dessus" \includeNotes "dessus1"
+       >>
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BEintermedeIII.ily w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BEintermedeIII.ily
+index 2e0b737bd..eebf3e95e 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BEintermedeIII.ily
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BEintermedeIII.ily
+@@ -1,4 +1,4 @@
+-\pageBreak
++
+ \tocPartie "Troisième intermède"
+ \markuplist {
+   \act "TROISIÈME INTERMÈDE"
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BFacteIII.ily w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BFacteIII.ily
+index e3348fa89..6ee59991b 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BFacteIII.ily
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BFacteIII.ily
+@@ -1,4 +1,4 @@
+-\pageBreak
++
+ \tocPartie "Acte Troisième"
+ \tocPiece "Scène Première"
+ \markuplist {
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BGintermedeIV.ily w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BGintermedeIV.ily
+index b994868cf..9230dd955 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BGintermedeIV.ily
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BGintermedeIV.ily
+@@ -1,4 +1,4 @@
+-\pageBreak
++
+ \tocPartie "Quatrième intermède"
+ \markuplist {
+   \act "QUATRIÈME INTERMÈDE"
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BHacteIV.ily w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BHacteIV.ily
+index 89e8c56f9..cb73ae98f 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BHacteIV.ily
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BHacteIV.ily
+@@ -1,4 +1,4 @@
+-\pageBreak
++
+ \tocPartie "Acte Quatrième"
+ \tocPiece "Scène Première"
+ \markuplist {
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BIintermedeV.ily w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BIintermedeV.ily
+index 362d90a09..b03f55a33 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BIintermedeV.ily
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BIintermedeV.ily
+@@ -1,4 +1,4 @@
+-\pageBreak
++
+ \tocPartie "Cinquième intermède"
+ \markuplist {
+   \act "CINQUIÈME INTERMÈDE"
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BJacteV.ily w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BJacteV.ily
+index c3e692a73..739e70958 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BJacteV.ily
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BJacteV.ily
+@@ -1,4 +1,4 @@
+-\pageBreak
++
+ \tocPartie "Acte Cinquième"
+ \tocPiece "Scène Première"
+ \markuplist {
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BKintermedeVI.ily w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BKintermedeVI.ily
+index 159da2761..59b12cea7 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BKintermedeVI.ily
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BKintermedeVI.ily
+@@ -1,4 +1,4 @@
+-\pageBreak
++
+ \tocPartie "Sixième intermède"
+ \markuplist {
+   \act "SIXIÈME INTERMÈDE"
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/CAballet.ily w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/CAballet.ily
+index bd6f9b680..281907892 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/CAballet.ily
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/CAballet.ily
+@@ -231,7 +231,7 @@
+   }
+ }
+ 
+-\pageBreak
++
+ \tocSpectacle "Ballet du Palais d'Alcine"
+ \tocPiece "Première entrée : quatre géants et quatre nains"
+ \markup \column {
+@@ -245,7 +245,7 @@
+     }
+   }
+ }
+-\noPageBreak
++
+ \includeScore "CAAentreeI"
+ 
+ \tocPiece "Deuxième entrée : huit maures"
+@@ -262,7 +262,7 @@
+     }
+   }
+ }
+-\noPageBreak
++
+ \includeScore "CABentreeII"
+ 
+ \tocPiece "Troisième entrée : six chevaliers et six monstres"
+@@ -285,7 +285,7 @@
+     monstres qui les attaquent.
+   }
+ }
+-\noPageBreak
++
+ \includeScore "CACentreeIII"
+ 
+ \tocPiece "Quatrième entrée : deux démons agiles"
+@@ -301,7 +301,7 @@
+     qui font des sauts avec une force, et une agilité merveilleuse.
+   }
+ }
+-\noPageBreak
++
+ \includeScore "CADentreeIV"
+ 
+ \tocPiece "Cinquième entrée : démons sauteurs"
+@@ -318,7 +318,7 @@
+     qu’ils n’oublieront rien pour son repos.
+   }
+ }
+-\noPageBreak
++
+ \includeScore "CAEentreeV"
+ 
+ \tocPiece "Sixième entrée : Alcine, Mélisse, Roger et les chevaliers"
+@@ -342,7 +342,7 @@
+     Enchantée.
+   }
+ }
+-\noPageBreak
++
+ \includeScore "CAFentreeVI"
+ \includeScore "CAGentreeVI"
+ \actEnd \markup { FIN DU BALLET. }
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/CBfin.ily w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/CBfin.ily
+index 23d9600f4..09a445cad 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/CBfin.ily
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/CBfin.ily
+@@ -1,4 +1,4 @@
+-\pageBreak
++
+ \markuplist {
+   \paragraph {
+     Il semblait que le Ciel, la Terre et l’Eau fussent tous en feu, et
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/main.ly w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/main.ly
+index 083256630..019fc616b 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/main.ly
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/main.ly
+@@ -61,15 +61,15 @@
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ %%% Title page
+ \markup \null
+-\pageBreak
++
+ 
+ %%% notes
+ \markup \null
+-\pageBreak
++
+ 
+ %%% Table of contents
+ \markuplist \table-of-contents
+-\pageBreak
++
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ 
+ %%% Première journée

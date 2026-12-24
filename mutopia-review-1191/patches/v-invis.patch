@@ -1,0 +1,48 @@
+diff --git i/ftp/LullyJB/LWV05/lwv05/lwv05-lys/common/functions.ily w/ftp/LullyJB/LWV05/lwv05/lwv05-lys/common/functions.ily
+index d317f101e..5babb6092 100644
+--- i/ftp/LullyJB/LWV05/lwv05/lwv05-lys/common/functions.ily
++++ w/ftp/LullyJB/LWV05/lwv05/lwv05-lys/common/functions.ily
+@@ -289,9 +289,6 @@ newStaffWithLyrics =
+                                                          (make-ver-markup m))
+                                                        markups))))
+ 
+-#(define-markup-command (invisible layout props arg) (markup?)
+-   (interpret-markup layout props (make-with-color-markup white arg)))
+-
+ #(define-markup-command (verInv layout props arg1 arg2) (markup? markup?)
+    (interpret-markup layout props
+                      (markup #:ver #:line (#:invisible arg1 arg2))))
+@@ -302,6 +299,9 @@ newStaffWithLyrics =
+                                           #:fontsize 2 #:italic markp
+                                           #:null))))
+ 
++#(define-markup-command (invisible layout props arg) (markup?)
++   (interpret-markup layout props (make-with-color-markup white arg)))
++
+ #(define-markup-command (texte layout props arg) (markup?)
+    (interpret-markup layout props arg))
+ 
+diff --git i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/common/functions.ily w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/common/functions.ily
+index d317f101e..5babb6092 100644
+--- i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/common/functions.ily
++++ w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/common/functions.ily
+@@ -289,9 +289,6 @@ newStaffWithLyrics =
+                                                          (make-ver-markup m))
+                                                        markups))))
+ 
+-#(define-markup-command (invisible layout props arg) (markup?)
+-   (interpret-markup layout props (make-with-color-markup white arg)))
+-
+ #(define-markup-command (verInv layout props arg1 arg2) (markup? markup?)
+    (interpret-markup layout props
+                      (markup #:ver #:line (#:invisible arg1 arg2))))
+@@ -302,6 +299,9 @@ newStaffWithLyrics =
+                                           #:fontsize 2 #:italic markp
+                                           #:null))))
+ 
++#(define-markup-command (invisible layout props arg) (markup?)
++   (interpret-markup layout props (make-with-color-markup white arg)))
++
+ #(define-markup-command (texte layout props arg) (markup?)
+    (interpret-markup layout props arg))
+ 

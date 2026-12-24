@@ -1,0 +1,42 @@
+diff --git i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/common/titling.ily w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/common/titling.ily
+index c7b8e2092..41ce94af4 100644
+--- i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/common/titling.ily
++++ w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/common/titling.ily
+@@ -3,37 +3,27 @@ balletBookTitleMarkup = \markup \column {
+   %% Compositeur, libretiste
+   \fill-line {
+     \when-property #'header:composer \column {
+-      \combine \null \vspace #6
+       \fill-line { \fontsize #10 \italic \fromproperty #'header:composer }
+-      \combine \null \vspace #1
+       \when-property #'header:poet \fill-line {
+         \fontsize #10 \italic \fromproperty #'header:poet
+       }
+-      \combine \null \vspace #5
+     }
+   }
+   %% Titre
+   \fill-line {
+     \when-property #'header:title \column {
+-      \combine \null \vspace #3
+       \fill-line { \fontsize #12 \fromproperty #'header:title }
+       \when-property #'header:subtitle \column {
+-        \combine \null \vspace #4
+         \fill-line { \fontsize #8 \fromproperty #'header:subtitle }
+       }
+-      \combine \null \vspace #10
+       \fill-line { " " \postscript "-20 0 moveto 40 0 rlineto stroke" " " }
+-      \combine \null \vspace #3
+     }
+   }
+   %% Opus, date
+   \fill-line {
+     \when-property #'header:opus \column {
+-      \combine \null \vspace #1
+       \fill-line { \fontsize #5 \fromproperty #'header:opus }
+-      \combine \null \vspace #1
+       \fill-line { \fontsize #5 \fromproperty #'header:date }
+-      \combine \null \vspace #1
+     }
+   }
+ }

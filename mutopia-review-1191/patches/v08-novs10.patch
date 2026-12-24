@@ -1,0 +1,12 @@
+diff --git i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/lwv08.ly w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/lwv08.ly
+index 91d40882f..09383f0d2 100644
+--- i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/lwv08.ly
++++ w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/lwv08.ly
+@@ -35,7 +35,6 @@
+ 
+ \markup \column {
+   \null
+-  \combine \null \vspace #10
+   \fill-line { \null \fontsize #4 ARGUMENT. \null }
+   \combine \null \vspace #2
+   \justify {
