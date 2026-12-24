@@ -1,0 +1,49 @@
+diff --git a/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/great-gate-allegro.ily b/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/great-gate-allegro.ily
+index a634c0abae..2c3822d42e 100644
+--- a/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/great-gate-allegro.ily
++++ b/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/great-gate-allegro.ily
+@@ -85,7 +85,7 @@ allegroUpper = \relative c' {
+       | <f bf d f>2 <bf, bf'>
+     }
+     \\
+-    { \shiftOff \acciaccatura { ef,8 } ef1 ~ | ef1 }
++    { \shiftOff \acciaccatura { \stemUp ef,8 } ef1 ~ | ef1 }
+   >>
+   |
+   <<
+@@ -97,7 +97,7 @@ allegroUpper = \relative c' {
+       >>
+     }
+     \\
+-    { \shiftOff \acciaccatura { ef,,8 } ef1 ~ | ef1 }
++    { \shiftOff \acciaccatura { \stemUp ef,,8 } ef1 ~ | ef1 }
+   >>
+   <<
+     {
+@@ -108,7 +108,7 @@ allegroUpper = \relative c' {
+       >>
+     }
+     \\
+-    { \shiftOff \acciaccatura { ef,,8 } ef1 ~ | ef1 }
++    { \shiftOff \acciaccatura { \stemUp ef,,8 } ef1 ~ | ef1 }
+   >>
+   \break
+   | <cf' ef>1 ( \p ^\senza
+@@ -296,7 +296,7 @@ allegroLower = \relative c {
+   <<
+     { s2 ef }
+     \\
+-    { \acciaccatura { af,,8 } <c' c'>4 q <bf bf'> ( <af af'> ) }
++    { \acciaccatura { \stemUp af,,8 } \stemDown <c' c'>4 q <bf bf'> ( <af af'> ) }
+   >>
+   |
+   <<
+@@ -314,7 +314,7 @@ allegroLower = \relative c {
+   <<
+     { \ignoreClash <ef' g bf ef>2 <c ef g c> | <d f bf d>2 <bf bf'>  }
+     \\
+-    { \shiftOff \acciaccatura { ef,8 } ef1 ~ | ef1 }
++    { \shiftOff \acciaccatura { \stemUp ef,8 } ef1 ~ | ef1 }
+   >>
+   |
+   <<

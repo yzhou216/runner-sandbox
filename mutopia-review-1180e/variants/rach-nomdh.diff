@@ -1,0 +1,13 @@
+diff --git i/ftp/RachmaninoffS/O23/rach-prelude23-05/rach-prelude23-05.ly w/ftp/RachmaninoffS/O23/rach-prelude23-05/rach-prelude23-05.ly
+index b944fd2a34..b95e17af59 100644
+--- i/ftp/RachmaninoffS/O23/rach-prelude23-05/rach-prelude23-05.ly
++++ w/ftp/RachmaninoffS/O23/rach-prelude23-05/rach-prelude23-05.ly
+@@ -808,7 +808,7 @@ dynamics = {
+       \omit TupletNumber
+       \omit TupletBracket
+       \override DynamicTextSpanner.style = #'none
+-      \mergeDifferentlyHeadedOn \mergeDifferentlyDottedOn
++      
+       \override StaffGrouper.staff-staff-spacing.basic-distance = 11
+       \override DynamicLineSpanner.staff-padding = #3.5
+ 

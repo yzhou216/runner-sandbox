@@ -1,0 +1,27 @@
+diff --git i/ftp/RachmaninoffS/O23/rach-prelude23-05/rach-prelude23-05.ly w/ftp/RachmaninoffS/O23/rach-prelude23-05/rach-prelude23-05.ly
+index b944fd2a34..70347c4ee7 100644
+--- i/ftp/RachmaninoffS/O23/rach-prelude23-05/rach-prelude23-05.ly
++++ w/ftp/RachmaninoffS/O23/rach-prelude23-05/rach-prelude23-05.ly
+@@ -452,17 +452,17 @@ LHone = \relative c, {
+   c ~ |
+   <fis, c' d>2--) s | s2. r8 a16( c |
+   <b d>2--) s | s1 \mg |
+-  s2. \merge a8-- \merge b-- | \md \voiceFour \shape #'((0.2 . 0.3)(0 . -0.4)(0 . -0.4)(0 . 0)) Tie <c fis,>2--  ~ c8 \mg \merge d-- \merge e-- \merge fis-- | \mg
++  s2. a8-- b-- | \md \voiceFour \shape #'((0.2 . 0.3)(0 . -0.4)(0 . -0.4)(0 . 0)) Tie <c fis,>2--  ~ c8 \mg d-- e-- fis-- | \mg
+   \once \offset X-offset -5 TextScript
+-  g4---\markup \italic "m.d." \merge fis8-- \md g-- s4 \mg \merge a,8-- \merge b-- |
++  g4---\markup \italic "m.d." fis8-- \md g-- s4 \mg a,8-- b-- |
+   \md \shape #'((0.2 . 0.3)(0 . -0.4)(0 . -0.4)(0 . 0)) Tie
+-  <c fis,>2 ~ c8 \mg \merge d-- \merge es-- \merge f-- |
++  <c fis,>2 ~ c8 \mg d-- es-- f-- |
+ 
+   % page 4
+   \once \offset X-offset -5 TextScript
+-  g4---\markup \italic "m.d." \merge fis8-- \md g-- a4.-- a16( c |
++  g4---\markup \italic "m.d." fis8-- \md g-- a4.-- a16( c |
+   <d, b' d>2--) r8 d'-- es-- f-- |
+-  g4 \mg \merge g, ~ g8 \merge a-- \merge b-- \merge c-- \md |
++  g4 \mg g, ~ g8 a-- b-- c-- \md |
+   d2 s \mg
+   \oneVoice
+   s4 \tuplet 3/2 {
