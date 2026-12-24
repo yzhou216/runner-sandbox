@@ -97,6 +97,26 @@ jobs:
           name: pdf-${{ matrix.name }}
           path: mutopia/pdfs.tar
           retention-days: 14
+  optest:
+    needs: setup
+    if: contains(needs.setup.outputs.tasks, 'optest')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.HEAD_SHA }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Show option values
+        working-directory: mutopia
+        run: bash ../sandbox/mutopia-review-1188/optest.sh
   convert:
     needs: setup
     if: contains(needs.setup.outputs.tasks, 'convert')
