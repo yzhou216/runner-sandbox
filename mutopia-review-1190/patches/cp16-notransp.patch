@@ -1,0 +1,10 @@
+--- a/ftp/BachJS/BWV1080/contrapunctusXVI/contrapunctusXVI-lys/contrapunctusXVI.ly
++++ b/ftp/BachJS/BWV1080/contrapunctusXVI/contrapunctusXVI-lys/contrapunctusXVI.ly
+@@ -8,7 +8,6 @@
+ 
+   \time 2/2 \key d \minor
+   \tupletSpan 4
+-  \override TupletBracket.transparent = ##t
+   %\set Staff.midiInstrument = "harpsichord"
+ }
+ 

@@ -16,8 +16,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.sha }}
+  cancel-in-progress: false
 env:
   PROJECT: MutopiaProject/MutopiaProject
   HEAD_SHA: f88e9d534edf87731c66c8d697dfc4d15ae79a77

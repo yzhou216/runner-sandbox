@@ -1,0 +1,10 @@
+--- a/ftp/BachJS/BWV1080/rectus/rectus.ly
++++ b/ftp/BachJS/BWV1080/rectus/rectus.ly
+@@ -27,7 +27,6 @@
+ global = {
+   \time 2/2 \key d \minor
+   %	\tupletSpan 4
+-  \override TupletBracket.transparent = ##t
+   %	\set Staff.midiInstrument = "harpsichord"
+ }
+ 

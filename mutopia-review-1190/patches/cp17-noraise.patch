@@ -1,0 +1,20 @@
+--- a/ftp/BachJS/BWV1080/contrapunctusXVII/contrapunctusXVII-lys/contrapunctusXVII.ly
++++ b/ftp/BachJS/BWV1080/contrapunctusXVII/contrapunctusXVII-lys/contrapunctusXVII.ly
+@@ -220,7 +220,7 @@
+ 
+     \global
+ 
+-    \set Staff.instrumentName =\markup{\hspace #0 \raise #10.0 \large Rectus}
++    \set Staff.instrumentName =\markup{\large Rectus}
+ 
+     \partial 4 a4
+ 
+@@ -630,7 +630,7 @@
+ 
+     \global
+ 
+-    \set Staff.instrumentName =\markup{\hspace #0 \raise #10.0 \large Inversus}
++    \set Staff.instrumentName =\markup{\large Inversus}
+ 
+     \partial 4 r4
+ 
