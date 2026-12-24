@@ -81,7 +81,7 @@ jobs:
         run: |
           echo "NAME=${PIECE##*/}" >>"$GITHUB_ENV"
           git fetch --quiet "../$SESSION/branch.bundle" 'refs/heads/*:refs/heads/*'
-          git log --oneline -1 fix
+          git log --oneline -1 fix1190b
           jq --arg p "$PIECE" '[.[] | select(.piece == $p)]' "../$SESSION/states.json" >../states.piece.json
           jq --raw-output '.[] | [.state, .kind, .sha[0:9], .parent, .patch] | join(" ")' ../states.piece.json
       - name: Engrave every state
