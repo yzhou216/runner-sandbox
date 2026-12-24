@@ -108,3 +108,19 @@
                (map (lambda (entry)
                       (cons (car entry) (acons 'color collide:color (cdr entry))))
                     (module-ref lily 'all-grob-descriptions))))
+
+;; \whiteout takes the color of its background from the property chain,
+;; which a grob's markup fills with the grob's own properties, so it gets
+;; the raw callback above.  Paint the background white, as a plain run
+;; does when the piece sets no color.
+(eval '(define-markup-command (whiteout layout props arg)
+         (markup?)
+         #:category other
+         #:properties ((style 'box)
+                       (thickness '()))
+         (stencil-whiteout (interpret-markup layout props arg)
+                           style
+                           thickness
+                           (ly:output-def-lookup layout 'line-thickness)
+                           "white"))
+      (resolve-module '(lily)))
