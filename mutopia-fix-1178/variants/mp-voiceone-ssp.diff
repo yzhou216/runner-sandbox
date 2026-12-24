@@ -1,0 +1,28 @@
+--- a/ftp/JoplinS/maple/maple.ly
++++ b/ftp/JoplinS/maple/maple.ly
+@@ -25,7 +25,6 @@
+   bottom-margin = 10
+   min-systems-per-page = #4
+   max-systems-per-page = #5
+-  system-system-spacing #'padding = #8
+ }
+ 
+ top =  \relative c' {
+@@ -44,7 +43,7 @@
+     r16 as, ces <fes fes,> r16 <es es,> r16 <es es,> |
+     r16 as, ces <fes fes,> r16 <es es,> r8 |
+     \change Staff = "down"
+-    \stemUp r16^\p as,,,-( ces as'-) r as-( ces as'-) \stemNeutral |
++    \voiceOne r16^\p as,,,-( ces as'-) r as-( ces as'-) \oneVoice |
+     \change Staff = "up"
+     r16 as-( ces as'-) r as-( ces as'-) |
+     <as as,>8-\mf \< <as as,> <as as,> <as as,>16 <as as,> ~ |
+@@ -89,7 +88,7 @@
+   r16 as, ces <fes fes,> r16 <es es,> r16 <es es,> |
+   r16 as, ces <fes fes,> r16 <es es,> r8 |
+   \change Staff = "down"
+-  \stemUp r16^\p as,,,-( ces as'-) r as-( ces as'-) \stemNeutral |
++  \voiceOne r16^\p as,,,-( ces as'-) r as-( ces as'-) \oneVoice |
+   \change Staff = "up"
+   r16 as-( ces as'-) r as-( ces as'-) |
+   <as as,>8-\mf \< <as as,> <as as,> <as as,>16 <as as,> ~ |

@@ -1,0 +1,41 @@
+--- a/ftp/DiabelliA/O149/diabeli.op149.1/diabeli.op149.1.ly
++++ b/ftp/DiabelliA/O149/diabeli.op149.1/diabeli.op149.1.ly
+@@ -30,13 +30,7 @@
+      (padding . 1)
+      (stretchability . 30))
+ 
+-  system-system-spacing =
+-  #'((basic-distance . 22)
+-     (minimum-distance . 16)
+-     (padding . 1)
+-     (stretchability . 60))
+-
+-  top-margin = #16
++
+ }
+ \layout {
+   \context {
+@@ -99,7 +93,6 @@
+   \clef bass
+   \relative c' {
+     \accidentalStyle "modern"
+-    \set fingeringOrientations = #'(left)
+     \repeat volta 2 {
+       <g e'-4 g>2   <g b-2 g'>
+       <g c-2 g'>    <g e'-4 g>
+@@ -144,7 +137,6 @@
+   \time 4/4
+   \clef bass
+   \relative c, {
+-    \set fingeringOrientations = #'(down)
+     \repeat volta 2 {
+       c4-.-3 e-.-2  g-.-1 g,-.
+       c-.-3  e-.-2  g-.-1 c-.-2
+@@ -178,7 +170,6 @@
+     \alternative {
+       { c-.-3 g'-.-1 e-.-2 c-.-3 }
+       {
+-        \set fingeringOrientations = #'(left)
+         <c-5 c'-1>1
+       }
+     }

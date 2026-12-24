@@ -1,0 +1,36 @@
+--- a/ftp/JoplinS/maple/maple.ly
++++ b/ftp/JoplinS/maple/maple.ly
+@@ -44,7 +44,7 @@
+     r16 as, ces <fes fes,> r16 <es es,> r16 <es es,> |
+     r16 as, ces <fes fes,> r16 <es es,> r8 |
+     \change Staff = "down"
+-    \stemUp r16^\p as,,,-( ces as'-) r as-( ces as'-) \stemNeutral |
++    \voiceOne r16^\p as,,,-( ces as'-) r as-( ces as'-) \oneVoice |
+     \change Staff = "up"
+     r16 as-( ces as'-) r as-( ces as'-) |
+     <as as,>8-\mf \< <as as,> <as as,> <as as,>16 <as as,> ~ |
+@@ -59,7 +59,6 @@
+     { <c es,>16 as <bes es,>8 <as es> r8 }
+   }
+ 
+-  \break
+ 
+   \repeat volta 2 {
+     r16_\markup {\dynamic f \italic "stacc."} g' <es' es,> g, bes <d d,>8 g,16 |
+@@ -89,7 +88,7 @@
+   r16 as, ces <fes fes,> r16 <es es,> r16 <es es,> |
+   r16 as, ces <fes fes,> r16 <es es,> r8 |
+   \change Staff = "down"
+-  \stemUp r16^\p as,,,-( ces as'-) r as-( ces as'-) \stemNeutral |
++  \voiceOne r16^\p as,,,-( ces as'-) r as-( ces as'-) \oneVoice |
+   \change Staff = "up"
+   r16 as-( ces as'-) r as-( ces as'-) |
+   <as as,>8-\mf \< <as as,> <as as,> <as as,>16 <as as,> ~ |
+@@ -123,7 +122,6 @@
+     { <des f,>16 des f as <des des,>8 r }
+   }
+ 
+-  \break
+ 
+   \key as \major
+   \repeat volta 2 {

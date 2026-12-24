@@ -1,0 +1,85 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Strict check of the fix of MutopiaProject/MutopiaProject#1178: the tree
+# of origin/strict-ci with the fixed branch merged into it, given as the
+# commit BASE of strict-ci and a binary patch to the merge, runs
+# make --keep-going check for the 46 pieces with LC_ALL=C.
+name: mutopia fix 1178 strict
+on:
+  push:
+    paths:
+      - mutopia-fix-1178/strict.json
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  SESSION: sandbox/mutopia-fix-1178
+defaults:
+  run:
+    shell: bash
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - id: plan
+        run: |
+          {
+            printf 'base=%s\n' "$(jq --raw-output .base "$SESSION/strict.json")"
+            printf 'patch=%s\n' "$(jq --raw-output .patch "$SESSION/strict.json")"
+            printf 'tree=%s\n' "$(jq --raw-output .tree "$SESSION/strict.json")"
+          } >>"$GITHUB_OUTPUT"
+          jq --raw-output '.pieces[]' "$SESSION/strict.json" >pieces.txt
+          wc -l pieces.txt
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ steps.plan.outputs.base }}
+          path: mutopia
+      - name: Apply the merge
+        working-directory: mutopia
+        env:
+          PATCH: ${{ steps.plan.outputs.patch }}
+          TREE: ${{ steps.plan.outputs.tree }}
+        run: |
+          git apply --binary --index "../$SESSION/$PATCH"
+          [[ $(git write-tree) == "$TREE" ]]
+          git diff --cached --stat | tail -n 1
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: make --keep-going check
+        working-directory: mutopia
+        run: |
+          pieces=$(paste --serial --delimiters=' ' ../pieces.txt)
+          set +e
+          LC_ALL=C nix develop --command make --keep-going --jobs="$(nproc)" PIECES_UNDER="$pieces" check >../check.txt 2>&1
+          echo "exit $?" >>../check.txt
+          set -e
+          tail -n 60 ../check.txt
+          mkdir -p ../out
+          cp ../check.txt ../out/
+          for f in build/failed.txt build/glyphs.txt; do
+            if [[ -f $f ]]; then cp "$f" ../out/; else echo "no $f" >>../out/missing.txt; fi
+          done
+          while IFS= read -r p; do
+            mkdir -p "../out/logs/$(dirname "$p")"
+            cp "build/logs/$p.log" "../out/logs/$p.log" 2>/dev/null || echo "no log for $p" >>../out/missing.txt
+          done <../pieces.txt
+          wc -c ../out/failed.txt ../out/glyphs.txt 2>/dev/null || true
+      - if: always()
+        run: tar --create --file=out.tar out
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: strict
+          path: out.tar
+          retention-days: 30

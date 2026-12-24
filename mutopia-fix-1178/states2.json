@@ -1,0 +1,857 @@
+[
+ {
+  "state": "v-fo-op149-3",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/fo-op149-3.diff",
+  "parent": "",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-fo-diabeli.op149.1",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/diabeli.op149.1",
+  "patch": "variants/fo-diabeli.op149.1.diff",
+  "parent": "",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-fo-op149-25",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-25",
+  "patch": "variants/fo-op149-25.diff",
+  "parent": "",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-sgd-msp",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-sgd-msp.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-sgd-tm",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-sgd-tm.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-sgd-ott",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-sgd-ott.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-ssp-msp",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-ssp-msp.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-ssp-tm",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-ssp-tm.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-ssp-sgp",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-ssp-sgp.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-ssp-ott",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-ssp-ott.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-msp-tm",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-msp-tm.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-msp-sgp",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-msp-sgp.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-msp-ott",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-msp-ott.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-tm-sgp",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-tm-sgp.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-tm-ott",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-tm-ott.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-sgp-ott",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-sgp-ott.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-sgd-ssp-tm",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-sgd-ssp-tm.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-sgd-ssp-ott",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-sgd-ssp-ott.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-sgd-msp-tm",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-sgd-msp-tm.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-sgd-msp-sgp",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-sgd-msp-sgp.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-sgd-msp-ott",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-sgd-msp-ott.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-sgd-tm-sgp",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-sgd-tm-sgp.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-sgd-tm-ott",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-sgd-tm-ott.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-sgd-sgp-ott",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-sgd-sgp-ott.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-ssp-msp-tm",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-ssp-msp-tm.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-ssp-msp-sgp",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-ssp-msp-sgp.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-ssp-msp-ott",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-ssp-msp-ott.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-ssp-tm-sgp",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-ssp-tm-sgp.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-ssp-tm-ott",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-ssp-tm-ott.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-ssp-sgp-ott",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-ssp-sgp-ott.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-msp-tm-sgp",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-msp-tm-sgp.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-msp-tm-ott",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-msp-tm-ott.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-msp-sgp-ott",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-msp-sgp-ott.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-tm-sgp-ott",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-tm-sgp-ott.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-sgd-ssp-msp-tm",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-sgd-ssp-msp-tm.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-sgd-ssp-msp-sgp",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-sgd-ssp-msp-sgp.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-sgd-ssp-msp-ott",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-sgd-ssp-msp-ott.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-sgd-ssp-tm-sgp",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-sgd-ssp-tm-sgp.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-sgd-ssp-tm-ott",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-sgd-ssp-tm-ott.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-sgd-ssp-sgp-ott",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-sgd-ssp-sgp-ott.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-sgd-msp-tm-sgp",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-sgd-msp-tm-sgp.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-sgd-msp-tm-ott",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-sgd-msp-tm-ott.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-sgd-msp-sgp-ott",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-sgd-msp-sgp-ott.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-sgd-tm-sgp-ott",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-sgd-tm-sgp-ott.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-ssp-msp-tm-sgp",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-ssp-msp-tm-sgp.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-ssp-msp-tm-ott",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-ssp-msp-tm-ott.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-ssp-msp-sgp-ott",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-ssp-msp-sgp-ott.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-ssp-tm-sgp-ott",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-ssp-tm-sgp-ott.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-msp-tm-sgp-ott",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-msp-tm-sgp-ott.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-sgd-ssp-msp-tm-sgp",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-sgd-ssp-msp-tm-sgp.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-sgd-ssp-msp-tm-ott",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-sgd-ssp-msp-tm-ott.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-sgd-ssp-msp-sgp-ott",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-sgd-ssp-msp-sgp-ott.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-sgd-ssp-tm-sgp-ott",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-sgd-ssp-tm-sgp-ott.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-sgd-msp-tm-sgp-ott",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-sgd-msp-tm-sgp-ott.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-ssp-msp-tm-sgp-ott",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-ssp-msp-tm-sgp-ott.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-3-sgd-ssp-msp-tm-sgp-ott",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-3",
+  "patch": "variants/sp2-op149-3-sgd-ssp-msp-tm-sgp-ott.diff",
+  "parent": "v-fo-op149-3",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-diabeli.op149.1-sgd-msp",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/diabeli.op149.1",
+  "patch": "variants/sp2-diabeli.op149.1-sgd-msp.diff",
+  "parent": "v-fo-diabeli.op149.1",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-diabeli.op149.1-sgd-tm",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/diabeli.op149.1",
+  "patch": "variants/sp2-diabeli.op149.1-sgd-tm.diff",
+  "parent": "v-fo-diabeli.op149.1",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-diabeli.op149.1-sgd-sgp",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/diabeli.op149.1",
+  "patch": "variants/sp2-diabeli.op149.1-sgd-sgp.diff",
+  "parent": "v-fo-diabeli.op149.1",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-diabeli.op149.1-sgd-ott",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/diabeli.op149.1",
+  "patch": "variants/sp2-diabeli.op149.1-sgd-ott.diff",
+  "parent": "v-fo-diabeli.op149.1",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-diabeli.op149.1-sgd-pb",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/diabeli.op149.1",
+  "patch": "variants/sp2-diabeli.op149.1-sgd-pb.diff",
+  "parent": "v-fo-diabeli.op149.1",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-diabeli.op149.1-ssp-msp",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/diabeli.op149.1",
+  "patch": "variants/sp2-diabeli.op149.1-ssp-msp.diff",
+  "parent": "v-fo-diabeli.op149.1",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-diabeli.op149.1-ssp-tm",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/diabeli.op149.1",
+  "patch": "variants/sp2-diabeli.op149.1-ssp-tm.diff",
+  "parent": "v-fo-diabeli.op149.1",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-diabeli.op149.1-ssp-sgp",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/diabeli.op149.1",
+  "patch": "variants/sp2-diabeli.op149.1-ssp-sgp.diff",
+  "parent": "v-fo-diabeli.op149.1",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-diabeli.op149.1-ssp-ott",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/diabeli.op149.1",
+  "patch": "variants/sp2-diabeli.op149.1-ssp-ott.diff",
+  "parent": "v-fo-diabeli.op149.1",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-diabeli.op149.1-ssp-pb",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/diabeli.op149.1",
+  "patch": "variants/sp2-diabeli.op149.1-ssp-pb.diff",
+  "parent": "v-fo-diabeli.op149.1",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-diabeli.op149.1-msp-tm",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/diabeli.op149.1",
+  "patch": "variants/sp2-diabeli.op149.1-msp-tm.diff",
+  "parent": "v-fo-diabeli.op149.1",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-diabeli.op149.1-msp-sgp",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/diabeli.op149.1",
+  "patch": "variants/sp2-diabeli.op149.1-msp-sgp.diff",
+  "parent": "v-fo-diabeli.op149.1",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-diabeli.op149.1-msp-ott",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/diabeli.op149.1",
+  "patch": "variants/sp2-diabeli.op149.1-msp-ott.diff",
+  "parent": "v-fo-diabeli.op149.1",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-diabeli.op149.1-msp-pb",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/diabeli.op149.1",
+  "patch": "variants/sp2-diabeli.op149.1-msp-pb.diff",
+  "parent": "v-fo-diabeli.op149.1",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-diabeli.op149.1-tm-sgp",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/diabeli.op149.1",
+  "patch": "variants/sp2-diabeli.op149.1-tm-sgp.diff",
+  "parent": "v-fo-diabeli.op149.1",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-diabeli.op149.1-tm-ott",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/diabeli.op149.1",
+  "patch": "variants/sp2-diabeli.op149.1-tm-ott.diff",
+  "parent": "v-fo-diabeli.op149.1",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-diabeli.op149.1-tm-pb",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/diabeli.op149.1",
+  "patch": "variants/sp2-diabeli.op149.1-tm-pb.diff",
+  "parent": "v-fo-diabeli.op149.1",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-diabeli.op149.1-sgp-ott",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/diabeli.op149.1",
+  "patch": "variants/sp2-diabeli.op149.1-sgp-ott.diff",
+  "parent": "v-fo-diabeli.op149.1",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-diabeli.op149.1-sgp-pb",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/diabeli.op149.1",
+  "patch": "variants/sp2-diabeli.op149.1-sgp-pb.diff",
+  "parent": "v-fo-diabeli.op149.1",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-diabeli.op149.1-ott-pb",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/diabeli.op149.1",
+  "patch": "variants/sp2-diabeli.op149.1-ott-pb.diff",
+  "parent": "v-fo-diabeli.op149.1",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-diabeli.op149.1-sgd-ssp-msp",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/diabeli.op149.1",
+  "patch": "variants/sp2-diabeli.op149.1-sgd-ssp-msp.diff",
+  "parent": "v-fo-diabeli.op149.1",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-diabeli.op149.1-sgd-ssp-tm",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/diabeli.op149.1",
+  "patch": "variants/sp2-diabeli.op149.1-sgd-ssp-tm.diff",
+  "parent": "v-fo-diabeli.op149.1",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-diabeli.op149.1-sgd-ssp-sgp",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/diabeli.op149.1",
+  "patch": "variants/sp2-diabeli.op149.1-sgd-ssp-sgp.diff",
+  "parent": "v-fo-diabeli.op149.1",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-diabeli.op149.1-sgd-ssp-ott",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/diabeli.op149.1",
+  "patch": "variants/sp2-diabeli.op149.1-sgd-ssp-ott.diff",
+  "parent": "v-fo-diabeli.op149.1",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-diabeli.op149.1-sgd-ssp-pb",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/diabeli.op149.1",
+  "patch": "variants/sp2-diabeli.op149.1-sgd-ssp-pb.diff",
+  "parent": "v-fo-diabeli.op149.1",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-diabeli.op149.1-sgd-ssp-msp-tm-sgp-ott-pb",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/diabeli.op149.1",
+  "patch": "variants/sp2-diabeli.op149.1-sgd-ssp-msp-tm-sgp-ott-pb.diff",
+  "parent": "v-fo-diabeli.op149.1",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-25-msp-sgp",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-25",
+  "patch": "variants/sp2-op149-25-msp-sgp.diff",
+  "parent": "v-fo-op149-25",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-25-msp-ott",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-25",
+  "patch": "variants/sp2-op149-25-msp-ott.diff",
+  "parent": "v-fo-op149-25",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-25-sgp-ott",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-25",
+  "patch": "variants/sp2-op149-25-sgp-ott.diff",
+  "parent": "v-fo-op149-25",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-sp2-op149-25-msp-sgp-ott",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "DiabelliA/O149/op149-25",
+  "patch": "variants/sp2-op149-25-msp-sgp-ott.diff",
+  "parent": "v-fo-op149-25",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-mp-voiceone",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "JoplinS/maple",
+  "patch": "variants/mp-voiceone.diff",
+  "parent": "",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-mp-voiceone-tm",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "JoplinS/maple",
+  "patch": "variants/mp-voiceone-tm.diff",
+  "parent": "v-mp-voiceone",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-mp-voiceone-bm",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "JoplinS/maple",
+  "patch": "variants/mp-voiceone-bm.diff",
+  "parent": "v-mp-voiceone",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-mp-voiceone-minsys",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "JoplinS/maple",
+  "patch": "variants/mp-voiceone-minsys.diff",
+  "parent": "v-mp-voiceone",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-mp-voiceone-maxsys",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "JoplinS/maple",
+  "patch": "variants/mp-voiceone-maxsys.diff",
+  "parent": "v-mp-voiceone",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-mp-voiceone-ssp",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "JoplinS/maple",
+  "patch": "variants/mp-voiceone-ssp.diff",
+  "parent": "v-mp-voiceone",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-mp-voiceone-tpad",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "JoplinS/maple",
+  "patch": "variants/mp-voiceone-tpad.diff",
+  "parent": "v-mp-voiceone",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-mp-voiceone-brk",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "JoplinS/maple",
+  "patch": "variants/mp-voiceone-brk.diff",
+  "parent": "v-mp-voiceone",
+  "head": false,
+  "pub": false
+ },
+ {
+  "state": "v-mp-voiceone-paper",
+  "sha": "da3996558abee617f55b168df75504ed74edcdce",
+  "piece": "JoplinS/maple",
+  "patch": "variants/mp-voiceone-paper.diff",
+  "parent": "v-mp-voiceone",
+  "head": false,
+  "pub": false
+ }
+]

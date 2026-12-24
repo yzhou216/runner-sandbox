@@ -1,0 +1,45 @@
+--- a/ftp/DiabelliA/O149/diabeli.op149.1/diabeli.op149.1.ly
++++ b/ftp/DiabelliA/O149/diabeli.op149.1/diabeli.op149.1.ly
+@@ -30,11 +30,6 @@
+      (padding . 1)
+      (stretchability . 30))
+ 
+-  system-system-spacing =
+-  #'((basic-distance . 22)
+-     (minimum-distance . 16)
+-     (padding . 1)
+-     (stretchability . 60))
+ 
+   top-margin = #16
+ }
+@@ -99,7 +94,6 @@
+   \clef bass
+   \relative c' {
+     \accidentalStyle "modern"
+-    \set fingeringOrientations = #'(left)
+     \repeat volta 2 {
+       <g e'-4 g>2   <g b-2 g'>
+       <g c-2 g'>    <g e'-4 g>
+@@ -137,14 +131,12 @@
+       { <g-1 c-3 e-5>1) } { <g-1 c-3 e-5>1 }
+     }
+   }
+-  \pageBreak
+ }
+ 
+ secondoDown =  {
+   \time 4/4
+   \clef bass
+   \relative c, {
+-    \set fingeringOrientations = #'(down)
+     \repeat volta 2 {
+       c4-.-3 e-.-2  g-.-1 g,-.
+       c-.-3  e-.-2  g-.-1 c-.-2
+@@ -178,7 +170,6 @@
+     \alternative {
+       { c-.-3 g'-.-1 e-.-2 c-.-3 }
+       {
+-        \set fingeringOrientations = #'(left)
+         <c-5 c'-1>1
+       }
+     }
