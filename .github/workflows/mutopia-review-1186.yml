@@ -1,0 +1,236 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Fresh review of MutopiaProject/MutopiaProject#1186
+# (treewide/convert-ly-gaps) at 853506d6c on treewide/entries at 3541cb1b8.
+# The engrave jobs engrave, with the build of each commit, LilyPond 2.26.0
+# of its flake, and point-and-click on, each piece at the base and at each
+# commit of the pull request that changes it, and the variants of
+# mutopia-review-1186/states.json, then measure the ink contacts from the
+# vector geometry of each PDF with the source of each object, the gaps
+# between staves and systems, the extent of each system, the pages, and the
+# MIDI notes (measure.py).  The reproduce job runs convert-ly 2.26.0 and
+# nix fmt on the parent of each update commit, and nix fmt at each commit
+# (fmtcheck.sh).  The compare job compares each state with its parent and
+# draws crops of the contacts (compare.py, crops.py).  With REUSE_RUN set,
+# the engrave jobs take the engraved files of that run instead of
+# engraving again, except for the states marked fresh.  With ONLY set, the
+# run takes only the states that it names.
+name: mutopia review 1186
+on:
+  push:
+    paths:
+      - mutopia-review-1186/run-main.txt
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  HEAD_SHA: 853506d6caad37943bf86af8f00e561738f91c65
+  BASE_SHA: 3541cb1b86ff9532e145c0e9e90565157ece4aa5
+  REUSE_RUN: ""
+  ONLY: ""
+  PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
+  SESSION: sandbox/mutopia-review-1186
+defaults:
+  run:
+    shell: bash
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: m
+        run: |
+          # shellcheck disable=SC2016
+          jq --compact-output --arg only "$ONLY" \
+            'if $only == "" then . else map(select(.state as $s | $only | split(" ") | index($s))) end' \
+            mutopia-review-1186/states.json >states.run.json
+          printf 'matrix=%s\n' "$(cat states.run.json)" >>"$GITHUB_OUTPUT"
+  engrave:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      STATE: ${{ matrix.state }}
+      SHA: ${{ matrix.sha }}
+      PIECE: ${{ matrix.piece }}
+      PATCH: ${{ matrix.patch }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        if: env.REUSE_RUN == '' || matrix.fresh
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.HEAD_SHA }}
+          fetch-depth: 120
+          path: mutopia
+      - name: Check out the state
+        if: env.REUSE_RUN == '' || matrix.fresh
+        working-directory: mutopia
+        run: |
+          git merge-base --is-ancestor "$SHA" "$HEAD_SHA"
+          git checkout --quiet "$SHA"
+          [[ $(git rev-parse HEAD) == "$SHA" ]]
+          if [[ -n $PATCH ]]; then
+            git apply --verbose "../$SESSION/$PATCH"
+          fi
+          sed --in-place 's/--define-default=no-point-and-click/--define-default=point-and-click/' build-aux/engrave-piece.sh
+          [[ $(grep --count -- '--define-default=point-and-click' build-aux/engrave-piece.sh) == 1 ]]
+          find ftp -xtype l -print -delete
+          git log -1 --format='%H %s'
+          git diff --stat
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Engrave the piece with the build of the state
+        if: env.REUSE_RUN == '' || matrix.fresh
+        working-directory: mutopia
+        run: |
+          # shellcheck disable=SC2016
+          nix develop --command bash -c '
+            bash "../$SESSION/wrap.sh" ../wrap
+            export PATH=$PWD/../wrap:$PATH
+            lilypond --version | head -n 1
+            make --keep-going --jobs="$(nproc)" PIECES_UNDER="$PIECE" pieces 2>&1 | tail -n 40 || true
+            make PIECES_UNDER="$PIECE" check-pieces >../check-pieces.txt 2>&1; echo "check-pieces $?" >>../check-pieces.txt
+            make PIECES_UNDER="$PIECE" check-glyphs >../check-glyphs.txt 2>&1; echo "check-glyphs $?" >>../check-glyphs.txt
+          ' || true
+          cat ../check-pieces.txt ../check-glyphs.txt || true
+          mkdir -p build/logs build/meta build/ly dist/ftp
+          cp ../check-pieces.txt ../check-glyphs.txt build/ || true
+          tar --create --file=../pdfs.tar build/check-pieces.txt build/check-glyphs.txt "build/logs/$PIECE.log" "build/meta/$PIECE.scm" "dist/ftp/$PIECE" "build/ly/$PIECE" ||
+            tar --create --file=../pdfs.tar build/logs build/meta
+      - uses: actions/download-artifact@v8
+        if: env.REUSE_RUN != '' && !matrix.fresh
+        with:
+          name: pdfs-${{ matrix.state }}
+          run-id: ${{ env.REUSE_RUN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: .
+      - name: Measure
+        run: |
+          mkdir -p work report
+          tar --extract --file=pdfs.tar --directory=work
+          meta=work/build/meta/$PIECE.scm
+          if [[ -f $meta ]]; then
+            sed --quiet 's/^ (status \. \([a-z]*\))$/\1/p' "$meta" >report/status.txt
+            cp "$meta" report/meta.scm
+          else
+            echo missing >report/status.txt
+          fi
+          cp "work/build/logs/$PIECE.log" report/piece.log || true
+          cp work/build/check-pieces.txt work/build/check-glyphs.txt report/ || true
+          cat report/status.txt
+          grep --extended-regexp --ignore-case 'warning|error|assertion|programming|compress|not smart' report/piece.log | head -n 60 || true
+          if [[ -d work/dist/ftp/$PIECE ]]; then
+            nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/measure.py" "work/dist/ftp/$PIECE" report
+            wc -l report/*.tsv
+          fi
+      - if: always()
+        run: tar --create --file=report.tar report
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: report-${{ matrix.state }}
+          path: report.tar
+          retention-days: 30
+      - if: always() && (env.REUSE_RUN == '' || matrix.fresh)
+        uses: actions/upload-artifact@v7
+        with:
+          name: pdfs-${{ matrix.state }}
+          path: pdfs.tar
+          retention-days: 14
+  reproduce:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.HEAD_SHA }}
+          fetch-depth: 120
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Reproduce the update commits
+        working-directory: mutopia
+        run: |
+          nix develop --command bash "../$SESSION/reproduce.sh" ../repro \
+            a8411cd7c4bc687f1805d48db592b6fff5786247:AlbenizIMF/O71/Rumores_de_la-caleta 410f8f1cdb365b7f983bcb5175b77ffc7a8da275:BeethovenLv/O81b/beethoven_sextet d20e4255d6d4fa8671bc4324992b646a49984a00:BrahmsJ/O104/nachtwache1 fcefb75f0d2c9655ea3061f7c1514fb24026c8d9:BrownCJ/lullaby 94a1bfbd351aac29563d0010c8eb3e49f186c673:BrownCJ/september cd6dce0bb1c0d3fb5b9810186b194382f091ce33:CarcassiM/O60/carcassi-op60-07 ff8832fa79a15361d0db92eb9aebb1c8ce02af78:CarcassiM/O60/carcassi-op60-08 541b7103633cb7a135d178384c6354201576407b:DukasP/DukasVillanelle db0bec8a7a77cddae5bfea168d41de7724604bdb:DuyseFv/vanduyse4 3123bb24c106144262b56153cb404e3f53ff443c:FaureG/O12/djinns 280ba1a90d0cf092fce95247d4534d984b948047:JoplinS/magnetic a4a40774cab09684b178dfd926756cd42be5c0e7:KoppraschG/O6/KoppraschEtudesOp6 0540cbc9f30aa4784a8ef4db55093cb4fba2e330:KumarR/jeanne 029950cea4ff39a72ffe49dc91de39b115dd1d76:MartiniGB/Gavotte b810c86aa597ce2508efeb914c75468c3dc10738:Mendelssohn-BartholdyF/O20/MendelssohnOctet 8615335445c939378cb8529855de7fb56f6dba06:Mendelssohn-BartholdyF/O36/paulus_9 a884eb298da3a84d29867453acb24808d9adcc66:Mendelssohn-BartholdyF/O70/elias_32 2c385ab7c6be9650a7d62ddb4de56960f34bd824:MozartWA/KV525/eine-kleine-nachtmusik-mvt1 d41de2fdc633351581cfc0a7a091bbfd471cab83:NielsenCA/FS132/NielsenCantoSerioso bfb6d0ccaf6cdf2a7d653e660194d4fa46bd5a3b:Saint-SaensC/O36/SaintSaensRomance bc779bb2d21ec5cedcba0b4aedfa0f4fbc797b5d:SchubertF/D733/SchubertF-D733-1-TroisMarches e3f65e7fcf1f1332716ee6d23f003fa78f16675e:SchubertF/D733/SchubertF-D733-2-TroisMarches c8db322511e697c243be2c973ede19997494dd37:SchubertF/D733/SchubertF-D733-3-TroisMarches 291123566d74e9d9cbf585acf313145341f05ace:SchubertF/D899/SchubertF-D899-2-Impromptu 861c64e6e3aa837e480f01914b1f942d4fdbf3f1:SchubertF/D899/SchubertF-D899-4-Impromptu 853506d6caad37943bf86af8f00e561738f91c65:SousaJP/JPSFotF 
+          head -n 400 ../repro/*.stat
+      - name: Run nix fmt at each commit
+        working-directory: mutopia
+        run: |
+          bash -x "../$SESSION/fmtcheck.sh" ../repro/fmt "$BASE_SHA" "$HEAD_SHA" 2>../repro/fmt.trace
+          cat ../repro/fmt/fmt.txt
+          wc -c ../repro/fmt/*.diff || true
+      - if: always()
+        run: tar --create --file=repro.tar repro
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: repro
+          path: repro.tar
+          retention-days: 30
+  compare:
+    needs: engrave
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: report-*
+          path: dl
+      - name: Unpack
+        run: |
+          mkdir -p reports
+          for d in dl/report-*; do
+            s=${d#dl/report-}
+            mkdir -p "reports/$s"
+            tar --extract --file="$d/report.tar" --directory="reports/$s" --strip-components=1
+          done
+      - name: Compare
+        run: |
+          # shellcheck disable=SC2016
+          jq --arg only "$ONLY" \
+            'if $only == "" then . else map(select(.state as $s | $only | split(" ") | index($s))) end' \
+            "$SESSION/states.json" >states.run.json
+          nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/compare.py" states.run.json reports out
+          cat out/summary.txt
+          mkdir -p out/reports
+          cp -r reports/. out/reports/
+          find out/reports -name 'meta.scm' -delete
+      - if: always()
+        run: tar --create --file=out.tar out
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: out
+          path: out.tar
+          retention-days: 30
