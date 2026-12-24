@@ -1,0 +1,47 @@
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L44-paradies.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L44-paradies.ily
+@@ -37,7 +37,7 @@
+ %----------------------------------------------------
+ 
+ LessonXLIVUpperOne= \relative c'' {
+-  \ignoreClashNote
++  
+   \disallowCrossStaffBarLines
+   b'8\rest-2 e,-3 a4-5                                                         | %1
+   s2                                                                           | %2
+@@ -113,7 +113,7 @@
+ 
+ LessonXLIVUpperTwo= \relative c'' {
+   %\noteheadBlue
+-  \ignoreClashNote
++  
+   <a_1>2 ~                                                                     | %1
+   a8 <a_1> <gis_2>4                                                            | %2
+   <fis_1>2 ~                                                                   | %3
+@@ -171,7 +171,7 @@
+ }
+ LessonXLIVBUpperThree = \relative c'' {
+   %\noteheadGreen
+-  \ignoreClashNote
++  
+   \shortenStemTwo
+   cis4. cis8^2                                                                 | %1
+   \lessScriptPriority
+@@ -273,7 +273,7 @@
+ 
+ LessonXLIVLowerOne= \relative c {
+   %\noteheadRed
+-  \ignoreClashNote
++  
+   s2                                                                           | %1
+   s                                                                            | %2
+   s                                                                            | %3
+@@ -353,7 +353,7 @@
+ 
+ LessonXLIVLowerTwo= \relative c {
+   %\noteheadMagenta
+-  \ignoreClashNote
++  
+   d4\rest <a'^5>                                                               | %1
+   <e'^3>4. <e^3>8                                                              | %2
+   d,4\rest <fis^5>4                                                            | %3

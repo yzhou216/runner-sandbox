@@ -1,0 +1,38 @@
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L47-couperin.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L47-couperin.ily
+@@ -25,7 +25,7 @@
+       {
+         \stemDown f8 c aes-2_~ aes4
+       }\\{
+-        \stemUp s8 <c^3>4^~ \ignoreClashNoteOnce c4
++        \stemUp s8 <c^3>4^~  c4
+       }\\{
+         \stemUp f4.-5 ^~ \shiftOff f4
+       }
+@@ -70,7 +70,7 @@
+       {
+         \stemDown f8 c aes_~ aes4
+       }\\{
+-        \stemUp s8 c4^~ \ignoreClashNoteOnce c4
++        \stemUp s8 c4^~  c4
+       }\\{
+         \stemUp f4.^~ \shiftOff f4
+       }
+@@ -95,7 +95,7 @@
+       {
+         \mergeDifferentlyDottedOn
+         s4. c4.			 %7a
+-        f,4.~ \ignoreClashNoteOnce f4		 %8a
++        f,4.~  f4		 %8a
+       }\\{
+         bes4 des8 c4 \stemUp c,8  %7b
+         \stemDown f4. \stemUp f,4 %8b
+@@ -129,7 +129,7 @@
+     <<
+       {
+         \stemDown f4-1 \stemUp des8-4 \stemDown c4.	 %21a
+-        f4. \stemUp \ignoreClashNoteOnce f,4-5-1	 %22a
++        f4. \stemUp  f,4-5-1	 %22a
+       }\\{
+         \stemUp
+         s4. a'4\rest^\switchThreeFive <c^1>8 	 %21b

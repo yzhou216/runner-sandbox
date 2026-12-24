@@ -1,0 +1,20 @@
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L37-handel.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L37-handel.ily
+@@ -85,7 +85,7 @@
+       \once \override Stem.cross-staff = ##t
+       % extend the stems to reach the other staff
+       \once \override Stem.length = #12
+-      \ignoreClashNote
++      
+       <a' fis>2.\arpeggio|
+     }
+     \\{\stemUp d,,-5| \stemNeutral}
+@@ -100,7 +100,7 @@
+   d4 b e|d a'a,|d,d'cis|b g'b,|cis a d|g, a2|
+   <<
+     {
+-      \ignoreClashNote <fis' a>2.\arpeggio|
++       <fis' a>2.\arpeggio|
+       %\override Staff.RehearsalMark.direction = #DOWN
+       %\mark \markup { \musicglyph "scripts.dfermata" }   ----------> Causing warnings and compile errors
+     }\\{\stemUp d,|}

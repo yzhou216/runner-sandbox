@@ -1,0 +1,82 @@
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L42-cpebach.ily
+@@ -52,7 +52,7 @@
+ 
+   <es es'> \stemUp <es, g>[ <es g> <es as>]
+   <es as>[ a a bes]
+-  <es, c'>4^\markup{\tiny \halign #CENTER ten} \stemNeutral d^\markup{\musicglyph "scripts.trill"}^\markup{\musicglyph "scripts.turn"}
++  <es, c'>4^\markup{\tiny ten} \stemNeutral d^\markup{\musicglyph "scripts.trill"}^\markup{\musicglyph "scripts.turn"}
+   es r8 g\p
+ 
+   \stemUp r8 b^([ d c)]
+@@ -90,7 +90,7 @@
+   \stemUp <ees c'>4^( <d bes'>8)^[ es,]\ff
+   ees[ ees ees ees]
+ 
+-  \stemNeutral <a c g'>4^\markup{\tiny \halign #CENTER ten} \grace bes8
++  \stemNeutral <a c g'>4^\markup{\tiny ten} \grace bes8
+   \once \override Script.script-priority = #-100
+   a4^\trill\turn
+   bes16 f g es d8 \once \override Script.script-priority = #-100 c^\trill\turn
+@@ -132,10 +132,10 @@
+   as4. \staffDown ges,8^\ff
+   ges8[ ges ges ges]
+ 
+-  \staffUp \stemNeutral <c' es bes'>4^\markup{\tiny \halign #CENTER ten}
++  \staffUp \stemNeutral <c' es bes'>4^\markup{\tiny ten}
+   \grace des8 \once \override Script.script-priority = #-100 c4^\trill\turn
+   des16 as bes ges f8^1 \once \override Script.script-priority = #-100 es^\trill\turn
+-  <bes' d! f bes>4^\markup{\tiny \halign #CENTER ten} \once \override Script.script-priority = #-100 d4^\trill\turn
++  <bes' d! f bes>4^\markup{\tiny ten} \once \override Script.script-priority = #-100 d4^\trill\turn
+   \stemUp es16 bes ces as g8 \once \override Script.script-priority = #-100 f^\trill\turn
+ 
+   \stemNeutral <c' e g! c>4\arpeggio r4\fermata
+@@ -300,7 +300,7 @@
+   as[ as as as]
+ 
+   \staffUp
+-  \stemDown <d' f c'>4^\markup{\tiny \halign #CENTER ten} \grace es8 \lessScriptPriority d4^\trill\turn
++  \stemDown <d' f c'>4^\markup{\tiny ten} \grace es8 \lessScriptPriority d4^\trill\turn
+   es16 bes c as \stemUp g8 \lessScriptPriority f^\trill\turn
+   es4 r8 bes\p
+   bes[( es d g)]
+@@ -701,7 +701,7 @@
+ 
+   r <des, des'> <des des'> <c c'>
+   <c c'> <ces ces'> <ces ces'> <bes bes'>
+-  <as as'>4^\markup{\tiny \halign #CENTER ten} <bes' f' as>
++  <as as'>4^\markup{\tiny ten} <bes' f' as>
+   es8[ bes es,] r
+ 
+   r d''^([ g es)]
+@@ -737,7 +737,7 @@
+   r8 \staffUp fis''^(_[ g)] \staffDown <es,, es'>
+   <es es'>[ <es es'> <es es'> <es es'>]
+ 
+-  <es' a c>4^\markup{\tiny \halign #CENTER ten} \stemUp <f c'>
++  <es' a c>4^\markup{\tiny ten} \stemUp <f c'>
+   \stemNeutral d8[ es f f,]
+   bes[ f bes,] r
+   r2
+@@ -772,10 +772,10 @@
+   \stemNeutral <f as> \stemDown \once \override Beam.positions = #'(-0.5 . 0.2) <f as>8\ff \stemUp <ges,, ges'>
+   \override Beam.positions = #'(0 . 0) <ges ges'>[ <ges ges'> <ges ges'> <ges ges'>] \revert Beam.positions
+ 
+-  \stemDown <ges'' c es>4^\markup{\tiny \halign #CENTER ten} \stemUp <as es'>
++  \stemDown <ges'' c es>4^\markup{\tiny ten} \stemUp <as es'>
+   \stemNeutral  \once \override Beam.positions = #'(-1.8 . 1.0)
+   f8[ ges as \stemUp as,]
+-  \stemDown <as' d! f>4_\markup{\tiny \halign #CENTER ten} \stemUp <bes f'>
++  \stemDown <as' d! f>4_\markup{\tiny ten} \stemUp <bes f'>
+   \stemDown \once \override Beam.positions = #'(-1.6 . 1.4)
+   ges8[ as bes \stemUp bes,] \stemNeutral
+ 
+@@ -948,7 +948,7 @@
+   r8 \stemDown d''^([\p ees)] \stemUp \once \override Stem.no-stem-extend = ##t \once \override Stem.length-fraction = #(magstep -3) <as,,, as'>
+   <as as'>[ <as as'> <as as'> <as as'>]
+ 
+-  \stemDown <as'' d f>4^\markup{\tiny \halign #CENTER ten} \stemUp <bes f'>
++  \stemDown <as'' d f>4^\markup{\tiny ten} \stemUp <bes f'>
+   \stemDown  \once \override Beam.positions = #'(-1.0 . 1.2)
+   g8[ as bes \stemUp bes,]
+   ees[ bes ees,] r

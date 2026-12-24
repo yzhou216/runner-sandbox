@@ -1,0 +1,13 @@
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L49-corelli.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L49-corelli.ily
+@@ -4,8 +4,8 @@
+ % LESSON XLIX. Gavotta by Corelli.
+ 
+ %---------------------------DEFINITIONS
+-tempoLegend = \markup { \right-align "Allegro" }
+-dynamicLegend = \markup { \right-align \concat { "1" \super "st" " time piano  2" \super "d" " time forte." } }
++tempoLegend = \markup { "Allegro" }
++dynamicLegend = \markup { \concat { "1" \super "st" " time piano  2" \super "d" " time forte." } }
+ global = { \key e \major \time 2/4 }
+ setTempo = { \tempo 4=105 \hideTempo }
+ staffDown = \change Staff = "lower"

@@ -1,0 +1,11 @@
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L37-handel.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L37-handel.ily
+@@ -45,7 +45,7 @@
+   \grace g8 fis4( e8 d) g4|fis8( e) e4.\trill d8|d2 r4|
+   d2.-2\f|e2-3 fis4-4|
+   \grace {b,16-1[ e-3]} g4-5 \preTrill e4.\trill^\trillFourTwo d8-1|
+-  d2.\arpeggio_\markup{\italic\left-align "Fine"} |\bar "|."
++  d2.\arpeggio_\markup{\italic"Fine"} |\bar "|."
+   \override Score.RehearsalMark.break-visibility = #begin-of-line-invisible
+   \override Score.RehearsalMark.direction = #UP
+   \mark \markup { \musicglyph "scripts.ufermata" }

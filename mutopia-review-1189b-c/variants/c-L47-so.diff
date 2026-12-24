@@ -1,0 +1,20 @@
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L47-couperin.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L47-couperin.ily
+@@ -27,7 +27,7 @@
+       }\\{
+         \stemUp s8 <c^3>4^~ \ignoreClashNoteOnce c4
+       }\\{
+-        \stemUp f4.-5 ^~ \shiftOff f4
++        \stemUp f4.-5 ^~  f4
+       }
+     >>
+   }
+@@ -72,7 +72,7 @@
+       }\\{
+         \stemUp s8 c4^~ \ignoreClashNoteOnce c4
+       }\\{
+-        \stemUp f4.^~ \shiftOff f4
++        \stemUp f4.^~  f4
+       }
+     >>				 %22
+ 

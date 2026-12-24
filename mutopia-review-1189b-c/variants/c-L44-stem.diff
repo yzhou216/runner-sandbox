@@ -1,0 +1,196 @@
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L44-paradies.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L44-paradies.ily
+@@ -51,18 +51,18 @@
+   s2                                                                           | %10
+   s2 \staffDown                                                                | %11
+   r8 ais,-2[ b-3 fis-1]                                                        | %12
+-  f8\rest b,-3 e4-1 _~  \stemDown                                              | %13
++  f8\rest b,-3 e4-1 _~                                                | %13
+   e4 s4 \staffUp                                                               | %14
+   s2                                                                           | %15
+   s2                                                                           | %16
+   \repeat unfold 7 { s2 }                                                      | %17-23
+   s2                                                                           | %24
+-  \bar "|." \stemNeutral
++  \bar "|." 
+   b''4\rest b8\rest cis,-2                                                     | %25
+   cis4-2_( b8-1) e-3                                                           | %26
+   e4-3_( dis8-2) fis-4]                                                        | %27
+   fis4-3_( e8-2) gis-4                                                         | %28
+-  gis8-3_([ fis-2) a-3_( gis-2)]   \stemUp                                     | %29
++  gis8-3_([ fis-2) a-3_( gis-2)]                                        | %29
+   b8-4_([ a-1) cis-3_( b-1)]                                                   | %30
+   d!-3_([ cis-2) fis-5_( e-4)]                                                 | %31
+   \grace e16-4 dis8-3 cis16 dis b8-1 fis'                                      | %32
+@@ -81,7 +81,7 @@
+   fis8_([ e) e_( dis)]                                                         | %45
+   \grace e16 dis8 cis16 b \alignBeamFive e8 \staffDown a,                      | %46
+   \forceStemLeft gis4 fis\trill                                                | %47
+-  e4 \staffUp \stemNeutral e''16 \f d!16 cis16 \trill b16_\DCfermataText       | %48
++  e4 \staffUp  e''16 \f d!16 cis16 \trill b16_\DCfermataText       | %48
+   \bar "|."
+   s2 \bar "||"                                                                 | %49
+   b4\rest b8\rest a                                                            | %50
+@@ -92,7 +92,7 @@
+   eis8-1_([ gis) fis_( a!)]                                                    | %55
+   gis8_([ b) a_( cis)]                                                         | %56
+   a4\trill gis                                                                 | %57
+-  b4\rest b8\rest \stemUp e                                                    | %58
++  b4\rest b8\rest  e                                                    | %58
+   e4( d)                                                                       | %59
+   d4\rest e8\rest d                                                            | %60
+   d4( cis) ~                                                                   | %61
+@@ -137,12 +137,12 @@
+   <cis'^2>8_[ \allowFingeringInStaff
+   <d^3> \allowFingeringInStaff \moveFingeringTwo
+   <a^1>]                                                                       | %18
+-  s2 \staffDown \stemUp                                                        | %19
++  s2 \staffDown                                                         | %19
+   \revert Beam.positions
+   d8\rest ais[ b fis]                                                          | %20
+   s2                                                                           | %21
+   c'8\rest gis s4                                                              | %22
+-  \once \allowFingeringInStaff \stemDown
++  \once \allowFingeringInStaff 
+   <e_1>2                                                                       | %23
+   \staffUp s2                                                                  | %24  -Must move one voice to uppers staff for proper double-fermata layout
+   \override Score.RehearsalMark.break-visibility = #begin-of-line-invisible
+@@ -206,7 +206,7 @@
+   s2                                                                           | %27
+   s2                                                                           | %28
+   s2                                                                           | %29
+-  \staffUp \stemDown s4 \setFingeringLeft \crossStaff <e'-1>                   | %30
++  \staffUp  s4 \setFingeringLeft \crossStaff <e'-1>                   | %30
+   \crossStaff { e fis }                                                        | %31
+   fis4. a8                                                                     | %32
+   a8_([ gis) gis_( fis)]                                                       | %33
+@@ -217,7 +217,7 @@
+   fis4 e                                                                       | %38
+   e4 dis                                                                       | %39
+   s2                                                                           | %40
+-  s2 \staffDown \stemUp                                                        | %41
++  s2 \staffDown                                                         | %41
+   b2                                                                           | %42
+   s2                                                                           | %43
+   b2                                                                           | %44
+@@ -227,7 +227,7 @@
+   s2                                                                           | %48
+   s2                                                                           | %49
+   \repeat unfold  6 { s2 }                                                     | %50-55
+-  s4  \staffUp \stemDown fis'                                                  | %56
++  s4  \staffUp  fis'                                                  | %56
+   fis4 eis                                                                     | %57
+   s4. cis'8                                                                    | %58
+   cis8([ ais) b( fis)]                                                         | %59
+@@ -238,9 +238,9 @@
+   fis4 eis                                                                     | %64
+   s2                                                                           | %65
+   s4. cis8-\hidePiano                                                          | %66
+-  cis8[ ais b \staffDown \stemUp fis]                                          | %67
+-  e4 \staffUp s8 \stemDown b' 	                                               | %68
+-  b[ \staffDown \stemUp gis a e]                                               | %69
++  cis8[ ais b \staffDown  fis]                                          | %67
++  e4 \staffUp s8  b' 	                                               | %68
++  b[ \staffDown  gis a e]                                               | %69
+   d4. d8                                                                       | %70
+   cis8 eis fis4 ~                                                              | %71
+   fis4 eis                                                                     | %72
+@@ -285,24 +285,24 @@
+   r8-5 <e^3> \shapeTieOne <a^1>4 ~                                             | %9
+   <a-1>4 <fis-2>                                                               | %10
+   r8-5 cis8-3 fis4-1 ~                                                         | %11
+-  \stemDown \shiftOn fis4 <d_2>                                                | %12
++   \shiftOn fis4 <d_2>                                                | %12
+   s2                                                                           | %13
+-  \stemUp r8 gis-2 a4-1 ~                                                      | %14
++   r8 gis-2 a4-1 ~                                                      | %14
+   \crossStaff a gis                                                            | %15
+   s2                                                                           | %16
+   a8\rest <e-2> <a-1>4 ~                                                       | %17
+   <a-1>4 <fis-2>                                                               | %18
+   f8\rest cis-3 fis4-1 ~                                                       | %19
+-  \stemDown fis4 <d_2> \stemUp                                                 | %20
+-  f8\rest b,8-3 e4-1 ~ \stemDown                                               | %21
+-  \shiftOff e4 \stemUp a~                                                      | %22
++   fis4 <d_2>                                                  | %20
++  f8\rest b,8-3 e4-1 ~                                                | %21
++  \shiftOff e4  a~                                                      | %22
+   a4 gis                                                                       | %23
+-  <e cis a>2 \stemNeutral                                                      | %24
+-  a,8^\f([ cis e a)] \stemUp                                                   | %25
++  <e cis a>2                                                       | %24
++  a,8^\f([ cis e a)]                                                    | %25
+   <a-1>4( <gis-2>)                                                             | %26
+-  \stemDown b,8-5([ dis-3 fis a)]                                              | %27
+-  \stemUp <a^5^3>4( gis-4)                                                     | %28
+-  \stemDown <a cis>4^\fingerThreeFive^\switchTwoThree <b dis>^4^2              | %29
++   b,8-5([ dis-3 fis a)]                                              | %27
++   <a^5^3>4( gis-4)                                                     | %28
++   <a cis>4^\fingerThreeFive^\switchTwoThree <b dis>^4^2              | %29
+   \staffUp <e cis>_\markup{\finger 1}_\fingerThreeTwo \staffDown
+   \setFingeringLeft <gis,-5 b-3>                                               | %30
+   <a cis>4 <ais cis>                                                           | %31
+@@ -320,11 +320,11 @@
+   \alignBeamFour \shiftOff a([ gis) gis( fis)]                                 | %43
+   \shiftOn fis4 \alignBeamThree e8 a                                           | %44
+   \alignBeamFour \shiftOff a([ gis) gis( fis)]                                 | %45
+-  fis4 \stemUp e _~                                                            | %46
+-  \stemDown \shiftOn e4 dis                                                    | %47
++  fis4  e _~                                                            | %46
++   \shiftOn e4 dis                                                    | %47
+   s2                                                                           | %48
+   s2                                                                           | %49
+-  \stemUp r8 cis' d4                                                           | %50
++   r8 cis' d4                                                           | %50
+   r8 bis cis4                                                                  | %51
+   r8 ais cis4                                                                  | %52
+   r8 ais b4                                                                    | %53
+@@ -339,11 +339,11 @@
+   s2                                                                           | %62
+   s2                                                                           | %63
+   \once \override Stem.no-stem-extend = ##t \shortenStemThree
+-  \stemDown cis2 ~                                                             | %64
++   cis2 ~                                                             | %64
+   \shiftOff cis                                                                | %65
+-  a8\rest^\spacedPiano \stemUp cis, fis4 ~                                     | %66
+-  \stemDown fis4 f\rest                                                        | %67
+-  \stemUp \moveRestThree b,8\rest b \stemDown e4 ~                             | %68
++  a8\rest^\spacedPiano  cis, fis4 ~                                     | %66
++   fis4 f\rest                                                        | %67
++   \moveRestThree b,8\rest b  e4 ~                             | %68
+   e4 c\rest                                                                    | %69
+   s2                                                                           | %70
+   s2                                                                           | %71
+@@ -371,8 +371,8 @@
+   fis8-4[ e'-1 fis-2 d-3]                                                      | %14
+   \moveRestOne
+   c,4\rest e                                                                   | %15
+-  \stemNeutral <a a,>2                                                         | %16
+-  \stemDown \moveDynTxtOne
++   <a a,>2                                                         | %16
++   \moveDynTxtOne
+   <cis_4>4.\p \once \forceFingeringToStem <cis_4>8                             | %17
+   <d_3>2                                                                       | %18
+   \forceFingeringToStem
+@@ -381,17 +381,17 @@
+   gis4.-5 gis8-5                                                               | %21
+   \alignBeamTwo
+   fis8-4[ e'-1 fis-2 d-3]                                                      | %22
+-  \stemDown b,4\rest e                                                         | %23
+-  \stemUp a,2                                                                  | %24
++   b,4\rest e                                                         | %23
++   a,2                                                                  | %24
+   % \override Staff.RehearsalMark.direction = #DOWN
+   % \mark \markup { \musicglyph "scripts.dfermata" }  ------------> This is causing warnings
+-  s2 \stemNeutral                                                              | %25
++  s2                                                               | %25
+   <e''_3>2                                                                     | %26
+   s2                                                                           | %27
+   e2                                                                           | %28
+   \repeat unfold 5 { s2 }                                                      | %29-33
+   \repeat unfold 8 { s2 }                                                      | %34-41
+-  \stemDown b2 _~                                                              | %42
++   b2 _~                                                              | %42
+   b4 r                                                                         | %43
+   b2 _~                                                                        | %44
+   b4 r                                                                         | %45

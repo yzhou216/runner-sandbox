@@ -1,0 +1,19 @@
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L26-handel.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L26-handel.ily
+@@ -215,7 +215,7 @@
+   e a, fis'|
+   g d e|
+   c d d,|
+-  <<{g4.|}\\{s4 s16 s32 s32^\markup{\right-align "Fine."}|}>>|
++  <<{g4.|}\\{s4 s16 s32 s32^\markup{"Fine."}|}>>|
+   \bar ":..:"
+ }
+ LessonXXVILowerA= { \repeat volta 2 { \LessonXXVILowerAi \LessonXXVILowerAii } }
+@@ -254,6 +254,6 @@
+   e a,fis'|
+   g d e|
+   c d d,|
+-  <<{g b d|}\\{s4 s16 s16^\markup{\right-align "D.C. al Segno"}}>>
++  <<{g b d|}\\{s4 s16 s16^\markup{"D.C. al Segno"}}>>
+ }
+ LessonXXVILowerFINEbar=\relative c'{g4.|}

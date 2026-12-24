@@ -1,0 +1,50 @@
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L44-paradies.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L44-paradies.ily
+@@ -199,7 +199,7 @@
+   d2                                                                           | %20
+   e4.\prallmordent b8\trill\turn                                               | %21
+   cis4. d8                                                                     | %22
+-  cis4 \staffDown \shiftOff b\trill\turn                                       | %23
++  cis4 \staffDown  b\trill\turn                                       | %23
+   a2^\markup{\larger \halign #-0.5 "Fine."}                                    | %24
+   s2                                                                           | %25
+   s2                                                                           | %26
+@@ -295,7 +295,7 @@
+   f8\rest cis-3 fis4-1 ~                                                       | %19
+   \stemDown fis4 <d_2> \stemUp                                                 | %20
+   f8\rest b,8-3 e4-1 ~ \stemDown                                               | %21
+-  \shiftOff e4 \stemUp a~                                                      | %22
++   e4 \stemUp a~                                                      | %22
+   a4 gis                                                                       | %23
+   <e cis a>2 \stemNeutral                                                      | %24
+   a,8^\f([ cis e a)] \stemUp                                                   | %25
+@@ -317,9 +317,9 @@
+   e,4 d8\rest a'                                                               | %40
+   a([ gis) gis( fis)]                                                          | %41
+   \shiftOn fis4 \alignBeamThree e8 a                                           | %42
+-  \alignBeamFour \shiftOff a([ gis) gis( fis)]                                 | %43
++  \alignBeamFour  a([ gis) gis( fis)]                                 | %43
+   \shiftOn fis4 \alignBeamThree e8 a                                           | %44
+-  \alignBeamFour \shiftOff a([ gis) gis( fis)]                                 | %45
++  \alignBeamFour  a([ gis) gis( fis)]                                 | %45
+   fis4 \stemUp e _~                                                            | %46
+   \stemDown \shiftOn e4 dis                                                    | %47
+   s2                                                                           | %48
+@@ -340,7 +340,7 @@
+   s2                                                                           | %63
+   \once \override Stem.no-stem-extend = ##t \shortenStemThree
+   \stemDown cis2 ~                                                             | %64
+-  \shiftOff cis                                                                | %65
++   cis                                                                | %65
+   a8\rest^\spacedPiano \stemUp cis, fis4 ~                                     | %66
+   \stemDown fis4 f\rest                                                        | %67
+   \stemUp \moveRestThree b,8\rest b \stemDown e4 ~                             | %68
+@@ -367,7 +367,7 @@
+   ais4. ais8-4                                                                 | %11
+   <b_3>2                                                                       | %12
+   gis4.-5 gis8-5                                                               | %13
+-  \alignBeamTwo \shiftOff
++  \alignBeamTwo 
+   fis8-4[ e'-1 fis-2 d-3]                                                      | %14
+   \moveRestOne
+   c,4\rest e                                                                   | %15

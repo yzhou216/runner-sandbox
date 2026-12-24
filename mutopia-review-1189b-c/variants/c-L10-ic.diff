@@ -1,0 +1,19 @@
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L10-corelli.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L10-corelli.ily
+@@ -33,14 +33,14 @@
+     <e g>8-2-4 <f~ d>4-1-3|f8-3 e-2 \preTrill e2\trill^\trillThree|d2.-1|<f a>-3-5|
+     <d f>-1-2|<g bes>-3-5|<e g>-1-3|<a c>-4-5|
+     <<
+-      {s2 \stemDown \ignoreClashNote a4~-2-4| \stemUp a8.-2-4 bes16-5 \preTrill g2\trill^\trillFour|}\\{
++      {s2 \stemDown  a4~-2-4| \stemUp a8.-2-4 bes16-5 \preTrill g2\trill^\trillFour|}\\{
+         <f d>4^\markup{\finger 1}^\markup{\finger 2}
+         <e g>^\markup{\finger 1}^\markup{\finger 3} f~|f4 e2|
+       }
+     >>
+     f2.-2|<f a>-2-4|<d f>|<g bes>|<g e>|<a c>|
+     <<
+-      {s2 \stemDown \ignoreClashNote a4~| \stemUp a8. bes16 g2\trill|}\\{
++      {s2 \stemDown  a4~| \stemUp a8. bes16 g2\trill|}\\{
+         <f d>4
+         <e g> f~|f4 e2|
+       }

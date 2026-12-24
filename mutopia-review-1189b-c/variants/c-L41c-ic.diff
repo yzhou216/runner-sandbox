@@ -1,0 +1,20 @@
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L41-corelli.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-mus-L41-corelli.ily
+@@ -20,7 +20,7 @@
+   g-4 e-2 g-4  a-5 e-2 a-5  fis-3 d-1 fis-2 a-4 fis-2 a-4
+   b-5 fis-2 b b-5 fis-3 b <g g,_1>4.^\switchFourFive
+   <<
+-    { \stemDown \ignoreClashNote fis4.-4~ \stemUp fis8-4 e-3 d-2 e4-3 fis8-4 fis2.-5}
++    { \stemDown  fis4.-4~ \stemUp fis8-4 e-3 d-2 e4-3 fis8-4 fis2.-5}
+     \\{  <ais,_2>4.  <b_1>2.  <ais_2>2.}
+   >> \noBreak
+   \bar ":..:"
+@@ -57,7 +57,7 @@
+   <<
+     {
+       s2. \setFingeringLeft <fis-1>4~|
+-      <fis-1> \setFingeringUp <e-2> \stemDown \ignoreClashNote fis d\rest|
++      <fis-1> \setFingeringUp <e-2> \stemDown  fis d\rest|
+       d\rest \stemUp <e-1>2<d-1>4|
+       <cis-2>2 \stemDown b4
+     }\\{
