@@ -1,0 +1,12 @@
+diff --git i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily
+index fc421ab84..a0571915a 100644
+--- i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily
++++ w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily
+@@ -97,7 +97,6 @@
+ 
+   \context {
+     \Score
+-    \override BarNumber.padding = #2
+     \override InstrumentName.space-alist = #'((left-edge extra-space . 2.0))
+     \accepts "StaffGroupNoBar"
+   }

@@ -1,0 +1,12 @@
+diff --git i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily
+index fc421ab84..2ec14c628 100644
+--- i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily
++++ w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily
+@@ -131,7 +131,6 @@
+   }
+   RemoveEmptyStaffContext = \context {
+     \Staff
+-    \override Beam.auto-knee-gap = #'()
+     \override VerticalAxisGroup.remove-empty = ##t
+     \override VerticalAxisGroup.minimum-Y-extent = #'(-4 . 4)
+   }

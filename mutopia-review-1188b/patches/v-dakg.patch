@@ -1,0 +1,12 @@
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/layout.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/layout.ily
+index b40d6e576..020ee913b 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/layout.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/layout.ily
+@@ -91,7 +91,6 @@
+   }
+   RemoveEmptyStaffContext = \context {
+     \Staff
+-    \override Beam.auto-knee-gap = #'()
+     \override VerticalAxisGroup.remove-empty = ##t
+     \override VerticalAxisGroup.minimum-Y-extent = #'(-4 . 4)
+   }

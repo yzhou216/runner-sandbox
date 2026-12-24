@@ -1,0 +1,12 @@
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/layout.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/layout.ily
+index b40d6e576..f9e3257d0 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/layout.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/layout.ily
+@@ -57,7 +57,6 @@
+     \Score
+     \name Score
+     \override BarNumber.padding = #2
+-    \override InstrumentName.space-alist = #'((left-edge extra-space . 2.0))
+     \accepts "StaffGroupNoBar"
+     skipBars = ##t
+   }

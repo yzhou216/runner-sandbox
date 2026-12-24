@@ -1,0 +1,20 @@
+diff --git i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily
+index fc421ab84..a59ca5c93 100644
+--- i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily
++++ w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily
+@@ -123,7 +123,6 @@
+   \context {
+     \Staff
+     \name Staff
+-    \override VerticalAxisGroup.minimum-Y-extent = #'(-4 . 4)
+     %% Figured bass
+     figuredBassAlterationDirection = #RIGHT
+     \override BassFigureAlignment.stacking-dir = #UP
+@@ -133,7 +132,6 @@
+     \Staff
+     \override Beam.auto-knee-gap = #'()
+     \override VerticalAxisGroup.remove-empty = ##t
+-    \override VerticalAxisGroup.minimum-Y-extent = #'(-4 . 4)
+   }
+   \context {
+     \Staff

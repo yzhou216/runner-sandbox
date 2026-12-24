@@ -1,0 +1,34 @@
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/marks.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/marks.ily
+index 5d6b664ab..5470418c0 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/marks.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/marks.ily
+@@ -27,21 +27,18 @@ markUpBegin = {
+   \once \override Score.RehearsalMark.break-visibility = #end-of-line-invisible
+   \once \override Score.RehearsalMark.direction = #UP
+   \once \override Score.RehearsalMark.self-alignment-X = #LEFT
+-  \once \override Score.RehearsalMark.padding = #3
+ }
+ 
+ markDownBegin = {
+   \once \override Score.RehearsalMark.break-visibility = #end-of-line-invisible
+   \once \override Score.RehearsalMark.direction = #DOWN
+   \once \override Score.RehearsalMark.self-alignment-X = #LEFT
+-  \once \override Score.RehearsalMark.padding = #3
+ }
+ 
+ markDownEnd = {
+   \once \override Score.RehearsalMark.break-visibility = #begin-of-line-invisible
+   \once \override Score.RehearsalMark.direction = #DOWN
+   \once \override Score.RehearsalMark.self-alignment-X = #RIGHT
+-  \once \override Score.RehearsalMark.padding = #3
+ }
+ segnoMark = {
+   \once \override Score.RehearsalMark.break-visibility = #end-of-line-invisible
+@@ -66,7 +63,6 @@ dacapoOverrides = {
+   \once \override Score.RehearsalMark.break-visibility = #begin-of-line-invisible
+   \once \override Score.RehearsalMark.direction = #DOWN
+   \once \override Score.RehearsalMark.self-alignment-X = #RIGHT
+-  \once \override Score.RehearsalMark.padding = #2
+ }
+ fineMark = {
+   \dacapoOverrides \mark \markup \right-align \italic Fin.

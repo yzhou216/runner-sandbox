@@ -1,0 +1,49 @@
+diff --git i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/marks.ily w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/marks.ily
+index a65979cf3..2f603101f 100644
+--- i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/marks.ily
++++ w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/marks.ily
+@@ -25,21 +25,18 @@ markUpBegin = {
+   \once \override Score.RehearsalMark.break-visibility = #end-of-line-invisible
+   \once \override Score.RehearsalMark.direction = #UP
+   \once \override Score.RehearsalMark.self-alignment-X = #LEFT
+-  \once \override Score.RehearsalMark.padding = #3
+ }
+ 
+ markDownBegin = {
+   \once \override Score.RehearsalMark.break-visibility = #end-of-line-invisible
+   \once \override Score.RehearsalMark.direction = #DOWN
+   \once \override Score.RehearsalMark.self-alignment-X = #LEFT
+-  \once \override Score.RehearsalMark.padding = #3
+ }
+ 
+ markDownEnd = {
+   \once \override Score.RehearsalMark.break-visibility = #begin-of-line-invisible
+   \once \override Score.RehearsalMark.direction = #DOWN
+   \once \override Score.RehearsalMark.self-alignment-X = #RIGHT
+-  \once \override Score.RehearsalMark.padding = #3
+ }
+ segnoMark = {
+   \once \override Score.RehearsalMark.break-visibility = #end-of-line-invisible
+@@ -52,7 +49,6 @@ fineMark = {
+   \once \override Score.RehearsalMark.break-visibility = #begin-of-line-invisible
+   \once \override Score.RehearsalMark.direction = #-1
+   \once \override Score.RehearsalMark.self-alignment-X = #1
+-  \once \override Score.RehearsalMark.padding = #2
+   \mark \markup \right-align \italic Fin.
+ }
+ 
+@@ -60,7 +56,6 @@ dalSegnoMark = {
+   \once \override Score.RehearsalMark.break-visibility = #begin-of-line-invisible
+   \once \override Score.RehearsalMark.direction = #-1
+   \once \override Score.RehearsalMark.self-alignment-X = #1
+-  \once \override Score.RehearsalMark.padding = #2
+   \mark \markup \right-align \italic "Dal Segno."
+ }
+ 
+@@ -68,6 +63,5 @@ dacapoMark = {
+   \once \override Score.RehearsalMark.break-visibility = #begin-of-line-invisible
+   \once \override Score.RehearsalMark.direction = #-1
+   \once \override Score.RehearsalMark.self-alignment-X = #1
+-  \once \override Score.RehearsalMark.padding = #2
+   \mark \markup \right-align \italic "Da Capo."
+ }
