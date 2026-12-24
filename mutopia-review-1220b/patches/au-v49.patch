@@ -1,0 +1,22 @@
+diff --git i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3.ly w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3.ly
+index b03e6d0d6..64d664e54 100644
+--- i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3.ly
++++ w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3.ly
+@@ -92,7 +92,7 @@ ViolinoPrincipaleAutumnThree =  {
+   % 49
+   <<
+     \context Voice = SoloUp {
+-      \stemUp \relative f'' {
++      \voiceOne \relative f'' {
+         f8_"Solo" c16 c a f |
+         f f f f f f |
+         f'8 c16 c a f |
+@@ -106,7 +106,7 @@ ViolinoPrincipaleAutumnThree =  {
+         a' a a a d, d
+       }
+     } \context Voice = SoloDown {
+-      \stemDown \relative c'' {
++      \voiceTwo \relative c'' {
+         c8 a16 a f c |
+         a c a c a c |
+         c'8 a16 a f c |

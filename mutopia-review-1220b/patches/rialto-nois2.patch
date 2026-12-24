@@ -1,0 +1,26 @@
+diff --git i/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-guitar1.ly w/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-guitar1.ly
+index bfd62b54d..9b1e6aa6f 100644
+--- i/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-guitar1.ly
++++ w/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-guitar1.ly
+@@ -8,7 +8,7 @@
+     \guitaroneStaff
+   >>
+   \header { instrument = "Guitar One" }
+-  \layout  { interscoreline = 1.\mm }
++  \layout  { }
+ 
+   \midi {
+     \tempo 4 = 160
+diff --git i/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-guitar2.ly w/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-guitar2.ly
+index 7d447c55a..7d45c93e3 100644
+--- i/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-guitar2.ly
++++ w/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-guitar2.ly
+@@ -8,7 +8,7 @@
+     \guitartwoStaff
+   >>
+   \header { instrument = "Guitar Two" }
+-  \layout  { interscoreline = 1.\mm }
++  \layout  { }
+ 
+   \midi {
+     \tempo 4 = 160
