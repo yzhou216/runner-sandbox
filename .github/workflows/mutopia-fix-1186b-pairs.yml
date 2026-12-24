@@ -44,6 +44,11 @@ jobs:
           - arch-tsdown
           - arch-hphalfdown
           - ii12-hpoffsets
+          - ii15-hpdown
+          - ii15-dtdown
+          - ii15-bracket
+          - ii17-hpdown
+          - ii17-dtdown
           - ii12-keep
           - arch-keep
     env:
