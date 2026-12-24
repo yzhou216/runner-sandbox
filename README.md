@@ -33,4 +33,12 @@ locale.
 
 ## Runs
 
-(none yet)
+- Round 1, <https://github.com/yzhou216/runner-sandbox/actions/runs/51646595801>:
+  the states of the changed pieces, the variant chains of the states that
+  do not engrave, the variants of the letter breaks of chp-10-01
+  (`chp-let-*`) and its Text offsets (`chp-text-*`), and the variants of
+  the offsets of recuerdos (`rec-*`).
+- Round 2: the states of recuerdos with its new commits, the chain
+  chp1-u7 to chp1-u9 of the letter break commits of chp-10-01, and
+  variants of its head without one Text call each (`chp-tc1` to
+  `chp-tc12`) and without all twelve (`chp-tc-all`).
