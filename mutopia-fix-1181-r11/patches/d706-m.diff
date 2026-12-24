@@ -1,0 +1,24 @@
+diff --git 1/ftp/SchubertF/D706/SchubertF-D706-Psalm23/SchubertF-D706-Psalm23.ly 2/ftp/SchubertF/D706/SchubertF-D706-Psalm23/SchubertF-D706-Psalm23.ly
+index a62b7c7db..996bb00ac 100644
+--- 1/ftp/SchubertF/D706/SchubertF-D706-Psalm23/SchubertF-D706-Psalm23.ly
++++ 2/ftp/SchubertF/D706/SchubertF-D706-Psalm23/SchubertF-D706-Psalm23.ly
+@@ -79,10 +79,6 @@ KEYTIME = { \key lab \major \time 2/2 }
+ % MOUVEMENT
+ MOVEMENT = \markup { \bold \large { \hspace #-3 \italic Adagio. } }
+ %----- SILENCE MANUEL POUR ÉVITER UNE COLLISION
+-MUREST     = \markup { \musicglyph #"rests.3" }
+-TSCREXO  =
+-#(define-music-function (parser location beg-end) (pair?)
+-   #{ \once \override TextScript #'extra-offset = #$beg-end #})
+ RESTEXO =
+ #(define-music-function (parser location beg-end) (pair?)
+    #{ \once \override Rest #'extra-offset = #$beg-end #})
+@@ -874,7 +870,7 @@ pianoHIa = \relative do'' {
+   \voiceOne
+   \times 2/3 { lab8[ do reb] } \times 2/3 { sibb[ fa' mib] } \times 2/3 { lab,[ do reb] } \times 2/3 { sibb[ fa' mib] }
+   %20
+-  \times 2/3 { la,8\rest lab4 } \times 2/3 { la8\rest lab4 } \repeat "percent" 2 { \times 2/3 { \TSCREXO #'(0 . -2) s8-\MUREST mib4 } }
++  \times 2/3 { la,8\rest lab4 } \times 2/3 { la8\rest lab4 } \repeat "percent" 2 { \times 2/3 { r8 mib4 } }
+   sib8[ mib] sib[ mib] reb[ do] \times 2/3 { mib8[ reb do] }
+   sib8[ la] \times 2/3 { do8[ sib lab] } \times 2/3 { lab[ sol fa] } \times 2/3 { mib[ sol sib] }
+   %23-45: 1 VOIX

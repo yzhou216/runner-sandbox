@@ -1,0 +1,458 @@
+[
+ {
+  "name": "c-87dafd6c7",
+  "commit": "87dafd6c7d6864ffecae2d06e68bf23f8b0c0e6e",
+  "pieces": [
+   "SchubertF/D706/SchubertF-D706-Psalm23",
+   "SchubertF/D983/SchubertF-D983C_DieNacht"
+  ]
+ },
+ {
+  "name": "d706-m",
+  "commit": "87dafd6c7d6864ffecae2d06e68bf23f8b0c0e6e",
+  "pieces": [
+   "SchubertF/D706/SchubertF-D706-Psalm23"
+  ],
+  "patches": [
+   "d706-m.diff"
+  ]
+ },
+ {
+  "name": "d706-r",
+  "commit": "ddec5cbde5c77b1459ca962a1d21b1a2b62fd546",
+  "pieces": [
+   "SchubertF/D706/SchubertF-D706-Psalm23"
+  ],
+  "patches": [
+   "d706-r.diff"
+  ]
+ },
+ {
+  "name": "d706-rp",
+  "commit": "ddec5cbde5c77b1459ca962a1d21b1a2b62fd546",
+  "pieces": [
+   "SchubertF/D706/SchubertF-D706-Psalm23"
+  ],
+  "patches": [
+   "d706-rp.diff"
+  ]
+ },
+ {
+  "name": "c-d1a627713",
+  "commit": "d1a627713ad6181968b827b7fdefe8e1f3cfbbdc",
+  "pieces": [
+   "SchubertF/D962/SchubertF-D962-TantumErgo"
+  ]
+ },
+ {
+  "name": "tantum-b",
+  "commit": "d1a627713ad6181968b827b7fdefe8e1f3cfbbdc",
+  "pieces": [
+   "SchubertF/D962/SchubertF-D962-TantumErgo"
+  ],
+  "patches": [
+   "tantum-b.diff"
+  ]
+ },
+ {
+  "name": "tantum-bm",
+  "commit": "d1a627713ad6181968b827b7fdefe8e1f3cfbbdc",
+  "pieces": [
+   "SchubertF/D962/SchubertF-D962-TantumErgo"
+  ],
+  "patches": [
+   "tantum-bm.diff"
+  ]
+ },
+ {
+  "name": "tantum-bml",
+  "commit": "d1a627713ad6181968b827b7fdefe8e1f3cfbbdc",
+  "pieces": [
+   "SchubertF/D962/SchubertF-D962-TantumErgo"
+  ],
+  "patches": [
+   "tantum-bml.diff"
+  ]
+ },
+ {
+  "name": "nacht-h",
+  "commit": "87dafd6c7d6864ffecae2d06e68bf23f8b0c0e6e",
+  "pieces": [
+   "SchubertF/D983/SchubertF-D983C_DieNacht"
+  ],
+  "patches": [
+   "nacht-h.diff"
+  ]
+ },
+ {
+  "name": "nacht-hf",
+  "commit": "87dafd6c7d6864ffecae2d06e68bf23f8b0c0e6e",
+  "pieces": [
+   "SchubertF/D983/SchubertF-D983C_DieNacht"
+  ],
+  "patches": [
+   "nacht-hf.diff"
+  ]
+ },
+ {
+  "name": "nacht-l",
+  "commit": "87dafd6c7d6864ffecae2d06e68bf23f8b0c0e6e",
+  "pieces": [
+   "SchubertF/D983/SchubertF-D983C_DieNacht"
+  ],
+  "patches": [
+   "nacht-l.diff"
+  ]
+ },
+ {
+  "name": "c-a4bde0a20",
+  "commit": "a4bde0a203c6360a1b9486a9e88b8c51ef4c7f00",
+  "pieces": [
+   "SousaJP/TheGladiator"
+  ]
+ },
+ {
+  "name": "glad-v",
+  "commit": "a4bde0a203c6360a1b9486a9e88b8c51ef4c7f00",
+  "pieces": [
+   "SousaJP/TheGladiator"
+  ],
+  "patches": [
+   "glad-v.diff"
+  ]
+ },
+ {
+  "name": "glad-vr",
+  "commit": "a4bde0a203c6360a1b9486a9e88b8c51ef4c7f00",
+  "pieces": [
+   "SousaJP/TheGladiator"
+  ],
+  "patches": [
+   "glad-vr.diff"
+  ]
+ },
+ {
+  "name": "glad-r",
+  "commit": "a4bde0a203c6360a1b9486a9e88b8c51ef4c7f00",
+  "pieces": [
+   "SousaJP/TheGladiator"
+  ],
+  "patches": [
+   "glad-r.diff"
+  ]
+ },
+ {
+  "name": "c-0d0fcd8aa",
+  "commit": "0d0fcd8aa778392ca45299c69b79cc66f80e336f",
+  "pieces": [
+   "ChopinFF/O10/chopin-op-10-09-wfi"
+  ]
+ },
+ {
+  "name": "wfi-ih",
+  "commit": "0d0fcd8aa778392ca45299c69b79cc66f80e336f",
+  "pieces": [
+   "ChopinFF/O10/chopin-op-10-09-wfi"
+  ],
+  "patches": [
+   "wfi-ih.diff"
+  ]
+ },
+ {
+  "name": "c-a71677681",
+  "commit": "a71677681eb89fca095b19b2828a38e99207e9a2",
+  "pieces": [
+   "ChopinFF/O10/chopin-op-10-09-wfi"
+  ]
+ },
+ {
+  "name": "ps-a4bde0a20-u",
+  "commit": "a4bde0a203c6360a1b9486a9e88b8c51ef4c7f00",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps-a.diff"
+  ],
+  "postpy": [
+   "post-keile.py"
+  ]
+ },
+ {
+  "name": "ps-071d420a8-u",
+  "commit": "071d420a8c0fd2c207db3faf7995a031b16e0736",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps-a.diff"
+  ],
+  "postpy": [
+   "post-keile.py"
+  ]
+ },
+ {
+  "name": "ps-2f85d3c36-u",
+  "commit": "2f85d3c366dafc2094751b467061c371bd04d3e5",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps-a.diff"
+  ],
+  "postpy": [
+   "post-keile.py"
+  ]
+ },
+ {
+  "name": "ps-030f91b51-u",
+  "commit": "030f91b5151c9668c3afc6e103d18bdb79244e94",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps-a.diff"
+  ],
+  "postpy": [
+   "post-keile.py"
+  ]
+ },
+ {
+  "name": "ps-08befee60-u",
+  "commit": "08befee60faada05b171d79bde866c0612ee2aa0",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps.diff"
+  ]
+ },
+ {
+  "name": "ps-a4bde0a20-nb-u",
+  "commit": "a4bde0a203c6360a1b9486a9e88b8c51ef4c7f00",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "patches": [
+   "ps-a4bde0a20-nb.diff"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps-a.diff"
+  ],
+  "postpy": [
+   "post-keile.py"
+  ]
+ },
+ {
+  "name": "ps-e4c63b83a-nb-u",
+  "commit": "e4c63b83af01fbb5c2f1013a05f2716dc8c6510a",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "patches": [
+   "ps-e4c63b83a-nb.diff"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps-a.diff"
+  ],
+  "postpy": [
+   "post-keile.py"
+  ]
+ },
+ {
+  "name": "ps-071d420a8-nb-u",
+  "commit": "071d420a8c0fd2c207db3faf7995a031b16e0736",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "patches": [
+   "ps-071d420a8-nb.diff"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps-a.diff"
+  ],
+  "postpy": [
+   "post-keile.py"
+  ]
+ },
+ {
+  "name": "ps-69917be23-nb-u",
+  "commit": "69917be232725035fc8243109317cb62b856de0c",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "patches": [
+   "ps-69917be23-nb.diff"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps-a.diff"
+  ],
+  "postpy": [
+   "post-keile.py"
+  ]
+ },
+ {
+  "name": "ps-54d907f00-nb-u",
+  "commit": "54d907f00f1fd5f41f7b412b3d298cf1a7a995f7",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "patches": [
+   "ps-54d907f00-nb.diff"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps-a.diff"
+  ],
+  "postpy": [
+   "post-keile.py"
+  ]
+ },
+ {
+  "name": "ps-b9bde4ba9-nb-u",
+  "commit": "b9bde4ba93cf93b4a59820d5155255d8c146d462",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "patches": [
+   "ps-b9bde4ba9-nb.diff"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps-a.diff"
+  ],
+  "postpy": [
+   "post-keile.py"
+  ]
+ },
+ {
+  "name": "ps-5b56b5bce-nb-u",
+  "commit": "5b56b5bce8ff80f96f4488adbc7c2ed16cdf7cee",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "patches": [
+   "ps-5b56b5bce-nb.diff"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps-a.diff"
+  ],
+  "postpy": [
+   "post-keile.py"
+  ]
+ },
+ {
+  "name": "ps-69505fa56-nb-u",
+  "commit": "69505fa56dd801ce005deff37f9902f708bb19ea",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "patches": [
+   "ps-69505fa56-nb.diff"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps-a.diff"
+  ],
+  "postpy": [
+   "post-keile.py"
+  ]
+ },
+ {
+  "name": "ps-2f85d3c36-nb-u",
+  "commit": "2f85d3c366dafc2094751b467061c371bd04d3e5",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "patches": [
+   "ps-2f85d3c36-nb.diff"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps-a.diff"
+  ],
+  "postpy": [
+   "post-keile.py"
+  ]
+ },
+ {
+  "name": "ps-030f91b51-nb-u",
+  "commit": "030f91b5151c9668c3afc6e103d18bdb79244e94",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "patches": [
+   "ps-030f91b51-nb.diff"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps-a.diff"
+  ],
+  "postpy": [
+   "post-keile.py"
+  ]
+ },
+ {
+  "name": "ps-08befee60-nb-u",
+  "commit": "08befee60faada05b171d79bde866c0612ee2aa0",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "patches": [
+   "ps-08befee60-nb.diff"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps.diff"
+  ]
+ },
+ {
+  "name": "sor3-u0",
+  "commit": "f5ffed56bfa313763a5f7befc0bb15a9699b0f8e",
+  "pieces": [
+   "SorF/O2/sor_op2_3"
+  ],
+  "convert": true,
+  "post": [
+   "post-sor3.diff"
+  ]
+ },
+ {
+  "name": "sor3-v4-u",
+  "commit": "f5ffed56bfa313763a5f7befc0bb15a9699b0f8e",
+  "pieces": [
+   "SorF/O2/sor_op2_3"
+  ],
+  "patches": [
+   "sor3-v4.diff"
+  ],
+  "convert": true,
+  "post": [
+   "post-sor3.diff"
+  ]
+ },
+ {
+  "name": "sor3-s-u",
+  "commit": "f5ffed56bfa313763a5f7befc0bb15a9699b0f8e",
+  "pieces": [
+   "SorF/O2/sor_op2_3"
+  ],
+  "patches": [
+   "sor3-s.diff"
+  ],
+  "convert": true,
+  "post": [
+   "post-sor3.diff"
+  ]
+ }
+]

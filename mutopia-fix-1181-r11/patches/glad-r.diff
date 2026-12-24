@@ -1,0 +1,13 @@
+diff --git 1/ftp/SousaJP/TheGladiator/TheGladiator.ly 2/ftp/SousaJP/TheGladiator/TheGladiator.ly
+index 57ff89ce5..843b083f6 100644
+--- 1/ftp/SousaJP/TheGladiator/TheGladiator.ly
++++ 2/ftp/SousaJP/TheGladiator/TheGladiator.ly
+@@ -162,7 +162,7 @@ upper = \relative c' {
+       <<
+         \stemDown { bf'1^( | bf4) } \\
+         \stemDown { bf,1_( | bf4) } \\
+-        \stemDown { e4\rest <d f> <d f> <d f> | <d f> }
++        \stemDown { r4 <d f> <d f> <d f> | <d f> }
+       >> r4 r2
+     }
+   }

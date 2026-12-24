@@ -1,0 +1,43 @@
+diff --git 1/ftp/SorF/O2/sor_op2_3/sor_op2_3.ly 2/ftp/SorF/O2/sor_op2_3/sor_op2_3.ly
+index 98d16a66f..5948bd417 100644
+--- 1/ftp/SorF/O2/sor_op2_3/sor_op2_3.ly
++++ 2/ftp/SorF/O2/sor_op2_3/sor_op2_3.ly
+@@ -157,24 +157,24 @@ lowerVoiceMaggiore = \relative c''{
+   \repeat volta 2 {
+     \stemDown
+     \partial 8*1 s8|								%16 part 2
+-    << {\stemDown d16 a cis a d a e' a,|} \\ {d,,2} >>				%17
+-    << {\stemDown fis''16 a, d a fis' a, fis' a,|} \\ {d,,2}>>			%18
+-    << {\stemDown <g'' e>16 a, <g' e> a, <g' e> a, <g' e> a,|} \\ {d,,2}>>	%19
+-    << {\stemDown <fis'' d>16 a, <fis' d> a, fis' a, fis' a,|} \\ {d,,2}>>	%20
+-    << {\stemDown d''16 a cis a d a e' a,|} \\ {d,,2} >>				%21
+-    << {\stemDown fis''16 a, d a fis' a, fis' a,|} \\ {d,,2} >>			%22
+-    << {\stemDown e''16 a, cis a d a d a|} \\ {a,2} >>				%23
++    << {\voiceFour d16 a cis a d a e' a,|} \\ {d,,2} >>				%17
++    << {\voiceFour fis''16 a, d a fis' a, fis' a,|} \\ {d,,2}>>			%18
++    << {\voiceFour <g'' e>16 a, <g' e> a, <g' e> a, <g' e> a,|} \\ {d,,2}>>	%19
++    << {\voiceFour <fis'' d>16 a, <fis' d> a, fis' a, fis' a,|} \\ {d,,2}>>	%20
++    << {\voiceFour d''16 a cis a d a e' a,|} \\ {d,,2} >>				%21
++    << {\voiceFour fis''16 a, d a fis' a, fis' a,|} \\ {d,,2} >>			%22
++    << {\voiceFour e''16 a, cis a d a d a|} \\ {a,2} >>				%23
+   }
+   \alternative { {<cis' a,>8 r4 r8} {<cis a,>8 r4 r8} }				%24 end 3rd repeat
+ 
+   \repeat volta 2 {
+-    << {\stemDown <g' e!>16 a, <g' e> a, <fis' d> a, <fis' d> a,|} \\ { a,2} >>	%25
+-    << {\stemDown <e'' cis>16 a, <e' cis> a, d a fis' a,|} \\ {a,2} >>		%26
+-    << {\stemDown <g'' e>16 a, <g' e> a, <fis' d> a, <fis' d> a,|} \\ {a,2} >>	%27
+-    << {\stemDown cis'16 a d a cis8 a|} \\ {a,2} >>				%28
+-    << {\stemDown d'16 a cis a d a e' a,|} \\ {d,,2} >>				%29
+-    << {\stemDown fis''16 a, d a fis d' c d|} \\ {d,,2} >>			%30
+-    << {\stemDown b''16 dis e b \stemUp a[ d] g,[ cis]|} \\ { g4 a8 a,} >>	%31
++    << {\voiceFour <g' e!>16 a, <g' e> a, <fis' d> a, <fis' d> a,|} \\ { a,2} >>	%25
++    << {\voiceFour <e'' cis>16 a, <e' cis> a, d a fis' a,|} \\ {a,2} >>		%26
++    << {\voiceFour <g'' e>16 a, <g' e> a, <fis' d> a, <fis' d> a,|} \\ {a,2} >>	%27
++    << {\voiceFour cis'16 a d a cis8 a|} \\ {a,2} >>				%28
++    << {\voiceFour d'16 a cis a d a e' a,|} \\ {d,,2} >>				%29
++    << {\voiceFour fis''16 a, d a fis d' c d|} \\ {d,,2} >>			%30
++    << {\voiceFour b''16 dis e b a[ d] g,[ cis]|} \\ { g4 a8 a,} >>	%31
+     d,16 cis'' g cis fis,8 r|							%32
+   }										%end 4th repeat
+ }										%end lowerVoice

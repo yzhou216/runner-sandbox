@@ -1,0 +1,41 @@
+diff --git 1/ftp/SchubertF/D962/SchubertF-D962-TantumErgo/SchubertF-D962-TantumErgo.ly 2/ftp/SchubertF/D962/SchubertF-D962-TantumErgo/SchubertF-D962-TantumErgo.ly
+index 696218080..e5ba92123 100644
+--- 1/ftp/SchubertF/D962/SchubertF-D962-TantumErgo/SchubertF-D962-TantumErgo.ly
++++ 2/ftp/SchubertF/D962/SchubertF-D962-TantumErgo/SchubertF-D962-TantumErgo.ly
+@@ -102,9 +102,6 @@ DYNEXO =
+ PINEXO =
+ #(define-music-function (parser location beg-end) (pair?)
+    #{ \once \override Hairpin #'extra-offset = #$beg-end #})
+-%----- HAUTEUR D'UNE BARRE DE LIGATURE
+-BEAMPOS = #(define-music-function (parser location beg-end) (pair?)
+-             #{ \once \override Beam #'positions = #$beg-end #})
+ %----- HAUTEUR D'UNE LIAISON
+ SLURINSIDE = \once \override Script #'avoid-slur = #'inside
+ %----- SCRIPT / MARKUP
+@@ -508,7 +505,7 @@ oboeA = \context Staff \relative do'' \new Voice {
+   \oneVoice R1
+   %--- 8-11
+   r2 r8 \voiceOne sib([ mib solb])
+-  fa4 ~ \BEAMPOS #'(6.2 . 5.8) fa16([ mib re \grace fa32 mib16] re8) sib[ lab!^>( sol16 fa)]
++  fa4 ~ fa16([ mib re \grace fa32 mib16] re8) sib[ lab!^>( sol16 fa)]
+   mib8 sib'4 sib8( sib[ sib sib sol])
+   do4 ~ do8 \oneVoice r8 \voiceOne solb'4(fa8) \oneVoice r8
+   %--- 12-15
+@@ -519,7 +516,7 @@ oboeA = \context Staff \relative do'' \new Voice {
+   %--- 16-19
+   \voiceOne fa4. fa8 sol![ sol fa mib]
+   re4.( do8 sib) sib[sib' solb]
+-  fa4 ~ \BEAMPOS #'(6.2 . 5.8) fa16([ mib re \grace fa32 mib16]) re8 sib4^.( sib8^.)
++  fa4 ~ fa16([ mib re \grace fa32 mib16]) re8 sib4^.( sib8^.)
+   sib4 r4 r2
+   %--- 20-26
+   \oneVoice r2 r8 solb'8 ^\SOLO (fa16([ dob' lab fa]
+@@ -704,7 +701,7 @@ clarinettiA = \context Staff \relative do' \new Voice {
+   re4 re8 \oneVoice r8 \voiceOne re4 ~ re8 \oneVoice r8 \voiceOne
+   sol4. sol8 la[ la sol fa]
+   mi4.( re8 do) do[ do' lab]
+-  sol4 ~ \BEAMPOS #'(6.2 . 5.8) sol16[ fa mi \grace sol32 fa16] mi8 \oneVoice r8 r4
++  sol4 ~ sol16[ fa mi \grace sol32 fa16] mi8 \oneVoice r8 r4
+   %--- 19-22
+   r2 r8 mib8 ^\SOLO ~ mib16([ sib'! sol reb]
+   do8) r8 r4 r2

@@ -1,0 +1,16 @@
+diff --git 1/ftp/ChopinFF/O10/chopin-op-10-09-wfi/chopin-op-10-09-wfi.ly 2/ftp/ChopinFF/O10/chopin-op-10-09-wfi/chopin-op-10-09-wfi.ly
+index 9e11777c9..5cceebc01 100644
+--- 1/ftp/ChopinFF/O10/chopin-op-10-09-wfi/chopin-op-10-09-wfi.ly
++++ 2/ftp/ChopinFF/O10/chopin-op-10-09-wfi/chopin-op-10-09-wfi.ly
+@@ -481,10 +481,7 @@ dynamics = \new Dynamics {
+ %%%%======== ------------------------------------------------ ---------
+   s4.
+   \crescTextCresc
+-  \once\set crescendoText = \markup {
+-    sempre \hspace #9.5 stretto
+-    \hspace #9.5 e \hspace #9.5 "più"
+-  }
++  \once\set crescendoText = \markup { sempre stretto e "più" }
+   s16\< s16*5                                                       | % Takt 23
+ %%%%======== ------------------------------------------------ ---------
+   s2.                       | % Takt 24

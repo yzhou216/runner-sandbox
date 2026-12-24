@@ -1,0 +1,19 @@
+diff --git 1/ftp/SchubertF/D983/SchubertF-D983C_DieNacht/SchubertF-D983C_DieNacht.ly 2/ftp/SchubertF/D983/SchubertF-D983C_DieNacht/SchubertF-D983C_DieNacht.ly
+index 3425dc15a..e684cd027 100644
+--- 1/ftp/SchubertF/D983/SchubertF-D983C_DieNacht/SchubertF-D983C_DieNacht.ly
++++ 2/ftp/SchubertF/D983/SchubertF-D983C_DieNacht/SchubertF-D983C_DieNacht.ly
+@@ -117,10 +117,10 @@ TSCREXO =
+ #(define-music-function (parser location beg-end) (pair?)
+    #{ \once \override TextScript #'extra-offset = #$beg-end #})
+ %----- MARKUPS DE PAROLES
+-SCHWEI  = \markup { \hspace #-1.5 \fontsize #0.4 "schwei - gend" }
+-SCHWEIB = \markup { \hspace #-1 \fontsize #0.4 "schwei   -   gend" }
+-AUSDER  = \markup { \hspace #-1.5 \fontsize #0.4 "aus der   Fer   -    ne" }
+-AUSDERB = \markup { \hspace #-2.5 \fontsize #0.4 "aus der   Fer  -   ne" }
++SCHWEI  = \markup { "schwei - gend" }
++SCHWEIB = \markup { "schwei   -   gend" }
++AUSDER  = \markup { "aus der   Fer   -    ne" }
++AUSDERB = \markup { "aus der   Fer  -   ne" }
+ 
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ %                                           A. POEME

@@ -1,0 +1,59 @@
+diff --git 1/ftp/SchubertF/D983/SchubertF-D983C_DieNacht/SchubertF-D983C_DieNacht.ly 2/ftp/SchubertF/D983/SchubertF-D983C_DieNacht/SchubertF-D983C_DieNacht.ly
+index 3425dc15a..3879e894f 100644
+--- 1/ftp/SchubertF/D983/SchubertF-D983C_DieNacht/SchubertF-D983C_DieNacht.ly
++++ 2/ftp/SchubertF/D983/SchubertF-D983C_DieNacht/SchubertF-D983C_DieNacht.ly
+@@ -116,11 +116,6 @@ SFORZATO = \markup { \fontsize #3.8 \musicglyph #"scripts.sforzato" }
+ TSCREXO =
+ #(define-music-function (parser location beg-end) (pair?)
+    #{ \once \override TextScript #'extra-offset = #$beg-end #})
+-%----- MARKUPS DE PAROLES
+-SCHWEI  = \markup { \hspace #-1.5 \fontsize #0.4 "schwei - gend" }
+-SCHWEIB = \markup { \hspace #-1 \fontsize #0.4 "schwei   -   gend" }
+-AUSDER  = \markup { \hspace #-1.5 \fontsize #0.4 "aus der   Fer   -    ne" }
+-AUSDERB = \markup { \hspace #-2.5 \fontsize #0.4 "aus der   Fer  -   ne" }
+ 
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ %                                           A. POEME
+@@ -347,12 +342,12 @@ tenoreII = \relative do'' {
+   dod4 re8 re4( si8)
+   dod4 r8 r4 r8
+   %--- 12
+-  la4_\SCHWEI ( lad8) si4 r8
+-  si4_\SCHWEI ( sid8) dod4 r8
++  la4( lad8) si4 r8
++  si4( sid8) dod4 r8
+   la4 dod8 re4 la8
+   dod4. re4 r8
+-  la4_\SCHWEIB ( do8) si4 r8
+-  si4_\SCHWEI ( re8) dod!4 r8
++  la4( do8) si4 r8
++  si4( re8) dod!4 r8
+   la4 dod8 re4 la8
+   %--- 19
+   dod4. re4\fermata la8
+@@ -596,11 +591,11 @@ bassoII = \relative do {
+   %--- 12
+   re4. sol!4 r8
+   mi4. la4 r8
+-  r4 r8 r fad_\AUSDER la
++  r4 r8 r fad la
+   la,4. re4 r8
+   re4. sol4 r8
+   mi4. la4 r8
+-  r4 r8 r fad_\AUSDERB la
++  r4 r8 r fad la
+   %--- 19
+   la,4. re4\fermata re8
+   re4.~ re4 re8
+@@ -704,9 +699,11 @@ dynPartBassoII = {
+       \new Voice = "tenoreI"   << \notePartTenoreI  \dynPartTenoreI  >>
+       \new Lyrics \lyricsto "tenoreI" \poemeI
+       \new Voice = "tenoreII"  << \notePartTenoreII \dynPartTenoreII >>
++      \new Lyrics \lyricmode { \skip 8 \skip 2.*11 schwei4. -- gend4 \skip 8 schwei4. -- gend4 \skip 8 \skip 2.*2 schwei4. -- gend4 \skip 8 schwei4. -- gend4 }
+       \new Voice = "bassoI"    << \notePartBassoI   \dynPartBassoI   >>
+       \new Lyrics \lyricsto "bassoI" \poemeI
+       \new Voice = "bassoII"   << \notePartBassoII  \dynPartBassoII  >>
++      \new Lyrics \lyricmode { \skip 8 \skip 2.*13 \skip 4. \skip 8 aus8 der Fer4. -- ne4 \skip 8 \skip 2.*2 \skip 4. \skip 8 aus8 der Fer4. -- ne4 }
+     >>
+   >>
+   \layout { }

@@ -1,0 +1,24 @@
+diff --git 1/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-chopin-25-02-wfp.ly 2/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-chopin-25-02-wfp.ly
+index 731f6b646..8de317964 100644
+--- 1/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-chopin-25-02-wfp.ly
++++ 2/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-chopin-25-02-wfp.ly
+@@ -719,7 +719,6 @@ keile = \relative c'{
+     s^\> s s      s s s       s s s       s \! s s          % Takt 34
+     #(Dynamik .5 3.4 #t)
+     s^\p s s      s s s       s s s       s s s             % Takt 35
+-    \break
+     s2^\markup {
+       \italic {
+         poco \hspace #8 a
+diff --git 1/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-chopin-25-02-wfp.ly 2/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-chopin-25-02-wfp.ly
+index 94a3bc341..cfab47fbc 100644
+--- 1/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-chopin-25-02-wfp.ly
++++ 2/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-chopin-25-02-wfp.ly
+@@ -675,7 +675,6 @@ keile = \relative c'{
+     s^\> s s      s s s       s s s       s \! s s          % Takt 34
+     #(Dynamik .5 3.4 #t)
+     s^\p s s      s s s       s s s       s s s             % Takt 35
+-    \break
+     %\overrideProperty #"Score.NonMusicalPaperColumn" #'line-break-system-details
+     %#'(Y-offset . 60)
+     #(Text 0 2.6 #t)
