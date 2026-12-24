@@ -274,12 +274,27 @@ def drawing_objects(page):
 
 
 def layout_key(doc):
-    key = []
-    for page in doc:
-        origins = sorted((round(ch[2][0] * 20) / 20, round(ch[2][1] * 20) / 20)
-                         for span in page.get_texttrace() for ch in span["chars"])
-        key.append((round(page.rect.width, 1), round(page.rect.height, 1), tuple(origins)))
-    return key
+    return [(round(page.rect.width, 1), round(page.rect.height, 1),
+             [(ch[2][0], ch[2][1]) for span in page.get_texttrace() for ch in span["chars"]])
+            for page in doc]
+
+
+def same_page(x, y, tol=0.05):
+    """Tell whether two pages have the same size and glyph origins within tol."""
+    if x[:2] != y[:2] or len(x[2]) != len(y[2]):
+        return False
+    grid = {}
+    for i, (px, py) in enumerate(y[2]):
+        grid.setdefault((round(px / 0.1), round(py / 0.1)), []).append(i)
+    used = set()
+    for px, py in x[2]:
+        cx, cy = round(px / 0.1), round(py / 0.1)
+        hit = next((i for dx in (-1, 0, 1) for dy in (-1, 0, 1) for i in grid.get((cx + dx, cy + dy), ())
+                    if i not in used and abs(y[2][i][0] - px) <= tol and abs(y[2][i][1] - py) <= tol), None)
+        if hit is None:
+            return False
+        used.add(hit)
+    return True
 
 
 def main():
@@ -311,10 +326,10 @@ def main():
         real = os.path.join(side, "real-" + name)
         if os.path.exists(real):
             a, b = layout_key(doc), layout_key(pymupdf.open(real))
-            if a == b:
-                rows.append(["L", label, "same", f"{len(a)} pages"])
+            diff = [i + 1 for i, (x, y) in enumerate(zip(a, b)) if not same_page(x, y)]
+            if len(a) == len(b) and not diff:
+                rows.append(["L", label, "same", f"{len(a)} pages, glyph origins within 0.05 pt"])
             else:
-                diff = [i + 1 for i, (x, y) in enumerate(zip(a, b)) if x != y]
                 rows.append(["L", label, "differs", f"{len(a)} vs {len(b)} pages, pages {diff[:10]}"])
         else:
             rows.append(["L", label, "missing", ""])

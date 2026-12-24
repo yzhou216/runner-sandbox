@@ -1,0 +1,163 @@
+diff --git b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/book-titling.ily a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/book-titling.ily
+index 9790dc27..f1858dd3 100644
+--- b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/book-titling.ily
++++ a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/book-titling.ily
+@@ -25,7 +25,6 @@
+                              arg)))
+ 
+ %%% Guile does not deal with accented letters
+-#(use-modules (ice-9 regex))
+ %%;; actually defined below, in a closure
+ #(define-public string-upper-case #f)
+ #(define accented-char-upper-case? #f)
+@@ -44,18 +43,8 @@
+           (group-by-2 (string->list lower-case-accented-string) (list)))
+          (upper-case-accented-chars
+           (group-by-2 (string->list upper-case-accented-string) (list))))
+-     (set! string-upper-case
+-           (lambda (str)
+-             (define (replace-chars str froms tos)
+-               (if (null? froms)
+-                   str
+-                   (replace-chars (regexp-substitute/global #f (car froms) str
+-                                                            'pre (car tos) 'post)
+-                                  (cdr froms)
+-                                  (cdr tos))))
+-             (string-upcase (replace-chars str
+-                                           lower-case-accented-chars
+-                                           upper-case-accented-chars))))
++     ;; Guile 2 and later upcase accented letters themselves
++     (set! string-upper-case string-upcase)
+      (set! accented-char-upper-case?
+            (lambda (char1 char2)
+              (member (string char1 char2) upper-case-accented-chars string=?)))
+@@ -255,8 +244,9 @@ scoreTitleMarkup = \markup \null
+ 
+   %--Function to detect positive page numbers
+   #(define (print-positive-page-number layout props arg)
+-     (if (> (chain-assoc-get 'page:page-number props -1) 0)
+-         (create-page-number-stencil layout props arg)
++     (if (and (> (chain-assoc-get 'page:page-number props -1) 0)
++              (eq? (ly:output-def-lookup layout 'print-page-number) #t))
++         (interpret-markup layout props arg)
+          empty-stencil))
+ 
+   evenHeaderMarkup = \markup { \column { \on-the-fly #print-positive-page-number { \abs-fontsize #10 \even-header \null } } }
+@@ -314,6 +304,32 @@ scoreTitleMarkup = \markup \null
+ #(define *book-title* (make-parameter ""))
+ #(define *use-rehearsal-numbers* (make-parameter #f))
+ 
++#(define-markup-command (chapter-title layout props title) (markup?)
++   (interpret-markup layout props
++                     (markup #:column (#:vspace 3
++                                                #:pad-markup 3 #:fill-line (#:fontsize 5 title)))))
++
++#(define-markup-command (section-title layout props title) (markup?)
++   (interpret-markup layout props
++                     (markup #:column (#:vspace 1
++                                                #:fill-line (#:fontsize 3 title)
++                                                #:vspace 1))))
++
++#(define-markup-command (piece-title layout props title) (markup?)
++   (interpret-markup layout props
++                     (markup #:fill-line (#:override '(line-width . 80) #:bold title))))
++
++#(define-markup-command (rehearsal-number layout props number) (markup?)
++   (interpret-markup layout props
++                     (markup #:huge #:bold number)))
++
++#(define-markup-command (piece-title-with-number layout props number title)
++   (markup? markup?)
++   (interpret-markup layout props
++                     (markup #:rehearsal-number number
++                             #:hspace 1
++                             #:huge title)))
++
+ useRehearsalNumbers =
+ #(define-music-function (use-numbers) (boolean?)
+    (*use-rehearsal-numbers* use-numbers)
+@@ -361,31 +377,4 @@ titledPiece =
+    (add-no-page-break (*parser*))
+    (make-music 'Music 'void #t))
+ 
+-#(define-markup-command (chapter-title layout props title) (markup?)
+-   (interpret-markup layout props
+-                     (markup #:column (#:vspace 3
+-                                                #:pad-markup 3 #:fill-line (#:fontsize 5 title)))))
+-
+-#(define-markup-command (section-title layout props title) (markup?)
+-   (interpret-markup layout props
+-                     (markup #:column (#:vspace 1
+-                                                #:fill-line (#:fontsize 3 title)
+-                                                #:vspace 1))))
+-
+-#(define-markup-command (piece-title layout props title) (markup?)
+-   (interpret-markup layout props
+-                     (markup #:fill-line (#:override '(line-width . 80) #:bold title))))
+-
+-#(define-markup-command (rehearsal-number layout props number) (markup?)
+-   (interpret-markup layout props
+-                     (markup #:huge #:bold number)))
+-
+-#(define-markup-command (piece-title-with-number layout props number title)
+-   (markup? markup?)
+-   (interpret-markup layout props
+-                     (markup #:rehearsal-number number
+-                             #:hspace 1
+-                             #:huge title)))
+-
+-
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+diff --git b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-06-clefs-expl.ily a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-06-clefs-expl.ily
+index bbf66e50..85709b85 100644
+--- b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-06-clefs-expl.ily
++++ a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-06-clefs-expl.ily
+@@ -10,13 +10,13 @@ inlineScoreTenorClefExp = \markup {
+         \remove Time_signature_engraver
+       }
+       {
+-        \new Voice = "upper"
+         \set Staff.instrumentName = \markup {
+           \column \center-align {
+             "The notes"
+             \line { "written thus:" }
+           }
+         }
++        \new Voice = "upper"
+         \relative c {
+           \clef "neomensural-c4"
+           \cadenzaOn
+@@ -62,8 +62,8 @@ inlineScoreCounterTenorClefExp = \markup {
+         \remove Time_signature_engraver
+       }
+       {
+-        \new Voice = "upper"
+         \set Staff.instrumentName = \markup {"when written thus:" }
++        \new Voice = "upper"
+         \relative c {
+           \clef "neomensural-c3"
+           \cadenzaOn
+@@ -104,8 +104,8 @@ inlineScoreSopranoClefExp = \markup {
+         \remove Time_signature_engraver
+       }
+       {
+-        \new Voice = "upper"
+         \set Staff.instrumentName = \markup {"when written thus:" }
++        \new Voice = "upper"
+         \relative c'{
+           \clef "neomensural-c1"
+           \cadenzaOn
+diff --git b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-07-notes.ily a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-07-notes.ily
+index fccd4eaf..a02b472e 100644
+--- b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-07-notes.ily
++++ a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-07-notes.ily
+@@ -13,8 +13,8 @@ inlineScoreNotesRests = \markup {
+         \remove Clef_engraver
+       }
+       {
+-        \new Voice = "upper"
+         \set Staff.instrumentName = "Notes"
++        \new Voice = "upper"
+         \relative c''{
+           \cadenzaOn
+           s4 c1 \bar "|" c2 \bar "|" c4 \bar "|" c8 \bar "|" c16 \bar "|" c32 \bar "||"

@@ -1,0 +1,13 @@
+diff --git i/ftp/RachmaninoffS/O23/rach-prelude23-04/rach-prelude23-04.ly w/ftp/RachmaninoffS/O23/rach-prelude23-04/rach-prelude23-04.ly
+index f0ca810..8b3a359 100644
+--- i/ftp/RachmaninoffS/O23/rach-prelude23-04/rach-prelude23-04.ly
++++ w/ftp/RachmaninoffS/O23/rach-prelude23-04/rach-prelude23-04.ly
+@@ -646,7 +646,7 @@ Dynamics = {
+   \moveDyn -2 #'(0 . -1.5) s4.\p
+   \once \override Hairpin.Y-offset = 1.5 s4.\< |
+   s2\f \skip 4*1/3 <>\> \skip 4*2/3 |
+-  \moveDyn -2 #'(0 . -0.5) s2\p
++  s2\p
+   \once \override DynamicTextSpanner.bound-details.left.stencil-offset = #'(-0.5 . 1.5) s4\dim |
+   \skip 2. |
+ 

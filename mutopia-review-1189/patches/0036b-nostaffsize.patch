@@ -1,0 +1,96 @@
+diff --git i/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_continuo.ly w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_continuo.ly
+index 24b38ee..66ca1d4 100644
+--- i/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_continuo.ly
++++ w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_continuo.ly
+@@ -1,7 +1,6 @@
+ #(ly:set-option 'relative-includes #t)
+ 
+ layoutStaffSize = #16.5
+-#(set-global-staff-size layoutStaffSize)
+ \include "common/bwv0036b.ily"
+ \include "common/singleInstScore.ily"
+ 
+diff --git i/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_flute.ly w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_flute.ly
+index 6dd76a1..52af273 100644
+--- i/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_flute.ly
++++ w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_flute.ly
+@@ -1,7 +1,6 @@
+ #(ly:set-option 'relative-includes #t)
+ 
+ layoutStaffSize = #17.5
+-#(set-global-staff-size layoutStaffSize)
+ \include "common/bwv0036b.ily"
+ \include "common/singleInstScore.ily"
+ 
+diff --git i/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_oboe.ly w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_oboe.ly
+index 8065cc0..6dd7734 100644
+--- i/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_oboe.ly
++++ w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_oboe.ly
+@@ -1,7 +1,6 @@
+ #(ly:set-option 'relative-includes #t)
+ 
+ layoutStaffSize = #17.5
+-#(set-global-staff-size layoutStaffSize)
+ \include "common/bwv0036b.ily"
+ \include "common/singleInstScore.ily"
+ 
+diff --git i/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_viola.ly w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_viola.ly
+index a9657a7..61780ce 100644
+--- i/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_viola.ly
++++ w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_viola.ly
+@@ -1,7 +1,6 @@
+ #(ly:set-option 'relative-includes #t)
+ 
+ layoutStaffSize = #17.5
+-#(set-global-staff-size layoutStaffSize)
+ \include "common/bwv0036b.ily"
+ \include "common/singleInstScore.ily"
+ 
+diff --git i/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_violinI.ly w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_violinI.ly
+index a092a56..ef673ee 100644
+--- i/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_violinI.ly
++++ w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_violinI.ly
+@@ -1,7 +1,6 @@
+ #(ly:set-option 'relative-includes #t)
+ 
+ layoutStaffSize = #17.5
+-#(set-global-staff-size layoutStaffSize)
+ \include "common/bwv0036b.ily"
+ \include "common/singleInstScore.ily"
+ 
+diff --git i/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_violinII.ly w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_violinII.ly
+index 02247aa..c18cb19 100644
+--- i/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_violinII.ly
++++ w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_violinII.ly
+@@ -1,7 +1,6 @@
+ #(ly:set-option 'relative-includes #t)
+ 
+ layoutStaffSize = #17.5
+-#(set-global-staff-size layoutStaffSize)
+ \include "common/bwv0036b.ily"
+ \include "common/singleInstScore.ily"
+ 
+diff --git i/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_violin_solo.ly w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_violin_solo.ly
+index 4cc623f..d037ced 100644
+--- i/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_violin_solo.ly
++++ w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_violin_solo.ly
+@@ -1,7 +1,6 @@
+ #(ly:set-option 'relative-includes #t)
+ 
+ layoutStaffSize = #16.5
+-#(set-global-staff-size layoutStaffSize)
+ \include "common/bwv0036b.ily"
+ \include "common/singleInstScore.ily"
+ 
+diff --git i/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_vocal.ly w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_vocal.ly
+index 03b1517..f9f3e0e 100644
+--- i/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_vocal.ly
++++ w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_vocal.ly
+@@ -1,7 +1,6 @@
+ #(ly:set-option 'relative-includes #t)
+ 
+ layoutStaffSize = #13.5
+-#(set-global-staff-size layoutStaffSize)
+ \include "common/bwv0036b.ily"
+ 
+ \include "common/woodwindStaves.ily"

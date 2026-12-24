@@ -633,5 +633,237 @@
   "patches": [
    "restore-indent.patch"
   ]
+ },
+ {
+  "name": "r-head-clementi-op42",
+  "commit": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "pieces": [
+   "ClementiM/O42/clementi-op42"
+  ]
+ },
+ {
+  "name": "r-head-misc",
+  "commit": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "pieces": [
+   "DebussyC/L117/debussy-L117-prels",
+   "HallRB/TenthRegimentMarch",
+   "BeethovenLv/O2/LVB_Sonate_02no1_2"
+  ]
+ },
+ {
+  "name": "r-head-lwv43",
+  "commit": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "pieces": [
+   "LullyJB/LWV43/lwv43"
+  ]
+ },
+ {
+  "name": "v-0036b-mark",
+  "commit": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "pieces": [
+   "BachJS/BWV36b/bwv0036b"
+  ],
+  "patches": [
+   "0036b-mark.patch"
+  ]
+ },
+ {
+  "name": "v-0036b-noset",
+  "commit": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "pieces": [
+   "BachJS/BWV36b/bwv0036b"
+  ],
+  "patches": [
+   "0036b-noset.patch"
+  ]
+ },
+ {
+  "name": "v-0036b-nostaffsize",
+  "commit": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "pieces": [
+   "BachJS/BWV36b/bwv0036b"
+  ],
+  "patches": [
+   "0036b-nostaffsize.patch"
+  ]
+ },
+ {
+  "name": "v-clementi-nomark",
+  "commit": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "pieces": [
+   "ClementiM/O42/clementi-op42"
+  ],
+  "patches": [
+   "v-clementi-nomark.patch"
+  ]
+ },
+ {
+  "name": "v-lwv43-nomark",
+  "commit": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "pieces": [
+   "LullyJB/LWV43/lwv43"
+  ],
+  "patches": [
+   "v-lwv43-nomark.patch"
+  ]
+ },
+ {
+  "name": "v-sonate-offsets",
+  "commit": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "pieces": [
+   "RegerM/O42/sonate"
+  ],
+  "patches": [
+   "v-sonate-offsets.patch"
+  ]
+ },
+ {
+  "name": "v-bwv652-script",
+  "commit": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "pieces": [
+   "BachJS/BWV652/bwv652"
+  ],
+  "patches": [
+   "v-bwv652-script.patch"
+  ]
+ },
+ {
+  "name": "v-bwv660-text",
+  "commit": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "pieces": [
+   "BachJS/BWV660/bwv660"
+  ],
+  "patches": [
+   "v-bwv660-text.patch"
+  ]
+ },
+ {
+  "name": "v-bwv769-offset",
+  "commit": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "pieces": [
+   "BachJS/BWV769/bwv769"
+  ],
+  "patches": [
+   "v-bwv769-offset.patch"
+  ]
+ },
+ {
+  "name": "v-rach04-movedyn",
+  "commit": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "pieces": [
+   "RachmaninoffS/O23/rach-prelude23-04"
+  ],
+  "patches": [
+   "v-rach04-movedyn.patch"
+  ]
+ },
+ {
+  "name": "v-debussy-shape",
+  "commit": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "pieces": [
+   "DebussyC/L117/debussy-L117-prels"
+  ],
+  "patches": [
+   "v-debussy-shape.patch"
+  ]
+ },
+ {
+  "name": "u-adc5a9c23",
+  "commit": "adc5a9c2331e3686406c75c9afafc1b2cc18d0b7",
+  "pieces": [
+   "ClementiM/O42/clementi-op42"
+  ],
+  "convert": true,
+  "post": [
+   "clementi-hand.patch"
+  ]
+ },
+ {
+  "name": "u-c744addf4",
+  "commit": "c744addf4310bf24cf546d3f7bedd21417a1b2f5",
+  "pieces": [
+   "ClementiM/O42/clementi-op42"
+  ],
+  "convert": true,
+  "post": [
+   "clementi-hand.patch"
+  ]
+ },
+ {
+  "name": "u-ac569a6e7",
+  "commit": "ac569a6e790323d2ae3ba51deac66c0ba4fdf442",
+  "pieces": [
+   "ClementiM/O42/clementi-op42"
+  ],
+  "convert": true,
+  "post": [
+   "clementi-hand.patch"
+  ]
+ },
+ {
+  "name": "u-64c732746",
+  "commit": "64c7327466c055cb2ce79581fe1c04d5e2a4b8ac",
+  "pieces": [
+   "ClementiM/O42/clementi-op42"
+  ],
+  "convert": true,
+  "post": [
+   "clementi-hand.patch"
+  ]
+ },
+ {
+  "name": "u-f79fbcaf8",
+  "commit": "f79fbcaf808fb07a2bdc2a3b9d2e6dd2013b9289",
+  "pieces": [
+   "ClementiM/O42/clementi-op42"
+  ],
+  "convert": true,
+  "post": [
+   "clementi-hand.patch"
+  ]
+ },
+ {
+  "name": "u-5c62996c8",
+  "commit": "5c62996c8160b72ef9d611a236bddc46187cab10",
+  "pieces": [
+   "ClementiM/O42/clementi-op42"
+  ],
+  "convert": true,
+  "post": [
+   "clementi-hand.patch"
+  ]
+ },
+ {
+  "name": "u-e86cc8064",
+  "commit": "e86cc8064777afea8fbbd701b7f70d2ca0d0d800",
+  "pieces": [
+   "ClementiM/O42/clementi-op42"
+  ],
+  "convert": true,
+  "post": [
+   "clementi-hand.patch"
+  ]
+ },
+ {
+  "name": "u-36461e7d7",
+  "commit": "36461e7d754e425495f4344c762accefd0e27f43",
+  "pieces": [
+   "ClementiM/O42/clementi-op42"
+  ],
+  "convert": true,
+  "post": [
+   "clementi-hand.patch"
+  ]
+ },
+ {
+  "name": "u-fa80bfebe",
+  "commit": "fa80bfebef39b792adfd1f07696f6d72818021c8",
+  "pieces": [
+   "ClementiM/O42/clementi-op42"
+  ],
+  "convert": true,
+  "post": [
+   "clementi-hand.patch"
+  ]
  }
 ]

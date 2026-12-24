@@ -49,7 +49,7 @@ if [[ -n ${COLLIDE_DIR:-} && -n $out ]]; then
   done
   printf '%s\n' "$PWD" "${@: -1}" >"$side/run.txt"
   COLLIDE_TABLE=$side/grobs.tsv "$real" --evaluate="$(cat "$COLLIDE_SCM")" "${args[@]}" >"$side/log.txt" 2>&1 ||
-    printf 'colored pass failed\n' >>"$side/log.txt"
+    { printf 'colored pass failed\n'; tail -n 30 "$side/log.txt" | sed 's/^/  tail: /'; } >>"$side/log.txt"
   for f in "$side"/*.pdf; do
     [[ -e $f ]] || continue
     g=$(dirname -- "$out")/$(basename -- "$f")

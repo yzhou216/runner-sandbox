@@ -1,0 +1,70 @@
+diff --git i/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-1/L117-prel-1-lys/debussy-L117-prel-1-mus.ily w/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-1/L117-prel-1-lys/debussy-L117-prel-1-mus.ily
+index 5d6adca..09cbe66 100644
+--- i/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-1/L117-prel-1-lys/debussy-L117-prel-1-mus.ily
++++ w/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-1/L117-prel-1-lys/debussy-L117-prel-1-mus.ily
+@@ -55,8 +55,7 @@ upperOne =  \relative c' {
+ 
+ upperTwo =  \relative c' {
+   \preBrokenBeam \shiftNoteRight
+-  \shapeSlurEle bes4(-\hideP b8. c16 cis4)   | % 1
+-  \shapeSlurOne
++  bes4(-\hideP b8. c16 cis4)   | % 1
+   bes!( b8. c16 cis8. f16 \stemUp            | % 2
+   \shiftNoteNone
+   g8.)^\ten^( a16^.) g8.^\ten^( a16^.) g8.^\ten^( a16^.) | % 3
+@@ -79,8 +78,8 @@ upperTwo =  \relative c' {
+   g,8\rest <aes f c aes>4_.<bes f d bes>_.<c g ees c>8_.~  | %13
+   <c g ees c>8[ <des aes f des>_. \moveDynTwe
+   <ees bes g>_.^\< <f c aes>_.<g d b g>_.<bes f des bes>_.]\! | %14
+-  \shapeSlurQtr <g,g,>4(-\hideMF <e e,>8. <f f,>16 <fis fis,>8. <b b,>16) | %15
+-  <g g,>8.( <c c,>16) \shapeSlurSep <c d c,d>4.(-\hideF
++  <g,g,>4(-\hideMF <e e,>8. <f f,>16 <fis fis,>8. <b b,>16) | %15
++  <g g,>8.( <c c,>16) <c d c,d>4.(-\hideF
+   <e e,>8[ <g, a,g>8. <c c,>16])         | %16
+   \mBreak
+   <c d c,d>8.( <e e,>16 <g, a,g>4) \shapeSlurNint <c c,>\ten~\( | %17
+diff --git i/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-2/L117-prel-2-lys/debussy-L117-prel-2-mus.ily w/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-2/L117-prel-2-lys/debussy-L117-prel-2-mus.ily
+index ff6c008..655b451 100644
+--- i/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-2/L117-prel-2-lys/debussy-L117-prel-2-mus.ily
++++ w/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-2/L117-prel-2-lys/debussy-L117-prel-2-mus.ily
+@@ -320,11 +320,11 @@ lowerStaffTop = \relative c {
+   R1 * 2 |
+   r4 s |
+   s2 |
+-  r8 \shapeSlurOne af _\touPP _( [ bf ] ) s |
++  r8 af _\touPP _( [ bf ] ) s |
+ 
+   \barNumberCheck #8
+   s2 |
+-  r8 \shapeSlurOne af  _( [ bf ] ) s |
++  r8 af  _( [ bf ] ) s |
+   s4 \shapeSlurTwo <d'=' d,>-- ~ ( |
+   q8 <e e,> <d d,> <c c,> |
+   <bf bf,>16 <af af,> <bf bf,>4 <af af,>8 ) |
+@@ -455,7 +455,7 @@ lowerStaffTop = \relative c {
+   s2 |
+   fs8 \rest
+   \scaleDurations 4/11 {
+-    \stemUp \graceOn \shapeSlurFifteen fs16. (
++    \stemUp \graceOn fs16. (
+     \set stemLeftBeamCount = #3
+     \set stemRightBeamCount = #1
+     gs32
+@@ -470,7 +470,7 @@ lowerStaffTop = \relative c {
+   s4 |
+   af,8 \rest
+   \scaleDurations 4/11 {
+-    \stemUp \graceOn \shapeSlurSixteen af16. (
++    \stemUp \graceOn af16. (
+     \set stemLeftBeamCount = #3
+     \set stemRightBeamCount = #1
+     bf32
+@@ -500,7 +500,7 @@ lowerStaffTop = \relative c {
+   s4 |
+   af,8 \rest
+   \scaleDurations 4/11 {
+-    \stemUp \graceOn \shapeSlurEleven af16. _(
++    \stemUp \graceOn af16. _(
+     \set stemLeftBeamCount = #3
+     \set stemRightBeamCount = #1
+     bf32

@@ -18,7 +18,9 @@ job=$(jq --exit-status --arg n "$name" '.[] | select(.name == $n)' "$here/jobs.j
 commit=$(jq --raw-output .commit <<<"$job")
 mapfile -t patches < <(jq --raw-output '.patches // [] | .[]' <<<"$job")
 mapfile -t pieces < <(jq --raw-output '.pieces[]' <<<"$job")
-color=$(jq --raw-output '.color // true' <<<"$job")
+color=$(jq --raw-output 'if .color == false then "false" else "true" end' <<<"$job")
+convert=$(jq --raw-output 'if .convert == true then "true" else "false" end' <<<"$job")
+mapfile -t post < <(jq --raw-output '.post // [] | .[]' <<<"$job")
 mkdir -p evidence
 git config user.name sandbox
 git config user.email sandbox@example.org
@@ -33,6 +35,16 @@ git checkout --quiet --detach "$commit"
   done
 } | tee evidence/tree.txt
 for p in "${pieces[@]}"; do find "ftp/$p" -xtype l -print -delete; done
+# Commit + update: convert each piece as reproduce.sh does, then apply the
+# hand edits of the update (post patches)
+if [[ $convert == true ]]; then
+  for p in "${pieces[@]}"; do bash "$here/convert.sh" "ftp/$p" 2>&1 | tail -n 20 | tee --append evidence/tree.txt; done
+  for p in "${post[@]}"; do
+    git apply "$here/patches/$p"
+    printf 'applied after conversion %s\n' "$p" | tee --append evidence/tree.txt
+  done
+  git add --all && git commit --quiet --message="converted"
+fi
 printf '%s\n' "${pieces[@]}" >evidence/pieces.txt
 export COLLIDE_SCM=$here/color.scm
 if [[ $color == true ]]; then export COLLIDE_DIR=$PWD/colored; fi
@@ -108,9 +120,15 @@ HERE=$here nix shell --impure --expr "$PY" --command bash -c '
     python3 -I "$HERE/classify.py" evidence/classified scan/*.tsv
     for d in colored/*/*/*; do
       [[ -f $d/log.txt ]] || continue
-      printf "== %s\n" "$d"; grep -E "warning|error|failed" "$d/log.txt" | sort | uniq -c || true
+      printf "== %s\n" "$d"; grep -E "warning|error|failed|collide:" "$d/log.txt" | sort | uniq -c || true
+      grep -E "^  tail: " "$d/log.txt" || true
       [[ -s $d/grobs.tsv ]] || printf "empty grobs.tsv\n"
     done >evidence/colored-logs.txt
+    # Marks and text grobs of each colored run, to find marks printed twice
+    for d in colored/*/*/*; do
+      [[ -f $d/grobs.tsv ]] || continue
+      awk -F "\t" -v d="$d" '"'"'$2 ~ /^(RehearsalMark|TextMark|SegnoMark|CodaMark|SectionLabel|MetronomeMark|CaesuraScript|BreathingSign)$/ && !seen[$1]++ { print d "\t" $0 }'"'"' "$d/grobs.tsv"
+    done >evidence/marks.tsv
   fi' 2>&1 | tee evidence/scan.log
 files=()
 for piece in "${pieces[@]}"; do

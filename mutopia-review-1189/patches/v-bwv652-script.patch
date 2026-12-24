@@ -1,0 +1,13 @@
+diff --git i/ftp/BachJS/BWV652/bwv652/bwv652.ly w/ftp/BachJS/BWV652/bwv652/bwv652.ly
+index 3dc91c9..281659e 100644
+--- i/ftp/BachJS/BWV652/bwv652/bwv652.ly
++++ w/ftp/BachJS/BWV652/bwv652/bwv652.ly
+@@ -425,7 +425,7 @@ tenor = {
+     \global
+     \halsdown
+     \partial 4 d4
+-    e4 \once \override Script.extra-offset = #'(0 . 1.3) d4.\downprall c8
++    e4 d4.\downprall c8
+     h4.\downprall c8 d4
+     a2.
+     h8. cis16 cis4.\prallprall h16 cis

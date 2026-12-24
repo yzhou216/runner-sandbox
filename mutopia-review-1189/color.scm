@@ -84,15 +84,21 @@
     (else (list #f #f))))
 
 (define (collide:color g)
-  (let* ((s (collide:id g))
-         (name (grob::name g))
-         (rel (collide:relations g name)))
-    (format collide:port "~a\t~a\t~a\t~a\t~a\t~a\t~a\t~a\n"
-            s name (collide:origin g)
-            (collide:id (collide:axis-group g))
-            (collide:id (ly:grob-parent g X))
-            (collide:id (ly:grob-parent g Y))
-            (collide:id (car rel)) (collide:id (cadr rel)))
+  (let ((s (collide:id g)))
+    (catch #t
+      (lambda ()
+        (let* ((name (grob::name g))
+               (rel (collide:relations g name)))
+          (format collide:port "~a\t~a\t~a\t~a\t~a\t~a\t~a\t~a\n"
+                  s name (collide:origin g)
+                  (collide:id (collide:axis-group g))
+                  (collide:id (ly:grob-parent g X))
+                  (collide:id (ly:grob-parent g Y))
+                  (collide:id (car rel)) (collide:id (cadr rel)))))
+      (lambda (key . args)
+        (format collide:port "~a\t~a\t-\t0\t0\t0\t0\t0\n"
+                s (catch #t (lambda () (grob::name g)) (lambda _ 'Unnamed)))
+        (format (current-error-port) "collide: error ~s ~s\n" key args)))
     (list (/ (quotient s 65536) 255.0)
           (/ (remainder (quotient s 256) 256) 255.0)
           (/ (remainder s 256) 255.0))))

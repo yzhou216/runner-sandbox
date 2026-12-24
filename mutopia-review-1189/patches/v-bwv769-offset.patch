@@ -1,0 +1,30 @@
+diff --git i/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly w/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly
+index 8958230..8f78ded 100644
+--- i/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly
++++ w/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly
+@@ -822,8 +822,8 @@ altfive = {
+     e4 e\rest e\rest e4
+     %% Takt 55 ==================================================
+     \staffup a4  a g8 a h!4
+-    c8.b16 a8. as16 \once \override NoteHead.extra-offset = #'(0.7 . 0)
+-    \once \override Stem.extra-offset = #'(0.7 . 0) g2
++    c8.b16 a8. as16
++    g2
+   }
+ }
+ 
+diff --git i/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly w/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly
+index 445ec4c..f64c6fd 100644
+--- i/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly
++++ w/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly
+@@ -822,8 +822,8 @@ altfive = {
+     e4 e\rest e\rest e4
+     %% Takt 55 ==================================================
+     \staffup a4  a g8 a h!4
+-    c8.b16 a8. as16 \once \override NoteHead.extra-offset = #'(0.7 . 0)
+-    \once \override Stem.extra-offset = #'(0.7 . 0) g2
++    c8.b16 a8. as16
++    g2
+   }
+ }
+ 

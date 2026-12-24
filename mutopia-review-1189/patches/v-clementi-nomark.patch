@@ -1,0 +1,26 @@
+diff --git i/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-lyt-L37-handel.ily w/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-lyt-L37-handel.ily
+index a85c6f7..71814d5 100644
+--- i/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-lyt-L37-handel.ily
++++ w/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-lyt-L37-handel.ily
+@@ -7,7 +7,7 @@
+   \new PianoStaff <<
+     \set PianoStaff.connectArpeggios = ##t
+     \new Staff = "upper" { \LessonXXXVIIUpperA \LessonXXXVIIUpperB }
+-    \new Staff = "lower" \with { \consists "Mark_engraver" }
++    \new Staff = "lower"
+     {\LessonXXXVIILowerA \LessonXXXVIILowerB}
+   >>
+   \layout { \context { \Staff \consists "Span_arpeggio_engraver" } }
+diff --git i/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-lyt-L44-paradies.ily w/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-lyt-L44-paradies.ily
+index 697de69..670e06b 100644
+--- i/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-lyt-L44-paradies.ily
++++ w/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-lyt-L44-paradies.ily
+@@ -7,7 +7,7 @@
+ \score {
+   \new PianoStaff <<
+     \new Staff = "upper" { \clef treble \global \LessonXLIVsoprano }
+-    \new Staff = "lower" \with { \consists "Mark_engraver" }
++    \new Staff = "lower"
+     { \clef bass \global \LessonXLIVbass }
+   >>
+ 
