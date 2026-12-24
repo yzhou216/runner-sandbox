@@ -6,7 +6,10 @@ old head 9aa1d9321571318560955ce365f2950d062ed7ce, new head
 at c2acfd8f88ed448bcd3ef4756d13db1bed128005.  The review that started the
 round is on `mutopia/2026-12-23-review-1180c`.  A follow-up adds a commit
 that removes the line breaks of bars 57 to 71 of rach-prelude23-05, in the
-head 212a2b14ac9d2be6a6e877040109ab286ae6c032 on the same base.
+head 212a2b14ac9d2be6a6e877040109ab286ae6c032 on the same base.  The
+branch was pushed as eee2d24bb034d9d7bcdd36a0c28e6b970afeeeaf, with the
+trees of 212a2b14a commit for commit and a new message for 951470b0d,
+now 247f09780.
 
 Runner: ubuntu-latest, LilyPond 2.26.0 from the flake of each commit.
 
