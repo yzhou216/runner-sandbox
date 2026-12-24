@@ -1,0 +1,13 @@
+diff --git i/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/catacombae.ily w/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/catacombae.ily
+index 5256d422f..87aa2c6bb 100644
+--- i/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/catacombae.ily
++++ w/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/catacombae.ily
+@@ -85,7 +85,7 @@ upper = \relative c' {
+   <<
+     { \forceShiftBack \adjustTextY cs'2. _\pocoCresc | \forceShiftOn d2 ( a'4 ) }
+     \\
+-    { <a ^~ f ^~ a, _~ >2. | q }
++    { <a ~ f ~ a, ~ >2. | q }
+   >>
+   \clef treble
+   |

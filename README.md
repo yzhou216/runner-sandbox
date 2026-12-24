@@ -1,47 +1,30 @@
+# Mutopia Project: fourth fresh review of pull request 1180 (treewide/other-2) at eee2d24bb, every commit and its parent engraved with LilyPond 2.26.0, ink contacts measured from the vector geometry of the PDFs
+
+Pull request: <https://github.com/MutopiaProject/MutopiaProject/pull/1180>,
+head eee2d24bb034d9d7bcdd36a0c28e6b970afeeeaf, on treewide/unfold-repeats
+at c2acfd8f88ed448bcd3ef4756d13db1bed128005.
+
+Runner: ubuntu-latest, LilyPond 2.26.0 from the flake of each commit.
+
+`mutopia-review-1180d/` holds the workflow scripts, taken from
+`mutopia/2026-12-23-fix-1180k`:
+
+- `states.json`: each piece at the base and at each commit that changes
+  it, each piece at the head with point-and-click links, and the variants,
+  each a patch in `variants/`.
+- `measure.py` and `geom.py`: ink contacts, gaps, pages, staves, and MIDI
+  notes; `links.py`: point-and-click links.
+- `compare.py`, `crops.py`, and `crops-all.sh`: each state against its
+  parent, with crop sheets.
+- `reproduce.sh`: convert-ly 2.26.0 and `nix fmt` on the parent of each
+  update commit, against the commit.
+
+## Runs
+
+## Outcome
+
 <!--
 SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
-
-# runner-sandbox
-
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
-
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
-
-## Setup
-
-Fork this repository, then clone it into the agent's skills directory:
-
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
-
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
-
-## Contributing
-
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
-
-## License
-
-Licensed under `0BSD OR CC0-1.0`

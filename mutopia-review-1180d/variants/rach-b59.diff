@@ -1,0 +1,11 @@
+--- a/ftp/RachmaninoffS/O23/rach-prelude23-05/rach-prelude23-05.ly
++++ b/ftp/RachmaninoffS/O23/rach-prelude23-05/rach-prelude23-05.ly
+@@ -763,7 +763,7 @@
+   \unset Score.tempoHideNote
+   \tempo "Tempo I."
+   \set Score.tempoWholesPerMinute = #(ly:make-moment 108 4)
+-  s1\f | s2 s\cresc |\break
++  s1\f | s2 s\cresc |
+   s1*2 | \dyn -1.5 s1\ff |
+   s1 | s\f | s | \break | s1*3 |\break
+   s1\f | \noBreak

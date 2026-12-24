@@ -1,0 +1,14 @@
+diff --git i/ftp/RachmaninoffS/O23/rach-prelude23-05/rach-prelude23-05.ly w/ftp/RachmaninoffS/O23/rach-prelude23-05/rach-prelude23-05.ly
+index 4e1826cc0..cd4c3315f 100644
+--- i/ftp/RachmaninoffS/O23/rach-prelude23-05/rach-prelude23-05.ly
++++ w/ftp/RachmaninoffS/O23/rach-prelude23-05/rach-prelude23-05.ly
+@@ -467,9 +467,6 @@ LHone = \relative c, {
+   \oneVoice
+   s4 \tuplet 3/2 {
+     <d, e>16--( b g a, g'
+-    \shape #'(
+-               ((0 . 1) (0 . 0) (0 . -2) (0 . 0))
+-               ) Slur
+     g) (
+     <cis f>-- b g a, g')( g <cis fis> a) a( g a,) a( |
+   }

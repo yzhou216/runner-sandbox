@@ -1,0 +1,13 @@
+diff --git i/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/great-gate-allegro.ily w/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/great-gate-allegro.ily
+index 8da5d6742..27f585afd 100644
+--- i/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/great-gate-allegro.ily
++++ w/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/great-gate-allegro.ily
+@@ -343,7 +343,7 @@ allegroLower = \relative c {
+     }
+     \new Voice {
+       \voiceThree \acciaccatura { \slurDown \tieDown <ef,, ef' ~>8 }
+-      \shiftOff <ef ef'>1 ~ \adjustOctaveTie | \shiftOn q1
++      \shiftOff <ef ef'>1 ~ | \shiftOn q1
+     }
+   >>
+   \break

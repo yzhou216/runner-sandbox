@@ -1,0 +1,15 @@
+diff --git i/ftp/RachmaninoffS/O23/rach-prelude23-05/rach-prelude23-05.ly w/ftp/RachmaninoffS/O23/rach-prelude23-05/rach-prelude23-05.ly
+index 4e1826cc0..0f1c9b14a 100644
+--- i/ftp/RachmaninoffS/O23/rach-prelude23-05/rach-prelude23-05.ly
++++ w/ftp/RachmaninoffS/O23/rach-prelude23-05/rach-prelude23-05.ly
+@@ -326,10 +326,6 @@ RHtwo = \relative c' {
+   % page 4
+   <cis e>4 q s2 | s1 |
+   s4 <g' b> <b d>2 | s
+-  \shape #'(
+-             ((-0.2 . 0) (0 . -2) (0 . -1.8) (0 . 0))
+-             ((0 . 1.1) (0 . 1.1) (0 . 1.2) (0 . 1.2))
+-             ) Tie
+   dis, ~ |
+   dis4 <d e>--( <cis f>-- <cis fis>--)
+ 

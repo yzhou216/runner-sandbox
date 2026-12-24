@@ -1,0 +1,13 @@
+diff --git i/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba-allegro-brio.ily w/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba-allegro-brio.ily
+index ab5bdae1e..7abac2369 100644
+--- i/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba-allegro-brio.ily
++++ w/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba-allegro-brio.ily
+@@ -59,7 +59,7 @@ upperAllegroBrio = \relative c' {
+   | \acciaccatura { \slurUp d8 } <c fs, d>8 r
+   \acciaccatura { \slurUp c8 } <bf g bf,> r
+   \clef bass
+-  | \acciaccatura { \slurUp f8 } <e c e,>8 r
++  | \acciaccatura { f8 } <e c e,>8 r
+   \acciaccatura { \slurUp ef8 } <df af f> r
+   | \acciaccatura { d8 } <c fs, d>8 r
+   \acciaccatura { \slurUp c8 } <bf g bf,> r

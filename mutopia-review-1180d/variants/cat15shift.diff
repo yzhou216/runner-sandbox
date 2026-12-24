@@ -1,0 +1,13 @@
+diff --git i/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/catacombae.ily w/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/catacombae.ily
+index 5256d422f..9199f6fd5 100644
+--- i/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/catacombae.ily
++++ w/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/catacombae.ily
+@@ -77,7 +77,7 @@ upper = \relative c' {
+   | <bf' g' bf>2. \fermata
+   |
+   <<
+-    { \forceShiftOn \slurAdjustTwo d2. ( \p | cs2. ) } % bar #16
++    { \slurAdjustTwo d2. ( \p | cs2. ) } % bar #16
+     \\
+     { <e, _~ a ~ e' ^~> | q }
+   >>
