@@ -1,0 +1,58 @@
+diff --git i/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-music.ly w/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-music.ly
+index 3ff261c..f040260 100644
+--- i/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-music.ly
++++ w/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-music.ly
+@@ -94,7 +94,7 @@ guitaronemelody =  \relative c''' {
+     c'16[ ( d dis]
+     \revert Flag.stroke-style
+   }
+-  e8)-. f-. e-. d!-. c4-. b-.
++  e8)-. f-. e-. d-. c4-. b-.
+   % 21
+   e4 fis g gis
+   e   fis g gis
+@@ -142,7 +142,7 @@ guitaronemelody =  \relative c''' {
+   }
+   a4)-> g
+   <a f>-> <a f> <a fis>-> <a fis>
+-  <d,, d,> <f b, g> <e e,> <bes'? e, c>
++  <d,, d,> <f b, g> <e e,> <bes' e, c>
+   <f f,> <dis dis,> <e e,>2->
+   % 53
+   <c' a e>2 ~ <c a e>8 <e b e,>4.->
+@@ -176,7 +176,7 @@ guitaronemelody =  \relative c''' {
+   <a c>2. <f a,>4 <f f,> <ees a, f> <f f,> <ees a, f>
+   <f bes,> f, bes c
+   % 85
+-  r8 bes' b c des g4 fis8 g f? des c bes2
++  r8 bes' b c des g4 fis8 g f des c bes2
+   c, <c g> <c fis,>2. d,4
+   % 89
+   s1 s4 s s r8 a''
+@@ -279,7 +279,7 @@ guitartwomelody =  \relative c'' {
+     c'16[ ( d dis]
+     \revert Flag.stroke-style
+   }
+-  e8)-. f-. e-. d!-. c4-. b-.
++  e8)-. f-. e-. d-. c4-. b-.
+   % 21
+   \tuplet 3/2 {  c8[ d c] }  a8[ ais] b e4-> d8
+   \tuplet 3/2 {  c8[ d c] }  a8[ ais] b e4-> d8
+@@ -323,7 +323,7 @@ guitartwomelody =  \relative c'' {
+   <c e, a,> a-> bes-> b->
+   % 37
+   a'8 c,4 gis'8 ~ gis b, gis'4
+-  g?8 bes,4 f'8 ~ f a, f'4
++  g8 bes,4 f'8 ~ f a, f'4
+   g8 cis, d dis e c4 bes8
+   a2 <c c,>4 <f, a,>
+   % 41
+@@ -482,7 +482,7 @@ guitarthreemelody =  \relative c' {
+   a4 a-> bes-> b->
+   % 37
+   c4.   b8 ~ b4 b
+-  bes?4. a8 ~ a4 a
++  bes4. a8 ~ a4 a
+   g8 cis, d dis e a4 g8 f2 ~
+   f8 g, a bes
+   % 41

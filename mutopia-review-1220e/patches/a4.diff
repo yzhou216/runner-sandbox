@@ -1,0 +1,25 @@
+diff --git i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-sonnet.ly w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-sonnet.ly
+index e552ec8..65b52d4 100644
+--- i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-sonnet.ly
++++ w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-sonnet.ly
+@@ -33,7 +33,7 @@ SonnetAutumnTwo = \new Voice {
+   \override TextScript.outside-staff-priority = #9999
+   % mark "D"
+   %s2.^ \markup{ \column {"Fà ch'ogn'uno tralasci e balli canti"  "L'aria che temperata dà piacere,"  "E la Staggion ch'invita tanti e tanti"}}
+-  s2.^ \markup{\smaller "Fà ch'ogn'uno tralasci e balli canti  L'aria che temperata dà piacere,  E la Staggion ch'invita tanti e tanti"}
++  s2.^ \markup{\hspace #-10 \smaller "Fà ch'ogn'uno tralasci e balli canti  L'aria che temperata dà piacere,  E la Staggion ch'invita tanti e tanti"}
+   s2.*44
+ }
+ 
+@@ -46,9 +46,11 @@ SonnetAutumnThree = \new Voice {
+   s4.^ \markup{"Fugge la belua, e Seguono la traccia;"}
+   s4.*5
+   % mark "G" : measure 82
++  \break
+   s4.^ \markup{"Già Sbigottita, e lassa al gran rumore  De'Schioppi e canni, ferita minaccia"}
+   s4.*46
+   % mark "H" : measure 129
+   s4.^ \markup{\hspace #1 "Languida di fuggir, mà oppressa muore."}
++  \noBreak
+   s4.*27
+ }

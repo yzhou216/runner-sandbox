@@ -1,0 +1,71 @@
+diff --git i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-score.ly w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-score.ly
+index aceba65..b5489be 100644
+--- i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-score.ly
++++ w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-score.ly
+@@ -23,6 +23,10 @@
+ 
+ % part=x
+ %% score-only settings
++#(set-global-staff-size 18)  % or bigger paper for score?
++\paper {
++  ragged-bottom = ##t
++}
+ % end
+ 
+ \score {
+diff --git i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-sonnet.ly w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-sonnet.ly
+index e552ec8..65b52d4 100644
+--- i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-sonnet.ly
++++ w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-sonnet.ly
+@@ -33,7 +33,7 @@ SonnetAutumnTwo = \new Voice {
+   \override TextScript.outside-staff-priority = #9999
+   % mark "D"
+   %s2.^ \markup{ \column {"Fà ch'ogn'uno tralasci e balli canti"  "L'aria che temperata dà piacere,"  "E la Staggion ch'invita tanti e tanti"}}
+-  s2.^ \markup{\smaller "Fà ch'ogn'uno tralasci e balli canti  L'aria che temperata dà piacere,  E la Staggion ch'invita tanti e tanti"}
++  s2.^ \markup{\hspace #-10 \smaller "Fà ch'ogn'uno tralasci e balli canti  L'aria che temperata dà piacere,  E la Staggion ch'invita tanti e tanti"}
+   s2.*44
+ }
+ 
+@@ -46,9 +46,11 @@ SonnetAutumnThree = \new Voice {
+   s4.^ \markup{"Fugge la belua, e Seguono la traccia;"}
+   s4.*5
+   % mark "G" : measure 82
++  \break
+   s4.^ \markup{"Già Sbigottita, e lassa al gran rumore  De'Schioppi e canni, ferita minaccia"}
+   s4.*46
+   % mark "H" : measure 129
+   s4.^ \markup{\hspace #1 "Languida di fuggir, mà oppressa muore."}
++  \noBreak
+   s4.*27
+ }
+diff --git i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3.ly w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3.ly
+index b03e6d0..2df87c5 100644
+--- i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3.ly
++++ w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3.ly
+@@ -130,7 +130,7 @@ ViolinoPrincipaleAutumnThree =  {
+   % 60
+   <<
+     \context Voice = SoloUp {
+-      \voiceOne
++      \stemUp
+       <f'' d'''>4.:32
+       <e'' d'''>:
+       <e'' c'''>:
+@@ -143,7 +143,7 @@ ViolinoPrincipaleAutumnThree =  {
+       <d'' b''>:
+       <g' e'' c'''> |
+     } \context Voice = SoloDown {
+-      \voiceTwo
++      \stemDown
+       <g g'>4.:32 ~
+       <g g'>: ~
+       <g g'>: ~
+@@ -267,7 +267,7 @@ ViolinoPrincipaleAutumnThree =  {
+     ges( a!  bes) |
+     c( des  e!) |
+     % 140
+-    f8 ~ f32[ a f c]	a[ c a f] |
++    f8[] ~ f32[ a f c]	a[ c a f] |
+     c16 f g4\trill |
+     f8 a'16_"Tutti" a a bes |
+     c8 a a |

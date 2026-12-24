@@ -1,0 +1,13 @@
+diff --git i/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-music.ly w/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-music.ly
+index 3ff261c..4fe1e79 100644
+--- i/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-music.ly
++++ w/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-music.ly
+@@ -320,7 +320,7 @@ guitartwomelody =  \relative c'' {
+   f e4 d8 ~ d cis, d dis
+   e d4 c8 <c c,>4 <d d,>
+   <dis dis,> <dis dis,> <e e,> <d e,>
+-  <c e, a,> a-> bes-> b->
++  <c e, a,> \stemDown a-> \stemNeutral bes-> b->
+   % 37
+   a'8 c,4 gis'8 ~ gis b, gis'4
+   g?8 bes,4 f'8 ~ f a, f'4

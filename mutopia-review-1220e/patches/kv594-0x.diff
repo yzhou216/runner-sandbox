@@ -1,0 +1,79 @@
+diff --git i/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/Fantasia.ly w/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/Fantasia.ly
+index a15477f..4e32b97 100644
+--- i/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/Fantasia.ly
++++ w/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/Fantasia.ly
+@@ -61,34 +61,7 @@
+       }
+     >> %end Staff "secondo"
+   >> %end GrandStaff
+-  \layout {
+-    \context {
+-      \name Dynamics
+-      \type "Engraver_group_engraver"
+-      \alias Voice
+-      \consists "Output_property_engraver"
+-
+-      minimumVerticalExtent = #'(-1 . 1)
+-      \consists "Script_engraver"
+-      \consists "Dynamic_engraver"
+-      \consists "Text_engraver"
+-
+-      \override TextScript #'font-size = #2
+-      \override TextScript #'font-shape = #'italic
+-      \override TextScript #'extra-offset = #'(0 . 2.5)
+-      \override DynamicText #'extra-offset = #'(0 . 2.5)
+-      \override DynamicTextSpanner #'extra-offset = #'(0 . 2.5)
+-      \override Hairpin #'extra-offset = #'(0 . 2.5)
+-
+-      \consists "Skip_event_swallow_translator"
+-      \consists "Axis_group_engraver"
+-    }
+-    \context {
+-      \PianoStaff
+-      \accepts Dynamics
+-      \override VerticalAlignment #'forced-distance = #4.9
+-    }
+-  } %end layout
++  \layout { }
+   \midi {
+     \context {
+       \type "Performer_group_performer"
+diff --git i/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/global.ly w/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/global.ly
+index 34b1380..d3f08e3 100644
+--- i/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/global.ly
++++ w/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/global.ly
+@@ -11,8 +11,7 @@
+   style = "classical"
+   license = "CC0-1.0"
+   enteredby="Felix Braun"
+-  maintainer="Felix Braun"
+-  maintainerEmail="Felix.Braun@mail.McGill.ca"
++  maintainer="Felix.Braun@mail.McGill.ca"
+ 
+   mutopiacomposer = "MozartWA"
+   mutopiainstrument = "Piano Duet"
+diff --git i/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/primo2.ly w/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/primo2.ly
+index 1e887f0..464fe3e 100644
+--- i/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/primo2.ly
++++ w/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/primo2.ly
+@@ -64,7 +64,7 @@ primoRightii = \relative c'' {
+     f2)( e) | es4.\trill( d16 es d) es d es f es f d |
+     << {c'2( h) } \context Voice="two" {\voiceThree c1} >> |
+     \oneVoice b4.\trill( a16 b as4) r |
+-    <<{\context Voice="one" {\voiceOne ges2 s}}{\voiceTwo\tieUp as~as~}>> |
++    <<{\context Voice="one" {\voiceOne ges2 s}}{\voiceTwo as~as~}>> |
+     \oneVoice\tieNeutral as8 as\staccato b2.~ |
+     b8 b\staccato c2.~ | c16 f, g f a! f g f b f g f h f g f |
+     c'4 r16 a, b! c d e f g a\trill g a b | c4 r16 a, b c d e f g a b h c |d2( c4 h|
+diff --git i/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/secondo3.ly w/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/secondo3.ly
+index 78fd179..4228898 100644
+--- i/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/secondo3.ly
++++ w/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/secondo3.ly
+@@ -39,6 +39,6 @@ secondoLeftiii = {
+ 
+ secondoDynamicsiii = {
+   s4\p s2 | s2.*3 | \setTextCresc s4\< s2 | s s4\!\f |
+-  s2.*17 | \setTextCresc s2.\< | s2.*3 | s2.\!\f | s2.\p | s2.*6 | s-smorzando |
++  s2.*17 | \setTextCresc s2.\< | s2.*3 | s2.\!\f | s2.\p | s2.*6 | s2.-smorzando |
+   s2.
+ }

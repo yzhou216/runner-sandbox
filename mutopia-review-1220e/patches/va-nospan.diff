@@ -1,0 +1,24 @@
+diff --git i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn1.ly w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn1.ly
+index 1507c91..fdce505 100644
+--- i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn1.ly
++++ w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn1.ly
+@@ -91,7 +91,6 @@ ViolinoPrincipaleAutumnOne =  {
+     r2
+ %%%#(XXXOLD_override_auto_beam_setting '(begin 1 24 * *)  1 8)
+ %%%#(XXXOLD_override_auto_beam_setting '(end 1 24 * *)  1 8)
+-    \tupletSpan 8
+     \tuplet 3/2 {
+       c'16[ d c]  f[ g f]  g[ a g]  a[ bes a] |
+       % 40
+diff --git i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3.ly w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3.ly
+index b03e6d0..33b59cd 100644
+--- i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3.ly
++++ w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3.ly
+@@ -121,7 +121,6 @@ ViolinoPrincipaleAutumnThree =  {
+       }
+     }
+   >>
+-  \tupletSpan 8
+   \relative f'' {
+     \tuplet 6/4 {
+       b!32[( f g, g, g' f')]	b!32[( f g, g, g' f')]	b!32[( f g, g, g' f')] |

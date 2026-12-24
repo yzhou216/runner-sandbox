@@ -1,0 +1,489 @@
+diff --git i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn1.ly w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn1.ly
+index 1507c91..7beb8e8 100644
+--- i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn1.ly
++++ w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn1.ly
+@@ -85,31 +85,31 @@ ViolinoPrincipaleAutumnOne =  {
+     f c c a a c c f 	f a a c c f f a |
+     % 35
+     a f f c c a a f 	f c c a c8 r |
+-    f''16[ e32 ( d c bes a  g) ] f8 f, 	 e''16[ d32 ( c bes a g  f) ] e8 e, |
+-    d''16[ c32 ( bes a g f  e) ] d8 d, 	 c''16[ bes32 ( a g f e  d) ] c8 c, |
+-    bes''16[ a32 ( g f e d  c) ] bes8 bes,	 a''16[ g32 ( f e d c  bes) ] a8 a, |
++    f''16 e32 ( d c bes a  g)  f8 f, 	 e''16 d32 ( c bes a g  f)  e8 e, |
++    d''16 c32 ( bes a g f  e)  d8 d, 	 c''16 bes32 ( a g f e  d)  c8 c, |
++    bes''16 a32 ( g f e d  c)  bes8 bes,	 a''16 g32 ( f e d c  bes)  a8 a, |
+     r2
+ %%%#(XXXOLD_override_auto_beam_setting '(begin 1 24 * *)  1 8)
+ %%%#(XXXOLD_override_auto_beam_setting '(end 1 24 * *)  1 8)
+     \tupletSpan 8
+     \tuplet 3/2 {
+-      c'16[ d c]  f[ g f]  g[ a g]  a[ bes a] |
++      c'16 d c  f g f  g a g  a bes a |
+       % 40
+-      bes[ c bes]  c[ d c]  d[ e d]  e[ f e]
++      bes c bes  c d c  d e d  e f e
+     }	f4 r |
+-    a,8[ g32 ( f e d ]	 c[ bes a g f e d  c) ]	b4 r |
+-    g''8[ f32 ( e d c ]  b[ a g f e d c  b) ] 	a4 r |
+-    f''8[ e32 ( d c b ]  a[ g f e d c b  a) ]	gis4 r |
++    a,8 g32 ( f e d 	 c bes a g f e d  c) 	b4 r |
++    g''8 f32 ( e d c   b a g f e d c  b)  	a4 r |
++    f''8 e32 ( d c b   a g f e d c b  a) 	gis4 r |
+     r8 gis'' ( a  b)	f2 ~ |
+     % 45
+-    f2	\tuplet 3/2 { d16[ f d]  b[ d b]  gis[ b! gis]  e[ gis! e] } |
++    f2	\tuplet 3/2 { d16 f d  b d b  gis b! gis  e gis! e } |
+     cis4 r	r8 cis'' ( d  e) |
+     g,1 |
+-    \tuplet 3/2 { g16[ bes g]  e[ g e]  cis[ e cis]  g[ cis! g] }	fis4 r |
++    \tuplet 3/2 { g16 bes g  e g e  cis e cis  g cis! g }	fis4 r |
+     \tuplet 3/2 {
+-      c''16[ ees d] c[ d ees]  a,[ c bes] a[ bes c]	fis,[ a g] fis![ g a]  c,[ ees d] c[ d ees!] |
++      c''16 ees d c d ees  a, c bes a bes c	fis, a g fis! g a  c, ees d c d ees! |
+       % 50
+-      a,[ c bes] a[ bes c]  fis,[ a g] fis![ g a]
++      a, c bes a bes c  fis, a g fis! g a
+     }	bes4\trill c\trill |
+     d\trill ( e\trill fis\trill  g)\trill |
+     a\trill (  bes)\trill	c2 ~ |
+@@ -134,12 +134,12 @@ ViolinoPrincipaleAutumnOne =  {
+     a d d f f a a f, 	f d d a a d d d' |
+     d f f a a d d f,, 	f d d a a d d d' |
+     % 70
+-    d4 ~  d32[ cis ( b a b! cis! d64 e f  g) ] 	a4 ~ a8. cis,16 |
++    d4 ~  d32 cis ( b a b! cis! d64 e f  g)  	a4 ~ a8. cis,16 |
+     % I wonder if that last cis should be c?  it has no accidental in the score
+-    c4 ~  c32[ bes ( a g a bes c64 d e  f) ]	g4 ~ g8. bes,16 |
+-    bes4 ~  bes32[ a ( g f g a bes64 c d  e) ]	f2 |
++    c4 ~  c32 bes ( a g a bes c64 d e  f) 	g4 ~ g8. bes,16 |
++    bes4 ~  bes32 a ( g f g a bes64 c d  e) 	f2 |
+     e16 c c, bes''  a f c, a''	g e c, bes''  a f c, a'' |
+-    g4 r32  c,[ ( d e f g a  b) ]	c8 b!4 a8 ~ |
++    g4 r32  c, ( d e f g a  b) 	c8 b!4 a8 ~ |
+     % 75
+     a g4 f8 	e16 c c,8  r16 c'' b a |
+     g,,16 b'' a g  g,, a''g f 	g,, g'' f e  g,, f'' e d |
+@@ -155,8 +155,8 @@ ViolinoPrincipaleAutumnOne =  {
+     % 85
+     d8 d4 d16 e 	f8 f4 e16 d |
+     e8 e4 g16 a 	bes8 bes4 a16 g |
+-    a4 r32  f[ ( g a bes c d  e) ]	f16 c a c f c a f |
+-    f,4 r32  f'[ ( g a bes c d  e) ]	f16 c a c f c a f |
++    a4 r32  f ( g a bes c d  e) 	f16 c a c f c a f |
++    f,4 r32  f' ( g a bes c d  e) 	f16 c a c f c a f |
+     \mark "C"
+     f,4 r c'2_"Piano e Larghetto"^"L'Vbriaco che dorme" ~ |
+     % 90
+diff --git i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn1d.ly w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn1d.ly
+index 855f2b5..c5018cd 100644
+--- i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn1d.ly
++++ w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn1d.ly
+@@ -9,26 +9,26 @@ VioloncelloAutumnOne =  {
+     \mark "A"
+     f8_"Allegro"^"Ballo e Canto dè Villanelli" f f c	f4 f8 c |
+     f f f c 	f4 f8 c |
+-    f[ f ]  bes,[ b ]	c4 r |
++    f f   bes, b 	c4 r |
+     f8_"Piano" f f c	f4 f8 c |
+     % 5
+     f f f c 	f4 f8 c |
+-    f[ f ]  bes,[ b ]	c4 r |
++    f f   bes, b 	c4 r |
+     f8_"Forte" a a f	g4 g8 g |
+     g c c c,	f4 f8 f |
+     f f f c 	f f f c |
+     % 10
+-    f f f c 	 f[ f ]  bes,[ c ] |
++    f f f c 	 f f   bes, c  |
+     f,4 r	f'8_"Piano" f f c |
+     f f f c 	f f f c |
+-    f[ f ]  bes,[ c ] 	f,4 r |
++    f f   bes, c  	f,4 r |
+     f'8_"Forte" f f c 	f4 f8 c |
+     % 15
+     f f f c 	f4 f8 c |
+-    f[ f ]  bes,[ b ]	c4 r |
++    f f   bes, b 	c4 r |
+     f'8_"Piano" f f c	f4 f8 c |
+     f f f c 	f4 f8 c |
+-    f[ f ]  bes,[ b ] 	c4 r |
++    f f   bes, b  	c4 r |
+     % 20
+     f8_"Forte" f f f 	bes,4 f8 f' |
+     f f f f 	bes,4 f8 f' |
+@@ -40,10 +40,10 @@ VioloncelloAutumnOne =  {
+     bes,4 f8 f'	f4 e |
+     f4 c 	f8_"Forte" f f c |
+     f f f c 	f f f c |
+-    f[ f ]  bes,[ c ] 	f,4 r |
++    f f   bes, c  	f,4 r |
+     % 30
+     f'8_"Piano" f f c 	f f f c |
+-    f f f c 	 f[ f ]  bes,[ c ] |
++    f f f c 	 f f   bes, c  |
+     \mark "B"
+     f,4 r	f'_"Forte"^"Vbriachi" r16 f' c a |
+     f4 r16 f' c a 	f4 r16 f a c |
+@@ -101,7 +101,7 @@ VioloncelloAutumnOne =  {
+     g4 g 	g g |
+     g g 	c8_"Forte" c c f, |
+     c'4 c8 f,	c' c c f, |
+-    c'4 c8 f,	 c'[ c ]  f[ fis ] |
++    c'4 c8 f,	 c' c   f fis  |
+     % 80
+     g f e d 	c c'16 bes c8 c, |
+     r8 c'16 bes c8 c,	r8 c'16 bes c8 c, |
+@@ -129,16 +129,16 @@ VioloncelloAutumnOne =  {
+     % 106
+     f'8_"Allegro Molto" f f c 	f4 f8 c |
+     f f f c 	f4 f8 c |
+-    f[ f ]  bes,[ b ]	c4 r |
++    f f   bes, b 	c4 r |
+     f8 a a f 	g4 g8 g |
+     % 110
+     g c c c, 	f4 f8 f |
+     f f f c 	f f f c |
+-    f f f c 	 f[ f ]  bes,[ c ] |
++    f f f c 	 f f   bes, c  |
+     f,4 r 	f8 f f c |
+     f f f c 	f f f c |
+     % 115
+-    f[ f ]  bes[ c ] 	f,2^\fermata |
++    f f   bes c  	f,2^\fermata |
+   }
+   \bar "||"
+ }
+diff --git i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3.ly w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3.ly
+index b03e6d0..4e352e0 100644
+--- i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3.ly
++++ w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3.ly
+@@ -124,7 +124,7 @@ ViolinoPrincipaleAutumnThree =  {
+   \tupletSpan 8
+   \relative f'' {
+     \tuplet 6/4 {
+-      b!32[( f g, g, g' f')]	b!32[( f g, g, g' f')]	b!32[( f g, g, g' f')] |
++      b!32( f g, g, g' f')	b!32( f g, g, g' f')	b!32( f g, g, g' f') |
+     }
+   }
+   % 60
+@@ -172,39 +172,39 @@ ViolinoPrincipaleAutumnThree =  {
+   \mark "F"
+   \relative c' {
+     \tuplet 3/2 {
+-      c16_"Solo"^"La Tiera che fugge" [( g  c])	e[( c  e]) 	g[( e  g]) |
+-      e[( c  e)] 	c[( g  c)] 	e[( c  e)] |
+-      g[( e  g)]	c[( a  c)]	e[( c  e)] |	% 'a' could be a typo; g would fit better
+-      c[( g  c)]	g[( e  g)]	c[( g  c)] |
++      c16_"Solo"^"La Tiera che fugge" ( g  c)	e( c  e) 	g( e  g) |
++      e( c  e) 	c( g  c) 	e( c  e) |
++      g( e  g)	c( a  c)	e( c  e) |	% 'a' could be a typo; g would fit better
++      c( g  c)	g( e  g)	c( g  c) |
+       % 80
+-      e[( c  e)] 	c[( g  c)]	g[( e  g)] |
+-      c[( g  c)]	e[( c  e)]	g[( e  g)] |
++      e( c  e) 	c( g  c)	g( e  g) |
++      c( g  c)	e( c  e)	g( e  g) |
+     }
+     \mark "G"
+     c8 r r |
+     R4.*3  |
+     % 86
+     \tuplet 3/2 {
+-      c16[ b32( a g f] 	e16[ d c]) 	e[( g b]) |
+-      a[ f c]  	a[ f c]
++      c16 b32( a g f 	e16 d c) 	e( g b) |
++      a f c  	a f c
+     } 	f16 r |
+     \tuplet 3/2 {
+-      d''16[ c32( bes a g]	fis16[ e d]) 	fis![( a c]) |
+-      b[ g d] 	b[ g d]
++      d''16 c32( bes a g	fis16 e d) 	fis!( a c) |
++      b g d 	b g d
+     } 	g16 r |
+     % 90
+     \tuplet 3/2 {
+-      e''16[ d32( c b a]	gis16[ fis e]) 	gis![( b! d]) |
+-      c[ a e] 	c[ a e]
++      e''16 d32( c b a	gis16 fis e) 	gis!( b! d) |
++      c a e 	c a e
+     } 	a16 r |
+     \tuplet 3/2 {
+-      d'16[ f d] 	b[ d b] 	g[ b! g] |
+-      d[ g d] 	b[ d b] 	g[ b! g] |
+-      d[ b d]		g[ d g]
++      d'16 f d 	b d b 	g b! g |
++      d g d 	b d b 	g b! g |
++      d b d		g d g
+     } 	b!16 r |
+     % 95
+-    \tuplet 3/2 { g16[ d g]	b[ g b] } 	d16 r |
+-    \tuplet 3/2 { b16[ g b] 	d[ b! d] }	g16 r |
++    \tuplet 3/2 { g16 d g	b g b } 	d16 r |
++    \tuplet 3/2 { b16 g b 	d b! d }	g16 r |
+     c,16._"Tutti" g'32 c,8 c |
+     c16. g'32 c,8 c |
+     c16. g'32 f8 e |
+@@ -214,21 +214,21 @@ ViolinoPrincipaleAutumnThree =  {
+     c16. g'32 c,8 c |
+     c16. e32 f8 d |
+     \tuplet 3/2 {
+-      c16[_"Solo" g c]	g[ e g] 	c[ g c] |
++      c16_"Solo" g c	g e g 	c g c |
+       % 105
+-      e[ c e]	g[ e g]	bes[ g bes] |
+-      a[ f a]	f[ c f]	c[ a c] |
+-      a[ f a]	c[ a c]	ees[ c ees] |
+-      d[ bes d]	f[ d f]	bes[ f bes] |
+-      cis,[ g cis]	e[ cis! e]	g[ e g] |
++      e c e	g e g	bes g bes |
++      a f a	f c f	c a c |
++      a f a	c a c	ees c ees |
++      d bes d	f d f	bes f bes |
++      cis, g cis	e cis! e	g e g |
+       % 110
+-      f[ d f]	a[ f a] 	f[ d f] |
+-      gis,[ e gis]	b[ gis! b]	d[ b! d] |
+-      c[ a c] 	ees[ c ees]	c[ a c] |
+-      bes[ g bes] 	d[ bes d]	bes[ g bes] |
+-      a[ f a]	c[ a c]	f[ c f] |
++      f d f	a f a 	f d f |
++      gis, e gis	b gis! b	d b! d |
++      c a c 	ees c ees	c a c |
++      bes g bes 	d bes d	bes g bes |
++      a f a	c a c	f c f |
+       % 115
+-      a[ f a]	f[ c f] 	c[ a c] |
++      a f a	f c f 	c a c |
+     }
+     f,16._"Tutti" c'32 f,8 f |
+     f16. c'32 f,8 f |
+@@ -243,31 +243,31 @@ ViolinoPrincipaleAutumnThree =  {
+         \stemDown
+         % beam in 4s
+         c,8_"Solo"
+-      } { g'16[ d32 ( e]) }
++      } { g'16 d32 ( e) }
+     >>
+-    f32[( g) a( bes])	c[( bes) a( g]) |
+-    a[( f) g( a]) 	bes[( c) d( ees])	f[( ees) d( c]) |
++    f32( g) a( bes)	c( bes) a( g) |
++    a( f) g( a) 	bes( c) d( ees)	f( ees) d( c) |
+     % 125
+-    d[( bes) c( d])	ees[( f) g( a]) 	bes[( a) g( f]) |
+-    e[( c) d( e]) 	f[( g) a( bes]) 	c[( bes) a( g]) |
++    d( bes) c( d)	ees( f) g( a) 	bes( a) g( f) |
++    e( c) d( e) 	f( g) a( bes) 	c( bes) a( g) |
+     a4 r8 |
+     R4. |
+     \mark "H"
+-    r32 f[(^"La Tiera fuggendo Muore" a g] f[ e d c] bes[ a g f]) |
++    r32 f(^"La Tiera fuggendo Muore" a g f e d c bes a g f) |
+     % 130
+     c4. ~ |
+-    c32[ g''( bes a] g[ f e d] c[ bes a g]) |
++    c32 g''( bes a g f e d c bes a g) |
+     f4. ~ |
+-    f32[ a'( c bes] a[ g f e] d[ c bes a]) |
++    f32 a'( c bes a g f e d c bes a) |
+     g4. ~ |
+     % 135
+-    g32[ bes'( d c] bes[ a g f] e[ d c bes]) |
++    g32 bes'( d c bes a g f e d c bes) |
+     aes4. |
+     c,8( e!  f) |
+     ges( a!  bes) |
+     c( des  e!) |
+     % 140
+-    f8 ~ f32[ a f c]	a[ c a f] |
++    f8 ~ f32 a f c	a c a f |
+     c16 f g4\trill |
+     f8 a'16_"Tutti" a a bes |
+     c8 a a |
+diff --git i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3a.ly w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3a.ly
+index ab221c9..58140b0 100644
+--- i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3a.ly
++++ w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3a.ly
+@@ -71,8 +71,8 @@ ViolinoPrimoAutumnThree =  {
+     \set autoBeaming = ##t
+ %%%#(XXXOLD_override_auto_beam_setting '(begin 1 32 * *)  1 8)
+ %%%#(XXXOLD_override_auto_beam_setting '(end 1 32 * *)  1 8)
+-    e[ g e g] 	e[ g e g] 	e[ g e g] |
+-    e[ g e g] 	e[ g e g] 	e[ g e g] |
++    e g e g 	e g e g 	e g e g |
++    e g e g 	e g e g 	e g e g |
+     e4 r8 |
+     f4 r8 |
+     fis4 r8 |
+@@ -83,8 +83,8 @@ ViolinoPrimoAutumnThree =  {
+     \set autoBeaming = ##f
+     r r16 g g r32 b |
+     \set autoBeaming = ##t
+-    bes[ d bes d]	bes[ d bes d] 	bes[ d bes d] |
+-    bes[ d bes d]	bes[ d bes d] 	bes[ d bes d] |
++    bes d bes d	bes d bes d 	bes d bes d |
++    bes d bes d	bes d bes d 	bes d bes d |
+     bes8 r r |
+ %%%#(XXXOLD_override_auto_beam_setting '(begin 1 32 * *)  3 8)
+ %%%#(XXXOLD_override_auto_beam_setting '(end 1 32 * *)  3 8)
+@@ -118,15 +118,15 @@ ViolinoPrimoAutumnThree =  {
+     R4.*3 |
+ %%%#(XXXOLD_override_auto_beam_setting '(begin 1 32 * *)  1 8)
+ %%%#(XXXOLD_override_auto_beam_setting '(end 1 32 * *)  1 8)
+-    f32[ c f c]	f[ c f c] 	f[ c f c] |
+-    f32[ c f c]	f[ c f c] 	f[ c f c] |
++    f32 c f c	f c f c 	f c f c |
++    f32 c f c	f c f c 	f c f c |
+     \mark "H"
+     f4. |
+-    e32[ c e c]	e[ c e c] 	e[ c e c] |
++    e32 c e c	e c e c 	e c e c |
+     e4 r8 |
+-    f32[ a, f' a,]	f'[ a, f' a,]	f'[ a, f' a,] |
++    f32 a, f' a,	f' a, f' a,	f' a, f' a, |
+     f'4 r8 |
+-    e32[ c e c]	e[ c e c] 	e[ c e c] |
++    e32 c e c	e c e c 	e c e c |
+     e4 r8 |
+     R4.*6 |
+ %%%#(XXXOLD_override_auto_beam_setting '(begin 1 32 * *)  3 8)
+diff --git i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3b.ly w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3b.ly
+index d77b46c..927ff2d 100644
+--- i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3b.ly
++++ w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3b.ly
+@@ -71,8 +71,8 @@ ViolinoSecondoAutumnThree =  {
+     \set autoBeaming = ##t
+ %%%#(XXXOLD_override_auto_beam_setting '(begin 1 32 * *)  1 8)
+ %%%#(XXXOLD_override_auto_beam_setting '(end 1 32 * *)  1 8)
+-    c[ d c d] 	c[ d c d] 	c[ d c d] |
+-    c[ d c d] 	c[ d c d] 	c[ d c d] |
++    c d c d 	c d c d 	c d c d |
++    c d c d 	c d c d 	c d c d |
+     c4 r8 |
+     f4 r8 |
+     fis4 r8 |
+@@ -83,8 +83,8 @@ ViolinoSecondoAutumnThree =  {
+     \set autoBeaming = ##f
+     r r16 g g r32 d' |
+     \set autoBeaming = ##t
+-    d[ g d g] 	d[ g d g] 	d[ g d g] |
+-    d[ g d g] 	d[ g d g] 	d[ g d g] |
++    d g d g 	d g d g 	d g d g |
++    d g d g 	d g d g 	d g d g |
+ %%%#(XXXOLD_override_auto_beam_setting '(begin 1 32 * *)  3 8)
+ %%%#(XXXOLD_override_auto_beam_setting '(end 1 32 * *)  3 8)
+     d8 r r |
+@@ -118,15 +118,15 @@ ViolinoSecondoAutumnThree =  {
+     R4.*3 |
+ %%%#(XXXOLD_override_auto_beam_setting '(begin 1 32 * *)  1 8)
+ %%%#(XXXOLD_override_auto_beam_setting '(end 1 32 * *)  1 8)
+-    f32[ c f c]	f[ c f c] 	f[ c f c] |
+-    f32[ c f c]	f[ c f c] 	f[ c f c] |
++    f32 c f c	f c f c 	f c f c |
++    f32 c f c	f c f c 	f c f c |
+     \mark "H"
+     f4. |
+-    e32[ c e c]	e[ c e c] 	e[ c e c] |
++    e32 c e c	e c e c 	e c e c |
+     e4 r8 |
+-    f32[ a, f' a,]	f'[ a, f' a,]	f'[ a, f' a,] |
++    f32 a, f' a,	f' a, f' a,	f' a, f' a, |
+     f'4 r8 |
+-    e32[ c e c]	e[ c e c] 	e[ c e c] |
++    e32 c e c	e c e c 	e c e c |
+     e4 r8 |
+     R4.*6 |
+ %%%#(XXXOLD_override_auto_beam_setting '(begin 1 32 * *)  3 8)
+diff --git i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3c.ly w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3c.ly
+index e510c17..787983d 100644
+--- i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3c.ly
++++ w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3c.ly
+@@ -65,8 +65,8 @@ AltoViolaAutumnThree =  {
+     \set autoBeaming = ##f
+     r16 c c8 r16 g |
+     \set autoBeaming = ##t
+-    g32[ bes g bes ]	 g[ bes g bes ]	 g[ bes g bes ] |
+-    g32[ bes g bes ]	 g[ bes g bes ]	 g[ bes g bes ] |  % 85
++    g32 bes g bes 	 g bes g bes 	 g bes g bes  |
++    g32 bes g bes 	 g bes g bes 	 g bes g bes  |  % 85
+     g4 r8 |
+     f'4 r8 |
+     fis4 r8 |
+@@ -77,8 +77,8 @@ AltoViolaAutumnThree =  {
+     \set autoBeaming = ##f
+     r16 g g8 r16 b |
+     \set autoBeaming = ##t
+-    bes32[ g bes g ]	 bes[ g bes g ]	 bes[ g bes g ] |
+-    bes32[ g bes g ]	 bes[ g bes g ]	 bes[ g bes g ] |  % 95
++    bes32 g bes g 	 bes g bes g 	 bes g bes g  |
++    bes32 g bes g 	 bes g bes g 	 bes g bes g  |  % 95
+     g4 r8 | 	% extra 8th rest written here
+     e'8 g e |
+     e g e |
+@@ -108,15 +108,15 @@ AltoViolaAutumnThree =  {
+     a d d |
+     e4 r8 |
+     R4.*3 |
+-    f32[ c f c ]	 f[ c f c ]	 f[ c f c ] |
+-    f32[ c f c ]	 f[ c f c ]	 f[ c f c ] |
++    f32 c f c 	 f c f c 	 f c f c  |
++    f32 c f c 	 f c f c 	 f c f c  |
+     \mark "H"
+     f4 r8 |
+-    e32[ c e c ]	 e[ c e c ]	 e[ c e c ] |  % 130
++    e32 c e c 	 e c e c 	 e c e c  |  % 130
+     e4 r8 |
+-    f32[ a, f' a, ]	 f'[ a, f' a, ]	 f'[ a, f' a, ] |
++    f32 a, f' a, 	 f' a, f' a, 	 f' a, f' a,  |
+     f'4 r8 |
+-    e32[ c e c ]	 e[ c e c ] 	 e[ c e c ] |
++    e32 c e c 	 e c e c  	 e c e c  |
+     e4 r8 |
+     R4.*6 |
+     c'8 c16 c c g |
+diff --git i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3d.ly w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3d.ly
+index 9ed34c7..f42aa24 100644
+--- i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3d.ly
++++ w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3d.ly
+@@ -91,8 +91,8 @@ VioloncelloAutumnThree =  {
+     \mark "G"
+     c8^\markup{\translate #'(1 . 0) "Scioppi e Cani"} r r16 c |
+     c8 r r16 c |
+-    c32[ g c g ]	 c[ g c g ] 	 c[ g c g ]|
+-    c32[ g c g ]	 c[ g c g ] 	 c[ g c g ]|
++    c32 g c g 	 c g c g  	 c g c g |
++    c32 g c g 	 c g c g  	 c g c g |
+     c4 r8 |
+     f4 r8 |
+     fis4 r8 |
+@@ -101,8 +101,8 @@ VioloncelloAutumnThree =  {
+     a4 r8 |
+     g,8 r r16 g |
+     g8 r r16 g |
+-    g32[ b g b ]	 g[ b g b ]	 g[ b g b ] |
+-    g32[ b? g b ]	 g[ b g b ]	 g[ b g b ] |	% b not marked flat in this measure
++    g32 b g b 	 g b g b 	 g b g b  |
++    g32 b? g b 	 g b g b 	 g b g b  |	% b not marked flat in this measure
+     g8 r r |
+     c8 c' c |
+     c, c' c |
+@@ -134,15 +134,15 @@ VioloncelloAutumnThree =  {
+     f4 r8 |
+     bes,4 r8 |
+     c4 r8 |
+-    f32[ c f c ]	 f[ c f c ] 	 f[ c f c ] |
+-    f32[ c f c ]	 f[ c f c ] 	 f[ c f c ] |
++    f32 c f c 	 f c f c  	 f c f c  |
++    f32 c f c 	 f c f c  	 f c f c  |
+     \mark "H"
+     f4 r8 |
+-    e32[ c e c ]	 e[ c e c ] 	 e[ c e c ] |
++    e32 c e c 	 e c e c  	 e c e c  |
+     e4 r8 |
+-    f32[ a, f' a, ]	 f'[ a, f' a, ]	 f'[ a, f' a, ] |
++    f32 a, f' a, 	 f' a, f' a, 	 f' a, f' a,  |
+     f'4 r8 |
+-    e32[ c e c ]	 e[ c e c ] 	 e[ c e c ] |
++    e32 c e c 	 e c e c  	 e c e c  |
+     e4 r8 |
+     f8 ( ees  des) |
+     c4. ~ |
