@@ -24,8 +24,10 @@ the patches of `variants/`; `gen3.py` writes the states of rounds 3 and
 that changes it.  `build.py` and `lib.py`
 make the commits of the fixed branch.  `strict.json` and `strict/` hold
 the merge of the fixed branch into strict-ci for
-`.github/workflows/mutopia-fix-1178-strict.yml`.  `run.json` is the list
-of states of the last run.
+`.github/workflows/mutopia-fix-1178-strict.yml`.  `states5.json`,
+`commits5/`, and `variants5/` hold round 5, and `states6.json` and
+`commits6/` round 6.  `run.json` is the list of states of the last
+run.
 
 ## Runs
 
@@ -56,3 +58,30 @@ of states of the last run.
    empty `build/failed.txt` and `build/glyphs.txt`; the only messages in
    the piece logs are the 4 cyclic-dependency programming errors of
    beethoven_rondo_op129.
+5. <https://github.com/yzhou216/runner-sandbox/actions/runs/51644941110>:
+   round 4, 115 states, each piece at each commit of the fixed branch in
+   its final order (sandbox commit b137ae9f).  The 3 expected states fail
+   (op149-6, KV447, and KV495 at the first commit); every other state
+   engraves.
+6. <https://github.com/yzhou216/runner-sandbox/actions/runs/51646659648>:
+   strict check of the merge of the final tree 45a136276 into strict-ci
+   at 4c9734611 (merged tree 3476e9dea): `make --keep-going check` exits
+   0, with an empty `build/failed.txt` and `build/glyphs.txt`; the only
+   messages in the piece logs are the 4 cyclic-dependency programming
+   errors of beethoven_rondo_op129.
+7. <https://github.com/yzhou216/runner-sandbox/actions/runs/51680025022>:
+   round 5, solace at each of its 5 commits after the rest commit also
+   removed the comment above the rest, and op149-10 and op149-14 at the
+   parent of their basic-distance commits without markup-system-spacing
+   #'padding.  Every job passed.
+8. <https://github.com/yzhou216/runner-sandbox/actions/runs/51682409490>:
+   round 6, op149-10 at the fingeringOrientations commit and at the
+   marcato commit, which now changes only the three marcatos of
+   secondoUp.  Every job passed.
+9. <https://github.com/yzhou216/runner-sandbox/actions/runs/51682409443>:
+   strict check of the merge of the final tree 35687d612 into strict-ci
+   at 4c9734611 (merged tree 8d5f68fb0): `make --keep-going check` exits
+   0, with an empty `build/failed.txt` and `build/glyphs.txt`; the piece
+   logs hold the 4 cyclic-dependency programming errors of
+   beethoven_rondo_op129 and, in that of brahms-vals9, "Fontconfig
+   error: No writable cache directories" of the runner.
