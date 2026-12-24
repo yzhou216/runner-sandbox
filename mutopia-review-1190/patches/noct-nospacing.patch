@@ -1,0 +1,13 @@
+diff --git i/ftp/ChopinFF/O9/nocturne_in_b-flat_minor/nocturne_in_b-flat_minor.ly w/ftp/ChopinFF/O9/nocturne_in_b-flat_minor/nocturne_in_b-flat_minor.ly
+index d0ed0da56..8c4204dff 100644
+--- i/ftp/ChopinFF/O9/nocturne_in_b-flat_minor/nocturne_in_b-flat_minor.ly
++++ w/ftp/ChopinFF/O9/nocturne_in_b-flat_minor/nocturne_in_b-flat_minor.ly
+@@ -455,7 +455,7 @@ leftNotes = \relative c {
+   >>
+ 
+   \layout {
+-    \context { \Score \override SpacingSpanner.spacing-increment = #1.2 }
++
+   }
+ 
+ 

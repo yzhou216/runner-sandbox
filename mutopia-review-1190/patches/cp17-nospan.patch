@@ -1,0 +1,12 @@
+diff --git i/ftp/BachJS/BWV1080/contrapunctusXVII/contrapunctusXVII-lys/contrapunctusXVII.ly w/ftp/BachJS/BWV1080/contrapunctusXVII/contrapunctusXVII-lys/contrapunctusXVII.ly
+index 6b889a8d0..f22812a63 100644
+--- i/ftp/BachJS/BWV1080/contrapunctusXVII/contrapunctusXVII-lys/contrapunctusXVII.ly
++++ w/ftp/BachJS/BWV1080/contrapunctusXVII/contrapunctusXVII-lys/contrapunctusXVII.ly
+@@ -7,7 +7,6 @@
+ global = {
+ 
+   \time 2/2 \key d \minor
+-  \tupletSpan 4
+   \override TupletBracket.transparent = ##t
+   %\set Staff.midiInstrument = "harpsichord"
+ }

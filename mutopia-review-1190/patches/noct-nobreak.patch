@@ -1,0 +1,13 @@
+diff --git i/ftp/ChopinFF/O9/nocturne_in_b-flat_minor/nocturne_in_b-flat_minor.ly w/ftp/ChopinFF/O9/nocturne_in_b-flat_minor/nocturne_in_b-flat_minor.ly
+index d0ed0da56..345a2cc78 100644
+--- i/ftp/ChopinFF/O9/nocturne_in_b-flat_minor/nocturne_in_b-flat_minor.ly
++++ w/ftp/ChopinFF/O9/nocturne_in_b-flat_minor/nocturne_in_b-flat_minor.ly
+@@ -228,7 +228,7 @@ rightNotes = \relative c'''{
+     % measure 80
+     bes2.-\p) ces2->( a4
+     bes2._\markup{\italic smorz.}) ces16->[( ees ges ces] ees8) r8 r8 a,,8(
+-    \break			% including this makes a system look horrible for a4, but leaving it out makes that
++    % including this makes a system look horrible for a4, but leaving it out makes that
+     % system look horrible for both a4 and letter.
+     bes2) r4 <ees' ges>2.->-\ff ~
+     <ees ges>8_\markup{\italic accelerando} <ces ees>-> <a ces>-> <ges a>-> <ees ges>-> <ces ees>->
