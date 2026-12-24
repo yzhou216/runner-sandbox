@@ -1,0 +1,11 @@
+--- a/ftp/JoplinS/solace/solace-lys/partTwo.ly	2026-12-24 03:00:23.142136468 -0800
++++ b/ftp/JoplinS/solace/solace-lys/partTwo.ly	2026-12-24 03:00:23.146136392 -0800
+@@ -33,7 +33,7 @@
+ 
+     % 26 - 29
+     <<
+-      { \stemNeutral <f a>8 c32( d e f \stemUp g16)( f8) \tuplet 3/2 { f32 g f } } \\
++      { <f a>8 c32( d e f g16)( f8) \tuplet 3/2 { f32 g f } } \\
+       { s4\f a,8. af16 }
+     >> |
+     <af f'>16 <g e'> <g e'> <g c e>~<g c e>8 <g bf e> |

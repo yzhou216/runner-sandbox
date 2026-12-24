@@ -1,0 +1,20 @@
+--- a/ftp/JoplinS/maple/maple.ly	2026-12-24 03:00:23.181135727 -0800
++++ b/ftp/JoplinS/maple/maple.ly	2026-12-24 03:00:23.184135670 -0800
+@@ -44,7 +44,7 @@
+     r16 as, ces <fes fes,> r16 <es es,> r16 <es es,> |
+     r16 as, ces <fes fes,> r16 <es es,> r8 |
+     \change Staff = "down"
+-    \stemUp r16^\p as,,,-( ces as'-) r as-( ces as'-) \stemNeutral |
++    r16^\p as,,,-( ces as'-) r as-( ces as'-) \stemNeutral |
+     \change Staff = "up"
+     r16 as-( ces as'-) r as-( ces as'-) |
+     <as as,>8-\mf \< <as as,> <as as,> <as as,>16 <as as,> ~ |
+@@ -89,7 +89,7 @@
+   r16 as, ces <fes fes,> r16 <es es,> r16 <es es,> |
+   r16 as, ces <fes fes,> r16 <es es,> r8 |
+   \change Staff = "down"
+-  \stemUp r16^\p as,,,-( ces as'-) r as-( ces as'-) \stemNeutral |
++  r16^\p as,,,-( ces as'-) r as-( ces as'-) \stemNeutral |
+   \change Staff = "up"
+   r16 as-( ces as'-) r as-( ces as'-) |
+   <as as,>8-\mf \< <as as,> <as as,> <as as,>16 <as as,> ~ |

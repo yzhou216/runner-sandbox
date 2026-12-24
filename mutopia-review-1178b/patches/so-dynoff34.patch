@@ -1,0 +1,10 @@
+--- a/ftp/JoplinS/solace/solace-lys/partFour.ly	2026-12-24 03:00:23.007139032 -0800
++++ b/ftp/JoplinS/solace/solace-lys/partFour.ly	2026-12-24 03:00:23.011138956 -0800
+@@ -31,7 +31,6 @@
+     <<
+       { f4~ <f c>16( a <a d f>8) } \\
+       {
+-        \once\override DynamicText.extra-offset = #'(0 . -1)
+         a,16(\mp bf b c)~ \ohs c8 s8
+       }
+     >>  |
