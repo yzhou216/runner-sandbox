@@ -1,0 +1,18 @@
+--- a/ftp/TchaikovskyPI/O37/Tschaikowsky-op37.1/Tschaikowsky-op37.1.ly
++++ b/ftp/TchaikovskyPI/O37/Tschaikowsky-op37.1/Tschaikowsky-op37.1.ly
+@@ -410,6 +410,7 @@
+   \key g \major
+   <c g' c>2. \mBreak
+   \tupletSpan 4
++  \set subdivideBeams = ##t
+   \override Voice.TupletBracket.bracket-visibility = ##f
+   \override Voice.TupletNumber.transparent = ##f
+   \tuplet 3/2 {\stemUp r16 e,[\( b' g' \u b e] a[ g e\) \m \clef violin ais\( b e] \u fis g b } e8\) \m
+@@ -486,6 +487,7 @@
+   \override Voice.TupletBracket.bracket-visibility = ##f
+   \override Score.TupletNumber.transparent = ##f
+   \tupletSpan 4
++  \set subdivideBeams = ##t
+   \stemUp \tuplet 3/2 { a,,16\( e' a \u cis e a\) \m dis,[\( e a \u bis cis e]\)} \m r4
+   \stemDown <f, c>2.->
+   \override Score.TupletNumber.transparent = ##t

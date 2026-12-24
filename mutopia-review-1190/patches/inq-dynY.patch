@@ -1,0 +1,33 @@
+--- a/ftp/Mendelssohn-BartholdyF/O19/5.Inquietude/5.Inquietude.ly
++++ b/ftp/Mendelssohn-BartholdyF/O19/5.Inquietude/5.Inquietude.ly
+@@ -207,8 +207,8 @@
+   <<
+     \context Voice="1" {
+       \voiceOne
+-      \dynShiftY #-0.5 bis2.^\sf( cis4) fis\rest fis\rest | bis,2.( cis4) fis\rest fis\rest |
+-      \dynShiftY #-0.5 c2.^\sf ~ c | b( d | \dotShift #-2.2 #0 cis! e) | d( \dotShift #-2.2 #0 cis) |
++      bis2.^\sf( cis4) fis\rest fis\rest | bis,2.( cis4) fis\rest fis\rest |
++      c2.^\sf ~ c | b( d | \dotShift #-2.2 #0 cis! e) | d( \dotShift #-2.2 #0 cis) |
+ 
+       %56-60
+       bis( b | \dotShift #-2.2 #0 ais \dotShift #-2.2 #0 a) |
+@@ -451,14 +451,14 @@
+   \partial 4 s4 |
+ 
+   %1-5
+-  s2. \dynShiftY #1.5 s\< | s1.\sf |
+-  \dynShiftY #2 s\p | s1. |
+-  s2. \dynShiftY #1.5 s\< |
++  s2. s\< | s1.\sf |
++  s\p | s1. |
++  s2. s\< |
+ 
+   %6-10
+-  s1.\sf | s2 \dynShiftY #2 s4\p s2. |
++  s1.\sf | s2 s4\p s2. |
+   s1. | s |
+-  s2. s2 \dynShiftY #3.5 s4\p |
++  s2. s2 s4\p |
+ 
+   %11-15
+   s2 s4^\crescTxt s2. | s2. s4. s\f |

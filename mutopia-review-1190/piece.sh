@@ -3,17 +3,18 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 #
-# Usage: piece.sh SESSION STATES.json PIECE OUT
+# Usage: piece.sh SESSION STATES.json PIECE OUT [ONLY]
 #
 # Run in a clone of the project.  Engraves each state of PIECE in
 # STATES.json with the build of its commit and point-and-click, both
 # papers, and keeps the build log, the metadata, the published files, the
 # copy that LilyPond read, and the output of check-pieces and check-glyphs
-# in OUT/pdfs/STATE.
+# in OUT/pdfs/STATE.  ONLY, a list of states separated by spaces, limits
+# the states engraved.
 set -o errexit -o nounset -o pipefail
-session=$1 states=$2 piece=$3 out=$4
+session=$1 states=$2 piece=$3 out=$4 only=${5:-}
 mkdir -p -- "$out/pdfs"
-jq --raw-output --arg p "$piece" '.[] | select(.piece == $p) | [.state, .sha, .patch] | join(" ")' "$states" |
+jq --raw-output --arg p "$piece" --arg only "$only" '.[] | select(.piece == $p) | select($only == "" or (.state as $s | $only | split(" ") | index($s))) | [.state, .sha, .patch] | join(" ")' "$states" |
   while read -r state sha patch; do
     printf '::group::%s %s %s\n' "$state" "$sha" "$patch"
     git checkout --quiet --force "$sha"

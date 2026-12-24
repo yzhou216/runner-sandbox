@@ -1,0 +1,10 @@
+--- a/ftp/HandelGF/HWV202/NineGermanArias/NineGermanArias-lys/hwv202.ily
++++ b/ftp/HandelGF/HWV202/NineGermanArias/NineGermanArias-lys/hwv202.ily
+@@ -8,6 +8,7 @@
+   \paper{
+     %spacing issues
+     ragged-last-bottom = ##f
++    system-count = #10
+     indent = .75\cm
+   }
+   \score {

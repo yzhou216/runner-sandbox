@@ -1,0 +1,15 @@
+--- a/ftp/Mendelssohn-BartholdyF/O19/5.Inquietude/5.Inquietude.ly
++++ b/ftp/Mendelssohn-BartholdyF/O19/5.Inquietude/5.Inquietude.ly
+@@ -208,10 +208,10 @@
+     \context Voice="1" {
+       \voiceOne
+       \dynShiftY #-0.5 bis2.^\sf( cis4) fis\rest fis\rest | bis,2.( cis4) fis\rest fis\rest |
+-      \dynShiftY #-0.5 c2.^\sf ~ c | b( d | \dotShift #-2.2 #0 cis! e) | d( \dotShift #-2.2 #0 cis) |
++      \dynShiftY #-0.5 c2.^\sf ~ c | b( d | cis! e) | d( cis) |
+ 
+       %56-60
+-      bis( b | \dotShift #-2.2 #0 ais \dotShift #-2.2 #0 a) |
++      bis( b | ais a) |
+       \oneVoice
+     }
+     \context Voice="2" {

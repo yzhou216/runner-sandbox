@@ -1,0 +1,145 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Variants of the review of MutopiaProject/MutopiaProject#1190.  For each
+# piece of mutopia-review-1190/variants.tsv, engraves its head state and
+# each variant (the head state with patches/NAME.patch applied) with the
+# build of that state, both papers, measures them (measure.py), compares
+# each variant with the head state (compare.py), summarizes the problems
+# of each (headinfo.py), and draws crops of the contacts that differ.
+name: mutopia review 1190 variants
+on:
+  push:
+    paths:
+      - mutopia-review-1190/variants-run.txt
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  HEAD_SHA: f88e9d534edf87731c66c8d697dfc4d15ae79a77
+  PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
+  SESSION: sandbox/mutopia-review-1190
+defaults:
+  run:
+    shell: bash
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: m
+        run: |
+          only=$(sed --quiet 's/^variants: *//p' mutopia-review-1190/variants-run.txt)
+          awk -F '\t' -v only=" $only " '/^#/ || NF < 3 { next } only == "  " || index(only, " " $1 " ") { print }' \
+            mutopia-review-1190/variants.tsv >v.tsv
+          cat v.tsv
+          cut --fields=2 v.tsv | sort --unique | jq --raw-input --slurp --compact-output 'split("\n") | map(select(. != ""))' >m.json
+          printf 'matrix=%s\n' "$(cat m.json)" >>"$GITHUB_OUTPUT"
+  piece:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        piece: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      PIECE: ${{ matrix.piece }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.HEAD_SHA }}
+          fetch-depth: 260
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: States
+        run: |
+          echo "NAME=${PIECE##*/}" >>"$GITHUB_ENV"
+          only=$(sed --quiet 's/^variants: *//p' "$SESSION/variants-run.txt")
+          awk -F '\t' -v only=" $only " '/^#/ || NF < 3 { next } only == "  " || index(only, " " $1 " ") { print }' \
+            "$SESSION/variants.tsv" >v.tsv
+          python3 -I "$SESSION/vstates.py" "$SESSION/states.json" v.tsv >vstates.all.json
+          jq --arg p "$PIECE" '[.[] | select(.piece == $p)]' vstates.all.json >"$SESSION/vstates.json"
+          cat "$SESSION/vstates.json"
+      - name: Engrave the head and the variants
+        working-directory: mutopia
+        run: |
+          nix develop --command bash "../$SESSION/wrap.sh" wrap
+          bash "../$SESSION/piece.sh" "$PWD/../$SESSION" "../$SESSION/vstates.json" "$PIECE" ../out
+      - name: Measure
+        run: |
+          mkdir -p reports
+          for dir in out/pdfs/*/; do
+            state=$(basename "$dir")
+            r=reports/$state
+            mkdir -p "$r"
+            meta=$dir/build/meta/$PIECE.scm
+            if [[ -f $meta ]]; then
+              sed --quiet 's/^ (status \. \([a-z]*\))$/\1/p' "$meta" >"$r/status.txt"
+            else
+              echo missing >"$r/status.txt"
+            fi
+            cp "$dir/build/logs/$PIECE.log" "$r/piece.log" 2>/dev/null || true
+            if [[ -d $dir/dist/ftp/$PIECE ]]; then
+              nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/measure.py" "$dir/dist/ftp/$PIECE" "$r" "$dir/build/ly/$PIECE" ||
+                echo "measure failed $state"
+            fi
+            echo "$state $(cat "$r/status.txt")"
+          done
+      - name: Compare and summarize
+        run: |
+          mkdir -p cmp
+          nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/compare.py" "$SESSION/vstates.json" reports cmp
+          for s in $(jq --raw-output '.[].state' "$SESSION/vstates.json"); do
+            nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/headinfo.py" "reports/$s" "cmp/$s.info"
+          done
+          cat cmp/summary.txt
+          cat cmp/*.info.txt
+      - name: Crops
+        run: |
+          mkdir -p cmp/sheets
+          jq --raw-output '.[] | select(.parent != "") | [.state, .parent] | join(" ")' "$SESSION/vstates.json" |
+            while read -r state parent; do
+              for kind in added removed; do
+                rows=cmp/rows/$state.$kind.tsv src=$state
+                [[ $kind == removed ]] && src=$parent
+                [[ -f $rows && $(wc -l <"$rows") -gt 1 && $(wc -l <"$rows") -lt 400 ]] || continue
+                nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/crops.py" "out/pdfs/$src/dist/ftp/$PIECE" "$rows" "cmp/sheets/$state.$kind" || true
+              done
+            done
+      - if: always()
+        run: |
+          cp "$SESSION/vstates.json" cmp/ || true
+          tar --create --file=cmp.tar cmp
+          tar --create --file=reports.tar reports
+          tar --create --file=pdfs.tar out/pdfs
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: vcmp-${{ env.NAME }}
+          path: cmp.tar
+          retention-days: 30
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: vreports-${{ env.NAME }}
+          path: reports.tar
+          retention-days: 14
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: vpdfs-${{ env.NAME }}
+          path: pdfs.tar
+          retention-days: 7
