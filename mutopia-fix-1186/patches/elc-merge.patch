@@ -1,0 +1,12 @@
+--- a/ftp/SousaJP/ElCapitanMarch/ElCapitanMarch.ly
++++ b/ftp/SousaJP/ElCapitanMarch/ElCapitanMarch.ly
+@@ -296,9 +296,6 @@
+ 
+     \break \noPageBreak
+ 
+-    % merge the noteheads
+-    \override Staff.NoteCollision
+-    #'merge-differently-dotted = ##t
+ 
+     a,8[ r <a' c e>] <a c e>[ r <a c e>] |
+     <e= gs b e>8[ r <e gs b e>] <a c e>[ r <a c e>] |
