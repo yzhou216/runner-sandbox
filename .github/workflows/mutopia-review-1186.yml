@@ -26,14 +26,14 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}-run4
+  group: ${{ github.workflow }}-${{ github.ref }}-run5
   cancel-in-progress: true
 env:
   PROJECT: MutopiaProject/MutopiaProject
   HEAD_SHA: 853506d6caad37943bf86af8f00e561738f91c65
   BASE_SHA: 3541cb1b86ff9532e145c0e9e90565157ece4aa5
   REUSE_RUN: "51518634786"
-  ONLY: "fs3-rb beet-rb"
+  ONLY: "d7331-exo d7332-exo d7333-exo d8992-exo d8994-exo d743-exo sul-dyn sul-tsb alya-dyn fs3-rb beet-rb"
   PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-review-1186
 defaults:
@@ -261,9 +261,9 @@ jobs:
           mkdir -p out w/elias w/vanduyse4
           tar --extract --file=dl/elias/pdfs.tar --directory=w/elias
           tar --extract --file=dl/vanduyse4/pdfs.tar --directory=w/vanduyse4
-          nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/inspect.py" \
+          nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/findtext.py" \
             w/elias/dist/ftp/Mendelssohn-BartholdyF/O70/elias_32 cresc dim >out/elias_32.tsv
-          nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/inspect.py" \
+          nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/findtext.py" \
             w/vanduyse4/dist/ftp/DuyseFv/vanduyse4 cresc dim >out/vanduyse4.tsv
           cat out/*.tsv
       - if: always()

@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-# Usage: inspect.py PIECEDIR WORD...
+# Usage: findtext.py PIECEDIR WORD...
 #
 # Prints, for each PDF of PIECEDIR and each occurrence of each WORD, the
 # page, the box, and the point-and-click links of the objects within
