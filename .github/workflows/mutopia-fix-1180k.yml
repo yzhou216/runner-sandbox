@@ -18,7 +18,9 @@
 # build-aux/engrave-piece.sh does, formats it with nix fmt, and writes the
 # difference from the commit (reproduce.sh).  The strict job runs
 # make --keep-going check on the pieces of pieces.txt in the C locale at
-# STRICT_SHA, the merge of NEW_SHA into strict-ci (strict.bundle).
+# STRICT_SHA, the merge of NEW_SHA into strict-ci (strict.bundle).  The
+# reproduce and strict jobs run only when mutopia-fix-1180k/final.txt says
+# true.
 name: mutopia fix 1180k
 on:
   push:
@@ -47,10 +49,13 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.m.outputs.matrix }}
+      final: ${{ steps.m.outputs.final }}
     steps:
       - uses: actions/checkout@v7
       - id: m
-        run: printf 'matrix=%s\n' "$(jq --compact-output . mutopia-fix-1180k/states.json)" >>"$GITHUB_OUTPUT"
+        run: |
+          printf 'matrix=%s\n' "$(jq --compact-output . mutopia-fix-1180k/states.json)" >>"$GITHUB_OUTPUT"
+          printf 'final=%s\n' "$(cat mutopia-fix-1180k/final.txt)" >>"$GITHUB_OUTPUT"
   engrave:
     needs: plan
     runs-on: ubuntu-latest
@@ -205,6 +210,8 @@ jobs:
           path: out.tar
           retention-days: 30
   reproduce:
+    needs: plan
+    if: needs.plan.outputs.final == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -243,6 +250,8 @@ jobs:
           path: repro.tar
           retention-days: 30
   strict:
+    needs: plan
+    if: needs.plan.outputs.final == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
