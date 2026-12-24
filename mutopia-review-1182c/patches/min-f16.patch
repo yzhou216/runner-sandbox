@@ -1,0 +1,13 @@
+diff --git i/ftp/AdamA/minuit_chretiens/minuit_chretiens.ly w/ftp/AdamA/minuit_chretiens/minuit_chretiens.ly
+index 753e3381f..60e9e30db 100644
+--- i/ftp/AdamA/minuit_chretiens/minuit_chretiens.ly
++++ w/ftp/AdamA/minuit_chretiens/minuit_chretiens.ly
+@@ -257,7 +257,7 @@ basse = \relative do, {
+   %15
+   << {\stemDown \slurDown do'4 (sol4 do4) r4} \\ {do,2 ~ do4 s4} >>
+   %16
+-  \appoggiatura{ la16^\f  [ mi'16]} <la, la'>1
++  \appoggiatura{ la16\f  [ mi'16]} <la, la'>1
+   %17
+   \appoggiatura{mi16 [ si'16]} <mi, mi'>1
+   %18
