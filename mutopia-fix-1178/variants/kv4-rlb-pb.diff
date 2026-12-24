@@ -1,0 +1,26 @@
+--- a/ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys/Score.ly
++++ b/ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys/Score.ly
+@@ -39,7 +39,6 @@
+ 
+ \paper
+ {
+-  ragged-last-bottom = ##f
+ }
+ 
+ instrument = "Orchestra"
+@@ -126,7 +125,6 @@
+     {
+     }
+   }
+-  \pageBreak
+   \score
+   {
+     <<
+@@ -199,7 +197,6 @@
+     {
+     }
+   }
+-  \pageBreak
+   \score
+   {
+     <<

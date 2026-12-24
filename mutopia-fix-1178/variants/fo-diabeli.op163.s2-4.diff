@@ -1,0 +1,42 @@
+--- a/ftp/DiabelliA/O163/diabeli.op163.s2-4/diabeli.op163.s2-4.ly
++++ b/ftp/DiabelliA/O163/diabeli.op163.s2-4/diabeli.op163.s2-4.ly
+@@ -39,7 +39,6 @@
+     \override Score.OttavaBracket   #'padding = #2
+     #(set-octavation 1)
+     #(set-accidental-style 'modern)
+-    \set fingeringOrientations = #'(left)
+ 
+     % line 1
+     \repeat "volta" 2 {
+@@ -123,7 +122,6 @@
+   \key g \major
+   \relative c'' {
+     #(set-accidental-style 'modern)
+-    \set fingeringOrientations = #'(left)
+ 
+     \repeat "volta" 2 {
+       % line 1
+@@ -222,7 +220,6 @@
+   \key g \major
+   \relative c' {
+     #(set-accidental-style 'modern)
+-    \set fingeringOrientations = #'(up)
+ 
+     \partial 8*2 r4
+     \repeat "volta" 2 {
+@@ -303,7 +300,6 @@
+   \key g \major
+   \relative c {
+     #(set-accidental-style 'modern)
+-    \set fingeringOrientations = #'(down)
+ 
+     \partial 8*2 r4
+     \repeat "volta" 2 {
+@@ -324,7 +320,6 @@
+       g,8-5 r r4 r2
+     }
+ 
+-    \set fingeringOrientations = #'(down)
+     % Scan 2, line 1
+     g,8 r r4 g'8 r r4
+     g,8 r r4 g'8 r r4

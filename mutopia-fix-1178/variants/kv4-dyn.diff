@@ -1,0 +1,71 @@
+--- a/ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys/Score.ly
++++ b/ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys/Score.ly
+@@ -61,12 +61,11 @@
+           \set Staff.instrumentName = "Oboes"
+           \set Staff.shortInstrumentName = "Ob."
+           <<
+-            \new Voice {\voiceOne \dynamicUp \oboeOneMvtI}
++            \new Voice {\voiceOne \oboeOneMvtI}
+             \new Voice
+             {
+               \override Voice.TrillSpanner #'direction = #DOWN
+               \voiceTwo
+-              \dynamicDown
+               \oboeTwoMvtI
+             }
+           >>
+@@ -80,8 +79,8 @@
+           \set Staff.instrumentName = \hornsInstrumentName
+           \set Staff.shortInstrumentName = "Hns."
+           <<
+-            \new Voice {\voiceOne \dynamicUp \hornOneMvtI}
+-            \new Voice {\voiceTwo \dynamicDown \hornTwoMvtI}
++            \new Voice {\voiceOne \hornOneMvtI}
++            \new Voice {\voiceTwo \hornTwoMvtI}
+           >>
+         }
+         \new Staff
+@@ -140,8 +139,8 @@
+           \set Staff.instrumentName = "Oboes"
+           \set Staff.shortInstrumentName = "Ob."
+           <<
+-            \new Voice {\voiceOne \dynamicUp \oboeOneMvtII}
+-            \new Voice {\voiceTwo \dynamicDown \oboeTwoMvtII}
++            \new Voice {\voiceOne \oboeOneMvtII}
++            \new Voice {\voiceTwo \oboeTwoMvtII}
+           >>
+         }
+       >>
+@@ -153,8 +152,8 @@
+           \set Staff.instrumentName = \hornsInstrumentName
+           \set Staff.shortInstrumentName = "Hns."
+           <<
+-            \new Voice {\voiceOne \dynamicUp \hornOneMvtII}
+-            \new Voice {\voiceTwo \dynamicDown \hornTwoMvtII}
++            \new Voice {\voiceOne \hornOneMvtII}
++            \new Voice {\voiceTwo \hornTwoMvtII}
+           >>
+         }
+         \new Staff
+@@ -213,8 +212,8 @@
+           \set Staff.instrumentName = "Oboes"
+           \set Staff.shortInstrumentName = "Ob."
+           <<
+-            \new Voice {\voiceOne \dynamicUp \oboeOneMvtIII}
+-            \new Voice {\voiceTwo \dynamicDown \oboeTwoMvtIII}
++            \new Voice {\voiceOne \oboeOneMvtIII}
++            \new Voice {\voiceTwo \oboeTwoMvtIII}
+           >>
+         }
+       >>
+@@ -226,8 +225,8 @@
+           \set Staff.instrumentName = \hornsInstrumentName
+           \set Staff.shortInstrumentName = "Hns."
+           <<
+-            \new Voice {\voiceOne \dynamicUp \hornOneMvtIII}
+-            \new Voice {\voiceTwo \dynamicDown \hornTwoMvtIII}
++            \new Voice {\voiceOne \hornOneMvtIII}
++            \new Voice {\voiceTwo \hornTwoMvtIII}
+           >>
+         }
+         \new Staff

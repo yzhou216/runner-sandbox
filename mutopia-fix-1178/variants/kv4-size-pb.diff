@@ -1,0 +1,26 @@
+--- a/ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys/Score.ly
++++ b/ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys/Score.ly
+@@ -35,7 +35,6 @@
+ 
+ space = {s1}
+ 
+-#(set-global-staff-size 16)
+ 
+ \paper
+ {
+@@ -126,7 +125,6 @@
+     {
+     }
+   }
+-  \pageBreak
+   \score
+   {
+     <<
+@@ -199,7 +197,6 @@
+     {
+     }
+   }
+-  \pageBreak
+   \score
+   {
+     <<

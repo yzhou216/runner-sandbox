@@ -1,0 +1,18 @@
+--- a/ftp/BeethovenLv/O129/beethoven_rondo_op129/beethoven_rondo_op129-lys/beethoven_rondo_op129.ly
++++ b/ftp/BeethovenLv/O129/beethoven_rondo_op129/beethoven_rondo_op129-lys/beethoven_rondo_op129.ly
+@@ -43,7 +43,6 @@
+ 
+ \paper {
+   top-margin = 8\mm %-minimum top-margin: 8mm
+-  bottom-margin = 9\mm
+   line-width = 192\mm
+   top-markup-spacing.basic-distance = #6 %-dist. from bottom of top margin to the first markup/title
+   markup-system-spacing.basic-distance = #7 %-dist. from header/title to first system
+@@ -113,7 +112,6 @@
+     \context { \Staff \RemoveEmptyStaves } % Need to keep the dynamic stave alive, though.
+     \context {
+       \PianoStaff
+-      \override StaffGrouper.staff-staff-spacing.minimum-distance = #12
+     }
+   }
+ }

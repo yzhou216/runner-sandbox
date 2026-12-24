@@ -1,0 +1,26 @@
+--- a/ftp/DiabelliA/O149/diabeli.op149.2/diabeli.op149.2.ly
++++ b/ftp/DiabelliA/O149/diabeli.op149.2/diabeli.op149.2.ly
+@@ -69,7 +69,6 @@
+   \clef treble
+   \relative c''' {
+     \ottava #1
+-    \override Score.OttavaBracket   #'padding = #2
+     \repeat volta 2 {
+       e2-3( d-2)      c-1( d4 e)
+       f2-4( e4 c)   e2-3( d)
+@@ -166,7 +165,6 @@
+     }
+     \alternative{
+       {
+-        \set fingeringOrientations = #'(left)
+         <g-1 c-3 e-5>1
+       }
+       { <g c e>1 }
+@@ -180,7 +178,6 @@
+   \time 4/4
+   \clef bass
+   \relative c, {
+-    \set fingeringOrientations = #'(down)
+     \repeat volta 2 {
+       c2-4( f-1
+       e-2 d4 c)

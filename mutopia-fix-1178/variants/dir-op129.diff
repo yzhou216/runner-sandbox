@@ -1,0 +1,36 @@
+--- a/ftp/BeethovenLv/O129/beethoven_rondo_op129/beethoven_rondo_op129-lys/pF.ly
++++ b/ftp/BeethovenLv/O129/beethoven_rondo_op129/beethoven_rondo_op129-lys/pF.ly
+@@ -303,7 +303,7 @@
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ dynF =  {
+ %%% 339-343
+-  s2_\markup{\dynamic f \italic "ben marcato"} | s2*4 |
++  s2-\markup{\dynamic f \italic "ben marcato"} | s2*4 |
+   \myBreak
+ %%% 344-354
+   s2*11
+@@ -338,11 +338,11 @@
+   s2*2 | s2_\deprecatedcresc | s2 | s4 s_\deprecateddim | s2 |
+   \myBreak
+ %%% 425-429
+-  s4_\p s8 s_\markup{\italic "sempre dimin."} | s2*4 |
++  s4_\p s8 s-\markup{\italic "sempre dimin."} | s2*4 |
+   \myBreak
+ %%% 430-434
+   s2*3 | s2_\pp | s2 |
+   \myBreak
+ %%% 435-441
+-  s2*2 | s8 s_\deprecatedcresc s s | s2 | s_\ff | s2*2 |
++  s2*2 | s8 s_\deprecatedcresc s s | s2 | s-\ff | s2*2 |
+ }
+--- a/ftp/BeethovenLv/O129/beethoven_rondo_op129/beethoven_rondo_op129-lys/pD.ly
++++ b/ftp/BeethovenLv/O129/beethoven_rondo_op129/beethoven_rondo_op129-lys/pD.ly
+@@ -255,7 +255,7 @@
+   s2*3 | s4. s8_\p | s2*2 |
+   \myBreak
+ %%% 155-160
+-  s2*2 | s4. s8_\deprecatedcresc | s2*3 |
++  s2*2 | s4. s8-\deprecatedcresc | s2*3 |
+   \myBreak
+ %%% 161-166
+   s4 s^\deprecateddim | s2*3 | s2^\pp | s2 |

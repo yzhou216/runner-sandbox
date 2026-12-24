@@ -1,0 +1,23 @@
+--- a/ftp/DiabelliA/O149/op149-10/op149-10.ly
++++ b/ftp/DiabelliA/O149/op149-10/op149-10.ly
+@@ -113,7 +113,7 @@
+     \accidentalStyle "modern"
+     \repeat volta 2 {
+       s1
+-      b2-3^^ d^^
++      b2-3-^ d-^
+       c4-2 c8( b a4) d4
+       d2(-1 b-3)
+       \set fingeringOrientations = #'(left)
+@@ -181,9 +181,9 @@
+   \relative c' {
+     \accidentalStyle "modern"
+     \repeat volta 2 {
+-      g2-1^^ b-2^^
++      g2-1-^ b-2-^
+       \set fingeringOrientations = #'(left)
+-      d-3^^ <g, d'-3 f-5>
++      d-3-^ <g, d'-3 f-5>
+       <g c e-4>4 <g c e> <a c d-3 fis-5> <a c d fis>
+       <b d-2 g-5> <b d g> <b d g> <b d g>
+       c8(-1 d-2 fis-4 d) b(-1 d-2 g-5 d)

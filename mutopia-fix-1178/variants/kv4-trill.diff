@@ -1,0 +1,10 @@
+--- a/ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys/Score.ly
++++ b/ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys/Score.ly
+@@ -64,7 +64,6 @@
+             \new Voice {\voiceOne \dynamicUp \oboeOneMvtI}
+             \new Voice
+             {
+-              \override Voice.TrillSpanner #'direction = #DOWN
+               \voiceTwo
+               \dynamicDown
+               \oboeTwoMvtI

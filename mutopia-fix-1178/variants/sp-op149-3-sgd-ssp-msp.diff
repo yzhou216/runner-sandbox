@@ -1,0 +1,53 @@
+--- a/ftp/DiabelliA/O149/op149-3/op149-3.ly
++++ b/ftp/DiabelliA/O149/op149-3/op149-3.ly
+@@ -24,17 +24,7 @@
+ 
+ \paper {
+   %  annotate-spacing = ##t
+-  markup-system-spacing =
+-  #'((basic-distance . 24)
+-     (minimum-distance . 12)
+-     (padding . 1)
+-     (stretchability . 30))
+-
+-  system-system-spacing =
+-  #'((basic-distance . 22)
+-     (minimum-distance . 16)
+-     (padding . 1)
+-     (stretchability . 60))
++
+ 
+   top-margin = #16
+ }
+@@ -43,7 +33,6 @@
+     \Score
+     % add space between staves in piano staff
+     \override StaffGrouper #'staff-staff-spacing #'padding = #4
+-    \override StaffGrouper #'staff-staff-spacing #'basic-distance = #20
+   }
+ }
+ 
+@@ -183,7 +172,6 @@
+     c4-5-. e-3-.
+     c-. e-.
+     c r
+-    \set fingeringOrientations = #'(left)
+     <c-1 e-3 g-5> r
+     <c e g>2\fermata
+     \bar "|."
+@@ -262,7 +250,6 @@
+     r g-1([ <c-3 e-5> g)]
+     r a-1([ <c-3 e-5> a)]
+ 
+-    \set fingeringOrientations = #'(left)
+     r <a-1 c-2 d-4> r <a c d>
+     r <g-1 c-3 e-5> r <g c e>
+     r <g-1 b-2 f'-5> r <g b f'>
+@@ -334,7 +321,6 @@
+     c8 r c' r
+     c, r c' r
+     c,4 r
+-    \set fingeringOrientations = #'(left)
+     <c-1 g'-2 c> r
+     <c g' c>2\fermata
+     \bar "|."

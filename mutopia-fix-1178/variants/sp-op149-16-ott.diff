@@ -1,0 +1,26 @@
+--- a/ftp/DiabelliA/O149/op149-16/op149-16.ly
++++ b/ftp/DiabelliA/O149/op149-16/op149-16.ly
+@@ -55,7 +55,6 @@
+   \clef treble
+   \key d \major
+   \relative c''' {
+-    \override Score.OttavaBracket   #'padding = #2
+     \ottava #1
+     \accidentalStyle "modern"
+     \repeat volta 2 {
+@@ -207,7 +206,6 @@
+   \key d \major
+   \relative c' {
+     \accidentalStyle "modern"
+-    \set fingeringOrientations = #'(left)
+     \repeat volta 2 {
+       <d fis a>16[-5-. <d fis a>]-.  <d fis a>8-. <d eis gis>-4-.
+       <d fis a>-.-5 <d g b>-.-5 <d fis a>-.-5
+@@ -533,7 +531,6 @@
+   \key g \major
+   \relative c' {
+     \accidentalStyle "modern"
+-    \set fingeringOrientations = #'(left)
+     \repeat volta 2 {
+       \set Timing.measureLength = #(ly:make-moment 1 8)
+       r8

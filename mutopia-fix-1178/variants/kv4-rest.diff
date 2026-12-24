@@ -1,0 +1,50 @@
+--- a/ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys/Score.ly
++++ b/ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys/Score.ly
+@@ -54,7 +54,6 @@
+       \new StaffGroup
+       <<
+         \new Staff
+-        \with { \override RestCollision #'positioning-done = #merge-rests-on-positioning }
+         {
+           \override StaffGroup.SystemStartBracket #'collapse-height = #1
+           \override Score.SystemStartBar #'collapse-height = #1
+@@ -75,7 +74,6 @@
+       \new StaffGroup
+       <<
+         \new Staff
+-        \with { \override RestCollision #'positioning-done = #merge-rests-on-positioning }
+         {
+           \set Staff.instrumentName = \hornsInstrumentName
+           \set Staff.shortInstrumentName = "Hns."
+@@ -135,7 +133,6 @@
+         \override StaffGroup.SystemStartBracket #'collapse-height = #1
+         \override Score.SystemStartBar #'collapse-height = #1
+         \new Staff
+-        \with { \override RestCollision #'positioning-done = #merge-rests-on-positioning }
+         {
+           \set Staff.instrumentName = "Oboes"
+           \set Staff.shortInstrumentName = "Ob."
+@@ -148,7 +145,6 @@
+       \new StaffGroup
+       <<
+         \new Staff
+-        \with { \override RestCollision #'positioning-done = #merge-rests-on-positioning }
+         {
+           \set Staff.instrumentName = \hornsInstrumentName
+           \set Staff.shortInstrumentName = "Hns."
+@@ -208,7 +204,6 @@
+         \override StaffGroup.SystemStartBracket #'collapse-height = #1
+         \override Score.SystemStartBar #'collapse-height = #1
+         \new Staff
+-        \with { \override RestCollision #'positioning-done = #merge-rests-on-positioning }
+         {
+           \set Staff.instrumentName = "Oboes"
+           \set Staff.shortInstrumentName = "Ob."
+@@ -221,7 +216,6 @@
+       \new StaffGroup
+       <<
+         \new Staff
+-        \with { \override RestCollision #'positioning-done = #merge-rests-on-positioning }
+         {
+           \set Staff.instrumentName = \hornsInstrumentName
+           \set Staff.shortInstrumentName = "Hns."

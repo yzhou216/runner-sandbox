@@ -1,0 +1,18 @@
+--- a/ftp/DiabelliA/O149/op149-9/op149-9.ly
++++ b/ftp/DiabelliA/O149/op149-9/op149-9.ly
+@@ -92,7 +92,6 @@
+     \repeat volta 2 {
+       g4-5( a8-4 b4-3 c8-2)
+       d4.-1( b)
+-      \set fingeringOrientations = #'(left)
+       <c-2 d>4. <b-3 d>
+       <a-4 d>~ <a d>4 r8
+       g4-5( a8 b4 c8)
+@@ -103,7 +102,6 @@
+     \repeat volta 2 {
+       c4(-2 b8 c4 a8)
+       d4.(-1 b)-3
+-      \set fingeringOrientations = #'(left)
+       <c-2 d-1>4. <c d>
+       <b-3 d-1>4. <b d>
+       c4(-2 b8 c4 a8)

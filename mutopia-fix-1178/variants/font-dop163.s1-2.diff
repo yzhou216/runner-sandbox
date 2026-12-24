@@ -1,0 +1,25 @@
+--- a/ftp/DiabelliA/O163/diabeli.op163.s1-2/diabeli.op163.s1-2.ly
++++ b/ftp/DiabelliA/O163/diabeli.op163.s1-2/diabeli.op163.s1-2.ly
+@@ -20,7 +20,7 @@
+ 
+ primoDynamics =  {
+   % line 1
+-  s8\p s8-\markup{\italic{dolce}} s1 s8\> s8 s8\! s8 s2 s8\> s8 s8\! s8 s2 s8\> s8 s8\! s8 s2 s4\< s4 s4 s4\!
++  s8\p s8-\markup{dolce} s1 s8\> s8 s8\! s8 s2 s8\> s8 s8\! s8 s2 s8\> s8 s8\! s8 s2 s4\< s4 s4 s4\!
+   % line 2
+   s4\> s4 s4\! s4 s4\< s2 s4\! s2\f s4 s4\p s1
+   % line 3
+@@ -28,11 +28,11 @@
+   % line 4
+   s2\f s8\> s4 s8\! s1\p s1 s4\< s2 s4\! s4 s4\ff s4
+   % line 5
+-  s16\p s16-\markup{\italic{dolce}} s8 s1 s8\> s4 s8\! s2 s1 s8\> s4 s8\! s2 s1
++  s16\p s16-\markup{dolce} s8 s1 s8\> s4 s8\! s2 s1 s8\> s4 s8\! s2 s1
+   % line 6
+   s1 s2-\markup{\italic{cresc.}} s2 s1 s1\ff s1
+   % line 7
+-  s1 s2. s16\p s16-\markup{\italic{dolce}} s8 s1 s8\> s4 s8\! s2 s8\> s4 s8\! s2 s8\> s4 s8\! s2
++  s1 s2. s16\p s16-\markup{dolce} s8 s1 s8\> s4 s8\! s2 s8\> s4 s8\! s2 s8\> s4 s8\! s2
+   % line 8
+   s8\< s4 s4 s4 s8\! s8\> s4 s4 s8\! s4 s8\> s4 s4 s4 s8\! s2\f s4 s4\p s1
+   % line 9

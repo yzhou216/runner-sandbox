@@ -1,0 +1,14 @@
+--- a/ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys/Score.ly
++++ b/ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys/Score.ly
+@@ -35,11 +35,9 @@
+ 
+ space = {s1}
+ 
+-#(set-global-staff-size 16)
+ 
+ \paper
+ {
+-  ragged-last-bottom = ##f
+ }
+ 
+ instrument = "Orchestra"

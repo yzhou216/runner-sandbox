@@ -1,0 +1,10 @@
+--- a/ftp/JoplinS/solace/solace-lys/partFive.ly
++++ b/ftp/JoplinS/solace/solace-lys/partFive.ly
+@@ -134,7 +134,6 @@
+         s8.
+         \once\override NoteColumn.force-hshift = #-1.5
+         \ohs\ohh
+-        \tieDown
+         ef16~
+         \once\override NoteColumn.force-hshift = #-0.6
+         ef f8.

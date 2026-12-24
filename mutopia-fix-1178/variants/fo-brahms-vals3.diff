@@ -1,0 +1,10 @@
+--- a/ftp/BrahmsJ/O39/brahms-vals3/brahms-vals3.ly
++++ b/ftp/BrahmsJ/O39/brahms-vals3/brahms-vals3.ly
+@@ -53,7 +53,6 @@
+     \override TextSpanner.bound-details.left.text = "C5 "
+     d8\startTextSpan c c'-4\stopTextSpan |
+     b4.-3 g8 e d |% 15
+-    \set fingeringOrientations = #'(up)
+     c e  c' b-4 r < c,-3 a'-4 > |
+     r d a' < a, f' > r < b d > |   % 17
+     r e c'-4 < c, e-1 > b'-4 < d,-1 e-3 > |

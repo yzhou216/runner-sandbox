@@ -1,0 +1,14 @@
+--- a/ftp/MozartWA/KV447/MozartHornConcerto3/MozartHornConcerto3-lys/score.ly
++++ b/ftp/MozartWA/KV447/MozartHornConcerto3/MozartHornConcerto3-lys/score.ly
+@@ -17,11 +17,9 @@
+ instrument = "Orchestra"
+ \include "header.ily"
+ 
+-#(set-global-staff-size 16)
+ 
+ \paper
+ {
+-  short-indent = 5\mm
+ }
+ 
+ \score

@@ -1,0 +1,50 @@
+--- a/ftp/MozartWA/KV447/MozartHornConcerto3/MozartHornConcerto3-lys/score.ly
++++ b/ftp/MozartWA/KV447/MozartHornConcerto3/MozartHornConcerto3-lys/score.ly
+@@ -32,7 +32,6 @@
+       \override StaffGroup.SystemStartBracket #'collapse-height = #1
+       \override Score.SystemStartBar #'collapse-height = #1
+       \new Staff
+-      \with { \override RestCollision #'positioning-done = #merge-rests-on-positioning }
+       {
+         \set Staff.instrumentName = \clarinetInstrumentName
+         \set Staff.shortInstrumentName = "Cl."
+@@ -54,7 +53,6 @@
+         >>
+       }
+       \new Staff
+-      \with { \override RestCollision #'positioning-done = #merge-rests-on-positioning }
+       {
+         \set Staff.instrumentName = "Bassoons"
+         \set Staff.shortInstrumentName = "Bsn."
+@@ -131,7 +129,6 @@
+       \override StaffGroup.SystemStartBracket #'collapse-height = #1
+       \override Score.SystemStartBar #'collapse-height = #1
+       \new Staff
+-      \with { \override RestCollision #'positioning-done = #merge-rests-on-positioning }
+       {
+         \set Staff.instrumentName = \clarinetInstrumentName
+         \set Staff.shortInstrumentName = "Cl."
+@@ -153,7 +150,6 @@
+         >>
+       }
+       \new Staff
+-      \with { \override RestCollision #'positioning-done = #merge-rests-on-positioning }
+       {
+         \set Staff.instrumentName = "Bassoons"
+         \set Staff.shortInstrumentName = "Bsn."
+@@ -230,7 +226,6 @@
+       \override StaffGroup.SystemStartBracket #'collapse-height = #1
+       \override Score.SystemStartBar #'collapse-height = #1
+       \new Staff
+-      \with { \override RestCollision #'positioning-done = #merge-rests-on-positioning }
+       {
+         \set Staff.instrumentName = \clarinetInstrumentName
+         \set Staff.shortInstrumentName = "Cl."
+@@ -252,7 +247,6 @@
+         >>
+       }
+       \new Staff
+-      \with { \override RestCollision #'positioning-done = #merge-rests-on-positioning }
+       {
+         \set Staff.instrumentName = "Bassoons"
+         \set Staff.shortInstrumentName = "Bsn."

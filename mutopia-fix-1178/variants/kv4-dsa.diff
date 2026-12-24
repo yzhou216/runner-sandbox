@@ -1,0 +1,26 @@
+--- a/ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys/HornMvtI.ily
++++ b/ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys/HornMvtI.ily
+@@ -50,7 +50,6 @@
+   R1*2 |
+ 
+   %C
+-  \once \override Staff.DynamicText #'self-alignment-X = #LEFT
+   c1\pConEspressione^\solo |
+   e |
+   g2 f8( e d c) |
+@@ -112,7 +111,6 @@
+   R1*2 |
+ 
+   %F
+-  \once \override Staff.DynamicText #'self-alignment-X = #LEFT
+   e2_\conEspress^\solo d8( c b a) |
+   a2( gis4) r |
+   f'2 e8( d c b) |
+@@ -160,7 +158,6 @@
+   r4 g'\p^\solo g' g |
+   \times 2/3 {g8( a g)} \times 2/3 {f( g f)}
+   \times 2/3 {e( f e)} \times 2/3 {d( e d)} |
+-  \once \override Staff.DynamicText #'self-alignment-X = #LEFT
+   c1\pConEspressione |
+   e |
+   g2 f8( e d c) |

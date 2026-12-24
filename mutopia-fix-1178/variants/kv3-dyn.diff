@@ -1,0 +1,92 @@
+--- a/ftp/MozartWA/KV447/MozartHornConcerto3/MozartHornConcerto3-lys/score.ly
++++ b/ftp/MozartWA/KV447/MozartHornConcerto3/MozartHornConcerto3-lys/score.ly
+@@ -40,14 +40,12 @@
+           \new Voice
+           {
+             \voiceOne
+-            \dynamicUp
+             \revert MultiMeasureRest #'staff-position
+             \clarinetIAllegro
+           }
+           \new Voice
+           {
+             \voiceTwo
+-            \dynamicDown
+             \revert MultiMeasureRest #'staff-position
+             \clarinetIIAllegro
+           }
+@@ -62,14 +60,12 @@
+           \new Voice
+           {
+             \voiceOne
+-            \dynamicUp
+             \revert MultiMeasureRest #'staff-position
+             \bassoonIAllegro
+           }
+           \new Voice
+           {
+             \voiceTwo
+-            \dynamicDown
+             \revert MultiMeasureRest #'staff-position
+             \bassoonIIAllegro
+           }
+@@ -139,14 +135,12 @@
+           \new Voice
+           {
+             \voiceOne
+-            \dynamicUp
+             \revert MultiMeasureRest #'staff-position
+             \clarinetIRomanze
+           }
+           \new Voice
+           {
+             \voiceTwo
+-            \dynamicDown
+             \revert MultiMeasureRest #'staff-position
+             \clarinetIIRomanze
+           }
+@@ -161,14 +155,12 @@
+           \new Voice
+           {
+             \voiceOne
+-            \dynamicUp
+             \revert MultiMeasureRest #'staff-position
+             \bassoonIRomanze
+           }
+           \new Voice
+           {
+             \voiceTwo
+-            \dynamicDown
+             \revert MultiMeasureRest #'staff-position
+             \bassoonIIRomanze
+           }
+@@ -238,14 +230,12 @@
+           \new Voice
+           {
+             \voiceOne
+-            \dynamicUp
+             \revert MultiMeasureRest #'staff-position
+             \clarinetIRondo
+           }
+           \new Voice
+           {
+             \voiceTwo
+-            \dynamicDown
+             \revert MultiMeasureRest #'staff-position
+             \clarinetIIRondo
+           }
+@@ -260,14 +250,12 @@
+           \new Voice
+           {
+             \voiceOne
+-            \dynamicUp
+             \revert MultiMeasureRest #'staff-position
+             \bassoonIRondo
+           }
+           \new Voice
+           {
+             \voiceTwo
+-            \dynamicDown
+             \revert MultiMeasureRest #'staff-position
+             \bassoonIIRondo
+           }

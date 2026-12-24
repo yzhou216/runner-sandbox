@@ -1,0 +1,20 @@
+--- a/ftp/DiabelliA/O149/op149-9/op149-9.ly
++++ b/ftp/DiabelliA/O149/op149-9/op149-9.ly
+@@ -40,7 +40,7 @@
+   s2.\p s4._> s4. s2. s2. s2. s4._> s4. s2.\f s2.
+   s2.\p s2. s2.\sf s2. s4 s8\< s4 s8\!
+   s2.\f s4 s8\< s4 s8\! s4.\p s8_> s4 s4 s8 s8_> s4 s4.\pp
+-  s4._\markup\italic{rall.} s2. s2.
++  s4._\markup{rall.} s2. s2.
+ }
+ 
+ primoUp =  {
+@@ -131,7 +131,7 @@
+   s2.\p s2. s2. s2. s2. s8\< s2 s8\! s2.\f s2.
+   s2.\p s8\> s8 s8\! s4. s2. s2. s2. s8\> s8 s8\! s4. s2.\f s2.
+   s2.\p s2. s2.\sf s2. s8\< s2 s8\! s2.\f s8\< s2 s8\! s4.\p s4._>
+-  s4. s4._> s4\pp s4._\markup\italic{rall.} s2. s2.
++  s4. s4._> s4\pp s4._\markup{rall.} s2. s2.
+ }
+ 
+ secondoUp =  {

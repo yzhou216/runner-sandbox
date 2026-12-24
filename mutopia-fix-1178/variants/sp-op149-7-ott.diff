@@ -1,0 +1,42 @@
+--- a/ftp/DiabelliA/O149/op149-7/op149-7.ly
++++ b/ftp/DiabelliA/O149/op149-7/op149-7.ly
+@@ -47,7 +47,6 @@
+   \time 4/4
+   \clef treble
+   \relative c''' {
+-    \override Score.OttavaBracket   #'padding = #2
+     \set tupletSpannerDuration = #(ly:make-moment 1 4)
+ 
+     \ottava #1
+@@ -88,7 +87,6 @@
+   \clef treble
+   \relative c'' {
+     \set tupletSpannerDuration = #(ly:make-moment 1 4)
+-    \set fingeringOrientations = #'(left)
+     \repeat volta 2 {
+       <e-3 g-1>2 <e g>
+       <f-2 g-1>4 <f g> <e-3 g-1> <e g>
+@@ -132,7 +130,6 @@
+   \time 4/4
+   \clef bass
+   \relative c' {
+-    \set fingeringOrientations = #'(left)
+     \accidentalStyle "modern"
+     \set tupletSpannerDuration = #(ly:make-moment 1 4)
+     \repeat volta 2 {
+@@ -257,7 +254,6 @@
+   \clef treble
+   \key ees \major
+   \relative c''' {
+-    \override Score.OttavaBracket   #'padding = #2
+     \ottava #1
+     \repeat volta 2 {
+       c8-1 r ees-3 r g-5 r f-.-4 ees-.-3
+@@ -323,7 +319,6 @@
+   \key ees \major
+   \clef treble
+   \relative c' {
+-    \set fingeringOrientations = #'(left)
+     \accidentalStyle "modern"
+     \repeat volta 2 {
+       <c-1 ees-3>8-. g'-. g-. g-. c,-1-. g'-. g-. g-.

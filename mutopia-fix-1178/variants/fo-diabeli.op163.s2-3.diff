@@ -1,0 +1,48 @@
+--- a/ftp/DiabelliA/O163/diabeli.op163.s2-3/diabeli.op163.s2-3.ly
++++ b/ftp/DiabelliA/O163/diabeli.op163.s2-3/diabeli.op163.s2-3.ly
+@@ -33,7 +33,6 @@
+     \override Score.OttavaBracket   #'padding = #2
+     #(set-octavation 1)
+     #(set-accidental-style 'modern)
+-    \set fingeringOrientations = #'(up)
+ 
+     % line 1
+     <e-3 g-5>4-> <c-1 e> r
+@@ -87,7 +86,6 @@
+   \key c \major
+   \relative c'' {
+     #(set-accidental-style 'modern)
+-    \set fingeringOrientations = #'(down)
+ 
+     % line 1
+     <e-3 g-1>4-> <c-5 e-3> r
+@@ -149,7 +147,6 @@
+   \key c \major
+   \relative c' {
+     #(set-accidental-style 'modern)
+-    \set fingeringOrientations = #'(up)
+ 
+     % line 1
+     r4 <e g-5>-> <c e-3>
+@@ -187,13 +184,11 @@
+     <b-2 f'-5>8[( g <b f'> g <b f'> g])
+     <<
+       {
+-        \set fingeringOrientations = #'(up)
+         <c-3 e-5>8[( g <d'-4 f-5>-> b-1 <d-4 f-5>-> b-1 ])
+       } \\ { s4 aes-2 aes }
+     >>
+     <<
+       {
+-        \set fingeringOrientations = #'(up)
+         <c-3 e-5>8[( g <d'-4 f-5>-> b-1 <d-4 f-5>-> b-1 ])
+       } \\ { s4 aes-2 aes }
+     >>
+@@ -211,7 +206,6 @@
+   \key c \major
+   \relative c, {
+     #(set-accidental-style 'modern)
+-    \set fingeringOrientations = #'(down)
+ 
+     \override Staff.NoteCollision #'merge-differently-headed = ##t
+     \override Staff.NoteCollision #'merge-differently-dotted = ##t
