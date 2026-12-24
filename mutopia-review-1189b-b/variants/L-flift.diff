@@ -1,0 +1,49 @@
+--- a/ftp/BeethovenLv/O2/LVB_Sonate_02no1_2/LVB_Sonate_02no1_2-lys/beethoven-op2-no1-adagio.ly
++++ b/ftp/BeethovenLv/O2/LVB_Sonate_02no1_2/LVB_Sonate_02no1_2-lys/beethoven-op2-no1-adagio.ly
+@@ -137,7 +137,7 @@
+   | c'16-2 f e d cis \slashedGrace e8 d16 c-1 bes-3 a c bes g
+   | \fingerLeft <g-5 bes,-2>4 <f a,>8-4\) r \shpSlurA a4-3(
+   | \voiceOne d4-4) s <d d,>8.\( <d d,>16
+-  | <d d,>4 <cis cis,>8-4\) r \fingerLift <cis-2>8.\( d16 \undo\fingerLift
++  | <d d,>4 <cis cis,>8-4\) r <cis-2>8.\( d16 
+   | e4\) s g,8.-3\( g16-2
+   %20
+   | g4-3 f8\) r f4-3\(
+@@ -173,7 +173,7 @@
+   | <e c>4-1-4)( <d bes>)-2-3 <d d'>8.\(\sf <c c'>16-4
+   | c'16-2 f8\sf e32 d cis e d c-1 bes-3 a c bes a g bes-4 g-2 f e-2 g-4 e-1
+   | <e g>4-2-4 f16-.-3\)\noBeam c-1\( f-5 c-3 bes a g-3 f\)
+-  | \voiceOne \fingerLift <f-3>8(^\sf \undo\fingerLift e) ~ e32\( f g f e f g e f16 g a f-2\)
++  | \voiceOne <f-3>8(^\sf e) ~ e32\( f g f e f g e f16 g a f-2\)
+   | f8-3(^\sf e) ~ e32\( f g f e f g e f a c bes-4 a-5 g f ees
+   %50
+   | \oneVoice d32-1\)\( ees-4 d-3 cis d-1 e f fis g-1 a bes c!-1 d e f!-1 fis-2 g-1 a bes c-1 d e f! d
+@@ -331,16 +331,16 @@
+   | \oneVoice \fingerDown <bes-3 d-1>4\) <bes-4 c-2> <a f'>
+   | <bes-4 f'> <c f> c,16_5\( e g bes_1
+   | <bes-2 f-4_~>4 <a f>8-1\) r r4
+-  | \voiceOne \fingerLeft \fingerLift <g-3>16\( bes c bes g bes c bes <f-3> a c a
++  | \voiceOne \fingerLeft <g-3>16\( bes c bes g bes c bes <f-3> a c a
+   %10
+   | <e-4>16\) g c g e g c g f a c a
+-  | g16 bes c bes g bes c bes <a-2> c a f \undo\fingerLift
++  | g16 bes c bes g bes c bes <a-2> c a f 
+   | \oneVoice c16 e-4 g-2 c \clef treble \omitDyn e-3\pp g-2 c,-5 e d f e g
+   | \voiceOne f-5\( c'-3 f e d8-1 c bes a-1
+   | <f bes,>4.-5-2\) r8 <e bes>8._4_( <f a,>16
+   %15
+   | <f a,>4) bes,16\( d g bes f-3 a g e-3
+-  | \clef bass \fingerLift <e\fingerOneTwo>4 f8\) \oneVoice r r4 \undo\fingerLift
++  | \clef bass <e\fingerOneTwo>4 f8\) \oneVoice r r4 
+   | \voiceOne s4 d,^2_\txtRH s
+   | s2.
+   | s4 a_2 s
+@@ -358,7 +358,7 @@
+   | c8-.\) r \tupletSpan 8 \hideTupletBracket \tuplet 3/2 { r16 a''-3( c) r g-3( b) r f-3( a) r e-3( g) }
+   %30
+   | s2.
+-  | \voiceOne r4 \fingerLift \algnBeamA <bes!-1>8\( g e c' \undo\fingerLift
++  | \voiceOne r4 \algnBeamA <bes!-1>8\( g e c' 
+   | c4-2\)\( d8 c bes a
+   | a4-1 g8\) \oneVoice r r4
+   | <a c>4_2 <c e,>_5 <c f,>_3

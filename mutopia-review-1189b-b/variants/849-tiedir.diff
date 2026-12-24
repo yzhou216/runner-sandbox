@@ -1,0 +1,46 @@
+--- a/ftp/BachJS/BWV849/bwv849b/bwv849b.ly
++++ b/ftp/BachJS/BWV849/bwv849b/bwv849b.ly
+@@ -179,11 +179,11 @@
+   r2 sold |
+   mid la | \voiceThree
+   sold fad ~ |
+-  fad \tieDown dod' ~ | \tieUp
++  fad dod' ~ | 
+   %15
+   dod si ~ |
+   \shiftOff si \shiftOn la |
+-  sold \tieDown la ~ | \tieUp
++  sold la ~ | 
+   la4 sold fad mi |
+   lad2 sold ~ | \voiceTwo
+   %20
+@@ -199,9 +199,9 @@
+   fad4 mi!2. ~ |
+   mi2 red | \voiceThree
+   %30
+-  \tieDown mi1 ~ |
++  mi1 ~ |
+   mi4 red mi fad8 sold |
+-  fad2 si ~ | \tieUp
++  fad2 si ~ | 
+   si4 dod si la |
+   sold2 sol\rest |
+   %35
+@@ -289,7 +289,7 @@
+   fa'4\rest dod, fad fad |
+   fad mi8 red mi2 ~ |
+   %105
+-  mi4 fad8 sold la4 \tieDown sold ~ | \tieUp
++  mi4 fad8 sold la4 sold ~ | 
+   sold mi la la |
+   la sold8 fad sold4 lad8 sid |
+   dod2 lad |
+@@ -549,7 +549,7 @@
+   %85
+   sold fad | \voiceThree \shiftOn
+   sold1 \voiceThree
+-  la2 \tieDown fad ~ | \voiceThree
++  la2 fad ~ | \voiceThree
+   fad8 fad mi red mi4 dod |
+   sold'1 \voiceThree
+   %90

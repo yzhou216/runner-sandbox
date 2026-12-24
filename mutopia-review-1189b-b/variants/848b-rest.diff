@@ -1,0 +1,11 @@
+--- a/ftp/BachJS/BWV848/bwv848b/bwv848b.ly
++++ b/ftp/BachJS/BWV848/bwv848b/bwv848b.ly
+@@ -247,7 +247,7 @@
+       \set Staff.extraNatural = ##t
+       \time 4/4
+       \key dod \major
+-      << \soprano \\ \alto >>
++      \musicMap #(lambda (m) (if (and (music-is-of-type? m (quote rest-event)) (ly:pitch? (ly:music-property m (quote pitch)))) (make-music (quote RestEvent) (quote duration) (ly:music-property m (quote duration)) (quote origin) (ly:music-property m (quote origin))) m)) << \soprano \\ \alto >>
+       \bar "|."
+     }
+ 

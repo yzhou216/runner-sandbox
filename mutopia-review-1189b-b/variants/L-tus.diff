@@ -1,0 +1,23 @@
+--- a/ftp/BeethovenLv/O2/LVB_Sonate_02no1_2/LVB_Sonate_02no1_2-lys/beethoven-op2-no1-adagio.ly
++++ b/ftp/BeethovenLv/O2/LVB_Sonate_02no1_2/LVB_Sonate_02no1_2-lys/beethoven-op2-no1-adagio.ly
+@@ -221,7 +221,7 @@
+   | s2.
+   %15
+   | s2.
+-  | s2 s8 s32 \hideNotes r32 \scriptUnderSlur \scriptLiftB r32-\txtSharpTurn r \unHideNotes
++  | s2 s8 s32 \hideNotes r32 \scriptLiftB r32-\txtSharpTurn r \unHideNotes
+   | r16 <f, d>_3_5( <g e> <a f>) r <a f>( <gis e > <a f>) r <a f>( <g e> <f d>)
+   | r16 <g e>_3_5( <a f>_1_4 <bes g>_2_3) r <bes g>_2_3( <a fis>_1_4 <bes g>) r <bes g>_1_3( \scriptLiftC <a f>_\txtNatTurnA <g e>)
+   | r16 <e cis>_3_5( <f d> <g e>) r <g e>( <fis dis> <g e>) r <g e>( <f d> <e cis>)
+@@ -243,9 +243,9 @@
+   | f4 g f
+   %35
+   | f4_2( e8) s4.
+-  | s8. \textUnderSlur s16^\turn^\markup \center-align \finger "4321" s2
++  | s8. s16^\turn^\markup \center-align \finger "4321" s2
+   | s4 \once\hideNotes b8\rest s16 s8^\turn s8.
+-  | s8 \once\hideNotes b8\rest s8. \textUnderSlur s16^\txtTurnD s4
++  | s8 \once\hideNotes b8\rest s8. s16^\txtTurnD s4
+   | s2.
+   %40
+   | s2 s8 s8^\turn^\finger " 1"

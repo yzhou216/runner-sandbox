@@ -1,0 +1,10 @@
+--- a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/definitions.ily
++++ b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/definitions.ily
+@@ -6,7 +6,6 @@
+       \once \override Voice.Accidental.text =
+       \markup {
+         \halign #-1
+-        \translate #(cons 0 offset)
+         \musicglyph "scripts.prall"
+         \postscript "-0.75 -1.2 moveto
+                       0 0 0.25 0.35 0.4 0.7 0.55 1.1 rcurveto

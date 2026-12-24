@@ -1,0 +1,10 @@
+--- a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/cantataStyle.ily
++++ b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/cantataStyle.ily
+@@ -70,7 +70,6 @@
+ \layout {
+   \context {
+     \Lyrics
+-    \override LyricText.font-size = #1
+   }
+   \context {
+     \Staff

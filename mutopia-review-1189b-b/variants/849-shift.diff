@@ -1,0 +1,53 @@
+--- a/ftp/BachJS/BWV849/bwv849b/bwv849b.ly
++++ b/ftp/BachJS/BWV849/bwv849b/bwv849b.ly
+@@ -51,7 +51,7 @@
+   sid mi |
+   %15
+   red1
+-  \shiftOn dod2. \shiftOff red4 |
++  dod2. red4 |
+   mi red dod2 |
+   si2 dod |
+   red r |
+@@ -182,7 +182,7 @@
+   fad \tieDown dod' ~ | \tieUp
+   %15
+   dod si ~ |
+-  \shiftOff si \shiftOn la |
++  si la |
+   sold \tieDown la ~ | \tieUp
+   la4 sold fad mi |
+   lad2 sold ~ | \voiceTwo
+@@ -299,7 +299,7 @@
+   sold2 fad |
+   mid la |
+   sold1~
+-  \shiftOff sold
++  sold
+ }
+ 
+ tenor = \relative do' \context Staff = "one" \new Voice {
+@@ -476,7 +476,7 @@
+   fad1 ~
+   %25
+   fad4 sold8 fad mi4 fad8 sold |
+-  la4 fad sold2 | \voiceThree \shiftOff
++  la4 fad sold2 | \voiceThree 
+   dod,1 ~
+   dod ~ | \voiceThree
+   dod2 fad |
+@@ -542,12 +542,12 @@
+   s
+   %80
+   dod1 \voiceThree
+-  sid2 mi | \shiftOff
++  sid2 mi | 
+   red1 \voiceFour
+   dod4 mi la la |
+   la sold8 fad sold2 ~ | \voiceOne
+   %85
+-  sold fad | \voiceThree \shiftOn
++  sold fad | \voiceThree 
+   sold1 \voiceThree
+   la2 \tieDown fad ~ | \voiceThree
+   fad8 fad mi red mi4 dod |

@@ -1,0 +1,52 @@
+--- a/ftp/BeethovenLv/O2/LVB_Sonate_02no1_2/LVB_Sonate_02no1_2-lys/beethoven-op2-no1-adagio.ly
++++ b/ftp/BeethovenLv/O2/LVB_Sonate_02no1_2/LVB_Sonate_02no1_2-lys/beethoven-op2-no1-adagio.ly
+@@ -122,10 +122,10 @@
+   | \slurUp \voiceOne f8-1\)( c'16-5) b\rest c8-4( bes16) b\rest bes8-4( a16) b\rest
+   | \slurNeutral \oneVoice <a f>4-4( <g e>16-.)\noBeam c,-2\( d e-1 f fis g-1 gis
+   %5
+-  | \shpSlurB a4-3\)^\( \grace c16-5 bes8 <a f> <g e>-2-4 f-1
+-  | \shpSlurF <f d'>4-3\)^\( <g e'>\fingerFourThree \voiceOne g'16 f e f
++  | a4-3\)^\( \grace c16-5 bes8 <a f> <g e>-2-4 f-1
++  | <f d'>4-3\)^\( <g e'>\fingerFourThree \voiceOne g'16 f e f
+   | \oneVoice e16 d c bes-2 a8.-1 a16\turn\finger \markup "4323" c-5 bes g e
+-  | <e g>4-2-4 f8\)  r \shpSlurG c'8.-1\( f16-4
++  | <e g>4-2-4 f8\)  r c'8.-1\( f16-4
+   | f4-3 e f8.-3 a16-2
+   %10
+   | c4-4 b16-3\)\( c d c-3 bes a g-3 f-2
+@@ -135,7 +135,7 @@
+   | <e c>4-1-4 <bes d>8-2-3\) r <d d'>8.\( <c c'>16-4
+   %15
+   | c'16-2 f e d cis \slashedGrace e8 d16 c-1 bes-3 a c bes g
+-  | \fingerLeft <g-5 bes,-2>4 <f a,>8-4\) r \shpSlurA a4-3(
++  | \fingerLeft <g-5 bes,-2>4 <f a,>8-4\) r a4-3(
+   | \voiceOne d4-4) s <d d,>8.\( <d d,>16
+   | <d d,>4 <cis cis,>8-4\) r \fingerLift <cis-2>8.\( d16 \undo\fingerLift
+   | e4\) s g,8.-3\( g16-2
+@@ -146,7 +146,7 @@
+   | \voiceOne c8-3( b) ~ b32( c d c b c d b-1 c16 d e c)
+   | \grace { b32-1_( c-2 d-4 } c8-3)( b!) ~ b32\( c d c b c d b-1 \oneVoice c-2 d e d c b a-3 g-1
+   %25
+-  | \shpSlurH gis32-2\)\( a-3 c-5 b a g f e-2 g-4 f a g f e d cis-2 d-1 e-3 f-4 e g f e d
++  | gis32-2\)\( a-3 c-5 b a g f e-2 g-4 f a g f e d cis-2 d-1 e-3 f-4 e g f e d
+   | c!32-1 d-4 c-3 b c g a b c-1 d e f g fis-3 g fis g16-.-5 f-. e-. d-.
+   | c8-.\)\noBeam \clef bass c,-2\( <a f'>[ <g_1 e'^4> <f a d>-5 <e g c>-4]
+   | \voiceOne c'4-5 b-4\) \oneVoice <b g f d>-4\(
+@@ -165,7 +165,7 @@
+   | <g^3>4 f8\) r c'8.-1\( f16-4
+   %40
+   | f4-3 e f8. a16-2
+-  | c4-4 \shpSlurI b16-3\)\( c d c-3 bes a g-3 f-2
++  | c4-4 b16-3\)\( c d c-3 bes a g-3 f-2
+   | f4-3 e32 f e d e-4 c-2 d-1 e f16.-3 g32-2 a16.\turn^\finger " 1" b32-2
+   | d8-4 c\) \tuplet 3/2 { r16 b-2( c) r d-4( c) r c-4( b) r c-4( bes) }
+   | a8.-2( a16\turn\finger "3212" \tuplet 3/2 { r16 c)-3( bes) r bes-3( a) r a-3( g) r g-3( f }
+@@ -393,7 +393,7 @@
+   | \oneVoice <c c,>4 ~ <c c,>16 d,32\( e f g a_3 bes c b_3 c_1 d_2 c_1 bes a g
+   | \oneVoice a4\) \undo\hideTupletNumber \tuplet 3/2 { r16 ees''-2( d) r d(-2 c) r c-2( bes) r bes-2( a) }
+   %55
+-  | <c,c,>4 ~ \shpSlurJ <c c,>16\( d32_4 e f g a_3 bes c b_3 c_1 d_2 c_1 bes a g
++  | <c,c,>4 ~ <c c,>16\( d32_4 e f g a_3 bes c b_3 c_1 d_2 c_1 bes a g
+   | \oneVoice \tupletUp \tupletSpan 16 \tuplet 3/2 { \omitDyn f32\)\p a c  } r16
+   \clef treble \tuplet 3/2 { f32 a c } r16 r
+   \tuplet 3/2 { cis32_3 d f } r16

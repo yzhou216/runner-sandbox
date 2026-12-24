@@ -1,0 +1,10 @@
+--- a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/cantataStyle.ily
++++ b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/cantataStyle.ily
+@@ -84,7 +84,6 @@
+   }
+   \context {
+     \Score
+-    \override LyricText.font-name = #"Linux Libertine O"
+     \override BarNumber.font-name = "Linux Libertine O Semibold Italic"
+     \override TextScript.font-name = "Linux Libertine O Italic"
+     \override TextSpanner.font-name = "Linux Libertine O Italic"

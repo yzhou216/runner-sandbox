@@ -1,0 +1,10 @@
+--- a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/cantataStyle.ily
++++ b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/cantataStyle.ily
+@@ -100,7 +100,6 @@
+   }
+   \context {
+     \Voice
+-    \override Script.padding = #0.5
+     \remove "Note_heads_engraver"
+     \consists "Completion_heads_engraver"
+     \remove "Rest_engraver"

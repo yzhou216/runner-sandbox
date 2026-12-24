@@ -1,0 +1,89 @@
+--- a/ftp/BachJS/BWV847/bwv847a/bwv847a.ly
++++ b/ftp/BachJS/BWV847/bwv847a/bwv847a.ly
+@@ -62,16 +62,16 @@
+     \repeat unfold 2 { fad do si do la do si do }
+     \repeat unfold 2 { sol' do, si do re do si do }
+     \repeat unfold 2 { lab' do, si do re do si do }
+-    \stemUp \staffTwo s8 s16 fa, lab fa mi fa si fa re' si lab fa mi fa |
++    \voiceOne \staffTwo s8 s16 fa, lab fa mi fa si fa re' si lab fa mi fa |
+     %25
+-    s8 s16 sol do sol fad sol \staffOne \stemNeutral mib' do sol' mib
+-    \staffTwo \stemUp do lab sol lab |
+-    s8 s16 \staffOne \stemNeutral do mib do si do fad do la' fad mib do si do | %\break
++    s8 s16 sol do sol fad sol \staffOne \oneVoice mib' do sol' mib
++    \staffTwo \voiceOne do lab sol lab |
++    s8 s16 \staffOne \oneVoice do mib do si do fad do la' fad mib do si do | %\break
+     \tempo 4 = 160 r16^\markup{ \large\bold\column { Presto "" } } re' do re mib do si do la do si do re si la si |
+     sol si la si do la! sol la fad la sol la si! sol fad sol |
+     re sol' fa sol lab fa mib fa re fa mib fa sol mib re mib |
+     %30
+-    \stemUp do mib re mib fa re do re si re do re mib do si do |
++    \voiceOne do mib re mib fa re do re si re do re mib do si do |
+     sol do si do lab fa' mib fa sol, mib' re mib fa, re' do re |
+     mib, do' si do lab fa mib fa sol mib re mib fa re do re |
+     \set PianoStaff.connectArpeggios = ##t \tempo 4 = 40 \newSpacingSection
+@@ -85,15 +85,15 @@
+     >> \tempo 4 = 96 | \newSpacingSection
+     <<
+       s1^\markup{\large\bold\column { Allegro "" }} \\
+-      {\staffTwo \stemUp si8. \stemUp \shiftOn re,16 \shiftOff fa lab sol fa si fa re' fa, si lab sol fa}
++      {\staffTwo \voiceOne si8. \voiceOne \shiftOn re,16 \shiftOff fa lab sol fa si fa re' fa, si lab sol fa}
+     >> |
+     %35
+-    s1 \staffTwo \stemUp
++    s1 \staffTwo \voiceOne
+     s2 fa8\rest r16 re mi sol sib sol |
+-    lab \staffOne \stemUp do fa re fa lab do si do sol fa re
++    lab \staffOne \voiceOne do fa re fa lab do si do sol fa re
+     <<
+       mi4^\fermata \\
+-      \stemUp \once\override Script.extra-offset = #'(0.3 . -1) \override Script.font-size = #-1.5 s4_\mordent
++      \voiceOne \once\override Script.extra-offset = #'(0.3 . -1) \override Script.font-size = #-1.5 s4_\mordent
+     >>
+   }
+ }
+@@ -134,32 +134,32 @@
+     \repeat unfold 2 { sol, mib' re mib fa mib re mib }
+     \repeat unfold 2 { sol, mib' re mib do mib re mib }
+     \repeat unfold 4 { sol, mib' re mib fa mib re mib } |
+-    \stemDown sol, si re s16 s4 s2 |
++    \voiceTwo sol, si re s16 s4 s2 |
+     %25
+     sol,16 do mib s16 s4 s2 |
+-    sol,16 la fad' s16 s4 s2 | \stemNeutral
++    sol,16 la fad' s16 s4 s2 | \oneVoice
+     \tieDown sol,1 ~ |
+     sol16 \tieNeutral re'' do re mib do si do la do si do re si la si |
+     sol si la si do lab sol la fa la sol la si sol fa sol |
+     %30
+-    mib \staffOne \stemDown sol' fa sol lab fa mib fa re fa mib fa sol mib re mib |
+-    do mib re mib fa re do re mib do si do re \staffTwo \stemUp si la si \stemNeutral |
++    mib \staffOne \voiceTwo sol' fa sol lab fa mib fa re fa mib fa sol mib re mib |
++    do mib re mib fa re do re mib do si do re \staffTwo \voiceOne si la si \oneVoice |
+     do mib re mib fa, re' do re mib, do' si do re, si' la si |
+-    << \stemUp \shiftOff sib4 \\ { \stemUp \shiftOn sol r4 } \\ { \stemDown \shiftOff do,\arpeggio r4 } >>
++    << \voiceOne \shiftOff sib4 \\ { \voiceOne \shiftOn sol r4 } \\ { \voiceTwo \shiftOff do,\arpeggio r4 } >>
+     <<
+-      { \accidentalStyle Staff.default \stemUp \shiftOff lab' }
+-      \\ { \stemUp \shiftOn fa r4 } \\ { \shiftOff \stemDown do\arpeggio r4 }
++      { \accidentalStyle Staff.default \voiceOne \shiftOff lab' }
++      \\ { \voiceOne \shiftOn fa r4 } \\ { \shiftOff \voiceTwo do\arpeggio r4 }
+     >> |
+     \accidentalStyle Staff.piano
+     r16 <<
+-      \new Voice { \shiftOff \stemUp \tieDown do,16 si'8 ~ \shiftOn si4 ~ si2 }
+-      \new Voice { \shiftOff \stemDown \tieDown do,8. ~ \shiftOn do4 ~ do2 }
++      \new Voice { \shiftOff \voiceOne \tieDown do,16 si'8 ~ \shiftOn si4 ~ si2 }
++      \new Voice { \shiftOff \voiceTwo \tieDown do,8. ~ \shiftOn do4 ~ do2 }
+     >> |
+     %35
+-    \stemUp mi'16 reb' sib sol do lab fa lab sol sib sol mi lab fa re fa |
++    \voiceOne mi'16 reb' sib sol do lab fa lab sol sib sol mi lab fa re fa |
+     mi sol mi do fa re si re <<
+-      \new Voice { \stemDown \tieDown do,2 ~ do1 }
+-      \new Voice { \stemDown \tieDown r16 \shiftOn sol' \shiftOff do8 ~ do4 ~ do1 }
++      \new Voice { \voiceTwo \tieDown do,2 ~ do1 }
++      \new Voice { \voiceTwo \tieDown r16 \shiftOn sol' \shiftOff do8 ~ do4 ~ do1 }
+     >>
+   }
+ }

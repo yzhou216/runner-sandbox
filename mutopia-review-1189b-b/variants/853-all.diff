@@ -1,0 +1,39 @@
+--- a/ftp/BachJS/BWV853/bwv853b/bwv853b.ly
++++ b/ftp/BachJS/BWV853/bwv853b/bwv853b.ly
+@@ -130,7 +130,7 @@
+   red sold ~ sold8 sold fadd fad! ~ |
+   fad fad mid mi! red4 dod |
+   %# si4. si8 lad4. fad'8 |
+-  si4. si8 \once \override NoteColumn.force-hshift = #0.3 lad4. fad'8 |
++  si4. si8 lad4. fad'8 |
+ 
+   %75
+   sold,2 ~ sold8 fad16 mid fad8 sold |
+@@ -204,8 +204,7 @@
+   sold8 fad mid red mid4 fadd |
+   sold8 fad mid red dodd4 red8 mid |
+   fad mid fad sold
+-  \once \override Beam.beamed-stem-shorten = #'(-0.3 -0.3 -0.3)
+-  lad[ \once \override NoteColumn.force-hshift = #0.1 sold] fad mid16 red |
++  lad[ sold] fad mid16 red |
+   %45
+   dodd8 sold'4 fad16 mid fadd8 sold lad dod, |
+   si dod red mi! red4 \st sold, ~ |
+@@ -241,7 +240,7 @@
+   sold2 fad4 si ~ |
+   si8 red dod si lad si dod4 |
+   sold dod ~ dod8 si lad4 ~ |
+-  lad8 red, sold4 ~ \once \override NoteColumn.force-hshift = #-0.8 sold8 sold fad4 ~ |
++  lad8 red, sold4 ~ sold8 sold fad4 ~ |
+   %75
+   fad8 fad mi red dodd4 red ~ |
+   red8 dodd16 sid dodd8 mid lad4. si8 |
+@@ -344,7 +343,7 @@
+   sold8 lad16 si dod,8 red16 mi! fad,8 fad'4 fadd8 |
+   sold fadd sold lad si lad sold fad! |
+   mid fad mid red dodd dodd'16 red mi!8 lad, |
+-  si \once \override Script.padding = #1 sid\prallmordent dod lad fadd sold4 fadd8 |
++  si sid\prallmordent dod lad fadd sold4 fadd8 |
+   sold fad mi! red dod dodd red lad |
+   %75
+   si sid dod sold lad2 ~ |
