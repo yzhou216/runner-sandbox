@@ -1,0 +1,10 @@
+--- a/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/Semiramide_riconosciuta.ly
++++ b/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/Semiramide_riconosciuta.ly
+@@ -20,7 +20,6 @@
+ \include "deutsch.ly"
+ 
+ #(set-global-staff-size 14)
+-#(define page-breaking ly:minimal-breaking)
+ 
+ Sem = {\set Staff.forceClef = ##t \clef treble \mark \markup {\smallCaps Sem:}}
+ Tam = {\set Staff.forceClef = ##t \clef treble \mark \markup {\smallCaps Tam:}}

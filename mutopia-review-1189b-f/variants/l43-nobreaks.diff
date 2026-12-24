@@ -1,0 +1,49 @@
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/CBmenuet/score.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/CBmenuet/score.ily
+@@ -3,7 +3,7 @@
+   \new StaffGroup <<
+     \newStaff <<
+       \scoreInit
+-      { s2.*8 \break }
++      { s2.*8 }
+       \global \dessus \includeNotes #"dessus1"
+     >>
+     \newStaff << \global \dessus \includeNotes #"dessus2" >>
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/CCclimene/score.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/CCclimene/score.ily
+@@ -3,7 +3,7 @@
+   \new StaffGroupNoBar <<
+     \newStaffWithLyrics <<
+       \scoreInit \global
+-      { s2.*8 \break }
++      { s2.*8 }
+       \voixHauteContre \includeNotes "haute-contre1"
+     >>  \includeLyrics "paroles1"
+     \newStaffWithLyrics <<
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BPair/global.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/BPair/global.ily
+@@ -1,4 +1,4 @@
+ \key fa \major
+ \time 6/4
+-\partial 4. s4. s1.*5 s2. s4. \bar ":..:" \tag #'fullscore \break
++\partial 4. s4. s1.*5 s2. s4. \bar ":..:"
+ s4. s1.*8 s2. s4. \bar ":|."
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AKaTrois/global.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/AKaTrois/global.ily
+@@ -1,6 +1,6 @@
+ \key re \minor
+ \time 3/2
+-s1.*7 \tag #'conducteur \break s1.
++s1.*7 s1.
+ s1.*12
+ s1.*12
+ s1.*4 \time 2/2 s1 \time 3/2 s1.*7
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/ACmusicienne/global.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/ACmusicienne/global.ily
+@@ -1,5 +1,5 @@
+ \key re \minor
+ \time 2/2
+ s1*9 \firstAndSecondTime s1 s1
+-\break \bar ".|:-|" s1*17 \firstAndSecondTime s1*2 s1
++\bar ".|:-|" s1*17 \firstAndSecondTime s1*2 s1
+ \bar "|."

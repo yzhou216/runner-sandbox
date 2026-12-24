@@ -1,0 +1,20 @@
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/lwv43.ly
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/lwv43.ly
+@@ -40,9 +40,7 @@
+   \null
+   \center-column {
+     \null
+-    \combine \null \vspace #17
+     \fontsize #6 \fill-line { \null ACTEURS. \null }
+-    \combine \null \vspace #3
+     \fill-line {
+       \null
+       \override #'(linewidth . 50) \column {
+@@ -68,7 +66,6 @@
+       }
+       \null
+     }
+-    \combine \null \vspace #2
+     \italic \fill-line {\null \line { La scène est à Paris. } \null }
+   }
+   \null

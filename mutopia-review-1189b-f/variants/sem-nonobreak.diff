@@ -1,0 +1,11 @@
+--- a/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/book-titling.ily
++++ b/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/book-titling.ily
+@@ -329,7 +329,7 @@
+    (collect-music-for-book
+     (make-music 'Music
+                 'page-marker #t
+-                'page-break-permission 'forbid)))
++                )))
+ 
+ #(define (add-toplevel-markup parser text)
+    (collect-scores-for-book (list text)))
