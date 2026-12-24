@@ -16,12 +16,11 @@
 # check for the pieces on strict-ci with the piece directories of the
 # head.  The compare job compares each state with its parent.
 #
-# Run 3: the round adds a commit to minuit_chretiens after min-3, which
-# writes \voiceOne for the \stemUp of zza, so the later minuit states get
-# new names and trees.  ONLY engraves them with min-3, the Bach-Duet3 head
-# with variants without each paper and layout setting, and the BWV1041
-# head with variants without forced breaks.  The strict job runs make
-# check for STRICT_PIECES, the pieces that the run changes.
+# Run 4: with \voiceOne at zza, the \slurUp of bar 27 of minuit causes
+# no contact, so the round drops its removal; min-11 and min-12 get new
+# trees.  Bach-Duet3 gets duet-3, without the page-count that LilyPond
+# ignores.  ONLY engraves them with their parents.  The strict job runs
+# make check for STRICT_PIECES, the pieces that the run changes.
 name: mutopia fix 1182i
 on:
   push:
@@ -35,14 +34,11 @@ concurrency:
   cancel-in-progress: true
 env:
   PROJECT: MutopiaProject/MutopiaProject
-  HEAD_SHA: 898c82b6e828829a27c782b642179fe20c7b255c
+  HEAD_SHA: c424dff24a553d5cb60e04860079aae72ab1281e
   BASE_SHA: e5db2bfbf97903549c163cb20b9ecb3856cc55f7
   OLD_HEAD: dad657cc8e78278aa457a7d5db2064894786380c
   STRICT_SHA: 5470049554650eae86cceb547c80e914b8e65765
-  ONLY: >-
-    min-3 min-4 min-5 min-6 min-7 min-8 min-9 min-10 min-11 min-12 min-13
-    duet-2 v-duet-pc v-duet-pts v-duet-lw v-duet-rb v-duet-rlb v-duet-paper
-    bwv-11 v-bwv-mpb v-bwv-free
+  ONLY: "min-10 min-11 min-12 duet-2 duet-3"
   STRICT_PIECES: ftp/AdamA/minuit_chretiens ftp/BachJS/BWV804/Bach-Duet3
   PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-fix-1182i
