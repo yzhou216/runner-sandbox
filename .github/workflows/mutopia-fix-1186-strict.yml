@@ -1,0 +1,95 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Check of the rewritten MutopiaProject/MutopiaProject#1186
+# (treewide/convert-ly-gaps) under the pull requests above it in stack
+# 1224, whose top is strict-ci (#1221).  mutopia-fix-1186/strict.txt
+# holds the head of strict-ci and the head of treewide/convert-ly-gaps
+# that strict-ci contains.  The job puts the commits of strict-ci above
+# that head onto the head of the series (tree.sh head), as a restack of
+# the stack does, checks that the result differs from strict-ci only in
+# the files of the pull request and that these are those of the series,
+# and runs make --keep-going check on the 49 pieces of the pull request
+# with LC_ALL=C, a locale without UTF-8.
+name: mutopia fix 1186 strict
+on:
+  push:
+    paths:
+      - .github/workflows/mutopia-fix-1186-strict.yml
+      - mutopia-fix-1186/strict.txt
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+defaults:
+  run:
+    shell: bash
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      SESSION: ${{ github.workspace }}/sandbox/mutopia-fix-1186
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - name: Read the base
+        id: base
+        working-directory: sandbox
+        run: printf 'sha=%s\n' "$(cat mutopia-fix-1186/base.txt)" >>"$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ steps.base.outputs.sha }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Put the pull requests above onto the head of the series
+        run: |
+          mkdir -p logs
+          base=$(git rev-parse HEAD)
+          read -r strict old <"$SESSION/strict.txt"
+          bash "$SESSION/tree.sh" head | tee logs/tree.txt
+          git fetch --quiet --depth=400 origin "$strict" "$old"
+          git merge-base --is-ancestor "$old" "$strict"
+          git checkout --quiet --detach "$strict"
+          git -c user.name=strict -c user.email=strict@example.org \
+            rebase --onto series "$old" 2>&1 | tail -n 3 | tee logs/rebase.txt
+          printf 'commits above the series: %s\n' "$(git rev-list --count series..HEAD)" | tee --append logs/rebase.txt
+          { git diff --name-only "$base" series; git diff --name-only "$base" "$old"; } | sort --unique >logs/files.txt
+          git diff --name-only "$strict" HEAD | sort >logs/differ.txt
+          comm -23 logs/differ.txt logs/files.txt | tee logs/unexpected.txt
+          [[ ! -s logs/unexpected.txt ]]
+          xargs --delimiter='\n' --arg-file=logs/files.txt git diff --quiet series HEAD --
+          git log -1 --format='checked %H %s' | tee --append logs/rebase.txt
+      - name: Check the pieces in the C locale
+        run: |
+          pieces=$(tr '\n' ' ' <"$SESSION/pieces-all.txt")
+          # shellcheck disable=SC2016
+          PIECES=$pieces nix develop --command env LC_ALL=C bash -c '
+            locale
+            make --keep-going --jobs="$(nproc)" check PIECES_UNDER="$PIECES"' 2>&1 | tee logs/check.log
+      - name: Record the results
+        if: always()
+        run: |
+          files=(logs)
+          for f in build/logs build/meta; do
+            [[ -e $f ]] && files+=("$f")
+          done
+          tar --create --file=evidence.tar "${files[@]}"
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: strict
+          path: mutopia/evidence.tar
+          retention-days: 30

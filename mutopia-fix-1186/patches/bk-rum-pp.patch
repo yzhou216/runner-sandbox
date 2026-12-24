@@ -1,0 +1,47 @@
+diff --git i/ftp/AlbenizIMF/O71/Rumores_de_la-caleta/Rumores_de_la-caleta.ly w/ftp/AlbenizIMF/O71/Rumores_de_la-caleta/Rumores_de_la-caleta.ly
+index d0de56114..ae9ae083a 100644
+--- i/ftp/AlbenizIMF/O71/Rumores_de_la-caleta/Rumores_de_la-caleta.ly
++++ w/ftp/AlbenizIMF/O71/Rumores_de_la-caleta/Rumores_de_la-caleta.ly
+@@ -185,7 +185,7 @@ voicea = \relative c {
+       %%85
+       c'8( f4)
+       a8\rest a16\rest e32([ f] e d c d
+-      e4) \tuplet 3/2 {d16(\( e d\)}
++      e4) \tuplet 3/2 {d16(_\( e d\)}
+       c4.)
+ 
+       bf8( c16 d e8~
+@@ -404,7 +404,7 @@ voiceb = \relative c {
+   %%30
+   a,8 \tuplet 3/2 {e'16( a cs} e8)-.
+   <<
+-    {r8 bf( d)}
++    {r8 bf_( d)}
+     \\ {a,8 <d f>4 }
+   >>
+   <<
+@@ -716,12 +716,12 @@ dynamics = {
+   s8\< s16*2/3\! s s s\> s s\!
+   s16*2/3\< s s\! s8 s16*2/3\> s s\!
+   s16*2/3\< s s\! s8 s16*2/3\> s s\!
+-  s4.\pp
++  \once \override DynamicText.extra-offset = #'(1 . 2.5) s4.\pp
+   %%15
+   s8\< s\! s
+-  s4.\pp
++  \once \override DynamicText.extra-offset = #'(1 . 2.5) s4.\pp
+   s8\< s\! s
+-  s4.\pp
++  \once \override DynamicText.extra-offset = #'(1 . 2.5) s4.\pp
+   s8 s4\<
+   %%20
+   s4 s16 s\!
+@@ -803,7 +803,7 @@ dynamics = {
+   s8\<^\dim s\! s16*2/3\> s s\!
+   s8\< s\! s16*2/3\> s s\!
+   s8\< s\! s16*2/3\> s s\!
+-  s4.\pp
++  \once \override DynamicText.extra-offset = #'(1 . 2.5) s4.\pp
+   s4.*4
+   s4.\<
+   s4 s16 s\!

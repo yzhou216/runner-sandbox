@@ -1,0 +1,13 @@
+diff --git i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/violin1_1.ly w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/violin1_1.ly
+index 1c17738e2..18d09a332 100644
+--- i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/violin1_1.ly
++++ w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/violin1_1.ly
+@@ -333,7 +333,7 @@ FirstViolinFirstMovement =
+     b\cresc( c d c f ees d c) |
+     b(\< c d c f ees d c) |
+     bes!4\f ees c aes'8_\markup{\bold\italic\whiteout "espress."} f |
+-    ees2 \afterGrace {f\trill(}  {ees16[ f]) } |
++    ees2 \afterGrace {f\trill_(}  {ees16[ f]) } |
+     g4 f8( ees d c aes' f)  |
+     ees2\< d |
+     g1\ff~ |

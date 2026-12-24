@@ -1,0 +1,50 @@
+diff --git i/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/HornNotes.ily w/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/HornNotes.ily
+index e165241b0..947aa3b0b 100644
+--- i/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/HornNotes.ily
++++ w/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/HornNotes.ily
+@@ -4,6 +4,7 @@ hornNotes = \relative c''
+ {
+   %6/8
+   \transposition f
++  \override Script.avoid-slur = #'inside
+   r4._"(sans les Pistons)" r4\f \tuplet 3/2 {r16 g( d')} |
+   c4.-^ g-^ |
+   c,2.~-^\fp^\dimMolto | c~\pp | c~ |
+diff --git i/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/PianoNotes.ily w/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/PianoNotes.ily
+index 90a12f638..7923e2969 100644
+--- i/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/PianoNotes.ily
++++ w/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/PianoNotes.ily
+@@ -73,7 +73,7 @@ rightHand = \relative c''
+   <c a>4.) <e bes>( |
+   <f a,>~ <f a,>8) r f'( |
+   << {aes4 aes8}\\{<f ces>4.} >> <ces' ces,>8 <des des,> <ees ees,> |
+-  <f bes, f>4 <ees ees,>8 <des des,>8) r <ces,, aes>( |
++  <f bes, f>4 <ees ees,>8 <des des,>8) r <ces,, aes>^( |
+   \change Staff=LH \stemUp <c fis,>4. <bes e,>) \stemNeutral | \change Staff=RH
+   r8 \stemUp <c'' f,>-.^( <c f,>-. <d f,>-. <c f,>-. <a f>-. |
+   <bes f>-. <a f>-. <f c>-. <g c,>-. <f c>-. <c bes>-. |
+@@ -408,7 +408,7 @@ leftHand = \relative c''
+       <a f c>2. |
+       \change Staff=RH
+       \stemDown
+-      s8 <a f>-.( <a e>-. <a f>-. <a d,>-. <a c,>-. |
++      s8 <a f>-._( <a e>-. <a f>-. <a d,>-. <a c,>-. |
+       <f d>-. <f c>-. <f a,>-. \change Staff=LH \stemUp <c bes>-. <c a>-. <c g>-. |
+       <c f,>-.) <a e>-.( <a d,>-. <a c,>-. <a d,>-. <a c,>-. |
+       \stemNeutral
+@@ -427,11 +427,11 @@ leftHand = \relative c''
+   <c f,>4.~( <c f,>8 <c aes> <c ges> |
+   <c f,>2.) |
+   <c f,>~ <c f,> |
+-  bes,4.~_( bes4 b8 |
+-  c2.) |
++  \stemDown bes,4.~_( bes4 b8 |
++  c2.) \stemNeutral |
+   f | <c' f,> |
+-  bes,4.~_( bes4 b8 |
+-  c2.) |
++  \stemDown bes,4.~_( bes4 b8 |
++  c2.) \stemNeutral |
+   f |
+ 
+   %A

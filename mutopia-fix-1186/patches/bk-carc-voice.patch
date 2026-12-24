@@ -1,0 +1,22 @@
+diff --git i/ftp/CarcassiM/O60/carcassi-op60-08/carcassi-op60-08.ly w/ftp/CarcassiM/O60/carcassi-op60-08/carcassi-op60-08.ly
+index 078712cbc..9e0ea4bac 100644
+--- i/ftp/CarcassiM/O60/carcassi-op60-08/carcassi-op60-08.ly
++++ w/ftp/CarcassiM/O60/carcassi-op60-08/carcassi-op60-08.ly
+@@ -38,7 +38,7 @@ global = {
+ }
+ 
+ melody =  \relative c' {
+-  \voiceOne
++  \stemUp
+ 
+   e16[ gis cis ( b)]    e,[ gis cis ( b)]
+   fis[ a e' dis]        fis,[ a e' dis]
+@@ -76,7 +76,7 @@ melody =  \relative c' {
+ }
+ 
+ bass =  \relative c' {
+-  \voiceTwo
++  \stemDown
+ 
+   e4_\p e fis fis gis gis a\cresc a
+   ais ais b b cis\!_\f cis dis b8 r

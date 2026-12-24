@@ -1,0 +1,85 @@
+diff --git i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/viola1_1.ly w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/viola1_1.ly
+index 056cfc8e7..ea22da765 100644
+--- i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/viola1_1.ly
++++ w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/viola1_1.ly
+@@ -152,8 +152,9 @@ FirstViolaFirstMovement =
+       }
+     }
+     <bes d> <bes d>4 <bes d>4 <bes d>4 <bes d>8~ |
++    \set doubleSlurs = ##t
+     <bes d> <bes d>4 <bes d>4 <bes d>4 <bes d>8( |
+-    <b d>) <b d>4 <b d>4 <b d>4 <b d>8~ |
++    <b d>) \set doubleSlurs = ##f <b d>4 <b d>4 <b d>4 <b d>8~ |
+     <b d>( f d f b d f d')~ |
+     d( b f) f,( b d f d')~ |
+     d( b f) f,( b d f d')~ |
+diff --git i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/viola2_1.ly w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/viola2_1.ly
+index c2e90aa68..d6a95de5e 100644
+--- i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/viola2_1.ly
++++ w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/viola2_1.ly
+@@ -47,6 +47,7 @@ SecondViolaFirstMovement =
+       g,1\dim) |
+       aes1(\p |
+       g8) <ees g>4 <ees g> <ees g> <ees g>8~ |
++      \set doubleSlurs = ##t
+       <ees g> <ees g>4 <ees g> <ees g> <ees g>8( |
+       <d g>\cresc) <d g>4 <d g> <d g> <d g>8( |
+ 
+@@ -55,6 +56,7 @@ SecondViolaFirstMovement =
+       <g bes>)\p <g bes>4 <g bes> <g bes> <g bes>8~ |
+       <g bes> <g bes>4 <g bes> <g bes> <g bes>8( |
+       <f bes>\cresc) <f bes>4 <f bes>8( <g bes>)\f <g bes>4 <g bes>8~ |
++      \set doubleSlurs = ##f
+       <g bes> <g bes>4 <g bes>8 \repeat "tremolo" 4 {e'16( g)} |
+       f8 r r4 r c,(\< |
+       des\!\> c8)\! r r4 c\<( |
+diff --git i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/violin1_1.ly w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/violin1_1.ly
+index 1c17738e2..18d09a332 100644
+--- i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/violin1_1.ly
++++ w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/violin1_1.ly
+@@ -333,7 +333,7 @@ FirstViolinFirstMovement =
+     b\cresc( c d c f ees d c) |
+     b(\< c d c f ees d c) |
+     bes!4\f ees c aes'8_\markup{\bold\italic\whiteout "espress."} f |
+-    ees2 \afterGrace {f\trill(}  {ees16[ f]) } |
++    ees2 \afterGrace {f\trill_(}  {ees16[ f]) } |
+     g4 f8( ees d c aes' f)  |
+     ees2\< d |
+     g1\ff~ |
+diff --git i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/violin2_1.ly w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/violin2_1.ly
+index c86c228a3..70f14d023 100644
+--- i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/violin2_1.ly
++++ w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/violin2_1.ly
+@@ -196,6 +196,7 @@ SecondViolinFirstMovement =
+     d |
+     a) |
+     bes |
++    \set doubleSlurs = ##t
+     <bes, ees>1( |
+     <bes d>)( |
+     <bes ees>)( |
+@@ -206,6 +207,7 @@ SecondViolinFirstMovement =
+     <bes ees>~ |
+     <bes ees>( |
+     <bes d>4) r r2 |
++    \set doubleSlurs = ##f
+     R1*5 |
+     a'8\p a4 a a a8( |
+     bes) r r4 r2 |
+diff --git i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/violin4_1.ly w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/violin4_1.ly
+index 931a955f6..86cab31db 100644
+--- i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/violin4_1.ly
++++ w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/violin4_1.ly
+@@ -151,10 +151,11 @@ FourthViolinFirstMovement =
+     \repeat "tremolo" 4 {f\( d} \repeat "tremolo" 4 {f d\)} |
+     \repeat "tremolo" 4 {bes'\( f} \repeat "tremolo" 4 {bes f\)} |
+     \repeat "tremolo" 4 {b\( f} \repeat "tremolo" 4 {b f\)} |
++    \set doubleSlurs = ##t
+     <b, d>8 <b d>4 <b d> <b d> <c d>8( |
+     <b d>) <b d>4 <b d> <b d> <c d>8( |
+     <b d>) <b d>4 <b d> <b d> <c d>8( |
+-    <b d>) d( g c d4) r8 g,,( |
++    <b d>) \set doubleSlurs = ##f d( g c d4) r8 g,,( |
+     b d g b d4) r |
+     g,,16\< g a a b b c c d8:16 ees8:16 f8:16 f8:16\! |
+     ees8 r c16\ff c c d ees ees c ees g g ees g |

@@ -1,0 +1,14 @@
+diff --git i/ftp/Saint-SaensC/O36/SaintSaensRomance/SaintSaensRomance-lys/Piano.ly w/ftp/Saint-SaensC/O36/SaintSaensRomance/SaintSaensRomance-lys/Piano.ly
+index ed0595881..68ab88089 100644
+--- i/ftp/Saint-SaensC/O36/SaintSaensRomance/SaintSaensRomance-lys/Piano.ly
++++ w/ftp/Saint-SaensC/O36/SaintSaensRomance/SaintSaensRomance-lys/Piano.ly
+@@ -30,6 +30,9 @@ instrument = "Piano"
+       \set PianoStaff.connectArpeggios = ##t
+       \new Staff
+       {
++        %NOTE: Rests and notes were too close to the barline. This is inserted
++        %to correct the spacing (specifically next-note).
++        \override Staff.BarLine.space-alist = #'((time-signature extra-space . 0.75) (custos minimum-space . 2.0) (clef minimum-space . 1.0) (key-signature extra-space . 1.0) (first-note fixed-space . 1.3) (next-note semi-fixed-space . 5.0) (right-edge extra-space . 0.0))
+         \accidentalStyle modern
+         \right
+       }
