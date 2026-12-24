@@ -3,7 +3,8 @@
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 #
 # Review of MutopiaProject/MutopiaProject#1189 (treewide/guile) at
-# da32ec27d, with LilyPond 2.26.0 and the build of the tree.
+# da32ec27d (engrave, reproduce) and aa02afd30 (check), with LilyPond
+# 2.26.0 and the build of the tree.
 #
 # engrave    engraves each job of mutopia-review-1189/jobs.json (all, or
 #            those of run.txt) with engrave.sh: a commit of the pull
@@ -28,7 +29,7 @@ permissions:
   contents: read
 env:
   PROJECT: MutopiaProject/MutopiaProject
-  HEAD_SHA: da32ec27dbebf56057c66020a771bb5c337bcc2f
+  HEAD_SHA: aa02afd30467c4db909178049118c91bc6345c2c
 defaults:
   run:
     shell: bash
