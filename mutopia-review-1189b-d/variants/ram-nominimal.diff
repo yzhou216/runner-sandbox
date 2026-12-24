@@ -1,0 +1,12 @@
+--- a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/common/common.ily
++++ b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/common/common.ily
+@@ -18,9 +18,6 @@
+ 
+ \paper {
+   %% Page breaking
+-  #(define page-breaking ly:minimal-breaking)
+-  page-limit-inter-system-space = ##t
+-  page-limit-inter-system-space-factor = 1.3
+ 
+   %% Margins, line width
+   page-top-space = #(* 5 mm)

@@ -1,0 +1,18 @@
+--- a/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/common/common.ily
++++ b/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/common/common.ily
+@@ -108,7 +108,6 @@
+   \context {
+     \Staff
+     \name Staff
+-    \override VerticalAxisGroup.minimum-Y-extent = #'(-4 . 4)
+   }
+   RemoveEmptyStaffContext= \context {
+     \Staff
+@@ -116,7 +115,6 @@
+     \consists "Hara_kiri_engraver"
+     \override Beam.auto-knee-gap = #'()
+     \override VerticalAxisGroup.remove-empty = ##t
+-    \override VerticalAxisGroup.minimum-Y-extent = #'(-4 . 4)
+   }
+ }
+ 
