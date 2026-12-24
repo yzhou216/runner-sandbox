@@ -1,0 +1,11 @@
+--- a/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/catacombae.ly
++++ b/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/catacombae.ly
+@@ -77,7 +77,7 @@
+   | <bf' g' bf>2. \fermata
+   |
+   <<
+-    { \forceShiftOn \slurAdjustTwo d2. ( \p | cs2. ) } % bar #16
++    { \slurAdjustTwo d2. ( \p | cs2. ) } % bar #16
+     \\
+     { <e, ~ a ~ e' ~> | q }
+   >>

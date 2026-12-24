@@ -1,0 +1,11 @@
+--- a/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/bydlo.ly
++++ b/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/bydlo.ly
+@@ -109,7 +109,7 @@
+   | <ds ds'>4-- <cs cs'>--
+   | <b b'>8 ( <ds ds'> <as as'>-. ) r
+   | <gs gs'>4-- ( <fs fs'>8 <e e'>
+-  | <ds ds'>8 ) r \clef bass ds,4 _\dimEditor ( ~
++  | <ds ds'>8 ) r \clef bass ds,4 -\dimEditor ( ~
+ 
+   \barNumberCheck #48
+   | ds8 fs16 e ) ds8-- e--
