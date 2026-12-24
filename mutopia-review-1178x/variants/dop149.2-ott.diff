@@ -1,0 +1,10 @@
+--- a/ftp/DiabelliA/O149/diabeli.op149.2/diabeli.op149.2.ly
++++ b/ftp/DiabelliA/O149/diabeli.op149.2/diabeli.op149.2.ly
+@@ -69,7 +69,6 @@
+   \clef treble
+   \relative c''' {
+     \ottava #1
+-    \override Score.OttavaBracket   #'padding = #2
+     \repeat volta 2 {
+       e2-3( d-2)      c-1( d4 e)
+       f2-4( e4 c)   e2-3( d)

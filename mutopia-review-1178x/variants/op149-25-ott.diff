@@ -1,0 +1,10 @@
+--- a/ftp/DiabelliA/O149/op149-25/op149-25.ly
++++ b/ftp/DiabelliA/O149/op149-25/op149-25.ly
+@@ -49,7 +49,6 @@
+   \clef treble
+   \key c \major
+   \relative c''' {
+-    \override Score.OttavaBracket   #'padding = #2
+     \ottava #1
+     \accidentalStyle "modern"
+     \set fingeringOrientations = #'(left)

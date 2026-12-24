@@ -1,0 +1,10 @@
+--- a/ftp/DiabelliA/O149/op149-25/op149-25.ly
++++ b/ftp/DiabelliA/O149/op149-25/op149-25.ly
+@@ -31,7 +31,6 @@
+   \context {
+     \Score
+     % add space between staves in piano staff
+-    \override StaffGrouper #'staff-staff-spacing #'padding = #5
+   }
+ }
+ 

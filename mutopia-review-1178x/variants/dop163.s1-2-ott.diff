@@ -1,0 +1,10 @@
+--- a/ftp/DiabelliA/O163/diabeli.op163.s1-2/diabeli.op163.s1-2.ly
++++ b/ftp/DiabelliA/O163/diabeli.op163.s1-2/diabeli.op163.s1-2.ly
+@@ -46,7 +46,6 @@
+   \clef treble
+   \key c \major
+   \relative c''' {
+-    \override Score.OttavaBracket   #'padding = #2
+     #(set-octavation 1)
+     #(set-accidental-style 'modern)
+     \set fingeringOrientations = #'(left)

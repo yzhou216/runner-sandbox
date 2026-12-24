@@ -1,0 +1,14 @@
+--- a/ftp/DiabelliA/O149/diabeli.op149.2/diabeli.op149.2.ly
++++ b/ftp/DiabelliA/O149/diabeli.op149.2/diabeli.op149.2.ly
+@@ -25,11 +25,6 @@
+ \paper {
+   %  annotate-spacing = ##t
+   % add space between composer and the first staff
+-  markup-system-spacing =
+-  #'((basic-distance . 24)
+-     (minimum-distance . 12)
+-     (padding . 1)
+-     (stretchability . 30))
+ 
+   system-system-spacing =
+   #'((basic-distance . 22)

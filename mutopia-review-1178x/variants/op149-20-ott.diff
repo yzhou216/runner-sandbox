@@ -1,0 +1,10 @@
+--- a/ftp/DiabelliA/O149/op149-20/op149-20.ly
++++ b/ftp/DiabelliA/O149/op149-20/op149-20.ly
+@@ -47,7 +47,6 @@
+   \clef treble
+   \key f \major
+   \relative c''' {
+-    \override Score.OttavaBracket   #'padding = #2
+     \ottava #1
+     \accidentalStyle "modern"
+     \repeat volta 2 {

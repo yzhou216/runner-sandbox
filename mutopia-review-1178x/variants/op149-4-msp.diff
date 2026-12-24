@@ -1,0 +1,14 @@
+--- a/ftp/DiabelliA/O149/op149-4/op149-4.ly
++++ b/ftp/DiabelliA/O149/op149-4/op149-4.ly
+@@ -25,11 +25,6 @@
+ 
+ \paper {
+   %  annotate-spacing = ##t
+-  markup-system-spacing =
+-  #'((basic-distance . 24)
+-     (minimum-distance . 12)
+-     (padding . 1)
+-     (stretchability . 30))
+ 
+   system-system-spacing =
+   #'((basic-distance . 22)

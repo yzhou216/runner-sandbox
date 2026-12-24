@@ -1,0 +1,10 @@
+--- a/ftp/DiabelliA/O149/op149-4/op149-4.ly
++++ b/ftp/DiabelliA/O149/op149-4/op149-4.ly
+@@ -60,7 +60,6 @@
+   \clef treble
+   \relative c''' {
+     \ottava #1
+-    \override Score.OttavaBracket   #'padding = #2
+     \accidentalStyle "modern"
+ 
+     c8-1[( d e d] c-1[ d e f-4])

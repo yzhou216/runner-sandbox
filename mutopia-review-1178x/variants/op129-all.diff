@@ -1,0 +1,77 @@
+--- a/ftp/BeethovenLv/O129/beethoven_rondo_op129/beethoven_rondo_op129-lys/beethoven_rondo_op129.ly
++++ b/ftp/BeethovenLv/O129/beethoven_rondo_op129/beethoven_rondo_op129-lys/beethoven_rondo_op129.ly
+@@ -41,15 +41,6 @@
+   tagline = ##f
+ }
+ 
+-\paper {
+-  top-margin = 8\mm %-minimum top-margin: 8mm
+-  bottom-margin = 9\mm
+-  line-width = 192\mm
+-  top-markup-spacing.basic-distance = #6 %-dist. from bottom of top margin to the first markup/title
+-  markup-system-spacing.basic-distance = #7 %-dist. from header/title to first system
+-  system-system-spacing.basic-distance = #15
+-  top-system-spacing.basic-distance = #12 %-dist. from top margin to system in pages with no titles
+-}
+ 
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ %%% ALL TOGETHER NOW
+@@ -57,7 +48,6 @@
+ %% #(set-global-staff-size 11)	% pocket scores
+ %% #(set-global-staff-size 13)
+ %% #(set-global-staff-size 14)
+-#(set-global-staff-size 16)
+ %% #(set-global-staff-size 18)	% song books
+ %% #(set-global-staff-size 20)	% DEFAULT
+ %% #(set-global-staff-size 23)
+@@ -66,8 +56,6 @@
+   \new PianoStaff {
+     %% \accidentalStyle piano-cautionary
+     % Deleted auto beaming command
+-    \override Score.RehearsalMark.padding = #2.2
+-    \override Score.RehearsalMark.self-alignment-X = #-1
+     \set PianoStaff.midiInstrument = "bright acoustic"
+     \time 2/4
+     <<
+@@ -110,10 +98,8 @@
+ {
+   { \theScore }
+   \layout{
+-    \context { \Staff \RemoveEmptyStaves } % Need to keep the dynamic stave alive, though.
+     \context {
+       \PianoStaff
+-      \override StaffGrouper.staff-staff-spacing.minimum-distance = #12
+     }
+   }
+ }
+--- a/ftp/BeethovenLv/O129/beethoven_rondo_op129/beethoven_rondo_op129-lys/defs.ly
++++ b/ftp/BeethovenLv/O129/beethoven_rondo_op129/beethoven_rondo_op129-lys/defs.ly
+@@ -60,8 +60,6 @@
+ %For partial measures after begining of piece
+ partialA = \set Timing.measurePosition = #(ly:make-moment 7/8)
+ 
+-posHairpinA = \once \override Hairpin.extra-offset = #'( 0 . 0 )
+-posBeamA = \once \override Beam.positions = #'(1.2 . -1.0)
+ 
+ %Modify beat structure
+ setBeatStructureHalf = {
+--- a/ftp/BeethovenLv/O129/beethoven_rondo_op129/beethoven_rondo_op129-lys/pD.ly
++++ b/ftp/BeethovenLv/O129/beethoven_rondo_op129/beethoven_rondo_op129-lys/pD.ly
+@@ -110,7 +110,7 @@
+   a bf c d ef f g a |
+   bf c d ef f ef d c |
+   bf a g f ef d c bf |
+-  a g f ef \posBeamA d^[ c \cslh\voiceOne\clef bass bf a] |
++  a g f ef d^[ c \cslh\voiceOne\clef bass bf a] |
+ %%% 212-216
+   g f ef d c bf a g |
+   f g a bf c d ef f |
+@@ -261,7 +261,7 @@
+   s4 s^\deprecateddim | s2*3 | s2^\pp | s2 |
+   \myBreak
+ %%% 167-172
+-  s2*5 | s8 \posHairpinA s\< s s%\! |
++  s2*5 | s8 s\< s s%\! |
+   \myBreak
+ %%% 173-179
+   s2-\mf\! |

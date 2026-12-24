@@ -1,0 +1,10 @@
+--- a/ftp/DiabelliA/O149/op149-14/op149-14.ly
++++ b/ftp/DiabelliA/O149/op149-14/op149-14.ly
+@@ -25,7 +25,6 @@
+ \paper {
+   % add space between composer and the first staff
+   markup-system-spacing #'padding = #4
+-  ragged-bottom = ##t
+ }
+ \layout {
+   \context {
