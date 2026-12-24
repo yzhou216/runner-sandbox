@@ -4,7 +4,7 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# Fix round 1186, group rescan-a: appearance code behind the contacts of 13 pieces, removed one kind at a time
+# Fix round 1186, group rescan-a: appearance code behind the contacts of 14 pieces, removed one kind at a time
 
 Variants of MutopiaProject/MutopiaProject#1186 at 543a231cc (series bundle of
 mutopia/2026-12-24-fix-1186), each the head state of its piece with one kind
@@ -90,3 +90,30 @@ Ippolitov-Ivanov, head ippolitov-ivanov-liturgy-24-3920113 (814 contacts).
 | mag-stem252 | 1 | 6 | `\stemUp`, line 252 |
 | dj-slurup725 | 36 | 0 | `\slurUp`, line 725 |
 | ippo-min | 209 | 70 | ippo-paper, ippo-11-hbboth, ippo-12-dtoff, ippo-13-lyroff, ippo-18-restpos; same contacts as ippo-combo |
+
+## Run 51588641452, branch mutopia/2026-12-24-fix-1186-rescan-a-4
+
+| Variant | Ended | Added | Removed |
+| --- | --- | --- | --- |
+| dukas-horn-phslur42 | 2 | 2 | PhrasingSlur direction `^\(`, HornNotes line 42; the same contact renamed |
+| dukas-piano-slur76 | 4 | 7 | Slur direction `^(`, PianoNotes line 76 |
+| dukas-piano-stem71 | 0 | 2 | stem directions, PianoNotes lines 71, 72, 77; 10 warning lines added |
+| dukas-piano-stem430 | 8 | 1 | stem directions, PianoNotes lines 430, 431, 433, 434 |
+| dukas-piano-slur430 | 0 | 8 | Slur direction `_(`, PianoNotes lines 430, 433 |
+| swan-dlspad | 4 | 5 | DynamicLineSpanner padding, six lines; tuplet brackets only, one arpeggio; pages 7 to 6 |
+| mag-stem492 | 0 | 0 | `\stemDown` and `\stemUp`, lines 492, 493 |
+| sep-tsopad40 | 0 | 0 | TextScript outside-staff-padding, line 40 |
+| sep-tspad | 5 | 1 | TextScript padding, line 4; letter 7 to 6 pages |
+
+## Run 51588914560, branch mutopia/2026-12-24-fix-1186-rescan-a-5
+
+| Variant | Ended | Added | Removed |
+| --- | --- | --- | --- |
+| carc08-voices | 4 | 0 | `\stemUp` and `\stemDown` of lines 41, 79 replaced by `\voiceOne` and `\voiceTwo`; no warnings |
+
+## Run 51589298021, branch mutopia/2026-12-24-fix-1186-rescan-a-6
+
+| Variant | Ended | Added | Removed |
+| --- | --- | --- | --- |
+| dj-tbvis | 0 | 0 | TupletBracket bracket-visibility, lines 31, 722 |
+| mag-tspad | 0 | 0 | TextScript padding, line 39 |
