@@ -4,7 +4,7 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# Fix round 1186, group rescan-a: appearance code behind the contacts of 14 pieces, removed one kind at a time
+# Fix round 1186, group rescan-a: appearance code behind the contacts of 13 pieces, removed one kind at a time
 
 Variants of MutopiaProject/MutopiaProject#1186 at 543a231cc (series bundle of
 mutopia/2026-12-24-fix-1186), each the head state of its piece with one kind
