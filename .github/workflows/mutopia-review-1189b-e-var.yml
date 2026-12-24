@@ -33,7 +33,7 @@ env:
   BASE_SHA: adc5a9c2331e3686406c75c9afafc1b2cc18d0b7
   OLD_HEAD: adc5a9c2331e3686406c75c9afafc1b2cc18d0b7
   STRICT_SHA: 945bd2136a0029e8578084327266a23f361bff29
-  ONLY: ""
+  ONLY: "rg-tr63"
   PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-review-1189b-e
   PIECES: >-
