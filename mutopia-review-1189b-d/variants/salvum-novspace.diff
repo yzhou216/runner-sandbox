@@ -1,0 +1,16 @@
+--- a/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/common/functions.ily
++++ b/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/common/functions.ily
+@@ -343,13 +343,6 @@
+                                    (format #f "~a" this-year))
+                                maintainer))))
+ 
+-%% vertical space skip
+-#(define-markup-command (vspace layout props amount) (number?)
+-   "This produces a invisible object taking vertical space."
+-   (let ((amount (* amount 3.0)))
+-     (if (> amount 0)
+-         (ly:make-stencil "" (cons -1 1) (cons 0 amount))
+-         (ly:make-stencil "" (cons -1 1) (cons amount amount)))))
+ 
+ %% Verses
+ 

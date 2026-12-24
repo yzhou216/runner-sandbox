@@ -1,0 +1,40 @@
+--- a/ftp/CouperinF/UsquequoDomine/UsquequoDomine-lys/common/common.ily
++++ b/ftp/CouperinF/UsquequoDomine/UsquequoDomine-lys/common/common.ily
+@@ -10,7 +10,6 @@
+   noindent = 0\mm
+   smallindent = 10\mm
+   largeindent = 25\mm
+-  indent = \smallindent
+ 
+   \context {
+     \Score
+@@ -33,7 +32,6 @@
+   }
+   \context {
+     \Staff
+-    \override VerticalAxisGroup.minimum-Y-extent = #'(-4 . 4)
+   }
+ }
+ 
+@@ -43,11 +41,7 @@
+                              "a4"))
+ 
+ \paper {
+-  obsolete-after-title-space = 10 \mm  markup-system-spacing.basic-distance = #(/ obsolete-after-title-space staff-space)
+-  obsolete-before-title-space = 10 \mm  score-markup-spacing.basic-distance = #(/ obsolete-before-title-space staff-space)
+-  obsolete-between-title-space = 0.1 \mm  markup-markup-spacing.basic-distance = #(/ obsolete-between-title-space staff-space)
+ 
+-  obsolete-between-system-space = 12 \mm  system-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space)  score-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space)
+ 
+   ragged-bottom = ##f
+   ragged-last-bottom = ##f
+@@ -55,9 +49,6 @@
+   \include "common/titling.ily"
+ 
+   page-top-space = #(* 5 mm)
+-  left-margin = 15\mm
+-  right-margin = 15\mm
+-  #(define line-width (- paper-width (* 30 mm)))
+ 
+   #(define make-header (marked-up-headfoot 'oddHeaderMarkup 'evenHeaderMarkup))
+   #(define make-footer (marked-up-headfoot 'oddFooterMarkup 'evenFooterMarkup))
