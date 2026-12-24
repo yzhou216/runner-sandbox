@@ -1,0 +1,16 @@
+diff --git a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/layout.ily b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/layout.ily
+index b40d6e576..84a325c68 100644
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/layout.ily
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/layout.ily
+@@ -23,7 +23,11 @@
+ 
+ 
+ \paper {
++  page-limit-inter-system-space = ##t
++  page-limit-inter-system-space-factor = 1.4
++
+   %% Margins, line width
++  page-top-space = #(* 5 mm)
+   left-margin = 12\mm
+   right-margin = 12\mm
+   #(define line-width (- paper-width (* 24 mm)))

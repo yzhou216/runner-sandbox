@@ -1,0 +1,12 @@
+diff --git a/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily b/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily
+index fc421ab84..96dcf303f 100644
+--- a/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily
++++ b/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily
+@@ -99,6 +99,7 @@
+     \Score
+     \override BarNumber.padding = #2
+     \override InstrumentName.space-alist = #'((left-edge extra-space . 2.0))
++    \override VerticalAlignment.max-stretch = #ly:align-interface::calc-max-stretch
+     \accepts "StaffGroupNoBar"
+   }
+   \context {

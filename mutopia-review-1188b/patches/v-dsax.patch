@@ -1,0 +1,24 @@
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ACApythonisse/global.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ACApythonisse/global.ily
+index 4e4a81c3e..7cf658fd6 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ACApythonisse/global.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ACApythonisse/global.ily
+@@ -43,7 +43,6 @@
+   s1.*9
+   \tag #'didascalies {
+     s1.*8
+-    \once \override Staff.TextScript.self-alignment-X = #RIGHT
+     s1 s2^\markup \right-align \line \italic { Les démons disparaissent }
+     \break
+   }
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ADAsaulOmbre/global.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ADAsaulOmbre/global.ily
+index ce4bda3f8..46a010bc0 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ADAsaulOmbre/global.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ADAsaulOmbre/global.ily
+@@ -7,7 +7,6 @@
+   s1.*43
+   \tag #'didascalies {
+     s1
+-    \once \override Staff.TextScript.self-alignment-X = #RIGHT
+     s2^\markup \right-align \line \italic { Samuel disparaît }
+   }
+ >> \bar "|."

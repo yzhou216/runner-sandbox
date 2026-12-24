@@ -1,0 +1,30 @@
+diff --git a/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily b/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily
+index fc421ab84..3dbd4bc1d 100644
+--- a/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily
++++ b/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily
+@@ -144,25 +144,6 @@
+   }
+ }
+ 
+-%% Custom staff groups in MIDI output
+-\midi {
+-  \context {
+-    \Score
+-    \accepts "StaffGroupNoBar"
+-  }
+-  \context {
+-    \StaffGroup
+-    \name StaffGroupNoBar
+-    \accepts "StaffGroupNoBracket"
+-    \accepts "StaffGroup"
+-    \accepts "ChoirStaff"
+-  }
+-  \context {
+-    \StaffGroup
+-    \name StaffGroupNoBracket
+-  }
+-}
+-
+ \header {
+   maintainer = "Nicolas Sceaux"
+   maintainerEmail = "nicolas.sceaux@free.fr"

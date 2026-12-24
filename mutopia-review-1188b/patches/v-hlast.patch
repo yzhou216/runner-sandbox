@@ -1,0 +1,34 @@
+diff --git a/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily b/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily
+index fc421ab84..55df2cc6b 100644
+--- a/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily
++++ b/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily
+@@ -43,8 +43,7 @@
+       %% put copyright only on pagenr. 1
+       \on-the-fly #(lambda (layout props arg)
+                      (if (and (= 1 (chain-assoc-get 'page:page-number props -1))
+-                              (not (and (chain-assoc-get 'page:is-bookpart-last-page props #f)
+-                                        (chain-assoc-get 'page:is-last-bookpart props #f))))
++                              (not (chain-assoc-get 'page:last?  props #f)))
+                          (interpret-markup layout props arg)
+                          empty-stencil))
+       \fromproperty #'header:longcopyright
+@@ -52,8 +51,7 @@
+     \fill-line {
+       %% put tagline on last page
+       \on-the-fly #(lambda (layout props arg)
+-                     (if (and (chain-assoc-get 'page:is-bookpart-last-page props #f)
+-                              (chain-assoc-get 'page:is-last-bookpart props #f))
++                     (if (chain-assoc-get 'page:last?  props #f)
+                          (interpret-markup layout props arg)
+                          empty-stencil))
+       \fill-line { \fromproperty #'header:tagline }
+@@ -71,8 +69,7 @@
+     \fill-line {
+       %% put tagline on last page
+       \on-the-fly #(lambda (layout props arg)
+-                     (if (and (chain-assoc-get 'page:is-bookpart-last-page props #f)
+-                              (chain-assoc-get 'page:is-last-bookpart props #f))
++                     (if (chain-assoc-get 'page:last?  props #f)
+                          (interpret-markup layout props arg)
+                          empty-stencil))
+       \fill-line { \fromproperty #'header:tagline }

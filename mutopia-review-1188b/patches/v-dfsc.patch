@@ -1,0 +1,24 @@
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/marks.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/marks.ily
+index 5d6b664ab..e1d9db677 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/marks.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/marks.ily
+@@ -17,7 +17,6 @@
+        #{ <<
+          {
+            \set Staff.forceClef = ##t \clef #clefs
+-           \once \override Staff.Clef.full-size-change = ##t
+          }
+          s1*0 ^\markup \character $name
+        >> #}))
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/staff.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/staff.ily
+index 9416af5ee..41b2d6a5e 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/staff.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/staff.ily
+@@ -31,7 +31,6 @@ withRecit =
+      #{  <<
+        \context Voice = $name \with { autoBeaming = ##f } <<
+          \set Staff . explicitClefVisibility = #end-of-line-invisible
+-         \override Staff.Clef.full-size-change = ##t
+          %%\override Staff.Clef.break-visibility = #end-of-line-invisible
+          \override Score.BreakAlignment.break-align-orders =
+          ##(; end-of-line:

@@ -1,0 +1,28 @@
+diff --git a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/part-bc.ly b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/part-bc.ly
+index d41e4329e..8d486e502 100644
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/part-bc.ly
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/part-bc.ly
+@@ -49,6 +49,9 @@
+ \opusPartSpecs #`((basse-continue "Basse continue" ()
+                                   (#:notes "basse" #:clef "bass" #:score-template "score-basse-continue")))
+ 
++\layout {
++  \context { \Score \override VerticalAlignment.max-stretch = ##f }
++}
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ \bookpart {
+   \paper { #(define page-breaking ly:minimal-breaking) }
+diff --git a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/part.ly b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/part.ly
+index ca2c92ed5..712a80cfc 100644
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/part.ly
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/part.ly
+@@ -54,6 +54,9 @@
+                   (basse "Basse" () (#:notes "basse" #:clef "bass"))
+                   (voix "Parties vocales" () (#:score "score-voix")))
+ 
++\layout {
++  \context { \Score \override VerticalAlignment.max-stretch = ##f }
++}
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ \bookpart {
+   \paper { #(define page-breaking ly:minimal-breaking) }

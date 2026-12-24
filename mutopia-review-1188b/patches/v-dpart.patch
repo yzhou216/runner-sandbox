@@ -1,0 +1,14 @@
+diff --git a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/includes.ily b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/includes.ily
+index 2802a7b80..ab228ac7a 100644
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/includes.ily
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/includes.ily
+@@ -318,8 +318,7 @@ opusPartSpecs =
+                                (cons silence-specs opus-specs)
+                                opus-specs)))
+      (*opus-part-specs* full-opus-specs))
+-   (let* ((name (let ((part (ly:get-option 'part)))
+-                  (if (string? part) (string->symbol part) part)))
++   (let* ((name (ly:get-option 'part))
+           (spec (assoc name (*opus-part-specs*))))
+      (if spec
+          (begin
