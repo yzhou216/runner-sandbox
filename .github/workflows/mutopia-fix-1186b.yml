@@ -206,7 +206,8 @@ jobs:
           path: in
       - name: Extract the PDFs
         run: |
-          for t in in/*/evidence.tar; do
+          # A pattern that matches one artifact extracts it into in itself
+          find in -name evidence.tar | while IFS= read -r t; do
             d=x/$(basename "$(dirname "$t")")
             mkdir -p "$d"
             tar --extract --file="$t" --directory="$d"
