@@ -18,7 +18,6 @@ reproduce.sh, and fmtcheck.sh come from mutopia/2026-12-24-review-1182c;
 measure.py also writes the source of the note head nearest to each
 contact (column nh).
 
-## Runs
 Contacts are compared by the file, the two classes, and the source of
 the nearest note head, with the line numbers of the parent mapped through
 the difference of the sources; only distance 0 or shared area counts.
