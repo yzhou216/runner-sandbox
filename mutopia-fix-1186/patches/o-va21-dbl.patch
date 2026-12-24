@@ -1,0 +1,18 @@
+--- a/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/viola2_1.ly
++++ b/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/viola2_1.ly
+@@ -47,7 +47,6 @@
+       g,1\dim) |
+       aes1(\p |
+       g8) <ees g>4 <ees g> <ees g> <ees g>8~ |
+-      \set doubleSlurs = ##t
+       <ees g> <ees g>4 <ees g> <ees g> <ees g>8( |
+       <d g>\cresc) <d g>4 <d g> <d g> <d g>8( |
+ 
+@@ -56,7 +55,6 @@
+       <g bes>)\p <g bes>4 <g bes> <g bes> <g bes>8~ |
+       <g bes> <g bes>4 <g bes> <g bes> <g bes>8( |
+       <f bes>\cresc) <f bes>4 <f bes>8( <g bes>)\f <g bes>4 <g bes>8~ |
+-      \set doubleSlurs = ##f
+       <g bes> <g bes>4 <g bes>8 \repeat "tremolo" 4 {e'16( g)} |
+       f8 r r4 r c,(\< |
+       des\!\> c8)\! r r4 c\<( |

@@ -1,0 +1,20 @@
+--- a/ftp/SchubertF/D717/SchubertF-D717-Suleika-2/SchubertF-D717-Suleika-2.ly
++++ b/ftp/SchubertF/D717/SchubertF-D717-Suleika-2/SchubertF-D717-Suleika-2.ly
+@@ -383,7 +383,7 @@
+   reb_( mi reb mi  reb mi sib' mi,)   reb mi reb mi  reb mi reb mi
+   re! fa re fa  mib! sol! mib sol   re fa re fa  mib fa mib fa
+   %--- 84
+-  \SUBDBEAMNO \stemUp <re sib'> \stemDown fa[ fa' fa,] \SUBDBEAM fa' fa, fa' fa,  r fa fa' fa,  fa' fa, fa' fa,
++  \SUBDBEAMNO <re sib'> fa[ fa' fa,] \SUBDBEAM fa' fa, fa' fa,  r fa fa' fa,  fa' fa, fa' fa,
+   \repeat unfold 6 { r fa fa' fa,  fa' fa, fa' fa, }
+   %--- 92
+   \repeat unfold 2 { r fad fad' fad,  fad' fad, fad' fad,  r sol sol' sol,   sol' sol, sol' sol, }
+@@ -436,7 +436,7 @@
+   mib,-. mib( mib') r  mib,-. mib( mib') r  <fa, fa'>8-. <solb solb'>-.
+   solb16-. solb( solb') r  fa,-. fa( fa') r  fa,-. fa( fa') r
+   %--- 155
+-  fa,,-. fa( <lab reb fa>) r  fa-. fa( <la mib' fa>) r   fa-. fa( <sib re! fa>) r  \stemNeutral
++  fa,,-. fa( <lab reb fa>) r  fa-. fa( <la mib' fa>) r   fa-. fa( <sib re! fa>) r
+   re,-. re( <fa sib re>8)  \SUBDBEAMNO r8 <fa fa'>-.[ <sib sib'>-. <re re'>-.]
+   \OCTAVEBEG fa16-.[ fa( fa')] r   r8 <fa, fa'>-.[ <la la'>-. <do do'>-.]
+   sib16-.[ sib( sib')] r  \OCTAVEEND sib,,-.[ sib( sib')] r  sib,-.[ sib( sib')] r

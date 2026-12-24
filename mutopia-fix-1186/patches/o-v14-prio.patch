@@ -1,0 +1,11 @@
+--- a/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/violin1_4.ly
++++ b/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/violin1_4.ly
+@@ -261,7 +261,7 @@
+     a) e-. a( gis |
+     a) gis(\trill a) gis(\trill |
+     a) ais-. cis-. g-. |
+-    fis \once \override Script.script-priority = #-100 ais(\trill^\markup{\natural} b) ais(\trill |
++    fis ais(\trill^\markup{\natural} b) ais(\trill |
+     b) b-. d-. aes!-. |
+     g b(\trill c) b(\trill |
+     \revert Script.padding

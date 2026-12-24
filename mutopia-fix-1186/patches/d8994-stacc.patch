@@ -1,0 +1,46 @@
+--- a/ftp/SchubertF/D899/SchubertF-D899-4-Impromptu/SchubertF-D899-4-Impromptu.ly
++++ b/ftp/SchubertF/D899/SchubertF-D899-4-Impromptu/SchubertF-D899-4-Impromptu.ly
+@@ -187,7 +187,7 @@
+   %--- 19-22
+   \repeat unfold 2 {
+     re'16[ fad re si] si[ re si fad] fad[ si fad re]
+-    re16[ fad re si] si[ re si fad] <lad dod>8^! r
++    re16[ fad re si] si[ re si fad] <lad dod>8-! r
+   }
+   %--- 23
+   <fad si re>4^.( <dod' mi si'>-. <dod mi si'>-.
+@@ -212,9 +212,9 @@
+   }
+   %--- 39
+   do16[ mib do lab] lab[ do lab mib] lab8^! r
+-  reb16[ fa reb lab] lab[ reb lab fa] lab8^! r
+-  mib'16[ sol mib sib] sib[ mib sib sol] sib8^! r
+-  mib16[ lab mib do] do[ mib do lab] do8^! r
++  reb16[ fa reb lab] lab[ reb lab fa] lab8-! r
++  mib'16[ sol mib sib] sib[ mib sib sol] sib8-! r
++  mib16[ lab mib do] do[ mib do lab] do8-! r
+   %--- 43
+   do'16[ mib do lab] lab[ do lab mib] lab8^! r
+   reb16[ fa reb lab] lab[ reb lab fa] lab8^! r
+@@ -439,7 +439,7 @@
+   %--- 191-194
+   \repeat unfold 2 {
+     re'16[ fad re si] si[ re si fad] fad[ si fad re]
+-    re16[ fad re si] si[ re si fad] <lad dod>8^! r
++    re16[ fad re si] si[ re si fad] <lad dod>8-! r
+   }
+   %--- 195
+   <fad si re>4^.( <dod' mi si'>-. <dod mi si'>-.
+@@ -464,9 +464,9 @@
+   }
+   %--- 211
+   do16[ mib do lab] lab[ do lab mib] lab8^! r
+-  reb16[ fa reb lab] lab[ reb lab fa] lab8^! r
+-  mib'16[ sol mib sib] sib[ mib sib sol] sib8^! r
+-  mib16[ lab mib do] do[ mib do lab] do8^! r
++  reb16[ fa reb lab] lab[ reb lab fa] lab8-! r
++  mib'16[ sol mib sib] sib[ mib sib sol] sib8-! r
++  mib16[ lab mib do] do[ mib do lab] do8-! r
+   %--- 215
+   do'16[ mib do lab] lab[ do lab mib] lab8^! r
+   reb16[ fa reb lab] lab[ reb lab fa] lab8^! r

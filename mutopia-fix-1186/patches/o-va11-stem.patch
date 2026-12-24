@@ -1,0 +1,11 @@
+--- a/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/viola1_1.ly
++++ b/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/viola1_1.ly
+@@ -229,7 +229,7 @@
+     f( e f g aes g aes bes) c\ff( bes c d ees! f g a |
+     bes a c bes d c ees d) f( e g f aes! g f ees) |
+     d_\markup{\bold\italic "sempre" \dynamic {ff}}( c ees d f ees d c) bes( a bes b c bes aes g) |
+-    aes( g f e) f( ees d c) \stemUp d( c bes a bes c d ees) \stemNeutral|
++    aes( g f e) f( ees d c) d( c bes a bes c d ees) |
+ 
+     %% Bar 220
+     f( ees d c d ees f g) aes(\< g f g aes bes c d\! |

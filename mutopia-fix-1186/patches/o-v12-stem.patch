@@ -1,0 +1,14 @@
+--- a/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/violin1_2.ly
++++ b/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/violin1_2.ly
+@@ -35,11 +35,9 @@
+     r \tuplet 3/2 {r16\pp d'([\< ees\!]} \tuplet 3/2 {f\>[ d b\!]} c8) r r |
+     r \tuplet 3/2 {r16 d\<([ ees\!]} \tuplet 3/2 {f\>[ d b\!]} c8) \tuplet 3/2 {r16 d([ ees]} \tuplet 3/2 {f[ d b]} |
+     c8) \tuplet 3/2 {r16 des([ ees]} \tuplet 3/2 {f[ d b]} c8\dim) c-.( c-. |
+-    \stemDown
+     c-.)\! r r r16 << {<ees, c'>16\ff~ <ees c'>16} { s16 ges'\accent } >>  r16 r8 |
+     r16 << {<ees, c'>16~ <ees c'>16} { s16 ges'\accent } >>  r16 r8 r16 <ces, f>( ces')\accent r r8 |
+     r16 <ces, f>( ces')\accent r r8 ges4~\pp \tuplet 3/2 {ges16( f ees)} |
+-    \stemNeutral
+ 
+     % Bar 30
+     d4~ \tuplet 3/2 {d16 d( ees} f4)~ \tuplet 3/2 {f16 f f} |

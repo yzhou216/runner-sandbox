@@ -1,0 +1,18 @@
+--- a/ftp/SchubertF/D733/SchubertF-D733-3-TroisMarches/SchubertF-D733-3-TroisMarches.ly
++++ b/ftp/SchubertF/D733/SchubertF-D733-3-TroisMarches/SchubertF-D733-3-TroisMarches.ly
+@@ -753,7 +753,6 @@
+ %%%%%%%%%%%%%%%%%%%% SYNTHESE PARTITION SECONDO HAUT
+ dynPartSec = {
+   \override DynamicTextSpanner.style = #'none
+-  \TSCREXOB #'(1 . 1)
+   \dynPartSecA
+   \dynPartSecBA \dynPartSecBB \dynPartSecBC
+   \dynPartSecCA \dynPartSecCB \dynPartSecCC
+@@ -1431,7 +1430,6 @@
+ %%%%%%%%%%%%%%%%%%%% SYNTHESE PARTITION PRIMO HAUT
+ dynPartPri = {
+   \override DynamicTextSpanner.style = #'none
+-  \TSCREXOB #'(1 . 1)
+   \dynPartPriA
+   \dynPartPriBA \dynPartPriBB \dynPartPriBC
+   \dynPartPriCA \dynPartPriCB \dynPartPriCC

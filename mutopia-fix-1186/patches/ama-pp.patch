@@ -1,0 +1,33 @@
+--- a/ftp/PeaseAH/amaryllis/amaryllis.ly
++++ b/ftp/PeaseAH/amaryllis/amaryllis.ly
+@@ -208,10 +208,10 @@
+   <cs e, a,>8 e([ <cs a'> e)] <b d,> d([ <b fs> d)] |
+ %%% 25-27
+   <d e,>8 e([ <d gs> e)] <cs e, a,> e([ <cs a'> e)] |
+-  <cs e, a,>8^\pp e([ <cs a'> e)] <b d,> d([ <b fs> d)] |
++  <cs e, a,>8\pp e([ <cs a'> e)] <b d,> d([ <b fs> d)] |
+   <d e,>8 e([ <d gs> e)] <cs e, a,> e([ <cs a'> e)] |
+ %%% 28-30
+-  <cs e, a,>8^\pp e([ <cs a'> e)] <b d,> d([ <b fs> d)] |
++  <cs e, a,>8\pp e([ <cs a'> e)] <b d,> d([ <b fs> d)] |
+   <d e,>8 e([ <d gs> e)] <a, cs e a> r <a a,> <a a,> |
+   \key c \major <gs gs,>8_.^> <fs fs,>16_. <gs gs,>_. <a a,>8_.
+   <a a,>_. <e e,>4^> <a a,>8_. <a a,>_. |
+@@ -223,7 +223,7 @@
+ %%% 34-36
+   \key a \major <cs' e a,>8^\pp e([ <cs a'> e)] <b d,> d([ <b fs> d)] |
+   <d e,>8 e([ <d gs> e)] <cs e, a,> e([ <cs a'> e)] |
+-  <cs e, a,>8^\pp e([ <cs a'> e)] <b d,> d([ <b fs> d)] |
++  <cs e, a,>8\pp e([ <cs a'> e)] <b d,> d([ <b fs> d)] |
+ %%% 37-39
+   <d e,>8 e([ <d gs> e)] <e cs a>8 r r4 |
+   \key e \major <e,, b' gs'>8 b''( <gs e'> b) <e,, b' gs'>
+@@ -233,7 +233,7 @@
+   <e,, b' gs'>8 b''( <gs e'> b) <e,, b' gs'> b''( <gs e'> b) |
+   <a b,>8 b([ <ds a> b)] <e b gs e> cs^\pp b16^. a^. gs^. fs^. |
+   e8_. cs_. b16_. a_. gs_. fs_. e8 r <e' b' gs'> r |
+-  <<{e8^\pp}\\{<e, e,>}>> r r4 r2 |
++  <<{e8\pp}\\{<e, e,>}>> r r4 r2 |
+ }
+ 
+ \score {

@@ -1,0 +1,10 @@
+--- a/ftp/SchubertF/D733/SchubertF-D733-1-TroisMarches/SchubertF-D733-1-TroisMarches.ly
++++ b/ftp/SchubertF/D733/SchubertF-D733-1-TroisMarches/SchubertF-D733-1-TroisMarches.ly
+@@ -1256,7 +1256,6 @@
+ %%%%%%%%%%%%%%%%%%%% SYNTHESE DYNAMIQUES PARTITION PRIMO
+ dynPartPri = {
+   \override DynamicTextSpanner.style = #'none
+-  \TSCREXOB #'(1 . 1)
+   \dynPartPriAA \dynPartPriAB \dynPartPriAC
+   \dynPartPriBA \dynPartPriBB \dynPartPriBC
+   \dynPartPriC  \dynPartPriD

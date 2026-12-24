@@ -1,0 +1,11 @@
+--- a/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/violin3_4.ly
++++ b/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/violin3_4.ly
+@@ -250,7 +250,7 @@
+     e) c-. e( f |
+     e) f( e) f( |
+     e) e-. e-. e-. |
+-    d \once \override Script.script-priority = #-100 ais\trill(^\markup{\tiny\flat} b) ais\trill( |
++    d ais\trill(^\markup{\tiny\flat} b) ais\trill( |
+ 
+     %% Bar 300
+     b) b-. d-. aes!-. |

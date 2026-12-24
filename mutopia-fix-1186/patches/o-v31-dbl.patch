@@ -1,0 +1,13 @@
+--- a/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/violin3_1.ly
++++ b/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/violin3_1.ly
+@@ -113,9 +113,8 @@
+       d4 ees8 d) d( c bes c) |
+       <f, bes>1\ff~ |
+       <f bes>_\markup{\bold\italic "sempre" \dynamic "ff"}~ |
+-      \set doubleSlurs = ##t
+       <f bes>( |
+-      <g bes>8) \set doubleSlurs = ##f   r r4 r r8 bes,\f( |
++      <g bes>8) r r4 r r8 bes,\f( |
+       ees g bes ees bes4) r |
+       ees4( bes) ees( bes) |
+       ees8\cresc( bes) ees( bes) ees-. bes-. ees-. bes-. |

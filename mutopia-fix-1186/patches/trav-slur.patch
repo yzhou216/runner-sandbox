@@ -1,0 +1,39 @@
+--- a/ftp/VerdiG/Traviata_11/Traviata_11.ly
++++ b/ftp/VerdiG/Traviata_11/Traviata_11.ly
+@@ -28,11 +28,11 @@
+   \time 4/4
+   \once\override TextScript #'padding = #2.5
+   r2^\markup{\bold "Allegro moderato"} r4 r8. <b' b,>16 |
+-  << {\slurDown \acciaccatura ais8 \once\override Stem #'transparent = ##t b } \\ {\once\override TextScript #'padding = #1.5 <b b,>8_\markup{\italic "legg"} }>> r <g g,> r << {\slurDown \acciaccatura ais8 \once\override Stem #'transparent = ##t b } \\ {<b b,>} >> r <g g,> r|
++  << {\acciaccatura ais8 \once\override Stem #'transparent = ##t b } \\ {\once\override TextScript #'padding = #1.5 <b b,>8_\markup{\italic "legg"} }>> r <g g,> r << {\acciaccatura ais8 \once\override Stem #'transparent = ##t b } \\ {<b b,>} >> r <g g,> r|
+   <e e,>2. \times 2/3 {<e e,>8-. <fis fis,>-. <g g,>-.} | % 1.1 - 3
+   \times 2/3 {<fis fis,>8-. <g g,>-. <a a,>-.} \times 2/3 {<g g,>8-. <a a,>-. <b b,>-.} <a a,>8 r <fis fis,> r |
+   <e e,> r <e b g e>-.-> r <e b g e>-.-> r r8. <b' b,>16 |
+-  << {\slurDown \acciaccatura ais8 \once\override Stem #'transparent = ##t b } \\ {<b b,>8 }>> r <g g,> r << {\slurDown \acciaccatura ais8 \once\override Stem #'transparent = ##t b } \\ {<b b,>} >> r <g g,> r|
++  << {\acciaccatura ais8 \once\override Stem #'transparent = ##t b } \\ {<b b,>8 }>> r <g g,> r << {\acciaccatura ais8 \once\override Stem #'transparent = ##t b } \\ {<b b,>} >> r <g g,> r|
+   <e e,>2. \times 2/3 {<e e,>8-. <fis fis,>-. <g g,>-.} | % 1.2 - 7
+   \times 2/3 {<fis fis,>8-. <g g,>-. <a a,>-.} \times 2/3 {<g g,>8-. <a a,>-. <b b,>-.} <a a,>8 r <fis fis,> r |
+   <e e,> r <e b g e>-.-> r <e b g e>-.-> r \set fingeringOrientations = #'(down) \times 2/3 {<g-1 e'-5>8-. <a-1 fis'-4>-. <g e'>-.} |
+@@ -40,7 +40,7 @@
+   <b g'>8[ r16 d] <b g'>8[ r16 d] <b g'>8 r \times 2/3 {<g' e'>8-. <a fis'>-. <g e'>-.} |
+   <fis d'>8[ r16 <fis d'>] <e c'>8[ r16 <e c'>] <d b'>8[ r16 <d b'>] <c a'>8[ r16 <c a'>] |
+   <b g'>8[ r16 d] <b g'>8[ r16 d] <b' b,>4-> ~ <b b,>8. <b b,>16 | % 1.4 - 13
+-  << {\slurDown \acciaccatura ais8 \once\override Stem #'transparent = ##t b } \\ {<b b,>8 }>> r <g g,> r << {\slurDown \acciaccatura ais8 \once\override Stem #'transparent = ##t b } \\ {<b b,>} >> r <g g,> r|
++  << {\acciaccatura ais8 \once\override Stem #'transparent = ##t b } \\ {<b b,>8 }>> r <g g,> r << {\acciaccatura ais8 \once\override Stem #'transparent = ##t b } \\ {<b b,>} >> r <g g,> r|
+   <e e,>2. \times 2/3 {<e e,>8-. <fis fis,>-. <g g,>-.} |
+   \times 2/3 {<fis fis,>8-. <g g,>-. <a a,>-.} \times 2/3 {<g g,>8-. <a a,>-. <b b,>-.} <a a,>8 r <fis fis,> r | % 1.5 - 16
+   \pageBreak
+@@ -92,11 +92,11 @@
+   b8\noBeam e-.\( dis!-. e-.\) d4\( c |
+   b8\)\noBeam c-.\( b-. c-.\) g4\( a | % 4.2 - 58
+   b2\) ~ b4 ~ b8. b'16 |
+-  << {\slurDown \acciaccatura ais8 \once\override Stem #'transparent = ##t b } \\ {\once\override TextScript #'padding = #1.5 <b b,>8_\markup{\italic "leggeris."} }>> r <g g,> r << {\slurDown \acciaccatura ais8 \once\override Stem #'transparent = ##t b } \\ {<b b,>} >> r <g g,> r|
++  << {\acciaccatura ais8 \once\override Stem #'transparent = ##t b } \\ {\once\override TextScript #'padding = #1.5 <b b,>8_\markup{\italic "leggeris."} }>> r <g g,> r << {\acciaccatura ais8 \once\override Stem #'transparent = ##t b } \\ {<b b,>} >> r <g g,> r|
+   <e e,>2. \times 2/3 {<e e,>8-. <fis fis,>-. <g g,>-.} |
+   \times 2/3 {<fis fis,>8-. <g g,>-. <a a,>-.} \times 2/3 {<g g,>8-. <a a,>-. <b b,>-.} <a a,>8 r <fis fis,> r | % 4.3 - 62
+   <e e,> r <e b g e>-.-> r <e b g e>-.-> r r8. <b' b,>16 |
+-  << {\slurDown \acciaccatura ais8 \once\override Stem #'transparent = ##t b } \\ {<b b,>8 }>> r <g g,> r << {\slurDown \acciaccatura ais8 \once\override Stem #'transparent = ##t b } \\ {<b b,>} >> r <g g,> r|
++  << {\acciaccatura ais8 \once\override Stem #'transparent = ##t b } \\ {<b b,>8 }>> r <g g,> r << {\acciaccatura ais8 \once\override Stem #'transparent = ##t b } \\ {<b b,>} >> r <g g,> r|
+   <e e,>2. \times 2/3 {<e e,>8-. <fis fis,>-. <g g,>-.} | % 4.4 - 65
+   \times 2/3 {<fis fis,>8-. <g g,>-. <a a,>-.} \times 2/3 {<g g,>8-. <a a,>-. <b b,>-.} <a a,>8 r <fis fis,> r |
+   <e e,>8 r #(set-octavation 1) \times 2/3 {<gis e'>8 <a fis'> <gis e'>} <b dis>8[ r16 <b dis>] <a fis'>8[-> r16 <a fis'>] |

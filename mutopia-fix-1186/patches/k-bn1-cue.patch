@@ -1,0 +1,20 @@
+--- a/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Mvt1/Bn1-1.ily
++++ b/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Mvt1/Bn1-1.ily
+@@ -106,7 +106,7 @@
+     \tag #'partie <<
+       {
+         \set fontSize = #-4 \transpose c c \relative c''
+-        {g4^"V.I" g8. g16 g4._(\trill f16 g) \unset fontSize}
++        {g4^"V.I" g8. g16 g4.(\trill f16 g) \unset fontSize}
+       } \\ {R1_"(20)"}
+     >>
+     \tag #'score {R1}
+@@ -168,7 +168,7 @@
+     \tag #'partie <<
+       {
+         \set fontSize = #-4 \transpose c c \relative c'
+-        {\afterGrace fis1_(\trill {e16[^"Clar." fis])} \unset fontSize}
++        {\afterGrace fis1(\trill {e16[^"Clar." fis])} \unset fontSize}
+       } \\ {R1_"(26)"}
+     >>
+     \tag #'score {R1}

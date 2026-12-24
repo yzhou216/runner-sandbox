@@ -1,0 +1,32 @@
+--- a/ftp/SchubertF/D899/SchubertF-D899-4-Impromptu/SchubertF-D899-4-Impromptu.ly
++++ b/ftp/SchubertF/D899/SchubertF-D899-4-Impromptu/SchubertF-D899-4-Impromptu.ly
+@@ -253,12 +253,12 @@
+   reb'16^>[ mib reb sib] sib[ reb sib sol] reb'^>[ mib reb sib]
+   sib16[ reb sib sol] reb'^>[ mib reb sib] sib[ reb sib sol]     \voiceOne
+   %--- 72-75
+-  \TUPNO \PSLURHLIM #5 \PSLURPOS #'(1 . 0) mib'4\( lab sol
++  \TUPNO \PSLURHLIM #5 mib'4\( lab sol
+   fa reb' \tuplet 3/2 { \TIEHIDE sib4 ~ \NOTEHIDE sib8\) }
+   sib4( lab) lab
+   lab( sol) sol
+   %--- 76-79
+-  \PSLURHLIM #5 \PSLURPOS #'(1 . 0) mib4\( lab sol
++  \PSLURHLIM #5 mib4\( lab sol
+   fa fa' \tuplet 3/2 { \TIEHIDE reb4 ~ \NOTEHIDE reb8\) }
+   reb4( do) do
+   do( sib) sib
+@@ -505,12 +505,12 @@
+   reb'16^>[ mib reb sib] sib[ reb sib sol] reb'^>[ mib reb sib]
+   sib16[ reb sib sol] reb'^>[ mib reb sib] sib[ reb sib sol]     \voiceOne
+   %--- 244-247
+-  \TUPNO \PSLURHLIM #5 \PSLURPOS #'(1 . 0) mib'4\( lab sol
++  \TUPNO \PSLURHLIM #5 mib'4\( lab sol
+   fa reb' \tuplet 3/2 { \TIEHIDE sib4 ~ \NOTEHIDE sib8\) }
+   sib4( lab) lab
+   lab( sol) sol
+   %--- 248-251
+-  \PSLURHLIM #5 \PSLURPOS #'(1 . 0) mib4\( lab sol
++  \PSLURHLIM #5 mib4\( lab sol
+   fa fa' \tuplet 3/2 { \TIEHIDE reb4 ~ \NOTEHIDE reb8\) }
+   reb4( do) do
+   do( sib) sib

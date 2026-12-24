@@ -1,0 +1,16 @@
+--- a/ftp/VerdiG/Traviata_11/Traviata_11.ly
++++ b/ftp/VerdiG/Traviata_11/Traviata_11.ly
+@@ -74,12 +74,11 @@
+   fis8 r e r <a a,>4-> r |
+   d,4->( cis8) r d4->( cis8) r |
+   e r d r <fis fis,>4-> r | % 3.3 - 43
+-  \set doubleSlurs = ##t
+   <a a,>4->-5( <gis gis,>8-4) r <d' d,> r <cis cis,> r |
+   <b b,>4->( <a a,>8) r <gis gis,> r <fis fis,> r |
+   e16\( fis e dis!\) e8-. gis-. dis16\( e dis cisis\) dis8-. gis-. | % 3.4 - 46
+   \once\override TextScript #'padding = #1
+-  cis,8-._\markup{\italic "legg"} \set doubleSlurs = ##f a'16-4( gis) fisis\( gis a gis\) dis8-.-1 a'16-4( gis) fisis\( gis a gis\) |
++  cis,8-._\markup{\italic "legg"} a'16-4( gis) fisis\( gis a gis\) dis8-.-1 a'16-4( gis) fisis\( gis a gis\) |
+   e8-.-1 a16-4( gis) fisis\( gis a gis\) dis8-.-2 e-.-1 fis-. gis-. | % 3.5 - 48
+   cis,8-. a'16-4( gis) fisis\( gis a gis\) dis8-.-1 a'16-4( gis) fisis\( gis a gis\) |
+   e8-.-1 a16-4( gis) fisis\( gis a gis\) dis8-.-2 e-.-1 fis-. gis-. |

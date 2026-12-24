@@ -1,0 +1,18 @@
+--- a/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/violin3_4.ly
++++ b/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/violin3_4.ly
+@@ -135,14 +135,13 @@
+     d4 d2 d4~ |
+     d4 bes2 bes4( |
+     <ees, des'>\cresc) <ees des'>2 <ees des'>4~ |
+-    <ees des'>4 <ees des'>2 \set doubleSlurs = ##t   <ees des'>4( |
++    <ees des'>4 <ees des'>2 <ees des'>4( |
+     <e des'>) <e des'>2\f <e des'>4~ |
+ 
+     %% Bar 160
+     <e des'> <e des'>2 <e des'>4( |
+     <f d'!>) r <ees! c'>2\accent~ |
+     <ees c'>( <d bes'>) |
+-    \set doubleSlurs = ##f
+     \grace {bes16[\( g']} bes1\)\ff( |
+     a2\> g) |
+     f\!( a\p |

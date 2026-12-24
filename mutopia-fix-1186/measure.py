@@ -134,7 +134,9 @@ def turned(page):
                 p, q = it[1], it[2]
                 h += abs(p.y - q.y) < 0.02 and abs(q.x - p.x) > 40
                 v += abs(p.x - q.x) < 0.02 and abs(q.y - p.y) > 40
-    return v >= 5 and v > 2 * h
+    # A page of upright music with a single system can have more long bar
+    # lines than staff lines; a page with staves is not turned
+    return v >= 5 and v > 2 * h and not geom.staff_lines(page.get_drawings())
 
 
 LYDIR = None

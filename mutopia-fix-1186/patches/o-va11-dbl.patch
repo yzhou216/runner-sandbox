@@ -1,0 +1,13 @@
+--- a/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/viola1_1.ly
++++ b/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/viola1_1.ly
+@@ -152,9 +152,8 @@
+       }
+     }
+     <bes d> <bes d>4 <bes d>4 <bes d>4 <bes d>8~ |
+-    \set doubleSlurs = ##t
+     <bes d> <bes d>4 <bes d>4 <bes d>4 <bes d>8( |
+-    <b d>) \set doubleSlurs = ##f <b d>4 <b d>4 <b d>4 <b d>8~ |
++    <b d>) <b d>4 <b d>4 <b d>4 <b d>8~ |
+     <b d>( f d f b d f d')~ |
+     d( b f) f,( b d f d')~ |
+     d( b f) f,( b d f d')~ |

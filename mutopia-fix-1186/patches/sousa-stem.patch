@@ -1,0 +1,19 @@
+--- a/ftp/SousaJP/sousa_washington_post/sousa_washington_post.ly
++++ b/ftp/SousaJP/sousa_washington_post/sousa_washington_post.ly
+@@ -365,7 +365,7 @@
+   <a a'>4 <a a'>8 <as as'>4 <as as'>8	 %134
+   <b b'>4 r8 <g g'>4 r8	%135
+   R2.	%136
+-  \stemDown <c, c'>8-^ [r <e' g c>] <e g c> [r <e g c>]	%137
++  <c, c'>8-^ [r <e' g c>] <e g c> [r <e g c>]	%137
+   <d, d'>-^ [r <f' g b>] <f g b> [r <f g b>]	%138
+   <e, e'> [r <g' c>] <b,, b'> [r <f'' g d'>]	 %139
+   <c, c'> [r <e' g c>] <e g c> [r <e g c>]	%140
+@@ -379,7 +379,6 @@
+   <e, e'> [r <g' a cs>] <f, f'> [r <f' a d>]	%148
+   <g, g'> [r <g' c e>] <g c e> [r <g c e>]	%149
+   g,[r <a' c ef>] g, [r <g' b d>]	%150
+-  \stemNeutral
+   <c, c'>4 <g g'>8 (<fs fs'>4) <g g'>8^^	%151
+   <c, c'>4^^ r8 <c c'>4^^ r8	%152
+ 

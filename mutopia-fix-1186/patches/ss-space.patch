@@ -1,0 +1,12 @@
+--- a/ftp/Saint-SaensC/O36/SaintSaensRomance/SaintSaensRomance-lys/Piano.ly
++++ b/ftp/Saint-SaensC/O36/SaintSaensRomance/SaintSaensRomance-lys/Piano.ly
+@@ -30,9 +30,6 @@
+       \set PianoStaff.connectArpeggios = ##t
+       \new Staff
+       {
+-        %NOTE: Rests and notes were too close to the barline. This is inserted
+-        %to correct the spacing (specifically next-note).
+-        \override Staff.BarLine.space-alist = #'((time-signature extra-space . 0.75) (custos minimum-space . 2.0) (clef minimum-space . 1.0) (key-signature extra-space . 1.0) (first-note fixed-space . 1.3) (next-note semi-fixed-space . 5.0) (right-edge extra-space . 0.0))
+         \accidentalStyle modern
+         \right
+       }

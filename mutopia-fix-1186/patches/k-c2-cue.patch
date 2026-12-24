@@ -1,0 +1,11 @@
+--- a/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Mvt1/C2-1.ily
++++ b/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Mvt1/C2-1.ily
+@@ -106,7 +106,7 @@
+     \tag #'partie <<
+       {
+         \set fontSize = #-4 \transpose c c \relative c''
+-        {g4^"V.I" g8. g16 g4._(\trill fis16 g) \unset fontSize}
++        {g4^"V.I" g8. g16 g4.(\trill fis16 g) \unset fontSize}
+       } \\ {R1_"(20)"}
+     >>
+     \tag #'score {R1}
