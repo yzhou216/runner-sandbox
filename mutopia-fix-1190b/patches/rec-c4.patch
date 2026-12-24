@@ -1,0 +1,22 @@
+--- a/ftp/TarregaF/recuerdos/recuerdos-lys/recuerdos-a4.ly
++++ b/ftp/TarregaF/recuerdos/recuerdos-lys/recuerdos-a4.ly
+@@ -111,7 +111,7 @@
+ 
+     %end of page 2
+ 
+-    a,, fis'' fis fis d fis \tuplet 3/2 { fis ( \moveFingering #'(0 . 5.8) <gis-4> fis) } cis32 e e e e, e' e e cis e e e e, e' e e |
++    a,, fis'' fis fis d fis \tuplet 3/2 { fis ( <gis-4> fis) } cis32 e e e e, e' e e cis e e e e, e' e e |
+     a,, e'' e e e, e' e e cis e e e e, e' e e cis e e e e, e' e e |
+     fis,, \moveFingering #'(0 . 4.1) <a''-4> a a fis, a' a a a, a' a a cis, a' a a a, a' a a fis, a' a a |
+     gis,, \moveFingering #'(0 . 4.0) <gis''-1> gis gis gis, gis' gis gis bis, gis' gis gis dis gis gis gis bis, dis dis dis gis, dis' dis dis | % bar 30
+--- a/ftp/TarregaF/recuerdos/recuerdos-lys/recuerdos-let.ly
++++ b/ftp/TarregaF/recuerdos/recuerdos-lys/recuerdos-let.ly
+@@ -111,7 +111,7 @@
+ 
+     %end of page 2
+ 
+-    a,, fis'' fis fis d fis \tuplet 3/2 { fis ( \moveFingering #'(0 . 5.8) <gis-4> fis) } cis32 e e e e, e' e e cis e e e e, e' e e |
++    a,, fis'' fis fis d fis \tuplet 3/2 { fis ( <gis-4> fis) } cis32 e e e e, e' e e cis e e e e, e' e e |
+     a,, e'' e e e, e' e e cis e e e e, e' e e cis e e e e, e' e e |
+     fis,, \moveFingering #'(0 . 4.1) <a''-4> a a fis, a' a a a, a' a a cis, a' a a a, a' a a fis, a' a a |
+     gis,, \moveFingering #'(0 . 4.0) <gis''-1> gis gis gis, gis' gis gis bis, gis' gis gis dis gis gis gis bis, dis dis dis gis, dis' dis dis | % bar 30

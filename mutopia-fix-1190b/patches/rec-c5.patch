@@ -1,0 +1,22 @@
+--- a/ftp/TarregaF/recuerdos/recuerdos-lys/recuerdos-a4.ly
++++ b/ftp/TarregaF/recuerdos/recuerdos-lys/recuerdos-a4.ly
+@@ -120,7 +120,7 @@
+     cis, e' e e gis, e' e e cis e e e gis, e' e e cis e e e gis, e' e e |
+     b, \moveFingering #'(0 . 2.7) <d'-4> d d f, d' d d f, d' d d d, d' d d e, d' d d f, d' d d |
+     e,, \moveFingering #'(0 . 2.2) <cis''-2> cis cis e, cis' cis cis e, cis' cis cis e, cis' cis cis e,, \moveFingering #'(0 . 1.7) <b''-0> b b d, b' b b |
+-    a, b' b b e, b' \tuplet 3/2 { b ( \moveFingering #'(0 . 6.0) <cis-2> b) } e,32 \moveFingering #'(0 . 0.9) <a-1> a a e a a a fis a a a gis a a a | % bar 35
++    a, b' b b e, b' \tuplet 3/2 { b ( <cis-2> b) } e,32 \moveFingering #'(0 . 0.9) <a-1> a a e a a a fis a a a gis a a a | % bar 35
+   }
+   \alternative
+   {
+--- a/ftp/TarregaF/recuerdos/recuerdos-lys/recuerdos-let.ly
++++ b/ftp/TarregaF/recuerdos/recuerdos-lys/recuerdos-let.ly
+@@ -120,7 +120,7 @@
+     cis, e' e e gis, e' e e cis e e e gis, e' e e cis e e e gis, e' e e |
+     b, \moveFingering #'(0 . 2.7) <d'-4> d d f, d' d d f, d' d d d, d' d d e, d' d d f, d' d d |
+     e,, \moveFingering #'(0 . 2.2) <cis''-2> cis cis e, cis' cis cis e, cis' cis cis e, cis' cis cis e,, \moveFingering #'(0 . 1.7) <b''-0> b b d, b' b b |
+-    a, b' b b e, b' \tuplet 3/2 { b ( \moveFingering #'(0 . 6.0) <cis-2> b) } e,32 \moveFingering #'(0 . 0.9) <a-1> a a e a a a fis a a a gis a a a | % bar 35
++    a, b' b b e, b' \tuplet 3/2 { b ( <cis-2> b) } e,32 \moveFingering #'(0 . 0.9) <a-1> a a e a a a fis a a a gis a a a | % bar 35
+   }
+   \alternative
+   {

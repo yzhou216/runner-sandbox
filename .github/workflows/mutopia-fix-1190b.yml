@@ -1,0 +1,244 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Fix round 2 of MutopiaProject/MutopiaProject#1190 (treewide/auto-beam).
+# mutopia-fix-1190b/branch.bundle holds the rebuilt branch
+# (refs/heads/fix1190b) and the variant commits (refs/heads/var/NAME).  Each
+# piece job engraves, with the build of each commit, LilyPond 2.26.0 of its
+# flake, and point-and-click on, the states of states.json for the piece,
+# both papers;
+# measures each state (measure.py), compares each state with its parent
+# (compare.py), summarizes the head and the variants (headinfo.py), draws
+# crops, reproduces the update commit with convert-ly 2.26.0 and nix fmt
+# (reproduce.sh), and runs nix fmt at each commit of the piece
+# (fmtpiece.sh).  The strict job merges the branch into strict-ci with the
+# directories of the 70 pieces (pieces.txt) taken from the branch and runs
+# make --keep-going check for them in the C locale.
+name: mutopia fix 1190b
+on:
+  push:
+    paths:
+      - mutopia-fix-1190b/run.txt
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.sha }}
+  cancel-in-progress: false
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
+  SESSION: sandbox/mutopia-fix-1190b
+defaults:
+  run:
+    shell: bash
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+      strict: ${{ steps.m.outputs.strict }}
+      base: ${{ steps.m.outputs.base }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: m
+        run: |
+          s=mutopia-fix-1190b
+          only=$(sed --quiet 's/^pieces: *//p' "$s/run.txt")
+          if [[ -z $only ]]; then only=$(jq --raw-output '[.[].piece] | unique | .[]' "$s/states.json" | tr '\n' ' '); fi
+          printf '%s\n' $only | jq --raw-input --slurp --compact-output 'split("\n") | map(select(. != ""))' >m.json
+          cat m.json
+          printf 'matrix=%s\n' "$(cat m.json)" >>"$GITHUB_OUTPUT"
+          printf 'strict=%s\n' "$(sed --quiet 's/^strict: *//p' "$s/run.txt")" >>"$GITHUB_OUTPUT"
+          printf 'base=%s\n' "$(sed --quiet 's/^base: *//p' "$s/run.txt")" >>"$GITHUB_OUTPUT"
+  piece:
+    needs: plan
+    if: needs.plan.outputs.matrix != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        piece: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      PIECE: ${{ matrix.piece }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ needs.plan.outputs.base }}
+          fetch-depth: 2
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Fetch the branch and the variants
+        working-directory: mutopia
+        run: |
+          echo "NAME=${PIECE##*/}" >>"$GITHUB_ENV"
+          git fetch --quiet "../$SESSION/branch.bundle" 'refs/heads/*:refs/heads/*'
+          git log --oneline -1 fix1190b
+          jq --arg p "$PIECE" '[.[] | select(.piece == $p)]' "../$SESSION/states.json" >../states.piece.json
+          jq --raw-output '.[] | [.state, .kind, .sha[0:9], .parent, .patch] | join(" ")' ../states.piece.json
+      - name: Engrave every state
+        working-directory: mutopia
+        run: |
+          nix develop --command bash "../$SESSION/wrap.sh" wrap
+          bash "../$SESSION/piece.sh" "$PWD/../$SESSION" ../states.piece.json "$PIECE" ../out
+      - name: Measure every state
+        run: |
+          mkdir -p reports
+          for dir in out/pdfs/*/; do
+            state=$(basename "$dir")
+            r=reports/$state
+            mkdir -p "$r"
+            meta=$dir/build/meta/$PIECE.scm
+            if [[ -f $meta ]]; then
+              sed --quiet 's/^ (status \. \([a-z]*\))$/\1/p' "$meta" >"$r/status.txt"
+              cp "$meta" "$r/meta.scm"
+            else
+              echo missing >"$r/status.txt"
+            fi
+            cp "$dir/build/logs/$PIECE.log" "$r/piece.log" 2>/dev/null || true
+            cp "$dir/build/check-pieces.txt" "$dir/build/check-glyphs.txt" "$r/" 2>/dev/null || true
+            if [[ -d $dir/dist/ftp/$PIECE ]]; then
+              nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/measure.py" "$dir/dist/ftp/$PIECE" "$r" "$dir/build/ly/$PIECE" ||
+                echo "measure failed $state"
+            fi
+            echo "$state $(cat "$r/status.txt")"
+          done
+      - name: Compare and summarize
+        run: |
+          mkdir -p cmp
+          cp states.piece.json cmp/
+          nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/compare.py" states.piece.json reports cmp
+          for s in $(jq --raw-output '.[] | select(.head or .kind == "variant") | .state' states.piece.json); do
+            nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/headinfo.py" "reports/$s" "cmp/$s.info"
+          done
+          cat cmp/summary.txt
+          cat cmp/*.info.txt
+      - name: Crops
+        run: |
+          mkdir -p cmp/sheets
+          jq --raw-output '.[] | select(.parent != "") | [.state, .parent] | join(" ")' states.piece.json |
+            while read -r state parent; do
+              for kind in added removed; do
+                rows=cmp/rows/$state.$kind.tsv src=$state
+                [[ $kind == removed ]] && src=$parent
+                [[ -f $rows && $(wc -l <"$rows") -gt 1 && $(wc -l <"$rows") -lt 400 ]] || continue
+                dir=out/pdfs/$src/dist/ftp/$PIECE
+                [[ -d $dir ]] || continue
+                nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/crops.py" "$dir" "$rows" "cmp/sheets/$state.$kind" || true
+              done
+            done
+      - name: Reproduce the update and run nix fmt at each commit
+        working-directory: mutopia
+        run: |
+          mapfile -t commits < <(jq --raw-output '.[] | select(.kind == "commit") | .sha' ../states.piece.json)
+          if ((${#commits[@]})); then
+            last=${commits[-1]}
+            if git log --format=%s -1 "$last" | grep --quiet ': update to LilyPond 2.26$'; then
+              nix develop --command bash "../$SESSION/reproduce.sh" ../cmp/repro "$last:$PIECE" || echo "reproduce failed"
+            fi
+            nix develop --command bash "../$SESSION/fmtpiece.sh" ../cmp/fmt "${commits[@]}" || echo "fmtpiece failed"
+            cat ../cmp/repro/*.stat ../cmp/fmt/fmt.txt || true
+          fi
+      - if: always()
+        run: |
+          tar --create --file=cmp.tar cmp
+          tar --create --file=reports.tar reports
+          tar --create --file=pdfs.tar out/pdfs
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: cmp-${{ env.NAME }}
+          path: cmp.tar
+          retention-days: 30
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: reports-${{ env.NAME }}
+          path: reports.tar
+          retention-days: 14
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pdfs-${{ env.NAME }}
+          path: pdfs.tar
+          retention-days: 7
+  strict:
+    needs: plan
+    if: needs.plan.outputs.strict == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      SESSION: ${{ github.workspace }}/sandbox/mutopia-fix-1190b
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: strict-ci
+          fetch-depth: 0
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Merge the branch into strict-ci
+        run: |
+          git config user.name 'mutopia sandbox'
+          git config user.email 'sandbox@invalid'
+          git fetch --quiet "$SESSION/branch.bundle" 'refs/heads/fix1190b:refs/heads/fix'
+          git log --oneline -1 HEAD
+          git log --oneline -1 fix1190b
+          mapfile -t dirs <"$SESSION/pieces.txt"
+          # Keep the tree of strict-ci and take only the directories of the
+          # pieces from the branch, which may sit on a newer treewide/guile
+          git merge --no-edit --no-commit --strategy=ours fix
+          git restore --source=fix --staged --worktree -- "${dirs[@]}"
+          if [[ -n $(git diff --name-only --diff-filter=U) ]]; then
+            git diff --name-only --diff-filter=U
+            exit 1
+          fi
+          git commit --quiet --no-edit
+          git log --oneline -1 HEAD
+          git diff --quiet fix -- "${dirs[@]}"
+          printf '%s/\n' "${dirs[@]}" >"$RUNNER_TEMP/prefixes"
+          git diff --name-only HEAD^1 HEAD >"$RUNNER_TEMP/changed"
+          wc -l <"$RUNNER_TEMP/changed"
+          if grep --invert-match --fixed-strings --file="$RUNNER_TEMP/prefixes" "$RUNNER_TEMP/changed"; then
+            echo 'the merge changes files outside the pieces'
+            exit 1
+          fi
+      - name: Check the pieces in the C locale
+        run: |
+          mapfile -t dirs <"$SESSION/pieces.txt"
+          status=0
+          LC_ALL=C nix develop --command make --keep-going --jobs="$(nproc)" check PIECES_UNDER="${dirs[*]}" \
+            >"$RUNNER_TEMP/check.log" 2>&1 || status=$?
+          tail -n 60 "$RUNNER_TEMP/check.log"
+          echo "make check exit status $status"
+          exit "$status"
+      - name: Record the results
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          cp -- "$RUNNER_TEMP/check.log" "$RUNNER_TEMP/out/" || :
+          git log --oneline -3 >"$RUNNER_TEMP/out/head.txt" || :
+          tar --create --file="$GITHUB_WORKSPACE/strict.tar" --directory="$RUNNER_TEMP/out" .
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: strict
+          path: strict.tar
+          retention-days: 30

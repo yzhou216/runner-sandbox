@@ -1,0 +1,22 @@
+--- a/ftp/TarregaF/recuerdos/recuerdos-lys/recuerdos-a4.ly
++++ b/ftp/TarregaF/recuerdos/recuerdos-lys/recuerdos-a4.ly
+@@ -266,7 +266,7 @@
+   s8 \moveFingering #'(0 . 0.1) <g-3> <e'-4> g, e' g, |
+   s8 g e' g, e' g, |
+   s8 <c-3> \moveFingering #'(0.8 . 1.2) <a'-4> c, \moveFingering #'(0.8 . 1.2) <g'-2> \moveStringNumber #'(0 . -2) <c,-4\4> |
+-  s8 <c-2> \moveFingering #'(0.8 . 1.2) <f-4> <c-3> s \moveFingering #'(0.8 . 1.2) <f-2> | % bar 10
++  s8 <c-2> \moveFingering #'(0.8 . 1.2) <f-4> <c-3> s <f-2> | % bar 10
+ 
+   s8 \moveFingering #'(0 . 0.1) <b,-1> \moveFingering #'(1 . 1.2) <e-3> \moveFingering #'(0 . 0.1) <b-1> e b |
+   s8 \moveStringNumber #'(0 . -2) <d-4\3> \moveStringNumber #'(0 . -2) \moveFingering #'(0.1 . 0) <e-2\2> d e d |
+--- a/ftp/TarregaF/recuerdos/recuerdos-lys/recuerdos-let.ly
++++ b/ftp/TarregaF/recuerdos/recuerdos-lys/recuerdos-let.ly
+@@ -266,7 +266,7 @@
+   s8 \moveFingering #'(0 . 0.1) <g-3> <e'-4> g, e' g, |
+   s8 g e' g, e' g, |
+   s8 <c-3> \moveFingering #'(0.8 . 1.2) <a'-4> c, \moveFingering #'(0.8 . 1.2) <g'-2> \moveStringNumber #'(0 . -2) <c,-4\4> |
+-  s8 <c-2> \moveFingering #'(0.8 . 1.2) <f-4> <c-3> s \moveFingering #'(0.8 . 1.2) <f-2> | % bar 10
++  s8 <c-2> \moveFingering #'(0.8 . 1.2) <f-4> <c-3> s <f-2> | % bar 10
+ 
+   s8 \moveFingering #'(0 . 0.1) <b,-1> \moveFingering #'(1 . 1.2) <e-3> \moveFingering #'(0 . 0.1) <b-1> e b |
+   s8 \moveStringNumber #'(0 . -2) <d-4\3> \moveStringNumber #'(0 . -2) \moveFingering #'(0.1 . 0) <e-2\2> d e d |

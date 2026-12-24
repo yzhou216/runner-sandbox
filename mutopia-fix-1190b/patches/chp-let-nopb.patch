@@ -1,0 +1,42 @@
+--- a/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-let.ly
++++ b/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-let.ly
+@@ -3715,7 +3715,6 @@
+   #(Tie -.2 -.4 #t)
+   <c c'> ~                                         % Takt  9
+   <c c'>                                           % Takt 10
+-  \pageBreak
+   <a a'> ~                                         % Takt 11
+   <a a'>                                           % Takt 12
+   \break
+@@ -3734,7 +3733,6 @@
+   <f f'>1 ~                                        % Takt 21
+   <f f'>                                           % Takt 22
+   <e e'> ~                                         % Takt 23
+-  \pageBreak
+   <e e'>                                           % Takt 24
+   <a a'>                                           % Takt 25
+   <d d'>                                           % Takt 26
+@@ -3746,7 +3744,6 @@
+   <f f'>                                           % Takt 31
+   <ces' ces'>                                      % Takt 32
+   b ~                                              % Takt 33
+-  \pageBreak
+   <b b'>                                           % Takt 34
+   #(Tie -.7 -.2 #t)
+   <a a'> ~                                         % Takt 35
+@@ -3767,7 +3764,6 @@
+   <h h'>2. \stemDown #(Finger -.2 -.3 #t) <h-5>4 ~ % Takt 45
+   \stemNeutral <h h'>2. \stemDown
+   #(Finger -.2 -.3 #t) <h-2>4                    % Takt 46
+-  \pageBreak
+   \overrideProperty Score.NonMusicalPaperColumn.line-break-system-details
+   #'((fixed-alignment-extra-space . 4) (Y-offset . -1)) % mit Zeilen-Korrektur
+   %#'((fixed-alignment-extra-space . 4))                 % ohne Zeilen-Korrektur
+@@ -3808,7 +3804,6 @@
+   #(Tie -.2 -.4 #t)
+   <c c'> ~                                         % Takt 57
+   <c c'>                                           % Takt 58
+-  \pageBreak
+   #(Tie -.7 -.5 #t)
+   <a a'> ~                                         % Takt 59
+   <a a'>2.

@@ -4,44 +4,33 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# mutopia: fix round 2 of MutopiaProject#1190 (auto-beam), states, update-applied variants, and strict check
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+Session for the second fix round of
+<https://github.com/MutopiaProject/MutopiaProject/pull/1190>
+(`treewide/auto-beam`), after the review in session
+`mutopia/2026-12-24-review-1190` (README 86639db).
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
+`mutopia-fix-1190b/branch.bundle` holds the rebuilt branch as
+`refs/heads/fix1190b`, on `treewide/guile` (the base in `run.txt`), and the
+variant commits as `refs/heads/var/NAME`.  A variant named `PIECE-uN` is a
+state of the branch at which the piece does not engrave, with the fix
+commits that later make it engrave and the update of the piece (convert-ly
+2.26.0, `nix fmt` and the hand edits of the update) applied, so that each
+such state can be compared with the one before it.
 
-## Setup
+`states.json` lists the states.  Each state is a commit of the branch, a
+variant commit, or a patch of `patches/` applied to a state, and is
+compared with its parent.  The workflow `mutopia-fix-1190b.yml`
+(trigger `mutopia-fix-1190b/run.txt`) engraves, for each piece, every state
+of it with the build of its commit, LilyPond 2.26.0 and point-and-click,
+both papers, and runs the measure, compare, headinfo and crops scripts and
+the reproduce and fmtpiece checks of the review session, copied here
+unchanged.  With `strict: yes` it also merges the branch into the current
+`strict-ci` with the directories of the 70 pieces (`pieces.txt`) taken
+from the branch, and runs `make --keep-going check` for them in the C
+locale.
 
-Fork this repository, then clone it into the agent's skills directory:
+## Runs
 
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
-
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
-
-## Contributing
-
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
-
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+(none yet)

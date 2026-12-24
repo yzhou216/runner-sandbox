@@ -1,0 +1,102 @@
+--- a/ftp/TarregaF/recuerdos/recuerdos-lys/recuerdos-a4.ly
++++ b/ftp/TarregaF/recuerdos/recuerdos-lys/recuerdos-a4.ly
+@@ -71,7 +71,7 @@
+   \override Voice.TupletBracket.bracket-visibility = ##f
+   \set fingeringOrientations = #'(down)
+ 
+-  \moveFingering #'(0 . 3) <e''-4\2> e e \moveStringNumber #'(0 . -3) <e,> e' e e c e e e e, e' e e b \moveFingering #'(0 . 2.2) <d-2> d d e, d' d d |
++  \moveFingering #'(0 . 3) <e''-4\2> e e <e,> e' e e c e e e e, e' e e b \moveFingering #'(0 . 2.2) <d-2> d d e, d' d d |
+   a, \moveFingering #'(0 . 1.9) <c'-1> c c e, c' c c a c c c e, c' c c b \moveFingering #'(0 . 2.2) <d-2> d d e, d' d d |
+   a, \moveFingering #'(0 . 3) <e''-4> e e e, e' e e c e e e e, e' e e c e e e e, e' e e |
+   a,, e'' e e e, e' e e c e e e e, e' e e d \moveFingering #'(0 . 3.2) <f-2> f f g, f' f f |
+@@ -94,7 +94,7 @@
+   d, f' f f a, f' f f d f f f a, f' f f d f f f a, f' f f |
+   d, \moveFingering #'(0 . 3) <e'-4> e e a, e' e e b e e e a, e' e e b \moveFingering #'(0 . 2.2) <d-2> d d a d d d |
+   f,, \moveFingering #'(0 . 2.0) <c''-1> c c dis, c' c c a c c c dis, c' c c a \moveFingering #'(0 . 2.1) <d-4> d d dis, d' d d |
+-  e,, \moveFingering #'(0 . 1.9) <c''-1> c c e, c' \tuplet 3/2 { c ( \moveFingering #'(0 . 5.5) <d-4> c) } gis32 \moveStringNumber #'(0 . -2) \moveFingering #'(0 . 1.15) <b-0\2> b b e, b' b b gis b b b e, b' b b |
++  e,, \moveFingering #'(0 . 1.9) <c''-1> c c e, c' \tuplet 3/2 { c ( \moveFingering #'(0 . 5.5) <d-4> c) } gis32 \moveFingering #'(0 . 1.15) <b-0\2> b b e, b' b b gis b b b e, b' b b |
+   e,, b'' b b e, b' b b gis b b b e, b' b b gis b b b e, b' b b | % bar 20
+ 
+   \bar ":|."
+@@ -256,8 +256,8 @@
+   \set stringNumberOrientations = #'(down)
+   \set fingeringOrientations = #'(left)
+ 
+-  s8 \moveFingering #'(0 . 0.1) <e-1> \moveStringNumber #'(0 . -2) \moveFingering #'(0.2 . 0) <c'-3\3> e, \moveFingering #'(0.1 . 0.2) <b'-3> \moveFingering #'(0 . 0.1) <e,-1> |
+-  s8 <e-2> <a-3> e \moveFingering #'(0.12 . 0) \moveStringNumber #'(0 . -2) \moveFingering #'(0.5 . 1.2) <b'-3\3> \moveFingering #'(0 . 0.1) <e,-1> |
++  s8 \moveFingering #'(0 . 0.1) <e-1> \moveFingering #'(0.2 . 0) <c'-3\3> e, \moveFingering #'(0.1 . 0.2) <b'-3> \moveFingering #'(0 . 0.1) <e,-1> |
++  s8 <e-2> <a-3> e \moveFingering #'(0.12 . 0) \moveFingering #'(0.5 . 1.2) <b'-3\3> \moveFingering #'(0 . 0.1) <e,-1> |
+   %\set fingeringOrientations = #'(left)
+   s8 \moveFingering #'(0 . 0.1) <e-1> <c'-3> e, c' e, |
+   s8 e c' e, \moveFingering #'(0.5 . 1.2) <d'-3> \moveFingering #'(0 . 0.1) <g,-1> |
+@@ -265,16 +265,16 @@
+   s8 <g-2> \moveFingering #'(0.12 . 0) <c-3> g \moveFingering #'(0.5 . 1.2) <d'-3> \moveFingering #'(0 . 0.1) <g,-1> |
+   s8 \moveFingering #'(0 . 0.1) <g-3> <e'-4> g, e' g, |
+   s8 g e' g, e' g, |
+-  s8 <c-3> \moveFingering #'(0.8 . 1.2) <a'-4> c, \moveFingering #'(0.8 . 1.2) <g'-2> \moveStringNumber #'(0 . -2) <c,-4\4> |
++  s8 <c-3> \moveFingering #'(0.8 . 1.2) <a'-4> c, \moveFingering #'(0.8 . 1.2) <g'-2> <c,-4\4> |
+   s8 <c-2> \moveFingering #'(0.8 . 1.2) <f-4> <c-3> s \moveFingering #'(0.8 . 1.2) <f-2> | % bar 10
+ 
+   s8 \moveFingering #'(0 . 0.1) <b,-1> \moveFingering #'(1 . 1.2) <e-3> \moveFingering #'(0 . 0.1) <b-1> e b |
+-  s8 \moveStringNumber #'(0 . -2) <d-4\3> \moveStringNumber #'(0 . -2) \moveFingering #'(0.1 . 0) <e-2\2> d e d |
++  s8 <d-4\3> \moveFingering #'(0.1 . 0) <e-2\2> d e d |
+ 
+   %end of page 1
+ 
+   s8 \moveFingering #'(-1.2 . 0) <cis-2> \moveFingering #'(0 . 0.2) <e-1> cis e cis |
+-  s8 \moveFingering #'(0 . 0.2) <a-1> \moveFingering #'(0.1 . 0.2) <e'-4> a, \moveFingering #'(0.8 . 1.2) <f'-4> \moveStringNumber #'(0 . -2) <a,-3\4> |
++  s8 \moveFingering #'(0 . 0.2) <a-1> \moveFingering #'(0.1 . 0.2) <e'-4> a, \moveFingering #'(0.8 . 1.2) <f'-4> <a,-3\4> |
+   s8 \moveFingering #'(0.1 . 0) <e'-3> \moveFingering #'(0.1 . 0) <d-4> <a-2> d a |
+   s8 a d a d a |
+   s8 \moveFingering #'(0 . 0.2) <a-1> \moveFingering #'(0 . 0.2) <b-3> a b a |
+--- a/ftp/TarregaF/recuerdos/recuerdos-lys/recuerdos-let.ly
++++ b/ftp/TarregaF/recuerdos/recuerdos-lys/recuerdos-let.ly
+@@ -71,7 +71,7 @@
+   \override Voice.TupletBracket.bracket-visibility = ##f
+   \set fingeringOrientations = #'(down)
+ 
+-  \moveFingering #'(0 . 3) <e''-4\2> e e \moveStringNumber #'(0 . -3) <e,> e' e e c e e e e, e' e e b \moveFingering #'(0 . 2.2) <d-2> d d e, d' d d |
++  \moveFingering #'(0 . 3) <e''-4\2> e e <e,> e' e e c e e e e, e' e e b \moveFingering #'(0 . 2.2) <d-2> d d e, d' d d |
+   a, \moveFingering #'(0 . 1.9) <c'-1> c c e, c' c c a c c c e, c' c c b \moveFingering #'(0 . 2.2) <d-2> d d e, d' d d |
+   a, \moveFingering #'(0 . 3) <e''-4> e e e, e' e e c e e e e, e' e e c e e e e, e' e e |
+   a,, e'' e e e, e' e e c e e e e, e' e e d \moveFingering #'(0 . 3.2) <f-2> f f g, f' f f |
+@@ -94,7 +94,7 @@
+   d, f' f f a, f' f f d f f f a, f' f f d f f f a, f' f f |
+   d, \moveFingering #'(0 . 3) <e'-4> e e a, e' e e b e e e a, e' e e b \moveFingering #'(0 . 2.2) <d-2> d d a d d d |
+   f,, \moveFingering #'(0 . 2.0) <c''-1> c c dis, c' c c a c c c dis, c' c c a \moveFingering #'(0 . 2.1) <d-4> d d dis, d' d d |
+-  e,, \moveFingering #'(0 . 1.9) <c''-1> c c e, c' \tuplet 3/2 { c ( \moveFingering #'(0 . 5.5) <d-4> c) } gis32 \moveStringNumber #'(0 . -2) \moveFingering #'(0 . 1.15) <b-0\2> b b e, b' b b gis b b b e, b' b b |
++  e,, \moveFingering #'(0 . 1.9) <c''-1> c c e, c' \tuplet 3/2 { c ( \moveFingering #'(0 . 5.5) <d-4> c) } gis32 \moveFingering #'(0 . 1.15) <b-0\2> b b e, b' b b gis b b b e, b' b b |
+   e,, b'' b b e, b' b b gis b b b e, b' b b gis b b b e, b' b b | % bar 20
+ 
+   \bar ":|."
+@@ -256,8 +256,8 @@
+   \set stringNumberOrientations = #'(down)
+   \set fingeringOrientations = #'(left)
+ 
+-  s8 \moveFingering #'(0 . 0.1) <e-1> \moveStringNumber #'(0 . -2) \moveFingering #'(0.2 . 0) <c'-3\3> e, \moveFingering #'(0.1 . 0.2) <b'-3> \moveFingering #'(0 . 0.1) <e,-1> |
+-  s8 <e-2> <a-3> e \moveFingering #'(0.12 . 0) \moveStringNumber #'(0 . -2) \moveFingering #'(0.5 . 1.2) <b'-3\3> \moveFingering #'(0 . 0.1) <e,-1> |
++  s8 \moveFingering #'(0 . 0.1) <e-1> \moveFingering #'(0.2 . 0) <c'-3\3> e, \moveFingering #'(0.1 . 0.2) <b'-3> \moveFingering #'(0 . 0.1) <e,-1> |
++  s8 <e-2> <a-3> e \moveFingering #'(0.12 . 0) \moveFingering #'(0.5 . 1.2) <b'-3\3> \moveFingering #'(0 . 0.1) <e,-1> |
+   %\set fingeringOrientations = #'(left)
+   s8 \moveFingering #'(0 . 0.1) <e-1> <c'-3> e, c' e, |
+   s8 e c' e, \moveFingering #'(0.5 . 1.2) <d'-3> \moveFingering #'(0 . 0.1) <g,-1> |
+@@ -265,16 +265,16 @@
+   s8 <g-2> \moveFingering #'(0.12 . 0) <c-3> g \moveFingering #'(0.5 . 1.2) <d'-3> \moveFingering #'(0 . 0.1) <g,-1> |
+   s8 \moveFingering #'(0 . 0.1) <g-3> <e'-4> g, e' g, |
+   s8 g e' g, e' g, |
+-  s8 <c-3> \moveFingering #'(0.8 . 1.2) <a'-4> c, \moveFingering #'(0.8 . 1.2) <g'-2> \moveStringNumber #'(0 . -2) <c,-4\4> |
++  s8 <c-3> \moveFingering #'(0.8 . 1.2) <a'-4> c, \moveFingering #'(0.8 . 1.2) <g'-2> <c,-4\4> |
+   s8 <c-2> \moveFingering #'(0.8 . 1.2) <f-4> <c-3> s \moveFingering #'(0.8 . 1.2) <f-2> | % bar 10
+ 
+   s8 \moveFingering #'(0 . 0.1) <b,-1> \moveFingering #'(1 . 1.2) <e-3> \moveFingering #'(0 . 0.1) <b-1> e b |
+-  s8 \moveStringNumber #'(0 . -2) <d-4\3> \moveStringNumber #'(0 . -2) \moveFingering #'(0.1 . 0) <e-2\2> d e d |
++  s8 <d-4\3> \moveFingering #'(0.1 . 0) <e-2\2> d e d |
+ 
+   %end of page 1
+ 
+   s8 \moveFingering #'(-1.2 . 0) <cis-2> \moveFingering #'(0 . 0.2) <e-1> cis e cis |
+-  s8 \moveFingering #'(0 . 0.2) <a-1> \moveFingering #'(0.1 . 0.2) <e'-4> a, \moveFingering #'(0.8 . 1.2) <f'-4> \moveStringNumber #'(0 . -2) <a,-3\4> |
++  s8 \moveFingering #'(0 . 0.2) <a-1> \moveFingering #'(0.1 . 0.2) <e'-4> a, \moveFingering #'(0.8 . 1.2) <f'-4> <a,-3\4> |
+   s8 \moveFingering #'(0.1 . 0) <e'-3> \moveFingering #'(0.1 . 0) <d-4> <a-2> d a |
+   s8 a d a d a |
+   s8 \moveFingering #'(0 . 0.2) <a-1> \moveFingering #'(0 . 0.2) <b-3> a b a |

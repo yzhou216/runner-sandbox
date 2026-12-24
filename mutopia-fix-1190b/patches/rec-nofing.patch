@@ -1,0 +1,576 @@
+--- a/ftp/TarregaF/recuerdos/recuerdos-lys/recuerdos-a4.ly
++++ b/ftp/TarregaF/recuerdos/recuerdos-lys/recuerdos-a4.ly
+@@ -71,30 +71,30 @@
+   \override Voice.TupletBracket.bracket-visibility = ##f
+   \set fingeringOrientations = #'(down)
+ 
+-  \moveFingering #'(0 . 3) <e''-4\2> e e \moveStringNumber #'(0 . -3) <e,> e' e e c e e e e, e' e e b \moveFingering #'(0 . 2.2) <d-2> d d e, d' d d |
+-  a, \moveFingering #'(0 . 1.9) <c'-1> c c e, c' c c a c c c e, c' c c b \moveFingering #'(0 . 2.2) <d-2> d d e, d' d d |
+-  a, \moveFingering #'(0 . 3) <e''-4> e e e, e' e e c e e e e, e' e e c e e e e, e' e e |
+-  a,, e'' e e e, e' e e c e e e e, e' e e d \moveFingering #'(0 . 3.2) <f-2> f f g, f' f f |
+-  c, \moveFingering #'(0 . 3.9) <g''-1> g g g, g' g g e g g g g, g' g g d \moveFingering #'(0 . 3.2) <f-2\2> f f g, f' f f | % bar 5
+-  c, \moveFingering #'(0 . 3) <e'-4> e e g, e' e e c e e e g, e' e e d \moveFingering #'(0 . 3.2) <f-2> f f g, f' f f |
+-  c, \moveFingering #'(0 . 3.9) <g''-1> g g g, g' g g e g g g g, g' g g e g g g g, g' g g |
++  <e''-4\2> e e \moveStringNumber #'(0 . -3) <e,> e' e e c e e e e, e' e e b <d-2> d d e, d' d d |
++  a, <c'-1> c c e, c' c c a c c c e, c' c c b <d-2> d d e, d' d d |
++  a, <e''-4> e e e, e' e e c e e e e, e' e e c e e e e, e' e e |
++  a,, e'' e e e, e' e e c e e e e, e' e e d <f-2> f f g, f' f f |
++  c, <g''-1> g g g, g' g g e g g g g, g' g g d <f-2\2> f f g, f' f f | % bar 5
++  c, <e'-4> e e g, e' e e c e e e g, e' e e d <f-2> f f g, f' f f |
++  c, <g''-1> g g g, g' g g e g g g g, g' g g e g g g g, g' g g |
+   c,, g'' g g g, g' g g e g g g g, g' g g e g g g g, g' g g |
+-  f, \moveFingering #'(0 . 4.9) <c''-1> c c c, c' c c a c c c c, c' c c g \moveFingering #'(0 . 4.9) <b-1> b b c, b' b b |
+-  f, \moveFingering #'(0 . 4.4) <a'-3> a a c, a' a a f a a a c, a' a a d,, \moveFingering #'(0 . 4.9) <b''-3> b b f b b b | % bar 10
+-
+-  e,,, \moveFingering #'(0 . 4.3) <a''-2> a a b, a'  \tuplet 3/2 { \slurDown \slurDashed a ( \moveFingering #'(0 . 5.9) <b-4> a) } e32 \moveFingering #'(0 . 4.0) <gis-2> gis gis b, gis' gis gis e gis gis gis b, gis' gis gis |
++  f, <c''-1> c c c, c' c c a c c c c, c' c c g <b-1> b b c, b' b b |
++  f, <a'-3> a a c, a' a a f a a a c, a' a a d,, <b''-3> b b f b b b | % bar 10
++
++  e,,, <a''-2> a a b, a'  \tuplet 3/2 { \slurDown \slurDashed a ( <b-4> a) } e32 <gis-2> gis gis b, gis' gis gis e gis gis gis b, gis' gis gis |
+   e,, gis'' gis gis d gis gis gis e gis gis gis d gis gis gis e gis gis gis d gis gis gis |
+ 
+   %end of page 1
+ 
+   \override Beam.positions = #'(7.5 . 7.5) % tweak - collision with flat symbol
+-  a,, \moveFingering #'(0 . 4.4) <bes''-3> bes bes cis, bes' bes bes e, bes' bes bes cis, bes' bes bes \revert Beam.positions e, \moveFingering #'(0 . 4.3) <a-1> a a cis, a' a a |
+-  cis,, \moveFingering #'(0 . 4.1) <g''-2> g g a, g' g g e g g g a, g' g g f \moveFingering #'(0 . 4.0) <a-1> a a a, a' a a |
+-  d,, \moveFingering #'(0 . 3.9) <g'-1> g g e g \tuplet 3/2 { g ( \moveFingering #'(0 . 5.5) <a-4> g) } d32 \moveFingering #'(0 . 3.3) <f-1> f f a, f' f f d f f f a, f' f f | % bar 15
++  a,, <bes''-3> bes bes cis, bes' bes bes e, bes' bes bes cis, bes' bes bes \revert Beam.positions e, <a-1> a a cis, a' a a |
++  cis,, <g''-2> g g a, g' g g e g g g a, g' g g f <a-1> a a a, a' a a |
++  d,, <g'-1> g g e g \tuplet 3/2 { g ( <a-4> g) } d32 <f-1> f f a, f' f f d f f f a, f' f f | % bar 15
+   d, f' f f a, f' f f d f f f a, f' f f d f f f a, f' f f |
+-  d, \moveFingering #'(0 . 3) <e'-4> e e a, e' e e b e e e a, e' e e b \moveFingering #'(0 . 2.2) <d-2> d d a d d d |
+-  f,, \moveFingering #'(0 . 2.0) <c''-1> c c dis, c' c c a c c c dis, c' c c a \moveFingering #'(0 . 2.1) <d-4> d d dis, d' d d |
+-  e,, \moveFingering #'(0 . 1.9) <c''-1> c c e, c' \tuplet 3/2 { c ( \moveFingering #'(0 . 5.5) <d-4> c) } gis32 \moveStringNumber #'(0 . -2) \moveFingering #'(0 . 1.15) <b-0\2> b b e, b' b b gis b b b e, b' b b |
++  d, <e'-4> e e a, e' e e b e e e a, e' e e b <d-2> d d a d d d |
++  f,, <c''-1> c c dis, c' c c a c c c dis, c' c c a <d-4> d d dis, d' d d |
++  e,, <c''-1> c c e, c' \tuplet 3/2 { c ( <d-4> c) } gis32 \moveStringNumber #'(0 . -2) <b-0\2> b b e, b' b b gis b b b e, b' b b |
+   e,, b'' b b e, b' b b gis b b b e, b' b b gis b b b e, b' b b | % bar 20
+ 
+   \bar ":|."
+@@ -102,62 +102,62 @@
+ 
+   \repeat volta 2
+   {
+-    a, \moveFingering #'(0 . 3.2) <e''-0> e e e, e' e e cis e e e e, e' e e b \moveFingering #'(0 . 2.2) <d-2> d d e, d' d d |
+-    a, \moveFingering #'(0 . 1.9) <cis'-1> cis cis e, cis' cis cis a cis cis cis e, cis' cis cis b d d d e, \moveFingering #'(0 . 2.2) <d'-2> d d |
++    a, <e''-0> e e e, e' e e cis e e e e, e' e e b <d-2> d d e, d' d d |
++    a, <cis'-1> cis cis e, cis' cis cis a cis cis cis e, cis' cis cis b d d d e, <d'-2> d d |
+     a, e'' e e e, e' e e cis e e e e, e' e e cis e e e e, e' e e |
+     a,, e'' e e e, e' e e cis e e e e, e' e e cis e e e e, e' e e |
+-    a,, \moveFingering #'(0 . 3.2) <fis''-2> fis fis fis, fis' fis fis d fis fis fis fis, fis' fis fis d fis fis fis fis, fis' fis fis | % bar 25
+-    a,, \moveFingering #'(0 . 4.9) <d''-1> d d d, d' d d b d d d d, d' d d d, fis fis fis fis, fis' fis fis |
++    a,, <fis''-2> fis fis fis, fis' fis fis d fis fis fis fis, fis' fis fis d fis fis fis fis, fis' fis fis | % bar 25
++    a,, <d''-1> d d d, d' d d b d d d d, d' d d d, fis fis fis fis, fis' fis fis |
+ 
+     %end of page 2
+ 
+-    a,, fis'' fis fis d fis \tuplet 3/2 { fis ( \moveFingering #'(0 . 5.8) <gis-4> fis) } cis32 e e e e, e' e e cis e e e e, e' e e |
++    a,, fis'' fis fis d fis \tuplet 3/2 { fis ( <gis-4> fis) } cis32 e e e e, e' e e cis e e e e, e' e e |
+     a,, e'' e e e, e' e e cis e e e e, e' e e cis e e e e, e' e e |
+-    fis,, \moveFingering #'(0 . 4.1) <a''-4> a a fis, a' a a a, a' a a cis, a' a a a, a' a a fis, a' a a |
+-    gis,, \moveFingering #'(0 . 4.0) <gis''-1> gis gis gis, gis' gis gis bis, gis' gis gis dis gis gis gis bis, dis dis dis gis, dis' dis dis | % bar 30
+-
+-    cis, \moveFingering #'(0 . 3.1) <fis'-4\2> fis fis gis, fis' fis fis cis \moveFingering #'(0 . 3.2) <e-2> e e gis, e' e e cis e e e gis, e' e e |
++    fis,, <a''-4> a a fis, a' a a a, a' a a cis, a' a a a, a' a a fis, a' a a |
++    gis,, <gis''-1> gis gis gis, gis' gis gis bis, gis' gis gis dis gis gis gis bis, dis dis dis gis, dis' dis dis | % bar 30
++
++    cis, <fis'-4\2> fis fis gis, fis' fis fis cis <e-2> e e gis, e' e e cis e e e gis, e' e e |
+     cis, e' e e gis, e' e e cis e e e gis, e' e e cis e e e gis, e' e e |
+-    b, \moveFingering #'(0 . 2.7) <d'-4> d d f, d' d d f, d' d d d, d' d d e, d' d d f, d' d d |
+-    e,, \moveFingering #'(0 . 2.2) <cis''-2> cis cis e, cis' cis cis e, cis' cis cis e, cis' cis cis e,, \moveFingering #'(0 . 1.7) <b''-0> b b d, b' b b |
+-    a, b' b b e, b' \tuplet 3/2 { b ( \moveFingering #'(0 . 6.0) <cis-2> b) } e,32 \moveFingering #'(0 . 0.9) <a-1> a a e a a a fis a a a gis a a a | % bar 35
++    b, <d'-4> d d f, d' d d f, d' d d d, d' d d e, d' d d f, d' d d |
++    e,, <cis''-2> cis cis e, cis' cis cis e, cis' cis cis e, cis' cis cis e,, <b''-0> b b d, b' b b |
++    a, b' b b e, b' \tuplet 3/2 { b ( <cis-2> b) } e,32 <a-1> a a e a a a fis a a a gis a a a | % bar 35
+   }
+   \alternative
+   {
+     {
+-      a, a' a a e a a a cis, a' a a e \moveFingering #'(0 . 1.7) <b'-4\3> b b a \moveFingering #'(0 . 2.05) <cis-1> cis cis b \moveFingering #'(0 . 2.4) <d-2> d d |
+-    }
+-    {
+-      a, a' a a e a a a e a a a gis \moveFingering #'(0 . 1.2) <b-0> b b a \moveFingering #'(0 . 2.0) <c-1> c c b \moveFingering #'(0 . 2.7) <d-3> d d | \bar "||"
+-    }
+-  }
+-
+-  a,32 \moveFingering #'(0 . 1.2) <a'-2> a a e a a a e a a a e a a a e a a a e a a a |
++      a, a' a a e a a a cis, a' a a e <b'-4\3> b b a <cis-1> cis cis b <d-2> d d |
++    }
++    {
++      a, a' a a e a a a e a a a gis <b-0> b b a <c-1> c c b <d-3> d d | \bar "||"
++    }
++  }
++
++  a,32 <a'-2> a a e a a a e a a a e a a a e a a a e a a a |
+   a, a' a a f a a a f a a a f a a a f a a a f a a a |
+-  a, \moveFingering #'(0 . 1.8) <b'-0> b b f b b b a \moveFingering #'(0 . 2.0) <c-1> c c f, c' c c a \moveFingering #'(0 . 2.2) <d-4> d d f, d' d d | % bar 40
++  a, <b'-0> b b f b b b a <c-1> c c f, c' c c a <d-4> d d f, d' d d | % bar 40
+ 
+   %end of page 3
+ 
+   a, e'' e e e, e' e e cis e e e e, e' e e cis e e e e, e' e e |
+   a,, e'' e e e, e' e e cis e e e e, e' e e cis e e e e, e' e e |
+   e,, e'' e e gis, e' e e gis, e' e e gis, e' e e gis, e' e e gis, e' e e |
+-  e,, \moveFingering #'(0 . 2.2) <d''-2> d d fis, d' d d e, \moveFingering #'(0 . 2.0) <cis'-1> cis cis e, cis' cis cis e,, \moveFingering #'(0 . 1.7) <b''-0> b b d, b' b b |
+-  a, \moveFingering #'(0 . 1.0) <a'-1> a a e a a a e a a a eis a a a fis a a a eis a a a | % bar 45
++  e,, <d''-2> d d fis, d' d d e, <cis'-1> cis cis e, cis' cis cis e,, <b''-0> b b d, b' b b |
++  a, <a'-1> a a e a a a e a a a eis a a a fis a a a eis a a a | % bar 45
+ 
+   a, a' a a e a a a e a a a e a a a e a a a e a a a |
+   a, a' a a f a a a f a a a f a a a f a a a f a a a |
+   a, b' b b f b b b a c c c f, c' c c a d d d f, d' d d |
+   a, e'' e e e, e' e e cis e e e e, e' e e cis e e e e, e' e e |
+   a,, e'' e e e, e' e e cis e e e e, e' e e cis e e e e, e' e e |
+-  e,, \moveFingering #'(0 . 3.9) <gis''-3> gis gis e, gis' gis gis e gis gis gis e, gis' gis gis e gis gis gis e, gis' gis gis | % bar 50
+-
+-  e,, \moveFingering #'(0 . 2.9) <fis''-3> fis fis e, fis' fis fis cis \moveFingering #'(0 . 3.2) <e-0> e e e, e' e e b \moveFingering #'(0 . 2.7) <d-2> d d e, d' d d |
+-  a, \moveFingering #'(0 . 1.9) <cis'-1> cis cis e, cis' cis cis a cis cis cis e, cis' cis cis fis, cis' cis cis a cis cis cis |
++  e,, <gis''-3> gis gis e, gis' gis gis e gis gis gis e, gis' gis gis e gis gis gis e, gis' gis gis | % bar 50
++
++  e,, <fis''-3> fis fis e, fis' fis fis cis <e-0> e e e, e' e e b <d-2> d d e, d' d d |
++  a, <cis'-1> cis cis e, cis' cis cis a cis cis cis e, cis' cis cis fis, cis' cis cis a cis cis cis |
+   a, cis' cis cis e, cis' cis cis a cis cis cis e,, cis'' cis cis bis, cis' cis cis cis, cis' cis cis |
+   a, cis' cis cis e, cis' cis cis a cis cis cis e,, cis'' cis cis bis, cis' cis cis cis, cis' cis cis |
+ 
+   \set fingeringOrientations = #'(left)
+-  a,8 \moveFingering #'(0 . -0.35) <e'-3> <a-2> \moveFingering #'(0 . -0.3) <cis-1> \moveFingering #'(0 . -0.3) <e-1\2> <a-1\1> | % bar 55
++  a,8 <e'-3> <a-2> <cis-1> <e-1\2> <a-1\1> | % bar 55
+ 
+   \set stringNumberOrientations = #'(up)
+ 
+@@ -178,10 +178,10 @@
+   a | a | \break %4
+   <c-1> | c | \break
+   c | c | \break %6
+-  \moveFingering #'(-2 . 1.9) <f-1> | f2 <d-0>4 | \break
++  <f-1> | f2 <d-0>4 | \break
+   e,2. | e | \pageBreak
+ 
+-  a | \moveFingering #'(-3 . 1.6) <cis-3> | \break %12
++  a | <cis-3> | \break %12
+   <d-0> | d | \break %14
+   d | <f,-1> | \break
+   e | e | \break %18
+@@ -256,30 +256,30 @@
+   \set stringNumberOrientations = #'(down)
+   \set fingeringOrientations = #'(left)
+ 
+-  s8 \moveFingering #'(0 . 0.1) <e-1> \moveStringNumber #'(0 . -2) \moveFingering #'(0.2 . 0) <c'-3\3> e, \moveFingering #'(0.1 . 0.2) <b'-3> \moveFingering #'(0 . 0.1) <e,-1> |
+-  s8 <e-2> <a-3> e \moveFingering #'(0.12 . 0) \moveStringNumber #'(0 . -2) \moveFingering #'(0.5 . 1.2) <b'-3\3> \moveFingering #'(0 . 0.1) <e,-1> |
++  s8 <e-1> \moveStringNumber #'(0 . -2) <c'-3\3> e, <b'-3> <e,-1> |
++  s8 <e-2> <a-3> e \moveStringNumber #'(0 . -2) <b'-3\3> <e,-1> |
+   %\set fingeringOrientations = #'(left)
+-  s8 \moveFingering #'(0 . 0.1) <e-1> <c'-3> e, c' e, |
+-  s8 e c' e, \moveFingering #'(0.5 . 1.2) <d'-3> \moveFingering #'(0 . 0.1) <g,-1> |
+-  s8 \moveFingering #'(0 . 0.2) <g-3> \moveFingering #'(0.1 . 0) <e'-4> g, \moveFingering #'(0 . 0.2) <d'-3> \moveFingering #'(0 . 0.1) <g,-1> |
+-  s8 <g-2> \moveFingering #'(0.12 . 0) <c-3> g \moveFingering #'(0.5 . 1.2) <d'-3> \moveFingering #'(0 . 0.1) <g,-1> |
+-  s8 \moveFingering #'(0 . 0.1) <g-3> <e'-4> g, e' g, |
++  s8 <e-1> <c'-3> e, c' e, |
++  s8 e c' e, <d'-3> <g,-1> |
++  s8 <g-3> <e'-4> g, <d'-3> <g,-1> |
++  s8 <g-2> <c-3> g <d'-3> <g,-1> |
++  s8 <g-3> <e'-4> g, e' g, |
+   s8 g e' g, e' g, |
+-  s8 <c-3> \moveFingering #'(0.8 . 1.2) <a'-4> c, \moveFingering #'(0.8 . 1.2) <g'-2> \moveStringNumber #'(0 . -2) <c,-4\4> |
+-  s8 <c-2> \moveFingering #'(0.8 . 1.2) <f-4> <c-3> s \moveFingering #'(0.8 . 1.2) <f-2> | % bar 10
+-
+-  s8 \moveFingering #'(0 . 0.1) <b,-1> \moveFingering #'(1 . 1.2) <e-3> \moveFingering #'(0 . 0.1) <b-1> e b |
+-  s8 \moveStringNumber #'(0 . -2) <d-4\3> \moveStringNumber #'(0 . -2) \moveFingering #'(0.1 . 0) <e-2\2> d e d |
++  s8 <c-3> <a'-4> c, <g'-2> \moveStringNumber #'(0 . -2) <c,-4\4> |
++  s8 <c-2> <f-4> <c-3> s <f-2> | % bar 10
++
++  s8 <b,-1> <e-3> <b-1> e b |
++  s8 \moveStringNumber #'(0 . -2) <d-4\3> \moveStringNumber #'(0 . -2) <e-2\2> d e d |
+ 
+   %end of page 1
+ 
+-  s8 \moveFingering #'(-1.2 . 0) <cis-2> \moveFingering #'(0 . 0.2) <e-1> cis e cis |
+-  s8 \moveFingering #'(0 . 0.2) <a-1> \moveFingering #'(0.1 . 0.2) <e'-4> a, \moveFingering #'(0.8 . 1.2) <f'-4> \moveStringNumber #'(0 . -2) <a,-3\4> |
+-  s8 \moveFingering #'(0.1 . 0) <e'-3> \moveFingering #'(0.1 . 0) <d-4> <a-2> d a |
++  s8 <cis-2> <e-1> cis e cis |
++  s8 <a-1> <e'-4> a, <f'-4> \moveStringNumber #'(0 . -2) <a,-3\4> |
++  s8 <e'-3> <d-4> <a-2> d a |
+   s8 a d a d a |
+-  s8 \moveFingering #'(0 . 0.2) <a-1> \moveFingering #'(0 . 0.2) <b-3> a b a |
+-  s8 \moveFingering #'(-1.2 . -0.2) <dis,-1> \moveFingering #'(0.1 . 00) <a'-2> dis, a' dis, |
+-  s8 \moveFingering #'(0 . 0.1) <e-2> \moveFingering #'(1.3 . 1.6) <gis-1> \moveFingering #'(0 . 0.1) <e-2> gis e |
++  s8 <a-1> <b-3> a b a |
++  s8 <dis,-1> <a'-2> dis, a' dis, |
++  s8 <e-2> <gis-1> <e-2> gis e |
+   s8 e gis e gis e | % bar 20
+ 
+   \bar ":|."
+@@ -287,56 +287,56 @@
+ 
+   \repeat volta 2
+   {
+-    s8 \moveFingering #'(0 . 0.2) <e-1> \moveFingering #'(0.1 . 0) <cis'-2> e, \moveFingering #'(0 . 0.2) <b'-3> e, |
+-    s8 \moveFingering #'(0 . 0.2) <e-1> \moveFingering #'(0.1 . 0.2) <a-1> e \moveFingering #'(0.8 . 1.3) <b'-3> e, |
++    s8 <e-1> <cis'-2> e, <b'-3> e, |
++    s8 <e-1> <a-1> e <b'-3> e, |
+     s8 e cis' e, cis' e, |
+     s8 e cis' e, cis' e, |
+-    s8 <fis-3> \moveFingering #'(0.1 . 0) <d'-2> fis, d' fis, |
+-    s8 <d'-2> \moveFingering #'(0.8 . 1.2) <b'-3> d, d fis, |
++    s8 <fis-3> <d'-2> fis, d' fis, |
++    s8 <d'-2> <b'-3> d, d fis, |
+ 
+     % end of page 2
+ 
+     s8 d' cis e, cis' e, |
+     s8 e cis' e, cis' e, |
+-    s8 <fis-3> \moveFingering #'(0 . 0.2) <a-1> \moveFingering #'(0 . 0.2) <cis-1> a fis |
+-    s8 \moveFingering #'(0 . 0.2) <gis-3> \moveFingering #'(-1.2 . -0.2) <bis-2> \moveFingering #'(-1.2 . -0.2) <dis-1> bis gis | % bar 30
+-
+-    s8 \moveFingering #'(0 . 0.2) <gis-3> <cis-2> gis cis gis |
++    s8 <fis-3> <a-1> <cis-1> a fis |
++    s8 <gis-3> <bis-2> <dis-1> bis gis | % bar 30
++
++    s8 <gis-3> <cis-2> gis cis gis |
+     s8 gis cis gis cis gis |
+-    s8 \moveFingering #'(-1.1 . 0) <f-3> f <d-0> <e-2> <f-3> |
+-    s8 \moveFingering #'(0 . 0.2) <e-1> e e e, d' |
+-    s8 e e e \moveFingering #'(0.1 . 0) <fis-3> \moveFingering #'(0.8 . 1.35) <gis-4> |
++    s8 <f-3> f <d-0> <e-2> <f-3> |
++    s8 <e-1> e e e, d' |
++    s8 e e e <fis-3> <gis-4> |
+   }
+   \alternative
+   {
+     {
+-      s8 \moveFingering #'(0 . 0.2) <e-1> <cis-3> e \moveFingering #'(0.75 . 1.4) <a-1> \moveFingering #'(0.5 . 1) \moveFingering #'(0.22 . 0.2) <b-3> |
+-    }
+-    {
+-      s8 e, e \moveFingering #'(0.8 . 1.25) <gis-2> \moveFingering #'(0.8 . 1.5) <a-2> \moveFingering #'(0.8 . 1.3) <b-4> | \bar "||"
+-    }
+-  }
+-
+-  s8 \moveFingering #'(0 . 0.2) <e,-1> e e e e |
+-  s8 \moveFingering #'(-1.2 . -0.2) <f-3> f f f f |
+-  s8 \moveFingering #'(-1.2 . 0) <f-3> \moveFingering #'(0.8 . 1.4) <a-2> f a f | % bar 40
++      s8 <e-1> <cis-3> e <a-1> <b-3> |
++    }
++    {
++      s8 e, e <gis-2> <a-2> <b-4> | \bar "||"
++    }
++  }
++
++  s8 <e,-1> e e e e |
++  s8 <f-3> f f f f |
++  s8 <f-3> <a-2> f a f | % bar 40
+ 
+   % end of page 3
+ 
+   s8 e cis' e, cis' e, |
+   s8 e cis' e, cis' e, |
+-  s8 \moveFingering #'(0 . 0.1) <gis-1> gis gis gis gis |
+-  s8 <fis-3> \moveFingering #'(0 . 0.1) <e-1> e s d |
+-  s8 e e \moveFingering #'(-1.2 . 0) <eis-2> \moveFingering #'(0.1 . 0)<fis-3> eis |
++  s8 <gis-1> gis gis gis gis |
++  s8 <fis-3> <e-1> e s d |
++  s8 e e <eis-2> \moveFingering #'(0.1 . 0)<fis-3> eis |
+   s8 e e e e e |
+   s8 f f f f f  |
+   s8 f a f a f |
+   s8 e cis' e, cis' e, |
+   s8 e cis' e, cis' e, |
+-  s8 \moveFingering #'(0 . 0.1) <e-1> \moveFingering #'(0.1 . 0) <e'-4> e, e' e, | % bar 50
+-
+-  s8 \moveFingering #'(0 . 0.1) <e-1> <cis'-2> e, \moveFingering #'(0.1 . 0.2) <b'-3> e, |
+-  s8 e a e \moveFingering #'(0 . 0) <fis-3> a |
++  s8 <e-1> <e'-4> e, e' e, | % bar 50
++
++  s8 <e-1> <cis'-2> e, <b'-3> e, |
++  s8 e a e <fis-3> a |
+   s8 e a e, \moveFingering #'(-1.2 . 0)<bis'-3> <cis-4> |
+   s8 e a e, bis' cis |
+ }
+--- a/ftp/TarregaF/recuerdos/recuerdos-lys/recuerdos-let.ly
++++ b/ftp/TarregaF/recuerdos/recuerdos-lys/recuerdos-let.ly
+@@ -71,30 +71,30 @@
+   \override Voice.TupletBracket.bracket-visibility = ##f
+   \set fingeringOrientations = #'(down)
+ 
+-  \moveFingering #'(0 . 3) <e''-4\2> e e \moveStringNumber #'(0 . -3) <e,> e' e e c e e e e, e' e e b \moveFingering #'(0 . 2.2) <d-2> d d e, d' d d |
+-  a, \moveFingering #'(0 . 1.9) <c'-1> c c e, c' c c a c c c e, c' c c b \moveFingering #'(0 . 2.2) <d-2> d d e, d' d d |
+-  a, \moveFingering #'(0 . 3) <e''-4> e e e, e' e e c e e e e, e' e e c e e e e, e' e e |
+-  a,, e'' e e e, e' e e c e e e e, e' e e d \moveFingering #'(0 . 3.2) <f-2> f f g, f' f f |
+-  c, \moveFingering #'(0 . 3.9) <g''-1> g g g, g' g g e g g g g, g' g g d \moveFingering #'(0 . 3.2) <f-2\2> f f g, f' f f | % bar 5
+-  c, \moveFingering #'(0 . 3) <e'-4> e e g, e' e e c e e e g, e' e e d \moveFingering #'(0 . 3.2) <f-2> f f g, f' f f |
+-  c, \moveFingering #'(0 . 3.9) <g''-1> g g g, g' g g e g g g g, g' g g e g g g g, g' g g |
++  <e''-4\2> e e \moveStringNumber #'(0 . -3) <e,> e' e e c e e e e, e' e e b <d-2> d d e, d' d d |
++  a, <c'-1> c c e, c' c c a c c c e, c' c c b <d-2> d d e, d' d d |
++  a, <e''-4> e e e, e' e e c e e e e, e' e e c e e e e, e' e e |
++  a,, e'' e e e, e' e e c e e e e, e' e e d <f-2> f f g, f' f f |
++  c, <g''-1> g g g, g' g g e g g g g, g' g g d <f-2\2> f f g, f' f f | % bar 5
++  c, <e'-4> e e g, e' e e c e e e g, e' e e d <f-2> f f g, f' f f |
++  c, <g''-1> g g g, g' g g e g g g g, g' g g e g g g g, g' g g |
+   c,, g'' g g g, g' g g e g g g g, g' g g e g g g g, g' g g |
+-  f, \moveFingering #'(0 . 4.9) <c''-1> c c c, c' c c a c c c c, c' c c g \moveFingering #'(0 . 4.9) <b-1> b b c, b' b b |
+-  f, \moveFingering #'(0 . 4.4) <a'-3> a a c, a' a a f a a a c, a' a a d,, \moveFingering #'(0 . 4.9) <b''-3> b b f b b b | % bar 10
+-
+-  e,,, \moveFingering #'(0 . 4.3) <a''-2> a a b, a'  \tuplet 3/2 { \slurDown \slurDashed a ( \moveFingering #'(0 . 5.9) <b-4> a) } e32 \moveFingering #'(0 . 4.0) <gis-2> gis gis b, gis' gis gis e gis gis gis b, gis' gis gis |
++  f, <c''-1> c c c, c' c c a c c c c, c' c c g <b-1> b b c, b' b b |
++  f, <a'-3> a a c, a' a a f a a a c, a' a a d,, <b''-3> b b f b b b | % bar 10
++
++  e,,, <a''-2> a a b, a'  \tuplet 3/2 { \slurDown \slurDashed a ( <b-4> a) } e32 <gis-2> gis gis b, gis' gis gis e gis gis gis b, gis' gis gis |
+   e,, gis'' gis gis d gis gis gis e gis gis gis d gis gis gis e gis gis gis d gis gis gis |
+ 
+   %end of page 1
+ 
+   \override Beam.positions = #'(7.5 . 7.5) % tweak - collision with flat symbol
+-  a,, \moveFingering #'(0 . 4.4) <bes''-3> bes bes cis, bes' bes bes e, bes' bes bes cis, bes' bes bes \revert Beam.positions e, \moveFingering #'(0 . 4.3) <a-1> a a cis, a' a a |
+-  cis,, \moveFingering #'(0 . 4.1) <g''-2> g g a, g' g g e g g g a, g' g g f \moveFingering #'(0 . 4.0) <a-1> a a a, a' a a |
+-  d,, \moveFingering #'(0 . 3.9) <g'-1> g g e g \tuplet 3/2 { g ( \moveFingering #'(0 . 5.5) <a-4> g) } d32 \moveFingering #'(0 . 3.3) <f-1> f f a, f' f f d f f f a, f' f f | % bar 15
++  a,, <bes''-3> bes bes cis, bes' bes bes e, bes' bes bes cis, bes' bes bes \revert Beam.positions e, <a-1> a a cis, a' a a |
++  cis,, <g''-2> g g a, g' g g e g g g a, g' g g f <a-1> a a a, a' a a |
++  d,, <g'-1> g g e g \tuplet 3/2 { g ( <a-4> g) } d32 <f-1> f f a, f' f f d f f f a, f' f f | % bar 15
+   d, f' f f a, f' f f d f f f a, f' f f d f f f a, f' f f |
+-  d, \moveFingering #'(0 . 3) <e'-4> e e a, e' e e b e e e a, e' e e b \moveFingering #'(0 . 2.2) <d-2> d d a d d d |
+-  f,, \moveFingering #'(0 . 2.0) <c''-1> c c dis, c' c c a c c c dis, c' c c a \moveFingering #'(0 . 2.1) <d-4> d d dis, d' d d |
+-  e,, \moveFingering #'(0 . 1.9) <c''-1> c c e, c' \tuplet 3/2 { c ( \moveFingering #'(0 . 5.5) <d-4> c) } gis32 \moveStringNumber #'(0 . -2) \moveFingering #'(0 . 1.15) <b-0\2> b b e, b' b b gis b b b e, b' b b |
++  d, <e'-4> e e a, e' e e b e e e a, e' e e b <d-2> d d a d d d |
++  f,, <c''-1> c c dis, c' c c a c c c dis, c' c c a <d-4> d d dis, d' d d |
++  e,, <c''-1> c c e, c' \tuplet 3/2 { c ( <d-4> c) } gis32 \moveStringNumber #'(0 . -2) <b-0\2> b b e, b' b b gis b b b e, b' b b |
+   e,, b'' b b e, b' b b gis b b b e, b' b b gis b b b e, b' b b | % bar 20
+ 
+   \bar ":|."
+@@ -102,62 +102,62 @@
+ 
+   \repeat volta 2
+   {
+-    a, \moveFingering #'(0 . 3.2) <e''-0> e e e, e' e e cis e e e e, e' e e b \moveFingering #'(0 . 2.2) <d-2> d d e, d' d d |
+-    a, \moveFingering #'(0 . 1.9) <cis'-1> cis cis e, cis' cis cis a cis cis cis e, cis' cis cis b d d d e, \moveFingering #'(0 . 2.2) <d'-2> d d |
++    a, <e''-0> e e e, e' e e cis e e e e, e' e e b <d-2> d d e, d' d d |
++    a, <cis'-1> cis cis e, cis' cis cis a cis cis cis e, cis' cis cis b d d d e, <d'-2> d d |
+     a, e'' e e e, e' e e cis e e e e, e' e e cis e e e e, e' e e |
+     a,, e'' e e e, e' e e cis e e e e, e' e e cis e e e e, e' e e |
+-    a,, \moveFingering #'(0 . 3.2) <fis''-2> fis fis fis, fis' fis fis d fis fis fis fis, fis' fis fis d fis fis fis fis, fis' fis fis | % bar 25
+-    a,, \moveFingering #'(0 . 4.9) <d''-1> d d d, d' d d b d d d d, d' d d d, fis fis fis fis, fis' fis fis |
++    a,, <fis''-2> fis fis fis, fis' fis fis d fis fis fis fis, fis' fis fis d fis fis fis fis, fis' fis fis | % bar 25
++    a,, <d''-1> d d d, d' d d b d d d d, d' d d d, fis fis fis fis, fis' fis fis |
+ 
+     %end of page 2
+ 
+-    a,, fis'' fis fis d fis \tuplet 3/2 { fis ( \moveFingering #'(0 . 5.8) <gis-4> fis) } cis32 e e e e, e' e e cis e e e e, e' e e |
++    a,, fis'' fis fis d fis \tuplet 3/2 { fis ( <gis-4> fis) } cis32 e e e e, e' e e cis e e e e, e' e e |
+     a,, e'' e e e, e' e e cis e e e e, e' e e cis e e e e, e' e e |
+-    fis,, \moveFingering #'(0 . 4.1) <a''-4> a a fis, a' a a a, a' a a cis, a' a a a, a' a a fis, a' a a |
+-    gis,, \moveFingering #'(0 . 4.0) <gis''-1> gis gis gis, gis' gis gis bis, gis' gis gis dis gis gis gis bis, dis dis dis gis, dis' dis dis | % bar 30
+-
+-    cis, \moveFingering #'(0 . 3.1) <fis'-4\2> fis fis gis, fis' fis fis cis \moveFingering #'(0 . 3.2) <e-2> e e gis, e' e e cis e e e gis, e' e e |
++    fis,, <a''-4> a a fis, a' a a a, a' a a cis, a' a a a, a' a a fis, a' a a |
++    gis,, <gis''-1> gis gis gis, gis' gis gis bis, gis' gis gis dis gis gis gis bis, dis dis dis gis, dis' dis dis | % bar 30
++
++    cis, <fis'-4\2> fis fis gis, fis' fis fis cis <e-2> e e gis, e' e e cis e e e gis, e' e e |
+     cis, e' e e gis, e' e e cis e e e gis, e' e e cis e e e gis, e' e e |
+-    b, \moveFingering #'(0 . 2.7) <d'-4> d d f, d' d d f, d' d d d, d' d d e, d' d d f, d' d d |
+-    e,, \moveFingering #'(0 . 2.2) <cis''-2> cis cis e, cis' cis cis e, cis' cis cis e, cis' cis cis e,, \moveFingering #'(0 . 1.7) <b''-0> b b d, b' b b |
+-    a, b' b b e, b' \tuplet 3/2 { b ( \moveFingering #'(0 . 6.0) <cis-2> b) } e,32 \moveFingering #'(0 . 0.9) <a-1> a a e a a a fis a a a gis a a a | % bar 35
++    b, <d'-4> d d f, d' d d f, d' d d d, d' d d e, d' d d f, d' d d |
++    e,, <cis''-2> cis cis e, cis' cis cis e, cis' cis cis e, cis' cis cis e,, <b''-0> b b d, b' b b |
++    a, b' b b e, b' \tuplet 3/2 { b ( <cis-2> b) } e,32 <a-1> a a e a a a fis a a a gis a a a | % bar 35
+   }
+   \alternative
+   {
+     {
+-      a, a' a a e a a a cis, a' a a e \moveFingering #'(0 . 1.7) <b'-4\3> b b a \moveFingering #'(0 . 2.05) <cis-1> cis cis b \moveFingering #'(0 . 2.4) <d-2> d d |
+-    }
+-    {
+-      a, a' a a e a a a e a a a gis \moveFingering #'(0 . 1.2) <b-0> b b a \moveFingering #'(0 . 2.0) <c-1> c c b \moveFingering #'(0 . 2.7) <d-3> d d | \bar "||"
+-    }
+-  }
+-
+-  a,32 \moveFingering #'(0 . 1.2) <a'-2> a a e a a a e a a a e a a a e a a a e a a a |
++      a, a' a a e a a a cis, a' a a e <b'-4\3> b b a <cis-1> cis cis b <d-2> d d |
++    }
++    {
++      a, a' a a e a a a e a a a gis <b-0> b b a <c-1> c c b <d-3> d d | \bar "||"
++    }
++  }
++
++  a,32 <a'-2> a a e a a a e a a a e a a a e a a a e a a a |
+   a, a' a a f a a a f a a a f a a a f a a a f a a a |
+-  a, \moveFingering #'(0 . 1.8) <b'-0> b b f b b b a \moveFingering #'(0 . 2.0) <c-1> c c f, c' c c a \moveFingering #'(0 . 2.2) <d-4> d d f, d' d d | % bar 40
++  a, <b'-0> b b f b b b a <c-1> c c f, c' c c a <d-4> d d f, d' d d | % bar 40
+ 
+   %end of page 3
+ 
+   a, e'' e e e, e' e e cis e e e e, e' e e cis e e e e, e' e e |
+   a,, e'' e e e, e' e e cis e e e e, e' e e cis e e e e, e' e e |
+   e,, e'' e e gis, e' e e gis, e' e e gis, e' e e gis, e' e e gis, e' e e |
+-  e,, \moveFingering #'(0 . 2.2) <d''-2> d d fis, d' d d e, \moveFingering #'(0 . 2.0) <cis'-1> cis cis e, cis' cis cis e,, \moveFingering #'(0 . 1.7) <b''-0> b b d, b' b b |
+-  a, \moveFingering #'(0 . 1.0) <a'-1> a a e a a a e a a a eis a a a fis a a a eis a a a | % bar 45
++  e,, <d''-2> d d fis, d' d d e, <cis'-1> cis cis e, cis' cis cis e,, <b''-0> b b d, b' b b |
++  a, <a'-1> a a e a a a e a a a eis a a a fis a a a eis a a a | % bar 45
+ 
+   a, a' a a e a a a e a a a e a a a e a a a e a a a |
+   a, a' a a f a a a f a a a f a a a f a a a f a a a |
+   a, b' b b f b b b a c c c f, c' c c a d d d f, d' d d |
+   a, e'' e e e, e' e e cis e e e e, e' e e cis e e e e, e' e e |
+   a,, e'' e e e, e' e e cis e e e e, e' e e cis e e e e, e' e e |
+-  e,, \moveFingering #'(0 . 3.9) <gis''-3> gis gis e, gis' gis gis e gis gis gis e, gis' gis gis e gis gis gis e, gis' gis gis | % bar 50
+-
+-  e,, \moveFingering #'(0 . 2.9) <fis''-3> fis fis e, fis' fis fis cis \moveFingering #'(0 . 3.2) <e-0> e e e, e' e e b \moveFingering #'(0 . 2.7) <d-2> d d e, d' d d |
+-  a, \moveFingering #'(0 . 1.9) <cis'-1> cis cis e, cis' cis cis a cis cis cis e, cis' cis cis fis, cis' cis cis a cis cis cis |
++  e,, <gis''-3> gis gis e, gis' gis gis e gis gis gis e, gis' gis gis e gis gis gis e, gis' gis gis | % bar 50
++
++  e,, <fis''-3> fis fis e, fis' fis fis cis <e-0> e e e, e' e e b <d-2> d d e, d' d d |
++  a, <cis'-1> cis cis e, cis' cis cis a cis cis cis e, cis' cis cis fis, cis' cis cis a cis cis cis |
+   a, cis' cis cis e, cis' cis cis a cis cis cis e,, cis'' cis cis bis, cis' cis cis cis, cis' cis cis |
+   a, cis' cis cis e, cis' cis cis a cis cis cis e,, cis'' cis cis bis, cis' cis cis cis, cis' cis cis |
+ 
+   \set fingeringOrientations = #'(left)
+-  a,8 \moveFingering #'(0 . -0.35) <e'-3> <a-2> \moveFingering #'(0 . -0.3) <cis-1> \moveFingering #'(0 . -0.3) <e-1\2> <a-1\1> | % bar 55
++  a,8 <e'-3> <a-2> <cis-1> <e-1\2> <a-1\1> | % bar 55
+ 
+   \set stringNumberOrientations = #'(up)
+ 
+@@ -178,10 +178,10 @@
+   a | a | \break %4
+   <c-1> | c | \break
+   c | c | \break %6
+-  \moveFingering #'(-2 . 1.9) <f-1> | f2 <d-0>4 | \break
++  <f-1> | f2 <d-0>4 | \break
+   e,2. | e | \pageBreak
+ 
+-  a | \moveFingering #'(-3 . 1.6) <cis-3> | \break %12
++  a | <cis-3> | \break %12
+   <d-0> | d | \break %14
+   d | <f,-1> | \break
+   e | e | \break %18
+@@ -256,30 +256,30 @@
+   \set stringNumberOrientations = #'(down)
+   \set fingeringOrientations = #'(left)
+ 
+-  s8 \moveFingering #'(0 . 0.1) <e-1> \moveStringNumber #'(0 . -2) \moveFingering #'(0.2 . 0) <c'-3\3> e, \moveFingering #'(0.1 . 0.2) <b'-3> \moveFingering #'(0 . 0.1) <e,-1> |
+-  s8 <e-2> <a-3> e \moveFingering #'(0.12 . 0) \moveStringNumber #'(0 . -2) \moveFingering #'(0.5 . 1.2) <b'-3\3> \moveFingering #'(0 . 0.1) <e,-1> |
++  s8 <e-1> \moveStringNumber #'(0 . -2) <c'-3\3> e, <b'-3> <e,-1> |
++  s8 <e-2> <a-3> e \moveStringNumber #'(0 . -2) <b'-3\3> <e,-1> |
+   %\set fingeringOrientations = #'(left)
+-  s8 \moveFingering #'(0 . 0.1) <e-1> <c'-3> e, c' e, |
+-  s8 e c' e, \moveFingering #'(0.5 . 1.2) <d'-3> \moveFingering #'(0 . 0.1) <g,-1> |
+-  s8 \moveFingering #'(0 . 0.2) <g-3> \moveFingering #'(0.1 . 0) <e'-4> g, \moveFingering #'(0 . 0.2) <d'-3> \moveFingering #'(0 . 0.1) <g,-1> |
+-  s8 <g-2> \moveFingering #'(0.12 . 0) <c-3> g \moveFingering #'(0.5 . 1.2) <d'-3> \moveFingering #'(0 . 0.1) <g,-1> |
+-  s8 \moveFingering #'(0 . 0.1) <g-3> <e'-4> g, e' g, |
++  s8 <e-1> <c'-3> e, c' e, |
++  s8 e c' e, <d'-3> <g,-1> |
++  s8 <g-3> <e'-4> g, <d'-3> <g,-1> |
++  s8 <g-2> <c-3> g <d'-3> <g,-1> |
++  s8 <g-3> <e'-4> g, e' g, |
+   s8 g e' g, e' g, |
+-  s8 <c-3> \moveFingering #'(0.8 . 1.2) <a'-4> c, \moveFingering #'(0.8 . 1.2) <g'-2> \moveStringNumber #'(0 . -2) <c,-4\4> |
+-  s8 <c-2> \moveFingering #'(0.8 . 1.2) <f-4> <c-3> s \moveFingering #'(0.8 . 1.2) <f-2> | % bar 10
+-
+-  s8 \moveFingering #'(0 . 0.1) <b,-1> \moveFingering #'(1 . 1.2) <e-3> \moveFingering #'(0 . 0.1) <b-1> e b |
+-  s8 \moveStringNumber #'(0 . -2) <d-4\3> \moveStringNumber #'(0 . -2) \moveFingering #'(0.1 . 0) <e-2\2> d e d |
++  s8 <c-3> <a'-4> c, <g'-2> \moveStringNumber #'(0 . -2) <c,-4\4> |
++  s8 <c-2> <f-4> <c-3> s <f-2> | % bar 10
++
++  s8 <b,-1> <e-3> <b-1> e b |
++  s8 \moveStringNumber #'(0 . -2) <d-4\3> \moveStringNumber #'(0 . -2) <e-2\2> d e d |
+ 
+   %end of page 1
+ 
+-  s8 \moveFingering #'(-1.2 . 0) <cis-2> \moveFingering #'(0 . 0.2) <e-1> cis e cis |
+-  s8 \moveFingering #'(0 . 0.2) <a-1> \moveFingering #'(0.1 . 0.2) <e'-4> a, \moveFingering #'(0.8 . 1.2) <f'-4> \moveStringNumber #'(0 . -2) <a,-3\4> |
+-  s8 \moveFingering #'(0.1 . 0) <e'-3> \moveFingering #'(0.1 . 0) <d-4> <a-2> d a |
++  s8 <cis-2> <e-1> cis e cis |
++  s8 <a-1> <e'-4> a, <f'-4> \moveStringNumber #'(0 . -2) <a,-3\4> |
++  s8 <e'-3> <d-4> <a-2> d a |
+   s8 a d a d a |
+-  s8 \moveFingering #'(0 . 0.2) <a-1> \moveFingering #'(0 . 0.2) <b-3> a b a |
+-  s8 \moveFingering #'(-1.2 . -0.2) <dis,-1> \moveFingering #'(0.1 . 00) <a'-2> dis, a' dis, |
+-  s8 \moveFingering #'(0 . 0.1) <e-2> \moveFingering #'(1.3 . 1.6) <gis-1> \moveFingering #'(0 . 0.1) <e-2> gis e |
++  s8 <a-1> <b-3> a b a |
++  s8 <dis,-1> <a'-2> dis, a' dis, |
++  s8 <e-2> <gis-1> <e-2> gis e |
+   s8 e gis e gis e | % bar 20
+ 
+   \bar ":|."
+@@ -287,56 +287,56 @@
+ 
+   \repeat volta 2
+   {
+-    s8 \moveFingering #'(0 . 0.2) <e-1> \moveFingering #'(0.1 . 0) <cis'-2> e, \moveFingering #'(0 . 0.2) <b'-3> e, |
+-    s8 \moveFingering #'(0 . 0.2) <e-1> \moveFingering #'(0.1 . 0.2) <a-1> e \moveFingering #'(0.8 . 1.3) <b'-3> e, |
++    s8 <e-1> <cis'-2> e, <b'-3> e, |
++    s8 <e-1> <a-1> e <b'-3> e, |
+     s8 e cis' e, cis' e, |
+     s8 e cis' e, cis' e, |
+-    s8 <fis-3> \moveFingering #'(0.1 . 0) <d'-2> fis, d' fis, |
+-    s8 <d'-2> \moveFingering #'(0.8 . 1.2) <b'-3> d, d fis, |
++    s8 <fis-3> <d'-2> fis, d' fis, |
++    s8 <d'-2> <b'-3> d, d fis, |
+ 
+     % end of page 2
+ 
+     s8 d' cis e, cis' e, |
+     s8 e cis' e, cis' e, |
+-    s8 <fis-3> \moveFingering #'(0 . 0.2) <a-1> \moveFingering #'(0 . 0.2) <cis-1> a fis |
+-    s8 \moveFingering #'(0 . 0.2) <gis-3> \moveFingering #'(-1.2 . -0.2) <bis-2> \moveFingering #'(-1.2 . -0.2) <dis-1> bis gis | % bar 30
+-
+-    s8 \moveFingering #'(0 . 0.2) <gis-3> <cis-2> gis cis gis |
++    s8 <fis-3> <a-1> <cis-1> a fis |
++    s8 <gis-3> <bis-2> <dis-1> bis gis | % bar 30
++
++    s8 <gis-3> <cis-2> gis cis gis |
+     s8 gis cis gis cis gis |
+-    s8 \moveFingering #'(-1.1 . 0) <f-3> f <d-0> <e-2> <f-3> |
+-    s8 \moveFingering #'(0 . 0.2) <e-1> e e e, d' |
+-    s8 e e e \moveFingering #'(0.1 . 0) <fis-3> \moveFingering #'(0.8 . 1.35) <gis-4> |
++    s8 <f-3> f <d-0> <e-2> <f-3> |
++    s8 <e-1> e e e, d' |
++    s8 e e e <fis-3> <gis-4> |
+   }
+   \alternative
+   {
+     {
+-      s8 \moveFingering #'(0 . 0.2) <e-1> <cis-3> e \moveFingering #'(0.75 . 1.4) <a-1> \moveFingering #'(0.5 . 1) \moveFingering #'(0.22 . 0.2) <b-3> |
+-    }
+-    {
+-      s8 e, e \moveFingering #'(0.8 . 1.25) <gis-2> \moveFingering #'(0.8 . 1.5) <a-2> \moveFingering #'(0.8 . 1.3) <b-4> | \bar "||"
+-    }
+-  }
+-
+-  s8 \moveFingering #'(0 . 0.2) <e,-1> e e e e |
+-  s8 \moveFingering #'(-1.2 . -0.2) <f-3> f f f f |
+-  s8 \moveFingering #'(-1.2 . 0) <f-3> \moveFingering #'(0.8 . 1.4) <a-2> f a f | % bar 40
++      s8 <e-1> <cis-3> e <a-1> <b-3> |
++    }
++    {
++      s8 e, e <gis-2> <a-2> <b-4> | \bar "||"
++    }
++  }
++
++  s8 <e,-1> e e e e |
++  s8 <f-3> f f f f |
++  s8 <f-3> <a-2> f a f | % bar 40
+ 
+   % end of page 3
+ 
+   s8 e cis' e, cis' e, |
+   s8 e cis' e, cis' e, |
+-  s8 \moveFingering #'(0 . 0.1) <gis-1> gis gis gis gis |
+-  s8 <fis-3> \moveFingering #'(0 . 0.1) <e-1> e s d |
+-  s8 e e \moveFingering #'(-1.2 . 0) <eis-2> \moveFingering #'(0.1 . 0)<fis-3> eis |
++  s8 <gis-1> gis gis gis gis |
++  s8 <fis-3> <e-1> e s d |
++  s8 e e <eis-2> \moveFingering #'(0.1 . 0)<fis-3> eis |
+   s8 e e e e e |
+   s8 f f f f f  |
+   s8 f a f a f |
+   s8 e cis' e, cis' e, |
+   s8 e cis' e, cis' e, |
+-  s8 \moveFingering #'(0 . 0.1) <e-1> \moveFingering #'(0.1 . 0) <e'-4> e, e' e, | % bar 50
+-
+-  s8 \moveFingering #'(0 . 0.1) <e-1> <cis'-2> e, \moveFingering #'(0.1 . 0.2) <b'-3> e, |
+-  s8 e a e \moveFingering #'(0 . 0) <fis-3> a |
++  s8 <e-1> <e'-4> e, e' e, | % bar 50
++
++  s8 <e-1> <cis'-2> e, <b'-3> e, |
++  s8 e a e <fis-3> a |
+   s8 e a e, \moveFingering #'(-1.2 . 0)<bis'-3> <cis-4> |
+   s8 e a e, bis' cis |
+ }
