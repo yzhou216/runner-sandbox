@@ -1,0 +1,10 @@
+--- a/ftp/SchubertF/D899/SchubertF-D899-2-Impromptu/SchubertF-D899-2-Impromptu.ly
++++ b/ftp/SchubertF/D899/SchubertF-D899-2-Impromptu/SchubertF-D899-2-Impromptu.ly
+@@ -1679,7 +1679,6 @@
+   \layout {
+     \context {
+       \Score
+-      \override SpacingSpanner.spacing-increment = #1
+     }
+     % [Convert-ly] The Dynamics context is now included by default.
+     \context {

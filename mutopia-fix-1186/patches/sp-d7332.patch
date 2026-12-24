@@ -1,0 +1,18 @@
+--- a/ftp/SchubertF/D733/SchubertF-D733-2-TroisMarches/SchubertF-D733-2-TroisMarches.ly
++++ b/ftp/SchubertF/D733/SchubertF-D733-2-TroisMarches/SchubertF-D733-2-TroisMarches.ly
+@@ -1064,7 +1064,6 @@
+   \layout {
+     \context {
+       \Score
+-      \override SpacingSpanner.spacing-increment = #1
+     }
+     % [Convert-ly] The Dynamics context is now included by default.
+     \context {
+@@ -1091,7 +1090,6 @@
+   \layout {
+     \context {
+       \Score
+-      \override SpacingSpanner.spacing-increment = #1
+     }
+     % [Convert-ly] The Dynamics context is now included by default.
+     \context {

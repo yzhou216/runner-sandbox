@@ -1,0 +1,10 @@
+--- a/ftp/SchubertF/D743/SchubertF-D743-SeligeWelt/SchubertF-D743-SeligeWelt.ly
++++ b/ftp/SchubertF/D743/SchubertF-D743-SeligeWelt/SchubertF-D743-SeligeWelt.ly
+@@ -454,7 +454,6 @@
+   \layout {
+     \context {
+       \Score
+-      \override SpacingSpanner #'spacing-increment = #2
+       \override TextScript #'font-size = #1
+     }
+     \context {
