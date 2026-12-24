@@ -1,47 +1,42 @@
-<!--
-SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+# Review of MutopiaProject pull request 1185 at 100f18c71 with LilyPond 2.26.0
 
-SPDX-License-Identifier: 0BSD OR CC0-1.0
--->
+Read-only review of `treewide/pitch` (100f18c71, on `treewide/other-1` at
+9f79fcc0b; same patch-ids as dad657cc8..bf927fe0e).  All jobs run on
+`ubuntu-latest` with LilyPond 2.26.0 from Nix.  The scripts and patches
+are in `mutopia-review-1185/`.
 
-# runner-sandbox
+## Runs
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+- 51566640032 (`mutopia-review-1185.yml`): 140 states, that is, the base,
+  each of the 82 commits, and 28 variants of the head, engraved with
+  `make pieces` and point-and-click links and measured for warnings,
+  pages, MIDI notes, and ink contacts; `reproduce` (convert-ly and
+  `nix fmt` at each update commit); `strict` (`make --keep-going check`
+  on `strict-ci` 945bd2136 for the 30 pieces, `LC_ALL=C`): success.
+- 51569955902 (`mutopia-review-1185-b.yml`, b1): variants pha-bar,
+  sum-norb, mend-legato, mend-nonull, and one more.
+- 51573032449 (b2): cancelled, replaced by b3.
+- 51575199178 (b3): 14 variants in `states-b.json`.
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
+## Outcome
 
-## Setup
+Every update commit reproduces with convert-ly and ly reformat plus the
+hand edits its message lists (checked locally with the pre-convert edits
+applied).  `nix fmt` is clean at every commit, and the strict check
+passes.
 
-Fork this repository, then clone it into the agent's skills directory:
+Variants of the head show appearance code that still makes contacts or
+warnings and that removal or the semantic construct fixes without adding
+any: `\offfm` at BWV549prelude.ly:228 (beam and fingering), `\of` at
+BuxWv185.ly:44 (fingering and stem), `\ot` at BuxWv185.ly:141 (text,
+tie, and staff line), `\raiseScript` at violin1-iv.ly:155 of k581 (trill
+and staff line), `\slurDown` in La Bagatelle and La Zaide of
+PremierLivre (slur and note head), the stem and tie macros of bwv599
+(`\voiceOne` and `\voiceTwo` remove the 16 rest-collision warnings and
+14 contacts, MIDI unchanged), and the `\bar ""` of Phaeton (removes the
+"Loose column" programming error).  The `ragged-bottom` of summer causes
+its 4 "ragged-bottom was specified" warnings.  The `\musicglyph "p"`
+markup of Mendelssohn_op65_6 and the Script Y-offsets of the PremierLivre
+Allemande make contacts that removal moves elsewhere.
 
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
-
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
-
-## Contributing
-
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
-
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+Verdict: not ready.
