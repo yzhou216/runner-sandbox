@@ -1,0 +1,101 @@
+[
+ {
+  "state": "autumn-4-c2e5efa",
+  "sha": "c2e5efae158f87f17a896568dbe6753420bd3e34",
+  "piece": "VivaldiA/O8/autumn",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "rialto-2-c6142d9",
+  "sha": "c6142d952728e556cc6ad822a76158f3a2085069",
+  "piece": "GershwinG/rialto_ripples",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "au-nobrk",
+  "sha": "c2e5efae158f87f17a896568dbe6753420bd3e34",
+  "piece": "VivaldiA/O8/autumn",
+  "kind": "variant",
+  "parent": "autumn-4-c2e5efa",
+  "patch": "patches/au-nobrk.patch",
+  "head": false
+ },
+ {
+  "state": "au-nosz",
+  "sha": "c2e5efae158f87f17a896568dbe6753420bd3e34",
+  "piece": "VivaldiA/O8/autumn",
+  "kind": "variant",
+  "parent": "autumn-4-c2e5efa",
+  "patch": "patches/au-nosz.patch",
+  "head": false
+ },
+ {
+  "state": "au-noosp",
+  "sha": "c2e5efae158f87f17a896568dbe6753420bd3e34",
+  "piece": "VivaldiA/O8/autumn",
+  "kind": "variant",
+  "parent": "autumn-4-c2e5efa",
+  "patch": "patches/au-noosp.patch",
+  "head": false
+ },
+ {
+  "state": "au-nokil",
+  "sha": "c2e5efae158f87f17a896568dbe6753420bd3e34",
+  "piece": "VivaldiA/O8/autumn",
+  "kind": "variant",
+  "parent": "autumn-4-c2e5efa",
+  "patch": "patches/au-nokil.patch",
+  "head": false
+ },
+ {
+  "state": "au-nohs",
+  "sha": "c2e5efae158f87f17a896568dbe6753420bd3e34",
+  "piece": "VivaldiA/O8/autumn",
+  "kind": "variant",
+  "parent": "autumn-4-c2e5efa",
+  "patch": "patches/au-nohs.patch",
+  "head": false
+ },
+ {
+  "state": "au-nostem",
+  "sha": "c2e5efae158f87f17a896568dbe6753420bd3e34",
+  "piece": "VivaldiA/O8/autumn",
+  "kind": "variant",
+  "parent": "autumn-4-c2e5efa",
+  "patch": "patches/au-nostem.patch",
+  "head": false
+ },
+ {
+  "state": "rialto-nostem",
+  "sha": "c6142d952728e556cc6ad822a76158f3a2085069",
+  "piece": "GershwinG/rialto_ripples",
+  "kind": "variant",
+  "parent": "rialto-2-c6142d9",
+  "patch": "patches/rialto-nostem.patch",
+  "head": false
+ },
+ {
+  "state": "rialto-nobn",
+  "sha": "c6142d952728e556cc6ad822a76158f3a2085069",
+  "piece": "GershwinG/rialto_ripples",
+  "kind": "variant",
+  "parent": "rialto-2-c6142d9",
+  "patch": "patches/rialto-nobn.patch",
+  "head": false
+ },
+ {
+  "state": "rialto-nois",
+  "sha": "c6142d952728e556cc6ad822a76158f3a2085069",
+  "piece": "GershwinG/rialto_ripples",
+  "kind": "variant",
+  "parent": "rialto-2-c6142d9",
+  "patch": "patches/rialto-nois.patch",
+  "head": false
+ }
+]

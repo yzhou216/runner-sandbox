@@ -30,6 +30,7 @@ env:
   HEAD_SHA: db7caf74b65db81240a3546c6f72ad9f53e6b039
   BASE_SHA: 5fa3f06f7b7c392a904b76f57d8ed23f39b15d48
   ONLY: ""
+  STATES: states2.json
   PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-review-1220b
 defaults:
@@ -47,7 +48,7 @@ jobs:
           # shellcheck disable=SC2016
           jq --compact-output --arg only "$ONLY" \
             'if $only == "" then . else map(select(.state as $s | $only | split(" ") | index($s))) end' \
-            mutopia-review-1220b/states.json >states.run.json
+            mutopia-review-1220b/$STATES >states.run.json
           printf 'matrix=%s\n' "$(cat states.run.json)" >>"$GITHUB_OUTPUT"
   engrave:
     needs: plan
@@ -230,7 +231,7 @@ jobs:
           # shellcheck disable=SC2016
           jq --arg only "$ONLY" \
             'if $only == "" then . else map(select(.state as $s | $only | split(" ") | index($s))) end' \
-            "$SESSION/states.json" >states.run.json
+            "$SESSION/$STATES" >states.run.json
           nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/compare.py" states.run.json reports out
           cat out/summary.txt
           nix shell --impure --expr "$PYENV" --command bash "$SESSION/crops-all.sh" states.run.json pdfs out

@@ -1,0 +1,12 @@
+diff --git i/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-score.ly w/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-score.ly
+index 092f02d0b..b711baa07 100644
+--- i/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-score.ly
++++ w/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-score.ly
+@@ -4,7 +4,6 @@
+ 
+ \score {
+   \context StaffGroup = "trio" <<
+-    \override Score.BarNumber.padding = #3
+     \guitaroneStaff
+     \guitartwoStaff
+     \guitarthreeStaff

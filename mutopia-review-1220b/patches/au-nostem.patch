@@ -1,0 +1,96 @@
+diff --git i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn1.ly w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn1.ly
+index 1507c9174..d6cd1bf27 100644
+--- i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn1.ly
++++ w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn1.ly
+@@ -25,7 +25,6 @@ ViolinoPrincipaleAutumnOne =  {
+     % 14
+     <<
+       \context Voice = "soloup" {
+-        \stemUp
+         a'8_"Solo" a a bes	a4 a8 bes |
+         a a a bes 	a4 a8 bes |
+         a g16 a bes8 a	g4 r |
+@@ -33,7 +32,6 @@ ViolinoPrincipaleAutumnOne =  {
+         a a a bes	a4 a8 bes |
+         a g16 a bes8 a 	g4 r |
+       } \context Voice = "solodown" {
+-        \stemDown
+         f8 f f g 	f4 f8 g |
+         f f f g 	f4 f8 g |
+         f e16 f g8 f 	e4 s |
+@@ -45,13 +43,11 @@ ViolinoPrincipaleAutumnOne =  {
+     % 20
+     <<
+       \context Voice = "soloup" {
+-        \stemUp
+         f'8_"Forte" c c c	d4 c8 c |
+         f c c c 	d4 c8 c |
+         d4 c8 c 		s2 |
+         a4 g f r |
+       } \context Voice = "solodown" {
+-        \stemDown
+         a8 a a a 	bes4 a8 a |
+         a a a a 	bes4 a8 a |
+         bes4 a8 a 	f' e16 d c8 bes |
+@@ -61,13 +57,11 @@ ViolinoPrincipaleAutumnOne =  {
+     % 24
+     <<
+       \context Voice = "soloup" {
+-        \stemUp
+         f'8_ \markup{"Piano"} c c c	d4 c8 c |
+         f c c c 	d4 c8 c |
+         d4 c8 c 		s2 |
+         c4 bes a4 s |
+       } \context Voice = "solodown" {
+-        \stemDown
+         a8 a a a 	bes4 a8 a |
+         a a a a 	bes4 a8 a |
+         bes4 a8 a 	f' e16 d c8 bes |
+diff --git i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3.ly w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3.ly
+index b03e6d0d6..b6e8b0d24 100644
+--- i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3.ly
++++ w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3.ly
+@@ -44,7 +44,7 @@ ViolinoPrincipaleAutumnThree =  {
+   % 30
+   <<
+     \context Voice = SoloUp {
+-      \stemUp \relative f'' {
++      \relative f'' {
+         f8_"Solo" f16 f f f |
+         f8 c c |
+         f8 f16 f f f |
+@@ -61,7 +61,7 @@ ViolinoPrincipaleAutumnThree =  {
+         a4.  |
+       }
+     } \context Voice = SoloDown {
+-      \stemDown \relative c'' {
++      \relative c'' {
+         c8 c16 c c c |
+         c8 a a |
+         c8 c16 c c c |
+@@ -92,7 +92,7 @@ ViolinoPrincipaleAutumnThree =  {
+   % 49
+   <<
+     \context Voice = SoloUp {
+-      \stemUp \relative f'' {
++      \relative f'' {
+         f8_"Solo" c16 c a f |
+         f f f f f f |
+         f'8 c16 c a f |
+@@ -106,7 +106,7 @@ ViolinoPrincipaleAutumnThree =  {
+         a' a a a d, d
+       }
+     } \context Voice = SoloDown {
+-      \stemDown \relative c'' {
++      \relative c'' {
+         c8 a16 a f c |
+         a c a c a c |
+         c'8 a16 a f c |
+@@ -240,7 +240,6 @@ ViolinoPrincipaleAutumnThree =  {
+     f16. c'32 bes8 a |
+     <<
+       \context Voice = SoloDown {
+-        \stemDown
+         % beam in 4s
+         c,8_"Solo"
+       } { g'16[ d32 ( e]) }
