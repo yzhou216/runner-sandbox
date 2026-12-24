@@ -1,0 +1,11 @@
+--- a/ftp/MozartWA/KV581/k581/k581-lys/violin1-iv.ly
++++ b/ftp/MozartWA/KV581/k581/k581-lys/violin1-iv.ly
+@@ -152,7 +152,7 @@
+ 
+   \repeat volta 2 {
+     | e'4..(\p  fis32[  gis)] a4 r8. a16
+-    | gis8.[(\trill a32  b)] d,4.  fis16[( e]  d[ cis d  b)]
++    | \raiseScript  gis8.[(\trill a32  b)] d,4.  fis16[( e]  d[ cis d  b)]
+     | a4.(  ais8)  cis16[( b d cis]  e[ d fis  e)]
+     |  d8[(  cis)] b4 r2
+     | r8  e,[ e e] r  e[ e e]

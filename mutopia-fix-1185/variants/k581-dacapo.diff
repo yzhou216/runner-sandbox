@@ -1,0 +1,20 @@
+--- a/ftp/MozartWA/KV581/k581/k581-lys/defs.ly
++++ b/ftp/MozartWA/KV581/k581/k581-lys/defs.ly
+@@ -134,7 +134,7 @@
+   \bar ":..:"
+   \once \override Score.RehearsalMark.break-visibility = #begin-of-line-invisible
+   \once \override Score.RehearsalMark.self-alignment-X = #right
+-  \mark \markup { \large \bold "M.D.C." \italic "senza replica" }
++  \mark \markup { \large \bold "M.D.C." }
+ 
+   s4
+   \skip2.*50
+@@ -143,7 +143,7 @@
+   \bar ":|."
+   \once \override Score.RehearsalMark.break-visibility = #begin-of-line-invisible
+   \once \override Score.RehearsalMark.self-alignment-X = #right
+-  \mark \markup { \large \bold "M.D.C." \italic "senza replica" }
++  \mark \markup { \large \bold "M.D.C." }
+ }
+ 
+ markingsIV =  {

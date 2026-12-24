@@ -1,0 +1,11 @@
+--- a/ftp/Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6/Mendelssohn_op65_6.ly
++++ b/ftp/Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6/Mendelssohn_op65_6.ly
+@@ -253,7 +253,7 @@
+   \hu
+   \fd
+   \otm
+-  la8  ^\p ^\markup { \italic "(legato e dolce)" } ~
++  la8  ^\markup { \musicglyph "p" \italic { \null\null\null\null "(legato e dolce)" } } ~
+   |%1
+   la4. s8 \of dod-1 si
+   |%2tenor

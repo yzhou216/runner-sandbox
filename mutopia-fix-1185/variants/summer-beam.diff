@@ -1,0 +1,82 @@
+--- a/ftp/VivaldiA/O8/summer/summer-lys/summer1.ly
++++ b/ftp/VivaldiA/O8/summer/summer-lys/summer1.ly
+@@ -94,6 +94,8 @@
+     d[( g) d( g)] 	 d[( g) d( g)] 	 d[( g) d( g)] |
+     d4.\trill |
+     \mark "D"
++    #(override-auto-beam-setting '(end 1 24 3 8) 1 8)
++    #(override-auto-beam-setting '(end 1 24 3 8) 2 8)
+     \tupletSpan 8
+     \tuplet 3/2 {
+       bes16_"Piano" ( c  d)	bes ( c  d)	bes ( c  d) |
+@@ -109,6 +111,8 @@
+     g16._"Pianissimo" a32 g16. a32 g16. a32 |
+     f16._"Piano" g32 f16. g32 f16. g32 |
+     f16._"Pianissimo" g32 f16. g32 f16. g32 |
++    #(override-auto-beam-setting '(end 1 32 3 8) 1 8)
++    #(override-auto-beam-setting '(end 1 32 3 8) 2 8)
+     f32_"Forte"^"Vento Borea" d' c bes	a d c bes	a g f e |	% 90
+     f a g f 	e a g f 	e! d cis b |
+     a g f d 	f g a f 	a b cis a |
+--- a/ftp/VivaldiA/O8/summer/summer-lys/summer1a.ly
++++ b/ftp/VivaldiA/O8/summer/summer-lys/summer1a.ly
+@@ -67,6 +67,8 @@
+     bes4 r8 |
+     R4.*5 |
+     \mark "D"
++    #(override-auto-beam-setting '(end 1 24 3 8) 1 8)
++    #(override-auto-beam-setting '(end 1 24 3 8) 2 8)
+     \tuplet 3/2 {
+       bes16_"Piano" ( c  d)	bes ( c  d)	bes ( c  d) |
+       a ( bes  c)	a ( bes  c) 	a ( bes  c) |
+@@ -81,6 +83,8 @@
+     g16._"Pianissimo" a32 g16. a32 g16. a32 |
+     f16._"Piano" g32 f16. g32 f16. g32 |
+     f16._"Pianissimo" g32 f16. g32 f16. g32 |
++    #(override-auto-beam-setting '(end 1 32 3 8) 1 8)
++    #(override-auto-beam-setting '(end 1 32 3 8) 2 8)
+     f32_"Forte"^"Venti" d' c bes	a d c bes	a g f e |  % 90
+     f a g f 	e a g f 	e! d cis b |
+     a g f d 	f g a f 	a b cis a |
+--- a/ftp/VivaldiA/O8/summer/summer-lys/summer1b.ly
++++ b/ftp/VivaldiA/O8/summer/summer-lys/summer1b.ly
+@@ -67,6 +67,8 @@
+     g4 r8 |
+     R4.*5 |
+     \mark "D"
++    #(override-auto-beam-setting '(end 1 24 3 8) 1 8)
++    #(override-auto-beam-setting '(end 1 24 3 8) 2 8)
+     \tuplet 3/2 {
+       g16_"Piano" ( a  bes)	g ( a  bes)	g ( a  bes) |
+       fis ( g  a)	fis ( g  a) 	fis ( g  a) |
+@@ -81,6 +83,8 @@
+     e16._"Pianissimo" f32 e16. f32 e16. f32 |
+     d16._"Piano" e32 d16. e32 d16. e32 |
+     d16._"Pianissimo" e32 d16. e32 d16. e32 |
++    #(override-auto-beam-setting '(end 1 32 3 8) 1 8)
++    #(override-auto-beam-setting '(end 1 32 3 8) 2 8)
+     d32_"Forte"^"Venti" bes' a g	f bes a g	f e d cis |  % 90
+     d f e d 	cis f e! d 	cis! b a g |
+     f8	d32 e f d 	f g a f |
+--- a/ftp/VivaldiA/O8/summer/summer-lys/summer1c.ly
++++ b/ftp/VivaldiA/O8/summer/summer-lys/summer1c.ly
+@@ -119,6 +119,8 @@
+     g g g g g g |
+     e' e f f g g |
+     a, a a a a d |
++    #(override-auto-beam-setting '(end 1 32 3 8) 1 8)
++    #(override-auto-beam-setting '(end 1 32 3 8) 2 8)
+     d32 g f ees	d ees d c	bes c bes a |  % 175
+     g g' f ees	d ees d c 	bes c bes a |
+     g g' f ees	d ees d c 	bes c bes a |
+--- a/ftp/VivaldiA/O8/summer/summer-lys/summer1d.ly
++++ b/ftp/VivaldiA/O8/summer/summer-lys/summer1d.ly
+@@ -166,6 +166,8 @@
+     c c' c, c c c |
+     cis cis'? cis, cis cis cis |	% top c not marked sharp
+     \stemUp d d' d, d d d \stemNeutral |
++    #(override-auto-beam-setting '(end 1 32 3 8) 1 8)
++    #(override-auto-beam-setting '(end 1 32 3 8) 2 8)
+     g,32 g' f ees	d ees d c 	bes c bes a |  % 170
+     g g' f ees	d ees d c 	bes c bes a |
+     g g' f ees	d ees d c 	bes c bes a |

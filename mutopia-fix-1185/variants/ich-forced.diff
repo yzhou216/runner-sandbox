@@ -1,0 +1,13 @@
+--- a/ftp/BachJS/BWV639/Ich_ruf_zu_dir2/Ich_ruf_zu_dir2.ly
++++ b/ftp/BachJS/BWV639/Ich_ruf_zu_dir2/Ich_ruf_zu_dir2.ly
+@@ -184,7 +184,9 @@
+ \score{
+   \new StaffGroup \with { systemStartDelimiter = #'SystemStartBar  }
+   <<
+-    \new PianoStaff
++    \new PianoStaff\with {
++      \override VerticalAlignment.forced-distance = #8
++    }
+     <<
+       \new Staff = "dessus"   \choral
+       \new Staff {      \clef "bass"  \altop }

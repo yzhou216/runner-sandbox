@@ -1,0 +1,26 @@
+--- a/ftp/VivaldiA/O8/spring/spring-lys/spring2a.ly
++++ b/ftp/VivaldiA/O8/spring/spring-lys/spring2a.ly
+@@ -4,6 +4,10 @@
+   \key cis \minor
+   \time 3/4
+ 
++  %% hack beam settings...
++  #(revert-auto-beam-setting '(end 1 32 3 4) 1 8)
++  #(revert-auto-beam-setting '(end 1 32 3 4) 3 8)
++  #(revert-auto-beam-setting '(end 1 32 3 4) 5 8)
+   \mark "F"
+   \relative e' {
+     gis16.[_"Largo e Pianissimo Sempre"^"Mormorio di frondi, e piante" a32 gis16. a32 ]   gis16.[ a32 gis16. a32 ]   gis16.[ cis32 b16. a32 ] |
+--- a/ftp/VivaldiA/O8/spring/spring-lys/spring2b.ly
++++ b/ftp/VivaldiA/O8/spring/spring-lys/spring2b.ly
+@@ -4,6 +4,10 @@
+   \key cis \minor
+   \time 3/4
+ 
++  %% hack beam settings...
++  #(revert-auto-beam-setting '(end 1 32 3 4) 1 8)
++  #(revert-auto-beam-setting '(end 1 32 3 4) 3 8)
++  #(revert-auto-beam-setting '(end 1 32 3 4) 5 8)
+   \mark "F"
+   \relative e' {
+     e16.[_"Largo e Pianissimo Sempre"^"Mormorio di fronde, e Piante" fis32 e16. fis32 ]   e16.[ fis32 e16. fis32 ]   e16.[ a32 gis16. fis32 ] |

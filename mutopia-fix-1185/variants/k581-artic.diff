@@ -1,0 +1,161 @@
+--- a/ftp/MozartWA/KV581/k581/k581-lys/cello-iv.ly
++++ b/ftp/MozartWA/KV581/k581/k581-lys/cello-iv.ly
+@@ -90,7 +90,7 @@
+ 
+ %%% 50
+     |  gis)
+-    |  a8[-. a-.] r a(   gis)[ gis-.] r a(
++    |  a8[-. a-.] r a(   gis)[-. gis-.] r a(
+     |   e)[ e-.] e4r2
+     | a1(
+     |  gis)
+--- a/ftp/MozartWA/KV581/k581/k581-lys/clarinet-ii.ly
++++ b/ftp/MozartWA/KV581/k581/k581-lys/clarinet-ii.ly
+@@ -68,7 +68,7 @@
+       {
+         \center-column {
+           \musicglyph "scripts.turn"
+-          \teeny \sharp
++          \teeny \semisharp
+         }
+       }
+     }
+@@ -81,7 +81,7 @@
+       {
+         \center-column {
+           \musicglyph "scripts.turn"
+-          \teeny \natural
++          \teeny \semisharp
+         }
+       }
+     }
+@@ -107,8 +107,8 @@
+   g16 ]
+   |  a8[( c b a g  f)]
+   |  e16[( f fis g]  e[ f fis  g)]  a[( bes b  c)]
+-  |  a[( bes b  c)] << d,2\startTrillSpan \context Voice = "x" { s4. \tiny \stemUp  c16[(  d)] } >>
+-  | c4\stopTrillSpan r32  c,[( d e]  f[ g a b]  c[ d e f]  g[ a b  c)]
++  |  a[( bes b  c)] << d,2 \context Voice = "x" { s4. \tiny \stemUp  c16[(  d)] } >>
++  | c4 r32  c,[( d e]  f[ g a b]  c[ d e f]  g[ a b  c)]
+   | r4 r32  d,,[( e f]  g[ a bes c]  d[ e fis g]  a[ bes c  d)]
+   | r4 r32  c,,[( d e]  f[ g a b]  c[ d e f!]  g[ a b  c)]
+   | r4 r32  b,,[( \< c d]  e[ f g  a\!]  b16[ c32 d]  e[ f g  a)]
+--- a/ftp/MozartWA/KV581/k581/k581-lys/violin1-ii.ly
++++ b/ftp/MozartWA/KV581/k581/k581-lys/violin1-ii.ly
+@@ -39,7 +39,7 @@
+   | a,8 e''4(  d16[ cis]  b[ a g  b)]
+   | b[( a g  fis)] fis4 r
+   | a8[( d cis g fis  b)]
+-  | a[ << e16.( { s16 s32\turn } >> fis32] a8 g4  fis8) ~
++  | a[ e16.(\turn fis32] a8 g4  fis8) ~
+   | fis32[( b a g]  fis[ a g  e)]
+   <<
+     { d4(  fis8[ e16.  d32)] }
+@@ -115,7 +115,7 @@
+   | a,8 e''4(  d16[  cis)]  b[( a g  b)]
+   | b[( a g  fis)] fis4 r
+   | a8[( d cis g fis  b)]
+-  | a[ << e16.( { s16 s32\turn } >> fis32] a8 g4  fis8) ~
++  | a[ e16.(\turn fis32] a8 g4  fis8) ~
+   | fis32[( b a g]  fis[ a g  e)]
+   << { d4(  fis8[ e16.  d32)] } \\ { s8 \lowerScript s8\turn s4 } >>
+   | \tuplet 3/2 {
+--- a/ftp/MozartWA/KV581/k581/k581-lys/violin1-iv.ly
++++ b/ftp/MozartWA/KV581/k581/k581-lys/violin1-iv.ly
+@@ -57,7 +57,7 @@
+ %%% 30
+     |  d8.[( e16 fis8.  d16)] b4-. b-.
+     | a-. a-. b-. b-.
+-    | gis4.(\trill  fis16[  gis)] a4 r
++    | gis4.(  fis16[  gis)] a4 r
+   }
+ 
+   % Var. II
+@@ -69,7 +69,7 @@
+     | d\p  cis8.[(\trill b32  cis)] b4 r
+     | e4..(  cis16) a'4 r8. a16
+     | gis4.(  a16[  b)] d,4 r8. b16
+-    |  cis8.[(  e16)] a4\f  b,8.[(\p  d16)] fis4\f
++    |  cis8.[(  e16)] a4-.\f  b,8.[(\p  d16)] fis4\f
+ 
+ %%% 40
+     | gis,4.(\p\trill  fis16[  gis)] a4 r
+@@ -80,9 +80,9 @@
+     | r4 d'2(\fp  cis8) r
+     | r4 d,,2(\fp  cis8) r
+     | \tuplet 3/2 {  b8[ e fis]  g[ gis a]  ais[ b c]  cis[ d dis] }
+-    | e4..(  cis16) a'4-. r8. a16
++    | e4..(  cis16) a'4 r8. a16
+     | gis4.(  a16[  b)] d,4 r8. b16
+-    |  cis8.[(  e16)] a4-.\f  b,8.[(\p  d16)] fis4-.\f
++    |  cis8.[(  e16)] a4-.\f  b,8.[(\p  d16)] fis4\f
+     | \lowerDynamics gis,4.(\p\trill  fis16[  gis)] a4 r
+   }
+ 
+@@ -120,7 +120,7 @@
+ 
+   \repeat volta 2 {
+     | e'4-. e-. cis-. cis-.
+-    |  d8.[( e16 fis8.  d16)] b4 b
++    |  d8.[( e16 fis8.  d16)] b4-. b-.
+     | a-. a-. e'-. e-.
+     | \raiseScript cis4.(\trill  b16[  cis)] b4 r
+     |  a,8[ b16 cis]  d[ e fis gis]  a[ b cis d]  e[ fis gis a]
+@@ -142,7 +142,7 @@
+     | a-. a-. b-. b-.
+ 
+ %%% 80
+-    | gis4.(\trill  fis16[  gis)] a4 r
++    | gis4.(  fis16[  gis)] a4 r
+   }
+ 
+   | <a g'>\f r <a fis'> r
+@@ -194,7 +194,7 @@
+   | \raiseScript cis4.(\trill  b16[  cis)] b4 r
+ 
+ %%% 110
+-  | cis4\f cis-. a-. a(
++  | cis4-.\f cis-. a-. a(
+   |  b)  b8.[(  a16)] gis4.(\trill  fis16[  gis)]
+   | a4-. a'-. b-. b-.
+   | gis4.(\trill  fis16[  gis)] a4 r
+@@ -209,7 +209,7 @@
+   | a f
+   | e ~ e4 r
+   | a'-. a-. gis-. gis-.
+-  |  fis8.[(\f gis16 a8.  fis16)] e4\p e
++  |  fis8.[(\f gis16 a8.  fis16)] e4-.\p e-.
+   | a-. a-. gis-. gis-.
+   |  fis8.[(\f gis16 a8.  fis16)] e2\p ~
+   | e(  dis4) r
+--- a/ftp/MozartWA/KV581/k581/k581-lys/violin2-i.ly
++++ b/ftp/MozartWA/KV581/k581/k581-lys/violin2-i.ly
+@@ -239,7 +239,7 @@
+     | d4 d,2\fp d4 ~
+     | d8 r a'-. r d-. r fis-. r
+     | r4 a2(\fp  fis8) r
+-    | dis-. r a-. r a-. r c,-. r
++    | dis r a r a r c, r
+     | cis!4-\parenthesize \f r r16  cis[(\f d e]  fis[ gis a b]
+ 
+ %%% 190
+--- a/ftp/MozartWA/KV581/k581/k581-lys/violin2-iv.ly
++++ b/ftp/MozartWA/KV581/k581/k581-lys/violin2-iv.ly
+@@ -189,7 +189,7 @@
+   | a4.(\trill  gis16[  a)] e4 r
+ 
+ %%% 110
+-  | e\f e-. cis-. cis-.
++  | e-.\f e-. cis-. cis-.
+   |  d8.[( e16 fis8.  d16)] b4-. b-.
+   | cis-. cis-. d-. d-.
+   | b4.(\trill  a16[  b)] cis4 r
+@@ -204,7 +204,7 @@
+   | f  bes,)
+   | b!(  a4) r
+   | fis'4-. fis-. e-. e-.
+-  |  d8.[(\f e16 fis8.  d16)] cis4\p cis
++  |  d8.[(\f e16 fis8.  d16)] cis4-.\p cis-.
+   | fis-. fis-. e-. e-.
+   |  d8.[(\f e16 fis8.  d16)] cis2\p
+   | cis'2(  b4) r

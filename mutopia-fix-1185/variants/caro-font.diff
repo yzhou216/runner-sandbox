@@ -1,0 +1,10 @@
+--- a/ftp/GiordanoG/caromioben/caromioben.ly
++++ b/ftp/GiordanoG/caromioben/caromioben.ly
+@@ -311,6 +311,7 @@
+ words = \lyricmode <<
+   \context Lyrics = It {
+     \set associatedVoice = #"tune"
++    \override Lyrics.LyricText.font-shape = #'roman
+     \ItalianWords
+   }
+   \context Lyrics = En {

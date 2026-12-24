@@ -1,0 +1,55 @@
+--- a/ftp/MozartWA/KV581/k581/k581-lys/violin1-i.ly
++++ b/ftp/MozartWA/KV581/k581/k581-lys/violin1-i.ly
+@@ -98,7 +98,7 @@
+       dis1\startTrillSpan
+       { s2. s8\stopTrillSpan \tiny \stemUp cis16[ dis] \stemNeutral \normalsize }
+     >>
+-    | e4 r b\p_\markup { \italic dolce } b
++    | e4 r b_\markup { \dynamic p \italic dolce } b
+     | cis4.( dis8  e[ dis cis  b)]
+     |  b[( a]  gis4) r b
+     | r cis r dis
+--- a/ftp/MozartWA/KV581/k581/k581-lys/violin1-ii.ly
++++ b/ftp/MozartWA/KV581/k581/k581-lys/violin1-ii.ly
+@@ -10,7 +10,7 @@
+   \noTupletBracket
+   \tupletSpan 8
+ 
+-  fis8[(\p_\markup { \italic { con sordino } }
++  fis8[(_\markup { \dynamic p \italic { con sordino } }
+   d fis d fis  d)]
+   | g[( d g d g  d)]
+   | g[( e  g) g( fis  e)]
+--- a/ftp/MozartWA/KV581/k581/k581-lys/violin1-iii.ly
++++ b/ftp/MozartWA/KV581/k581/k581-lys/violin1-iii.ly
+@@ -10,7 +10,7 @@
+   \tupletSpan 4
+ 
+   \repeat volta 2 {
+-    cis4\f-\markup { \italic { senza sordino } }
++    cis4-\markup { \dynamic f \italic { senza sordino } }
+     | cis2(  b4)
+     | a4-. r gis-.\p
+     | a-. a(-.  a)-.
+--- a/ftp/MozartWA/KV581/k581/k581-lys/violin2-ii.ly
++++ b/ftp/MozartWA/KV581/k581/k581-lys/violin2-ii.ly
+@@ -9,7 +9,7 @@
+   \noTupletBracket
+   \tupletSpan 8
+ 
+-  d8[(\p_\markup { \italic { con sordino } }
++  d8[(_\markup { \dynamic p \italic { con sordino } }
+   a d a d  a)]
+   |  d[( b d b d  b)]
+   |  e[( b  e) e( d  cis)]
+--- a/ftp/MozartWA/KV581/k581/k581-lys/violin2-iii.ly
++++ b/ftp/MozartWA/KV581/k581/k581-lys/violin2-iii.ly
+@@ -10,7 +10,7 @@
+   \tupletSpan 4
+ 
+   \repeat volta 2 {
+-    \lowerText a4\f-\markup { \italic { senza sordino } }
++    \lowerText a4-\markup { \dynamic f \italic { senza sordino } }
+     | a2(  gis4)
+     | a r \lowerDynamics d,(\p
+     |  cis) a(  fis')

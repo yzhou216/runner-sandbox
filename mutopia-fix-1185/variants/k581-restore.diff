@@ -1,0 +1,209 @@
+diff --git c/ftp/MozartWA/KV581/k581/k581-lys/cello-i.ly w/ftp/MozartWA/KV581/k581/k581-lys/cello-i.ly
+index d1eded7e6..0778c7720 100644
+--- c/ftp/MozartWA/KV581/k581/k581-lys/cello-i.ly
++++ w/ftp/MozartWA/KV581/k581/k581-lys/cello-i.ly
+@@ -142,7 +142,7 @@ celloFirstMov =  \relative a, {
+     | e-.\fp e'-. c-. a-.
+     | e-.\fp e'-. b-. gis-.
+     | e-.\fp e'-. c-. a-.
+-    | e-.-\parenthesize \sf e'-.\p r e-.
++    | e-.\parentSF e'-.\p r e-.
+     | e-. e'-. r e-.
+     | e-. e-. r2
+ 
+@@ -231,7 +231,7 @@ celloFirstMov =  \relative a, {
+     | d4 r r2
+     | dis1\fp ~
+     | dis
+-    | e4-\parenthesize \f r r2
++    | e4\parentF r r2
+ 
+ %%% 190
+     | R1*2
+diff --git c/ftp/MozartWA/KV581/k581/k581-lys/cello-iii.ly w/ftp/MozartWA/KV581/k581/k581-lys/cello-iii.ly
+index 5d1547397..4024b3ac2 100644
+--- c/ftp/MozartWA/KV581/k581/k581-lys/cello-iii.ly
++++ w/ftp/MozartWA/KV581/k581/k581-lys/cello-iii.ly
+@@ -173,11 +173,11 @@ celloThirdMov =  \relative a, {
+     | cis r r
+     | d r r
+     | R2.*3
+-    | d'4(\rfz  e) r
++    | d'4(\rf  e) r
+     | R2.
+ 
+ %%% 120
+-    | e4(\rfz  fis) r
++    | e4(\rf  fis) r
+     | R2.
+     | d,2.\p
+     | e4 e e
+diff --git c/ftp/MozartWA/KV581/k581/k581-lys/clarinet-i.ly w/ftp/MozartWA/KV581/k581/k581-lys/clarinet-i.ly
+index 6ca76b6f0..6794b7291 100644
+--- c/ftp/MozartWA/KV581/k581/k581-lys/clarinet-i.ly
++++ w/ftp/MozartWA/KV581/k581/k581-lys/clarinet-i.ly
+@@ -225,7 +225,7 @@ clarinetFirstMov =  \relative g {
+     | g4.(\trill  f16[  g)] a4.(\trill  g16[  a)]
+     | b4.(\trill\cresc  a16[  b)] c4 r
+     \revert Script.extra-offset
+-    | r8  a,,[-\parenthesize \f f a]  c[ f a c]
++    | r8  a,,[\parentF f a]  c[ f a c]
+     |  f[ a c a]  f[ c a f]
+     | r  c[ a fis]  a[ c es fis]
+     |  a[ c es fis]  a[ b c
+diff --git c/ftp/MozartWA/KV581/k581/k581-lys/clarinet-iii.ly w/ftp/MozartWA/KV581/k581/k581-lys/clarinet-iii.ly
+index 084843a2b..eefc09ea4 100644
+--- c/ftp/MozartWA/KV581/k581/k581-lys/clarinet-iii.ly
++++ w/ftp/MozartWA/KV581/k581/k581-lys/clarinet-iii.ly
+@@ -68,7 +68,7 @@ clarinetThirdMov =  \relative g'' {
+   \break
+ 
+   \repeat volta 2 {
+-    c8[(-\parenthesize \p e]
++    c8[(\parentP e]
+     |  g[ e]  c'4)  g8[( e]
+     |  d[ f]  a4)  f8[( d]
+     |  c[ b e d g  f)]
+diff --git c/ftp/MozartWA/KV581/k581/k581-lys/defs.ly w/ftp/MozartWA/KV581/k581/k581-lys/defs.ly
+index b4cc51296..834c5c494 100644
+--- c/ftp/MozartWA/KV581/k581/k581-lys/defs.ly
++++ w/ftp/MozartWA/KV581/k581/k581-lys/defs.ly
+@@ -74,10 +74,16 @@ visibleNotes = {
+   \override Stem.transparent = ##f
+ }
+ 
++rf = #'(dynamic "rf")
++parentP = #'(columns (large "(") (dynamic "p") (large ")"))
++parentF = #'(columns (large "(") (dynamic "f") (large ")"))
+ parentPP = #'(columns (large "(") (dynamic "pp") (large ")"))
+ parentFF = #'(columns (large "(") (dynamic "ff") (large ")"))
+ parentMP = #'(columns (large "(") (dynamic "mp") (large ")"))
+ parentMF = #'(columns (large "(") (dynamic "mf") (large ")"))
++parentFP = #'(columns (large "(") (dynamic "fp") (large ")"))
++parentSF = #'(columns (large "(") (dynamic "sf") (large ")"))
++parentSFP = #'(columns (large "(") (dynamic "sfp") (large ")"))
+ parentCresc = #'(columns (upright "(") (italic "cresc.") (upright ")"))
+ parentDecresc = #'(columns (upright "(") (italic "decresc.") (upright ")"))
+ 
+diff --git c/ftp/MozartWA/KV581/k581/k581-lys/viola-i.ly w/ftp/MozartWA/KV581/k581/k581-lys/viola-i.ly
+index 4e930cb82..9e07ad1e3 100644
+--- c/ftp/MozartWA/KV581/k581/k581-lys/viola-i.ly
++++ w/ftp/MozartWA/KV581/k581/k581-lys/viola-i.ly
+@@ -136,11 +136,11 @@ violaFirstMov =  \relative cis {
+     | cis,1\sfp
+     | <fis a>\fp ~
+     | <fis a>
+-    |  gis8[-\parenthesize \f e( gis  b)]  e[( gis b  e)]
++    |  gis8[\parentF e( gis  b)]  e[( gis b  e)]
+     |  c16[( e c  a)]  a[( c a  e)]  e[( a e  c)]  c[( e c  a)]
+-    | b1(-\parenthesize \fp
+-    |  c)(-\parenthesize \sfp
+-    |  b8)-\parenthesize \sf  e8[-.\p e-. e-.]  e[-. e-. e-. e-.]
++    | b1(\parentFP
++    |  c)(\parentSFP
++    |  b8)\parentSF  e8[-.\p e-. e-.]  e[-. e-. e-. e-.]
+     | r  e[ e e]  e[ e e e]
+     | r  e[ e e]  e[ e e e]
+     | e2( e,
+@@ -228,7 +228,7 @@ violaFirstMov =  \relative cis {
+     | d8 r fis'-. r a-. r d-. r
+     | r4 dis2(\fp  c8) r
+     | a-. r fis-. r dis-. r fis-. r
+-    | a,4-\parenthesize \f r r2
++    | a,4\parentF r r2
+ 
+ %%% 190
+     | R1*2
+diff --git c/ftp/MozartWA/KV581/k581/k581-lys/viola-iii.ly w/ftp/MozartWA/KV581/k581/k581-lys/viola-iii.ly
+index c60be276b..edb628302 100644
+--- c/ftp/MozartWA/KV581/k581/k581-lys/viola-iii.ly
++++ w/ftp/MozartWA/KV581/k581/k581-lys/viola-iii.ly
+@@ -192,9 +192,9 @@ violaThirdMov =  \relative e' {
+     |  d) d(  e)
+     | d2 r4
+     | R2.
+-    | fis4(\rfz  g) r
++    | fis4(\rf  g) r
+     | R2.
+-    | << a2 \\ { g4(\rfz fis) } >> r
++    | << a2 \\ { g4(\rf fis) } >> r
+     | R2.
+     | b,2.\p
+     | cis4( a  e)
+diff --git c/ftp/MozartWA/KV581/k581/k581-lys/violin1-i.ly w/ftp/MozartWA/KV581/k581/k581-lys/violin1-i.ly
+index a1647c0a9..0489fdd77 100644
+--- c/ftp/MozartWA/KV581/k581/k581-lys/violin1-i.ly
++++ w/ftp/MozartWA/KV581/k581/k581-lys/violin1-i.ly
+@@ -268,7 +268,7 @@ violinIFirstMov =  \relative e'' {
+     | <a fis'>8 r d'-. r fis-. r a-. r
+     | r4 c2(\fp  a8) r
+     | fis-. r dis-. r c-. r a-. r
+-    | r16  e[(-\parenthesize \f fis gis]  a[ b cis! d!]   e)[ a,( b cis]  d[ e fis gis]
++    | r16  e[(\parentF fis gis]  a[ b cis! d!]   e)[ a,( b cis]  d[ e fis gis]
+ 
+ %%% 190
+     |  a8[  e) cis'-. cis-.]  cis[(  a) e'-. e-.]
+diff --git c/ftp/MozartWA/KV581/k581/k581-lys/violin1-iii.ly w/ftp/MozartWA/KV581/k581/k581-lys/violin1-iii.ly
+index 43ffcd7ab..6987ab181 100644
+--- c/ftp/MozartWA/KV581/k581/k581-lys/violin1-iii.ly
++++ w/ftp/MozartWA/KV581/k581/k581-lys/violin1-iii.ly
+@@ -218,11 +218,11 @@ violinIThirdMov =  \relative cis'' {
+     |  b[ d fis d cis  ais)]
+     |  b[( d]  fis4) r
+     | R2.
+-    |  fis8[(\rfz d]  cis4) r
++    |  fis8[(\rf d]  cis4) r
+     | R2.
+ 
+ %%% 120
+-    |  g'8[(\rfz e]  d4) r
++    |  g'8[(\rf e]  d4) r
+     | R2.
+     | a2.\p ~
+     | a2(  gis4)
+diff --git c/ftp/MozartWA/KV581/k581/k581-lys/violin2-i.ly w/ftp/MozartWA/KV581/k581/k581-lys/violin2-i.ly
+index 24ec11922..96965557c 100644
+--- c/ftp/MozartWA/KV581/k581/k581-lys/violin2-i.ly
++++ w/ftp/MozartWA/KV581/k581/k581-lys/violin2-i.ly
+@@ -149,11 +149,11 @@ violinIIFirstMov =  \relative cis'' {
+     |  dis'16[(\fp fis dis  a)]  a[( dis a  fis)]
+     fis[( a fis  dis)]  dis[( fis dis  a)]
+     | b4 r r2
+-    | r8  a[(-\parenthesize \f c  e)]  a[( c e  a)]
++    | r8  a[(\parentF c  e)]  a[( c e  a)]
+     |  gis16[( b gis  e)]  e[( gis e  b)]
+     b[( e b  gis)]  gis[( b gis  e)]
+-    | a1(-\parenthesize \sf
+-    |   gis8)[-\parenthesize \sf gis-.\p gis-. gis-.]  gis[-. gis-. gis-. gis-.]
++    | a1(\parentSF
++    |   gis8)[\parentSF gis-.\p gis-. gis-.]  gis[-. gis-. gis-. gis-.]
+     | r <fis a>-[ <fis a> <fis a>-] <fis a>-[ <fis a> <fis a> <fis a>-]
+     | r <gis b>-[ <gis b> <gis b>-] <gis b>-[ <gis b> <gis b> <gis b>-]
+     | a2( e
+@@ -240,7 +240,7 @@ violinIIFirstMov =  \relative cis'' {
+     | d8 r a'-. r d-. r fis-. r
+     | r4 a2(\fp  fis8) r
+     | dis-. r a-. r a-. r c,-. r
+-    | cis!4-\parenthesize \f r r16  cis[(\f d e]  fis[ gis a b]
++    | cis!4\parentF r r16  cis[(\f d e]  fis[ gis a b]
+ 
+ %%% 190
+     |  cis8[  a) a'-. a-.]  a[(  e) cis'-. cis-.]
+diff --git c/ftp/MozartWA/KV581/k581/k581-lys/violin2-iii.ly w/ftp/MozartWA/KV581/k581/k581-lys/violin2-iii.ly
+index 5b1fc0876..e3995f287 100644
+--- c/ftp/MozartWA/KV581/k581/k581-lys/violin2-iii.ly
++++ w/ftp/MozartWA/KV581/k581/k581-lys/violin2-iii.ly
+@@ -174,11 +174,11 @@ violinIIThirdMov =  \relative a' {
+     |  fis) fis(  g)
+     | fis2 r4
+     | R2.
+-    | b4(\rfz  cis) r
++    | b4(\rf  cis) r
+     | R2.
+ 
+ %%% 120
+-    | cis4(\rfz  d) r
++    | cis4(\rf  d) r
+     | R2.
+     | fis,2.\p
+     |  e8[( cis e cis e  d)]

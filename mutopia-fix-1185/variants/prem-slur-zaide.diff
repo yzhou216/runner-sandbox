@@ -1,0 +1,11 @@
+--- a/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaZaide/score.ily
++++ b/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaZaide/score.ily
+@@ -247,7 +247,7 @@
+           \voiceTwo la,,2. | \oneVoice \clef "treble"
+           <<
+             {
+-              re'8 fad' mi' sol' \afterGrace fad'4 ( { sol'32[ fad' sol'] }|
++              re'8 fad' mi' sol' \slurDown \afterGrace fad'4 ( { sol'32[ fad' sol'] }|
+               sol'4 -\prall ) dod''4. -\prall
+             } \\
+             { re'4 mi' s | s \slurUp\appoggiatura { fad'16 [ sol' ]} la'4. }

@@ -1,0 +1,8 @@
+--- a/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BAchorus/global.ily
++++ b/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BAchorus/global.ily
+@@ -1,4 +1,5 @@
+ \key sib \major
+ \time 4/4
+ \tempo "Largo" \midiTempo #68
++\overrideBeamSettings #'Staff #'(4 . 4) #'end #'((* . (2 2)))
+ s1*32 \bar "|."

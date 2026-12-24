@@ -1,0 +1,14 @@
+--- a/ftp/BachJS/BWV774/bach-invention-03/bach-invention-03.ly
++++ b/ftp/BachJS/BWV774/bach-invention-03/bach-invention-03.ly
+@@ -31,7 +31,10 @@
+   a'8[ b cis16\mordent d] |					% bar 4
+   cis8[\prall
+   \grace {
+-    b
++    \override Flag.stroke-style = #"grace"
++    \override Flag.stroke-style = #() b
++    \revert Flag.stroke-style
++    \revert Flag.stroke-style
+   }
+ 
+   a cis16 d] |						% bar 5

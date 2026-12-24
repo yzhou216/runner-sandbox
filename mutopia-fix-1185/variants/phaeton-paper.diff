@@ -1,0 +1,21 @@
+--- a/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/layout.ily
++++ b/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/layout.ily
+@@ -8,7 +8,7 @@
+ %%% Paper size options:
+ %%% letter: Letter book option
+ %%% hardcover: Hardcover 210x273 book option
+-%%% otherwise: the paper-size option, A4 by default
++%%% otherwise: A4
+ 
+ #(set! paper-alist
+        (cons '("hardcover" . (cons (* 209.55 mm) (* 273.1 mm)))
+@@ -16,8 +16,7 @@
+ 
+ #(cond ((ly:get-option 'letter) (*paper-size* 'letter))
+        ((ly:get-option 'hardcover) (*paper-size* 'hardcover))
+-       (else (*paper-size* (let ((size (ly:get-option 'paper-size)))
+-                             (if (symbol? size) size (string->symbol size))))))
++       (else (*paper-size* 'a4)))
+ 
+ #(set-default-paper-size (symbol->string (*paper-size*)))
+ 

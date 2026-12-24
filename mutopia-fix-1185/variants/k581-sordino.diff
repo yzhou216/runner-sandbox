@@ -1,0 +1,24 @@
+diff --git i/ftp/MozartWA/KV581/k581/k581-lys/violin1-ii.ly w/ftp/MozartWA/KV581/k581/k581-lys/violin1-ii.ly
+index 556a55ebf..34cdca95f 100644
+--- i/ftp/MozartWA/KV581/k581/k581-lys/violin1-ii.ly
++++ w/ftp/MozartWA/KV581/k581/k581-lys/violin1-ii.ly
+@@ -10,6 +10,7 @@ violinISecondMov =  \relative fis' {
+   \noTupletBracket
+   \tupletSpan 8
+ 
++  \once \override TextScript.extra-offset = #'(0 . -2)
+   fis8[(\p_\markup { \italic { con sordino } }
+   d fis d fis  d)]
+   | g[( d g d g  d)]
+diff --git i/ftp/MozartWA/KV581/k581/k581-lys/violin2-ii.ly w/ftp/MozartWA/KV581/k581/k581-lys/violin2-ii.ly
+index 963ba5f23..59c756917 100644
+--- i/ftp/MozartWA/KV581/k581/k581-lys/violin2-ii.ly
++++ w/ftp/MozartWA/KV581/k581/k581-lys/violin2-ii.ly
+@@ -9,6 +9,7 @@ violinIISecondMov =  \relative a {
+   \noTupletBracket
+   \tupletSpan 8
+ 
++  \once \override TextScript.extra-offset = #'(0 . -3.5)
+   d8[(\p_\markup { \italic { con sordino } }
+   a d a d  a)]
+   |  d[( b d b d  b)]
