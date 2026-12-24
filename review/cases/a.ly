@@ -1,0 +1,25 @@
+mutopiacomposer = "L01"
+  mutopiacomposer = "L02"
+	mutopiacomposer	=	"L03"
+\header{mutopiacomposer="L04"}
+\header {}mutopiacomposer = "NO05"
+title = "x" mutopiacomposer = "L06"
+title = "x"mutopiacomposer = "NO07"
+mutopiacomposer = "L08"mutopiacomposer = "NO09"
+mutopiacomposer = #"L10"
+mutopiacomposer = # "NO11"
+mutopiacomposer = "L12" mutopiacomposer = "L13" mutopiacomposer="L14"
+% mutopiacomposer = "NO15"
+x %{ mutopiacomposer = "NO16" %} mutopiacomposer = "L17"
+%{ start
+mutopiacomposer = "NO18"
+end %}mutopiacomposer = "L19"
+mutopiacomposer =
+  "NO20"
+subtitle = "100%" mutopiacomposer = "NO21-limitation"
+xmutopiacomposer = "NO22"
+%%{ mutopiacomposer = "NO23"
+mutopiacomposer = "L24" % mutopiacomposer = "NO25"
+mutopiacomposer = "BachJS"
+mutopiacomposer = ""
+mutopiacomposer = "L27"\r

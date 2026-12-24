@@ -1,0 +1,137 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Review of MutopiaProject PR #1218 (catalog-keys) at 3e610b4e9
+name: mutopia review 1218g
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+env:
+  HEAD_SHA: 3e610b4e984ff7c49f73dc3d76639181239d349b
+  MASTER_SHA: d3de81b29086be3399c10c38981746f092b582c2
+jobs:
+  awk:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - name: Extract the awk program of the head
+        run: |
+          git clone --quiet --filter=blob:none --no-checkout https://github.com/MutopiaProject/MutopiaProject.git mp
+          git -C mp show "$HEAD_SHA:build-aux/engrave-piece.sh" >engrave-piece.sh
+          sed -n "/xargs --no-run-if-empty --delimiter='\\\\n' awk '\$/,/^' | LC_ALL=C sort --unique)\$/p" engrave-piece.sh | sed '1d;$d' >prog.awk
+          wc -l prog.awk
+          head -n 2 prog.awk
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get install -y busybox original-awk gawk mawk >/dev/null
+          mawk -W version 2>&1 | head -n 1
+          original-awk --version
+          review/awk-cases.sh "$PWD/prog.awk" gawk "gawk --posix" mawk "busybox awk" original-awk
+      - if: runner.os == 'macOS'
+        run: |
+          /usr/bin/awk --version
+          sw_vers
+          review/awk-cases.sh "$PWD/prog.awk" /usr/bin/awk
+  tree:
+    strategy:
+      fail-fast: false
+      matrix:
+        tree: [head, master]
+        shard: [1/6, 2/6, 3/6, 4/6, 5/6, 6/6]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sb
+      - uses: actions/checkout@v7
+        with:
+          repository: MutopiaProject/MutopiaProject
+          fetch-depth: 0
+          path: mp
+      - uses: cachix/install-nix-action@v31
+      - name: Check every piece of the shard
+        run: |
+          cd mp
+          git checkout --quiet --detach "${{ matrix.tree == 'head' && env.HEAD_SHA || env.MASTER_SHA }}"
+          git log -1 --oneline
+          nix develop --command ../sb/review/tree.sh "$HEAD_SHA" "${{ matrix.shard }}" "$GITHUB_WORKSPACE/out"
+      - if: always()
+        run: |
+          tar -czf tree.tgz out
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: tree-${{ matrix.tree }}-${{ strategy.job-index }}
+          path: tree.tgz
+  engrave:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sb
+      - uses: actions/checkout@v7
+        with:
+          repository: MutopiaProject/MutopiaProject
+          fetch-depth: 0
+          path: mp
+      - uses: cachix/install-nix-action@v31
+      - run: |
+          cd mp
+          git checkout --quiet --detach "$HEAD_SHA"
+          nix develop --command ../sb/review/engrave.sh "$GITHUB_WORKSPACE/out" \
+            d3de81b29 81ae0a181 41ae3c15d b8cb8e8c6 3e610b4e9 -- \
+            MozartWA/KV299/Mozart-Concerto ElgarE/there-is-sweet-music WadeJF/adeste
+      - if: always()
+        run: |
+          cd out
+          for p in MozartWA_KV299_Mozart-Concerto ElgarE_there-is-sweet-music WadeJF_adeste; do
+            for pair in d3de81b29:81ae0a181 81ae0a181:41ae3c15d 41ae3c15d:b8cb8e8c6 d3de81b29:3e610b4e9; do
+              a=${pair%:*} b=${pair#*:}
+              printf '== %s %s..%s\n' "$p" "$a" "$b"
+              grep -h 'status\|warnings' "$a/$p.scm" "$b/$p.scm" | tr '\n' ' '; echo
+              diff "$a/$p.sha256" "$b/$p.sha256" || true
+              diff "$a/$p.scm" "$b/$p.scm" | grep -v seconds || true
+            done
+          done | tee summary.txt
+          find . -name '*.pdf' -size +1M -delete
+          cd .. && tar -czf engrave.tgz out
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: engrave
+          path: engrave.tgz
+  fail:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sb
+      - uses: actions/checkout@v7
+        with:
+          repository: MutopiaProject/MutopiaProject
+          ref: ${{ env.HEAD_SHA }}
+          path: mp
+      - uses: cachix/install-nix-action@v31
+      - run: |
+          cd mp
+          nix develop --command ../sb/review/fail.sh "$GITHUB_WORKSPACE/out"
+      - if: always()
+        run: tar -czf fail.tgz out
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: fail
+          path: fail.tgz
