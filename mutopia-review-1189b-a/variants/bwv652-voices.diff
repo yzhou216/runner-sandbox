@@ -1,0 +1,25 @@
+--- a/ftp/BachJS/BWV652/bwv652/bwv652.ly
++++ b/ftp/BachJS/BWV652/bwv652/bwv652.ly
+@@ -32,10 +32,10 @@
+   ragged-last-bottom = ##f
+ }
+ 
+-#(set-default-paper-size "a4" 'landscape)
++#(set-default-paper-size "a4landscape")
+ #(set-global-staff-size 18)
+-halsup            = { \stemUp \tieUp \slurUp }
+-halsdown          = { \stemDown \tieDown \slurDown }
++halsup            = { \voiceOne }
++halsdown          = { \voiceTwo }
+ shiftscriptright  = { \once \override Script.extra-offset = #'( 0.5 . 0 ) }
+ tsdown            = { \once \override TextScript.extra-offset = #'(0 . -0.8) }
+ 
+@@ -410,7 +410,7 @@
+     \global
+     \partial 4 s4
+     s2.*186
+-    s2 h8\rest \stemUp h
++    s2 h8\rest \voiceOne h
+     \shiftOn c4 e,\rest e8\rest e
+     fis4 \clef "alto" f,\rest f8\rest \once \override Stem.length = #6.3 fis
+     %% Takt 190 =================================================

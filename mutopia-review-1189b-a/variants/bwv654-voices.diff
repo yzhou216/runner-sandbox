@@ -1,0 +1,22 @@
+--- a/ftp/BachJS/BWV654/bwv654/bwv654.ly
++++ b/ftp/BachJS/BWV654/bwv654/bwv654.ly
+@@ -21,8 +21,8 @@
+ 
+ \include "deutsch.ly"
+ 
+-halsdown = { \stemDown \tieDown \slurDown }
+-halsup = { \stemUp \tieUp \slurUp}
++halsdown = { \voiceTwo }
++halsup = { \voiceOne }
+ mmrestdownn = { \once \override MultiMeasureRest.staff-position = #-4 }
+ mmrestup = { \once \override MultiMeasureRest.staff-position = #4 }
+ scriptdow = { \once \override Script.extra-offset = #'(0 . -0.3) }
+@@ -35,7 +35,7 @@
+   \accidentalStyle default
+ }
+ 
+-#(set-default-paper-size "a4" 'landscape)
++#(set-default-paper-size "a4landscape")
+ #(set-global-staff-size 18)
+ sopran = {
+   \new Voice \relative g' {
