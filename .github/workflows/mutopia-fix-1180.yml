@@ -45,7 +45,7 @@ env:
   STRICT_BASE: 4c973461104fb66b60759197b10afa16b0fdf340
   STRICT_SHA: 6f2dad1d66023419704dc7a13628c3fa532e121a
   STRICT_REF: strict-1180p
-  ONLY: ""
+  ONLY: "r6c-00-830cb1c r6p-18-00d5fe2 r6v-claro-sd r6v-baba-brio r6v-baba-molto r6v-cat-back6 r6v-cat-tie6 r6v-gg-aot"
   PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-fix-1180
 defaults:

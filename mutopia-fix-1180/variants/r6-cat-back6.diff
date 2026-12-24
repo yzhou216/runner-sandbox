@@ -1,0 +1,11 @@
+--- a/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/catacombae.ily
++++ b/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/catacombae.ily
+@@ -56,7 +56,7 @@
+   | q _\pdim
+   |
+   <<
+-    { \forceShiftBack as2. ( _\ffsf | b2. _\pdim ) }
++    { as2. ( _\ffsf | b2. _\pdim ) }
+     \\
+     { \forceShiftOff <g _~ fs' ^~ >2. | q2. }
+   >>
