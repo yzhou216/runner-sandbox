@@ -1,0 +1,11 @@
+diff --git i/ftp/BachJS/BWV804/Bach-Duet3/Bach-Duet3.ly w/ftp/BachJS/BWV804/Bach-Duet3/Bach-Duet3.ly
+index a42bf32dc..3930bff3e 100644
+--- i/ftp/BachJS/BWV804/Bach-Duet3/Bach-Duet3.ly
++++ w/ftp/BachJS/BWV804/Bach-Duet3/Bach-Duet3.ly
+@@ -115,6 +115,5 @@ staffHarpsichord = \new PianoStaff {
+   page-top-space = #0.0
+   %indent = 0.0
+   line-width = 18.0\cm
+-  ragged-bottom = ##f
+   ragged-last-bottom = ##f
+ }

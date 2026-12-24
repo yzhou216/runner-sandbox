@@ -1,0 +1,28 @@
+diff --git i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/common/definitions.ily w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/common/definitions.ily
+index 63443c7d0..d3eee8a39 100644
+--- i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/common/definitions.ily
++++ w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/common/definitions.ily
+@@ -12,9 +12,9 @@
+ %}
+ 
+ 
+-mbreak={\break}
++mbreak={}
+ %mbreak={}
+-mPageBreak={\pageBreak}
++mPageBreak={}
+ %mPageBreak={}
+ 
+ staffUp = \change Staff = "upper"
+diff --git i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/common/parts-staff-single-instr.ily w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/common/parts-staff-single-instr.ily
+index 61216d151..d779434f7 100644
+--- i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/common/parts-staff-single-instr.ily
++++ w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/common/parts-staff-single-instr.ily
+@@ -28,7 +28,6 @@
+   \layout{
+     \context {
+       \Score
+-      \override NonMusicalPaperColumn.line-break-permission = ##f
+     }
+   }
+ }
