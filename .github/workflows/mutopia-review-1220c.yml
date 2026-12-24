@@ -27,8 +27,8 @@ env:
   PROJECT: MutopiaProject/MutopiaProject
   HEAD_SHA: db7caf74b65db81240a3546c6f72ad9f53e6b039
   BASE_SHA: 5fa3f06f7b7c392a904b76f57d8ed23f39b15d48
-  REUSE_RUN: ""
-  ONLY: ""
+  REUSE_RUN: "51566171814"
+  ONLY: "rialto-c2 rv-g2a rv-g2b"
   PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-review-1220c
 defaults:
@@ -156,16 +156,11 @@ jobs:
       - name: Reproduce the update commits
         working-directory: mutopia
         run: |
-          nix develop --command bash "../$SESSION/reproduce.sh" ../repro \
+          nix develop --command bash "../$SESSION/reproduce2.sh" ../repro \
             c6142d952728e556cc6ad822a76158f3a2085069:GershwinG/rialto_ripples \
             c2e5efae158f87f17a896568dbe6753420bd3e34:VivaldiA/O8/autumn
           cat ../repro/*.stat ../repro/*.diff
           cat ../repro/*.log | head -n 200
-      - name: Run nix fmt at each commit
-        working-directory: mutopia
-        run: |
-          bash -x "../$SESSION/fmtcheck.sh" ../repro/fmt "$BASE_SHA" "$HEAD_SHA" 2>../repro/fmt.trace
-          cat ../repro/fmt/fmt.txt
       - if: always()
         run: tar --create --file=repro.tar repro
       - if: always()
@@ -209,20 +204,16 @@ jobs:
           done
       - name: Compare
         run: |
-          nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/compare.py" "$SESSION/states.json" reports out
+          # shellcheck disable=SC2016
+          jq --arg only "$ONLY" \
+            'if $only == "" then . else map(select(.state as $s | $only | split(" ") | index($s))) end' \
+            "$SESSION/states.json" >states.run.json
+          nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/compare.py" states.run.json reports out
           cat out/summary.txt
-          nix shell --impure --expr "$PYENV" --command bash "$SESSION/crops-all.sh" "$SESSION/states.json" pdfs out || true
+          nix shell --impure --expr "$PYENV" --command bash "$SESSION/crops-all.sh" states.run.json pdfs out || true
           mkdir -p out/reports
           cp -r reports/. out/reports/
           find out/reports -name 'meta.scm' -delete
-      - name: Compare the MIDI files with those of the old site
-        run: |
-          mkdir -p old
-          curl --fail --location --silent --show-error --output old/rialto.zip https://www.mutopiaproject.org/ftp/GershwinG/rialto_ripples/rialto_ripples-mids.zip
-          curl --fail --location --silent --show-error --output old/autumn.zip https://www.mutopiaproject.org/ftp/VivaldiA/O8/autumn/autumn-mids.zip
-          nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/midicmp.py" old/rialto.zip pdfs/rialto-c2/dist/ftp/GershwinG/rialto_ripples >out/midi-rialto.txt
-          nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/midicmp.py" old/autumn.zip pdfs/autumn-c4/dist/ftp/VivaldiA/O8/autumn >out/midi-autumn.txt
-          cat out/midi-*.txt
       - if: always()
         run: tar --create --file=out.tar out
       - if: always()
@@ -230,4 +221,47 @@ jobs:
         with:
           name: out
           path: out.tar
+          retention-days: 30
+  digits:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - state: rialto-c2
+            piece: GershwinG/rialto_ripples
+          - state: autumn-c4
+            piece: VivaldiA/O8/autumn
+          - state: hrn3-c1
+            piece: MozartWA/KV447/mozart-hrn-3
+          - state: romanze-c1
+            piece: SchumannR/O28/romanze-op28-2
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: pdfs-${{ matrix.state }}
+          run-id: ${{ env.REUSE_RUN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: dl
+      - name: Classify the digits on staff lines and list the marks
+        env:
+          PIECE: ${{ matrix.piece }}
+          STATE: ${{ matrix.state }}
+        run: |
+          mkdir -p w out
+          tar --extract --file=dl/pdfs.tar --directory=w
+          nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/digits.py" "w/dist/ftp/$PIECE" >"out/$STATE.tsv"
+          grep --count . "out/$STATE.tsv"
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: digits-${{ matrix.state }}
+          path: out
           retention-days: 30

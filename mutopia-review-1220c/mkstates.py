@@ -54,7 +54,8 @@ states += [
          patch="", head=True),
 ]
 VARIANTS = {
-    "rialto": ["rv-stemdown", "rv-b1", "rv-b3", "rv-shift", "rv-g2stem", "rv-g1neutral", "rv-bnpad"],
+    "rialto": ["rv-stemdown", "rv-b1", "rv-b3", "rv-shift", "rv-g2stem", "rv-g1neutral", "rv-bnpad",
+               "rv-g2a", "rv-g2b"],
     "autumn": ["av-rb", "av-stem", "av-beam", "av-1v", "av-3v", "av-3sd", "av-kil", "av-osp", "av-tr"],
 }
 for short, names in VARIANTS.items():
