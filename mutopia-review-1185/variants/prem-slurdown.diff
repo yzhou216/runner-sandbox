@@ -1,0 +1,28 @@
+diff --git i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaBagatelle/score.ily w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaBagatelle/score.ily
+index b069444df..9cf7f5bd6 100644
+--- i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaBagatelle/score.ily
++++ w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaBagatelle/score.ily
+@@ -21,8 +21,8 @@
+           <sold' si'>4( <la' do''>8) r <sol' si'>4 |
+           <<
+             {
+-              \slurDown \appoggiatura si'8 \voiceOne <mi'' do''>4 re'' sol'' |
+-              \slurDown \appoggiatura fad''8 mi''4 fad'' \mordent sol''8 la''32 sol'' fad'' sol''
++              \appoggiatura si'8 \voiceOne <mi'' do''>4 re'' sol'' |
++              \appoggiatura fad''8 mi''4 fad'' \mordent sol''8 la''32 sol'' fad'' sol''
+             } \\
+             {
+               sol'4 si' re'' |
+diff --git i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaZaide/score.ily w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaZaide/score.ily
+index 6e4009d4e..1e82dde11 100644
+--- i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaZaide/score.ily
++++ w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaZaide/score.ily
+@@ -247,7 +247,7 @@
+           \voiceTwo la,,2. | \oneVoice \clef "treble"
+           <<
+             {
+-              re'8 fad' mi' sol' \slurDown \afterGrace fad'4 ( { sol'32[ fad' sol'] }|
++              re'8 fad' mi' sol' \afterGrace fad'4 ( { sol'32[ fad' sol'] }|
+               sol'4 -\prall ) dod''4. -\prall
+             } \\
+             { re'4 mi' s | s \slurUp\appoggiatura { fad'16 [ sol' ]} la'4. }

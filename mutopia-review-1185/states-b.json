@@ -1,50 +1,5 @@
 [
   {
-    "state": "v-bux-ot",
-    "sha": "100f18c719dd2ef62fc9a62ef6a0d9d72eb2ee90",
-    "piece": "BuxtehudeD/Wv185/BuxWv185",
-    "kind": "variant",
-    "parent": "bux-3",
-    "patch": "variants/bux-ot.diff",
-    "head": false
-  },
-  {
-    "state": "v-mend-legato",
-    "sha": "100f18c719dd2ef62fc9a62ef6a0d9d72eb2ee90",
-    "piece": "Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6",
-    "kind": "variant",
-    "parent": "mend-3",
-    "patch": "variants/mend-legato.diff",
-    "head": false
-  },
-  {
-    "state": "v-mend-nonull",
-    "sha": "100f18c719dd2ef62fc9a62ef6a0d9d72eb2ee90",
-    "piece": "Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6",
-    "kind": "variant",
-    "parent": "mend-3",
-    "patch": "variants/mend-nonull.diff",
-    "head": false
-  },
-  {
-    "state": "v-pha-bar",
-    "sha": "100f18c719dd2ef62fc9a62ef6a0d9d72eb2ee90",
-    "piece": "LullyJB/LWV61/LWV61Phaeton",
-    "kind": "variant",
-    "parent": "pha-8",
-    "patch": "variants/pha-bar.diff",
-    "head": false
-  },
-  {
-    "state": "v-sum-norb",
-    "sha": "100f18c719dd2ef62fc9a62ef6a0d9d72eb2ee90",
-    "piece": "VivaldiA/O8/summer",
-    "kind": "variant",
-    "parent": "sum-3",
-    "patch": "variants/sum-norb.diff",
-    "head": false
-  },
-  {
     "state": "v-b549-offfm228",
     "sha": "100f18c719dd2ef62fc9a62ef6a0d9d72eb2ee90",
     "piece": "BachJS/BWV549/BWV549prelude",
@@ -105,6 +60,69 @@
     "kind": "variant",
     "parent": "b599-2",
     "patch": "variants/b599-voice.diff",
+    "head": false
+  },
+  {
+    "state": "v-bux-ot",
+    "sha": "100f18c719dd2ef62fc9a62ef6a0d9d72eb2ee90",
+    "piece": "BuxtehudeD/Wv185/BuxWv185",
+    "kind": "variant",
+    "parent": "bux-3",
+    "patch": "variants/bux-ot.diff",
+    "head": false
+  },
+  {
+    "state": "v-pha-bar",
+    "sha": "100f18c719dd2ef62fc9a62ef6a0d9d72eb2ee90",
+    "piece": "LullyJB/LWV61/LWV61Phaeton",
+    "kind": "variant",
+    "parent": "pha-8",
+    "patch": "variants/pha-bar.diff",
+    "head": false
+  },
+  {
+    "state": "v-sum-norb",
+    "sha": "100f18c719dd2ef62fc9a62ef6a0d9d72eb2ee90",
+    "piece": "VivaldiA/O8/summer",
+    "kind": "variant",
+    "parent": "sum-3",
+    "patch": "variants/sum-norb.diff",
+    "head": false
+  },
+  {
+    "state": "v-prem-yoff",
+    "sha": "100f18c719dd2ef62fc9a62ef6a0d9d72eb2ee90",
+    "piece": "RoyerJNP/PremierLivre",
+    "kind": "variant",
+    "parent": "prem-8",
+    "patch": "variants/prem-yoff.diff",
+    "head": false
+  },
+  {
+    "state": "v-prem-slurdown",
+    "sha": "100f18c719dd2ef62fc9a62ef6a0d9d72eb2ee90",
+    "piece": "RoyerJNP/PremierLivre",
+    "kind": "variant",
+    "parent": "prem-8",
+    "patch": "variants/prem-slurdown.diff",
+    "head": false
+  },
+  {
+    "state": "v-tri-stem",
+    "sha": "100f18c719dd2ef62fc9a62ef6a0d9d72eb2ee90",
+    "piece": "SzervacA/Tritto",
+    "kind": "variant",
+    "parent": "tri-1",
+    "patch": "variants/tri-stem.diff",
+    "head": false
+  },
+  {
+    "state": "v-k581-raise155",
+    "sha": "100f18c719dd2ef62fc9a62ef6a0d9d72eb2ee90",
+    "piece": "MozartWA/KV581/k581",
+    "kind": "variant",
+    "parent": "k581-12",
+    "patch": "variants/k581-raise155.diff",
     "head": false
   }
 ]
