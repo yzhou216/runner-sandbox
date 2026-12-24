@@ -1,0 +1,86 @@
+diff --git i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3.ly w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3.ly
+index b03e6d0..7871a6c 100644
+--- i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3.ly
++++ w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3.ly
+@@ -100,7 +100,7 @@ ViolinoPrincipaleAutumnThree =  {
+         f'8 f16 f a, a |
+         f' f f f bes, bes |
+         % 55
+-        g'8 g16 g b,! b |
++        g'8 g16 g b, b |
+         g' g g g c, c |
+         a'8 a16 a cis, cis
+         a' a a a d, d
+@@ -124,7 +124,7 @@ ViolinoPrincipaleAutumnThree =  {
+   \tupletSpan 8
+   \relative f'' {
+     \tuplet 6/4 {
+-      b!32[( f g, g, g' f')]	b!32[( f g, g, g' f')]	b!32[( f g, g, g' f')] |
++      b32[( f g, g, g' f')]	b32[( f g, g, g' f')]	b32[( f g, g, g' f')] |
+     }
+   }
+   % 60
+@@ -154,7 +154,7 @@ ViolinoPrincipaleAutumnThree =  {
+       <g g'>: ~
+       <g g'>: ~
+       <g g'>:
+-      % I cannot get this stem to go down!!!
++      % I cannot get this stem to go down!!
+ %%%\override Stem.direction = #-1
+       g16. g''32_"Tutti" c''8 c'' |
+     }
+@@ -189,22 +189,22 @@ ViolinoPrincipaleAutumnThree =  {
+       a[ f c]  	a[ f c]
+     } 	f16 r |
+     \tuplet 3/2 {
+-      d''16[ c32( bes a g]	fis16[ e d]) 	fis![( a c]) |
++      d''16[ c32( bes a g]	fis16[ e d]) 	fis[( a c]) |
+       b[ g d] 	b[ g d]
+     } 	g16 r |
+     % 90
+     \tuplet 3/2 {
+-      e''16[ d32( c b a]	gis16[ fis e]) 	gis![( b! d]) |
++      e''16[ d32( c b a]	gis16[ fis e]) 	gis[( b d]) |
+       c[ a e] 	c[ a e]
+     } 	a16 r |
+     \tuplet 3/2 {
+-      d'16[ f d] 	b[ d b] 	g[ b! g] |
+-      d[ g d] 	b[ d b] 	g[ b! g] |
++      d'16[ f d] 	b[ d b] 	g[ b g] |
++      d[ g d] 	b[ d b] 	g[ b g] |
+       d[ b d]		g[ d g]
+-    } 	b!16 r |
++    } 	b16 r |
+     % 95
+     \tuplet 3/2 { g16[ d g]	b[ g b] } 	d16 r |
+-    \tuplet 3/2 { b16[ g b] 	d[ b! d] }	g16 r |
++    \tuplet 3/2 { b16[ g b] 	d[ b d] }	g16 r |
+     c,16._"Tutti" g'32 c,8 c |
+     c16. g'32 c,8 c |
+     c16. g'32 f8 e |
+@@ -220,10 +220,10 @@ ViolinoPrincipaleAutumnThree =  {
+       a[ f a]	f[ c f]	c[ a c] |
+       a[ f a]	c[ a c]	ees[ c ees] |
+       d[ bes d]	f[ d f]	bes[ f bes] |
+-      cis,[ g cis]	e[ cis! e]	g[ e g] |
++      cis,[ g cis]	e[ cis e]	g[ e g] |
+       % 110
+       f[ d f]	a[ f a] 	f[ d f] |
+-      gis,[ e gis]	b[ gis! b]	d[ b! d] |
++      gis,[ e gis]	b[ gis b]	d[ b d] |
+       c[ a c] 	ees[ c ees]	c[ a c] |
+       bes[ g bes] 	d[ bes d]	bes[ g bes] |
+       a[ f a]	c[ a c]	f[ c f] |
+@@ -263,9 +263,9 @@ ViolinoPrincipaleAutumnThree =  {
+     % 135
+     g32[ bes'( d c] bes[ a g f] e[ d c bes]) |
+     aes4. |
+-    c,8( e!  f) |
+-    ges( a!  bes) |
+-    c( des  e!) |
++    c,8( e  f) |
++    ges( a  bes) |
++    c( des  e) |
+     % 140
+     f8 ~ f32[ a f c]	a[ c a f] |
+     c16 f g4\trill |

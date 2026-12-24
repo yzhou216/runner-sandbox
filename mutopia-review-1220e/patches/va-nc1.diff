@@ -1,0 +1,44 @@
+diff --git i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn1.ly w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn1.ly
+index 1507c91..b1edbf5 100644
+--- i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn1.ly
++++ w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn1.ly
+@@ -102,18 +102,18 @@ ViolinoPrincipaleAutumnOne =  {
+     f''8[ e32 ( d c b ]  a[ g f e d c b  a) ]	gis4 r |
+     r8 gis'' ( a  b)	f2 ~ |
+     % 45
+-    f2	\tuplet 3/2 { d16[ f d]  b[ d b]  gis[ b! gis]  e[ gis! e] } |
++    f2	\tuplet 3/2 { d16[ f d]  b[ d b]  gis[ b gis]  e[ gis e] } |
+     cis4 r	r8 cis'' ( d  e) |
+     g,1 |
+-    \tuplet 3/2 { g16[ bes g]  e[ g e]  cis[ e cis]  g[ cis! g] }	fis4 r |
++    \tuplet 3/2 { g16[ bes g]  e[ g e]  cis[ e cis]  g[ cis g] }	fis4 r |
+     \tuplet 3/2 {
+-      c''16[ ees d] c[ d ees]  a,[ c bes] a[ bes c]	fis,[ a g] fis![ g a]  c,[ ees d] c[ d ees!] |
++      c''16[ ees d] c[ d ees]  a,[ c bes] a[ bes c]	fis,[ a g] fis[ g a]  c,[ ees d] c[ d ees] |
+       % 50
+-      a,[ c bes] a[ bes c]  fis,[ a g] fis![ g a]
++      a,[ c bes] a[ bes c]  fis,[ a g] fis[ g a]
+     }	bes4\trill c\trill |
+     d\trill ( e\trill fis\trill  g)\trill |
+     a\trill (  bes)\trill	c2 ~ |
+-    c32 bes ( a g  fis e d c  bes a g f  e d c bes64  a64)	g8 g'' r fis! |
++    c32 bes ( a g  fis e d c  bes a g f  e d c bes64  a64)	g8 g'' r fis |
+     r a r g 	r c r bes |
+     % 55
+     r aes r g 	r ees r d |
+@@ -134,12 +134,12 @@ ViolinoPrincipaleAutumnOne =  {
+     a d d f f a a f, 	f d d a a d d d' |
+     d f f a a d d f,, 	f d d a a d d d' |
+     % 70
+-    d4 ~  d32[ cis ( b a b! cis! d64 e f  g) ] 	a4 ~ a8. cis,16 |
+-    % I wonder if that last cis should be c?  it has no accidental in the score
++    d4 ~  d32[ cis ( b a b cis d64 e f  g) ] 	a4 ~ a8. cis,16 |
++    % I wonder if that last cis should be c  it has no accidental in the score
+     c4 ~  c32[ bes ( a g a bes c64 d e  f) ]	g4 ~ g8. bes,16 |
+     bes4 ~  bes32[ a ( g f g a bes64 c d  e) ]	f2 |
+     e16 c c, bes''  a f c, a''	g e c, bes''  a f c, a'' |
+-    g4 r32  c,[ ( d e f g a  b) ]	c8 b!4 a8 ~ |
++    g4 r32  c,[ ( d e f g a  b) ]	c8 b4 a8 ~ |
+     % 75
+     a g4 f8 	e16 c c,8  r16 c'' b a |
+     g,,16 b'' a g  g,, a''g f 	g,, g'' f e  g,, f'' e d |

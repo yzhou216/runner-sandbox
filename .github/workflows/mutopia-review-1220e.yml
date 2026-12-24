@@ -27,7 +27,7 @@ concurrency:
 env:
   PROJECT: MutopiaProject/MutopiaProject
   HEAD_SHA: f060ae2dfdd6234f8e7baf5267b461eb405904e3
-  ONLY: ""
+  ONLY: "rialto-h autumn-h vr-b12 vr-b12t vr-b12d va-span1 va-span3 va-nc1 va-nc2d va-nc3 va-ncx"
   PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-review-1220e
 defaults:
