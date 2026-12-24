@@ -1,0 +1,13 @@
+diff --git i/ftp/BeethovenLv/O111/lvb_sonate_111_1/lvb_sonate_111_1-lys/lvb_sonate_111_1_1.ly w/ftp/BeethovenLv/O111/lvb_sonate_111_1/lvb_sonate_111_1-lys/lvb_sonate_111_1_1.ly
+index 36be702a7..72d34c462 100644
+--- i/ftp/BeethovenLv/O111/lvb_sonate_111_1/lvb_sonate_111_1-lys/lvb_sonate_111_1_1.ly
++++ w/ftp/BeethovenLv/O111/lvb_sonate_111_1/lvb_sonate_111_1-lys/lvb_sonate_111_1_1.ly
+@@ -32,7 +32,7 @@ pianoone = {
+   <d'! g'! b'>8\sf\staccato r8 r4 r4 << { g'4^\p( a' b' c'') } \\ { b8\rest c'8 <c' fis'>4 <d' f'> <ees' g'> } >>
+   <ees' a' c''>8..([ <d' g' b'>32]) <d' g' b'>4. r8 r4
+   \clef bass << { g4^\p } \\ { a,8\rest c8 } >> <c fis a>4( <d f b> <ees g c'>) <ees aes c'>8..( <d g b>32)
+-  <d g b>2\sustainDown <d g b>4.. <d g b>16\sustainUp <d g b>1\pp \break
++  <d g b>2\sustainDown <d g b>4.. <d g b>16\sustainUp <d g b>1\pp 
+ 
+   \tempo 4 = 128
+   \setTextCresc <d g b d'>1\<^\markup { \large "Allegro con brio ed appassionato." }

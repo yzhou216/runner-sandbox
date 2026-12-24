@@ -1,0 +1,13 @@
+diff --git i/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/agrements.ily w/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/agrements.ily
+index e4298d3c3..2795b40f1 100644
+--- i/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/agrements.ily
++++ w/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/agrements.ily
+@@ -355,7 +355,7 @@
+           }
+           \new Staff {
+             \clef treble
+-            \stemUp
++            
+             g'8[_2 _\markup \column { \null "second progrès" }
+             a'_3
+             b']_4_"x"

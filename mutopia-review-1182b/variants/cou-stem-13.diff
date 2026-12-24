@@ -1,0 +1,13 @@
+diff --git i/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/agrements.ily w/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/agrements.ily
+index e4298d3c3..3438f4fd1 100644
+--- i/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/agrements.ily
++++ w/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/agrements.ily
+@@ -505,7 +505,7 @@
+         }
+         \new Staff {
+           \clef treble
+-          \stemDown
++          
+           s4
+           e''2(^\markup { \null \raise #0.5 "1" }
+           \grace {

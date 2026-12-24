@@ -1,0 +1,13 @@
+diff --git i/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/prelude1.ly w/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/prelude1.ly
+index 0c51d8a50..747577288 100644
+--- i/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/prelude1.ly
++++ w/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/prelude1.ly
+@@ -56,7 +56,7 @@ global = {
+         <<
+           \new Voice {
+             \voiceTwo s4 s8 \stemUp f8 ~ f4 ~
+-            \stemDown f4. e8 ~ e2
++             f4. e8 ~ e2
+           }
+           \new Voice {
+             \voiceTwo d4 ~ d s4

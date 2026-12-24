@@ -31,7 +31,7 @@ env:
   BASE_SHA: e5db2bfbf97903549c163cb20b9ecb3856cc55f7
   OLD_HEAD: dad657cc8e78278aa457a7d5db2064894786380c
   STRICT_SHA: 5470049554650eae86cceb547c80e914b8e65765
-  ONLY: ""
+  ONLY: "v2-bwv-fnp28 v2-cho-dir-1 v2-cho-dir-10 v2-cho-dir-11 v2-cho-dir-12 v2-cho-dir-13 v2-cho-dir-14 v2-cho-dir-15 v2-cho-dir-16 v2-cho-dir-17 v2-cho-dir-18 v2-cho-dir-2 v2-cho-dir-3 v2-cho-dir-4 v2-cho-dir-5 v2-cho-dir-6 v2-cho-dir-7 v2-cho-dir-8 v2-cho-dir-9 v2-cou-slur-1 v2-cou-slur-10 v2-cou-slur-11 v2-cou-slur-12 v2-cou-slur-13 v2-cou-slur-14 v2-cou-slur-15 v2-cou-slur-16 v2-cou-slur-17 v2-cou-slur-18 v2-cou-slur-19 v2-cou-slur-2 v2-cou-slur-20 v2-cou-slur-21 v2-cou-slur-22 v2-cou-slur-23 v2-cou-slur-3 v2-cou-slur-4 v2-cou-slur-5 v2-cou-slur-6 v2-cou-slur-7 v2-cou-slur-8 v2-cou-slur-9 v2-cou-stem-1 v2-cou-stem-10 v2-cou-stem-11 v2-cou-stem-12 v2-cou-stem-13 v2-cou-stem-14 v2-cou-stem-15 v2-cou-stem-16 v2-cou-stem-17 v2-cou-stem-18 v2-cou-stem-2 v2-cou-stem-3 v2-cou-stem-4 v2-cou-stem-5 v2-cou-stem-6 v2-cou-stem-7 v2-cou-stem-8 v2-cou-stem-9 v2-cou-tie-1 v2-cou-tie-2 v2-cou-tie-3 v2-cou-tie-4 v2-cou-tie-5 v2-cou-tie-6 v2-cou-tie-7 v2-cou-tie-8 v2-cou-tie-9 v2-cou-vsp v2-don-brk2 v2-don-dir-1 v2-don-dir-2 v2-don-dir-3 v2-don-dir-4 v2-don-dir-5 v2-don-dir-6 v2-don-dir-7 v2-don-dir-8 v2-don-dir-9 v2-lvb-brk-1 v2-lvb-brk-2 v2-lvb-brk-3 v2-lvb-brk-4 v2-min-su-all-1 v2-min-su-all-10 v2-min-su-all-11 v2-min-su-all-12 v2-min-su-all-13 v2-min-su-all-14 v2-min-su-all-15 v2-min-su-all-16 v2-min-su-all-17 v2-min-su-all-18 v2-min-su-all-19 v2-min-su-all-2 v2-min-su-all-20 v2-min-su-all-21 v2-min-su-all-22 v2-min-su-all-23 v2-min-su-all-3 v2-min-su-all-4 v2-min-su-all-5 v2-min-su-all-6 v2-min-su-all-7 v2-min-su-all-8 v2-min-su-all-9 bwv-11 cho-5 cou-14 don-1 lvb-0 min-12"
   PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-review-1182b
   PIECES: >-
@@ -198,6 +198,13 @@ jobs:
   strict:
     runs-on: ubuntu-latest
     timeout-minutes: 170
+    # Run 2: strict-ci at 945bd2136 already holds the restacked head
+    # 9f79fcc0b, whose piece directories are those of ee4fb965e
+    env:
+      HEAD_SHA: 9f79fcc0b148b806ee1a060084955bec686d7c6f
+      OLD_HEAD: 9f79fcc0b148b806ee1a060084955bec686d7c6f
+      BASE_SHA: 36f9cc3f019d3ec496810c1c1a98b36fcc22dd1c
+      STRICT_SHA: 945bd2136a0029e8578084327266a23f361bff29
     steps:
       - uses: actions/checkout@v7
         with:

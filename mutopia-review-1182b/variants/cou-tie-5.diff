@@ -1,0 +1,13 @@
+diff --git i/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/prelude4.ly w/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/prelude4.ly
+index 4f1241af2..fb02c35a7 100644
+--- i/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/prelude4.ly
++++ w/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/prelude4.ly
+@@ -121,7 +121,7 @@ shiftOnce = { \once \override NoteColumn.horizontal-shift = #1 }
+         e)^\prall ees^\mordent |
+         d ~ d | \oneVoice
+         g,8 g16-1 f-2 e-3 d-4 c-3 bes,-4 a,8-5 a16 g f e d c
+-        bes,8 bes16 a g f e d \tieUp c4 ~ c8 \tieNeutral bes,16^\prall a, |
++        bes,8 bes16 a g f e d  c4 ~ c8  bes,16^\prall a, |
+         g,16 a g f d16.^\prall c32 d e f g a4^\mordent r16 a, bes, c |
+         d,4 e,-\prall f,8 g, a,16 bes, a, bes, |
+         c4.( \tuplet 3/2 { bes,32 a, g, f, e, d, } c,2) |

@@ -1,0 +1,13 @@
+diff --git i/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/prelude5.ly w/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/prelude5.ly
+index 5e7cab5f0..137de3c0d 100644
+--- i/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/prelude5.ly
++++ w/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/prelude5.ly
+@@ -63,7 +63,7 @@ global = {
+         s1 |
+         s2. s16 e'16 dis'8 |
+         s16 s32 e'32 e'8 ~ e'8. e'16 ~ e'16 e'16 fis'8 ~ fis'8. fis'16 ~|
+-        fis'16 fis'16 e'8 ~ e'4 ~ e'16. gis'32-4 fis'32-3 e'32-2 d'32-3 cis'32-2 \slurUp \appoggiatura cis'8 b4
++        fis'16 fis'16 e'8 ~ e'4 ~ e'16. gis'32-4 fis'32-3 e'32-2 d'32-3 cis'32-2  \appoggiatura cis'8 b4
+         << {s8 a'16 e'16 ~ e'4 ~ e'2 } { s4 cis'4 ~ cis'2 } >>
+       }
+     >>

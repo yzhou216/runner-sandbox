@@ -1,0 +1,13 @@
+diff --git i/ftp/DonizettiG/quart18/quart18-lys/viola-i.ily w/ftp/DonizettiG/quart18/quart18-lys/viola-i.ily
+index 885e77b53..2e967aec8 100644
+--- i/ftp/DonizettiG/quart18/quart18-lys/viola-i.ily
++++ w/ftp/DonizettiG/quart18/quart18-lys/viola-i.ily
+@@ -238,7 +238,7 @@ violaFirstMov =  \relative g {
+ 
+   \alternative {
+     {
+-      | g2 \stemUp c4.(  b16[  a)] \stemNeutral
++      | g2  c4.(  b16[  a)] 
+       | g2 fis!
+     }
+ 

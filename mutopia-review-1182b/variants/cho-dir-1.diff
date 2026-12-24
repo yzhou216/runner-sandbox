@@ -1,0 +1,13 @@
+diff --git i/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly w/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly
+index 6444a04cf..199bf9bf6 100644
+--- i/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly
++++ w/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly
+@@ -102,7 +102,7 @@ rightHandUpper = \relative {
+   | cs2.
+   | cs4 bs8 <bs, gs' bs> <bs a'> <bs gs'>
+   | e'2.
+-  | e4 ( ds8 \stemDown <b ds> <b cs> b )
++  | e4 ( ds8  <b ds> <b cs> b )
+   | \stemUp gs'4 ( gs8 gs fss ds )
+   | fs4 ( fs8 fs es cs )
+   | e8 ( ds e gs4 fs8

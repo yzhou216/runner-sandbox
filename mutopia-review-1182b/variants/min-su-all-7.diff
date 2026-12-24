@@ -1,0 +1,13 @@
+diff --git i/ftp/AdamA/minuit_chretiens/minuit_chretiens.ly w/ftp/AdamA/minuit_chretiens/minuit_chretiens.ly
+index 753e3381f..2b2676936 100644
+--- i/ftp/AdamA/minuit_chretiens/minuit_chretiens.ly
++++ w/ftp/AdamA/minuit_chretiens/minuit_chretiens.ly
+@@ -85,7 +85,7 @@ zzd = \times 2/3 {\stemUp \pb mi8 ([ lad8 sol8 \pd mi'8 \pb lad,8 sol8 ]) }
+ zze = \times 2/3 {\stemUp \pb mi8 ([ \pd si'8 \pb sol8 \pd mi'8 si8 \pb sol8 ]) }
+ zzf = \times 2/3 {\stemUp \pb fad8 ([ \pd si8 \pb la8 \pd re8 \pb si8 la8 ]) }
+ zzg = << { \pb \override Stem #'transparent = ##t mi2 } \\ \times 2/3 {\stemUp \pb \once \override NoteHead #'transparent = ##t mi8 ([ \pd do'8  \pb la8 \pd mi'8 do8 \pb la8 ]) } >>
+-zzh = << { \pb \override Stem #'transparent = ##t re2 } \\ \times 2/3 {\stemUp \pb \once \override NoteHead #'transparent = ##t re8 ([ \pd si'8  \pb sol8 \pd mi'8 si8 \pb sol8 ]) } >>
++zzh = << { \pb \override Stem #'transparent = ##t re2 } \\ \times 2/3 {\pb \once \override NoteHead #'transparent = ##t re8 ([ \pd si'8  \pb sol8 \pd mi'8 si8 \pb sol8 ]) } >>
+ zzi = << { \pb \override Stem #'transparent = ##t fa2 } \\ \times 2/3 {\stemUp \pb \once \override NoteHead #'transparent = ##t fa8 ([ \pd re'8  \pb la8 \pd fa'8 re8 \pb la8 ]) } >>
+ zzj = << { \pb \override Stem #'transparent = ##t mi2 } \\  \times 2/3 {\stemUp \pb \once \override NoteHead #'transparent = ##t mi8 ([ \pd si'8 \pb sol8 \pd mi'8 si8 \pb sol8 ]) } >>
+ zzk = << { \pb \override Stem #'transparent = ##t mi2 } \\ \times 2/3 {\stemUp \pb \once \override NoteHead #'transparent = ##t mi8 ([ \pd do'8  \pb la8 \pd re8 do8 \pb la8 ]) } >>zzl = << { \pb \override Stem #'transparent = ##t fa2 } \\ \times 2/3 {\stemUp \pb  \once \override NoteHead #'transparent = ##t fa8 ([ \pd si \pb sol \pd re' si \pb sol ]) } >>

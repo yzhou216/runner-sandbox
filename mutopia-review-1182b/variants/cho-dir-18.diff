@@ -1,0 +1,13 @@
+diff --git i/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly w/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly
+index 6444a04cf..799144b29 100644
+--- i/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly
++++ w/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly
+@@ -438,7 +438,7 @@ leftHand = \relative {
+   \barNumberCheck 65
+   | \fzLeft af,,8 <af' ef'> q <af ef' bf'> <ef' bf'> q
+   | <ef af ef'>8 q q q q q
+-  | \stemDown \fzLeft af,,8 <f'' af df f> q q q q
++  |  \fzLeft af,,8 <f'' af df f> q q q q
+   | <g bf df g>8 q q <af df af'> q q
+   | \fzLeft af,,8 <g'' bf g'> q q q q
+   | <af c gf'>8 q q <f af f'> q q

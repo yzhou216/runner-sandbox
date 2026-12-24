@@ -1,0 +1,13 @@
+diff --git i/ftp/DonizettiG/quart18/quart18-lys/violin2-iv.ily w/ftp/DonizettiG/quart18/quart18-lys/violin2-iv.ily
+index a07ee3021..abf1957df 100644
+--- i/ftp/DonizettiG/quart18/quart18-lys/violin2-iv.ily
++++ w/ftp/DonizettiG/quart18/quart18-lys/violin2-iv.ily
+@@ -26,7 +26,7 @@ violinIIFourthMov =  \relative ais {
+ 
+   % 10
+   |  e8.[ e32 e]  e8[ e]  e[ e]
+-  |  dis[ e] \slurUp <ais,  e'>4( <b dis>8) r \slurNeutral
++  |  dis[ e]  <ais,  e'>4( <b dis>8) r 
+   | R2.*2
+   \tag #'autograph {
+     |  bes8.[ <des bes'>32 <des bes'>] <des: bes':>2

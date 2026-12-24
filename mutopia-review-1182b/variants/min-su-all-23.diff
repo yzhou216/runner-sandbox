@@ -1,0 +1,13 @@
+diff --git i/ftp/AdamA/minuit_chretiens/minuit_chretiens.ly w/ftp/AdamA/minuit_chretiens/minuit_chretiens.ly
+index 753e3381f..d3b1106fb 100644
+--- i/ftp/AdamA/minuit_chretiens/minuit_chretiens.ly
++++ w/ftp/AdamA/minuit_chretiens/minuit_chretiens.ly
+@@ -289,7 +289,7 @@ basse = \relative do, {
+   << { \pb \stemDown \override Staff.NoteCollision  #'merge-differently-headed = ##t fa,,4 } \\ \times 2/3 {\stemUp  fa8 [ re'8 fa8 ] } >>
+   %30
+   << { \pb \stemDown \override Staff.NoteCollision  #'merge-differently-headed = ##t sol,2 } \\ \times 2/3 {\stemUp  \slurDown sol8 ([ do8 mi8 sol8 mi8 do8 ]) } >>
+-  << { \pb \stemDown \override Staff.NoteCollision  #'merge-differently-headed = ##t sol2 } \\ \times 2/3 {\stemUp  \slurDown sol8 ([ re'8 fa8 sol8 fa8 re8 ]) } >>
++  << { \pb \stemDown \override Staff.NoteCollision  #'merge-differently-headed = ##t sol2 } \\ \times 2/3 { \slurDown sol8 ([ re'8 fa8 sol8 fa8 re8 ]) } >>
+   %31
+   \times 2/3 {\stemDown \slurUp do8 ([ mi8 sol8 do8 mi8 sol8]) }
+   \times 2/3 {\stemDown \slurUp do8 ([ sol8 mi8 do8 sol8 mi8]) }

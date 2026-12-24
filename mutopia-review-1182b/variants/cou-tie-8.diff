@@ -1,0 +1,13 @@
+diff --git i/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/prelude7.ly w/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/prelude7.ly
+index cf4f6b81f..83f7261b3 100644
+--- i/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/prelude7.ly
++++ w/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/prelude7.ly
+@@ -147,7 +147,7 @@ revertBeamedStemLength = {
+         r16 c' bes8 s2. |
+         %% 17
+         s1 |
+-        s2 \voiceOne s8 \tieDown f' ~ f'4*1/4 s8. |
++        s2 \voiceOne s8  f' ~ f'4*1/4 s8. |
+         %% 19
+         s1 |
+         s8 \voiceOne g ~ g4*1/4 s8. s8 g' ~ g'4*1/4 s8. |

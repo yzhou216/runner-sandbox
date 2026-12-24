@@ -1,0 +1,13 @@
+diff --git i/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/agrements.ily w/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/agrements.ily
+index e4298d3c3..c22841de6 100644
+--- i/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/agrements.ily
++++ w/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/agrements.ily
+@@ -192,7 +192,7 @@
+           g'1)^\mordent_3
+         }
+         \new Staff {
+-          \clef soprano \slurUp \stemUp
++          \clef soprano \slurUp 
+           c'2(^\mordent_\markup { \finger "4-3" }
+           _\markup \italic "2ème progrès en montant"
+           d')(^\mordent_\markup { \finger "4-3" }

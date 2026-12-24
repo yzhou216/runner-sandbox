@@ -1,0 +1,13 @@
+diff --git i/ftp/BeethovenLv/O111/lvb_sonate_111_1/lvb_sonate_111_1-lys/lvb_sonate_111_1_1.ly w/ftp/BeethovenLv/O111/lvb_sonate_111_1/lvb_sonate_111_1-lys/lvb_sonate_111_1_1.ly
+index 36be702a7..ba393870b 100644
+--- i/ftp/BeethovenLv/O111/lvb_sonate_111_1/lvb_sonate_111_1-lys/lvb_sonate_111_1_1.ly
++++ w/ftp/BeethovenLv/O111/lvb_sonate_111_1/lvb_sonate_111_1-lys/lvb_sonate_111_1_1.ly
+@@ -48,7 +48,7 @@ pianoone = {
+     f16 g f ees d aes g f g aes g f e bes aes g aes c' g c' f c' fis c' b a g d' \clef treble c'\!\sf b f'! ees'!
+     d'16\sf aes'! g' f' d''\sf c'' b' f'' ees''\sf d'' aes'' g'' f''\sf d''' c''' b''
+     f'''16\sf\> ees''' d''' aes''' g''' f''' ees''' d''' c''' b'' aes'' g'' f'' ees'' d'' g''\!
+-    << { c''4 ees'' b'4. aes''8 } \\ { <ees' g'>8\p[ <ees' g'> <ees' g'> <ees' g'>] <f' g'>[ <f' g'> <f' g'> <f' g'>] } >> \break
++    << { c''4 ees'' b'4. aes''8 } \\ { <ees' g'>8\p[ <ees' g'> <ees' g'> <ees' g'>] <f' g'>[ <f' g'> <f' g'> <f' g'>] } >> 
+     <<
+       {
+         g''8[ f'' ees'' d''] ees''16 f'' ees'' d'' c''8 aes''\staccato(

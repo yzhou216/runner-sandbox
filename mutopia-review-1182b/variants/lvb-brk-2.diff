@@ -1,0 +1,13 @@
+diff --git i/ftp/BeethovenLv/O111/lvb_sonate_111_1/lvb_sonate_111_1-lys/lvb_sonate_111_1_1.ly w/ftp/BeethovenLv/O111/lvb_sonate_111_1/lvb_sonate_111_1-lys/lvb_sonate_111_1_1.ly
+index 36be702a7..37fe07237 100644
+--- i/ftp/BeethovenLv/O111/lvb_sonate_111_1/lvb_sonate_111_1-lys/lvb_sonate_111_1_1.ly
++++ w/ftp/BeethovenLv/O111/lvb_sonate_111_1/lvb_sonate_111_1-lys/lvb_sonate_111_1_1.ly
+@@ -41,7 +41,7 @@ pianoone = {
+     c4\f\staccato r4 r4 r8
+     \times 2/3 { g,16\ff[ a, b,] }
+     c4\staccato ees\staccato b,4.\sf\staccato^\fermata \times 2/3 { g,16[ a, b,] }
+-    c4\staccato ees\staccato b,4.\sf\staccato aes!8\staccato \break
++    c4\staccato ees\staccato b,4.\sf\staccato aes!8\staccato 
+     g8\staccato[ f\staccato ees\staccato d\staccato] ees16 f ees d
+     c8 aes\staccato_\markup { \italic "mezzo piano" }( g8\staccato f\staccato ees\staccato d\staccato) ees16 f ees d
+     \setTextCresc c16\< aes bes^\markup { "a tempo." } aes g aes g f ees f ees d ees f ees d c g f ees

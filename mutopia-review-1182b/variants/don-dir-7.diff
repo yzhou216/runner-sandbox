@@ -1,0 +1,13 @@
+diff --git i/ftp/DonizettiG/quart18/quart18-lys/violin2-iv.ily w/ftp/DonizettiG/quart18/quart18-lys/violin2-iv.ily
+index a07ee3021..553525857 100644
+--- i/ftp/DonizettiG/quart18/quart18-lys/violin2-iv.ily
++++ w/ftp/DonizettiG/quart18/quart18-lys/violin2-iv.ily
+@@ -76,7 +76,7 @@ violinIIFourthMov =  \relative ais {
+ 
+   % 30
+   |  e8.[ e32 e]  e8[ e]  cis[ a']
+-  | <b, gis'>[ <b a'>] \slurUp <b a'>4( ~ <b gis'>8) \slurNeutral r
++  | <b, gis'>[ <b a'>]  <b a'>4( ~ <b gis'>8)  r
+   | r4 gis'2\p
+   | fis2.
+   | a8 r a2

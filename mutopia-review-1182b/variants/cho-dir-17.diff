@@ -1,0 +1,13 @@
+diff --git i/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly w/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly
+index 6444a04cf..531b9bad1 100644
+--- i/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly
++++ w/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly
+@@ -407,7 +407,7 @@ leftHand = \relative {
+   \barNumberCheck 43
+   | ds,8 <ds' a' ds> q q q q
+   | e,8 <e' gs e'> q q <e gs ds'> <e gs cs>
+-  | \stemUp <b, b'>8 \clef treble <b'' ds a'> q q <b cs a'> <b ds a'>
++  |  <b, b'>8 \clef treble <b'' ds a'> q q <b cs a'> <b ds a'>
+   | \clef bass <e,, e'>8 \clef treble <b'' e b'> q q
+   \clef bass <ds,, ds'> <d d'>
+   | <cs cs'>8 <es' b' es> q q q q

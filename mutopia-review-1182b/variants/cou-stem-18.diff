@@ -1,0 +1,13 @@
+diff --git i/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/prelude5.ly w/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/prelude5.ly
+index 5e7cab5f0..46b08ad21 100644
+--- i/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/prelude5.ly
++++ w/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/prelude5.ly
+@@ -41,7 +41,7 @@ global = {
+       }
+       \new Voice {
+         \voiceTwo s4 s8 b8 ~ b4 ~ b16 s8. |
+-        s16 b16 ~ b16 b16 a16 s8. a4 s32 s128 \stemUp fis4*1/32_( s128 a4*1/32 ~ \stemDown <fis a>8.\noBeam_) ~|
++        s16 b16 ~ b16 b16 a16 s8. a4 s32 s128  fis4*1/32_( s128 a4*1/32 ~  <fis a>8.\noBeam_) ~|
+         <fis a>8. \scaleDurations #'(2 . 3) { a32[ gis fis] } fis8.-\markup \finger "3-2"-\mordent fis16 ~ fis16 fis16 gis8 s4 |
+         cis'16 ( b16 a8 )~ a4 s4 s8 a'16 cis'16 ~|
+         cis'16 cis'16 b8 ~ b8. b16 ~ b16 b16 cis'8 ~ cis'8. cis'16 ~|

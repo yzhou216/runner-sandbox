@@ -1,0 +1,13 @@
+diff --git i/ftp/AdamA/minuit_chretiens/minuit_chretiens.ly w/ftp/AdamA/minuit_chretiens/minuit_chretiens.ly
+index 753e3381f..0ba25cf0d 100644
+--- i/ftp/AdamA/minuit_chretiens/minuit_chretiens.ly
++++ w/ftp/AdamA/minuit_chretiens/minuit_chretiens.ly
+@@ -173,7 +173,7 @@ dessus = \relative do {
+   %10
+   \zze \zzf
+   %11
+-  \zze \times 2/3 {\stemUp \pb  mi8 ([ \pd \once \override TextScript #'extra-offset = #'(-2.0 . 0.0) si'8^\markup{\dynamic pp} \pb sol8 \pd mi'8 si8 \pb sol8 ]) }
++  \zze \times 2/3 {\pb  mi8 ([ \pd \once \override TextScript #'extra-offset = #'(-2.0 . 0.0) si'8^\markup{\dynamic pp} \pb sol8 \pd mi'8 si8 \pb sol8 ]) }
+   %12
+   \zzc \zzc
+   %13

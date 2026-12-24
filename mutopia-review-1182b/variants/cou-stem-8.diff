@@ -1,0 +1,13 @@
+diff --git i/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/agrements.ily w/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/agrements.ily
+index e4298d3c3..29ac08e15 100644
+--- i/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/agrements.ily
++++ w/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/agrements.ily
+@@ -299,7 +299,7 @@
+           g1)_\mordent^\markup { \finger "1-2" }
+         }
+         \new Staff {
+-          \clef bass \slurDown \stemDown
++          \clef bass \slurDown 
+           c2(_\mordent^\markup { \finger "2-3" }
+           _\markup \italic "2ème progrès en montant"
+           d)(_\mordent^\markup { \finger "2-3" }

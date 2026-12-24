@@ -1,0 +1,13 @@
+diff --git i/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/doigter.ily w/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/doigter.ily
+index d8bee6277..5290ba620 100644
+--- i/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/doigter.ily
++++ w/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/doigter.ily
+@@ -470,7 +470,7 @@
+     }
+     \new Voice {
+       \partial 8*5
+-      \voiceTwo \slurUp
++      \voiceTwo 
+       s4 r8 d'8_3( cis'-\prall_2)
+       b4._1 r8 cis'8_3( b-\prall_2)
+       a4._1 ~ a8_1 b_4 fis_2

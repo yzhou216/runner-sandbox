@@ -1,0 +1,13 @@
+diff --git i/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/agrements.ily w/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/agrements.ily
+index e4298d3c3..13e84196f 100644
+--- i/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/agrements.ily
++++ w/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/agrements.ily
+@@ -220,7 +220,7 @@
+     \score {
+       \new BracketStaffGroup <<
+         \new Staff {
+-          \clef soprano \slurUp \stemUp
++          \clef soprano  \stemUp
+           g'2(^\mordent_\markup { \finger "3-4" }
+           _\markup \italic "1er progrès en descendant"
+           f')(^\mordent_\markup { \finger "3-4" }

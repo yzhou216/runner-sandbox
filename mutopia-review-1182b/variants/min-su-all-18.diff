@@ -1,0 +1,13 @@
+diff --git i/ftp/AdamA/minuit_chretiens/minuit_chretiens.ly w/ftp/AdamA/minuit_chretiens/minuit_chretiens.ly
+index 753e3381f..49866f5fa 100644
+--- i/ftp/AdamA/minuit_chretiens/minuit_chretiens.ly
++++ w/ftp/AdamA/minuit_chretiens/minuit_chretiens.ly
+@@ -282,7 +282,7 @@ basse = \relative do, {
+   \times 2/3 {\stemDown do8 ([ mi8 sol8 do8 mi8 do]) } << { \pb \stemDown \once \override Stem #'transparent = ##t mi,2 } \\ \times 2/3 {\stemDown \once \override NoteHead #'transparent = ##t \slurUp mi8 ([ sol8 do8 mi8 do8 sol8 ]) } >>
+   %28
+   << { \pb \stemDown \override Staff.NoteCollision  #'merge-differently-headed = ##t fa2 } \\ \times 2/3 {\stemUp  \slurDown fa8 ([ la8 do8 fa8 do8 la8 ]) } >>
+-  << { \pb \stemDown \override Staff.NoteCollision  #'merge-differently-headed = ##t re,2 } \\ \times 2/3 {\stemUp  \slurDown re8 ([ fa8 la8 re8 la8 fa8 ]) } >>
++  << { \pb \stemDown \override Staff.NoteCollision  #'merge-differently-headed = ##t re,2 } \\ \times 2/3 { \slurDown re8 ([ fa8 la8 re8 la8 fa8 ]) } >>
+   %29
+   << { \pb \stemDown \override Staff.NoteCollision  #'merge-differently-headed = ##t si,2 } \\ \times 2/3 {\stemUp  \slurDown si8 ([ re8 sol8 si8 sol8 re8 ]) } >>
+   << { \pb \stemDown \override Staff.NoteCollision  #'merge-differently-headed = ##t do4 } \\ \times 2/3 {\stemUp do8 [ sol'8 do8 ] } >>

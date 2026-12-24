@@ -1,0 +1,13 @@
+diff --git i/ftp/DonizettiG/quart18/quart18-lys/viola-iv.ily w/ftp/DonizettiG/quart18/quart18-lys/viola-iv.ily
+index 5e19be281..a789ab620 100644
+--- i/ftp/DonizettiG/quart18/quart18-lys/viola-iv.ily
++++ w/ftp/DonizettiG/quart18/quart18-lys/viola-iv.ily
+@@ -397,7 +397,7 @@ violaFourthMov =  \relative g {
+   |  fis,16.[ gis32 fis16. eis32]  fis16.[ gis32 a16. b32]  cis8[ cis']
+   | r4 gis4 ~ gis8 r
+   | gis r cis,4(  dis)
+-  | \stemUp cis( a  b) ~ \stemNeutral
++  |  cis( a  b) ~ 
+   |  b8.[ a16]  a16.[ gis32 gis16. fis32]  fis16.[ e32 e16. e32]
+   | e8 r r4 r
+   \tag #'autograph {

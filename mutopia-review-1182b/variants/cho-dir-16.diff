@@ -1,0 +1,13 @@
+diff --git i/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly w/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly
+index 6444a04cf..f6690dcae 100644
+--- i/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly
++++ w/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly
+@@ -400,7 +400,7 @@ leftHand = \relative {
+   \stemNeutral \override Beam.auto-knee-gap = 3
+   | <ef,, ef'>8 <g'' bf g'> q <df,, df'> <f'' af df af'> q
+   | <ef,, ef'>8 <g'' bf df g> q <g bf df ef g> q <g bf df g>
+-  | \stemDown <f,, f'>8 <f'' c' f> q <bf,, bf'> <f'' bf f'> q
++  |  <f,, f'>8 <f'' c' f> q <bf,, bf'> <f'' bf f'> q
+   | <ef, ef'>8 <f' bf f'> <ef bf' ef> af, <ef' af ef'> q
+   | ef,8 <ef' ef'> q q q q
+ 

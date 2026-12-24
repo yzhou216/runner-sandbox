@@ -1,0 +1,13 @@
+diff --git i/ftp/DonizettiG/quart18/quart18-lys/violin2-iv.ily w/ftp/DonizettiG/quart18/quart18-lys/violin2-iv.ily
+index a07ee3021..c5c7696b4 100644
+--- i/ftp/DonizettiG/quart18/quart18-lys/violin2-iv.ily
++++ w/ftp/DonizettiG/quart18/quart18-lys/violin2-iv.ily
+@@ -464,7 +464,7 @@ violinIIFourthMov =  \relative ais {
+   >> \oneVoice
+   | e8 r
+   <<
+-    { \stemDown <e' gis,>2 ~ | \stemUp e4  dis8[( cis]  dis) r \stemNeutral }
++    {  <e' gis,>2 ~ |  e4  dis8[( cis]  dis) r  }
+     \context Voice = "x"           {
+       \voiceTwo \hideNotes gis,2( | \unHideNotes fis2.)
+     }

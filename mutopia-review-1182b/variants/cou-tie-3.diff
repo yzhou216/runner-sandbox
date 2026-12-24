@@ -1,0 +1,13 @@
+diff --git i/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/prelude4.ly w/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/prelude4.ly
+index 4f1241af2..b5e38257d 100644
+--- i/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/prelude4.ly
++++ w/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/prelude4.ly
+@@ -71,7 +71,7 @@ shiftOnce = { \once \override NoteColumn.horizontal-shift = #1 }
+         \shiftOnce b8 a ~ \shiftOnce a4 ~ \shiftOnce a8 g ~ |
+         \shiftOnce g4.
+         \override Voice.Stem.details.lengths = #'(2.5)
+-        \tieDown g8 ~ \revert Voice.Stem.details.lengths
++         g8 ~ \revert Voice.Stem.details.lengths
+         \voiceTwo \revertBeamedStemLength g \tieUp a ~ a g ~ |
+         \voiceTwo
+         g f ~ f e ~ e d ~ d4 |
