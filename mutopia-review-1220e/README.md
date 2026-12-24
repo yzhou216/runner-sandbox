@@ -1,4 +1,4 @@
-# Fresh review of MutopiaProject pull request 1220 at f060ae2df, head first
+# Review of MutopiaProject pull request 1220 at f060ae2df, head first
 
 See the README at the top of the branch.
 
