@@ -16,11 +16,14 @@
 # check for the pieces on strict-ci with the piece directories of the
 # head.  The compare job compares each state with its parent.
 #
-# Run 4: with \voiceOne at zza, the \slurUp of bar 27 of minuit causes
-# no contact, so the round drops its removal; min-11 and min-12 get new
-# trees.  Bach-Duet3 gets duet-3, without the page-count that LilyPond
-# ignores.  ONLY engraves them with their parents.  The strict job runs
-# make check for STRICT_PIECES, the pieces that the run changes.
+# Run 5: the BWV1041 commit that removed the page-break-permission
+# override now removes the whole manual layout: the line-break-permission
+# and page-break-permission overrides, every \mbreak and \mPageBreak, and
+# their definitions.  The BWV1041 commits from bwv-3 on get new trees.
+# ONLY engraves them, bwv-2u, the six variants of dropped overrides at the
+# head, and two variants at bwv-2u: without page-break-permission (the
+# tree of the old bwv-3), and without it and \mPageBreak.  The strict job
+# runs make check for STRICT_PIECES, the pieces that the run changes.
 name: mutopia fix 1182i
 on:
   push:
@@ -34,12 +37,12 @@ concurrency:
   cancel-in-progress: true
 env:
   PROJECT: MutopiaProject/MutopiaProject
-  HEAD_SHA: c424dff24a553d5cb60e04860079aae72ab1281e
+  HEAD_SHA: 0b11c595cb975b980539d2b693874b32ee1110ee
   BASE_SHA: e5db2bfbf97903549c163cb20b9ecb3856cc55f7
   OLD_HEAD: dad657cc8e78278aa457a7d5db2064894786380c
   STRICT_SHA: 5470049554650eae86cceb547c80e914b8e65765
-  ONLY: "min-10 min-11 min-12 duet-2 duet-3"
-  STRICT_PIECES: ftp/AdamA/minuit_chretiens ftp/BachJS/BWV804/Bach-Duet3
+  ONLY: "bwv-2u bwv-3 bwv-4 bwv-5 bwv-6 bwv-7 bwv-8 bwv-9 bwv-10 bwv-11 v-bwv-nsp v-bwv-pB v-bwv-pD v-bwv-pE v-bwv-pF v-bwv-pG v-bwv2u-pbp v-bwv2u-mpb"
+  STRICT_PIECES: ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo
   PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-fix-1182i
   PIECES: >-

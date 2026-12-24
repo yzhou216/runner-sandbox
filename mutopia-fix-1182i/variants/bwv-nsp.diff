@@ -1,8 +1,8 @@
 diff --git i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov1/mov1-violin-solo.ily w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov1/mov1-violin-solo.ily
-index 39520f1b3..fbaab31ec 100644
+index 182ca493c..eb0ee21a9 100644
 --- i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov1/mov1-violin-solo.ily
 +++ w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov1/mov1-violin-solo.ily
-@@ -202,8 +202,8 @@
+@@ -184,8 +184,8 @@
    c16\f a' c,( b c) e\open a e |
    f16 a d,( c d) f a b, |
    c8-. a'-. b,-. gis'-. |
@@ -12,31 +12,30 @@ index 39520f1b3..fbaab31ec 100644
 +  c16-4 a( gis a) cis16-4 a( gis a) |
    d16_\open-\parenthesize-4 \fingerNoPad a(-2 gis a) e'16-2 a,( gis a) |
    f'16-3 d-2( cis d) fis d( cis d) |
-   \mbreak
+ 
 diff --git i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov2/mov2-violin-solo.ily w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov2/mov2-violin-solo.ily
-index 1651c367c..51d1b198b 100644
+index 75712ecb8..d134a48c7 100644
 --- i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov2/mov2-violin-solo.ily
 +++ w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov2/mov2-violin-solo.ily
-@@ -44,7 +44,7 @@
+@@ -36,14 +36,14 @@
    %30
    | r2 \tuplet 3/2 { r16 <e,-1>\p\upbow\( d e[ a-2 b\)] c_\([ a gis] a\) c-- d-- }
    | ees1\< ~
 -  | \tuplet 3/2 { ees16\>[ d-3\( c] bes \undo\scriptUnderSlur a\open g\) fis\!\([ ees d\open] c bes a\) bes\([ g \fingerNoStaffPad bes-1] d\) fis!( g-1 bes)[ g_( bes] d) fis---1_\scrII g-- }
 +  | \tuplet 3/2 { ees16\>[ d-3\( c] bes \undo\scriptUnderSlur a\open g\) fis\!\([ ees d\open] c bes a\) bes\([ g bes-1] d\) fis!( g-1 bes)[ g_( bes] d) fis---1_\scrII g-- }
-   \mbreak
    | aes1\< ~
    | \tuplet 3/2 { aes16\>[ g-4\( f!] ees d c\) b!\([ aes g\!] f ees d\) ees\([ c ees] g\) b-- c--\< } ees!4 ~
-@@ -53,7 +53,7 @@
-   \mbreak
+   %35
+   | \tuplet 3/2 { ees16\![ f\p-2\( g] aes g f\) ees-3\( d c\) } d8~ \tuplet 3/2 { d16[ ees\(-2 f] g f ees\) des-3( c b!) } c8 ~
    | \tuplet 3/2 { c16[ bes'( aes)] c,--\( aes'( g)\) b,!--\([ g'( f)\)] c--\( f-3( ees)\) d( fis g) } g,8 r4
    | R1*2
 -  \mark \default \undo \fingerNoStaffPad \revFingerNoStaffPad
 +  \mark \default
    | a4-4\p ~ \tuplet 3/2 {  a16[ f\( e] f a-1 d\) } d8\(^[ g,^\scrTrillPar-2] ~ \tuplet 3/2 { g16\)[ e\(-1 d] e g-1 c\) }
-   \mbreak
    %40
-@@ -64,7 +64,7 @@
-   \mbreak
+   | \tuplet 3/2 { c16\([ b a] b d f\) f[( e) d--] c( b a) } g4^~ \tuplet 3/2 { g16[ b-- d--] f( ees d)  }
+@@ -52,7 +52,7 @@
+   | R1
    | r2 \tuplet 3/2 { \undo \hideTupletNumber \tupletUp r16\mf \posScriptC g[_3^\downbow\( a\open_\scrOpen] \posScriptD b c_1 d \hideTupletNumber e\) c\( d \scriptUnderSlur e\open_1[ f g\)] }
    %45
 -  | \tuplet 3/2 { a\(\f[ f g] a\) b---2_1 c-- d([ c b)] a-3_4( g f) g\([ e f] g\) \fingerNoStaffPad a---1_4 b-- c([ b a)] g(-4 f e) }
