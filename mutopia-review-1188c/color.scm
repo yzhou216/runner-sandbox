@@ -16,26 +16,6 @@
   (let ((port (open-output-file (getenv "COLLIDE_TABLE") #:encoding "UTF-8")))
     (setvbuf port 'line)
     port))
-;; Staves: serial, system, offset in the system, staff space, and the
-;; basic and minimum distance of the staff-staff spacing of its group
-(define collide:sys-port
-  (let ((port (open-output-file (string-append (getenv "COLLIDE_TABLE") ".sys") #:encoding "UTF-8")))
-    (setvbuf port 'line)
-    port))
-(define (collide:staff-row g s)
-  (catch #t
-    (lambda ()
-      (let* ((sys (ly:grob-system g))
-             (vag (collide:axis-group g))
-             (sp (and vag (ly:grob-property vag 'staff-staff-spacing #f)))
-             (get (lambda (k) (if (pair? sp) (or (assoc-get k sp) "-") "-"))))
-        (format collide:sys-port "~a\t~a\t~a\t~a\t~a\t~a\n"
-                s (collide:id sys)
-                (ly:grob-relative-coordinate g sys Y)
-                (ly:staff-symbol-staff-space g)
-                (get 'basic-distance) (get 'minimum-distance))))
-    (lambda (key . args)
-      (format (current-error-port) "collide: staff ~s ~s\n" key args))))
 (define collide:serial 0)
 (define collide:ids (make-hash-table 65536))
 
@@ -114,8 +94,7 @@
                   (collide:id (collide:axis-group g))
                   (collide:id (ly:grob-parent g X))
                   (collide:id (ly:grob-parent g Y))
-                  (collide:id (car rel)) (collide:id (cadr rel)))
-          (if (eq? name 'StaffSymbol) (collide:staff-row g s))))
+                  (collide:id (car rel)) (collide:id (cadr rel)))))
       (lambda (key . args)
         (format collide:port "~a\t~a\t-\t0\t0\t0\t0\t0\n"
                 s (catch #t (lambda () (grob::name g)) (lambda _ 'Unnamed)))
@@ -145,3 +124,51 @@
                            (ly:output-def-lookup layout 'line-thickness)
                            "white"))
       (resolve-module '(lily)))
+
+;; Staves of each page, once the pages are laid out: for each page of the
+;; book (counted from 1), each system, and each staff in it, the offset of
+;; the staff in the system, its staff space, and the basic and minimum
+;; distance of its spacing to the next staff, to COLLIDE_TABLE.sys
+(define collide:sys-port
+  (let ((port (open-output-file (string-append (getenv "COLLIDE_TABLE") ".sys") #:encoding "UTF-8")))
+    (setvbuf port 'line)
+    port))
+(define collide:books '())
+(define (collide:dump-pages pages)
+  (let page-loop ((ps pages) (pno 1))
+    (if (pair? ps)
+        (begin
+          (let line-loop ((ls (ly:prob-property (car ps) 'lines '())) (lno 1))
+            (if (pair? ls)
+                (let ((sys (ly:prob-property (car ls) 'system-grob #f)))
+                  (if (ly:grob? sys)
+                      (for-each
+                       (lambda (g)
+                         (catch #t
+                           (lambda ()
+                             (if (eq? (grob::name g) 'StaffSymbol)
+                                 (let* ((vag (collide:axis-group g))
+                                        (sp (and vag (ly:grob-property vag 'staff-staff-spacing #f)))
+                                        (get (lambda (k) (if (pair? sp) (or (assoc-get k sp) "-") "-"))))
+                                   (format collide:sys-port "~a\t~a\t~a\t~a\t~a\t~a\n"
+                                           pno lno
+                                           (ly:grob-relative-coordinate g sys Y)
+                                           (ly:staff-symbol-staff-space g)
+                                           (get 'basic-distance) (get 'minimum-distance)))))
+                           (lambda (key . args)
+                             (format collide:sys-port "error\t~a\t~a\t~s\n" pno lno key))))
+                       (ly:grob-array->list (ly:grob-object sys 'all-elements)))
+                      (format collide:sys-port "nosystem\t~a\t~a\n" pno lno))
+                  (line-loop (cdr ls) (1+ lno)))))
+          (page-loop (cdr ps) (1+ pno))))))
+(let* ((var (module-variable (resolve-module '(lily)) 'ly:paper-book-pages))
+       (orig (variable-ref var)))
+  (variable-set! var
+                 (lambda (book)
+                   (let ((pages (orig book)))
+                     (if (not (memq book collide:books))
+                         (begin
+                           (set! collide:books (cons book collide:books))
+                           (format collide:sys-port "book\n")
+                           (collide:dump-pages pages)))
+                     pages))))

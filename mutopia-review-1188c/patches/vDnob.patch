@@ -1,0 +1,622 @@
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/AABsaul/score-basse-continue.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/AABsaul/score-basse-continue.ily
+index e1ce8063f..f58393c65 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/AABsaul/score-basse-continue.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/AABsaul/score-basse-continue.ily
+@@ -2,7 +2,7 @@
+   \new StaffGroupNoBar <<
+     \newTinyHaraKiriStaffB \withLyrics <<
+       \global \clef "vbasse" \includeNotes "saul-reduction"
+-      { s1*22 \break s1*7 \break s1*28 \break s1*4 \break }
++      { s1*22 s1*7 s1*28 s1*4 }
+     >> \includeLyrics "paroles-reduction"
+     \new Staff <<
+       \global \clef "basse" \includeNotes "basse"
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ACApythonisse/global.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ACApythonisse/global.ily
+index 4e4a81c3e..2b8aac5df 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ACApythonisse/global.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ACApythonisse/global.ily
+@@ -13,7 +13,7 @@
+       \line { Une troupe de démons se présente à la }
+       \line { Pytonisse ; et elle appelle Samuel }
+     }
+-    \noBreak
++    
+     s1*8
+   }
+ >>
+@@ -26,9 +26,9 @@
+       \line { Les démons qui s'étaient prosternés, }
+       \line { témoignent à la Pythonisse que rien ne paraît. }
+     }
+-    \noBreak
++    
+     s1.*4
+-    \break
++    
+   }
+ >>
+ \midiTempo #80  \time 4/4 s1*4
+@@ -45,11 +45,11 @@
+     s1.*8
+     \once \override Staff.TextScript.self-alignment-X = #RIGHT
+     s1 s2^\markup \right-align \line \italic { Les démons disparaissent }
+-    \break
++    
+   }
+ >>
+ \midiTempo #160 \time 3/2 s1.*8
+-\tag #'didascalies \break
++\tag #'didascalies 
+ \midiTempo #80  \time 4/4
+ <<
+   s1*8
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ACApythonisse/score-basse-continue.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ACApythonisse/score-basse-continue.ily
+index bfafdc7db..e1e8b3ba5 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ACApythonisse/score-basse-continue.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ACApythonisse/score-basse-continue.ily
+@@ -4,7 +4,7 @@
+       \characterName \markup "La Pythonisse"
+       \keepWithTag #'() \global
+       \clef "vhaute-contre" \includeNotes "pythonisse"
+-      { s1*13 \break s1*21 \break }
++      { s1*13 s1*21 }
+     >> \includeLyrics "paroles"
+     \new Staff <<
+       \instrumentName \markup { Basse continue }
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ADAsaulOmbre/saul-ombre.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ADAsaulOmbre/saul-ombre.ily
+index 4f29a0003..d0cfb3c05 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ADAsaulOmbre/saul-ombre.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ADAsaulOmbre/saul-ombre.ily
+@@ -12,7 +12,7 @@ sib4 re8 re mi fa fa [ mi ]|
+ fa4 r8 sol lab8. lab16 lab8 sib |
+ sol4. fa8 mib re do8. sib,16 |
+ fa4( fa,) sib,2 |
+-\ombreMark r sib,2. do4 | \noBreak
++\ombreMark r sib,2. do4 | 
+ re2. mib4 fa2 |
+ sib,1. |
+ r2 sib2. sib8 sib |
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ADAsaulOmbre/score-basse-continue.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ADAsaulOmbre/score-basse-continue.ily
+index 6157bbe45..b5cfc5857 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ADAsaulOmbre/score-basse-continue.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ADAsaulOmbre/score-basse-continue.ily
+@@ -3,7 +3,7 @@
+     \newTinyHaraKiriStaffB \withLyrics <<
+       \keepWithTag #'() \global \clef "vbasse"
+       \includeNotes "saul"
+-      { s1.*7 \break }
++      { s1.*7 }
+     >> \includeLyrics "paroles-saul"
+     \new Staff <<
+       \keepWithTag #'() \global
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/BABguerriers/score-basse-continue.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/BABguerriers/score-basse-continue.ily
+index 09c0059ff..c3d918fe6 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/BABguerriers/score-basse-continue.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/BABguerriers/score-basse-continue.ily
+@@ -3,7 +3,7 @@
+     \newTinyHaraKiriStaff \withLyrics <<
+       \characterName \markup "Un Guerrier"
+       \global \clef "vtaille" \includeNotes "voix-reduction"
+-      { s2.*18 s1*12 s2. \break }
++      { s2.*18 s1*12 s2. }
+     >> \includeLyrics "paroles-reduction"
+     \new Staff <<
+       \instrumentName \markup { Basse continue }
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/BADguerriers/score.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/BADguerriers/score.ily
+index b82075f04..665f950a1 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/BADguerriers/score.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/BADguerriers/score.ily
+@@ -4,10 +4,10 @@
+       \new Staff <<
+         \global \clef "dessus"
+         {
+-          \includeNotes "dessus1-A" \break
++          \includeNotes "dessus1-A" 
+           \includeNotes "dessus-B"
+-          \includeNotes "dessus-C" \break
+-          \includeNotes "dessus1-D" \break
++          \includeNotes "dessus-C" 
++          \includeNotes "dessus1-D" 
+           \includeNotes "dessus-E"
+         }
+       >>
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/BDCdavidAchis/score.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/BDCdavidAchis/score.ily
+index 3404c32a5..1baedd324 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/BDCdavidAchis/score.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/BDCdavidAchis/score.ily
+@@ -4,7 +4,7 @@
+       \newHaraKiriStaffB <<
+         \global \clef "dessus"
+         {
+-          \includeNotes "dessus1-A" \break
++          \includeNotes "dessus1-A" 
+           \includeNotes "dessus-B"
+           \includeNotes "dessus-C"
+         }
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/BDDcaptifs/score-basse-continue.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/BDDcaptifs/score-basse-continue.ily
+index 1286d59a9..24631551f 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/BDDcaptifs/score-basse-continue.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/BDDcaptifs/score-basse-continue.ily
+@@ -2,7 +2,7 @@
+   \new StaffGroupNoBar <<
+     \newTinyHaraKiriStaff \withLyrics <<
+       \global \clef "vtaille" \includeNotes "captifs"
+-      { s2.*19 s1*6 s2.*5 \break }
++      { s2.*19 s1*6 s2.*5 }
+     >> \includeLyrics "paroles-captifs"
+     \new Staff <<
+       \global \clef "basse" \includeNotes "basse-continue"
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/BDDcaptifs/score.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/BDDcaptifs/score.ily
+index 01e667fb4..9312482d6 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/BDDcaptifs/score.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/BDDcaptifs/score.ily
+@@ -2,7 +2,7 @@
+   \new StaffGroupNoBar <<
+     \new StaffGroup <<
+       \newHaraKiriStaffB <<
+-        {  s2.*19 s1*6 s2.*5 \break }
++        {  s2.*19 s1*6 s2.*5 }
+         \global \clef "dessus" \includeNotes "dessus"
+       >>
+       \newHaraKiriStaffB <<
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/BDFprelude/dessus2-F.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/BDFprelude/dessus2-F.ily
+index 9dd39e93b..3a8446dbc 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/BDFprelude/dessus2-F.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/BDFprelude/dessus2-F.ily
+@@ -1,3 +1,3 @@
+-fad'4-"Violons et hautbois" |\noBreak
++fad'4-"Violons et hautbois" |
+ sol' sol'8 fad' sol' la' |
+ fad'4 fad'
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CBCjoadabChoeur/score-voix.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CBCjoadabChoeur/score-voix.ily
+index c4267aafc..134b142a9 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CBCjoadabChoeur/score-voix.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CBCjoadabChoeur/score-voix.ily
+@@ -15,7 +15,7 @@
+       >> \includeLyrics "paroles4"
+     >>
+     \newHaraKiriStaff \withLyrics <<
+-      { s1*8 \break }
++      { s1*8 }
+       \characterName \markup Joadab
+       \global \clef "vtaille" \includeNotes "joadab"
+     >> \includeLyrics "paroles"
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CBCjoadabChoeur/score.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CBCjoadabChoeur/score.ily
+index ad9bce2dd..412f05dd5 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CBCjoadabChoeur/score.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CBCjoadabChoeur/score.ily
+@@ -15,7 +15,7 @@
+       >> \includeLyrics "paroles4"
+     >>
+     \newHaraKiriStaff \withLyrics <<
+-      { s1*8 \break }
++      { s1*8 }
+       \characterName \markup Joadab
+       \global \clef "vtaille" \includeNotes "joadab"
+     >> \includeLyrics "paroles"
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CBDjoadab/score-basse-continue.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CBDjoadab/score-basse-continue.ily
+index 1b6d352e8..d7fc4b547 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CBDjoadab/score-basse-continue.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CBDjoadab/score-basse-continue.ily
+@@ -8,7 +8,7 @@
+       \instrumentName \markup Basses
+       \global \clef "basse" \includeNotes "basse-continue"
+       {
+-        s1*8 \break s1
++        s1*8 s1
+         \once \override TextScript.extra-offset = #'(7 . 5)
+         s4 -\markup \column {
+           \line { Ritournelle comme }
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CBDjoadab/score.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CBDjoadab/score.ily
+index bb9c13bdc..ef1d9e143 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CBDjoadab/score.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CBDjoadab/score.ily
+@@ -19,7 +19,7 @@
+       \newHaraKiriStaffB << \global \clef "basse" \includeNotes "basse" >>
+     >>
+     \new Staff \withLyrics <<
+-      { s1*8 \break }
++      { s1*8 }
+       \characterName \markup Joadab
+       \global \clef "vtaille" \includeNotes "joadab"
+     >> \includeLyrics "paroles"
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CCAdavidJonathas/score-basse-continue.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CCAdavidJonathas/score-basse-continue.ily
+index 1db40cf59..a0753ddf0 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CCAdavidJonathas/score-basse-continue.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CCAdavidJonathas/score-basse-continue.ily
+@@ -2,7 +2,7 @@
+   \new StaffGroupNoBar <<
+     \newTinyHaraKiriStaff \withLyrics <<
+       \global \clef "vdessus" \includeNotes "voix-reduction"
+-      { s1*5 s2.*12 \break }
++      { s1*5 s2.*12 }
+     >> \includeLyrics "paroles-reduction"
+     \new Staff <<
+       \global \clef "basse" \includeNotes "basse-continue"
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CCAdavidJonathas/score-voix.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CCAdavidJonathas/score-voix.ily
+index 6d20da778..ecba2a278 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CCAdavidJonathas/score-voix.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CCAdavidJonathas/score-voix.ily
+@@ -13,9 +13,9 @@
+       >> \includeLyrics "paroles-dessus"
+       \newHaraKiriStaffB \withLyrics <<
+         {
+-          s1*5 s2.*15 \break
+-          s1*25 \break
+-          s2.*8 \break
++          s1*5 s2.*15 
++          s1*25 
++          s2.*8 
+         }
+         \global \clef "vhaute-contre" \includeNotes "david"
+       >> \includeLyrics "paroles-haute-contre"
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CCAdavidJonathas/score.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CCAdavidJonathas/score.ily
+index 669bcaae8..9491da499 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CCAdavidJonathas/score.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CCAdavidJonathas/score.ily
+@@ -21,14 +21,14 @@
+           \global \clef "dessus"
+           {
+             \includeNotes "dessus2-a"
+-            \includeNotes "dessus-silence-b" \break
++            \includeNotes "dessus-silence-b" 
+             \includeNotes "dessus2-c"
+-            \includeNotes "dessus-silence-d" \break
+-            \includeNotes "dessus2-e" \break
+-            \includeNotes "dessus-silence-f" \break
+-            \includeNotes "dessus2-g" \break
+-            \includeNotes "dessus-silence-h" \break
+-            \includeNotes "dessus2-i" \break
++            \includeNotes "dessus-silence-d" 
++            \includeNotes "dessus2-e" 
++            \includeNotes "dessus-silence-f" 
++            \includeNotes "dessus2-g" 
++            \includeNotes "dessus-silence-h" 
++            \includeNotes "dessus2-i" 
+             \includeNotes "dessus-silence-j"
+           }
+         >>
+@@ -56,9 +56,9 @@
+       >> \includeLyrics "paroles-dessus"
+       \newHaraKiriStaffB \withLyrics <<
+         {
+-          s1*5 s2.*15 \break
+-          s1*25 \break
+-          s2.*8 \break
++          s1*5 s2.*15 
++          s1*25 
++          s2.*8 
+         }
+         \global \clef "vhaute-contre" \includeNotes "david"
+       >> \includeLyrics "paroles-haute-contre"
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/DAAsymphonie/score.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/DAAsymphonie/score.ily
+index 38343c14a..ec34ab819 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/DAAsymphonie/score.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/DAAsymphonie/score.ily
+@@ -12,7 +12,7 @@
+       >>
+       \newHaraKiriStaffB <<
+         \global \clef "dessus"
+-        { s1*7 \break \includeNotes "dessus-b2" \break }
++        { s1*7 \includeNotes "dessus-b2" }
+       >>
+     >>
+     \newHaraKiriStaff << \global \clef "haute-contre" \includeNotes "haute-contre" >>
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/DABsaulAchis/score-basse-continue.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/DABsaulAchis/score-basse-continue.ily
+index 3684fa115..695e07827 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/DABsaulAchis/score-basse-continue.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/DABsaulAchis/score-basse-continue.ily
+@@ -3,10 +3,10 @@
+     \new ChoirStaff <<
+       \newTinyHaraKiriStaff \withLyrics <<
+         {
+-          s1*8 s1. \break
++          s1*8 s1. 
+           s1.*37 s1*2 \allowPageTurn
+-          s1*3 s2.*15 \break
+-          s2.*47 \break \allowPageTurn
++          s1*3 s2.*15 
++          s2.*47 \allowPageTurn
+         }
+         \global \clef "vbasse" \includeNotes "reduction"
+       >> \includeLyrics "paroles-reduction"
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/DBAsaul/score-basse-continue.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/DBAsaul/score-basse-continue.ily
+index 246f229c9..0ad617c41 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/DBAsaul/score-basse-continue.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/DBAsaul/score-basse-continue.ily
+@@ -2,7 +2,7 @@
+   \new StaffGroupNoBar <<
+     \newTinyHaraKiriStaffB \withLyrics <<
+       \global \clef "vbasse" \includeNotes "reduction"
+-      { s1*28 s1*8 s1*24 s1*7 s1*10 s1*7 \break s2.*15 \break s1*5 \break }
++      { s1*28 s1*8 s1*24 s1*7 s1*10 s1*7 s2.*15 s1*5 }
+     >> \includeLyrics "paroles-reduction"
+     \new Staff <<
+       \global \clef "basse" \includeNotes "basse-continue"
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/DBAsaul/score.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/DBAsaul/score.ily
+index a9a9cf934..3b20dcf68 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/DBAsaul/score.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/DBAsaul/score.ily
+@@ -10,7 +10,7 @@
+         \newHaraKiriStaffB <<
+           \global \clef "dessus"
+           {
+-            s1*28 s1*8 s1*24 s1*7 s1*10 \break
++            s1*28 s1*8 s1*24 s1*7 s1*10 
+             \includeNotes "dessus-b2"
+           }
+         >>
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/DCAjonathasDavidSaul/score-basse-continue.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/DCAjonathasDavidSaul/score-basse-continue.ily
+index 5a70d8a65..9099e8082 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/DCAjonathasDavidSaul/score-basse-continue.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/DCAjonathasDavidSaul/score-basse-continue.ily
+@@ -2,7 +2,7 @@
+   \new StaffGroupNoBar <<
+     \newTinyHaraKiriStaff \withLyrics <<
+       \global \clef "vdessus" \includeNotes "reduction"
+-      { s1*9 s2.*13 s1*22 s1.*29 s1*4 s2.*11 s1*6 s2.*5 \break s1*3 s2.*5 s1*4 }
++      { s1*9 s2.*13 s1*22 s1.*29 s1*4 s2.*11 s1*6 s2.*5 s1*3 s2.*5 s1*4 }
+     >> \includeLyrics "paroles-reduction"
+     \new Staff <<
+       \global \clef "basse" \includeNotes "basse"
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/DCBjonathasDavidSaulJoadab/saul-david-jonathas-joadab.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/DCBjonathasDavidSaulJoadab/saul-david-jonathas-joadab.ily
+index 4da170972..669e4a84b 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/DCBjonathasDavidSaulJoadab/saul-david-jonathas-joadab.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/DCBjonathasDavidSaulJoadab/saul-david-jonathas-joadab.ily
+@@ -4,7 +4,7 @@ do'8 do' r mib' do'8. sib16 la8. sol16 |
+ fad4 la re' re'16 do' sib la |
+ sib8 sib16 la sol8 sol16 fa mib8 mib r mib' |
+ do'16 do' do' mib' la4 r16 sib do' re' fad8. sol16 |
+-sol2^\markup \italic { Il lui présente son épée } r | \noBreak
++sol2^\markup \italic { Il lui présente son épée } r | 
+ r8 do' la16 la la mi' mi8 mi16 fa sol8 sol16 la |
+ fa8 fa r do' do'4 re'16 re' sib sib |
+ sol4 do'8. do'16 do'8. fa16 fa8 mi |
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/DCBjonathasDavidSaulJoadab/score-basse-continue.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/DCBjonathasDavidSaulJoadab/score-basse-continue.ily
+index 7f4b64913..96eb08eb3 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/DCBjonathasDavidSaulJoadab/score-basse-continue.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/DCBjonathasDavidSaulJoadab/score-basse-continue.ily
+@@ -2,7 +2,7 @@
+   \new StaffGroupNoBar <<
+     \newTinyHaraKiriStaff \withLyrics <<
+       \global \clef "vbasse" \includeNotes "voix-reduction"
+-      { s1*15 s2.*6 \break s2.*13 \break}
++      { s1*15 s2.*6 s2.*13 }
+     >> \includeLyrics "paroles-reduction"
+     \new Staff <<
+       \global \clef "basse" \includeNotes "basse-continue"
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/DCBjonathasDavidSaulJoadab/score.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/DCBjonathasDavidSaulJoadab/score.ily
+index dfbda5ce3..a1845229d 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/DCBjonathasDavidSaulJoadab/score.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/DCBjonathasDavidSaulJoadab/score.ily
+@@ -12,8 +12,8 @@
+         \newHaraKiriStaffB <<
+           \global \clef "dessus"
+           {
+-            \includeNotes "dessus-a2" \break s2.*16 \break
+-            \includeNotes "dessus-c2" \break
++            \includeNotes "dessus-a2" s2.*16 
++            \includeNotes "dessus-c2" 
+           }
+         >>
+       >>
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/DCBjonathasDavidSaulJoadab/voix-reduction.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/DCBjonathasDavidSaulJoadab/voix-reduction.ily
+index f80241737..e81929b6f 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/DCBjonathasDavidSaulJoadab/voix-reduction.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/DCBjonathasDavidSaulJoadab/voix-reduction.ily
+@@ -4,7 +4,7 @@ do'8 do' r mib' do'8. sib16 la8. sol16 |
+ fad4 la re' re'16 do' sib la |
+ sib8 sib16 la sol8 sol16 fa mib8 mib r mib' |
+ do'16 do' do' mib' la4 r16 sib do' re' fad8. sol16 |
+-sol2^\markup \italic { Il lui présente son épée } r | \noBreak
++sol2^\markup \italic { Il lui présente son épée } r | 
+ r8 do' la16 la la mi' mi8 mi16 fa sol8 sol16 la |
+ fa8 fa r do' do'4 re'16 re' sib sib |
+ sol4 do'8. do'16 do'8. fa16 fa8 mi |
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/EAAprelude/score.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/EAAprelude/score.ily
+index 82b1622e0..367af7c0f 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/EAAprelude/score.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/EAAprelude/score.ily
+@@ -14,8 +14,8 @@
+       \newHaraKiriStaffB <<
+         \global \clef "dessus"
+         {
+-          s1*26 s1*4 s1*4 \break
+-          \includeNotes "dessus-d2" \break
++          s1*26 s1*4 s1*4 
++          \includeNotes "dessus-d2" 
+         }
+       >>
+     >>
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ECAjonathasChoeur/score.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ECAjonathasChoeur/score.ily
+index 3225b705b..751d52e99 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ECAjonathasChoeur/score.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ECAjonathasChoeur/score.ily
+@@ -5,7 +5,7 @@
+         \newHaraKiriStaff <<
+           \global \clef "dessus"
+           \instrumentName \markup Dessus
+-          { s1*47 \break s1*8 \break s1 s1.*6 s1*4 s1.*32 s1*45 \break }
++          { s1*47 s1*8 s1 s1.*6 s1*4 s1.*32 s1*45 }
+           {
+             \includeNotes "dessus-a"
+             \includeNotes "dessus-b1"
+@@ -19,10 +19,10 @@
+         \newHaraKiriStaffB <<
+           \global \clef "dessus"
+           {
+-            s1*25 \break
++            s1*25 
+             \includeNotes "dessus-b2"
+             s1*13
+-            \includeNotes "dessus-d2" \break
++            \includeNotes "dessus-d2" 
+             s1*15
+             \includeNotes "dessus-f2"
+           }
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/EDAsaulAchis/score-basse-continue.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/EDAsaulAchis/score-basse-continue.ily
+index 13257cc92..4168874c7 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/EDAsaulAchis/score-basse-continue.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/EDAsaulAchis/score-basse-continue.ily
+@@ -2,7 +2,7 @@
+   \new StaffGroupNoBar <<
+     \newTinyHaraKiriStaff \withLyrics <<
+       \global \clef "vbasse" \includeNotes "reduction"
+-      { s1*3 s2.*9 s1 \break }
++      { s1*3 s2.*9 s1 }
+     >> \includeLyrics "paroles-reduction"
+     \new Staff <<
+       \global \clef "basse" \includeNotes "basse"
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/EEBachisChoeur/score.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/EEBachisChoeur/score.ily
+index ec902e85f..a074d18ad 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/EEBachisChoeur/score.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/EEBachisChoeur/score.ily
+@@ -15,9 +15,9 @@
+         \newHaraKiriStaff <<
+           \global \clef "dessus"
+           {
+-            \includeNotes "dessus-a2" \break
+-            s1 s1*40 \break
+-            \includeNotes "dessus-d2" \break
++            \includeNotes "dessus-a2" 
++            s1 s1*40 
++            \includeNotes "dessus-d2" 
+           }
+         >>
+       >>
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FBAsaulJonathas/score-basse-continue.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FBAsaulJonathas/score-basse-continue.ily
+index 792c43486..e23a61abe 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FBAsaulJonathas/score-basse-continue.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FBAsaulJonathas/score-basse-continue.ily
+@@ -3,9 +3,9 @@
+     \newTinyHaraKiriStaff \withLyrics <<
+       \global \clef "vbasse" \includeNotes "reduction"
+       {
+-        s1*8 s1.*3 s1*9 s1.*2 s1*2 s1.*39 s1*2 s2. \break s2.*19 s1*3
+-        s1*12 s1 \break s1*7 \break s1.*3 s1*2 s1.*3 \break s1*10 s1*4
+-        s1 \break
++        s1*8 s1.*3 s1*9 s1.*2 s1*2 s1.*39 s1*2 s2. s2.*19 s1*3
++        s1*12 s1 s1*7 s1.*3 s1*2 s1.*3 s1*10 s1*4
++        s1 
+       }
+     >> \includeLyrics "paroles-reduction"
+     \new Staff <<
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FDBdavidChoeur/score-basse-continue.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FDBdavidChoeur/score-basse-continue.ily
+index a678b70e6..154fba1e4 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FDBdavidChoeur/score-basse-continue.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FDBdavidChoeur/score-basse-continue.ily
+@@ -2,7 +2,7 @@
+   \new StaffGroupNoBar <<
+     \newTinyHaraKiriStaffB \withLyrics <<
+       \global \clef "vhaute-contre" \includeNotes "reduction"
+-      { s1.*21 \break }
++      { s1.*21 }
+     >> \includeLyrics "paroles-reduction"
+     \new Staff <<
+       \global \clef "basse" \includeNotes "basse-continue"
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FDBdavidChoeur/score.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FDBdavidChoeur/score.ily
+index 28b197235..4f5dd6633 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FDBdavidChoeur/score.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FDBdavidChoeur/score.ily
+@@ -4,7 +4,7 @@
+       \new GrandStaff <<
+         \newHaraKiriStaff <<
+           \global \clef "dessus"
+-          { s1.*7 \break }
++          { s1.*7 }
+           {
+             \includeNotes "dessus-af1"
+             \includeNotes "dessus-b"
+@@ -18,8 +18,8 @@
+           \global \clef "dessus"
+           {
+             \includeNotes "dessus-af2"
+-            \break s1.*8 \break
+-            \includeNotes "dessus-e2" \break
++            s1.*8 
++            \includeNotes "dessus-e2" 
+           }
+         >>
+       >>
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FFCchoeur/score-basse.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FFCchoeur/score-basse.ily
+index 529479f1e..7b75dc0ca 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FFCchoeur/score-basse.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FFCchoeur/score-basse.ily
+@@ -13,8 +13,8 @@
+         \includeNotes "basse-h"
+       }
+       {
+-        s1*10 \break s1*13 \break s1*80 \break s1*7 \break
+-        s1*28 \break s1*7 \break
++        s1*10 s1*13 s1*80 s1*7 
++        s1*28 s1*7 
+       }
+     >>
+     \newHaraKiriStaffB <<
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FFCchoeur/score-voix.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FFCchoeur/score-voix.ily
+index 719a3c6e3..ebfd32e38 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FFCchoeur/score-voix.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FFCchoeur/score-voix.ily
+@@ -9,7 +9,7 @@
+       >> \includeLyrics "paroles12"
+       \new Staff \withLyrics <<
+         \global \clef "vbasse" \includeNotes "voix1-basse"
+-        { s1*92 \break }
++        { s1*92 }
+       >> \includeLyrics "paroles13"
+     >>
+     \new ChoirStaff <<
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FFCchoeur/score.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FFCchoeur/score.ily
+index 7d8807db6..5623a1c96 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FFCchoeur/score.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FFCchoeur/score.ily
+@@ -16,10 +16,10 @@
+         \newHaraKiriStaffB <<
+           \global \clef "dessus"
+           {
+-            s1*23 \break
+-            \includeNotes "dessus-b2" \break
++            s1*23 
++            \includeNotes "dessus-b2" 
+             s1*27
+-            \includeNotes "dessus-d2" \break
++            \includeNotes "dessus-d2" 
+           }
+         >>
+       >>
+@@ -41,12 +41,12 @@
+       \newHaraKiriStaffB <<
+         \global \clef "basse"
+         {
+-          s1*10 \break
++          s1*10 
+           \includeNotes "basse-b2"
+-          R1*80 \break
+-          \includeNotes "basse-e2" \break
+-          s1*28 \break
+-          \includeNotes "basse-g2" \break
++          R1*80 
++          \includeNotes "basse-e2" 
++          s1*28 
++          \includeNotes "basse-g2" 
+         }
+       >>
+       \newHaraKiriStaffB <<
+@@ -57,7 +57,7 @@
+           R1*80
+           \includeNotes "basse-e3"
+           s1*28
+-          \includeNotes "basse-g3" \break
++          \includeNotes "basse-g3" 
+         }
+       >>
+     >>
+@@ -70,7 +70,7 @@
+       >> \includeLyrics "paroles12"
+       \newHaraKiriStaffB \withLyrics <<
+         \global \clef "vbasse" \includeNotes "voix1-basse"
+-        { s1*92 \break }
++        { s1*92 }
+       >> \includeLyrics "paroles13"
+     >>
+     \new ChoirStaff <<

@@ -130,7 +130,9 @@ HERE=$here nix shell --impure --expr "$PY" --command bash -c '
     done | xargs --null --no-run-if-empty --max-args=2 --max-procs="$(nproc)" python3 -I "$HERE/scan.py"
     printf "scan took %s s\n" "$((SECONDS - start))"
     python3 -I "$HERE/classify.py" evidence/classified scan/*.tsv
-    python3 -I "$HERE/staffgaps.py" colored scan/*.tsv >evidence/staffgaps.txt
+    python3 -I "$HERE/staffgaps.py" colored >evidence/staffgaps.txt
+    mkdir -p evidence/sys
+    for f in colored/*/*/*/grobs.tsv.sys; do [[ -e $f ]] && cp -- "$f" "evidence/sys/$(basename -- "$(dirname -- "$f")").$(basename -- "$(dirname -- "$(dirname -- "$f")")").sys"; done
     for d in colored/*/*/*; do
       [[ -f $d/log.txt ]] || continue
       printf "== %s\n" "$d"; grep -E "warning|error|failed|collide:" "$d/log.txt" | sort | uniq -c || true

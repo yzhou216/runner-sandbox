@@ -32,6 +32,10 @@ import sys
 
 import numpy as np
 import pymupdf
+
+# Keep the subset tag in the font names of text, so that two subsets of one
+# font on a page resolve to their own glyphs
+pymupdf.TOOLS.set_subset_fontnames(True)
 import shapely
 import shapely.affinity
 from fontTools.cffLib import CFFFontSet
