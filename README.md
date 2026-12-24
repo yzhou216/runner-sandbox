@@ -58,6 +58,8 @@ of curve, fingering, string number, and tuplet number.
 
 beae94469 was pushed to treewide/syntax on eee2d24bb.  The collision
 list of its description comes from the PDFs of newc, scanned with
-`ink_base.py` and `scan2.py` of mutopia/2026-12-23-fix-1181, after a fix
-that picks, for each text span, the subset of a font embedded twice whose
-glyph names match its characters.
+`mutopia-fix-1181-r10-tools/scan2.py contacts` and classified with
+`coll.py` and `collmd.py`.  `ink_base.py` picks, for each text span, the
+subset of a font embedded twice whose glyph names match its characters.
+`scan2.py diff` and `diffmax.py` show that each glyph and path of the 166
+PDFs of newc lies within 0.1 points of that of new.
