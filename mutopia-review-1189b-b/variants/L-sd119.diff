@@ -1,0 +1,18 @@
+--- a/ftp/BeethovenLv/O2/LVB_Sonate_02no1_2/LVB_Sonate_02no1_2-lys/beethoven-op2-no1-adagio.ly
++++ b/ftp/BeethovenLv/O2/LVB_Sonate_02no1_2/LVB_Sonate_02no1_2-lys/beethoven-op2-no1-adagio.ly
+@@ -116,13 +116,13 @@
+ 
+ upperStaffA =   \relative c' {
+   \tempo "Adagio." \oneVoice
+-  \partial 4 \omitDyn  c8.-2-\dolceP\p^\( c16-1
++  \partial 4 \omitDyn  c8.-2-\dolceP\p\( c16-1
+   | a'4-3 \grace c16-5 bes8 a g f-1
+   | f4-4 e8\)-.\noBeam c8-2^\( <d b> <e bes>-2-4
+   | \slurUp \voiceOne f8-1\)( c'16-5) b\rest c8-4( bes16) b\rest bes8-4( a16) b\rest
+   | \slurNeutral \oneVoice <a f>4-4( <g e>16-.)\noBeam c,-2\( d e-1 f fis g-1 gis
+   %5
+-  | \shpSlurB a4-3\)^\( \grace c16-5 bes8 <a f> <g e>-2-4 f-1
++  | \shpSlurB a4-3\)\( \grace c16-5 bes8 <a f> <g e>-2-4 f-1
+   | \shpSlurF <f d'>4-3\)^\( <g e'>\fingerFourThree \voiceOne g'16 f e f
+   | \oneVoice e16 d c bes-2 a8.-1 a16\turn\finger \markup "4323" c-5 bes g e
+   | <e g>4-2-4 f8\)  r \shpSlurG c'8.-1\( f16-4

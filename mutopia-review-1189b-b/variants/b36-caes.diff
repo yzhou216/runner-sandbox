@@ -1,0 +1,11 @@
+--- a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily
++++ b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily
+@@ -19,7 +19,7 @@
+   s2.*21 \mark \default
+   s2.*21 \mark \default
+   s2.*17 \mark \default
+-  s2.*24 \bar "|." \once \set Staff.caesuraType = #'() \caesura \fermata
++  s2.*24 \bar "|." \caesura \fermata
+ }
+ 
+ fluteMusic = \relative a' {

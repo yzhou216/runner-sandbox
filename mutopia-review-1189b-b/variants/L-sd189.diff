@@ -1,0 +1,11 @@
+--- a/ftp/BeethovenLv/O2/LVB_Sonate_02no1_2/LVB_Sonate_02no1_2-lys/beethoven-op2-no1-adagio.ly
++++ b/ftp/BeethovenLv/O2/LVB_Sonate_02no1_2/LVB_Sonate_02no1_2-lys/beethoven-op2-no1-adagio.ly
+@@ -186,7 +186,7 @@
+   | \tupletSpan 16 \tuplet 3/2 {
+     \hideTupletNumber \hideTupletBracket \staffDown \once\hideNotes f,,32( s16
+     \undo\hideTupletNumber \tupletDown \staffUp \omitDyn f'32[\p a c])
+-    \hideTupletNumber \staffDown \voiceTwo \once\hideNotes f,32^( s16 \staffUp \undo\hideTupletNumber \tupletUp f'32 a c_5)
++    \hideTupletNumber \staffDown \voiceTwo \once\hideNotes f,32( s16 \staffUp \undo\hideTupletNumber \tupletUp f'32 a c_5)
+     c_4^( a bes \staffDown \hideTupletNumber \voiceOne  s16 \once\hideNotes f32)
+     \staffUp \undo\hideTupletNumber \oneVoice \tupletUp bes32_4^([ gis a] \hideTupletNumber \staffDown \voiceOne s16 \once\hideNotes e32)
+     \staffUp \undo\hideTupletNumber \oneVoice \tupletUp a32_4^([ fis g] \hideTupletNumber \staffDown \voiceOne s16 \once\hideNotes d32)
