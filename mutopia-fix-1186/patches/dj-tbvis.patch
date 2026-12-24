@@ -1,0 +1,20 @@
+diff --git i/ftp/FaureG/O12/djinns/djinns.ly w/ftp/FaureG/O12/djinns/djinns.ly
+index f22ec58..c34ef93 100644
+--- i/ftp/FaureG/O12/djinns/djinns.ly
++++ w/ftp/FaureG/O12/djinns/djinns.ly
+@@ -28,7 +28,6 @@ global = {
+   \key fa \minor
+   \time 4/4
+   \tupletSpan 4
+-  \override TupletBracket.bracket-visibility = ##f
+ }
+ 
+ soprano = \relative do'' {
+@@ -719,7 +718,6 @@ paroleb = \lyricmode {
+ 
+ pianoDroite = \relative do' {
+   \global
+-  \override TupletBracket.bracket-visibility = #'if-no-beam
+   do1~\pp |
+   do~ |
+   \slurUp do2( reb |

@@ -1,0 +1,12 @@
+diff --git i/ftp/JoplinS/magnetic/magnetic.ly w/ftp/JoplinS/magnetic/magnetic.ly
+index f5593ac..bd160d5 100644
+--- i/ftp/JoplinS/magnetic/magnetic.ly
++++ w/ftp/JoplinS/magnetic/magnetic.ly
+@@ -36,7 +36,6 @@ unblanknotes = {
+ }
+ 
+ top =  \relative c' {
+-  \override TextScript.padding = #2
+ 
+   \key bes \major
+   \time 4/4

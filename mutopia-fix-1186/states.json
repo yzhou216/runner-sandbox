@@ -2473,5 +2473,23 @@
   "parent": "carcassi-op60-08-1-e301c87",
   "patch": "patches/carc08-voices.patch",
   "head": false
+ },
+ {
+  "state": "dj-tbvis",
+  "sha": "3b7bd0de93ec35e0219161dcfa4756e5b4394ca6",
+  "piece": "FaureG/O12/djinns",
+  "kind": "variant",
+  "parent": "djinns-1-3b7bd0d",
+  "patch": "patches/dj-tbvis.patch",
+  "head": false
+ },
+ {
+  "state": "mag-tspad",
+  "sha": "d997d5ae138b4a28686b811596f84b5c5af52b5e",
+  "piece": "JoplinS/magnetic",
+  "kind": "variant",
+  "parent": "magnetic-1-d997d5a",
+  "patch": "patches/mag-tspad.patch",
+  "head": false
  }
 ]
