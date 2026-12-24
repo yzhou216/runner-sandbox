@@ -5,7 +5,7 @@
 #
 # Usage: commits.sh PIECE (in a clone of the project)
 #
-# Builds PIECE (a path under ftp/) in the C locale at each commit of
+# Builds PIECE (a path under ftp/) in the C locale at base.txt and each commit of
 # base.txt..HEAD_SHA whose tree of the piece differs from the commit
 # before, with make pieces and check-pieces, and prints the status of
 # each and the status line of the meta file of the piece.
@@ -17,7 +17,7 @@ git config user.email sandbox@example.org
 bash "$here/getcommit.sh" "$HEAD_SHA"
 base=$(cat "$here/base.txt")
 prev=
-for c in $(git rev-list --reverse "$base..$HEAD_SHA"); do
+for c in "$base" $(git rev-list --reverse "$base..$HEAD_SHA"); do
   tree=$(git rev-parse "$c:ftp/$piece")
   if [[ $tree == "$prev" ]]; then
     printf '%s %s: piece unchanged\n' "${c:0:9}" "$(git log -1 --format=%s "$c")"
