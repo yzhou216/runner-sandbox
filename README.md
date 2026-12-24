@@ -10,12 +10,12 @@ Pull request <https://github.com/MutopiaProject/MutopiaProject/pull/1182>,
 branch treewide/other-1, based on treewide/syntax at e5db2bfbf.  The
 commits come in as `mutopia-fix-1182i/wip.bundle`; `states.json` maps each
 state to its commit of c424dff24 (of 499c41749 at 3a90292, of 9013b4ce3
-at e2e9355, and of 898c82b6e at c1abc48), piece, and parent state, and `variants/` holds the patches of the variants.  Each
-job engraves one state with build-aux/engrave-piece.sh of treewide/syntax
-and LilyPond 2.26.0 and uploads the warnings, the MIDI note events, the
-pages rendered at 50 dpi, the contacts between objects (`geom.py`), and
-their bars and curve kinds from a second build with point-and-click
-(`links.py`).
+at e2e9355, and of 898c82b6e at c1abc48), piece, and parent state, and
+`variants/` holds the patches of the variants.  Each job engraves one
+state with build-aux/engrave-piece.sh of treewide/syntax and LilyPond
+2.26.0 and uploads the warnings, the MIDI note events, the pages rendered
+at 50 dpi, the contacts between objects (`geom.py`), and their bars and
+curve kinds from a second build with point-and-click (`links.py`).
 
 All jobs ran on ubuntu-latest.
 
@@ -33,7 +33,6 @@ All jobs ran on ubuntu-latest.
   `\scriptUnderSlur` of BWV1041 comes before the removal of
   page-break-permission, and nix fmt at each of the 65 commits, which
   changes nothing.
-
 - Run 51518227011
   <https://github.com/yzhou216/runner-sandbox/actions/runs/51518227011>,
   at c1abc48: success.  minuit_chretiens min-3 to min-13 of 898c82b6e,
