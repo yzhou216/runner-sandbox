@@ -34,11 +34,11 @@ concurrency:
   cancel-in-progress: true
 env:
   PROJECT: MutopiaProject/MutopiaProject
-  HEAD_SHA: 9aa1d9321571318560955ce365f2950d062ed7ce
+  HEAD_SHA: 9a326219664f02888f5df73b6b65aa9117b84c92
   BASE_SHA: c2acfd8f88ed448bcd3ef4756d13db1bed128005
-  NEW_SHA: 9a326219664f02888f5df73b6b65aa9117b84c92
-  STRICT_BASE: f5149dc9d8dda0536afa1eefa2ab75ef1b9270ca
-  STRICT_SHA: 8e2ebdc2dd073e8c3567062f79d03403117b15ba
+  NEW_SHA: 212a2b14ac9d2be6a6e877040109ab286ae6c032
+  STRICT_BASE: 5470049554650eae86cceb547c80e914b8e65765
+  STRICT_SHA: 449d118146e3a960b62c101f993c4670373e1596
   PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-fix-1180k
 defaults:
@@ -79,12 +79,12 @@ jobs:
         with:
           repository: ${{ env.PROJECT }}
           ref: ${{ env.HEAD_SHA }}
-          fetch-depth: 45
+          fetch-depth: 70
           path: mutopia
       - name: Check out the state
         working-directory: mutopia
         run: |
-          git fetch --quiet "../$SESSION/head.bundle" refs/heads/fix-1180k:refs/heads/new
+          git fetch --quiet "../$SESSION/head.bundle" refs/heads/fix-1180l:refs/heads/new
           [[ $(git rev-parse refs/heads/new) == "$NEW_SHA" ]]
           git merge-base --is-ancestor "$SHA" "$HEAD_SHA" || git merge-base --is-ancestor "$SHA" "$NEW_SHA"
           git checkout --quiet "$SHA"
@@ -222,12 +222,12 @@ jobs:
         with:
           repository: ${{ env.PROJECT }}
           ref: ${{ env.HEAD_SHA }}
-          fetch-depth: 45
+          fetch-depth: 70
           path: mutopia
       - name: Fetch the new head
         working-directory: mutopia
         run: |
-          git fetch --quiet "../$SESSION/head.bundle" refs/heads/fix-1180k:refs/heads/new
+          git fetch --quiet "../$SESSION/head.bundle" refs/heads/fix-1180l:refs/heads/new
           [[ $(git rev-parse refs/heads/new) == "$NEW_SHA" ]]
       - uses: cachix/install-nix-action@v32
         with:
@@ -267,8 +267,8 @@ jobs:
         working-directory: mutopia
         run: |
           git fetch --quiet --depth=1 origin "$BASE_SHA"
-          git fetch --quiet "../$SESSION/head.bundle" refs/heads/fix-1180k:refs/heads/new
-          git fetch --quiet "../$SESSION/strict.bundle" refs/heads/strict-1180k:refs/heads/strict
+          git fetch --quiet "../$SESSION/head.bundle" refs/heads/fix-1180l:refs/heads/new
+          git fetch --quiet "../$SESSION/strict.bundle" refs/heads/strict-1180l:refs/heads/strict
           git checkout --quiet --detach "$STRICT_SHA"
           [[ $(git rev-parse HEAD) == "$STRICT_SHA" ]]
           [[ $(git rev-parse HEAD^1) == "$STRICT_BASE" && $(git rev-parse HEAD^2) == "$NEW_SHA" ]]
