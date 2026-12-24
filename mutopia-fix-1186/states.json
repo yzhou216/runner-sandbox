@@ -2104,5 +2104,32 @@
   "parent": "MendelssohnOctet-1-d1307b9",
   "patch": "patches/o-v11-slur.patch",
   "head": false
+ },
+ {
+  "state": "d8994-psbeam",
+  "sha": "805ae379f71e9a4eedeb66acb8b00c1b25e08738",
+  "piece": "SchubertF/D899/SchubertF-D899-4-Impromptu",
+  "kind": "variant",
+  "parent": "SchubertF-D899-4-Impromptu-3-805ae37",
+  "patch": "patches/d8994-psbeam.patch",
+  "head": false
+ },
+ {
+  "state": "gav-voice",
+  "sha": "5e64a485b2cf33eecb278875ef9d56d4749b1af7",
+  "piece": "MartiniGB/Gavotte",
+  "kind": "variant",
+  "parent": "Gavotte-1-5e64a48",
+  "patch": "patches/gav-voice.patch",
+  "head": false
+ },
+ {
+  "state": "k-a-voicestem",
+  "sha": "72e8ae406c90fcfb016f0a5e797d01fd7775d015",
+  "piece": "MozartWA/KV622/MozartK622",
+  "kind": "variant",
+  "parent": "MozartK622-1-72e8ae4",
+  "patch": "patches/k-a-voicestem.patch",
+  "head": false
  }
 ]
