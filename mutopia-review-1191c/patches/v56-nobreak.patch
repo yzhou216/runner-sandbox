@@ -1,0 +1,263 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BBAaglaureCidippeLycas/score-basse-continue.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BBAaglaureCidippeLycas/score-basse-continue.ily
+index a7f36c6a7..11eb1ed03 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BBAaglaureCidippeLycas/score-basse-continue.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BBAaglaureCidippeLycas/score-basse-continue.ily
+@@ -18,17 +18,17 @@
+       {
+         s1*3 s2.
+         s1*2 s2. s1
+-        s2. s1*2 s1 %\break
+-        s2. s1*2 %\break
+-        s1 s2. s1*2 %\break
++        s2. s1*2 s1 %
++        s2. s1*2 %
++        s1 s2. s1*2 %
+         s2.*3 s1*5 s1*2 s1*3 \pageBreak
+         s2. s1 s2.*3 s1*3 s2. s1*2 s2. s1 %\pageBreak
+         s2.*2 s1
+         \pageBreak
+         s1*6 s1 s1 s1*11
+-        %\break
++        %
+         s1*3 s1*2
+-        %\break
++        %
+         s1*3 \pageBreak s1*28
+       }
+     >>
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BBAaglaureCidippeLycas/score.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BBAaglaureCidippeLycas/score.ily
+index d6d11360e..99b7903ac 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BBAaglaureCidippeLycas/score.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BBAaglaureCidippeLycas/score.ily
+@@ -15,14 +15,14 @@
+       \includeFigures "chiffres"
+       {
+         s1*3 s2. s1*2 s2. s1 s2. s1*2 s1 s2. s1*3 s2. s1
+-        \break
++        
+         s1 s2.*3 s1*5 s1*2 s1*3 s2.
+         s1 s2.*3 s1*3 s2. s1*2 s2. s1 s2.*2 s1
+-        \break
++        
+         s1*6 s1 s1 s1*11
+-        \break
++        
+         s1*5
+-        \break
++        
+         s1*31
+       }
+     >>
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BCAaglaureCidippePsyche/score-basse-continue.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BCAaglaureCidippePsyche/score-basse-continue.ily
+index 1c4abd122..f274db8ab 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BCAaglaureCidippePsyche/score-basse-continue.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BCAaglaureCidippePsyche/score-basse-continue.ily
+@@ -7,9 +7,9 @@
+       \global \clef "basse" \includeNotes "basse"
+       \includeFigures "chiffres"
+       {
+-        s1 s2.*2 s1*4 \break
+-        s1*4 \break
+-        s1*6 \break
++        s1 s2.*2 s1*4 
++        s1*4 
++        s1*6 
+       }
+     >>
+   >>
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BCAaglaureCidippePsyche/score.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BCAaglaureCidippePsyche/score.ily
+index 062cddb5d..2ca698d71 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BCAaglaureCidippePsyche/score.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BCAaglaureCidippePsyche/score.ily
+@@ -10,9 +10,9 @@
+       \global \clef "basse" \includeNotes "basse"
+       \includeFigures "chiffres"
+       {
+-        s1 s2.*2 s1*4 \break
+-        s1*4 \break
+-        s1*6 \break
++        s1 s2.*2 s1*4 
++        s1*4 
++        s1*6 
+       }
+     >>
+   >>
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BDApsycheRoi/score-basse-continue.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BDApsycheRoi/score-basse-continue.ily
+index 3059f6cef..5763c2cb4 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BDApsycheRoi/score-basse-continue.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BDApsycheRoi/score-basse-continue.ily
+@@ -9,18 +9,18 @@
+       {
+         s1 s2.*2 s1 s2. s1 \pageBreak
+         s2.*3 s1
+-        s2.\noBreak s2.\noBreak s2.\noBreak s1
++        s2. s2. s2. s1
+         s1*3
+         s1*4
+         s1*3
+-        s2.\noBreak s1\noBreak s1\noBreak s1
++        s2. s1 s1 s1
+ 
+         s1 s2.*2
+-        s2.\noBreak s2.\noBreak s1
++        s2. s2. s1
+         s1 s2. s1
+         s1*3
+-        s2.\noBreak s2.\noBreak s1\noBreak s1
+-        s2.\noBreak s1\noBreak s1
++        s2. s2. s1 s1
++        s2. s1 s1
+ 
+         s1*2 s2.*3 s1*2 s2. s1 s2. s1*6 s2.*2 s1 s2. s1*2 s2. s1
+         s2.*2 s1 s2. s1*2
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFBamourPsyche/score-basse-continue.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFBamourPsyche/score-basse-continue.ily
+index c7ff1a69d..4d925b4ee 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFBamourPsyche/score-basse-continue.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFBamourPsyche/score-basse-continue.ily
+@@ -11,8 +11,8 @@
+       \includeFigures "chiffres"
+       {
+         s1 s2.*2 s1*4 s1 s2. s1*3 s1*7 s1*4 s2. s1
+-        s1*3 s2.*4 s1 s1*4 s2.*4 s1*2 s2.*2 \break
+-        s2.*17 s1 \break
++        s1*3 s2.*4 s1 s1*4 s2.*4 s1*2 s2.*2 
++        s2.*17 s1 
+       }
+     >>
+   >>
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFBamourPsyche/score-voix.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFBamourPsyche/score-voix.ily
+index 8b9eb9e0c..631378e25 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFBamourPsyche/score-voix.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFBamourPsyche/score-voix.ily
+@@ -7,8 +7,8 @@
+       \global \clef "vhaute-contre" \includeNotes "amour"
+       {
+         s1 s2.*2 s1*4 s1 s2. s1*3 s1*7 s1*4 s2. s1
+-        s1*3 s2.*4 s1 s1*4 s2.*4 s1*2 s2.*2 \break
+-        s2.*17 s1 \break
++        s1*3 s2.*4 s1 s1*4 s2.*4 s1*2 s2.*2 
++        s2.*17 s1 
+       }
+     >> \includeLyrics "paroles-amour"
+   >>
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFBamourPsyche/score.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFBamourPsyche/score.ily
+index 8b7aec9ac..deaa64069 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFBamourPsyche/score.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFBamourPsyche/score.ily
+@@ -11,8 +11,8 @@
+       \includeFigures "chiffres"
+       {
+         s1 s2.*2 s1*4 s1 s2. s1*3 s1*7 s1*4 s2. s1
+-        s1*3 s2.*4 s1 s1*4 s2.*4 s1*2 s2.*2 \break
+-        s2.*17 s1 \break
++        s1*3 s2.*4 s1 s1*4 s2.*4 s1*2 s2.*2 
++        s2.*17 s1 
+       }
+     >>
+   >>
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFEair/global.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFEair/global.ily
+index da53bf009..b14832e12 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFEair/global.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFEair/global.ily
+@@ -1,5 +1,5 @@
+ \keys la \minor
+ \time 3/4
+ \partial 4 s4
+-s2.*8 s2 \bar ":..:" \break
++s2.*8 s2 \bar ":..:" 
+ s4 s2.*11 s2 \bar ":|."
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFEair/silence.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFEair/silence.ily
+index 79260f715..1426f2c18 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFEair/silence.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFEair/silence.ily
+@@ -1 +1 @@
+-r4 R2.*8 r2 \noBreak r4 R2.*11 r2
++r4 R2.*8 r2  r4 R2.*11 r2
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/DCApsycheAmour/score-basse-continue.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/DCApsycheAmour/score-basse-continue.ily
+index d85a5445f..280d2ce7a 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/DCApsycheAmour/score-basse-continue.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/DCApsycheAmour/score-basse-continue.ily
+@@ -9,7 +9,7 @@
+       {
+         s2.*4 s1
+         s1*3
+-        s2.\noBreak s1\noBreak s1\noBreak s2 \bar "" \break
++        s2. s1 s1 s2 \bar "" 
+       }
+     >>
+   >>
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAFpsycheFuries/score-voix.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAFpsycheFuries/score-voix.ily
+index 281ca5f3b..f5233bf1d 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAFpsycheFuries/score-voix.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAFpsycheFuries/score-voix.ily
+@@ -3,13 +3,13 @@
+     \newHaraKiriStaff \withLyrics <<
+       {
+         s1*2 s2. s1 s2.*2 s1*2
+-        \break
++        
+         s1*24
+-        \break
++        
+         s1 s1 s2.*2 s1*3 s1*24
+-        \break
++        
+         s1 s2.*5 s1*24
+-        \break
++        
+         s1*4 s2. s1 s4.
+       }
+       \global \clef "vbas-dessus" \includeNotes "psyche"
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAFpsycheFuries/score.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAFpsycheFuries/score.ily
+index 52d2725f3..2239a3944 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAFpsycheFuries/score.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAFpsycheFuries/score.ily
+@@ -15,13 +15,13 @@
+     \new Staff <<
+       {
+         s1*2 s2. s1 s2.*2 s1*2
+-        \break
++        
+         s1*24
+-        \break
++        
+         s1 s1 s2.*2 s1*3 s1*24
+-        \break
++        
+         s1 s2.*5 s1*24
+-        \break
++        
+         s1*4 s2. s1 s4.
+       }
+       \global \clef "basse" \includeNotes "basse"
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAHair/global.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAHair/global.ily
+index 1b7464ed5..1cf46d097 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAHair/global.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAHair/global.ily
+@@ -1,5 +1,5 @@
+ \oldKey re \minor
+ \newKey sol \minor
+ \time 2/2 s1*15 \alternatives s1 s1
+-\break
++
+ \time 2/2 s1*17 \bar ":|."
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAHair/silence.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAHair/silence.ily
+index d2b705679..5c53463e0 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAHair/silence.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAHair/silence.ily
+@@ -1 +1 @@
+-R1*15 R1 R1 \noBreak R1*17
++R1*15 R1 R1  R1*17
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FCAmercureVenus/score.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FCAmercureVenus/score.ily
+index a3e1500e9..00243bdc0 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FCAmercureVenus/score.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FCAmercureVenus/score.ily
+@@ -1,7 +1,7 @@
+ \score {
+   \new StaffGroupNoBar <<
+     \newHaraKiriStaffB \withLyrics <<
+-      { s2.*8 \break }
++      { s2.*8  }
+       \global \includeNotes "mercure-venus"
+     >> \includeLyrics "paroles"
+     \new Staff << \global \clef "basse" \includeNotes "basse" >>

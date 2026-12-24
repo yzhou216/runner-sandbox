@@ -1,0 +1,32 @@
+diff --git i/ftp/LullyJB/LWV05/lwv05/lwv05-lys/common/common.ily w/ftp/LullyJB/LWV05/lwv05/lwv05-lys/common/common.ily
+index 3341afb17..8f070cca4 100644
+--- i/ftp/LullyJB/LWV05/lwv05/lwv05-lys/common/common.ily
++++ w/ftp/LullyJB/LWV05/lwv05/lwv05-lys/common/common.ily
+@@ -62,11 +62,7 @@
+                              "a4"))
+ 
+ \paper {
+-  obsolete-after-title-space = 0.1 \mm  markup-system-spacing.basic-distance = #(/ obsolete-after-title-space staff-space)
+-  obsolete-before-title-space = 0.1 \mm  score-markup-spacing.basic-distance = #(/ obsolete-before-title-space staff-space)
+-  obsolete-between-title-space = 0.1 \mm  markup-markup-spacing.basic-distance = #(/ obsolete-between-title-space staff-space)
+ 
+-  obsolete-between-system-space = 12 \mm  system-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space)  score-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space)
+ 
+   ragged-bottom = ##t
+   ragged-last-bottom = ##t
+diff --git i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/common/common.ily w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/common/common.ily
+index 3341afb17..8f070cca4 100644
+--- i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/common/common.ily
++++ w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/common/common.ily
+@@ -62,11 +62,7 @@
+                              "a4"))
+ 
+ \paper {
+-  obsolete-after-title-space = 0.1 \mm  markup-system-spacing.basic-distance = #(/ obsolete-after-title-space staff-space)
+-  obsolete-before-title-space = 0.1 \mm  score-markup-spacing.basic-distance = #(/ obsolete-before-title-space staff-space)
+-  obsolete-between-title-space = 0.1 \mm  markup-markup-spacing.basic-distance = #(/ obsolete-between-title-space staff-space)
+ 
+-  obsolete-between-system-space = 12 \mm  system-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space)  score-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space)
+ 
+   ragged-bottom = ##t
+   ragged-last-bottom = ##t

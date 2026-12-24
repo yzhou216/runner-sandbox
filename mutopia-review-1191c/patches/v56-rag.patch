@@ -1,0 +1,15 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/layout.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/layout.ily
+index 365b2479c..802e51a25 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/layout.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/layout.ily
+@@ -29,8 +29,8 @@
+   right-margin = 12\mm
+   #(define line-width (- paper-width (* 24 mm)))
+ 
+-  ragged-bottom = ##f
+-  ragged-last-bottom = ##f
++  ragged-bottom = ##t
++  ragged-last-bottom = ##t
+ 
+   obsolete-between-system-space = 10 \mm  system-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space)  score-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space)
+   obsolete-after-title-space = 5 \mm  markup-system-spacing.basic-distance = #(/ obsolete-after-title-space staff-space)

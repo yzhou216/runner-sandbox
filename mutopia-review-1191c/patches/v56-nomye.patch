@@ -1,0 +1,20 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/layout.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/layout.ily
+index 365b2479c..68047ea13 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/layout.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/layout.ily
+@@ -124,7 +124,6 @@
+   \context {
+     \Staff
+     \name Staff
+-    \override VerticalAxisGroup.minimum-Y-extent = #'(-4 . 4)
+     %% Figured bass
+     figuredBassAlterationDirection = #RIGHT
+     \override BassFigureAlignment.stacking-dir = #UP
+@@ -134,7 +133,6 @@
+     \Staff
+     \override Beam.auto-knee-gap = #'()
+     \override VerticalAxisGroup.remove-empty = ##t
+-    \override VerticalAxisGroup.minimum-Y-extent = #'(-4 . 4)
+   }
+   \context {
+     \Staff

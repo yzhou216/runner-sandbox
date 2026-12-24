@@ -1,0 +1,12 @@
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/marks.ily w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/marks.ily
+index 16db7655d..d56588870 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/marks.ily
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/marks.ily
+@@ -17,7 +17,6 @@
+        #{ <<
+          {
+            \set Staff.forceClef = ##t \clef #clefs
+-           \once \override Staff.Clef.full-size-change = ##t
+          }
+          s1*0 ^\markup \character $name
+        >> #}))

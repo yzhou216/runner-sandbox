@@ -1,0 +1,26 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/clef-key.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/clef-key.ily
+index e1e3b6224..b2a5655e0 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/clef-key.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/clef-key.ily
+@@ -52,6 +52,8 @@ staffStart =
+        #{
+          \set Staff.vocalName = ""
+          \once \override Staff.InstrumentName.self-alignment-X = #RIGHT
++         \once \override Staff.InstrumentName.self-alignment-Y = #UP
++         \once \override Staff.InstrumentName.Y-offset = #4
+          \once \override Staff.InstrumentName.padding = #0
+          \once \override Staff.InstrumentName.stencil =
+          #(lambda (grob)
+@@ -87,6 +89,12 @@ staffStart =
+                     (ly:output-def-set-variable! layout 'ragged-right #f)
+                     (ly:score-add-output-def! score layout)
+                     (set! (ly:grob-property grob 'long-text) (markup #:score score)))))
++            ;; hack. Why are Staff.InstrumentName overrides permanent,
++            ;; even with \once, and non re-overridable?
++            (let ((short-text (ly:grob-property grob 'text)))
++              (if (markup? short-text)
++                  (set! (ly:grob-property grob 'text)
++                        (markup #:null #:raise -4.5 #:concat (short-text #:hspace 0.5)))))
+             (system-start-text::print grob))
+        #}))
+ 

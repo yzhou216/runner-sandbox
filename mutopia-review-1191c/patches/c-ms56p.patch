@@ -1,0 +1,18 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly
+index c00373adf..b0eaa64ea 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly
+@@ -28,6 +28,13 @@
+ 
+ \include "italiano.ly"
+ \include "common/common18.ily"
++\layout {
++  \context {
++    \Score
++    \override VerticalAlignment.max-stretch = ##f
++  }
++}
++
+ \include "Lully/Opera/LWV56Psyche/personnages.ily"
+ \include "Lully/Opera/LWV56Psyche/part-specs.ily"
+ \setPart #(ly:get-option 'part)

@@ -1,0 +1,201 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+#
+# Review of MutopiaProject/MutopiaProject#1191 (LullyJB/sceaux-2.26) at
+# 0025595d8, with LilyPond 2.26.0 and the build of the tree.
+#
+# engrave    engraves each job of mutopia-review-1191c/jobs.json (all, or
+#            those of run.txt) with engrave.sh: the head, its variants,
+#            and variants that put back what commits removed; with a
+#            second, colored run of each score whose contacts scan.py
+#            measures and classify.py sorts.
+# check      merges the head into strict-ci, taking the 4 piece directories
+#            from the head, and runs make --keep-going check for them in
+#            the C locale.
+# repro      reproduces each update commit with convert-ly 2.26.0 and nix
+#            fmt (repro.sh), runs nix fmt at each commit of the pull
+#            request (fmtpiece.sh), and lint-commits.
+name: mutopia review 1191c
+on:
+  push:
+    paths:
+      - .github/workflows/mutopia-review-1191c.yml
+      - mutopia-review-1191c/**
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  HEAD_SHA: 0025595d8d9da8ac6e847d8e04915c9d24c97cea
+  BASE_SHA: 8f4fa9363827ddd7de6dc1c88d1ae2510d23d64f
+defaults:
+  run:
+    shell: bash
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    outputs:
+      names: ${{ steps.names.outputs.names }}
+      tasks: ${{ steps.names.outputs.tasks }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: names
+        run: |
+          d=mutopia-review-1191c
+          if [[ -f $d/run.txt ]]; then
+            names=$(grep -v '^#' "$d/run.txt" | jq --raw-input --slurp --compact-output 'split("\n") | map(select(length > 0))')
+          else
+            names=$(jq --compact-output 'map(.name)' "$d/jobs.json")
+          fi
+          tasks=$(if [[ -f $d/tasks.txt ]]; then cat "$d/tasks.txt"; else printf 'engrave check repro'; fi)
+          printf 'names=%s\n' "$names" | tee --append "$GITHUB_OUTPUT"
+          printf 'tasks=%s\n' "$tasks" | tee --append "$GITHUB_OUTPUT"
+  engrave:
+    needs: setup
+    if: contains(needs.setup.outputs.tasks, 'engrave') && needs.setup.outputs.names != '[]'
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        name: ${{ fromJSON(needs.setup.outputs.names) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Engrave and scan
+        working-directory: mutopia
+        run: bash ../sandbox/mutopia-review-1191c/engrave.sh "${{ matrix.name }}"
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ev-${{ matrix.name }}
+          path: mutopia/evidence.tgz
+          retention-days: 14
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: raw-${{ matrix.name }}
+          path: mutopia/raw.tgz
+          retention-days: 14
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pdf-${{ matrix.name }}
+          path: mutopia/pdfs.tar
+          retention-days: 14
+  check:
+    needs: setup
+    if: contains(needs.setup.outputs.tasks, 'check')
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: strict-ci
+          fetch-depth: 0
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Run the check on strict-ci with the head merged
+        working-directory: mutopia
+        run: |
+          git config user.name sandbox
+          git config user.email sandbox@example.org
+          git fetch --quiet origin "$HEAD_SHA"
+          into=$(git rev-parse HEAD)
+          sed --expression='s|^|ftp/|' ../sandbox/mutopia-review-1191c/pieces.txt >../dirs.txt
+          if git merge-base --is-ancestor "$HEAD_SHA" HEAD; then
+            printf 'strict-ci %s contains the head %s\n' "$into" "$HEAD_SHA" | tee ../check.txt
+          else
+            git merge --no-commit --no-ff "$HEAD_SHA" >../check.txt 2>&1 || true
+            git restore --source="$HEAD_SHA" --staged --worktree --pathspec-from-file=../dirs.txt
+            git add --all
+            git commit --quiet --no-verify --message="merge head into strict-ci"
+            printf 'strict-ci %s, merge %s\n' "$into" "$(git rev-parse HEAD)" | tee --append ../check.txt
+          fi
+          mapfile -t dirs <../dirs.txt
+          printf 'piece directories that differ from the head:\n' | tee --append ../check.txt
+          git diff --stat "$HEAD_SHA" HEAD -- "${dirs[@]}" | tail -n 5 | tee --append ../check.txt
+          pieces=$(tr '\n' ' ' <../sandbox/mutopia-review-1191c/pieces.txt)
+          printf 'pieces: %s\n' "$pieces" | tee --append ../check.txt
+          # shellcheck disable=SC2016
+          LC_ALL=C LANG=C PIECES=$pieces nix develop --command bash -c '
+            export LC_ALL=C LANG=C
+            make --keep-going --jobs="$(nproc)" PIECES_UNDER="$PIECES" pieces || true
+            status=0
+            make --keep-going check PIECES_UNDER="$PIECES" || status=$?
+            printf "make --keep-going check %s\n" "$status"
+            for f in build/failed.txt build/glyphs.txt; do printf "== %s\n" "$f"; cat "$f" 2>/dev/null || true; done
+            for p in $PIECES; do printf "== log %s: %s lines\n" "$p" "$(wc -l <"build/logs/$p.log" 2>/dev/null || echo none)"; done' 2>&1 | tail -n 120 | tee --append ../check.txt
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: check
+          path: check.txt
+          retention-days: 14
+  repro:
+    needs: setup
+    if: contains(needs.setup.outputs.tasks, 'repro')
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          fetch-depth: 0
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Reproduce the updates, nix fmt each commit, lint the commits
+        working-directory: mutopia
+        run: |
+          git config user.name sandbox
+          git config user.email sandbox@example.org
+          git fetch --quiet origin "$HEAD_SHA" "$BASE_SHA"
+          git checkout --quiet --detach "$HEAD_SHA"
+          mkdir -p ../out
+          # shellcheck disable=SC2016
+          nix develop --command bash -c '
+            lilypond --version | head -n 1
+            convert-ly --version | head -n 1
+            bash ../sandbox/mutopia-review-1191c/repro.sh ../out ../sandbox/mutopia-review-1191c/updates.txt
+            git checkout --quiet --force "$HEAD_SHA"
+            mapfile -t commits < <(git rev-list --reverse "$BASE_SHA..$HEAD_SHA")
+            bash ../sandbox/mutopia-review-1191c/fmtpiece.sh ../out/fmt "${commits[@]}"
+            git checkout --quiet --force "$HEAD_SHA"
+            status=0
+            lint-commits "$BASE_SHA" >../out/lint.txt 2>&1 || status=$?
+            printf "lint-commits %s\n" "$status" >>../out/lint.txt
+            status=0
+            files=$(git ls-files -- ftp/LullyJB/LWV05 ftp/LullyJB/LWV08 ftp/LullyJB/LWV22 ftp/LullyJB/LWV56 | grep -E "\.(ly|ily)$")
+            nix fmt -- $files >/dev/null 2>&1 || status=$?
+            printf "nix fmt at head %s\n" "$status" >../out/headfmt.txt
+            git diff --stat >>../out/headfmt.txt
+            git diff >../out/headfmt.diff' 2>&1 | tee ../out/repro.log
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: repro
+          path: out
+          retention-days: 14

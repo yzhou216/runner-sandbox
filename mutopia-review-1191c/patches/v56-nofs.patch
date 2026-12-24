@@ -1,0 +1,12 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/marks.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/marks.ily
+index 1936f04e3..56418af85 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/marks.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/marks.ily
+@@ -17,7 +17,6 @@
+        #{ <<
+          {
+            \set Staff.forceClef = ##t \clef #clefs
+-           \once \override Staff.Clef.full-size-change = ##t
+          }
+          s1*0 ^\markup \character $name
+        >> #}))
