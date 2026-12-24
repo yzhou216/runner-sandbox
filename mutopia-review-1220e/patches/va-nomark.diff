@@ -1,0 +1,104 @@
+diff --git i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-score.ly w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-score.ly
+index aceba65..6a91e2f 100644
+--- i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-score.ly
++++ w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-score.ly
+@@ -31,7 +31,6 @@
+     % part=solo
+     \override Score.PaperColumn.keep-inside-line = ##t
+     \new Staff = "solo"
+-    \with { \consists Mark_engraver }
+     <<
+       \set Staff.instrumentName = \markup { \column { "Violino" "Principale" } }
+       \set Staff.midiInstrument = "violin"
+@@ -81,7 +80,6 @@
+     % part=solo
+     \context {
+       \Score
+-      \remove Mark_engraver
+     }
+     % end
+   }
+@@ -93,7 +91,6 @@
+     \set Score.skipBars = ##t
+     % part=solo
+     \new Staff = "solo"
+-    \with { \consists Mark_engraver }
+     <<
+       \set Staff.instrumentName = \markup { \column { "Violino" "Principale" } }
+       \set Staff.midiInstrument = "violin"
+@@ -143,7 +140,6 @@
+     % part=solo
+     \context {
+       \Score
+-      \remove Mark_engraver
+     }
+     % end
+   }
+@@ -155,7 +151,6 @@
+     \set Score.skipBars = ##t
+     % part=solo
+     \new Staff = "solo"
+-    \with { \consists Mark_engraver }
+     <<
+       \set Staff.instrumentName = \markup { \column { "Violino" "Principale" } }
+       \set Staff.midiInstrument = "violin"
+@@ -205,7 +200,6 @@
+     % part=solo
+     \context {
+       \Score
+-      \remove Mark_engraver
+     }
+     % end
+   }
+diff --git i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-solo.ly w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-solo.ly
+index 97e0b47..adc4101 100644
+--- i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-solo.ly
++++ w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-solo.ly
+@@ -28,7 +28,6 @@
+     % part=solo
+     \override Score.PaperColumn.keep-inside-line = ##t
+     \new Staff = "solo"
+-    \with { \consists Mark_engraver }
+     <<
+       \set Staff.instrumentName = \markup { \column { "Violino" "Principale" } }
+       \set Staff.midiInstrument = "violin"
+@@ -41,7 +40,6 @@
+     % part=solo
+     \context {
+       \Score
+-      \remove Mark_engraver
+     }
+     % end
+   }
+@@ -53,7 +51,6 @@
+     \set Score.skipBars = ##t
+     % part=solo
+     \new Staff = "solo"
+-    \with { \consists Mark_engraver }
+     <<
+       \set Staff.instrumentName = \markup { \column { "Violino" "Principale" } }
+       \set Staff.midiInstrument = "violin"
+@@ -66,7 +63,6 @@
+     % part=solo
+     \context {
+       \Score
+-      \remove Mark_engraver
+     }
+     % end
+   }
+@@ -78,7 +74,6 @@
+     \set Score.skipBars = ##t
+     % part=solo
+     \new Staff = "solo"
+-    \with { \consists Mark_engraver }
+     <<
+       \set Staff.instrumentName = \markup { \column { "Violino" "Principale" } }
+       \set Staff.midiInstrument = "violin"
+@@ -91,7 +86,6 @@
+     % part=solo
+     \context {
+       \Score
+-      \remove Mark_engraver
+     }
+     % end
+   }

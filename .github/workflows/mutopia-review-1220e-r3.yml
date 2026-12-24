@@ -1,0 +1,267 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Fresh review of MutopiaProject/MutopiaProject#1220 (remaining-failures)
+# at f060ae2df, round 3 variants, triggered by run3.txt.  Scripts from
+# mutopia/2026-12-24-review-1180c, with ledger lines counted against
+# curves.  The engrave jobs engrave, with the build of each state and
+# LilyPond 2.26.0 of its flake, the states of
+# mutopia-review-1220e/states.json, A4 and letter, with a lilypond wrapper
+# that labels each run in the log, and run make check for the piece;
+# measure.py measures contacts, gaps, staves, pages, and MIDI notes.  The
+# compare job compares each state with its parent, renders the pages of
+# the header-only pieces against master, and compares the head MIDI with
+# that of the old site; the reproduce job checks the two update commits.
+name: mutopia review 1220e round 3
+on:
+  push:
+    paths:
+      - mutopia-review-1220e/run3.txt
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  HEAD_SHA: f060ae2dfdd6234f8e7baf5267b461eb405904e3
+  ONLY: "autumn-h va-noskip va-nokil va-nomark"
+  PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
+  SESSION: sandbox/mutopia-review-1220e
+defaults:
+  run:
+    shell: bash
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+      reproduce: ${{ steps.m.outputs.reproduce }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: m
+        run: |
+          # shellcheck disable=SC2016
+          jq --compact-output --arg only "$ONLY" \
+            'if $only == "" then . else map(select(.state as $s | $only | split(" ") | index($s))) end' \
+            mutopia-review-1220e/states.json >states.run.json
+          jq length states.run.json
+          printf 'matrix=%s\n' "$(cat states.run.json)" >>"$GITHUB_OUTPUT"
+          printf 'reproduce=%s\n' "$(cat mutopia-review-1220e/reproduce.txt)" >>"$GITHUB_OUTPUT"
+  engrave:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      STATE: ${{ matrix.state }}
+      SHA: ${{ matrix.sha }}
+      PIECE: ${{ matrix.piece }}
+      PATCH: ${{ matrix.patch }}
+      PNC: ${{ matrix.pnc }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.HEAD_SHA }}
+          fetch-depth: 120
+          path: mutopia
+      - name: Check out the state
+        working-directory: mutopia
+        run: |
+          git merge-base --is-ancestor "$SHA" "$HEAD_SHA"
+          git checkout --quiet "$SHA"
+          [[ $(git rev-parse HEAD) == "$SHA" ]]
+          if [[ -n $PATCH ]]; then
+            git apply --verbose "../$SESSION/$PATCH"
+          fi
+          git log -1 --format='%H %s'
+          git diff --stat
+      - name: Turn on point-and-click and keep the converted sources
+        if: matrix.pnc
+        working-directory: mutopia
+        run: |
+          sed --in-place 's/ --define-default=no-point-and-click//' build-aux/engrave-piece.sh
+          # shellcheck disable=SC2016
+          sed --in-place '/^mapfile -t scores < <(scores_of "\$dir")$/i [[ -z ${PNC_KEEP:-} ]] || cp --recursive -- "$dir" "$PNC_KEEP/"' build-aux/engrave-piece.sh
+          [[ $(grep --count 'no-point-and-click' build-aux/engrave-piece.sh) == 0 ]]
+          [[ $(grep --count 'PNC_KEEP' build-aux/engrave-piece.sh) == 1 ]]
+          git diff build-aux/engrave-piece.sh
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Engrave the piece with the build of the state and check it
+        working-directory: mutopia
+        run: |
+          mkdir -p ../converted ../wrap
+          # shellcheck disable=SC2016
+          printf '%s\n' '#!/usr/bin/env bash' 'printf "== lilypond %s\n" "$*" >&2' 'PATH=${PATH#*:} exec lilypond "$@"' >../wrap/lilypond
+          chmod +x ../wrap/lilypond
+          export PNC_KEEP=
+          if [[ $PNC == true ]]; then PNC_KEEP=$(realpath ../converted); fi
+          WRAP=$(realpath ../wrap)
+          export WRAP
+          # shellcheck disable=SC2016
+          nix develop --command bash -c '
+            export PATH=$WRAP:$PATH
+            lilypond --version | head -n 1
+            make --keep-going --jobs="$(nproc)" PIECES_UNDER="$PIECE" pieces 2>&1 | tail -n 40 || true
+            make --keep-going PIECES_UNDER="$PIECE" check >../check.txt 2>&1; echo "check exit $?" >>../check.txt
+          ' 2>&1 | tail -n 60 || true
+          cat ../check.txt
+          mkdir -p build/logs build/meta dist/ftp
+          tar --create --file=../pdfs.tar "build/logs/$PIECE.log" "build/meta/$PIECE.scm" "dist/ftp/$PIECE" || tar --create --file=../pdfs.tar build/logs build/meta
+      - name: Measure
+        run: |
+          mkdir -p work report
+          tar --extract --file=pdfs.tar --directory=work
+          cp check.txt report/check.txt || true
+          meta=work/build/meta/$PIECE.scm
+          if [[ -f $meta ]]; then
+            sed --quiet 's/^ (status \. \([a-z]*\))$/\1/p' "$meta" >report/status.txt
+            cp "$meta" report/meta.scm
+          else
+            echo missing >report/status.txt
+          fi
+          cp "work/build/logs/$PIECE.log" report/piece.log || true
+          cat report/status.txt
+          grep --extended-regexp --ignore-case 'warning|error|assertion|programming|compress|not smart' report/piece.log | head -n 60 || true
+          if [[ -d work/dist/ftp/$PIECE ]]; then
+            # shellcheck disable=SC2016
+            nix shell --impure --expr "$PYENV" --command bash -c '
+              python3 -I "$SESSION/measure.py" "work/dist/ftp/$PIECE" report
+              if [[ $PNC == true ]]; then
+                python3 -I "$SESSION/links.py" "work/dist/ftp/$PIECE" report/links.tsv
+              fi
+            '
+            wc -l report/*.tsv
+          fi
+          if [[ $PNC == true ]]; then cp --recursive converted report/converted; fi
+      - if: always()
+        run: tar --create --file=report.tar report
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: report-${{ matrix.state }}
+          path: report.tar
+          retention-days: 30
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pdfs-${{ matrix.state }}
+          path: pdfs.tar
+          retention-days: 30
+  compare:
+    needs: engrave
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: report-*
+          path: dl
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: pdfs-*
+          path: dl
+      - name: Unpack
+        run: |
+          mkdir -p reports pdfs
+          for d in dl/report-*; do
+            s=${d#dl/report-}
+            mkdir -p "reports/$s"
+            tar --extract --file="$d/report.tar" --directory="reports/$s" --strip-components=1
+          done
+          for d in dl/pdfs-*; do
+            s=${d#dl/pdfs-}
+            mkdir -p "pdfs/$s"
+            tar --extract --file="$d/pdfs.tar" --directory="pdfs/$s"
+          done
+      - name: Compare, render the header-only pieces, and draw crops
+        run: |
+          # shellcheck disable=SC2016
+          jq --arg only "$ONLY" \
+            'if $only == "" then . else map(select(.state as $s | $only | split(" ") | index($s))) end' \
+            "$SESSION/states.json" >states.run.json
+          mkdir -p out/pagediff out/midiold
+          # shellcheck disable=SC2016
+          nix shell --impure --expr "$PYENV" --command bash -c '
+            set -o errexit -o pipefail
+            python3 -I "$SESSION/compare.py" states.run.json reports out
+            jq --raw-output ".[] | select(.pagediff) | [.state, .piece, .parent] | join(\" \")" states.run.json |
+              while read -r state piece parent; do
+                a=pdfs/$parent/dist/ftp/$piece b=pdfs/$state/dist/ftp/$piece
+                [[ -d $a && -d $b ]] || { echo "missing $state"; continue; }
+                python3 -I "$SESSION/pagediff.py" "$a" "$b" "out/pagediff/$state.tsv" "out/pagediff/$state"
+              done
+            for x in GershwinG/rialto_ripples:rialto-h VivaldiA/O8/autumn:autumn-h; do
+              piece=${x%%:*} state=${x#*:} name=${piece##*/}
+              if curl --fail --silent --show-error --location --output "out/midiold/$name-mids.zip" \
+                "https://www.mutopiaproject.org/ftp/$piece/$name-mids.zip"; then
+                python3 -I "$SESSION/midiold.py" "out/midiold/$name-mids.zip" "pdfs/$state/dist/ftp/$piece/$name-mids.zip" >"out/midiold/$name.txt" 2>&1 || true
+              else
+                echo "download failed" >"out/midiold/$name.txt"
+              fi
+            done
+            bash "$SESSION/crops-all.sh" states.run.json pdfs out
+          '
+          cat out/summary.txt
+          head -n 80 out/pagediff/*.tsv out/midiold/*.txt
+      - if: always()
+        run: tar --create --file=out.tar out
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: out
+          path: out.tar
+          retention-days: 30
+  reproduce:
+    needs: plan
+    if: needs.plan.outputs.reproduce == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.HEAD_SHA }}
+          fetch-depth: 120
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Reproduce the update commits
+        working-directory: mutopia
+        run: |
+          nix develop --command bash "../$SESSION/reproduce.sh" ../repro \
+            1614d1a29abff8036b208669dd41a0364fbd8231:GershwinG/rialto_ripples \
+            d2465a4030607cb1f76d8b5712df85d7e94339e4:VivaldiA/O8/autumn
+          wc -c ../repro/*.diff ../repro/*.log
+          head -n 400 ../repro/*.stat ../repro/*.diff ../repro/*.log
+      - if: always()
+        run: tar --create --file=repro.tar repro
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: repro
+          path: repro.tar
+          retention-days: 30

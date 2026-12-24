@@ -1,0 +1,168 @@
+diff --git i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-cello.ly w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-cello.ly
+index b973a46..27bff2f 100644
+--- i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-cello.ly
++++ w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-cello.ly
+@@ -24,7 +24,6 @@
+ 
+ \score {
+   <<
+-    \set Score.skipBars = ##t
+     % part=cello
+     \context Staff = "cello" <<
+       \set Staff.instrumentName = \markup { \column { "Organo e" "Violoncello" } }
+@@ -41,7 +40,6 @@
+ 
+ \score {
+   <<
+-    \set Score.skipBars = ##t
+     % part=cello
+     \context Staff = "cello" <<
+       \set Staff.instrumentName = \markup { \column { "Organo e" "Violoncello" } }
+@@ -58,7 +56,6 @@
+ 
+ \score {
+   <<
+-    \set Score.skipBars = ##t
+     % part=cello
+     \context Staff = "cello" <<
+       \set Staff.instrumentName = \markup { \column { "Organo e" "Violoncello" } }
+diff --git i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-score.ly w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-score.ly
+index aceba65..555519e 100644
+--- i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-score.ly
++++ w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-score.ly
+@@ -27,7 +27,6 @@
+ 
+ \score {
+   <<
+-    \set Score.skipBars = ##t
+     % part=solo
+     \override Score.PaperColumn.keep-inside-line = ##t
+     \new Staff = "solo"
+@@ -90,7 +89,6 @@
+ 
+ \score {
+   <<
+-    \set Score.skipBars = ##t
+     % part=solo
+     \new Staff = "solo"
+     \with { \consists Mark_engraver }
+@@ -152,7 +150,6 @@
+ 
+ \score {
+   <<
+-    \set Score.skipBars = ##t
+     % part=solo
+     \new Staff = "solo"
+     \with { \consists Mark_engraver }
+diff --git i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-solo.ly w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-solo.ly
+index 97e0b47..4e70f4c 100644
+--- i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-solo.ly
++++ w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-solo.ly
+@@ -24,7 +24,6 @@
+ 
+ \score {
+   <<
+-    \set Score.skipBars = ##t
+     % part=solo
+     \override Score.PaperColumn.keep-inside-line = ##t
+     \new Staff = "solo"
+@@ -50,7 +49,6 @@
+ 
+ \score {
+   <<
+-    \set Score.skipBars = ##t
+     % part=solo
+     \new Staff = "solo"
+     \with { \consists Mark_engraver }
+@@ -75,7 +73,6 @@
+ 
+ \score {
+   <<
+-    \set Score.skipBars = ##t
+     % part=solo
+     \new Staff = "solo"
+     \with { \consists Mark_engraver }
+diff --git i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-viola.ly w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-viola.ly
+index dd0bb0f..4ebd72c 100644
+--- i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-viola.ly
++++ w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-viola.ly
+@@ -24,7 +24,6 @@
+ 
+ \score {
+   <<
+-    \set Score.skipBars = ##t
+     % part=viola
+     \context Staff = "viola" <<
+       \set Staff.instrumentName = \markup { \column { "Alto" "Viola" } }
+@@ -40,7 +39,6 @@
+ 
+ \score {
+   <<
+-    \set Score.skipBars = ##t
+     % part=viola
+     \context Staff = "viola" <<
+       \set Staff.instrumentName = \markup { \column { "Alto" "Viola" } }
+@@ -56,7 +54,6 @@
+ 
+ \score {
+   <<
+-    \set Score.skipBars = ##t
+     % part=viola
+     \context Staff = "viola" <<
+       \set Staff.instrumentName = \markup { \column { "Alto" "Viola" } }
+diff --git i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-violin1.ly w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-violin1.ly
+index 77986bf..c3a5323 100644
+--- i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-violin1.ly
++++ w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-violin1.ly
+@@ -24,7 +24,6 @@
+ 
+ \score {
+   <<
+-    \set Score.skipBars = ##t
+     % part=1violin
+     \context Staff = violinone <<
+       \set Staff.instrumentName = \markup { \column { "Violino" "Primo" } }
+@@ -40,7 +39,6 @@
+ 
+ \score {
+   <<
+-    \set Score.skipBars = ##t
+     % part=1violin
+     \context Staff = violinone <<
+       \set Staff.instrumentName = \markup { \column { "Violino" "Primo" } }
+@@ -56,7 +54,6 @@
+ 
+ \score {
+   <<
+-    \set Score.skipBars = ##t
+     % part=1violin
+     \context Staff = violinone <<
+       \set Staff.instrumentName = \markup { \column { "Violino" "Primo" } }
+diff --git i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-violin2.ly w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-violin2.ly
+index d00f58e..0f9a6a9 100644
+--- i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-violin2.ly
++++ w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-violin2.ly
+@@ -24,7 +24,6 @@
+ 
+ \score {
+   <<
+-    \set Score.skipBars = ##t
+     % part=2violin
+     \context Staff = violintwo <<
+       \set Staff.instrumentName = \markup { \column { "Violino" "Secondo" } }
+@@ -40,7 +39,6 @@
+ 
+ \score {
+   <<
+-    \set Score.skipBars = ##t
+     % part=2violin
+     \context Staff = violintwo <<
+       \set Staff.instrumentName = \markup { \column { "Violino" "Secondo" } }
+@@ -56,7 +54,6 @@
+ 
+ \score {
+   <<
+-    \set Score.skipBars = ##t
+     % part=2violin
+     \context Staff = violintwo <<
+       \set Staff.instrumentName = \markup { \column { "Violino" "Secondo" } }
