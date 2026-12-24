@@ -1,0 +1,96 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Review of MutopiaProject/MutopiaProject#1180 (treewide/other-2): engraves
+# each state of mutopia-review-1180e/states.json, a commit of the project
+# with an optional patch of mutopia-review-1180e/variants, with the build
+# of the commit and LilyPond 2.26.0 of its flake, on A4 and letter, with
+# point-and-click links, and uploads the log, the metadata, the published
+# files, and the converted sources of the piece.
+name: mutopia review 1180e engrave
+on:
+  push:
+    paths:
+      - mutopia-review-1180e/states.json
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.sha }}
+defaults:
+  run:
+    shell: bash
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: m
+        run: |
+          jq length mutopia-review-1180e/states.json
+          printf 'matrix=%s\n' "$(jq --compact-output . mutopia-review-1180e/states.json)" >>"$GITHUB_OUTPUT"
+  engrave:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      STATE: ${{ matrix.state }}
+      SHA: ${{ matrix.sha }}
+      PIECE: ${{ matrix.piece }}
+      PATCH: ${{ matrix.patch }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - name: Check out the state
+        run: |
+          git init --quiet mutopia
+          cd mutopia
+          git remote add origin https://github.com/MutopiaProject/MutopiaProject.git
+          git fetch --quiet --depth=1 origin "$SHA"
+          git checkout --quiet FETCH_HEAD
+          [[ $(git rev-parse HEAD) == "$SHA" ]]
+          git log -1 --format='%H %s'
+          if [[ -n $PATCH ]]; then
+            git apply --verbose "../sandbox/mutopia-review-1180e/variants/$PATCH"
+          fi
+          sed --in-place 's/ --define-default=no-point-and-click//' build-aux/engrave-piece.sh
+          [[ $(grep --count 'no-point-and-click' build-aux/engrave-piece.sh) == 0 ]]
+          git diff --stat
+          git diff -- ftp | tee ../variant.diff
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Engrave
+        working-directory: mutopia
+        run: |
+          # shellcheck disable=SC2016
+          nix develop --command bash -c '
+            lilypond --version | head -n 1
+            convert-ly --version | head -n 1
+            make --keep-going PIECES_UNDER="ftp/$PIECE" pieces
+          ' 2>&1 | tee ../make.log | tail -n 40 || true
+      - name: Pack
+        if: always()
+        working-directory: mutopia
+        run: |
+          mkdir -p "build/logs" "build/meta" "dist/ftp" "build/ly"
+          cp ../make.log ../variant.diff build/ || true
+          tar --create --file=../pdfs.tar build/make.log build/variant.diff \
+            "build/logs/$PIECE.log" "build/meta/$PIECE.scm" "dist/ftp/$PIECE" "build/ly/$PIECE" ||
+            tar --create --file=../pdfs.tar build/make.log build/variant.diff build/logs build/meta
+          sed --quiet 's/^ (status \. \([a-z]*\))$/\1/p' "build/meta/$PIECE.scm" || true
+          grep --extended-regexp --ignore-case 'warning|error|assert|programming' "build/logs/$PIECE.log" | head -n 40 || true
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pdfs-${{ matrix.state }}
+          path: pdfs.tar
+          retention-days: 30
