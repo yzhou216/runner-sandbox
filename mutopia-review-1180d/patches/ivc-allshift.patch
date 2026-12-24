@@ -1,0 +1,41 @@
+--- a/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/il-vecchio-castello.ily
++++ b/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/il-vecchio-castello.ily
+@@ -249,12 +249,10 @@
+   \barNumberCheck #48
+ 
+   | s2. * 7
+-  \forceShiftOn
+   | <ds fs>2.
+ 
+   \barNumberCheck #56
+ 
+-  \forceShiftOff
+   | <css es>4. ~ q4 s8
+   | <ds fs>4. ~ q4 r8
+   | <es gs>4. ~ q4 s8
+@@ -277,9 +275,7 @@
+ 
+   | s2.
+   | s2.
+-  \forceShiftOn
+   | <ds fs>4. ~ q4 r8
+-  \forceShiftOff
+   | <css es>4. ~ q4 s8
+   | <ds fs>4. ~ q4 r8
+   | <es gs>4. ~ q4 s8
+@@ -288,7 +284,6 @@
+ 
+   \barNumberCheck #80
+ 
+-  \forceShiftOn
+   | gs4. gs
+   | gs4. gs
+   | gs2.
+@@ -459,7 +454,6 @@
+ 
+   | bs4 r8 cs4 r8
+   | gs2.
+-  \forceShiftOn
+   | <gs ds' b'>4 r8 r4 r8
+   | R2. \fermata
+ }
