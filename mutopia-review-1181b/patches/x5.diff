@@ -1,0 +1,12 @@
+diff --git i/ftp/ChopinFF/O10/chopin-op-10-09-wfi/chopin-op-10-09-wfi.ly w/ftp/ChopinFF/O10/chopin-op-10-09-wfi/chopin-op-10-09-wfi.ly
+index 9e11777c9..2b2373e1b 100644
+--- i/ftp/ChopinFF/O10/chopin-op-10-09-wfi/chopin-op-10-09-wfi.ly
++++ w/ftp/ChopinFF/O10/chopin-op-10-09-wfi/chopin-op-10-09-wfi.ly
+@@ -630,6 +630,7 @@ dynamics = \new Dynamics {
+     >>
+   >>
+   \layout {
++    \context { \Staff \override TextScript #'font-shape = #'italic }
+   }
+   \midi {
+     \tempo 8=288

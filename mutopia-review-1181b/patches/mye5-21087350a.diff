@@ -1,0 +1,12 @@
+diff --git i/ftp/WeckmannM/MWfan/MWfan.ly w/ftp/WeckmannM/MWfan/MWfan.ly
+index e33e738d6..f061d8da0 100644
+--- i/ftp/WeckmannM/MWfan/MWfan.ly
++++ w/ftp/WeckmannM/MWfan/MWfan.ly
+@@ -651,6 +651,7 @@ bass = \context Voice = "five"  \relative c {
+     >>
+     \context Staff = "pedal" <<
+       \global
++      \override Staff.VerticalAxisGroup.minimum-Y-extent = #'(-2 . 2)
+       \bass
+     >>
+   >>

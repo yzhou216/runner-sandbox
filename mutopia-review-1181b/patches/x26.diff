@@ -1,0 +1,48 @@
+diff --git i/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-PS-chopin-25-02-i.ly w/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-PS-chopin-25-02-i.ly
+index c90831ee8..8e79b0037 100644
+--- i/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-PS-chopin-25-02-i.ly
++++ w/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-PS-chopin-25-02-i.ly
+@@ -1876,7 +1876,6 @@ rechts = \relative c'{
+   % _______________ % Takt 67 __ >
+   \stemUp                                            % no-midi
+   \override Fingering #'avoid-slur = #'inside        % no-midi
+-  #(Dynamik .5 -2.4 #t)                              % no-midi
+   c2%N                                               % no-midi
+   -4%F                                               % no-midi
+   -\pp                                               % no-midi
+diff --git i/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-chopin-25-02-wfp.ly w/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-chopin-25-02-wfp.ly
+index 03396edfc..6d4917985 100644
+--- i/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-chopin-25-02-wfp.ly
++++ w/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-chopin-25-02-wfp.ly
+@@ -647,7 +647,6 @@ rechts = \relative c'{
+   % _______________ % Takt 67 __ >
+   \stemUp                                            % no-midi
+   \override Fingering #'avoid-slur = #'inside        % no-midi
+-  #(Dynamik .5 -2.4 #t)                              % no-midi
+   c2-\pp                                             % no-midi
+   \arpeggio                                          % no-midi
+   c4 c                                               % no-midi
+diff --git i/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-PS-chopin-25-02-i.ly w/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-PS-chopin-25-02-i.ly
+index 96d1001ed..7bf64addc 100644
+--- i/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-PS-chopin-25-02-i.ly
++++ w/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-PS-chopin-25-02-i.ly
+@@ -1872,7 +1872,6 @@ rechts = \relative c'{
+   % _______________ % Takt 67 __ >
+   \stemUp                                            % no-midi
+   \override Fingering #'avoid-slur = #'inside        % no-midi
+-  #(Dynamik .5 -2.4 #t)                              % no-midi
+   c2%N                                               % no-midi
+   -4%F                                               % no-midi
+   -\pp                                               % no-midi
+diff --git i/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-chopin-25-02-wfp.ly w/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-chopin-25-02-wfp.ly
+index 77e77303b..774adb3c4 100644
+--- i/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-chopin-25-02-wfp.ly
++++ w/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-chopin-25-02-wfp.ly
+@@ -601,7 +601,6 @@ rechts = \relative c'{
+   % ______________________________________ % Takt 67 __ >
+   \stemUp %                                          % no-midi
+   \override Fingering #'avoid-slur = #'inside %      % no-midi
+-  #(Dynamik .7 -2 #t) %                              % no-midi
+   c2 -\pp \arpeggio c4 c %                           % no-midi
+ %%%                                            --- % no-midi
+ %%%    Ende     AUSTAUSCH - BLOCK nicht-midi   --- % no-midi

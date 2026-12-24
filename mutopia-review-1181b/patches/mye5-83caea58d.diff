@@ -1,0 +1,20 @@
+diff --git i/ftp/JoplinS/eugenia/eugenia.ly w/ftp/JoplinS/eugenia/eugenia.ly
+index 07373af5b..d962aea6d 100644
+--- i/ftp/JoplinS/eugenia/eugenia.ly
++++ w/ftp/JoplinS/eugenia/eugenia.ly
+@@ -48,6 +48,7 @@ rpt = { bes16 c cis d~d f, fis g~g bes c d~d }
+     {
+       \relative c'
+       {
++        \override Staff.VerticalAxisGroup.minimum-Y-extent = #'(-8 . 2)
+         \global
+         \intro
+         r8 r16 f g a
+@@ -138,6 +139,7 @@ rpt = { bes16 c cis d~d f, fis g~g bes c d~d }
+     {
+       \relative c
+       {
++        \override Staff.VerticalAxisGroup.minimum-Y-extent = #'(-2 . 8)
+         \clef bass
+         \global
+         \intro

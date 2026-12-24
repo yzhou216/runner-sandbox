@@ -12,9 +12,8 @@
 #            with the update applied to the commits before the update of
 #            a piece; with a second, colored run of each score whose
 #            contacts scan.py measures and classify.py sorts.
-# check      merges the head into strict-ci, taking the 44 piece
-#            directories from the head, and runs make --keep-going check
-#            for them in the C locale, as CI does.
+# check      runs make --keep-going check for the 44 pieces at the head
+#            in the C locale, as CI does.
 name: mutopia review 1181b
 on:
   push:
@@ -105,31 +104,18 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: ${{ env.PROJECT }}
-          ref: strict-ci
-          fetch-depth: 0
+          ref: ${{ env.HEAD_SHA }}
           path: mutopia
       - uses: cachix/install-nix-action@v32
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
-      - name: Merge the head into strict-ci and run the check
+      - name: Run make check at the head
         working-directory: mutopia
         run: |
-          git config user.name sandbox
-          git config user.email sandbox@example.org
-          git fetch --quiet origin "$HEAD_SHA"
-          into=$(git rev-parse HEAD)
-          # strict-ci holds an older form of these patches: take the 44
-          # piece directories from the head, the rest from the merge.
-          git merge --no-commit --no-ff "$HEAD_SHA" >../check.txt 2>&1 || true
-          sed --expression='s|^|ftp/|' ../sandbox/mutopia-review-1181b/pieces.txt >../dirs.txt
-          git restore --source="$HEAD_SHA" --staged --worktree --pathspec-from-file=../dirs.txt
-          git add --all
-          printf 'unmerged after take:\n' | tee --append ../check.txt
-          git diff --name-only --diff-filter=U | tee --append ../check.txt
-          git commit --quiet --no-verify --message="merge head into strict-ci"
-          printf 'strict-ci %s, merge %s\n' "$into" "$(git rev-parse HEAD)" | tee --append ../check.txt
-          printf 'paths that differ from the head:\n' | tee --append ../check.txt
-          git diff --stat "$HEAD_SHA" HEAD | tail -n 40 | tee --append ../check.txt
+          # strict-ci (#1221) holds older forms of the commits of the
+          # stack, and its own commits change only the workflow, the
+          # manual, and flake/build.nix: run make check at the head
+          git log -1 --format='checkout %H %s' | tee ../check.txt
           pieces=$(tr '\n' ' ' <../sandbox/mutopia-review-1181b/pieces.txt)
           printf 'pieces: %s\n' "$pieces" | tee --append ../check.txt
           # shellcheck disable=SC2016
@@ -138,7 +124,7 @@ jobs:
             make --keep-going --jobs="$(nproc)" PIECES_UNDER="$PIECES" pieces || true
             status=0
             make --keep-going check PIECES_UNDER="$PIECES" || status=$?
-            printf "make --keep-going check %s\n" "$status"' 2>&1 | tail -n 60 | tee --append ../check.txt
+            printf "make --keep-going check %s\n" "$status"' 2>&1 | tail -n 80 | tee --append ../check.txt
       - if: always()
         uses: actions/upload-artifact@v7
         with:

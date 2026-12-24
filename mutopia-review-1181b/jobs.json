@@ -57,7 +57,10 @@
   ],
   "convert": true,
   "post": [
-   "post-ps.diff"
+   "post-ps-a.diff"
+  ],
+  "postpy": [
+   "post-keile.py"
   ]
  },
  {
@@ -130,7 +133,10 @@
   ],
   "convert": true,
   "post": [
-   "post-ps.diff"
+   "post-ps-a.diff"
+  ],
+  "postpy": [
+   "post-keile.py"
   ]
  },
  {
@@ -141,7 +147,10 @@
   ],
   "convert": true,
   "post": [
-   "post-ps.diff"
+   "post-ps-a.diff"
+  ],
+  "postpy": [
+   "post-keile.py"
   ]
  },
  {
@@ -152,7 +161,10 @@
   ],
   "convert": true,
   "post": [
-   "post-ps.diff"
+   "post-ps-a.diff"
+  ],
+  "postpy": [
+   "post-keile.py"
   ]
  },
  {
@@ -163,7 +175,10 @@
   ],
   "convert": true,
   "post": [
-   "post-ps.diff"
+   "post-ps-a.diff"
+  ],
+  "postpy": [
+   "post-keile.py"
   ]
  },
  {
@@ -174,7 +189,10 @@
   ],
   "convert": true,
   "post": [
-   "post-ps.diff"
+   "post-ps-a.diff"
+  ],
+  "postpy": [
+   "post-keile.py"
   ]
  },
  {
@@ -185,7 +203,10 @@
   ],
   "convert": true,
   "post": [
-   "post-ps.diff"
+   "post-ps-a.diff"
+  ],
+  "postpy": [
+   "post-keile.py"
   ]
  },
  {
@@ -196,7 +217,10 @@
   ],
   "convert": true,
   "post": [
-   "post-ps.diff"
+   "post-ps-a.diff"
+  ],
+  "postpy": [
+   "post-keile.py"
   ]
  },
  {
@@ -207,7 +231,10 @@
   ],
   "convert": true,
   "post": [
-   "post-ps.diff"
+   "post-ps-a.diff"
+  ],
+  "postpy": [
+   "post-keile.py"
   ]
  },
  {
@@ -218,7 +245,10 @@
   ],
   "convert": true,
   "post": [
-   "post-ps.diff"
+   "post-ps-a.diff"
+  ],
+  "postpy": [
+   "post-keile.py"
   ]
  },
  {
@@ -664,5 +694,212 @@
    "SorF/O2/sor_op2_2"
   ],
   "color": false
+ },
+ {
+  "name": "v-x9a",
+  "commit": "e65fc9fb1c193b5552037a9399a725f31e9c231d",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "patches": [
+   "x9a.diff"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps-a.diff"
+  ],
+  "postpy": [
+   "post-keile.py"
+  ]
+ },
+ {
+  "name": "v-x9b",
+  "commit": "e65fc9fb1c193b5552037a9399a725f31e9c231d",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "patches": [
+   "x9b.diff"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps-a.diff"
+  ],
+  "postpy": [
+   "post-keile.py"
+  ]
+ },
+ {
+  "name": "v-x9c",
+  "commit": "e65fc9fb1c193b5552037a9399a725f31e9c231d",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "patches": [
+   "x9c.diff"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps-a.diff"
+  ],
+  "postpy": [
+   "post-keile.py"
+  ]
+ },
+ {
+  "name": "v-x11",
+  "commit": "d39d3ce02886bf4897d223afb4c0edcbbdaee3b4",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "patches": [
+   "x11.diff"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps-a.diff"
+  ],
+  "postpy": [
+   "post-keile.py"
+  ]
+ },
+ {
+  "name": "v-x13",
+  "commit": "618379361c39793625f7729395e66c91727cdf61",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "patches": [
+   "x13.diff"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps-a.diff"
+  ],
+  "postpy": [
+   "post-keile.py"
+  ]
+ },
+ {
+  "name": "v-x14",
+  "commit": "004172d0c995bde2fb52cf7999ad30025c855145",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "patches": [
+   "x14.diff"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps-a.diff"
+  ],
+  "postpy": [
+   "post-keile.py"
+  ]
+ },
+ {
+  "name": "v-x25",
+  "commit": "34538b3901b5273603b83f1da8bf4f6165e7b251",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps-noklammer.diff"
+  ]
+ },
+ {
+  "name": "v-x26",
+  "commit": "34538b3901b5273603b83f1da8bf4f6165e7b251",
+  "pieces": [
+   "ChopinFF/O25/PS-chopin-25-02"
+  ],
+  "patches": [
+   "x26.diff"
+  ],
+  "convert": true,
+  "post": [
+   "post-ps.diff"
+  ]
+ },
+ {
+  "name": "v-mye5-83caea58d",
+  "commit": "83caea58d4590559e4caccbd032d7f62c3b79570",
+  "pieces": [
+   "JoplinS/eugenia"
+  ],
+  "patches": [
+   "mye5-83caea58d.diff"
+  ]
+ },
+ {
+  "name": "v-mye5-c400f3bd3",
+  "commit": "c400f3bd33ce227b66d1adcb9f5f7c9c39ab11f2",
+  "pieces": [
+   "RitterC/CRson"
+  ],
+  "patches": [
+   "mye5-c400f3bd3.diff"
+  ]
+ },
+ {
+  "name": "v-mye5-7b9d152f8",
+  "commit": "7b9d152f80bbd26db6433c5074b9670e339cc616",
+  "pieces": [
+   "ScheidemannH/HSpre3"
+  ],
+  "patches": [
+   "mye5-7b9d152f8.diff"
+  ]
+ },
+ {
+  "name": "v-mye5-8a5b20c1c",
+  "commit": "8a5b20c1c2b8aeae4a8fc1337b46a1b0726abb2d",
+  "pieces": [
+   "ScheidemannH/HSpre4"
+  ],
+  "patches": [
+   "mye5-8a5b20c1c.diff"
+  ]
+ },
+ {
+  "name": "v-mye5-21087350a",
+  "commit": "21087350ae7c645379666a9b1127e9b9525df8b9",
+  "pieces": [
+   "WeckmannM/MWfan"
+  ],
+  "patches": [
+   "mye5-21087350a.diff"
+  ]
+ },
+ {
+  "name": "v-x4",
+  "commit": "db6d5511f9e339259c799bfe8713f0016e3d59a0",
+  "pieces": [
+   "ChopinFF/O10/10-02-i"
+  ],
+  "patches": [
+   "x4.diff"
+  ]
+ },
+ {
+  "name": "v-x5",
+  "commit": "d92d11dfdd8390160512713bb58995b0419e3b6f",
+  "pieces": [
+   "ChopinFF/O10/chopin-op-10-09-wfi"
+  ],
+  "patches": [
+   "x5.diff"
+  ]
+ },
+ {
+  "name": "v-wfi-hs0",
+  "commit": "d92d11dfdd8390160512713bb58995b0419e3b6f",
+  "pieces": [
+   "ChopinFF/O10/chopin-op-10-09-wfi"
+  ],
+  "patches": [
+   "wfi-hs0.diff"
+  ]
  }
 ]

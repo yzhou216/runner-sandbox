@@ -1,0 +1,314 @@
+--- a/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-PS-chopin-25-02-i.ly
++++ b/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-PS-chopin-25-02-i.ly
+@@ -350,7 +345,7 @@
+ rechts = \relative c'{
+   \set Staff.midiMinimumVolume = #-.5
+   \set Staff.midiMaximumVolume = #1
+-  \context Voice = "rechts"
++  \context Voice = "rechts" {
+   \override GrandStaff.InstrumentName.extra-offset = #'(-1.7 . -.6)
+   \override GrandStaff.InstrumentName.font-size = #'3
+   \set GrandStaff.instrumentName = \markup { \number { 14. } }
+@@ -1859,8 +1846,7 @@
+         %                                             % no-midi
+         \unset fontSize %                                  % no-midi
+         des%N %                                            % no-midi
+-        \once\override Score.MetronomeMark                 % no-midi
+-        #'transparent = ##t \tempo 2=50                    % no-midi
++          \once\override Score.MetronomeMark.transparent = ##t \tempo 2=50 % no-midi
+       } {
+         %                                              % no-midi
+         s16%N %                                            % no-midi
+@@ -1896,12 +1882,11 @@
+   \)
+   % _______________ % Takt 68 - % Takt 69 __ >
+ }
++}
+ 
+ piano = \markup { \fontsize #-1.2 \dynamic p }
+ pp = \markup { \fontsize #-1.2 \dynamic pp }
+ forte = \markup { \fontsize #-1.2 \dynamic f }
+-cresc = \markup { \italic cresc. }
+-dim = \markup { \italic dim. }
+ rit = \markup { \italic rit. }
+ 
+ keile = \relative c'{
+@@ -1939,8 +1924,8 @@
+     s^\p s s      s s s       s s s       s s s             % Takt 16
+     \break
+     s s s         s s s       s s s       s s s             % Takt 17
+-    s^\deprecatedcresc s s  s s s       s s s       s s s             % Takt 18
+-    s s s         s s^\deprecateddim s  s s s       s s s             % Takt 19
++    s^\cresc s s  s s s       s s s       s s s             % Takt 18
++    s s s         s s^\dim s  s s s       s s s             % Takt 19
+     \break
+     s s s         s s s       s s s       s s s             % Takt 20
+     s s s         s s s       s s s       s s s             % Takt 21
+@@ -1979,6 +1964,7 @@
+     \set crescendoText = \markup { \raise #'-.5 \italic "scen" \hspace #2 }
+     s s^\< s      s s s       s s s       s \!
+     s^\markup { \italic do } s                            % Takt 40
++    \crescHairpin
+     s s s         s s^\< s    s s s       s s s             % Takt 41
+     s s s \!     ^\> s s s    s s s       s s \! s          % Takt 42
+     #(Dynamik .5 2.7 #t)
+@@ -1993,6 +1979,7 @@
+     s s s         s s s       s s s       s^\< s s          % Takt 47
+     s s s         s s s       s s s       s s s             % Takt 48
+     s s s \!      s s s       s
++    \crescHairpin
+     s^\< s       s s s          % Takt 49
+     s s s      s \!^\> s s    s s s       s s s \!          % Takt 50
+     s^\markup { \italic { sempre \hspace #2.6 piano } }
+@@ -2118,7 +2105,7 @@
+ }
+ 
+ links = \relative c{
+-  \context Voice = "links"
++  \context Voice = "links" {
+   \set Staff.midiMinimumVolume = #-.5
+   \set Staff.midiMaximumVolume = #1
+   \once\override Voice.DynamicText.transparent = ##t
+@@ -3043,6 +3030,7 @@
+   >>
+   % _______________ % Takt 69 __ >
+ }
++}
+ 
+ %%%%%%%% Ende der einzelnen Stimmen
+ 
+--- a/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-chopin-25-02-wfp.ly
++++ b/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-chopin-25-02-wfp.ly
+@@ -343,7 +343,7 @@
+ rechts = \relative c'{
+   \set Staff.midiMinimumVolume = #-.5
+   \set Staff.midiMaximumVolume = #1
+-  \context Voice = "rechts"
++  \context Voice = "rechts" {
+   \override GrandStaff.InstrumentName.extra-offset = #'(-1.7 . -.6)
+   \override GrandStaff.InstrumentName.font-size = #'3
+   \set GrandStaff.instrumentName = \markup { \number { 14. } }
+@@ -631,8 +631,7 @@
+         %                                             % no-midi
+         \unset fontSize %                                  % no-midi
+         des %                                              % no-midi
+-        \once\override Score.MetronomeMark                 % no-midi
+-        #'transparent = ##t \tempo 2=50                    % no-midi
++          \once\override Score.MetronomeMark.transparent = ##t \tempo 2=50 % no-midi
+       } {
+         %                                              % no-midi
+         s16 %                                              % no-midi
+@@ -659,12 +658,11 @@
+   c1^\fermata \)
+   % _______________ % Takt 68 - % Takt 69 __ >
+ }
++}
+ 
+ piano = \markup { \fontsize #-1.2 \dynamic p }
+ pp = \markup { \fontsize #-1.2 \dynamic pp }
+ forte = \markup { \fontsize #-1.2 \dynamic f }
+-cresc = \markup { \italic cresc. }
+-dim = \markup { \italic dim. }
+ rit = \markup { \italic rit. }
+ 
+ keile = \relative c'{
+@@ -697,8 +695,8 @@
+     s^\p s s      s s s       s s s       s s s             % Takt 16
+     \break
+     s s s         s s s       s s s       s s s             % Takt 17
+-    s^\deprecatedcresc s s  s s s       s s s       s s s             % Takt 18
+-    s s s         s s^\deprecateddim s  s s s       s s s             % Takt 19
++    s^\cresc s s  s s s       s s s       s s s             % Takt 18
++    s s s         s s^\dim s  s s s       s s s             % Takt 19
+     \break
+     s s s         s s s       s s s       s s s             % Takt 20
+     s s s         s s s       s s s       s s s             % Takt 21
+@@ -735,6 +733,7 @@
+     \set crescendoText = \markup { \raise #'-.5 \italic "scen" \hspace #2 }
+     s s^\< s      s s s       s s s       s \!
+     s^\markup { \italic do } s                            % Takt 40
++    \crescHairpin
+     s s s         s s^\< s    s s s       s s s             % Takt 41
+     s s s \!     ^\> s s s    s s s       s s \! s          % Takt 42
+     s^\f s s      s^\< s s    s \! s s    s s s             % Takt 43
+@@ -747,6 +746,7 @@
+     s s s         s s s       s s s       s^\< s s          % Takt 47
+     s s s         s s s       s s s       s s s             % Takt 48
+     s s s         s\! s s     s
++    \crescHairpin
+     s^\< s       s s s          % Takt 49
+     s s s      s \!^\> s s    s s s       s s s \!          % Takt 50
+     s^\markup { \italic { sempre \hspace #2.6 piano } }
+@@ -871,7 +871,7 @@
+ }
+ 
+ links = \relative c{
+-  \context Voice = "links"
++  \context Voice = "links" {
+   \set Staff.midiMinimumVolume = #-.5
+   \set Staff.midiMaximumVolume = #1
+   \once\override Voice.DynamicText.transparent = ##t
+@@ -1136,6 +1136,7 @@
+   >>
+   % _______________ % Takt 69 __ >
+ }
++}
+ 
+ %%%%%%%% Ende der einzelnen Stimmen
+ 
+--- a/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-PS-chopin-25-02-i.ly
++++ b/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-PS-chopin-25-02-i.ly
+@@ -346,7 +341,7 @@
+ rechts = \relative c'{
+   \set Staff.midiMinimumVolume = #-.5
+   \set Staff.midiMaximumVolume = #1
+-  \context Voice = "rechts"
++  \context Voice = "rechts" {
+   \override GrandStaff.InstrumentName.extra-offset = #'(-1.7 . -.6)
+   \override GrandStaff.InstrumentName.font-size = #'3
+   \set GrandStaff.instrumentName = \markup { \number { 14. } }
+@@ -1855,8 +1842,7 @@
+         %                                             % no-midi
+         \unset fontSize %                                  % no-midi
+         des%N %                                            % no-midi
+-        \once\override Score.MetronomeMark                 % no-midi
+-        #'transparent = ##t \tempo 2=50                    % no-midi
++          \once\override Score.MetronomeMark.transparent = ##t \tempo 2=50 % no-midi
+       } {
+         %                                              % no-midi
+         s16%N %                                            % no-midi
+@@ -1892,12 +1878,11 @@
+   \)
+   % _______________ % Takt 68 - % Takt 69 __ >
+ }
++}
+ 
+ piano = \markup { \fontsize #-1.2 \dynamic p }
+ pp = \markup { \fontsize #-1.2 \dynamic pp }
+ forte = \markup { \fontsize #-1.2 \dynamic f }
+-cresc = \markup { \italic cresc. }
+-dim = \markup { \italic dim. }
+ rit = \markup { \italic rit. }
+ 
+ keile = \relative c'{
+@@ -1930,8 +1915,8 @@
+     #(Dynamik .5 2.9 #f)
+     s^\p s s      s s s       s s s       s s s             % Takt 16
+     s s s         s s s       s s s       s s s             % Takt 17
+-    s^\deprecatedcresc s s  s s s       s s s       s s s             % Takt 18
+-    s s s         s s^\deprecateddim s  s s s       s s s             % Takt 19
++    s^\cresc s s  s s s       s s s       s s s             % Takt 18
++    s s s         s s^\dim s  s s s       s s s             % Takt 19
+     \break
+     s s s         s s s       s s s       s s s             % Takt 20
+     s s s         s s s       s s s       s s s             % Takt 21
+@@ -1969,6 +1954,7 @@
+     \set crescendoText = \markup { \raise #'-.5 \italic "scen" \hspace #2 }
+     s s^\< s      s s s       s s s       s \!
+     s^\markup { \italic do } s                            % Takt 40
++    \crescHairpin
+     s s s         s s^\< s    s s s       s s s             % Takt 41
+     s s s \!     ^\> s s s    s s s       s s \! s          % Takt 42
+     #(Dynamik .5 2.7 #t)
+@@ -1982,6 +1968,7 @@
+     s s s         s s s       s s s       s^\< s s          % Takt 47
+     s s s         s s s       s s s       s s s             % Takt 48
+     s s s \!      s s s       s
++    \crescHairpin
+     s^\< s       s s s          % Takt 49
+     s s s      s \!^\> s s    s s s       s s s \!          % Takt 50
+     s^\markup { \italic { sempre \hspace #2.6 piano } }
+@@ -2108,7 +2095,7 @@
+ }
+ 
+ links = \relative c{
+-  \context Voice = "links"
++  \context Voice = "links" {
+   \set Staff.midiMinimumVolume = #-.5
+   \set Staff.midiMaximumVolume = #1
+   \once\override Voice.DynamicText.transparent = ##t
+@@ -3033,6 +3020,7 @@
+   >>
+   % _______________ % Takt 69 __ >
+ }
++}
+ 
+ %%%%%%%% Ende der einzelnen Stimmen
+ 
+--- a/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-chopin-25-02-wfp.ly
++++ b/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-chopin-25-02-wfp.ly
+@@ -339,7 +339,7 @@
+ rechts = \relative c'{
+   \set Staff.midiMinimumVolume = #-.5
+   \set Staff.midiMaximumVolume = #1
+-  \context Voice = "rechts"
++  \context Voice = "rechts" {
+   \override GrandStaff.InstrumentName.extra-offset = #'(-1.7 . -.6)
+   \override GrandStaff.InstrumentName.font-size = #'3
+   \set GrandStaff.instrumentName = \markup { \number { 14. } }
+@@ -587,8 +587,7 @@
+         %                                             % no-midi
+         \unset fontSize %                                  % no-midi
+         des %                                              % no-midi
+-        \once\override Score.MetronomeMark %               % no-midi
+-        #'transparent = ##t \tempo 2=50 %                  % no-midi
++          \once\override Score.MetronomeMark.transparent = ##t \tempo 2=50 % no-midi
+       } {
+         %                                              % no-midi
+         s16 %                                              % no-midi
+@@ -613,10 +612,9 @@
+   \)
+   % ______________________________________ % Takt 68 - % Takt 69 __ >
+ }
++}
+ 
+ forte = \markup { \fontsize #-1.2 \dynamic f }
+-cresc = \markup { \italic cresc. }
+-dim = \markup { \italic dim. }
+ rit = \markup { \italic rit. }
+ 
+ keile = \relative c'{
+@@ -651,8 +649,8 @@
+     s^\p s s      s s s       s s s       s s s             % Takt 16
+     \break
+     s s s         s s s       s s s       s s s             % Takt 17
+-    s^\deprecatedcresc s s  s s s       s s s       s s s             % Takt 18
+-    s s s         s s^\deprecateddim s  s s s       s s s             % Takt 19
++    s^\cresc s s  s s s       s s s       s s s             % Takt 18
++    s s s         s s^\dim s  s s s       s s s             % Takt 19
+     \break
+     s s s         s s s       s s s       s s s             % Takt 20
+     s s s         s s s       s s s       s s s             % Takt 21
+@@ -695,6 +693,7 @@
+     \set crescendoText = \markup { \raise #'-.5 \italic "scen" \hspace #2 }
+     s s^\< s      s s s       s s s       s \!
+     s^\markup { \italic do } s                            % Takt 40
++    \crescHairpin
+     s s s         s s^\< s    s s s       s s s             % Takt 41
+     s s s \!     ^\> s s s    s s s       s s \! s          % Takt 42
+     s^\f s s      s^\< s s    s \! s s    s s s             % Takt 43
+@@ -707,6 +706,7 @@
+     s s s         s s s       s s s       s^\< s s          % Takt 47
+     s s s         s s s       s s s       s s s             % Takt 48
+     s s s \!      s s s       s
++    \crescHairpin
+     s^\< s       s s s          % Takt 49
+     s s s      s \!^\> s s    s s s       s s s \!          % Takt 50
+     s^\markup { \italic { sempre \hspace #2.6 piano } }
+@@ -741,7 +741,7 @@
+ }
+ 
+ links = \relative c{
+-  \context Voice = "links"
++  \context Voice = "links" {
+   \set Staff.midiMinimumVolume = #-.5
+   \set Staff.midiMaximumVolume = #1
+   \once\override Voice.DynamicText.transparent = ##t
+@@ -1003,6 +1003,7 @@
+   >>
+   % _______________ % Takt 69 __ >
+ }
++}
+ 
+ %%%%%%%% Ende der einzelnen Stimmen
+ 

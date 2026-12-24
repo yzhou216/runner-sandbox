@@ -10,7 +10,8 @@
 # patches/, with git apply), and runs make pieces for its pieces with the
 # build of that tree and LilyPond 2.26.0 of its flake, in the C locale as
 # CI, on both papers.  With convert, it first converts the pieces and
-# applies the hand edits of their update (convert-only.sh, post patches).
+# applies the hand edits of their update (convert-only.sh, post patches,
+# postpy scripts).
 # wrap.sh labels each run and runs it again in color
 # for scan.py.  Writes evidence/ (small) and raw.tar (scan rows).
 set -o errexit -o nounset -o pipefail
@@ -23,6 +24,7 @@ mapfile -t pieces < <(jq --raw-output '.pieces[]' <<<"$job")
 color=$(jq --raw-output 'if .color == false then "false" else "true" end' <<<"$job")
 convert=$(jq --raw-output 'if .convert == true then "true" else "false" end' <<<"$job")
 mapfile -t post < <(jq --raw-output '.post // [] | .[]' <<<"$job")
+mapfile -t postpy < <(jq --raw-output '.postpy // [] | .[]' <<<"$job")
 mkdir -p evidence
 git config user.name sandbox
 git config user.email sandbox@example.org
@@ -52,6 +54,15 @@ if [[ $convert == true ]]; then
       printf 'PATCH FAILED %s\n' "$p" | tee --append evidence/tree.txt
       exit 1
     fi
+  done
+  # Hand edits that a patch cannot make where the context differs
+  # between commits (post-keile.py), on the .ly files of the pieces
+  for s in "${postpy[@]}"; do
+    for p in "${pieces[@]}"; do
+      find "ftp/$p" -name '*.ly' -print0 | sort --zero-terminated |
+        xargs --null python3 -I "$here/$s" 2>&1 | tee --append evidence/tree.txt
+      [[ ${PIPESTATUS[2]} == 0 ]] || { printf 'POSTPY FAILED %s\n' "$s" | tee --append evidence/tree.txt; exit 1; }
+    done
   done
   for p in "${pieces[@]}"; do nix fmt -- "ftp/$p" 2>&1 | tail -n 2 | tee --append evidence/tree.txt; done
   git add --all && git commit --quiet --message="converted"

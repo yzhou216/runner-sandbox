@@ -1,0 +1,72 @@
+diff --git a/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-PS-chopin-25-02-i.ly b/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-PS-chopin-25-02-i.ly
+index 6f8bf8e1b..a23e612aa 100644
+--- a/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-PS-chopin-25-02-i.ly
++++ b/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-PS-chopin-25-02-i.ly
+@@ -403,3 +403,2 @@ rechts = \relative c'{
+     \override Fingering #'avoid-slur = #'inside
+-    #(Text -9.5 -.4 #t)
+     c8%N
+@@ -2021,3 +2018,2 @@ keile = \relative c'{
+     s s^\< s      s s s       s s s       s \!
+-    #(Text 0 3.5 #t)
+     s^\markup { \italic do } s                            % Takt 40
+@@ -2048,3 +2044,2 @@ keile = \relative c'{
+     s s s      s \!^\> s s    s s s       s s s \!          % Takt 50
+-    #(Text 0 3.4 #t)
+     s^\markup { \italic { sempre \hspace #2.6 piano } }
+diff --git a/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-chopin-25-02-wfp.ly b/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-chopin-25-02-wfp.ly
+index 4b7dfe19c..de9e9f98f 100644
+--- a/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-chopin-25-02-wfp.ly
++++ b/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-chopin-25-02-wfp.ly
+@@ -392,3 +392,2 @@ rechts = \relative c'{
+     \override Fingering #'avoid-slur = #'inside
+-    #(Text -9.5 -.5 #t)
+     c8
+@@ -760,3 +757,2 @@ keile = \relative c'{
+     \break
+-    #(Text 0 3.3 #t)
+     s2^\markup {
+@@ -781,3 +777,2 @@ keile = \relative c'{
+     s s^\< s      s s s       s s s       s \!
+-    #(Text 0 4.4 #t)
+     s^\markup { \italic do } s                            % Takt 40
+@@ -808,3 +803,2 @@ keile = \relative c'{
+     s s s      s \!^\> s s    s s s       s s s \!          % Takt 50
+-    #(Text 0 4 #t)
+     s^\markup { \italic { sempre \hspace #2.6 piano } }
+diff --git a/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-PS-chopin-25-02-i.ly b/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-PS-chopin-25-02-i.ly
+index 31edc09a3..41f2865d0 100644
+--- a/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-PS-chopin-25-02-i.ly
++++ b/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-PS-chopin-25-02-i.ly
+@@ -399,3 +399,2 @@ rechts = \relative c'{
+     \override Fingering #'avoid-slur = #'inside
+-    #(Text -9.5 -.4 #t)
+     c8%N
+@@ -1992,3 +1989,2 @@ keile = \relative c'{
+     \break
+-    #(Text 0 2.8 #t)
+     s2^\markup {
+@@ -2013,3 +2009,2 @@ keile = \relative c'{
+     s s^\< s      s s s       s s s       s \!
+-    #(Text 0 3.5 #t)
+     s^\markup { \italic do } s                            % Takt 40
+@@ -2040,3 +2035,2 @@ keile = \relative c'{
+     s s s      s \!^\> s s    s s s       s s s \!          % Takt 50
+-    #(Text 0 4.5 #t)
+     s^\markup { \italic { sempre \hspace #2.6 piano } }
+diff --git a/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-chopin-25-02-wfp.ly b/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-chopin-25-02-wfp.ly
+index 342df3315..e99254fa4 100644
+--- a/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-chopin-25-02-wfp.ly
++++ b/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-chopin-25-02-wfp.ly
+@@ -389,3 +389,2 @@ rechts = \relative c'{
+     \override Fingering #'avoid-slur = #'inside
+-    #(Text -9.5 -.6 #t)
+     c8
+@@ -741,3 +738,2 @@ keile = \relative c'{
+     s s^\< s      s s s       s s s       s \!
+-    #(Text 0 3.5 #t)
+     s^\markup { \italic do } s                            % Takt 40
+@@ -768,3 +764,2 @@ keile = \relative c'{
+     s s s      s \!^\> s s    s s s       s s s \!          % Takt 50
+-    #(Text 0 3.6 #t)
+     s^\markup { \italic { sempre \hspace #2.6 piano } }

@@ -1,0 +1,76 @@
+diff --git a/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-PS-chopin-25-02-i.ly b/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-PS-chopin-25-02-i.ly
+index 77cd2b68a..9b9047ce9 100644
+--- a/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-PS-chopin-25-02-i.ly
++++ b/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-PS-chopin-25-02-i.ly
+@@ -2009,3 +2009,2 @@ keile = \relative c'{
+     \setTextCresc
+-    \override DynamicTextSpanner #'extra-offset = #'(1 . 3)
+     \set crescendoText = \markup { \raise #'-.5 \italic "cre" \hspace #3 }
+@@ -2015,3 +2014,2 @@ keile = \relative c'{
+     \setTextCresc
+-    \override DynamicTextSpanner #'extra-offset = #'(-1.3 . 3)
+     \set crescendoText = \markup { \raise #'-.5 \italic "scen" \hspace #2 }
+@@ -2071,3 +2068,2 @@ keile = \relative c'{
+     \setTextCresc
+-    \override DynamicTextSpanner #'extra-offset = #'(0 . 4.2)
+     \override DynamicTextSpanner #'dash-period = #'9.3
+diff --git a/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-chopin-25-02-wfp.ly b/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-chopin-25-02-wfp.ly
+index a75404829..f2f65190e 100644
+--- a/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-chopin-25-02-wfp.ly
++++ b/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-chopin-25-02-wfp.ly
+@@ -768,3 +768,2 @@ keile = \relative c'{
+     \setTextCresc
+-    \override DynamicTextSpanner #'extra-offset = #'(1 . 3.8)
+     \set crescendoText = \markup { \raise #'-.5 \italic "cre" \hspace #3 }
+@@ -774,3 +773,2 @@ keile = \relative c'{
+     \setTextCresc
+-    \override DynamicTextSpanner #'extra-offset = #'(-1.3 . 3.8)
+     \set crescendoText = \markup { \raise #'-.5 \italic "scen" \hspace #2 }
+@@ -792,3 +790,2 @@ keile = \relative c'{
+     \setTextCresc
+-    \override DynamicTextSpanner #'extra-offset = #'(0 . 4)
+     \override DynamicTextSpanner #'dash-period = #'11
+@@ -830,3 +827,2 @@ keile = \relative c'{
+     \setTextCresc
+-    \override DynamicTextSpanner #'extra-offset = #'(0 . 4.2)
+     \override DynamicTextSpanner #'dash-period = #'8.3
+diff --git a/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-PS-chopin-25-02-i.ly b/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-PS-chopin-25-02-i.ly
+index 41f2865d0..f0e258ae9 100644
+--- a/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-PS-chopin-25-02-i.ly
++++ b/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-PS-chopin-25-02-i.ly
+@@ -2000,3 +2000,2 @@ keile = \relative c'{
+     \setTextCresc
+-    \override DynamicTextSpanner #'extra-offset = #'(1 . 3)
+     \set crescendoText = \markup { \raise #'-.5 \italic "cre" \hspace #3 }
+@@ -2006,3 +2005,2 @@ keile = \relative c'{
+     \setTextCresc
+-    \override DynamicTextSpanner #'extra-offset = #'(-1.3 . 3)
+     \set crescendoText = \markup { \raise #'-.5 \italic "scen" \hspace #2 }
+@@ -2025,3 +2023,2 @@ keile = \relative c'{
+     \setTextCresc
+-    \override DynamicTextSpanner #'extra-offset = #'(0 . 4.3)
+     \override DynamicTextSpanner #'dash-period = #'10
+@@ -2063,3 +2060,2 @@ keile = \relative c'{
+     \setTextCresc
+-    \override DynamicTextSpanner #'extra-offset = #'(0 . 4.2)
+     \override DynamicTextSpanner #'dash-period = #'8.4
+diff --git a/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-chopin-25-02-wfp.ly b/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-chopin-25-02-wfp.ly
+index e99254fa4..0665bdf6d 100644
+--- a/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-chopin-25-02-wfp.ly
++++ b/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-chopin-25-02-wfp.ly
+@@ -729,3 +729,2 @@ keile = \relative c'{
+     \setTextCresc
+-    \override DynamicTextSpanner #'extra-offset = #'(1 . 3)
+     \set crescendoText = \markup { \raise #'-.5 \italic "cre" \hspace #3 }
+@@ -735,3 +734,2 @@ keile = \relative c'{
+     \setTextCresc
+-    \override DynamicTextSpanner #'extra-offset = #'(-1.3 . 3)
+     \set crescendoText = \markup { \raise #'-.5 \italic "scen" \hspace #2 }
+@@ -754,3 +752,2 @@ keile = \relative c'{
+     \setTextCresc
+-    \override DynamicTextSpanner #'extra-offset = #'(0 . 4)
+     \override DynamicTextSpanner #'dash-period = #'8.7
+@@ -792,3 +789,2 @@ keile = \relative c'{
+     \setTextCresc
+-    \override DynamicTextSpanner #'extra-offset = #'(0 . 3.7)
+     \override DynamicTextSpanner #'dash-period = #'8.7

@@ -1,0 +1,90 @@
+diff --git a/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-PS-chopin-25-02-i.ly b/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-PS-chopin-25-02-i.ly
+index 003d6c88d..c4175e09d 100644
+--- a/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-PS-chopin-25-02-i.ly
++++ b/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-PS-chopin-25-02-i.ly
+@@ -2013,4 +2013,3 @@ keile = \relative c'{
+     s s s         s s^\dim s  s s s       s s s             % Takt 19
+-    \break\overrideProperty #"Score.NonMusicalPaperColumn" #'line-break-system-details
+-    #'((fixed-alignment-extra-space . -6.5) (Y-offset . 26)) % mit Zeilen-Korrektur
++    \break
+     %#'((fixed-alignment-extra-space . -6.5))                % ohne Zeilen-Korrektur
+@@ -2025,4 +2024,2 @@ keile = \relative c'{
+     s s s         s s s       s s s       s s s             % Takt 25
+-    \overrideProperty #"Score.NonMusicalPaperColumn" #'line-break-system-details
+-    #'((fixed-alignment-extra-space . -7.5) (Y-offset . 84.5)) % mit Zeilen-Korrektur
+     %#'((fixed-alignment-extra-space . -7.5))                  % ohne Zeilen-Korrektur
+@@ -2032,4 +2029,2 @@ keile = \relative c'{
+     s s s         s s s       s s s       s s s             % Takt 28
+-    \overrideProperty #"Score.NonMusicalPaperColumn" #'line-break-system-details
+-    #'((fixed-alignment-extra-space . -6) (Y-offset . 112.7)) % mit Zeilen-Korrektur
+     %#'((fixed-alignment-extra-space . -6))                   % ohne Zeilen-Korrektur
+diff --git a/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-chopin-25-02-wfp.ly b/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-chopin-25-02-wfp.ly
+index a70087fbf..9ed23f1db 100644
+--- a/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-chopin-25-02-wfp.ly
++++ b/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-chopin-25-02-wfp.ly
+@@ -774,4 +774,3 @@ keile = \relative c'{
+     s s s         s s^\dim s  s s s       s s s             % Takt 19
+-    \break\overrideProperty #"Score.NonMusicalPaperColumn" #'line-break-system-details
+-    #'((fixed-alignment-extra-space . -6.5) (Y-offset . 22.5)) % mit Zeilen-Korrektur
++    \break
+     %#'((fixed-alignment-extra-space . -6.5))                  % ohne Zeilen-Korrektur
+@@ -781,4 +780,2 @@ keile = \relative c'{
+     s^\< s s      s s s       s s s       s s \! s          % Takt 22
+-    \overrideProperty #"Score.NonMusicalPaperColumn" #'line-break-system-details
+-    #'((fixed-alignment-extra-space . -10) (Y-offset . 50)) % mit Zeilen-Korrektur
+     %#'((fixed-alignment-extra-space . -10))                % ohne Zeilen-Korrektur
+@@ -788,4 +785,2 @@ keile = \relative c'{
+     s s s         s s s       s s s       s s s             % Takt 25
+-    \overrideProperty #"Score.NonMusicalPaperColumn" #'line-break-system-details
+-    #'((fixed-alignment-extra-space . -7.5) (Y-offset . 76)) % mit Zeilen-Korrektur
+     %#'((fixed-alignment-extra-space . -7.5))                % ohne Zeilen-Korrektur
+@@ -795,4 +790,2 @@ keile = \relative c'{
+     s s s         s s s       s s s       s s s             % Takt 28
+-    \overrideProperty #"Score.NonMusicalPaperColumn" #'line-break-system-details
+-    #'((fixed-alignment-extra-space . -6) (Y-offset . 100.6)) % mit Zeilen-Korrektur
+     %#'((fixed-alignment-extra-space . -6))                   % ohne Zeilen-Korrektur
+diff --git a/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-PS-chopin-25-02-i.ly b/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-PS-chopin-25-02-i.ly
+index 4e16e58ef..9e5d4cab2 100644
+--- a/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-PS-chopin-25-02-i.ly
++++ b/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-PS-chopin-25-02-i.ly
+@@ -2010,4 +2010,2 @@ keile = \relative c'{
+     s^\< s s      s s s       s s s       s s \! s          % Takt 22
+-    \overrideProperty #"Score.NonMusicalPaperColumn" #'line-break-system-details
+-    #'((fixed-alignment-extra-space . -10) (Y-offset . 87.4)) % mit Zeilen-Korrektur
+     %#'((fixed-alignment-extra-space . -10))                  % ohne Zeilen-Korrektur
+@@ -2028,4 +2026,2 @@ keile = \relative c'{
+     s s^\> s      s s s       s s s       s s s             % Takt 31
+-    \overrideProperty #"Score.NonMusicalPaperColumn" #'line-break-system-details
+-    #'((fixed-alignment-extra-space . -8) (Y-offset . 31.5)) % mit Zeilen-Korrektur
+     %#'((fixed-alignment-extra-space . -8))                  % ohne Zeilen-Korrektur
+@@ -2037,4 +2033,3 @@ keile = \relative c'{
+     s^\p s s      s s s       s s s       s s s             % Takt 35
+-    \break\overrideProperty #"Score.NonMusicalPaperColumn" #'line-break-system-details
+-    #'((fixed-alignment-extra-space . -8) (Y-offset . 60)) % mit Zeilen-Korrektur
++    \break
+     %#'((fixed-alignment-extra-space . -8))                % ohne Zeilen-Korrektur
+diff --git a/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-chopin-25-02-wfp.ly b/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-chopin-25-02-wfp.ly
+index bb317ca0a..e0577f325 100644
+--- a/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-chopin-25-02-wfp.ly
++++ b/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-chopin-25-02-wfp.ly
+@@ -728,4 +728,3 @@ keile = \relative c'{
+     s s s         s s^\dim s  s s s       s s s             % Takt 19
+-    \break\overrideProperty #"Score.NonMusicalPaperColumn" #'line-break-system-details
+-    #'((fixed-alignment-extra-space . -8.5) (Y-offset . 22.1)) % mit Zeilen-Korrektur
++    \break
+     %#'((fixed-alignment-extra-space . -8.5))                  % ohne Zeilen-Korrektur
+@@ -735,4 +734,2 @@ keile = \relative c'{
+     s^\< s s      s s s       s s s       s s \! s          % Takt 22
+-    \overrideProperty #"Score.NonMusicalPaperColumn" #'line-break-system-details
+-    #'((fixed-alignment-extra-space . -10) (Y-offset . 47.9)) % mit Zeilen-Korrektur
+     %#'((fixed-alignment-extra-space . -10))                  % ohne Zeilen-Korrektur
+@@ -742,4 +739,2 @@ keile = \relative c'{
+     s s s         s s s       s s s       s s s             % Takt 25
+-    \overrideProperty #"Score.NonMusicalPaperColumn" #'line-break-system-details
+-    #'((fixed-alignment-extra-space . -7.5) (Y-offset . 73)) % mit Zeilen-Korrektur
+     %#'((fixed-alignment-extra-space . -7.5))                % ohne Zeilen-Korrektur
+@@ -749,4 +744,2 @@ keile = \relative c'{
+     s s s         s s s       s s s       s s s             % Takt 28
+-    \overrideProperty #"Score.NonMusicalPaperColumn" #'line-break-system-details
+-    #'((fixed-alignment-extra-space . -6) (Y-offset . 97.3)) % mit Zeilen-Korrektur
+     %#'((fixed-alignment-extra-space . -6))                  % ohne Zeilen-Korrektur

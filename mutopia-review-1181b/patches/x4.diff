@@ -1,0 +1,12 @@
+diff --git i/ftp/ChopinFF/O10/10-02-i/10-02-i.ly w/ftp/ChopinFF/O10/10-02-i/10-02-i.ly
+index 9fc1c36fe..0cdc4ac8b 100644
+--- i/ftp/ChopinFF/O10/10-02-i/10-02-i.ly
++++ w/ftp/ChopinFF/O10/10-02-i/10-02-i.ly
+@@ -50,6 +50,7 @@ unten = \change Staff = down
+ rechts = \relative c'{
+   \new Voice = "rechts"
+   \tempo "Allegro." 4 = 144
++  \override Fingering #'staff-padding = #'()
+   \voiceOne
+   a'16-4 %FINGER
+   ^\markup { \italic { sempre legato } }% MARKUP

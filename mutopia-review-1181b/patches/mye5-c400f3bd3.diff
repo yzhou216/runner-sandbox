@@ -1,0 +1,12 @@
+diff --git i/ftp/RitterC/CRson/CRson.ly w/ftp/RitterC/CRson/CRson.ly
+index 9beefa66f..3662b5786 100644
+--- i/ftp/RitterC/CRson/CRson.ly
++++ w/ftp/RitterC/CRson/CRson.ly
+@@ -488,6 +488,7 @@ bass = \context Voice = "five"  \relative c, {
+     >>
+     \context Staff = "pedal" <<
+       \global
++      \override Staff.VerticalAxisGroup.minimum-Y-extent = #'(-3 . 3)
+       \bass
+     >>
+   >>
