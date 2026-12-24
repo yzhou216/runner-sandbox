@@ -162,7 +162,7 @@ jobs:
           git add --all
           printf 'unmerged after take:\n' | tee --append ../check.txt
           git diff --name-only --diff-filter=U | tee --append ../check.txt
-          git commit --quiet --no-verify --message="merge head into strict-ci"
+          git commit --quiet --no-verify --allow-empty --message="merge head into strict-ci"
           printf 'strict-ci %s, merge %s\n' "$into" "$(git rev-parse HEAD)" | tee --append ../check.txt
           printf 'paths that differ from the head:\n' | tee --append ../check.txt
           git diff --stat "$HEAD_SHA" HEAD | tail -n 40 | tee --append ../check.txt
