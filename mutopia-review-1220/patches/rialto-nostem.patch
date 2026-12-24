@@ -1,0 +1,63 @@
+diff --git i/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-music.ly w/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-music.ly
+index bcc37cd5f..01958e044 100644
+--- i/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-music.ly
++++ w/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-music.ly
+@@ -226,7 +226,7 @@ guitaronemelody =  \relative c''' {
+   a'' r
+ }
+ guitaronebass =  \relative c {
+-  \stemDown
++
+   s1 s s s s s s s
+   % 9
+   d1 d d d4 d d d
+@@ -239,8 +239,8 @@ guitaronebass =  \relative c {
+   % 29
+   \skip 1*60
+   % 89
+-  \stemNeutral
+-  <g g'>4 <c e> c <c e> <g g'> <c e> c \stemDown <c e>
++
++  <g g'>4 <c e> c <c e> <g g'> <c e> c <c e>
+   s1 s
+   % 93
+   s s s s
+@@ -252,9 +252,9 @@ guitaronebass =  \relative c {
+ 
+ guitartwomelody =  \relative c'' {
+   <a c e>2 <gis d' e>
+-  \stemUp
++
+   \tuplet 3/2 {  c8[ d c] }  a8[ ais] b e4.
+-  \stemNeutral
++
+   r1 r2 <gis, d e,>
+   % 5
+   <c a e>2 ~ <c a e>8 <e b e,>4.->
+@@ -320,7 +320,7 @@ guitartwomelody =  \relative c'' {
+   f e4 d8 ~ d cis, d dis
+   e d4 c8 <c c,>4 <d d,>
+   <dis dis,> <dis dis,> <e e,> <d e,>
+-  <c e, a,> \stemDown a-> \stemNeutral bes-> b->
++  <c e, a,> a-> bes-> b->
+   % 37
+   a'8 c,4 gis'8 ~ gis b, gis'4
+   g?8 bes,4 f'8 ~ f a, f'4
+@@ -420,7 +420,7 @@ guitartwomelody =  \relative c'' {
+   a2\glissando a'4 r
+ }
+ guitartwobass =  \relative c' {
+-  \stemDown
++
+   s1 e2 r
+   \skip 1*22
+   % 25
+@@ -598,7 +598,7 @@ guitarthreemelody =  \relative c' {
+   <a c e>4 r <a,  a' c e a>\arpeggio r
+ }
+ guitarthreebass =  \relative c' {
+-  \stemDown
++
+   s1 s1 s1 <e a d>2 r
+   % 5
+   a,1 a a s

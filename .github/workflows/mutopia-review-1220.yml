@@ -141,6 +141,7 @@ jobs:
           path: pdfs.tar
           retention-days: 14
   reproduce:
+    if: ${{ !contains(github.event.head_commit.message, '[no-repro]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -240,18 +241,20 @@ jobs:
           curl --silent --show-error --fail --location --retry 3 --output old/rialto/rialto_ripples-mids.zip https://www.mutopiaproject.org/ftp/GershwinG/rialto_ripples/rialto_ripples-mids.zip
           curl --silent --show-error --fail --location --retry 3 --output old/autumn/autumn-mids.zip https://www.mutopiaproject.org/ftp/VivaldiA/O8/autumn/autumn-mids.zip
           sha256sum old/*/*
-          for s in rialto-1 rialto-noedit; do
+          for s in $(jq --raw-output '.[].state' "$SESSION/states.json" | grep '^rialto'); do
             printf '##### %s\n' "$s"
             nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/midicmp.py" old/rialto "reports/$s/midi.tsv"
           done >out/midicmp.txt
-          for s in autumn-1 autumn-2 autumn-noedit; do
+          for s in $(jq --raw-output '.[].state' "$SESSION/states.json" | grep '^autumn'); do
             printf '##### %s\n' "$s"
             nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/midicmp.py" old/autumn "reports/$s/midi.tsv"
           done >>out/midicmp.txt
           cat out/midicmp.txt
       - name: Crops
         run: |
-          nix shell --impure --expr "$PYENV" nixpkgs#jq --command bash "$SESSION/crops-all.sh" "$SESSION/states.json" pdfs out || true
+          # shellcheck disable=SC2016
+          pydir=$(nix shell --impure --expr "$PYENV" --command bash -c 'dirname "$(command -v python3)"')
+          PATH=$pydir:$PATH bash "$SESSION/crops-all.sh" "$SESSION/states.json" pdfs out
           find out/sheets -maxdepth 1 -type f | head -n 50
           mkdir -p out/reports
           cp -r reports/. out/reports/
