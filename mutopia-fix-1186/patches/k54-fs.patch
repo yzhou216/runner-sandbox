@@ -1,0 +1,13 @@
+diff --git a/ftp/KoppraschG/O6/KoppraschEtudesOp6/KoppraschEtudesOp6-lys/kopp54.ily b/ftp/KoppraschG/O6/KoppraschEtudesOp6/KoppraschEtudesOp6-lys/kopp54.ily
+index c2dfdef..1c4c2b5 100644
+--- a/ftp/KoppraschG/O6/KoppraschEtudesOp6/KoppraschEtudesOp6-lys/kopp54.ily
++++ b/ftp/KoppraschG/O6/KoppraschEtudesOp6/KoppraschEtudesOp6-lys/kopp54.ily
+@@ -10,7 +10,7 @@ koppFiftyFour = \relative c'
+     f( d) b g fis( g) b d f d b g |
+     <<
+       {\voiceOne c8[\p r16 e]}
+-      \new Voice {\voiceTwo \set fontSize = #-2 c16 g c e}
++      \new Voice {\voiceTwo c16 g c e}
+     >> \oneVoice g c, e g c g c e |
+     g( e) c g e'( c) g e c'( g) e c |
+     f'( d) b g fis( g) b d f( d) b g |

@@ -1,0 +1,468 @@
+diff --git a/ftp/KoppraschG/O6/KoppraschEtudesOp6/KoppraschEtudesOp6-lys/kopprasch.ly b/ftp/KoppraschG/O6/KoppraschEtudesOp6/KoppraschEtudesOp6-lys/kopprasch.ly
+index e8a3d58..91f2764 100644
+--- a/ftp/KoppraschG/O6/KoppraschEtudesOp6/KoppraschEtudesOp6-lys/kopprasch.ly
++++ b/ftp/KoppraschG/O6/KoppraschEtudesOp6/KoppraschEtudesOp6-lys/kopprasch.ly
+@@ -100,7 +100,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.1. Moderato}}
+       \koppOne
+     }
+@@ -119,7 +118,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.2. Moderato}}
+       \koppTwo
+     }
+@@ -138,7 +136,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.3. \line {Poco Allegro}}}
+       \koppThree
+     }
+@@ -160,7 +157,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.4. Allegro}}
+       \koppFour
+     }
+@@ -191,7 +187,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold {No.5.}}
+       \koppFive
+     }
+@@ -210,7 +205,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.6. Allegro vivace}}
+       \koppSix
+     }
+@@ -241,7 +235,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.7. Adagio}}
+       \koppSeven
+     }
+@@ -260,7 +253,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.8. Allegro}}
+       \koppEight
+     }
+@@ -291,7 +283,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.9. Tempo Giusto}}
+       \koppNine
+     }
+@@ -310,7 +301,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.10. Allegro vivace}}
+       \koppTen
+     }
+@@ -341,7 +331,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.11. Maestoso}}
+       \koppEleven
+     }
+@@ -360,7 +349,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.12. Allegro Moderato}}
+       \koppTwelve
+     }
+@@ -391,7 +379,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.13. Allegro}}
+       \koppThirteen
+     }
+@@ -410,7 +397,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.14. Allegro vivace}}
+       \koppFourteen
+     }
+@@ -429,7 +415,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.15. Adagio}}
+       \koppFifteen
+     }
+@@ -448,7 +433,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.16. Moderato}}
+       \koppSixteen
+     }
+@@ -467,7 +451,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.17. Allegro molto}}
+       \koppSeventeen
+     }
+@@ -486,7 +469,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.18. Vivace}}
+       \koppEighteen
+     }
+@@ -505,7 +487,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.19. Allegro}}
+       \koppNineteen
+     }
+@@ -524,7 +505,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.20. Moderato risoluto}}
+       \koppTwenty
+     }
+@@ -543,7 +523,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.21. Allegro vivace}}
+       \koppTwentyOne
+     }
+@@ -562,7 +541,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.22. Adagio espressivo}}
+       \koppTwentyTwo
+     }
+@@ -581,7 +559,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.23. Moderato}}
+       \koppTwentyThree
+     }
+@@ -600,7 +577,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.24. Allegro risoluto}}
+       \koppTwentyFour
+     }
+@@ -619,7 +595,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.25. Andantino}}
+       \koppTwentyFive
+     }
+@@ -638,7 +613,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.26. Allegro vivace}}
+       \koppTwentySix
+     }
+@@ -657,7 +631,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.27. Allegro}}
+       \koppTwentySeven
+     }
+@@ -676,7 +649,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.28. Maestoso}}
+       \koppTwentyEight
+     }
+@@ -695,7 +667,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.29. Andante}}
+       \koppTwentyNine
+     }
+@@ -714,7 +685,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.30. Presto}}
+       \koppThirty
+     }
+@@ -733,7 +703,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.31. Allegro moderato}}
+       \koppThirtyOne
+     }
+@@ -752,7 +721,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.32. Moderato}}
+       \koppThirtyTwo
+     }
+@@ -771,7 +739,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.33. Adagio}}
+       \koppThirtyThree
+     }
+@@ -790,7 +757,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.34. Allegro}}
+       \koppThirtyFour
+     }
+@@ -809,7 +775,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.35. Allegro}}
+       \koppThirtyFive
+     }
+@@ -828,7 +793,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.36. Allegro}}
+       \koppThirtySix
+     }
+@@ -859,7 +823,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.37. Allegro}}
+       \koppThirtySeven
+     }
+@@ -878,7 +841,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.38. Presto}}
+       \koppThirtyEight
+     }
+@@ -897,7 +859,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.39. Allegro molto.}}
+       \koppThirtyNine
+     }
+@@ -916,7 +877,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.40. Presto}}
+       \koppForty
+     }
+@@ -955,7 +915,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.42. Allegro moderato.}}
+       \koppFortyTwo
+     }
+@@ -974,7 +933,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.43. Allegretto.}}
+       \koppFortyThree
+     }
+@@ -993,7 +951,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.44. Allegro.}}
+       \koppFortyFour
+     }
+@@ -1012,7 +969,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.45. Allegro vivace}}
+       \koppFourtyFive
+     }
+@@ -1031,7 +987,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.46. Adagio con espressione.}}
+       \koppFortySix
+     }
+@@ -1050,7 +1005,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.47. Moderato.}}
+       \koppFortySeven
+     }
+@@ -1069,7 +1023,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.48. Allegro Moderato.}}
+       \koppFortyEight
+     }
+@@ -1088,7 +1041,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.49. Adagio.}}
+       \koppFortyNine
+     }
+@@ -1107,7 +1059,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.50. Presto}}
+       \koppFifty
+     }
+@@ -1145,7 +1096,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.52. Allegro vivace.}}
+       \koppFiftyTwo
+     }
+@@ -1164,7 +1114,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.53. Largo.}}
+       \koppFiftyThree
+     }
+@@ -1183,7 +1132,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.54. Allegro con spirito.}}
+       \koppFiftyFour
+     }
+@@ -1202,7 +1150,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.55. Largo.}}
+       \koppFiftyFive
+     }
+@@ -1221,7 +1168,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.56. Moderato.}}
+       \koppFiftySix
+     }
+@@ -1240,7 +1186,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.57. Moderato.}}
+       \koppFiftySeven
+     }
+@@ -1259,7 +1204,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.58. Allegro.}}
+       \koppFiftyEight
+     }
+@@ -1278,7 +1222,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.59. Larghetto.}}
+       \koppFiftyNine
+     }
+@@ -1297,7 +1240,6 @@
+   {
+     \new Staff
+     {
+-      \accidentalStyle modern
+       \set Staff.instrumentName = \markup{\bold \center-column {No.60. Moderato.}}
+       \koppSixty
+     }
