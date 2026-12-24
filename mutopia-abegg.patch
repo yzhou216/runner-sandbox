@@ -1,4 +1,4 @@
-From 5f88afc74b06731f1cfc9dd942ca7ffba643374b Mon Sep 17 00:00:00 2001
+From 377d94c1ff8248d7319a0ff164375295d09d7bc6 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 22 Dec 2026 16:46:04 -0800
 Subject: [PATCH] SchumannR/O1/abegg-variations: init
@@ -27,7 +27,7 @@ output.
 
 diff --git a/ftp/SchumannR/O1/abegg-variations/abegg-variations.ly b/ftp/SchumannR/O1/abegg-variations/abegg-variations.ly
 new file mode 100644
-index 000000000..6c6c871e0
+index 000000000..eff086072
 --- /dev/null
 +++ b/ftp/SchumannR/O1/abegg-variations/abegg-variations.ly
 @@ -0,0 +1,1200 @@
@@ -635,8 +635,8 @@ index 000000000..6c6c871e0
 +  ais'16\mf( e' dis' a' gis' d' cis' g' fis' c'\cresc b f' |  % 180
 +  e'16 bes g ees' d' g bes cis' c' g a c') |  % 181
 +  \clef bass d'16\f aes g des'( c' ges eis b ais e\dim dis a |  % 182
-+  gis16 d b, gis e b, aes\> f c aes f des)\! |  % 183
-+  a16\p-"legatissimo"( c ees fis g d des e f c f c' |  % 184
++  gis16 d b, gis e b, aes\> f c aes f des\! |  % 183
++  a16\p-"legatissimo" c ees fis g d des e f c f c' |  % 184
 +  bes16 e aes b c' g bes cis' d' g\cresc bes f' |  % 185
 +  e'16 g \clef treble ees' fis' g' d' des' e' f' c' f' c'' |  % 186
 +  bes'16 e' aes' b' c'' g' bes' cis'' d'' g' bes' f'') |  % 187
@@ -765,7 +765,7 @@ index 000000000..6c6c871e0
 +    << { \voiceOne s8 r8 <bes d'>8 g'8 s4 } \new Voice { \voiceTwo bes,8 g4. g,8-. <b f'>8 } \new Voice { \voiceFour s4 <bes d'>4 s4 } >> \oneVoice |  % 37
 +    << { \voiceOne c8-.( \clef treble r8 <e' g'>8 c''8 bes8-.) <g' c''>8 } \new Voice { \voiceTwo s8 c'4.-> s4 } >> \oneVoice |  % 38
 +    << { \voiceOne a8-.( r8 <f' a'>8 c''8) s4 } \new Voice { \voiceTwo s8 c'4.-> \clef bass f8-. <a f'>8 } >> \oneVoice |  % 39
-+    c4\<( \grace { e8 g } e'8-.\!) r8 <c fis a>4 |  % 40
++    c4\<( \grace { e16 g } e'8-.\!) r8 <c fis a>4 |  % 40
 +    << { \voiceOne <g bes>4 <bes c' e'>4 <bes c' g'>4\sustainOn } \new Voice { \voiceTwo c2 r4 } >> \oneVoice |  % 41
 +    << { \voiceOne <bes c' g'>2 \after 8. \sustainOff gis4( } \new Voice { \voiceTwo r2 r4 } >> \oneVoice |  % 42
 +    << { \voiceOne a4\arpeggio\sustainOn <a c'>4 <a f'>4) } \new Voice { \voiceTwo <f, c>4\arpeggio r4 r4 } >> \oneVoice |  % 43
@@ -1194,7 +1194,7 @@ index 000000000..6c6c871e0
 +  <<
 +    {
 +      \voiceOne r8 c,4-> r8 des,4->( |  % 228
-+      <f,, c,>8)
++      c,8)
 +    } \new Voice { \voiceTwo f,,4. f,,4.~ | f,,8 }
 +  >> \oneVoice r8 r8 <c bes>8-. r8 r8 |  % 229
 +  <f, c>8-. r8 r8\fermata  % 230
