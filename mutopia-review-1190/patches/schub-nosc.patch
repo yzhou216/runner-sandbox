@@ -1,0 +1,12 @@
+diff --git i/ftp/SchubertF/D943/SchubertAufDemStrom/SchubertAufDemStrom-lys/piano.ly w/ftp/SchubertF/D943/SchubertAufDemStrom/SchubertAufDemStrom-lys/piano.ly
+index 3feb9732d..740bda945 100644
+--- i/ftp/SchubertF/D943/SchubertAufDemStrom/SchubertAufDemStrom-lys/piano.ly
++++ w/ftp/SchubertF/D943/SchubertAufDemStrom/SchubertAufDemStrom-lys/piano.ly
+@@ -13,7 +13,6 @@ instrument = "Piano"
+   %obsolete-between-system-padding = #0.0  system-system-spacing.padding = #(/ obsolete-between-system-padding staff-space)  score-system-spacing.padding = #(/ obsolete-between-system-padding staff-space)
+   ragged-last-bottom = ##f
+   %ragged-bottom = ##f
+-  system-count = 66
+ }
+ 
+ #(set-global-staff-size 18)

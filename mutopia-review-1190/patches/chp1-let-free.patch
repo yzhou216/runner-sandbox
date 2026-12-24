@@ -1,0 +1,107 @@
+diff --git i/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-let.ly w/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-let.ly
+index 14ece0b2b..d0799bba7 100644
+--- i/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-let.ly
++++ w/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-let.ly
+@@ -70,7 +70,6 @@ footer = #(strftime "Mutopia-%Y/%B/%d-xxx" (localtime (current-time)))
+   ragged-last-bottom=##f              % letter
+   bottom-margin = .6\cm               % letter
+   % fuer midi auskommentieren:         % letter
+-  system-count = #34                  % letter
+ }                                     % letter
+ 
+ global = { \key c \major \time 4/4 s1*79 \bar "|." }
+@@ -3674,20 +3673,17 @@ links =  \context Staff \relative c{
+   <fis fis'>-\markup { \finger 4 }               % Takt  4
+   \stemDown #(Text 2 3.4 #t)
+   <g g'>2-\markup { \finger 5 }
+-  \break\bar ""
++  \bar ""
+   \stemUp #(Text 2 1.4 #t)
+   <fis fis'>4-\markup { \finger 3 } <e e'>       % Takt  5
+   <d d'>1                                          % Takt  6
+   <g g'> ~                                         % Takt  7
+-  \break
+   <g g'>                                           % Takt  8
+   #(Tie -.2 -.4 #t)
+   <c c'> ~                                         % Takt  9
+   <c c'>                                           % Takt 10
+-  \pageBreak
+   <a a'> ~                                         % Takt 11
+   <a a'>                                           % Takt 12
+-  \break
+   <g g'> ~                                         % Takt 13
+   <g g'>                                           % Takt 14
+   <c c'> ~                                         % Takt 15
+@@ -3695,7 +3691,7 @@ links =  \context Staff \relative c{
+   <a a'>                                           % Takt 17
+   %\set Score.skipTypesetting = ##t
+   <h h'>2
+-  \break\bar ""
++  \bar ""
+   <a a'>                                           % Takt 18
+   <gis gis'>1                                      % Takt 19
+   <a a'>2 <g! g'!>                                 % Takt 20
+@@ -3703,19 +3699,16 @@ links =  \context Staff \relative c{
+   <f f'>1 ~                                        % Takt 21
+   <f f'>                                           % Takt 22
+   <e e'> ~                                         % Takt 23
+-  \pageBreak
+   <e e'>                                           % Takt 24
+   <a a'>                                           % Takt 25
+   <d d'>                                           % Takt 26
+   <g, g'> ~                                        % Takt 27
+   <g g'>                                           % Takt 28
+   <c c'>                                           % Takt 29
+-  \break
+   <ges ges'>                                       % Takt 30
+   <f f'>                                           % Takt 31
+   <ces' ces'>                                      % Takt 32
+   b ~                                              % Takt 33
+-  \pageBreak
+   <b b'>                                           % Takt 34
+   #(Tie -.7 -.2 #t)
+   <a a'> ~                                         % Takt 35
+@@ -3727,7 +3720,6 @@ links =  \context Staff \relative c{
+   #(Finger -.3 -.3 #t)
+   <c-2>                                            % Takt 39
+   <f, f'>                                          % Takt 40
+-  \break
+   #(Finger -.2 -.3 #t)
+   <h-2>                                            % Takt 41
+   <e, e'>2 <a a'>                                  % Takt 42
+@@ -3736,14 +3728,12 @@ links =  \context Staff \relative c{
+   <h h'>2. \stemDown #(Finger -.2 -.3 #t) <h-5>4 ~ % Takt 45
+   \stemNeutral <h h'>2. \stemDown
+   #(Finger -.2 -.3 #t) <h-2>4                    % Takt 46
+-  \pageBreak
+   \overrideProperty Score.NonMusicalPaperColumn.line-break-system-details
+   #'((fixed-alignment-extra-space . 4) (Y-offset . -1)) % mit Zeilen-Korrektur
+   %#'((fixed-alignment-extra-space . 4))                 % ohne Zeilen-Korrektur
+   #(Tie 0 -.5 #t)
+   \stemNeutral <e, e'>1 ~                          % Takt 47
+   <e e'>2. <d d'>4                                 % Takt 48
+-  \break
+   \noPageBreak
+   \overrideProperty Score.NonMusicalPaperColumn.line-break-system-details
+   #'((fixed-alignment-extra-space . 0) (Y-offset . 30)) % mit Zeilen-Korrektur
+@@ -3754,7 +3744,6 @@ links =  \context Staff \relative c{
+   <c' c'>                                          % Takt 50
+   \set fingeringOrientations = #'(right)
+   <f, f'>                                          % Takt 51
+-  \break
+   \noPageBreak
+   \overrideProperty Score.NonMusicalPaperColumn.line-break-system-details
+   #'((fixed-alignment-extra-space . 0) (Y-offset . 60.5)) % mit Zeilen-Korrektur
+@@ -3772,12 +3761,10 @@ links =  \context Staff \relative c{
+   %#'((fixed-alignment-extra-space . 0))                 % ohne Zeilen-Korrektur
+   <g g'> ~                                         % Takt 55
+   <g g'>                                           % Takt 56
+-  \break
+   \noPageBreak
+   #(Tie -.2 -.4 #t)
+   <c c'> ~                                         % Takt 57
+   <c c'>                                           % Takt 58
+-  \pageBreak
+   #(Tie -.7 -.5 #t)
+   <a a'> ~                                         % Takt 59
+   <a a'>2.

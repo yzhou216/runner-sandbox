@@ -1,0 +1,12 @@
+diff --git i/ftp/SchmelzerJH/Sonataduodecima/Sonataduodecima-lys/Sonataduodecima_Parts.ly w/ftp/SchmelzerJH/Sonataduodecima/Sonataduodecima-lys/Sonataduodecima_Parts.ly
+index 611bb6d06..a4072602c 100644
+--- i/ftp/SchmelzerJH/Sonataduodecima/Sonataduodecima-lys/Sonataduodecima_Parts.ly
++++ w/ftp/SchmelzerJH/Sonataduodecima/Sonataduodecima-lys/Sonataduodecima_Parts.ly
+@@ -13,7 +13,6 @@ mystaffsize = #20
+ #(ly:set-option 'delete-intermediate-files #t)
+ \paper{
+   %	ragged-last-bottom = ##t
+-  #(define page-breaking ly:page-turn-breaking)
+ }
+ global={
+   \key c \major
