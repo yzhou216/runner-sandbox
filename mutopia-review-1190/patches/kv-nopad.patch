@@ -1,0 +1,24 @@
+diff --git i/ftp/MozartWA/KV191/kv191-bassoon-concerto/kv191-bassoon-concerto-lys/score-a4.ly w/ftp/MozartWA/KV191/kv191-bassoon-concerto/kv191-bassoon-concerto-lys/score-a4.ly
+index 14e12ddbb..51a4209ef 100644
+--- i/ftp/MozartWA/KV191/kv191-bassoon-concerto/kv191-bassoon-concerto-lys/score-a4.ly
++++ w/ftp/MozartWA/KV191/kv191-bassoon-concerto/kv191-bassoon-concerto-lys/score-a4.ly
+@@ -7,7 +7,6 @@
+   line-width = 16 \cm
+   horizontal-shift = 0.5 \cm
+   bottom-margin = 2 \cm
+-  obsolete-between-system-padding=#2  system-system-spacing.padding = #(/ obsolete-between-system-padding staff-space)  score-system-spacing.padding = #(/ obsolete-between-system-padding staff-space)
+   ragged-bottom=##t
+   ragged-last-bottom=##f
+ }
+diff --git i/ftp/MozartWA/KV191/kv191-bassoon-concerto/kv191-bassoon-concerto-lys/score-letter.ly w/ftp/MozartWA/KV191/kv191-bassoon-concerto/kv191-bassoon-concerto-lys/score-letter.ly
+index a5da85606..557f3eff7 100644
+--- i/ftp/MozartWA/KV191/kv191-bassoon-concerto/kv191-bassoon-concerto-lys/score-letter.ly
++++ w/ftp/MozartWA/KV191/kv191-bassoon-concerto/kv191-bassoon-concerto-lys/score-letter.ly
+@@ -7,7 +7,6 @@
+   line-width = 16 \cm
+   horizontal-shift = 0.5 \cm
+   bottom-margin = 1 \cm
+-  obsolete-between-system-padding=#2  system-system-spacing.padding = #(/ obsolete-between-system-padding staff-space)  score-system-spacing.padding = #(/ obsolete-between-system-padding staff-space)
+   ragged-bottom=##t
+   ragged-last-bottom=##f
+ }
