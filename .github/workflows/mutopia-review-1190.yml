@@ -1,0 +1,199 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Fresh review of MutopiaProject/MutopiaProject#1190 (treewide/auto-beam)
+# at f88e9d534 on treewide/guile at aa02afd30.  Each piece job engraves,
+# with the build of each commit, LilyPond 2.26.0 of its flake, and
+# point-and-click on, the piece at the base and at each commit that changes
+# it, and the variants of states.json for the piece, both papers; measures
+# each state (measure.py), compares each state with its parent
+# (compare.py), summarizes the head (headinfo.py), draws crops, reproduces
+# the update commit with convert-ly 2.26.0 and nix fmt (reproduce.sh), and
+# runs nix fmt at each commit of the piece (fmtpiece.sh).  The strict job
+# runs make --keep-going check for the pieces at strict-ci.
+name: mutopia review 1190
+on:
+  push:
+    paths:
+      - mutopia-review-1190/run.txt
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  HEAD_SHA: f88e9d534edf87731c66c8d697dfc4d15ae79a77
+  STRICT_SHA: 945bd2136a0029e8578084327266a23f361bff29
+  PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
+  SESSION: sandbox/mutopia-review-1190
+defaults:
+  run:
+    shell: bash
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+      strict: ${{ steps.m.outputs.strict }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: m
+        run: |
+          only=$(sed --quiet 's/^pieces: *//p' mutopia-review-1190/run.txt)
+          if [[ -z $only ]]; then only=$(tr '\n' ' ' <mutopia-review-1190/pieces.txt); fi
+          printf '%s\n' $only | jq --raw-input --slurp --compact-output 'split("\n") | map(select(. != ""))' >m.json
+          printf 'matrix=%s\n' "$(cat m.json)" >>"$GITHUB_OUTPUT"
+          printf 'strict=%s\n' "$(sed --quiet 's/^strict: *//p' mutopia-review-1190/run.txt)" >>"$GITHUB_OUTPUT"
+  piece:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        piece: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      PIECE: ${{ matrix.piece }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.HEAD_SHA }}
+          fetch-depth: 260
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Name
+        run: |
+          name=${PIECE##*/}
+          echo "NAME=$name" >>"$GITHUB_ENV"
+      - name: Engrave every state
+        working-directory: mutopia
+        run: |
+          nix develop --command bash "../$SESSION/wrap.sh" wrap
+          bash "../$SESSION/piece.sh" "$PWD/../$SESSION" "../$SESSION/states.json" "$PIECE" ../out
+      - name: Measure every state
+        run: |
+          mkdir -p reports
+          for dir in out/pdfs/*/; do
+            state=$(basename "$dir")
+            r=reports/$state
+            mkdir -p "$r"
+            meta=$dir/build/meta/$PIECE.scm
+            if [[ -f $meta ]]; then
+              sed --quiet 's/^ (status \. \([a-z]*\))$/\1/p' "$meta" >"$r/status.txt"
+              cp "$meta" "$r/meta.scm"
+            else
+              echo missing >"$r/status.txt"
+            fi
+            cp "$dir/build/logs/$PIECE.log" "$r/piece.log" 2>/dev/null || true
+            cp "$dir/build/check-pieces.txt" "$dir/build/check-glyphs.txt" "$r/" 2>/dev/null || true
+            if [[ -d $dir/dist/ftp/$PIECE ]]; then
+              nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/measure.py" "$dir/dist/ftp/$PIECE" "$r" "$dir/build/ly/$PIECE" ||
+                echo "measure failed $state"
+            fi
+            echo "$state $(cat "$r/status.txt")"
+          done
+      - name: Compare and summarize
+        run: |
+          mkdir -p cmp
+          jq --arg p "$PIECE" '[.[] | select(.piece == $p)]' "$SESSION/states.json" >states.piece.json
+          nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/compare.py" states.piece.json reports cmp
+          for s in $(jq --raw-output '.[] | select(.head or .kind == "variant") | .state' states.piece.json); do
+            nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/headinfo.py" "reports/$s" "cmp/$s.info"
+          done
+          cat cmp/summary.txt
+          cat cmp/*.info.txt
+      - name: Crops
+        run: |
+          mkdir -p cmp/sheets
+          jq --raw-output '.[] | [.state, .parent] | join(" ")' states.piece.json |
+            while read -r state parent; do
+              for kind in added removed appearance; do
+                case $kind in
+                  appearance) rows=cmp/$state.info.appearance.tsv src=$state ;;
+                  removed) rows=cmp/rows/$state.removed.tsv src=$parent ;;
+                  *) rows=cmp/rows/$state.added.tsv src=$state ;;
+                esac
+                [[ -f $rows && $(wc -l <"$rows") -gt 1 && $(wc -l <"$rows") -lt 400 ]] || continue
+                dir=out/pdfs/$src/dist/ftp/$PIECE
+                [[ -d $dir ]] || continue
+                nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/crops.py" "$dir" "$rows" "cmp/sheets/$state.$kind" || true
+              done
+            done
+      - name: Reproduce the update and run nix fmt at each commit
+        working-directory: mutopia
+        run: |
+          mapfile -t commits < <(jq --raw-output '.[] | select(.kind == "commit") | .sha' ../states.piece.json)
+          last=${commits[-1]}
+          nix develop --command bash "../$SESSION/reproduce.sh" ../cmp/repro "$last:$PIECE" || echo "reproduce failed"
+          nix develop --command bash "../$SESSION/fmtpiece.sh" ../cmp/fmt "${commits[@]}" || echo "fmtpiece failed"
+          cat ../cmp/repro/*.stat ../cmp/fmt/fmt.txt || true
+      - if: always()
+        run: |
+          tar --create --file=cmp.tar cmp
+          tar --create --file=reports.tar reports
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: cmp-${{ env.NAME }}
+          path: cmp.tar
+          retention-days: 30
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: reports-${{ env.NAME }}
+          path: reports.tar
+          retention-days: 14
+      - if: always()
+        run: tar --create --file=pdfs.tar out/pdfs
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pdfs-${{ env.NAME }}
+          path: pdfs.tar
+          retention-days: 7
+  strict:
+    needs: plan
+    if: needs.plan.outputs.strict == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.STRICT_SHA }}
+          fetch-depth: 300
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: make check at strict-ci for the pieces
+        working-directory: mutopia
+        run: |
+          git merge-base --is-ancestor "$HEAD_SHA" HEAD
+          git diff --stat "$HEAD_SHA" HEAD -- $(sed 's|^|ftp/|' "../$SESSION/pieces.txt") | tail -n 3
+          pieces=$(tr '\n' ' ' <"../$SESSION/pieces.txt")
+          set +e
+          LC_ALL=C nix develop --command make --keep-going --jobs="$(nproc)" check PIECES_UNDER="$pieces" >../strict.log 2>&1
+          echo "exit $?" | tee ../strict-status.txt
+          tail -n 80 ../strict.log
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: strict
+          path: |
+            strict.log
+            strict-status.txt
+          retention-days: 30
