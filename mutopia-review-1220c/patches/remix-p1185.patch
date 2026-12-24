@@ -1,0 +1,29 @@
+commit db7caf74b65db81240a3546c6f72ad9f53e6b039
+Author: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date:   Mon Dec 21 15:39:53 2026 -0800
+
+    SzervacA/REMIX_AE_I: empty mutopiainstrument
+    
+    mutopiainstrument held "2 solo instruments", which names no instrument
+    of catalog/instruments.scm.  The first version of 2007-07-13 gave
+    Piano, and the revision of 2007-07-22 replaced it with this text and
+    commented out the midiInstrument "acoustic grand" of both voices.  That
+    is the default, so the MIDI still plays an acoustic grand piano.  Leave
+    the field empty, as the other pieces of SzervacA do.
+    
+    The piece first engraves with #1185, where check-instruments would
+    otherwise fail it.
+
+diff --git b/ftp/SzervacA/REMIX_AE_I/REMIX_AE_I.ly a/ftp/SzervacA/REMIX_AE_I/REMIX_AE_I.ly
+index a7208608b..51aad68a8 100644
+--- b/ftp/SzervacA/REMIX_AE_I/REMIX_AE_I.ly
++++ a/ftp/SzervacA/REMIX_AE_I/REMIX_AE_I.ly
+@@ -55,7 +55,7 @@
+   }
+   home = " http://321.hu "
+   mutopiacomposer = "SzervacA"
+-  mutopiainstrument = ""
++  mutopiainstrument = "2 solo instruments"
+   mutopiacopyright = "Creative Commons Attribution-ShareAlike 3.0"
+   mutopiasource = "Original composition"
+   mutopiastyle = "Modern"

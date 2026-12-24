@@ -1,0 +1,380 @@
+[
+ {
+  "state": "glad-p",
+  "sha": "5fa3f06f7b7c392a904b76f57d8ed23f39b15d48",
+  "piece": "SousaJP/TheGladiator",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "glad-c1",
+  "sha": "0e88bd6b30279fc8dd0ee3b8eec2b7f124a30f96",
+  "piece": "SousaJP/TheGladiator",
+  "kind": "commit",
+  "parent": "glad-p",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "eagle-p",
+  "sha": "5fa3f06f7b7c392a904b76f57d8ed23f39b15d48",
+  "piece": "SousaJP/TheInvincibleEagle",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "eagle-c1",
+  "sha": "0e88bd6b30279fc8dd0ee3b8eec2b7f124a30f96",
+  "piece": "SousaJP/TheInvincibleEagle",
+  "kind": "commit",
+  "parent": "eagle-p",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "bell-p",
+  "sha": "5fa3f06f7b7c392a904b76f57d8ed23f39b15d48",
+  "piece": "SousaJP/TheLibertyBell",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "bell-c1",
+  "sha": "0e88bd6b30279fc8dd0ee3b8eec2b7f124a30f96",
+  "piece": "SousaJP/TheLibertyBell",
+  "kind": "commit",
+  "parent": "bell-p",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "hrn3-p",
+  "sha": "5fa3f06f7b7c392a904b76f57d8ed23f39b15d48",
+  "piece": "MozartWA/KV447/mozart-hrn-3",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "hrn3-c1",
+  "sha": "446ae974e4f2d696ed9ad7983580cafb21757212",
+  "piece": "MozartWA/KV447/mozart-hrn-3",
+  "kind": "commit",
+  "parent": "hrn3-p",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "romanze-p",
+  "sha": "5fa3f06f7b7c392a904b76f57d8ed23f39b15d48",
+  "piece": "SchumannR/O28/romanze-op28-2",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "romanze-c1",
+  "sha": "8ddc5aa2d52ec65ecbc2e383fa9215f4034b5103",
+  "piece": "SchumannR/O28/romanze-op28-2",
+  "kind": "commit",
+  "parent": "romanze-p",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "rialto-p",
+  "sha": "5fa3f06f7b7c392a904b76f57d8ed23f39b15d48",
+  "piece": "GershwinG/rialto_ripples",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "rialto-c1",
+  "sha": "571d107938b066f39ffc2e811cad61343950a788",
+  "piece": "GershwinG/rialto_ripples",
+  "kind": "commit",
+  "parent": "rialto-p",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "rialto-c2",
+  "sha": "c6142d952728e556cc6ad822a76158f3a2085069",
+  "piece": "GershwinG/rialto_ripples",
+  "kind": "commit",
+  "parent": "rialto-c1",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "autumn-p",
+  "sha": "5fa3f06f7b7c392a904b76f57d8ed23f39b15d48",
+  "piece": "VivaldiA/O8/autumn",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "autumn-c1",
+  "sha": "168855cb14c5b0b72055d333df2de3957263dc56",
+  "piece": "VivaldiA/O8/autumn",
+  "kind": "commit",
+  "parent": "autumn-p",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "autumn-c2",
+  "sha": "383d840066c442833b75ae67b410f6028d829552",
+  "piece": "VivaldiA/O8/autumn",
+  "kind": "commit",
+  "parent": "autumn-c1",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "autumn-c3",
+  "sha": "da307adc7181be785410fde43faab0aaa954a175",
+  "piece": "VivaldiA/O8/autumn",
+  "kind": "commit",
+  "parent": "autumn-c2",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "autumn-c4",
+  "sha": "c2e5efae158f87f17a896568dbe6753420bd3e34",
+  "piece": "VivaldiA/O8/autumn",
+  "kind": "commit",
+  "parent": "autumn-c3",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "kv594-p",
+  "sha": "c2e5efae158f87f17a896568dbe6753420bd3e34",
+  "piece": "MozartWA/KV594/Fantasia",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "kv594-c1",
+  "sha": "6bea16b4e6b997b5bfd49f4e7797462cb21dddf6",
+  "piece": "MozartWA/KV594/Fantasia",
+  "kind": "commit",
+  "parent": "kv594-p",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "remix-p",
+  "sha": "6bea16b4e6b997b5bfd49f4e7797462cb21dddf6",
+  "piece": "SzervacA/REMIX_AE_I",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "remix-c1",
+  "sha": "db7caf74b65db81240a3546c6f72ad9f53e6b039",
+  "piece": "SzervacA/REMIX_AE_I",
+  "kind": "commit",
+  "parent": "remix-p",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "kv594-o2-p",
+  "sha": "a4bde0a203c6360a1b9486a9e88b8c51ef4c7f00",
+  "piece": "MozartWA/KV594/Fantasia",
+  "kind": "base",
+  "parent": "",
+  "patch": "patches/kv594-p1180.patch",
+  "head": false
+ },
+ {
+  "state": "kv594-o2",
+  "sha": "a4bde0a203c6360a1b9486a9e88b8c51ef4c7f00",
+  "piece": "MozartWA/KV594/Fantasia",
+  "kind": "commit",
+  "parent": "kv594-o2-p",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "remix-pitch-p",
+  "sha": "100f18c719dd2ef62fc9a62ef6a0d9d72eb2ee90",
+  "piece": "SzervacA/REMIX_AE_I",
+  "kind": "base",
+  "parent": "",
+  "patch": "patches/remix-p1185.patch",
+  "head": false
+ },
+ {
+  "state": "remix-pitch",
+  "sha": "100f18c719dd2ef62fc9a62ef6a0d9d72eb2ee90",
+  "piece": "SzervacA/REMIX_AE_I",
+  "kind": "commit",
+  "parent": "remix-pitch-p",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "rv-stemdown",
+  "sha": "db7caf74b65db81240a3546c6f72ad9f53e6b039",
+  "piece": "GershwinG/rialto_ripples",
+  "kind": "variant",
+  "parent": "rialto-c2",
+  "patch": "patches/rv-stemdown.patch",
+  "head": false
+ },
+ {
+  "state": "rv-b1",
+  "sha": "db7caf74b65db81240a3546c6f72ad9f53e6b039",
+  "piece": "GershwinG/rialto_ripples",
+  "kind": "variant",
+  "parent": "rialto-c2",
+  "patch": "patches/rv-b1.patch",
+  "head": false
+ },
+ {
+  "state": "rv-b3",
+  "sha": "db7caf74b65db81240a3546c6f72ad9f53e6b039",
+  "piece": "GershwinG/rialto_ripples",
+  "kind": "variant",
+  "parent": "rialto-c2",
+  "patch": "patches/rv-b3.patch",
+  "head": false
+ },
+ {
+  "state": "rv-shift",
+  "sha": "db7caf74b65db81240a3546c6f72ad9f53e6b039",
+  "piece": "GershwinG/rialto_ripples",
+  "kind": "variant",
+  "parent": "rialto-c2",
+  "patch": "patches/rv-shift.patch",
+  "head": false
+ },
+ {
+  "state": "rv-g2stem",
+  "sha": "db7caf74b65db81240a3546c6f72ad9f53e6b039",
+  "piece": "GershwinG/rialto_ripples",
+  "kind": "variant",
+  "parent": "rialto-c2",
+  "patch": "patches/rv-g2stem.patch",
+  "head": false
+ },
+ {
+  "state": "rv-g1neutral",
+  "sha": "db7caf74b65db81240a3546c6f72ad9f53e6b039",
+  "piece": "GershwinG/rialto_ripples",
+  "kind": "variant",
+  "parent": "rialto-c2",
+  "patch": "patches/rv-g1neutral.patch",
+  "head": false
+ },
+ {
+  "state": "rv-bnpad",
+  "sha": "db7caf74b65db81240a3546c6f72ad9f53e6b039",
+  "piece": "GershwinG/rialto_ripples",
+  "kind": "variant",
+  "parent": "rialto-c2",
+  "patch": "patches/rv-bnpad.patch",
+  "head": false
+ },
+ {
+  "state": "av-rb",
+  "sha": "db7caf74b65db81240a3546c6f72ad9f53e6b039",
+  "piece": "VivaldiA/O8/autumn",
+  "kind": "variant",
+  "parent": "autumn-c4",
+  "patch": "patches/av-rb.patch",
+  "head": false
+ },
+ {
+  "state": "av-stem",
+  "sha": "db7caf74b65db81240a3546c6f72ad9f53e6b039",
+  "piece": "VivaldiA/O8/autumn",
+  "kind": "variant",
+  "parent": "autumn-c4",
+  "patch": "patches/av-stem.patch",
+  "head": false
+ },
+ {
+  "state": "av-beam",
+  "sha": "db7caf74b65db81240a3546c6f72ad9f53e6b039",
+  "piece": "VivaldiA/O8/autumn",
+  "kind": "variant",
+  "parent": "autumn-c4",
+  "patch": "patches/av-beam.patch",
+  "head": false
+ },
+ {
+  "state": "av-1v",
+  "sha": "db7caf74b65db81240a3546c6f72ad9f53e6b039",
+  "piece": "VivaldiA/O8/autumn",
+  "kind": "variant",
+  "parent": "autumn-c4",
+  "patch": "patches/av-1v.patch",
+  "head": false
+ },
+ {
+  "state": "av-3v",
+  "sha": "db7caf74b65db81240a3546c6f72ad9f53e6b039",
+  "piece": "VivaldiA/O8/autumn",
+  "kind": "variant",
+  "parent": "autumn-c4",
+  "patch": "patches/av-3v.patch",
+  "head": false
+ },
+ {
+  "state": "av-3sd",
+  "sha": "db7caf74b65db81240a3546c6f72ad9f53e6b039",
+  "piece": "VivaldiA/O8/autumn",
+  "kind": "variant",
+  "parent": "autumn-c4",
+  "patch": "patches/av-3sd.patch",
+  "head": false
+ },
+ {
+  "state": "av-kil",
+  "sha": "db7caf74b65db81240a3546c6f72ad9f53e6b039",
+  "piece": "VivaldiA/O8/autumn",
+  "kind": "variant",
+  "parent": "autumn-c4",
+  "patch": "patches/av-kil.patch",
+  "head": false
+ },
+ {
+  "state": "av-osp",
+  "sha": "db7caf74b65db81240a3546c6f72ad9f53e6b039",
+  "piece": "VivaldiA/O8/autumn",
+  "kind": "variant",
+  "parent": "autumn-c4",
+  "patch": "patches/av-osp.patch",
+  "head": false
+ },
+ {
+  "state": "av-tr",
+  "sha": "db7caf74b65db81240a3546c6f72ad9f53e6b039",
+  "piece": "VivaldiA/O8/autumn",
+  "kind": "variant",
+  "parent": "autumn-c4",
+  "patch": "patches/av-tr.patch",
+  "head": false
+ }
+]

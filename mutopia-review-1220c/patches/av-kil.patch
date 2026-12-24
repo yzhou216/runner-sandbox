@@ -1,0 +1,24 @@
+diff --git i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-score.ly w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-score.ly
+index 7c14e6e7e..843d7f5f5 100644
+--- i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-score.ly
++++ w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-score.ly
+@@ -30,7 +30,6 @@
+   <<
+     \set Score.skipBars = ##t
+     % part=solo
+-    \override Score.PaperColumn.keep-inside-line = ##t
+     \new Staff = "solo"
+     \with { \consists Mark_engraver }
+     <<
+diff --git i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-solo.ly w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-solo.ly
+index 97e0b4739..47e7a7178 100644
+--- i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-solo.ly
++++ w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-solo.ly
+@@ -26,7 +26,6 @@
+   <<
+     \set Score.skipBars = ##t
+     % part=solo
+-    \override Score.PaperColumn.keep-inside-line = ##t
+     \new Staff = "solo"
+     \with { \consists Mark_engraver }
+     <<

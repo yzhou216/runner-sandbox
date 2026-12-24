@@ -1,0 +1,29 @@
+commit 6bea16b4e6b997b5bfd49f4e7797462cb21dddf6
+Author: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date:   Mon Dec 21 15:29:36 2026 -0800
+
+    MozartWA/KV594/Fantasia: name the typesetter in maintainer
+    
+    maintainer held the email address Felix.Braun@mail.McGill.ca, which
+    names no entry of catalog/typesetters.scm.  Write the name, Felix
+    Braun, as catalog/typesetters.scm and the enteredby field give it, and
+    move the address to maintainerEmail.  The footer prints the name in
+    place of the address.
+    
+    The piece first engraves with #1180, where check-typesetters would
+    otherwise fail it.
+
+diff --git b/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/global.ly a/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/global.ly
+index 34b1380a8..d3f08e306 100644
+--- b/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/global.ly
++++ a/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/global.ly
+@@ -11,8 +11,7 @@
+   style = "classical"
+   license = "CC0-1.0"
+   enteredby="Felix Braun"
+-  maintainer="Felix Braun"
+-  maintainerEmail="Felix.Braun@mail.McGill.ca"
++  maintainer="Felix.Braun@mail.McGill.ca"
+ 
+   mutopiacomposer = "MozartWA"
+   mutopiainstrument = "Piano Duet"

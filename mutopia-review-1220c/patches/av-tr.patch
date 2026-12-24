@@ -1,0 +1,13 @@
+diff --git i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3d.ly w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3d.ly
+index 9ed34c708..2c5bfcce9 100644
+--- i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3d.ly
++++ w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3d.ly
+@@ -89,7 +89,7 @@ VioloncelloAutumnThree =  {
+     c4 r8 |
+     R4. |
+     \mark "G"
+-    c8^\markup{\translate #'(1 . 0) "Scioppi e Cani"} r r16 c |
++    c8^"Scioppi e Cani" r r16 c |
+     c8 r r16 c |
+     c32[ g c g ]	 c[ g c g ] 	 c[ g c g ]|
+     c32[ g c g ]	 c[ g c g ] 	 c[ g c g ]|

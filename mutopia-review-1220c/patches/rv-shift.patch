@@ -1,0 +1,14 @@
+diff --git i/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-music.ly w/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-music.ly
+index 4e30b25e5..e1db054e6 100644
+--- i/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-music.ly
++++ w/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-music.ly
+@@ -440,9 +440,7 @@ guitartwobass =  \relative c' {
+ guitarthreemelody =  \relative c' {
+   r1 <a cis>2 <gis d' e>
+   <dis' a' c>4 <dis a' c>2 <dis a' b>4
+-  \shiftOn
+   e'1
+-  \shiftOff
+   % 5
+   e,4 fis g gis
+   e   fis g gis
