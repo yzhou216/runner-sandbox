@@ -330,7 +330,7 @@ def glyph_class(font, name):
             return "pedal"
         if name.startswith("brackettips."):
             return "brackettip"
-        if name in DIGITS:
+        if name.replace("fattened.", "").split(".")[0] in DIGITS:
             return "edigit"
         if name in ("p", "f", "m", "r", "s", "z", "n"):
             return "dyn"
@@ -353,9 +353,11 @@ def classify_path(g, d, subs, has_curve, ss):
         return "white"
     if has_curve and "f" in t:
         return "curve"
+    if has_curve and t == "s" and abs(w - h) < 0.15 * max(w, h, 1e-6):
+        return "circle"
     if ss:
-        if h <= 0.35 * ss and w >= 6 * ss and t == "s":
-            return "staffline"
+        if h <= 0.35 * ss and w >= 6 * ss and t == "s" and len(items) == 1 and items[0][0] == "l":
+            return "hline"
         if h <= 0.45 * ss and w < 6 * ss and abs(len(items)) <= 2 and w > 0.8 * ss:
             return "ledger"
         if t == "s" and len(items) == 1 and items[0][0] == "l" and w <= 0.9 * ss and h > 2 * w and (d.get("width") or 0) >= 0.15 * ss:
@@ -458,6 +460,29 @@ def page_objects(page, fonts):
             whites.append((g, d["seqno"]))
             continue
         add(cls, None, g, d["seqno"])
+    # Staff lines: four or more horizontal lines of one length, evenly
+    # spaced; any other long horizontal line is a spanner's line
+    hls = [o for o in objs if o.cls == "hline"]
+    groups = defaultdict(list)
+    for o in hls:
+        groups[(round(o.bounds[0], 1), round(o.bounds[2], 1))].append(o)
+    for key, ls in groups.items():
+        ls.sort(key=lambda o: o.bounds[1])
+        ys = [(o.bounds[1] + o.bounds[3]) / 2 for o in ls]
+        mark = [False] * len(ls)
+        i = 0
+        while i < len(ls):
+            j = i + 1
+            while j < len(ls) and (j == i + 1 or abs((ys[j] - ys[j - 1]) - (ys[i + 1] - ys[i])) < 0.05) and 1 < ys[j] - ys[j - 1] < 15:
+                j += 1
+            if j - i >= 4:
+                for k in range(i, j):
+                    mark[k] = True
+                i = j
+            else:
+                i += 1
+        for o, m in zip(ls, mark):
+            o.cls = "staffline" if m else "line"
     return objs, whites, ss_page
 
 
@@ -471,12 +496,17 @@ def find_staves(objs):
     for (x0, x1), ls in by.items():
         ls.sort(key=lambda t: t[0])
         i = 0
-        while i + 4 < len(ls) + 0:
-            ys = [t[0] for t in ls[i : i + 5]]
-            gaps = [b - a for a, b in zip(ys, ys[1:])]
-            if max(gaps) - min(gaps) < 0.05 and min(gaps) > 1:
-                staves.append({"x0": x0, "x1": x1, "top": ys[0], "bot": ys[4], "ss": sum(gaps) / 4, "lines": [t[1] for t in ls[i : i + 5]]})
-                i += 5
+        while i + 3 < len(ls):
+            j = i + 1
+            while j < len(ls) and (j == i + 1 or abs((ls[j][0] - ls[j - 1][0]) - (ls[i + 1][0] - ls[i][0])) < 0.05) and 1 < ls[j][0] - ls[j - 1][0] < 15:
+                j += 1
+            if j - i >= 4:
+                ys = [t[0] for t in ls[i:j]]
+                if j - i > 6:
+                    j = i + 5
+                    ys = ys[:5]
+                staves.append({"x0": x0, "x1": x1, "top": ys[0], "bot": ys[-1], "ss": (ys[-1] - ys[0]) / (len(ys) - 1), "nlines": len(ys), "lines": [t[1] for t in ls[i:j]]})
+                i = j
             else:
                 i += 1
     staves.sort(key=lambda s: (s["top"], s["x0"]))
@@ -509,6 +539,27 @@ def by_design(a, b, staves):
         return True  # parts of one spanner, as the lines of a hairpin
     if pair == {"curve", "barline"}:
         return True  # a slur or tie across a bar line
+    if "brackettip" in pair and (pair & {"stem", "barline", "fill", "line", "brace"}):
+        return True  # the tips of a system start bracket on its bar
+    if pair == {"arpeggio"}:
+        return True  # segments of one arpeggio
+    if "circle" in pair and (pair & {"edigit", "text"}):
+        o = a if a.cls != "circle" else b
+        c = b if a.cls != "circle" else a
+        if c.geom.convex_hull.contains(o.geom.centroid):
+            return True  # the number in its circle
+    if pair <= {"line", "stem", "barline", "ledger"} and pair != {"ledger", "stem"}:
+        # Corner of a polyline or a box, where two strokes meet at their ends
+        p = a.geom.intersection(b.geom).centroid
+        def at_end(o):
+            x0, y0, x1, y1 = o.bounds
+            return (min(abs(p.x - x0), abs(p.x - x1)) < 0.8 and min(abs(p.y - y0), abs(p.y - y1)) < 0.8)
+        if at_end(a) and at_end(b):
+            return True
+    if "clef" in pair and (pair & {"text", "edigit"}):
+        o = a if a.cls != "clef" else b
+        if (o.name or "") in DIGITS:
+            return True  # the octave digit of a clef
     if "barline" in pair and "line" in pair:
         o = a if ca == "line" else b
         x0, y0, x1, y1 = o.bounds
@@ -524,11 +575,12 @@ def by_design(a, b, staves):
         if oc in ("head", "acc", "clef", "timesig", "rest", "stem", "beam", "flag", "slash", "curve", "barline",
                   "brace", "brackettip", "arpeggio", "ledger", "staffline", "fill"):
             return True
-        if oc in ("edigit",) or (oc == "text" and other.name in DIGITS):
+        if oc in ("edigit", "circle") or (oc == "text" and other.name in DIGITS):
             cx, cy = other.geom.centroid.x, other.geom.centroid.y
-            st = staff_of(staves, cx, cy)
-            if st and st["top"] + 0.01 < cy < st["bot"] - 0.01:
-                return True
+            st = nearest_staff(staves, cx, cy)
+            margin = 0.6 if oc in ("edigit", "circle") else 0.0
+            if st and st["top"] - margin * st["ss"] < cy < st["bot"] + margin * st["ss"]:
+                return True  # a fingering or string number beside its note
         if oc == "line":
             x0, y0, x1, y1 = other.bounds
             if x1 - x0 < 1.0 and y1 - y0 > 3:
@@ -546,6 +598,12 @@ def by_design(a, b, staves):
             return min(abs(p.x - cx0), abs(p.x - cx1)) < 3.0
         if oc == "ledger":
             return abs((a.bounds[1] + a.bounds[3]) - (b.bounds[1] + b.bounds[3])) < 0.05
+        if oc == "line":
+            p = inter.centroid
+            def at_end(o):
+                x0, y0, x1, y1 = o.bounds
+                return (min(abs(p.x - x0), abs(p.x - x1)) < 0.8 and min(abs(p.y - y0), abs(p.y - y1)) < 0.8)
+            return at_end(a) and at_end(b)  # the hook of a bracket
         return False
     if pair == {"head", "stem"}:
         h = a if ca == "head" else b
@@ -562,7 +620,8 @@ def by_design(a, b, staves):
         # its stem, as a second
         ox = min(a.bounds[2], b.bounds[2]) - max(a.bounds[0], b.bounds[0])
         w = min(a.bounds[2] - a.bounds[0], b.bounds[2] - b.bounds[0])
-        column = abs(a.bounds[0] - b.bounds[0]) < 0.05 or abs(a.bounds[2] - b.bounds[2]) < 0.05
+        column = (abs(a.bounds[0] - b.bounds[0]) < 0.05 or abs(a.bounds[2] - b.bounds[2]) < 0.05
+                  or abs((a.bounds[0] + a.bounds[2]) - (b.bounds[0] + b.bounds[2])) < 0.2)
         st = nearest_staff(staves, a.geom.centroid.x, a.geom.centroid.y)
         sp = st["ss"] if st else 4.5
         dy = abs((a.bounds[1] + a.bounds[3]) - (b.bounds[1] + b.bounds[3])) / 2
@@ -760,7 +819,7 @@ def main():
     os.makedirs(outdir, exist_ok=True)
     allc, alls, allg, alle, allo = [], [], [], [], []
     for path in sys.argv[2:]:
-        label = os.path.basename(path)
+        label = os.path.join(os.path.basename(os.path.dirname(path)), os.path.basename(path))
         try:
             c, s, g, e, o = measure_pdf(path, outdir, label)
         except Exception as ex:  # noqa: BLE001
