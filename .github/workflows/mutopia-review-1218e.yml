@@ -1,0 +1,116 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+#
+# Review of MutopiaProject/MutopiaProject#1218 at 807f8d30b: the awk
+# program of the mutopiacomposer check with the awk of macOS, end-to-end
+# cases through engrave-piece.sh with LilyPond 2.26.0, and the three
+# pieces at master and at the head.
+name: mutopia review 1218e
+on:
+  push:
+    paths:
+      - .github/workflows/mutopia-review-1218e.yml
+      - mutopia-review-1218e/**
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  HEAD_SHA: 807f8d30b81361a1ca94fc79812e1cc05e21babb
+  BASE_SHA: d3de81b29086be3399c10c38981746f092b582c2
+defaults:
+  run:
+    shell: bash
+jobs:
+  mac-awk:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: sandbox
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.HEAD_SHA }}
+          path: mutopia
+      - name: Cases
+        run: |
+          sw_vers
+          /usr/bin/awk --version
+          cd sandbox/mutopia-review-1218e/awkcases
+          ls *.ly | KEYS=$(cat ../keys.txt) xargs /usr/bin/awk -f ../check.awk | LC_ALL=C sort -u | tee ../../../mac-cases.txt
+      - name: Whole tree at the head
+        run: |
+          cd mutopia
+          find -L ftp -type f \( -name '*.ly' -o -name '*.ily' -o -name '*.lyi' \) ! -name '.*' | LC_ALL=C sort | tr '\n' '\0' |
+            KEYS=$(cat ../sandbox/mutopia-review-1218e/keys.txt) xargs -0 /usr/bin/awk -f ../sandbox/mutopia-review-1218e/check.awk | tee ../mac-tree.txt
+          echo "lines: $(wc -l <../mac-tree.txt)"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mac
+          path: mac-*.txt
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: sandbox
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.HEAD_SHA }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v31
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Cases
+        working-directory: mutopia
+        run: nix develop --command bash ../sandbox/mutopia-review-1218e/e2e.sh 2>&1 | tee ../e2e.txt
+      - name: Pack
+        if: always()
+        run: tar -cf e2e.tar e2e.txt mutopia/e2e-results
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e
+          path: e2e.tar
+  pieces:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        which: [base, head]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: sandbox
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ matrix.which == 'head' && env.HEAD_SHA || env.BASE_SHA }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v31
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Engrave
+        working-directory: mutopia
+        run: |
+          nix develop --command bash ../sandbox/mutopia-review-1218e/pieces.sh "$PWD/../out-${{ matrix.which }}" \
+            MozartWA/KV299/Mozart-Concerto ElgarE/there-is-sweet-music WadeJF/adeste 2>&1 | tee ../pieces-${{ matrix.which }}.txt
+      - name: Pack
+        if: always()
+        run: |
+          cd out-${{ matrix.which }} && find dist -type f | sort | xargs sha256sum >../sums-${{ matrix.which }}.txt; cd ..
+          tar -cf pieces-${{ matrix.which }}.tar pieces-${{ matrix.which }}.txt sums-${{ matrix.which }}.txt out-${{ matrix.which }}/meta out-${{ matrix.which }}/logs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pieces-${{ matrix.which }}
+          path: pieces-${{ matrix.which }}.tar
