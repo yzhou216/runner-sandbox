@@ -1,0 +1,32 @@
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/layout.ily w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/layout.ily
+index c0f8f133e..a4bf42750 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/layout.ily
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/layout.ily
+@@ -25,8 +25,11 @@
+ \paper {
+   %% Page breaking
+   #(define page-breaking ly:minimal-breaking)
++  page-limit-inter-system-space = ##t
++  page-limit-inter-system-space-factor = 1.4
+ 
+   %% Margins, line width
++  page-top-space = #(* 5 mm)
+   left-margin = 12\mm
+   right-margin = 12\mm
+   #(define line-width (- paper-width (* 24 mm)))
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/layout.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/layout.ily
+index 365b2479c..02536b810 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/layout.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/layout.ily
+@@ -24,7 +24,11 @@
+ 
+ 
+ \paper {
++  page-limit-inter-system-space = ##t
++  page-limit-inter-system-space-factor = 1.4
++
+   %% Margins, line width
++  page-top-space = #(* 5 mm)
+   left-margin = 12\mm
+   right-margin = 12\mm
+   #(define line-width (- paper-width (* 24 mm)))
