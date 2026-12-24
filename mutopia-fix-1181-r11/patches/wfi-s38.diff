@@ -1,0 +1,15 @@
+diff --git 1/ftp/ChopinFF/O10/chopin-op-10-09-wfi/chopin-op-10-09-wfi.ly 2/ftp/ChopinFF/O10/chopin-op-10-09-wfi/chopin-op-10-09-wfi.ly
+index d4764ce..d143aaa 100644
+--- 1/ftp/ChopinFF/O10/chopin-op-10-09-wfi/chopin-op-10-09-wfi.ly
++++ 2/ftp/ChopinFF/O10/chopin-op-10-09-wfi/chopin-op-10-09-wfi.ly
+@@ -567,8 +567,8 @@ dynamics = \new Dynamics {
+ %%%%======== ------------------------------------------------ ---------
+   s8 \p
+   s-\markup {
+-    sempre \hspace #3.8 più \hspace #3.8
+-    cresc. \hspace #3.8 ed \hspace #3.8 accelerando
++    sempre più
++    cresc. ed accelerando
+   }(
+   s2                             | % Takt 53
+ %%%%======== ------------------------------------------------ ---------

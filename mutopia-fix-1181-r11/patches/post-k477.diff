@@ -1,0 +1,55 @@
+diff -ru -w a/ftp/MozartWA/KV477/k477/k477-lys/k477-basset-horn.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-basset-horn.ly
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-basset-horn.ly	2026-12-24 09:54:38.942034777 -0800
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-basset-horn.ly	2026-12-24 00:04:04.000000000 -0800
+@@ -9,8 +9,10 @@
+     \set Score.skipBars = ##t
+ 
+     \set Staff.instrumentName = \markup {
+-      \column { "Corno di"
+-      "bassetto in F" }
++      \column {
++        "Corno di"
++        "bassetto in F"
++      }
+     }
+     \set Staff.midiInstrument = #"clarinet"
+ 
+diff -ru -w a/ftp/MozartWA/KV477/k477/k477-lys/k477-header.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-header.ly
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-header.ly	2026-12-24 09:54:41.343006121 -0800
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-header.ly	2026-12-24 00:04:04.000000000 -0800
+@@ -16,5 +16,9 @@
+   lastupdated = "2004-10-31"
+ 
+   footer = "Mutopia-2004/10/31-448"
+-  tagline = "\\raisebox{10mm}{\\parbox{188mm}{\\quad\\small\\noindent " + \footer + " \\hspace{\\stretch{1}} This music is part of the Mutopia project: \\hspace{\\stretch{1}} \\texttt{http://www.MutopiaProject.org/}\\\\ \\makebox[188mm][c]{It has been typeset and placed in the public domain by " + \maintainer + ".} \\makebox[188mm][c]{Unrestricted modification and redistribution is permitted and encouraged---copy this music and share it!}}}"
++  tagline = \markup \center-column {
++    \line { \fromproperty #'header:footer "This music is part of the Mutopia project:" "http://www.MutopiaProject.org/" }
++    \concat { "It has been typeset and placed in the public domain by " \fromproperty #'header:maintainer "." }
++    \concat { "Unrestricted modification and redistribution is permitted and encouraged" \char ##x2014 "copy this music and share it!" }
++  }
+ }
+diff -ru -w a/ftp/MozartWA/KV477/k477/k477-lys/k477-horn1.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-horn1.ly
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-horn1.ly	2026-12-24 09:54:38.319042200 -0800
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-horn1.ly	2026-12-24 00:04:04.000000000 -0800
+@@ -9,8 +9,10 @@
+     \set Score.skipBars = ##t
+ 
+     \set Staff.instrumentName = \markup {
+-      \column { "Corno I"
+-      { "in E" \smaller \flat } }
++      \column {
++        "Corno I"
++        { "in E" \smaller \flat }
++      }
+     }
+     \set Staff.midiInstrument = #"french horn"
+ 
+diff -ru -w a/ftp/MozartWA/KV477/k477/k477-lys/k477-midi.ly b/ftp/MozartWA/KV477/k477/k477-lys/k477-midi.ly
+--- a/ftp/MozartWA/KV477/k477/k477-lys/k477-midi.ly	2026-12-24 09:54:41.163008272 -0800
++++ b/ftp/MozartWA/KV477/k477/k477-lys/k477-midi.ly	2026-12-24 00:04:04.000000000 -0800
+@@ -2,5 +2,3 @@
+   \midi {
+     \tempo 4 = 52
+     }
+-
+-

@@ -1,0 +1,27 @@
+diff --git 1/ftp/SousaJP/TheLibertyBell/TheLibertyBell.ly 2/ftp/SousaJP/TheLibertyBell/TheLibertyBell.ly
+index ee3b731..7fe7e40 100644
+--- 1/ftp/SousaJP/TheLibertyBell/TheLibertyBell.ly
++++ 2/ftp/SousaJP/TheLibertyBell/TheLibertyBell.ly
+@@ -198,18 +198,18 @@ upper = \relative c' {
+         <e e,>^^ <f f,>^^
+       } \\
+       \stemDown {
+-        \set fontSize=#-4 g,4\rest \set fontSize=#0 <f bf>8 \set fontSize=#-4 b4\rest \set fontSize=#0 <f bf>8
++        r4 <f bf>8 r4 <f bf>8
+         \break
+ 
+-        \set fontSize=#-4 b4\rest \set fontSize=#0 <g bf>8 \set fontSize=#-4 b4\rest \set fontSize=#0 <f bf>8
++        r4 <g bf>8 r4 <f bf>8
+       }
+     >> |
+     <f' bf d>8^^[ r <f bf d>] <f bf d>[ r <e bf' cs>] | <f bf d>4.~ <f bf d>4 <f f,>8 |
+     <<
+       \stemUp {<d d,>4.^^ <ef ef,>^^ | <e e,>^^ <f f,>^^} \\
+       \stemDown {
+-        \set fontSize=#-4 g,4\rest \set fontSize=#0 <f bf>8 \set fontSize=#-4 b4\rest \set fontSize=#0 <f bf>8 |
+-        \set fontSize=#-4 b4\rest \set fontSize=#0 <g bf>8 \set fontSize=#-4 b4\rest \set fontSize=#0 <f bf>8
++        r4 <f bf>8 r4 <f bf>8 |
++        r4 <g bf>8 r4 <f bf>8
+       }
+     >> |
+ 

@@ -1,0 +1,519 @@
+diff --git 1/ftp/SchubertF/D706/SchubertF-D706-Psalm23/SchubertF-D706-Psalm23.ly 2/ftp/SchubertF/D706/SchubertF-D706-Psalm23/SchubertF-D706-Psalm23.ly
+index bdf7d7e..5d417b2 100644
+--- 1/ftp/SchubertF/D706/SchubertF-D706-Psalm23/SchubertF-D706-Psalm23.ly
++++ 2/ftp/SchubertF/D706/SchubertF-D706-Psalm23/SchubertF-D706-Psalm23.ly
+@@ -99,24 +99,12 @@ SLURHLIM =
+ DYNEXO =
+ #(define-music-function (parser location beg-end) (pair?)
+    #{ \once \override DynamicText #'extra-offset = #$beg-end #})
+-PINEXO =
+-#(define-music-function (parser location beg-end) (pair?)
+-   #{ \once \override Hairpin #'extra-offset = #$beg-end #})
+ CRESC = { \set crescendoText = \markup { \bold \italic "cresc." } \set crescendoSpanner = #'dashed-line }
+ DIMIN = { \set decrescendoText = \markup { \bold \italic "dimin." } \set decrescendoSpanner = #'dashed-line }
+ %------ DÉPLACER UN POINT
+ DOTEXO =
+ #(define-music-function (parser location beg-end) (pair?)
+    #{ \once \override Dots #'extra-offset = #$beg-end #})
+-% DÉPLACER UNE NOTE
+-NOTEHS =
+-#(define-music-function (parser location beg-end) (number?)
+-   #{ \override NoteColumn #'force-hshift = #$beg-end #})
+-IGNCOLL = \override NoteColumn #'ignore-collision = ##t
+-NOTEHSNO = {
+-  \revert NoteColumn #'force-hshift
+-  \override NoteColumn #'ignore-collision = ##f
+-}
+ % CACHER OU AFFICHER LE NOMBRE OU LE CROCHET D'UN NOLET
+ TUPNNO = \override TupletNumber #'transparent = ##t
+ TUPBNO = \override TupletBracket #'transparent = ##t
+@@ -840,13 +828,13 @@ pianoHIa = \relative do'' {
+   \voiceOne
+ 
+   %1-4: 3 VOIX
+-  \TUPNO \NOTEHS #-0.5
++  \TUPNO
+   \times 2/3 { \SLURHLIM #'5 mib8([ do' mib] } \times 2/3 { mib,[ do' mib] }
+   \times 2/3 { fa,[ do' mib] } \times 2/3 { sol,[ do mib] }
+   \times 2/3 { lab,8[ do mib] } \times 2/3 { sol,[ do mib] } \times 2/3 { sib[ do mib] } \times 2/3 { lab,[ do mib] }
+   \times 2/3 { sol,8[ reb' mib] } \times 2/3 { fa,[ reb' mib] } \times 2/3 { mib,[ reb' mib] } \times 2/3 { reb,[ sib' mib] }
+   \times 2/3 { do,8[ lab' mib'] } \times 2/3 { do,[ lab' mib'] }
+-  \stemDown \times 2/3 { mib,[ lab do] } \times 2/3 { do,[ mib lab]) } \NOTEHSNO
++  \stemDown \times 2/3 { mib,[ lab do] } \times 2/3 { do,[ mib lab]) }
+   %5-6: 2 VOIX
+   \stemUp \times 2/3 { lab,8[ do mib] } \times 2/3 { lab,[ do mib] } \times 2/3 { sol,[ reb' mib] } \times 2/3 { sol,[ reb' mib] }
+   \times 2/3 { lab,8[ do fa] } \times 2/3 { lab,[ do mib] } \times 2/3 { fa,[ lab reb] } \times 2/3 { <mib, fa>[ do' <reb, fa sib>] }
+@@ -934,8 +922,8 @@ pianoHIa = \relative do'' {
+   \times 2/3 { do'[ reb mib] } \times 2/3 { sib[ do sib] } \times 2/3 { lab[ do sib] } \times 2/3 { lab[ sib do] }
+   \times 2/3 { reb8[ mib fa] } \times 2/3 { do[ reb mib] } \times 2/3 { sib[ do sib] } \times 2/3 { sol[ fa mib] }
+   \times 2/3 { do'8[ reb mib] } \times 2/3 { sib[ do sib] } \times 2/3 { lab[ do mib] } \stemNeutral \times 2/3 { lab[ do mib] }
+-  \times 2/3 { fa,8[ fa' fa,] } \times 2/3 { fa'[ fa, fa'] } \IGNCOLL \NOTEHS #-0.5 <fa, fa'>2 \NOTEHSNO
+-  \times 2/3 { mib8[ mib' mib,] } \times 2/3 { mib'[ mib, mib'] } \IGNCOLL \NOTEHS #-0.5 <mib, mib'>2 \NOTEHSNO
++  \times 2/3 { fa,8[ fa' fa,] } \times 2/3 { fa'[ fa, fa'] } <fa, fa'>2
++  \times 2/3 { mib8[ mib' mib,] } \times 2/3 { mib'[ mib, mib'] } <mib, mib'>2
+   %62-64: 2 OU 3 VOIX
+   \voiceOne
+   \times 2/3 { lab8[ do reb] } \times 2/3 { sibb[ fa' mib] } \times 2/3 { lab,[ do reb] } \times 2/3 { sibb[ fa' mib] }
+@@ -985,8 +973,8 @@ pianoHIa = \relative do'' {
+   \times 2/3 { lab8[ mib do] } \times 2/3 { mib[ do lab] } \times 2/3 { do[ lab mib] } \times 2/3 { lab[ mib do] }
+   %84-85: 3 VOIX
+   \voiceOne
+-  \NOTEHS #-0.5 \times 2/3 { mib8[ do' mib] } \times 2/3 { mib,[ do' mib] } \times 2/3 { fa,[ do' mib] } \times 2/3 { sol,[ do mib] }
+-  \times 2/3 { lab,8[ do mib] } \times 2/3 { sol,[ do mib] } \times 2/3 { sib[ do mib] } \times 2/3 { lab,[ do mib] } \NOTEHSNO
++  \times 2/3 { mib8[ do' mib] } \times 2/3 { mib,[ do' mib] } \times 2/3 { fa,[ do' mib] } \times 2/3 { sol,[ do mib] }
++  \times 2/3 { lab,8[ do mib] } \times 2/3 { sol,[ do mib] } \times 2/3 { sib[ do mib] } \times 2/3 { lab,[ do mib] }
+ }
+ 
+ %%%%%%%%%%%%%%%%%%%%% 86: ARPÈGE POUR LA PARTITION: 1 VOIX
+@@ -1019,12 +1007,12 @@ pianoMidiHI = \context Staff \new Voice {
+ pianoHII = \context Staff \relative do'' \new Voice {
+   \voiceTwo
+   %1-4: 2 VOIX
+-  \IGNCOLL \NOTEHS #-0.5 mib4 mib fa sol
++  mib4 mib fa sol
+   lab4 sol sib lab
+   sol4 fa mib reb
+-  do4 do \stemUp mib do \stemDown \NOTEHSNO
++  do4 do \stemUp mib do \stemDown
+   %5-6: 2 VOIX
+-  \STEMCR <do, mib>2  \STEMCR <reb mib>
++  <do, mib>2  <reb mib>
+   fa4( mib) s2
+   %7-18: 1 VOIX
+   s1*12
+@@ -1037,8 +1025,8 @@ pianoHII = \context Staff \relative do'' \new Voice {
+   %23-45: 1 VOIX
+   s1*23
+   %46-54: 2 VOIX
+-  s2 \times 2/3 { \NOTEHS #-2 \DOTEXO #'(-3 . 0) \repeat tremolo 3 solb8 \NOTEHSNO }  \times 2/3 { \repeat tremolo 3 fa8 }
+-  s2 \times 2/3 { \NOTEHS #-2 \DOTEXO #'(-3 . 0) \repeat tremolo 3 re8 \NOTEHSNO }  \times 2/3 { \repeat tremolo 3 mi8 }
++  s2 \times 2/3 { \DOTEXO #'(-3 . 0) \repeat tremolo 3 solb8 }  \times 2/3 { \repeat tremolo 3 fa8 }
++  s2 \times 2/3 { \DOTEXO #'(-3 . 0) \repeat tremolo 3 re8 }  \times 2/3 { \repeat tremolo 3 mi8 }
+   s1
+   \times 4/6 { \repeat tremolo 6 <fa lab>8 }  \times 4/6 { \repeat tremolo 6 <fa lab>8 }
+   %50
+@@ -1078,8 +1066,8 @@ pianoHII = \context Staff \relative do'' \new Voice {
+   %81-83: 1 VOIX
+   s1*3
+   %84-85: 2 VOIX
+-  \IGNCOLL \NOTEHS #-0.5 mib4 s4 fa4 sol
+-  lab4 sol sib lab \NOTEHSNO
++  mib4 s4 fa4 sol
++  lab4 sol sib lab
+   %86: 1 VOIX
+   s1
+ }
+@@ -1106,26 +1094,26 @@ pianoHIII = \context Staff \relative do'' \new Voice {
+ pianoHIV =\context Staff \relative do'' \new Voice {
+   \voiceFour
+   %1-4: VOIX 4
+-  \NOTEHS #0.5 mib,2 fa4 sol
++  mib,2 fa4 sol
+   lab4 sol sib lab
+   sol4 fa mib sol
+-  lab1 \NOTEHSNO
++  lab1
+   %5-18 ----
+   s1*14
+   %19-20: VOIX 4
+-  \NOTEHS #0.5 <reb, fa lab>4 <reb solb sibb> <reb fa lab> <reb solb sibb> \NOTEHSNO
++  <reb, fa lab>4 <reb solb sibb> <reb fa lab> <reb solb sibb>
+   %20
+   lab'4 lab  \repeat "percent" 2 { sol8[ \NOTEHIDE lab16 ~ \FLAGHIDE lab] }
+   %21-61 ----
+   s1*41
+   %62-63: VOIX 4
+-  \NOTEHS #0.5 <reb, fa lab>4 <reb solb sibb> <reb fa lab> <reb solb sibb> \NOTEHSNO
++  <reb, fa lab>4 <reb solb sibb> <reb fa lab> <reb solb sibb>
+   lab'4 lab  \repeat "percent" 2 { sol8[ \NOTEHIDE lab16 ~ \FLAGHIDE lab] }
+   %64-83 ----
+   s1*20
+   %84-85: VOIX 4
+-  \NOTEHS #1 mib2 \NOTEHS #0.5 fa4 sol
+-  lab4 sol sib lab \NOTEHSNO
++  mib2 fa4 sol
++  lab4 sol sib lab
+   %86 ---
+   s1
+ }
+@@ -1190,7 +1178,7 @@ pianoBIa = \relative do' {
+   s1
+   %20-22: 2 VOIX
+   \voiceOne
+-  s2 \NOTEHS #1.5 \repeat "percent" 2 { mib4} \NOTEHSNO
++  s2 \repeat "percent" 2 { mib4}
+   \times 2/3 { r8 mib4 } \times 2/3 { r8 mib4 } \times 2/3 { r8 mib4 } \times 2/3 { r8 mib4 }
+   \times 2/3 { r8 sib4 } \times 2/3 { r8 sib4 } \times 2/3 { r8 sib[ lab] } sol4
+   %23: 1 VOIX
+@@ -1245,7 +1233,7 @@ pianoBIa = \relative do' {
+   %50-51: 2 VOIX
+   %50
+   \voiceOne
+-  \NOTEHS #2 lab1 \NOTEHSNO
++  lab1
+   lab2.( solb4)
+   %52-55: 1 VOIX
+   \oneVoice
+@@ -1263,19 +1251,19 @@ pianoBIa = \relative do' {
+   %60-62: 1 VOIX
+   %60
+   \oneVoice <fa, fa'>2
+-  \voiceTwo \STAFFUP \NOTEHS #0.5 \times 2/3 { sib8[ \STEMCR sib' \STEMCR sib,] }
+-  \times 2/3 { \STEMCR sib'[ \STEMCR sib, \STEMCR do16 \STEMCR reb] } \NOTEHSNO \STAFFDO
++  \voiceTwo \STAFFUP \times 2/3 { sib8[ \STEMCR sib' \STEMCR sib,] }
++  \times 2/3 { \STEMCR sib'[ \STEMCR sib, \STEMCR do16 \STEMCR reb] } \STAFFDO
+   %61
+   \oneVoice
+   <mib, mib'>2
+-  \voiceTwo \STAFFUP \NOTEHS #0.5 \times 2/3 { \STEMCR lab8[ \STEMCR lab' \STEMCR lab,] }
+-  \times 2/3 { \STEMCR lab'[  \STEMCR lab, \STEMCR sib16 \STEMCR do] } \NOTEHSNO \STAFFDO
++  \voiceTwo \STAFFUP \times 2/3 { \STEMCR lab8[ \STEMCR lab' \STEMCR lab,] }
++  \times 2/3 { \STEMCR lab'[  \STEMCR lab, \STEMCR sib16 \STEMCR do] } \STAFFDO
+   %62
+   \oneVoice
+   s1
+   %63-64: 2 VOIX
+   \voiceOne
+-  s2 \NOTEHS #2 \repeat "percent" 2 { mib4} \NOTEHSNO
++  s2 \repeat "percent" 2 { mib4}
+   \times 2/3 { r8 mib[ sib] } \times 2/3 { r8 mib[ sib] } \times 2/3 { r8 sib[ do] } \times 2/3 { r8 sib[ reb] }
+   %65: 1 VOIX
+   %65
+@@ -1351,7 +1339,7 @@ pianoBII = \context Staff \relative do' \new Voice {
+   s1*6
+   %7-9: 2 VOIX
+   <mib, lab! do>2 mib
+-  \NOTEHS #0.5 lab1 \NOTEHSNO
++  lab1
+   <lab do>2 <lab sib reb>
+   %10-12: 1 VOIX
+   s1*3
+@@ -1377,7 +1365,7 @@ pianoBII = \context Staff \relative do' \new Voice {
+   %27-46: 1 VOIX
+   s1*20
+   %47: 2 VOIX
+-  \NOTEHS #2 do,1 \NOTEHSNO
++  do,1
+   %48-49: 1 VOIX
+   s1*2
+   %50-51: 2 VOIX
+@@ -1442,11 +1430,11 @@ dynPartSoprano = {
+   %1-4
+   s1*4
+   %5-8
+-  s2 \p \PINEXO #'(0 . 1.7) s4. \cr s8 \!
++  s2 \p s4. \cr s8 \!
+   s4  \decr s4 \! s2
+   s1*2
+   %9-12
+-  s2 \PINEXO #'(0 . 2.1) s4. \cr s8 \!
++  s2 s4. \cr s8 \!
+   s8 \decr s8 \! s4 s2
+   s8 s4. \cr s4 \! \decr s8 \! s8
+   s2.. \DYNEXO #'(0 . 1) s8 \pp
+@@ -1457,7 +1445,7 @@ dynPartSoprano = {
+   s8 \decr s8 \! s4 s2
+   %17-20
+   s4. \cr s8 \! s4. \decr s8 \!
+-  \PINEXO #'(0 . 0.5) s4. \cr s8 \! \PINEXO #'(0 . 0.5) s4. \decr s8 \!
++  s4. \cr s8 \! s4. \decr s8 \!
+   \DYNEXO #'(0 . 0.5) s1 \ppp
+   s1
+   %21-24
+@@ -1466,11 +1454,11 @@ dynPartSoprano = {
+   s2 s4.. \cr s16 \!
+   s8 \decr s8 \! s2 s4 ^\CRESCENDO
+   %25-29
+-  s4 s4 \PINEXO #'(0 . 2.7) s4.. \cr s16 \!
+-  \PINEXO #'(0 . 2) s8. \decr s16 \! s2 s4 \cr
++  s4 s4 s4.. \cr s16 \!
++  s8. \decr s16 \! s2 s4 \cr
+   s4. \! \ff \decr s8 \! s2 \fz
+   \DYNEXO #'(0 . 2) s2 \fz \DYNEXO #'(0 . 2) s2 \fz
+-  \DYNEXO #'(0 . 2) \PINEXO #'(0 . 2) s4. \fz \cr s8 \! \PINEXO #'(0 . 2.7) s4. \decr s8 \!
++  \DYNEXO #'(0 . 2) s4. \fz \cr s8 \! s4. \decr s8 \!
+   %30-34
+   s2. \DYNEXO #'(-3 . 0) s4 \pp
+   s1
+@@ -1485,42 +1473,42 @@ dynPartSoprano = {
+   s1 ^\DIMINUENDO
+   %40-44
+   s1
+-  \PINEXO #'(0 . 1) s2.. \cr s8 \!
++  s2.. \cr s8 \!
+   s8 \decr s8 \! s2 s4 \f
+-  \PINEXO #'(0 . 2) s8 \decr s8 \! s2 \DYNEXO #'(0 . 2) s4 \p
++  s8 \decr s8 \! s2 \DYNEXO #'(0 . 2) s4 \p
+   s2. \DYNEXO #'(0 . 2) s4 \p
+   %45-49
+-  \PINEXO #'(0 . 2) s2.. \cr s8 \!
+-  \PINEXO #'(0 . 2) s2 \decr s4 \! s4
++  s2.. \cr s8 \!
++  s2 \decr s4 \! s4
+   s1
+-  s4. \PINEXO #'(0 . 2) s8 \cr s4. s8 \!
+-  \PINEXO #'(0 . 1.5) s4. \decr s8 \! s2
++  s4. s8 \cr s4. s8 \!
++  s4. \decr s8 \! s2
+   %50-54
+-  s2 \PINEXO #'(0 . 2) s4 \cr s4 \!
+-  \PINEXO #'(0 . 2) s4. \decr s8 \! s2
++  s2 s4 \cr s4 \!
++  s4. \decr s8 \! s2
+   s1*3
+   %55-58
+   s2.. \DYNEXO #'(0 . 1) s8 \p
+-  \PINEXO #'(0 . 1) s4. \decr s8 \! s2
++  s4. \decr s8 \! s2
++  s8 \decr s8 \! s4 s2
+   s8 \decr s8 \! s4 s2
+-  \PINEXO #'(0 . 1.5) s8 \decr s8 \! s4 s2
+   %59-62
+-  \PINEXO #'(0 . 2) s8 \decr s8 \! s4 s2
+-  \PINEXO #'(0 . 1) s2 \cr \PINEXO #'(0 . 1) s4. \! \decr s8 \!
+-  \PINEXO #'(0 . 1.5) s4. \cr s8 \! \PINEXO #'(0 . 1.5) s4. \decr \DYNEXO #'(0 . 1.5) s8 \! \pp
++  s8 \decr s8 \! s4 s2
++  s2 \cr s4. \! \decr s8 \!
++  s4. \cr s8 \! s4. \decr \DYNEXO #'(0 . 1.5) s8 \! \pp
+   s1
+   %63-66
+-  \DYNEXO #'(0 . 0.5) \PINEXO #'(0 . 0.5) s8 \f \decr s8 \! s4 \DYNEXO #'(0 . 1) s2 \pp
++  \DYNEXO #'(0 . 0.5) s8 \f \decr s8 \! s4 \DYNEXO #'(0 . 1) s2 \pp
+   s2. \DYNEXO #'(0 . 1) s4 \p
+-  s2 \PINEXO #'(0 . 1.5) s4. \cr s8 \!
++  s2 s4. \cr s8 \!
+   %66-70
+-  \PINEXO #'(0 . 1) s8 \decr s8 \! s4 s2
+-  \PINEXO #'(0 . 1) s2 \cr \PINEXO #'(0 . 1) s4. \! \decr s8 \!
++  s8 \decr s8 \! s4 s2
++  s2 \cr s4. \! \decr s8 \!
+   s1
+-  s2 \PINEXO #'(0 . 1.5) s4. \cr s8 \!
++  s2 s4. \cr s8 \!
+   s8 \decr s8 \! s4 s2
+   %71-74
+-  s4. \PINEXO #'(0 . 1.5) s8 \cr s8 \! \PINEXO #'(0 . 1.5) s8 \decr s8 \! s8
++  s4. s8 \cr s8 \! s8 \decr s8 \! s8
+   s2. \DYNEXO #'(0 . 1.5) s4 \ppp
+   s1*2
+   %75-78
+@@ -1530,9 +1518,9 @@ dynPartSoprano = {
+   s1
+   %79-82
+   s1
+-  s8 \PINEXO #'(0 . 1.5) s4. \cr \PINEXO #'(0 . 1.5) s8 \! \decr s8 \! s4
+-  \PINEXO #'(0 . 1) s1 \cr
+-  s2.. \DYNEXO #'(0 . 1) \PINEXO #'(0 . 1) s8 \! \f \decr
++  s8 s4. \cr s8 \! \decr s8 \! s4
++  s1 \cr
++  s2.. \DYNEXO #'(0 . 1) s8 \! \f \decr
+   %83-86
+   s1
+   \DYNEXO #'(0 . 1) s2 \! \pp s2
+@@ -1547,7 +1535,7 @@ dynPartAlto = {
+   %1-4
+   s1*4
+   %5-8
+-  s2 \p \PINEXO #'(0 . 0.5) s4. \cr s8 \!
++  s2 \p s4. \cr s8 \!
+   s4 \decr s4 \! s2
+   s1*2
+   %9-12
+@@ -1561,8 +1549,8 @@ dynPartAlto = {
+   s1
+   s8 \decr s8 \! s4 s2
+   %17-20
+-  \PINEXO #'(0 . 0.5) s4. \cr s8 \! \PINEXO #'(0 . 0.5) s4. \decr s8 \!
+-  \PINEXO #'(0 . 1) s4. \cr s8 \! s4. \decr s8 \!
++  s4. \cr s8 \! s4. \decr s8 \!
++  s4. \cr s8 \! s4. \decr s8 \!
+   \DYNEXO #'(0 . 0.5) s1 \ppp
+   s1
+   %21-24
+@@ -1571,11 +1559,11 @@ dynPartAlto = {
+   s2 s4.. \cr s16 \!
+   s4 \decr s4 \! s4 s4 ^\CRESCENDO
+   %25-29
+-  s2 \PINEXO #'(0 . 0.5) s4.. \cr s16 \!
++  s2 s4.. \cr s16 \!
+   s8. \decr s16 \! s2.
+   s2 \ff s2 \fz
+   s2 \fz s2 \fz
+-  s4. \fz \cr s8 \! \PINEXO #'(0 . 0.7) s4. \decr s8 \!
++  s4. \fz \cr s8 \! s4. \decr s8 \!
+   %30-34
+   s2. \DYNEXO #'(-3 . 0) s4 \pp
+   s1
+@@ -1610,13 +1598,13 @@ dynPartAlto = {
+   s1
+   %59-62
+   s8 \decr s8 \! s4 s2
+-  \PINEXO #'(0 . 1) s2 \cr \PINEXO #'(0 . 1) s4. \! \decr s8 \!
+-  \PINEXO #'(0 . 1) s4. \cr s8 \! s4. \decr s8 \! \pp
++  s2 \cr s4. \! \decr s8 \!
++  s4. \cr s8 \! s4. \decr s8 \! \pp
+   s1
+   %63-66
+   s8 \f \decr s8 \! s4 s2 \pp
+   s2. s4 \p
+-  s2 \PINEXO #'(0 . 0.3) s4. \cr s8 \!
++  s2 s4. \cr s8 \!
+   s8 \decr s8 \! s4 s2
+   %67-70
+   s2 \cr s4. \! \decr s8 \!
+@@ -1680,7 +1668,7 @@ dynPartPianoCom = {
+   s4 s2. \pp
+   s1*4
+   %42-46
+-  \times 2/3 { \PINEXO #'(2 . 0) s4 \decr s8 \! }  s2 s4 \f
++  \times 2/3 { s4 \decr s8 \! }  s2 s4 \f
+   \times 2/3 { s4 \decr s8 \! }  s4 s2 \p
+   s1*3
+   %47-51
+@@ -1707,7 +1695,7 @@ dynPartPianoCom = {
+   %81-86
+   s2 s2 \cr
+   s2.  \times 2/3 { s4 s8 \! }
+-  \DYNEXO #'(1 . 0) \PINEXO #'(1 . 0) s2 \f \decr  \times 2/3 { s4 s8 \! }  s4
++  \DYNEXO #'(1 . 0) s2 \f \decr  \times 2/3 { s4 s8 \! }  s4
+   \DYNEXO #'(1.5 . 0) s2 \pp  s4 \cr  \times 2/3 { s4 s8 \! }
+   \times 2/3 { s4 \decr s8 \! } s2.
+   s1
+@@ -1717,28 +1705,28 @@ dynPartPianoCom = {
+ dynPartPianoH = {
+   %1-4
+   s1
+-  \PINEXO #'(0 . -3) s2 \cr \times 2/3 { s4 s8 \! } \times 2/3 { s4 \PINEXO #'(0 . -3) s8 \decr }
++  s2 \cr \times 2/3 { s4 s8 \! } \times 2/3 { s4 s8 \decr }
+   s4 \times 2/3 { s4 s8 \! } s2
+   s1
+   %5-9
+-  \TSCRPAD #8 s2 -\LIGATO \PINEXO #'(0 . -9) s4 \cr \times 2/3 { s4 s8 \! }
+-  \PINEXO #'(0 . -9) s4 \decr \times 2/3 { s4 s8 \! } s2
++  \TSCRPAD #8 s2 -\LIGATO s4 \cr \times 2/3 { s4 s8 \! }
++  s4 \decr \times 2/3 { s4 s8 \! } s2
+   s1
+-  s2 \PINEXO #'(0 . -9) s4 \cr \times 2/3 { s4 s8 \! }
++  s2 s4 \cr \times 2/3 { s4 s8 \! }
+   s1
+   %10-14
+-  \times 2/3 { \PINEXO #'(0 . -3) s8 \decr s8 s8 \! } s4 s2
++  \times 2/3 { s8 \decr s8 s8 \! } s4 s2
+   s1*4
+   %15-18
+   s1*4
+   %19-23
+   s1*4
+-  s4 \PINEXO #'(0 . -2) s4 \cr s4 \times 2/3 { s4 s8 \! }
++  s4 s4 \cr s4 \times 2/3 { s4 s8 \! }
+   %24-27
+-  \times 2/3 { \PINEXO #'(0 . -2) s4 \decr s8 \! } s2.
+-  \TSCRPAD #2.5 s4 -\CRESCENDO s4 s4 \times 2/3 { \PINEXO #'(0 . -3) s4 \cr s8 \! }
+-  \times 2/3 { \PINEXO #'(0 . -3) s4 \decr s8 \! }  s4 \PINEXO #'(0 . -3) s4 \cr \times 2/3 { s4 s8 \! }
+-  \times 2/3 { \DYNEXO #'(0 . -3) \PINEXO #'(0 . -3) s4 \ff \decr s8 \! } s4 \DYNEXO #'(0 . -3) s2 \fz
++  \times 2/3 { s4 \decr s8 \! } s2.
++  \TSCRPAD #2.5 s4 -\CRESCENDO s4 s4 \times 2/3 { s4 \cr s8 \! }
++  \times 2/3 { s4 \decr s8 \! }  s4 s4 \cr \times 2/3 { s4 s8 \! }
++  \times 2/3 { \DYNEXO #'(0 . -3) s4 \ff \decr s8 \! } s4 \DYNEXO #'(0 . -3) s2 \fz
+   %28-32
+   s1*2
+   s4  \TSCRPAD #3.5 s4 -\DECRESCENDO s4 \times 2/3 { s4 \DYNEXO #'(0 . -5) s8 \pp }
+@@ -1746,42 +1734,42 @@ dynPartPianoH = {
+   \TSCRPAD #3.5 s1  -\DIMINUENDO
+   %33-36
+   s1
+-  s2 \PINEXO #'(0 . -4.5) s4 \cr  \times 2/3 { s4 s8 \! }
+-  \times 2/3 { \PINEXO #'(0 . -3) s4 \decr s8 \! } \times 2/3 { s4 \DYNEXO #'(0 . -3) s8 \mf } s4 \times 2/3 { \PINEXO #'(0 . -3) s4 \decr s8 \! }
+-  s2  \DYNEXO #'(0 . -3) s4 \p  \times 2/3 { \PINEXO #'(0 . -3) s4 \decr s8 \! }
++  s2 s4 \cr  \times 2/3 { s4 s8 \! }
++  \times 2/3 { s4 \decr s8 \! } \times 2/3 { s4 \DYNEXO #'(0 . -3) s8 \mf } s4 \times 2/3 { s4 \decr s8 \! }
++  s2  \DYNEXO #'(0 . -3) s4 \p  \times 2/3 { s4 \decr s8 \! }
+   %37-41
+   s1*2
+   s4 \TSCRPAD #2.5 s2. -\DIMINUENDO
+   s1
+ 
+-  s4 \PINEXO #'(0 . -3) s2 \cr  \times 2/3 { s4 s8 \! }
++  s4 s2 \cr  \times 2/3 { s4 s8 \! }
+   %42-46
+   s1*3
+-  s2 \PINEXO #'(0 . -3) s4 \cr  \times 2/3 { s4 s8 \! }
+-  \times 2/3 { \PINEXO #'(0 . -3) s4 \decr s8 \! }  s2.
++  s2 s4 \cr  \times 2/3 { s4 s8 \! }
++  \times 2/3 { s4 \decr s8 \! }  s2.
+   %47-51
+   s1
+-  s2 \PINEXO #'(0 . -3) s4 \cr  \times 2/3 { s4 s8 \! }
+-  \PINEXO #'(0 . -3) s4 \decr \times 2/3 { s4 s8 \! }  s2
+-  s2 \PINEXO #'(0 . -3)  s4 \cr  \times 2/3 { s4 s8 \! }
+-  \PINEXO #'(0 . -3) s4 \decr \times 2/3 { s4 s8 \! }  s2
++  s2 s4 \cr  \times 2/3 { s4 s8 \! }
++  s4 \decr \times 2/3 { s4 s8 \! }  s2
++  s2  s4 \cr  \times 2/3 { s4 s8 \! }
++  s4 \decr \times 2/3 { s4 s8 \! }  s2
+   %52-56
+   s1
+-  s2.  \times 2/3 { \PINEXO #'(0 . -3) s4 \cr s8 \! }
+-  \times 2/3 { \PINEXO #'(0 . -3) s4 \decr s8 \! } s2.
++  s2.  \times 2/3 { s4 \cr s8 \! }
++  \times 2/3 { s4 \decr s8 \! } s2.
+   \DYNEXO #'(0 . -3) s1 \pp
+-  \PINEXO #'(0 . -3) s4 \decr \times 2/3 { s4 s8 \! }  s2
++  s4 \decr \times 2/3 { s4 s8 \! }  s2
+   %57-60
+   s1*4
+   %61-65
+   s1*5
+   %66-70
+   s1*2
+-  s4 \PINEXO #'(0 . -3) s2 \cr \times 2/3 { s4 s8 \! }
++  s4 s2 \cr \times 2/3 { s4 s8 \! }
+   s1*2
+   %71-75
+   s1*4
+-  \PINEXO #'(0 . -3) s4 \cr \times 2/3 { s4 s8 \! } \PINEXO #'(0 . -3) s4 \decr \times 2/3 { s4 s8 \! }
++  s4 \cr \times 2/3 { s4 s8 \! } s4 \decr \times 2/3 { s4 s8 \! }
+   %76-80
+   s1*5
+   %81-86
+@@ -1799,11 +1787,11 @@ dynPartPianoB = {
+   s1*5
+   %10-14
+   s1*3
+-  \times 2/3 { \PINEXO #'(0 . 3) s8 \decr s8 s8 \! } s4 s2
+-  \times 2/3 { \PINEXO #'(0 . 3) s8 \decr s8 s8 \! } s4 s2
++  \times 2/3 { s8 \decr s8 s8 \! } s4 s2
++  \times 2/3 { s8 \decr s8 s8 \! } s4 s2
+   %15-18
+-  \times 2/3 { \PINEXO #'(0 . 3) s8 \decr s8 s8 \! } s4 s2
+-  \times 2/3 { \PINEXO #'(0 . 3) s8 \decr s8 s8 \! } s4 s2
++  \times 2/3 { s8 \decr s8 s8 \! } s4 s2
++  \times 2/3 { s8 \decr s8 s8 \! } s4 s2
+   s1*2
+   %19-23
+   s1*5
+@@ -1827,18 +1815,18 @@ dynPartPianoB = {
+   s1*4
+   %61-65
+   s1*2
+-  \PINEXO #'(0 . 2) s8 \decr s8 \! s4 \DYNEXO #'(0 . 2) s2 \p
++  s8 \decr s8 \! s4 \DYNEXO #'(0 . 2) s2 \p
+   s1
+-  \DYNEXO #'(0 . 2) s2 \pp \PINEXO #'(0 . 2) s4 \cr  \times 2/3 { s4 s8 \! }
++  \DYNEXO #'(0 . 2) s2 \pp s4 \cr  \times 2/3 { s4 s8 \! }
+   %66-70
+-  \times 2/3 { \PINEXO #'(0 . 2) s4 \decr s8 \! } s2.
++  \times 2/3 { s4 \decr s8 \! } s2.
+   s1
+   s1
+-  s2 \PINEXO #'(0 . 2) s4 \cr \times 2/3 { s4 s8 \! }
+-  \times 2/3 { \PINEXO #'(0 . 2) s4 \decr s8 \! } s2.
++  s2 s4 \cr \times 2/3 { s4 s8 \! }
++  \times 2/3 { s4 \decr s8 \! } s2.
+   %71-75
+   s1*4
+-  \PINEXO #'(0 . 2) s4 \cr \times 2/3 { s4 s8 \! } \PINEXO #'(0 . 2) s4 \decr \times 2/3 { s4 s8 \! }
++  s4 \cr \times 2/3 { s4 s8 \! } s4 \decr \times 2/3 { s4 s8 \! }
+   %76-80
+   s1*5
+   %81-86

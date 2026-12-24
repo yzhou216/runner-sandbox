@@ -1,0 +1,21 @@
+diff --git 1/ftp/RitterC/CRson/CRson.ly 2/ftp/RitterC/CRson/CRson.ly
+index f428782..2716944 100644
+--- 1/ftp/RitterC/CRson/CRson.ly
++++ 2/ftp/RitterC/CRson/CRson.ly
+@@ -223,14 +223,14 @@ downOne = \context Voice = "three"  \relative c {
+   bes2~  bes8[ bes a g] a1 |
+   a2~ a~ a g~ |
+   g a~ a g |
+-  f4 g \stemDown a b c d e  d8[\trill c] |
++  f4 g a b c d e  d8[\trill c] |
+   \clef treble b4 c d e f  g8[ f] e4 d |
+   e d c b a  bes8[ c] d2~ |
+   d4  e8[ d] cis4 b a2 a' |
+   g\trill f e f |
+   e\trill d cis d |
+   \clef bass a bes e, f4 g |
+-  a  g8[ f] e2 f1 \stemUp |
++  a  g8[ f] e2 f1 |
+   r\breve |
+   r |
+   r |

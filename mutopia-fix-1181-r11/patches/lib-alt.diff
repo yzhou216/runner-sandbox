@@ -1,0 +1,21 @@
+diff --git 1/ftp/SousaJP/TheLibertyBell/TheLibertyBell.ly 2/ftp/SousaJP/TheLibertyBell/TheLibertyBell.ly
+index ee3b731..98177d2 100644
+--- 1/ftp/SousaJP/TheLibertyBell/TheLibertyBell.ly
++++ 2/ftp/SousaJP/TheLibertyBell/TheLibertyBell.ly
+@@ -287,14 +287,14 @@ upper = \relative c' {
+   {
+     {
+       <<
+-        \stemUp {s64*1/2 \set fontSize=#-4 f'4*31/32\rest \set fontSize=#0 <f d>8 <f d>4 <f d>8 | s4} \\
++        \stemUp {r4 <f d>8 <f d>4 <f d>8 | s4} \\
+         \stemDown {\tieNeutral <bf bf,>2.~ | <bf f d bf>4}
+       >>
+       r8 r4 r8
+     }
+     {
+       <<
+-        \stemUp {s64*1/2 \set fontSize=#-4 f4*31/32\rest \set fontSize=#0 <f d>8 <f d>4 <f d>8 | s4} \\
++        \stemUp {r4 <f d>8 <f d>4 <f d>8 | s4} \\
+         \stemDown {\tieNeutral <bf bf,>2.~ | <bf f d bf>4}
+       >>
+       r8 <bf f d bf>4^^ r8

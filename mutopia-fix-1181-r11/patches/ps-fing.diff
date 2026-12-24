@@ -1,0 +1,24 @@
+diff --git 1/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-PS-chopin-25-02-i.ly 2/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-PS-chopin-25-02-i.ly
+index 1bf99bd..797e569 100644
+--- 1/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-PS-chopin-25-02-i.ly
++++ 2/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-PS-chopin-25-02-i.ly
+@@ -3016,7 +3016,6 @@ links = \relative c{
+     {
+       \tieNeutral
+       \set fingeringOrientations = #'(left)
+-      #(Finger -1 0 #t)
+       <f,%N
+       -5%F
+       c'%N
+diff --git 1/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-PS-chopin-25-02-i.ly 2/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-PS-chopin-25-02-i.ly
+index fe4483f..16e6b63 100644
+--- 1/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-PS-chopin-25-02-i.ly
++++ 2/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-PS-chopin-25-02-i.ly
+@@ -3007,7 +3007,6 @@ links = \relative c{
+     {
+       \tieNeutral
+       \set fingeringOrientations = #'(left)
+-      #(Finger -1 0 #t)
+       <f,%N
+       -5%F
+       c'%N

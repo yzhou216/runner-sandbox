@@ -1,0 +1,40 @@
+diff --git 1/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-chopin-25-02-wfp.ly 2/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-chopin-25-02-wfp.ly
+index f2f6519..c58c247 100644
+--- 1/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-chopin-25-02-wfp.ly
++++ 2/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-chopin-25-02-wfp.ly
+@@ -754,7 +754,6 @@ keile = \relative c'{
+     s^\> s s      s s s       s s s       s \! s s          % Takt 34
+     #(Dynamik .5 3.4 #t)
+     s^\p s s      s s s       s s s       s s s             % Takt 35
+-    \break
+     s2^\markup {
+       \italic {
+         poco \hspace #8 a
+@@ -783,7 +782,6 @@ keile = \relative c'{
+     s^\f s s      s^\< s s    s \! s s    s s s             % Takt 43
+     #(Keil 2 4.3 #f)
+     s^\> s s      s s s       s s s       s s \! s          % Takt 44
+-    #(Dynamik 0 4 #t)
+     #(Keil 2 4.5 #f)
+     s^\p s s      s^\< s s    s s \! s    s s s             % Takt 45
+     s^\> s s      s s \! s    s s s       s s s             % Takt 46
+diff --git 1/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-chopin-25-02-wfp.ly 2/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-chopin-25-02-wfp.ly
+index 0665bdf..03141d3 100644
+--- 1/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-chopin-25-02-wfp.ly
++++ 2/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-chopin-25-02-wfp.ly
+@@ -710,7 +710,6 @@ keile = \relative c'{
+     s^\> s s      s s s       s s s       s \! s s          % Takt 34
+     #(Dynamik .5 3.4 #t)
+     s^\p s s      s s s       s s s       s s s             % Takt 35
+-    \break
+     %\overrideProperty #"Score.NonMusicalPaperColumn" #'line-break-system-details
+     %#'(Y-offset . 60)
+     #(Text 0 2.6 #t)
+@@ -744,7 +743,6 @@ keile = \relative c'{
+     s^\f s s      s^\< s s    s \! s s    s s s             % Takt 43
+     #(Keil 2 3.9 #f)
+     s^\> s s      s s s       s s s       s s \! s          % Takt 44
+-    #(Dynamik 0 3 #t)
+     #(Keil 2 4.3 #f)
+     s^\p s s      s^\< s s    s s \! s    s s s             % Takt 45
+     #(Keil 2 4.3 #f)

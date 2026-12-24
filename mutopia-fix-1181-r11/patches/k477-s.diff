@@ -1,0 +1,13 @@
+diff --git 1/ftp/MozartWA/KV477/k477/k477-lys/k477-basset-horn-part.ly 2/ftp/MozartWA/KV477/k477/k477-lys/k477-basset-horn-part.ly
+index 0f47a3f..2b4985e 100644
+--- 1/ftp/MozartWA/KV477/k477/k477-lys/k477-basset-horn-part.ly
++++ 2/ftp/MozartWA/KV477/k477/k477-lys/k477-basset-horn-part.ly
+@@ -50,7 +50,7 @@ bassetHorn = \relative g
+   | d'8. d,16 fis8. d16 g8. g16 bes8. g16
+ 
+   % 50
+-  | \stemUp d'8 es( d cis d a bes fis) \stemNeutral
++  | d'8 es( d cis d a bes fis)
+   | g1
+   | d4 r r2
+   | d1

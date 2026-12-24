@@ -1,0 +1,45 @@
+diff --git 1/ftp/SorF/O2/sor_op2_1/sor_op2_1.ly 2/ftp/SorF/O2/sor_op2_1/sor_op2_1.ly
+index f7070ca..c3030fb 100644
+--- 1/ftp/SorF/O2/sor_op2_1/sor_op2_1.ly
++++ 2/ftp/SorF/O2/sor_op2_1/sor_op2_1.ly
+@@ -68,7 +68,7 @@ upperVoice = \relative c'''{
+ 
+ middleVoice = \relative c''{
+   \repeat volta 2 {
+-    \stemUp b4 b b|								%1
++    b4 b b|								%1
+     c2.|										%2
+     c4 c c|									%3
+     c2 b4| 									%4
+@@ -79,7 +79,7 @@ middleVoice = \relative c''{
+   }										%end 1st repeat
+ 
+   \repeat volta 2 {
+-    \stemDown d4 cis c|								%9
++    \voiceFour d4 cis c|								%9
+     b cis d|									%10
+     d cis c|									%11
+     b <cis bes> <d a>|								%12
+@@ -92,7 +92,7 @@ middleVoice = \relative c''{
+ 
+ lowerVoice = \relative c''{
+   \repeat volta 2 {
+-    \stemDown g4 d g|								%1
++    g4 d g|								%1
+     a d,2|									%2
+     d4 e fis|									%3
+     g d g,| 									%4
+@@ -126,11 +126,11 @@ lowerVoice = \relative c''{
+       \upperVoice
+     }
+     \context Voice = two {
+-      \voiceTwo
++      \voiceThree
+       \middleVoice
+     }
+     \context Voice = three {
+-      \voiceThree
++      \voiceTwo
+       \lowerVoice
+     }
+   >>
