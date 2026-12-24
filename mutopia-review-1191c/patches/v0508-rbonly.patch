@@ -1,0 +1,24 @@
+diff --git i/ftp/LullyJB/LWV05/lwv05/lwv05-lys/common/common.ily w/ftp/LullyJB/LWV05/lwv05/lwv05-lys/common/common.ily
+index 3341afb17..84a30b97d 100644
+--- i/ftp/LullyJB/LWV05/lwv05/lwv05-lys/common/common.ily
++++ w/ftp/LullyJB/LWV05/lwv05/lwv05-lys/common/common.ily
+@@ -68,7 +68,6 @@
+ 
+   obsolete-between-system-space = 12 \mm  system-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space)  score-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space)
+ 
+-  ragged-bottom = ##t
+   ragged-last-bottom = ##t
+   \include "common/titling.ily"
+ 
+diff --git i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/common/common.ily w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/common/common.ily
+index 3341afb17..84a30b97d 100644
+--- i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/common/common.ily
++++ w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/common/common.ily
+@@ -68,7 +68,6 @@
+ 
+   obsolete-between-system-space = 12 \mm  system-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space)  score-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space)
+ 
+-  ragged-bottom = ##t
+   ragged-last-bottom = ##t
+   \include "common/titling.ily"
+ 
