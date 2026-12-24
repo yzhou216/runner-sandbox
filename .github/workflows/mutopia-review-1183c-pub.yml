@@ -1,0 +1,70 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Pages of the published PDFs of the pieces of MutopiaProject#1183 and of
+# the PDFs engraved at its head in run 51639010610, and the sizes of the
+# engraved previews (pubpages.py).
+name: mutopia review 1183c pub
+on:
+  push:
+    paths:
+      - mutopia-review-1183c/run-pub.txt
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf])
+  SESSION: mutopia-review-1183c
+defaults:
+  run:
+    shell: bash
+jobs:
+  pub:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: pdfs-@(k-7|h-2|n1-3|n2-1|n3-1|n4-1|n5-2|n6-1|v-3)
+          path: dlp
+          run-id: 51639010610
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Fetch the published PDFs
+        run: |
+          mkdir -p pub out
+          for piece in MozartWA/KV130/k130 HandelGF/hallelujah HaydnFJ/O76/op76-n1 HaydnFJ/O76/op76-n2 HaydnFJ/O76/op76-n3 HaydnFJ/O76/op76-n4 HaydnFJ/O76/op76-n5 HaydnFJ/O76/op76-n6 VivaldiA/O3/vivaldi-o3; do
+            name=${piece##*/}
+            mkdir -p "pub/$name"
+            for s in a4 let; do
+              curl --fail --silent --show-error --location --output "pub/$name/$name-$s-pdfs.zip" "https://www.mutopiaproject.org/ftp/$piece/$name-$s-pdfs.zip" ||
+                curl --fail --silent --show-error --location --output "pub/$name/$name-$s.pdf" "https://www.mutopiaproject.org/ftp/$piece/$name-$s.pdf" || echo "missing $name $s"
+            done
+          done
+          find pub -type f -exec ls -l {} + | tee out/pubfiles.txt
+      - name: Unpack the engraved PDFs
+        run: |
+          mkdir -p eng
+          for d in dlp/pdfs-*; do
+            s=${d#dlp/pdfs-}
+            mkdir -p "eng/$s"
+            tar --extract --file="$d/pdfs.tar" --directory="eng/$s" dist
+          done
+      - name: Count
+        run: |
+          nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/pubpages.py" pub >out/pub.tsv
+          nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/pubpages.py" eng >out/eng.tsv
+          cat out/pub.tsv out/eng.tsv
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pubpages
+          path: out
+          retention-days: 30
