@@ -1,0 +1,200 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Review of MutopiaProject/MutopiaProject#1218 (catalog-keys) at 5fa3f06f7
+# on master d3de81b29.  engrave: the four pieces at the base and at each
+# commit, with LilyPond 2.26.0 of the flake, A4 and letter, with a
+# manifest of every published file and zip member.  edge: scratch pieces
+# through build-aux/engrave-piece.sh at the head, and some at the parent.
+# macos: the awk program of the check with the awk of macOS, on test files
+# and on every file under ftp/ at master and at the head.  doc: make
+# --directory=doc update-po, then all check, at the head.
+name: mutopia review 1218d
+on:
+  push:
+    paths:
+      - mutopia-review-1218d/run.txt
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  HEAD_SHA: 5fa3f06f7b7c392a904b76f57d8ed23f39b15d48
+  PARENT_SHA: b8cb8e8c608679d80740337d85729ce1fd6e9092
+  BASE_SHA: d3de81b29086be3399c10c38981746f092b582c2
+  PIECES: MozartWA/KV299/Mozart-Concerto ElgarE/there-is-sweet-music WadeJF/adeste BachJS/BWV776/bach-invention-05
+  SESSION: sandbox/mutopia-review-1218d
+defaults:
+  run:
+    shell: bash
+jobs:
+  engrave:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        sha:
+          - d3de81b29086be3399c10c38981746f092b582c2
+          - 81ae0a181bca4c086cbe47ef6dd8103c6894a05d
+          - 41ae3c15d7587a131b7b1f5869a6ad627c8daca5
+          - b8cb8e8c608679d80740337d85729ce1fd6e9092
+          - 5fa3f06f7b7c392a904b76f57d8ed23f39b15d48
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ matrix.sha }}
+          fetch-depth: 1
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Engrave
+        working-directory: mutopia
+        run: |
+          git log -1 --format='%H %s'
+          nix develop --command lilypond --version | head -n 1
+          nix develop --command make --jobs="$(nproc)" pieces PIECES_UNDER="$PIECES"
+          set +e
+          nix develop --command make --keep-going check-pieces check-glyphs PIECES_UNDER="$PIECES" >../check.txt 2>&1
+          echo "check exit $?" >>../check.txt
+          cat ../check.txt
+      - name: Manifest
+        if: always()
+        run: |
+          python3 -I "$SESSION/manifest.py" mutopia/dist mutopia/build "out/${{ matrix.sha }}" $PIECES
+          cp check.txt "out/${{ matrix.sha }}/" || true
+          cat "out/${{ matrix.sha }}/manifest.txt"
+          grep --with-filename -c 'warning:' out/*/*.log || true
+          tar --create --file=manifest.tar out
+          tar --create --file=dist.tar mutopia/dist/ftp
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: manifest-${{ matrix.sha }}
+          path: manifest.tar
+          retention-days: 14
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: dist-${{ matrix.sha }}
+          path: dist.tar
+          retention-days: 7
+  edge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.HEAD_SHA }}
+          fetch-depth: 5
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Scratch pieces at the head
+        working-directory: mutopia
+        run: |
+          nix develop --command bash -x "../$SESSION/edge.sh" ../edge/head 2>../edge-head.trace
+          cat ../edge/head/summary.txt
+      - name: Some scratch pieces with the script of the parent
+        working-directory: mutopia
+        run: |
+          git checkout "$PARENT_SHA" -- build-aux
+          git diff --cached --stat
+          nix develop --command bash "../$SESSION/edge.sh" ../edge/parent \
+            e01-composer-unknown e02-catalog-unknown e04-hash e11-empty p02-known-hash r01-hash-no-composer
+          cat ../edge/parent/summary.txt
+      - if: always()
+        run: tar --create --file=edge.tar edge edge-head.trace
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: edge
+          path: edge.tar
+          retention-days: 14
+  macos:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.HEAD_SHA }}
+          fetch-depth: 5
+          path: mutopia
+      - name: awk of macOS
+        run: |
+          mkdir -p mac
+          {
+            sw_vers
+            command -v awk
+            awk --version
+            /usr/bin/awk --version
+          } 2>&1 | tee mac/version.txt
+          (cd "$SESSION/awkcases" && KEYS=$(cat ../awkcases-keys.txt) /usr/bin/awk -f ../check.awk t*.ly) >mac/awkcases.txt
+          diff "$SESSION/expected-awkcases.txt" mac/awkcases.txt && echo "awkcases: same as gawk" | tee -a mac/result.txt
+          for state in head base; do
+            sha=$HEAD_SHA
+            [[ $state == base ]] && sha=$BASE_SHA
+            git -C mutopia checkout --quiet "$sha"
+            (cd mutopia && find -L ftp -type f \( -name '*.ly' -o -name '*.ily' -o -name '*.lyi' \) ! -name '.*' -print0 |
+              LC_ALL=C sort -z | KEYS=$(cat "../$SESSION/keys-head.txt") xargs -0 /usr/bin/awk -f "../$SESSION/check.awk") >"mac/$state.txt"
+            expected=$SESSION/expected-head.txt
+            [[ $state == base ]] && expected=$SESSION/expected-master.txt
+            diff "$expected" "mac/$state.txt" && echo "$state: same as gawk ($(wc -l <"mac/$state.txt") lines)" | tee -a mac/result.txt
+          done
+          cat mac/result.txt
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: macos
+          path: mac
+          retention-days: 14
+  doc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.HEAD_SHA }}
+          fetch-depth: 1
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: update-po, then build the manual
+        working-directory: mutopia
+        run: |
+          set +e
+          mkdir -p ../doc
+          nix develop --command make --directory=doc update-po >../doc/update-po.log 2>&1
+          echo "update-po exit $?" | tee -a ../doc/update-po.log
+          git status --porcelain | tee ../doc/status.txt
+          git diff >../doc/update-po.diff
+          set +e
+          nix develop --command make --directory=doc all check >../doc/build.log 2>&1
+          echo "build exit $?" | tee -a ../doc/build.log
+          grep -n -i -E 'warning|error' ../doc/build.log | tee ../doc/warnings.txt
+          tail -n 30 ../doc/build.log
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: doc
+          path: doc
+          retention-days: 14

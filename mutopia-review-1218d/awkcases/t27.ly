@@ -1,0 +1,1 @@
+mutopiacomposer = "A%B"
