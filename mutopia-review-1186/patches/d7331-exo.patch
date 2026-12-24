@@ -1,0 +1,47 @@
+--- a/ftp/SchubertF/D733/SchubertF-D733-1-TroisMarches/SchubertF-D733-1-TroisMarches.ly
++++ b/ftp/SchubertF/D733/SchubertF-D733-1-TroisMarches/SchubertF-D733-1-TroisMarches.ly
+@@ -581,7 +581,7 @@
+   s2
+   \DYNEXO #'(1.5 . 0) s2\fp
+   s2*2
+-  \DYNEXO #'(1 . -1) s2\f
++  s2\f
+   %--- 16
+   s2*5
+   %--- 21
+@@ -630,7 +630,7 @@
+   s2
+   %--- 51
+   s2
+-  \DYNEXO #'(0 . -1) s2\f
++  s2\f
+   s2*3
+   %--- 56
+   s2*3
+@@ -1114,7 +1114,7 @@
+   s2
+   %--- 11
+   s2-\SFORZATO
+-  \TSCREXO #'(0.5 . 0) s2\fp-\SFORZATO
++  s2\fp-\SFORZATO
+   s2
+   s4 \CRESC s8.\cr s16\!
+   \DYNEXO #'(1 . -1) s2\f
+@@ -1169,7 +1169,7 @@
+   s2-\SFORZATO
+   s2
+   s2-\SFORZATO
+-  \TSCREXO #'(0.5 . 0) s2\fp-\SFORZATO
++  s2\fp-\SFORZATO
+   s2
+   %--- 51
+   s2
+@@ -1246,7 +1246,7 @@
+   \CRESC s2\cr
+   %--- 106
+   s2\!
+-  \DYNEXO #'(1 . 0) s8\p \CRESC s4\cr s8\!
++  s8\p \CRESC s4\cr s8\!
+   s4.\cr s8\!
+   s4\decr s8 s8\!
+   s2

@@ -1,0 +1,60 @@
+--- a/ftp/SchubertF/D733/SchubertF-D733-3-TroisMarches/SchubertF-D733-3-TroisMarches.ly
++++ b/ftp/SchubertF/D733/SchubertF-D733-3-TroisMarches/SchubertF-D733-3-TroisMarches.ly
+@@ -610,8 +610,8 @@
+ %%%%%%%%%%%%%%%%%%%% PARTIE A
+ dynPartSecA = {
+   %--- 1
+-  \DYNEXO #'(0 . -1.5) s1\f
+-  \DYNEXO #'(1 . -1.5) s1\sf
++  s1\f
++  s1\sf
+   s2...
+ }
+ 
+@@ -646,7 +646,7 @@
+   %--- 16 suite
+   \DYNEXO #'(0 . -1.5) s8\f
+   \DYNEXO #'(0 . -1.5) s1\sf
+-  \DYNEXO #'(0 . -1.5) s1\sf
++  s1\sf
+   s1\fp
+   s1
+   %--- 21
+@@ -660,7 +660,7 @@
+   \DYNEXO #'(1 . 0) s1\p
+   s1*3
+   %--- 31
+-  \DYNEXO #'(1 . -0.5) s1\f
++  s1\f
+   s2 s2\sf
+   s2 s8 s4.\p
+   s1*2
+@@ -683,8 +683,8 @@
+   %--- 41
+   s1
+   s2 s8 s4\cr s8\!
+-  \DYNEXO #'(0 . -1.5) s2\sf \DYNEXO #'(0 . -1.5) s2\sf
+-  \DYNEXO #'(0.5 . -1.5) s2\sf \DYNEXO #'(0 . -1.5) s2\sf
++  s2\sf s2\sf
++  s2\sf s2\sf
+   s1
+   %--- 46
+   s4. s8\sf s4.s8\sf
+@@ -1356,7 +1356,7 @@
+   %--- 41
+   s1
+   s2 s8 s4\cr s8\!
+-  \DYNEXO #'(0 . -1.5) s2\sf \DYNEXO #'(0 . -1.5) s2\sf
++  s2\sf s2\sf
+   s2\sf s2\sf
+   s1
+   %--- 46
+@@ -1425,7 +1425,7 @@
+ %%%%%%%%%%%%%%%%%%%% 2 DE LA REPRISE DE F
+ dynPartPriFC = {
+   %--- 74
+-  \DYNEXO #'(1 . 0) s1\p
++  s1\p
+ }
+ 
+ %%%%%%%%%%%%%%%%%%%% SYNTHESE PARTITION PRIMO HAUT

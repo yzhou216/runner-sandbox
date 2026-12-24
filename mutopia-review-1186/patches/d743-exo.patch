@@ -1,0 +1,20 @@
+--- a/ftp/SchubertF/D743/SchubertF-D743-SeligeWelt/SchubertF-D743-SeligeWelt.ly
++++ b/ftp/SchubertF/D743/SchubertF-D743-SeligeWelt/SchubertF-D743-SeligeWelt.ly
+@@ -381,7 +381,7 @@
+   s1*2
+   %--- 13
+   s1
+-  s2 \DYNEXO #'(0 . -0.5) s2\fp
++  s2 s2\fp
+   \DYNEXO #'(0 . -0.5) s2\fp s2\fp
+   %--- 16
+   \DYNEXO #'(0 . -0.5) s16\fz \TSCREXO #'(0 . 1) s16-\CRESCM s4. s2\fz
+@@ -389,7 +389,7 @@
+   \DYNEXO #'(1 . 0) s1\mf
+   %--- 19
+   s4 \TSCREXO #'(1 . 0) s4-\SFORZATO s2
+-  \DYNEXO #'(1 . -0.5) s2\f s2\ff
++  s2\f s2\ff
+   s1
+ }
+ 

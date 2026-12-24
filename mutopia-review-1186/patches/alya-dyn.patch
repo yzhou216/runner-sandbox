@@ -1,0 +1,28 @@
+--- a/ftp/AlyabyevA/alyabyev-cherubic/alyabyev-cherubic.ly
++++ b/ftp/AlyabyevA/alyabyev-cherubic/alyabyev-cherubic.ly
+@@ -33,7 +33,7 @@
+ }
+ 
+ sopNotes = {
+-  \global \clef treble \override Voice.DynamicText #'extra-offset = #'(0 . -1.5)
++  \global \clef treble
+   s1*0^\markup{\hspace #-6 \large\bold "Медленно."} \set Score.tempoWholesPerMinute = #(ly:make-moment 64 4)
+   %1
+   a'2\p a' | a'2. a'4 | a'2( g') | fis'2. r4 |
+@@ -55,7 +55,7 @@
+   a'1 | a'2. r4 \bar "||" \break
+ 
+   %34
+-  \set Score.tempoWholesPerMinute = #(ly:make-moment 110 4) \override Voice.DynamicText #'extra-offset = #'(0 . -0.5)
++  \set Score.tempoWholesPerMinute = #(ly:make-moment 110 4)
+   d''4.\f^\markup{ \hspace #-3 \large\bold "Скоро." } d''8 d''4 d'' | d''2 dis''4. dis''8 | e''4( g'') fis'' e'' | d''2( cis'') | d''2. r4 |
+   %39
+   a'2( b'4) a'8 a' | a'2. a'4 | a'2( b'4) a' | a'2( ais') |
+@@ -244,7 +244,6 @@
+     \context {
+       \Voice
+       \override DynamicText #'X-offset = #-2
+-      \override DynamicText #'extra-offset = #'(0 . -0.5)
+     }
+     \context {
+       \Staff

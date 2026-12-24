@@ -1,0 +1,39 @@
+--- a/ftp/SchubertF/D899/SchubertF-D899-2-Impromptu/SchubertF-D899-2-Impromptu.ly
++++ b/ftp/SchubertF/D899/SchubertF-D899-2-Impromptu/SchubertF-D899-2-Impromptu.ly
+@@ -1178,7 +1178,7 @@
+   %--- 248-250
+   s2.
+   \DYNEXO #'(1 . 0) s2.\ff
+-  \DYNEXO #'(0 . -1) s2.\ff
++  s2.\ff
+ }
+ 
+ dynPartB    = { \dynPartBA \dynPartBC \dynPartBD \dynPartBF \dynPartBG }
+@@ -1242,12 +1242,12 @@
+   \tuplet 9/6 { s4.\cr s8\! s8 s4.\decr s8\! }
+   s2.*5
+   %--- 147
+-  \DYNEXO #'(2.5 . 0) s2.-\FFZ
++  s2.-\FFZ
+   \DYNEXO #'(1 . 0) s2.\p
+   \tuplet 9/6 { s4.\cr s8\! s8 s4.\decr s8\! }
+   s2.
+   %--- 151
+-  \DYNEXO #'(2 . 0) s2.-\FFZ
++  s2.-\FFZ
+   \DYNEXO #'(1 . 0) s2.\p
+   \tuplet 9/6 { s4.\cr s8\! s8 s4.\decr s8\! }
+   s2.
+@@ -1342,9 +1342,9 @@
+   %--- 83-102
+   s2.*20
+   %--- 103-107
+-  s4 \DYNEXO #'(2 . 0) s2_\FFZ
+-  s2.*3
+-  s4 \DYNEXO #'(2 . 0) s2_\FFZ
++  s4 s2_\FFZ
++  s2.*3
++  s4 s2_\FFZ
+   %--- 108-146
+   s2.*39
+   %--- 147-151

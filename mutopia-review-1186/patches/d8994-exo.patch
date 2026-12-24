@@ -1,0 +1,88 @@
+--- a/ftp/SchubertF/D899/SchubertF-D899-4-Impromptu/SchubertF-D899-4-Impromptu.ly
++++ b/ftp/SchubertF/D899/SchubertF-D899-4-Impromptu/SchubertF-D899-4-Impromptu.ly
+@@ -1380,7 +1380,7 @@
+   s2.*2
+   s2 s4\!
+   %--- 47-50
+-  \DYNEXO #'(1.5 . 0) s2.\pp
++  s2.\pp
+   s2.*3
+   %--- 51-56
+   \CRESC s2.\cr
+@@ -1411,7 +1411,7 @@
+   s2.
+   s4.. s16\! \DTSDASHNO \crescenDO s8\cr s8\!
+   %--- 88-91
+-  \DYNEXO #'(1.5 . 0) s2.\p
++  s2.\p
+   s2.*3
+   %--- 92-95
+   \DYNEXO #'(1.5 . 0) s2.\f
+@@ -1419,7 +1419,7 @@
+   %--- 96-98
+   \CRESC s2.\cr
+   s2.
+-  \DYNEXO #'(1.5 . 0) s2.\!\ff
++  s2.\!\ff
+   %--- 99-102
+   s2.*4
+   %--- 103-106
+@@ -1436,8 +1436,8 @@
+   \CRESC s2.\cr
+   s2.*2
+   s2.\!
+-  \DYNEXO #'(2 . -1) s2.-\FFZ
+-  \DYNEXO #'(2 . -1) s2.-\FFZ
++  s2.-\FFZ
++  s2.-\FFZ
+ }
+ 
+ %%%%%%%%%%%%%%%%%%%% 1 DE LA REPRISE DE B
+@@ -1461,14 +1461,14 @@
+   %--- 127
+   s2.\cr
+   s2 s8 s8\!
+-  \DYNEXO #'(1.5 . 0) s8\f s8\decr s2
++  s8\f s8\decr s2
+   s2 s8\! s8
+   s4 s2\p
+   s2.*3
+   %--- 135
+   s2.\cr
+   s2 s8 s8\!
+-  \DYNEXO #'(1 . 0) s4\f s2\decr
++  s4\f s2\decr
+   s2 s8 s8\!
+   %--- 139
+   \DECRESC s2.\decr
+@@ -1485,7 +1485,7 @@
+   s2.
+   s2.\!
+   \DYNEXO #'(2 . 0) s2.-\FFZ
+-  \DYNEXO #'(2 . 0) s2.-\FFZ
++  s2.-\FFZ
+   s2.*2            % DECRESC sur la portée du haut
+ }
+ 
+@@ -1493,9 +1493,9 @@
+ %%%%%%%%%%%%%%%%%%%% PARTIE D
+ dynPartD = {
+   %--- 161
+-  \DYNEXO #'(1.5 . 0) s2.\p
+-  s2.
+-  \DYNEXO #'(1.5 . 0) s2.\pp
++  s2.\p
++  s2.
++  s2.\pp
+   s2.*3
+   %--- 167
+   s2.\p
+@@ -1578,7 +1578,7 @@
+   s2.*2
+   s2 s8 s8\!
+   %--- 260
+-  \DYNEXO #'(1.5 . 0) s2.\p
++  s2.\p
+   s2.*3
+   %--- 264
+   \DYNEXO #'(1.5 . 0) s2.\f
