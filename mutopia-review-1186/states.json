@@ -1845,5 +1845,25 @@
   "patch": "patches/alya-dyn.patch",
   "head": false,
   "fresh": true
+ },
+ {
+  "state": "fs3-rb",
+  "sha": "66c1a16d1e5cc37102fc0a22309d6f35fa33ec46",
+  "piece": "BachJS/BWV814/french-suite-3",
+  "kind": "variant",
+  "parent": "french-suite-3-2-66c1a16",
+  "patch": "patches/fs3-rb.patch",
+  "head": false,
+  "fresh": true
+ },
+ {
+  "state": "beet-rb",
+  "sha": "410f8f1cdb365b7f983bcb5175b77ffc7a8da275",
+  "piece": "BeethovenLv/O81b/beethoven_sextet",
+  "kind": "variant",
+  "parent": "beethoven_sextet-1-410f8f1",
+  "patch": "patches/beet-rb.patch",
+  "head": false,
+  "fresh": true
  }
 ]
