@@ -46,4 +46,8 @@ locale.
 - Round 3, <https://github.com/yzhou216/runner-sandbox/actions/runs/51684542787>:
   the chain chp1-u9 to chp1-u10 of the commit of chp-10-01 that removes
   the Text calls of bars 48 and 66.
-- Round 4: the strict check of the rebuilt branch, with no piece states.
+- Round 4, <https://github.com/yzhou216/runner-sandbox/actions/runs/51685416973>:
+  the strict check of the rebuilt branch, with no piece states.  The
+  first attempt, <https://github.com/yzhou216/runner-sandbox/actions/runs/51685111166>,
+  stopped at a log line of the strict job that named the branch of the
+  bundle instead of its fetched name.
