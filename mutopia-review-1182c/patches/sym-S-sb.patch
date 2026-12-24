@@ -1,0 +1,40 @@
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesS.ily w/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesS.ily
+index 16025415e..7db31aa34 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesS.ily
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesS.ily
+@@ -14,7 +14,7 @@ conductormS = \relative c {
+     \mark \default
+     \barNumberCheck#OnemS
+     s2.*11
+-  }\scoreBreak
++  }{}
+   s2.*8
+   \bar "||"
+   \tag#'score \tempo "Poco Sostenuto"
+@@ -22,7 +22,7 @@ conductormS = \relative c {
+   \once\override Staff.MultiMeasureRest.minimum-length = #14
+   \set Score.tempoWholesPerMinute = #200/4
+   s2.*31
+-  \scoreBreak
++  {}
+   \mark \default \tempo "a tempo"
+   %\once\override Staff.MultiMeasureRest.minimum-length = #12
+   \set Score.tempoWholesPerMinute = #240/4
+@@ -38,7 +38,7 @@ conductormS = \relative c {
+   \mark \default
+   \barNumberCheck#FourmS
+   s2.*22
+-  \scoreBreak
++  {}
+   % Some instruments have alternate endings.
+   % Include an alternate ending in every music stream,
+   %  so that cue notes appear at consistent times,
+@@ -89,7 +89,7 @@ conductormS = \relative c {
+   \mark \markup{"D.C. al " \raise #1.0 \musicglyph "scripts.coda"}
+   % break before coda
+   \decrementBarNumber \thinSkip \bar""
+-  \break
++  {}
+   \once\override Score.RehearsalMark.break-align-symbols = #'(left-edge clef)
+   \mark \markup{\musicglyph "scripts.coda" "Coda"}
+   s2.*22
