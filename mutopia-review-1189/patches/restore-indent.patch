@@ -1,0 +1,286 @@
+diff --git a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-02-prelims.ily b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-02-prelims.ily
+index be181de40..fc1f2b8fd 100644
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-02-prelims.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-02-prelims.ily
+@@ -41,7 +41,7 @@ inlineScoreLedgerLines = \markup {
+ 
+ #(define-markup-list-command (paragraph layout props args) (markup-list?)
+    (interpret-markup-list layout props
+-                          (make-justified-lines-markup-list args)))
++                          (make-justified-lines-markup-list (cons (make-hspace-markup 2) args))))
+ 
+ partOnePreliminaries = \markuplist {
+   \override-lines #'(baseline-skip . 2.5) {
+diff --git a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-03-clefs.ily b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-03-clefs.ily
+index 63e3aa90d..becb70293 100644
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-03-clefs.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-03-clefs.ily
+@@ -78,7 +78,7 @@ inlineScoreTrebleClef = \markup {
+ 
+ #(define-markup-list-command (paragraph layout props args) (markup-list?)
+    (interpret-markup-list layout props
+-                          (make-justified-lines-markup-list args)))
++                          (make-justified-lines-markup-list (cons (make-hspace-markup 2) args))))
+ 
+ partOneClefs = \markuplist {
+   \override-lines #'(baseline-skip . 2.5) {
+diff --git a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-04-scale.ily b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-04-scale.ily
+index 7ae980196..cabd0d715 100644
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-04-scale.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-04-scale.ily
+@@ -173,7 +173,7 @@ inlineScoreExerciseBass = \markup {
+ 
+ #(define-markup-list-command (paragraph layout props args) (markup-list?)
+    (interpret-markup-list layout props
+-                          (make-justified-lines-markup-list args)))
++                          (make-justified-lines-markup-list (cons (make-hspace-markup 2) args))))
+ 
+ partOneScale = \markuplist {
+   \override-lines #'(baseline-skip . 2.5) {
+diff --git a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-05-intervals.ily b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-05-intervals.ily
+index 0464fb079..bb06e2b36 100644
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-05-intervals.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-05-intervals.ily
+@@ -115,7 +115,7 @@ inlineScoreHarmonyExample = \markup {
+ 
+ #(define-markup-list-command (paragraph layout props args) (markup-list?)
+    (interpret-markup-list layout props
+-                          (make-justified-lines-markup-list args)))
++                          (make-justified-lines-markup-list (cons (make-hspace-markup 2) args))))
+ 
+ partOneIntervals = \markuplist {
+   \override-lines #'(baseline-skip . 2.5) {
+diff --git a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-06-clefs-expl.ily b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-06-clefs-expl.ily
+index f13d12711..3a85bcb03 100644
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-06-clefs-expl.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-06-clefs-expl.ily
+@@ -252,7 +252,7 @@ inlineScoreTrebleClefSnip = \markup {
+ 
+ #(define-markup-list-command (paragraph layout props args) (markup-list?)
+    (interpret-markup-list layout props
+-                          (make-justified-lines-markup-list args)))
++                          (make-justified-lines-markup-list (cons (make-hspace-markup 2) args))))
+ 
+ partOneClefsExplained = \markuplist {
+   \override-lines #'(baseline-skip . 2.5) {
+diff --git a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-07-notes.ily b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-07-notes.ily
+index a65d0eef7..27c4cf1a6 100644
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-07-notes.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-07-notes.ily
+@@ -453,7 +453,7 @@ inlineScoreTiedMinimCrotchetQuaver = \markup {
+ 
+ #(define-markup-list-command (paragraph layout props args) (markup-list?)
+    (interpret-markup-list layout props
+-                          (make-justified-lines-markup-list args)))
++                          (make-justified-lines-markup-list (cons (make-hspace-markup 2) args))))
+ 
+ partOneValueOfNotes = \markuplist {
+   \override-lines #'(baseline-skip . 2.5) {
+diff --git a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-08-time.ily b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-08-time.ily
+index 91951c30d..d193c593f 100644
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-08-time.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-08-time.ily
+@@ -425,7 +425,7 @@ inlineScoreTripletsExample = \markup {
+ 
+ #(define-markup-list-command (paragraph layout props args) (markup-list?)
+    (interpret-markup-list layout props
+-                          (make-justified-lines-markup-list args)))
++                          (make-justified-lines-markup-list (cons (make-hspace-markup 2) args))))
+ 
+ partOneTimeAndItsDivisionsOne = \markuplist {
+   \override-lines #'(baseline-skip . 2.5) {
+diff --git a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-09-sharps-flats.ily b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-09-sharps-flats.ily
+index 0717f304a..080cb1384 100644
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-09-sharps-flats.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-09-sharps-flats.ily
+@@ -286,7 +286,7 @@ inlineScoreOrderOfFlats = \markup {
+ 
+ #(define-markup-list-command (paragraph layout props args) (markup-list?)
+    (interpret-markup-list layout props
+-                          (make-justified-lines-markup-list args)))
++                          (make-justified-lines-markup-list (cons (make-hspace-markup 2) args))))
+ 
+ partOneSharpsFlatsOne = \markuplist {
+   \override-lines #'(baseline-skip . 2.5) {
+diff --git a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-10-marks.ily b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-10-marks.ily
+index 3ba952f0f..acf2f69e3 100644
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-10-marks.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-10-marks.ily
+@@ -155,7 +155,7 @@ inlineScoreVoltaBarStartExample =\markup {
+ 
+ #(define-markup-list-command (paragraph layout props args) (markup-list?)
+    (interpret-markup-list layout props
+-                          (make-justified-lines-markup-list args)))
++                          (make-justified-lines-markup-list (cons (make-hspace-markup 2) args))))
+ 
+ partOneOtherMarks = \markuplist {
+   \override-lines #'(baseline-skip . 2.5) {
+diff --git a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-11-abbrevs.ily b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-11-abbrevs.ily
+index 74e553dd8..9ac540528 100644
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-11-abbrevs.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-11-abbrevs.ily
+@@ -287,7 +287,7 @@ inlineScoreAbbreviationsExTen = \markup {
+ 
+ #(define-markup-list-command (paragraph layout props args) (markup-list?)
+    (interpret-markup-list layout props
+-                          (make-justified-lines-markup-list args)))
++                          (make-justified-lines-markup-list (cons (make-hspace-markup 2) args))))
+ 
+ partOneAbbreviations = \markuplist {
+   \override-lines #'(baseline-skip . 2.5) {
+diff --git a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-12-style.ily b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-12-style.ily
+index 63103c2bc..35b52556d 100644
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-12-style.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-12-style.ily
+@@ -661,7 +661,7 @@ inlineScoreAppoggiaturaFive = \markup {
+ 
+ #(define-markup-list-command (paragraph layout props args) (markup-list?)
+    (interpret-markup-list layout props
+-                          (make-justified-lines-markup-list args)))
++                          (make-justified-lines-markup-list (cons (make-hspace-markup 2) args))))
+ 
+ partOneStyleGracesOne = \markuplist {
+   \override-lines #'(baseline-skip . 2.5) {
+diff --git a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-13-turns.ily b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-13-turns.ily
+index 4900fc671..aa7fdc1d8 100644
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-13-turns.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-13-turns.ily
+@@ -682,7 +682,7 @@ inlineScoreTurnsFifteen = \markup {
+ 
+ #(define-markup-list-command (paragraph layout props args) (markup-list?)
+    (interpret-markup-list layout props
+-                          (make-justified-lines-markup-list args)))
++                          (make-justified-lines-markup-list (cons (make-hspace-markup 2) args))))
+ 
+ partOneTurnsShakesBeats = \markuplist {
+   \override-lines #'(baseline-skip . 2.5) {
+diff --git a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-14-maj-min.ily b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-14-maj-min.ily
+index acc73883e..5e438b448 100644
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-14-maj-min.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-14-maj-min.ily
+@@ -352,7 +352,7 @@ inlineScoreExampleBeginningAmin = \markup {
+ 
+ #(define-markup-list-command (paragraph layout props args) (markup-list?)
+    (interpret-markup-list layout props
+-                          (make-justified-lines-markup-list args)))
++                          (make-justified-lines-markup-list (cons (make-hspace-markup 2) args))))
+ 
+ partOneMajorMinorKeys = \markuplist {
+   \override-lines #'(baseline-skip . 2.5) {
+diff --git a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-15-terms.ily b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-15-terms.ily
+index f86690e8f..f77ddc714 100644
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-15-terms.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-15-terms.ily
+@@ -2,7 +2,7 @@
+ 
+ #(define-markup-list-command (paragraph layout props args) (markup-list?)
+    (interpret-markup-list layout props
+-                          (make-justified-lines-markup-list args)))
++                          (make-justified-lines-markup-list (cons (make-hspace-markup 2) args))))
+ 
+ partOneVariousTerms = \markuplist {
+   \override-lines #'(baseline-skip . 2.5) {
+diff --git a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-16-fingering.ily b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-16-fingering.ily
+index b7b3a39bf..2c44c0775 100644
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-16-fingering.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-16-fingering.ily
+@@ -2,7 +2,7 @@
+ 
+ #(define-markup-list-command (paragraph layout props args) (markup-list?)
+    (interpret-markup-list layout props
+-                          (make-justified-lines-markup-list args)))
++                          (make-justified-lines-markup-list (cons (make-hspace-markup 2) args))))
+ 
+ partOneFingering = \markuplist {
+   \override-lines #'(baseline-skip . 2.5) {
+diff --git a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-17-directions.ily b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-17-directions.ily
+index 6deef6364..f95679978 100644
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-17-directions.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-17-directions.ily
+@@ -52,7 +52,7 @@ inlineScoreLeftHandFingering = \markup {
+ 
+ #(define-markup-list-command (paragraph layout props args) (markup-list?)
+    (interpret-markup-list layout props
+-                          (make-justified-lines-markup-list args)))
++                          (make-justified-lines-markup-list (cons (make-hspace-markup 2) args))))
+ 
+ partOnePrelimDirections = \markuplist {
+   \override-lines #'(baseline-skip . 2.5) {
+diff --git a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-18-scales.ily b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-18-scales.ily
+index cf1fd53d3..ff25c8fd7 100644
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-18-scales.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-18-scales.ily
+@@ -908,7 +908,7 @@ inlineScaleLHChromatic = \markup {
+ 
+ #(define-markup-list-command (paragraph layout props args) (markup-list?)
+    (interpret-markup-list layout props
+-                          (make-justified-lines-markup-list args)))
++                          (make-justified-lines-markup-list (cons (make-hspace-markup 2) args))))
+ 
+ partOneMajorMinorScales = \markuplist {
+   \override-lines #'(baseline-skip . 2.5) {
+diff --git a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-19-scales.ily b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-19-scales.ily
+index 1b7117d38..7e046c333 100644
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-19-scales.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-19-scales.ily
+@@ -2,7 +2,7 @@
+ 
+ #(define-markup-list-command (paragraph layout props args) (markup-list?)
+    (interpret-markup-list layout props
+-                          (make-justified-lines-markup-list args)))
++                          (make-justified-lines-markup-list (cons (make-hspace-markup 2) args))))
+ 
+ partOneRemarksOnScales = \markuplist {
+   \override-lines #'(baseline-skip . 2.5) {
+diff --git a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-20-extensions.ily b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-20-extensions.ily
+index 1bd4c9be9..7ec657d28 100644
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-20-extensions.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-20-extensions.ily
+@@ -98,7 +98,7 @@ inlineScoreExtensionsExThree = \markup {
+ 
+ #(define-markup-list-command (paragraph layout props args) (markup-list?)
+    (interpret-markup-list layout props
+-                          (make-justified-lines-markup-list args)))
++                          (make-justified-lines-markup-list (cons (make-hspace-markup 2) args))))
+ 
+ partOneExtensionsContractions = \markuplist {
+   \override-lines #'(baseline-skip . 2.5) {
+diff --git a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-21-exercise-rh.ily b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-21-exercise-rh.ily
+index 3a857d896..d71236d95 100644
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-21-exercise-rh.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-21-exercise-rh.ily
+@@ -870,7 +870,7 @@ scoreFingeringExerciseTwentyNine = \markup {
+ 
+ #(define-markup-list-command (paragraph layout props args) (markup-list?)
+    (interpret-markup-list layout props
+-                          (make-justified-lines-markup-list args)))
++                          (make-justified-lines-markup-list (cons (make-hspace-markup 2) args))))
+ 
+ partOneFingeringRightHand = \markuplist {
+   \override-lines #'(baseline-skip . 2.5) {
+diff --git a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-22-exercise-lh.ily b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-22-exercise-lh.ily
+index a8182c92b..3a250fbfc 100644
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-22-exercise-lh.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p1-22-exercise-lh.ily
+@@ -99,7 +99,7 @@ scoreFingeringExerciseThirtyThree = \markup {
+ 
+ #(define-markup-list-command (paragraph layout props args) (markup-list?)
+    (interpret-markup-list layout props
+-                          (make-justified-lines-markup-list args)))
++                          (make-justified-lines-markup-list (cons (make-hspace-markup 2) args))))
+ 
+ partOneFingeringLeftHand = \markuplist {
+   \override-lines #'(baseline-skip . 2.5) {
+diff --git a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p2-01-introduction.ily b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p2-01-introduction.ily
+index 416d27ddb..e34073475 100644
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p2-01-introduction.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/clementi-op42-p2-01-introduction.ily
+@@ -4,7 +4,7 @@
+ 
+ #(define-markup-list-command (paragraph layout props args) (markup-list?)
+    (interpret-markup-list layout props
+-                          (make-justified-lines-markup-list args)))
++                          (make-justified-lines-markup-list (cons (make-hspace-markup 2) args))))
+ 
+ partTwoIntroduction = \markuplist {
+   \override-lines #'(baseline-skip . 2.5) {
