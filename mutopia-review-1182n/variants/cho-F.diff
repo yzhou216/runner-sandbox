@@ -1,0 +1,13 @@
+diff --git a/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly b/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly
+index 88c8576..980241c 100644
+--- a/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly
++++ b/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly
+@@ -158,7 +158,7 @@ rightHandUpper = \relative {
+   | a4. fs ) ~
+   | fs2. \(
+   | g4. ~ g8 af e
+-  | g8 [ \slurDown \grace { \teeny f16 -\shapeSlurF ( g } \normalsize \slurUp
++  | g8 [ \slurDown \grace { \teeny f16 ( g } \normalsize \slurUp
+   f8 ) e ] f g d
+ 
+   \barNumberCheck 57

@@ -1,0 +1,12 @@
+diff --git a/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.ly b/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.ly
+index 66807c2..d9f5887 100644
+--- a/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.ly
++++ b/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.ly
+@@ -107,6 +107,7 @@
+       \keepWithTag #'part \new Staff \with { instrumentName = #"Cymbal" }
+       << \cymbalmF \conductormF >>
+       \header {piece = \markup\huge"Movement IV"}
++      \layout { system-count = 4 }
+     }
+   } %}
+ }

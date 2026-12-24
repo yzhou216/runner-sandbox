@@ -1,0 +1,12 @@
+diff --git a/ftp/DvorakA/O95/Sym9/Sym9-lys/header.ily b/ftp/DvorakA/O95/Sym9/Sym9-lys/header.ily
+index 95caea4..298055a 100644
+--- a/ftp/DvorakA/O95/Sym9/Sym9-lys/header.ily
++++ b/ftp/DvorakA/O95/Sym9/Sym9-lys/header.ily
+@@ -36,7 +36,6 @@ commonConductor = {
+   = #'(time-signature key-signature)
+   \override Score.KeySignature.break-align-anchor-alignment = #RIGHT
+   \tag #'part \override Score.RehearsalMark.extra-spacing-width = #'(0 . 0)
+-  \tag #'part \override Score.Hairpin.to-barline =##f
+   \tag #'part \compressEmptyMeasures
+   \override Score.Hairpin.minimum-length = #4
+   \override Score.CombineTextScript.whiteout = ##t

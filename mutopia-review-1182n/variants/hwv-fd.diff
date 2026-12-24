@@ -1,0 +1,23 @@
+diff --git a/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-piano-4.ly b/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-piano-4.ly
+index ef37dd2..d78ee57 100644
+--- a/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-piano-4.ly
++++ b/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-piano-4.ly
+@@ -11,6 +11,7 @@ pianoRightPartIV = \relative c' {
+ 
+   \override Score.RehearsalMark #'break-visibility = #begin-of-line-invisible
+   \override Staff.Rest #'staff-position = #0
++  \override PianoStaff.VerticalAlignment #'forced-distance = #11
+ 
+   % 1st Voice
+   \noPageBreak
+diff --git a/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-piano-layout.ly b/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-piano-layout.ly
+index b0d4bea..28c683c 100644
+--- a/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-piano-layout.ly
++++ b/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-piano-layout.ly
+@@ -30,5 +30,6 @@ pianoLayout = \layout {
+   \context {
+     \PianoStaff
+     \accepts Dynamics
++    \override VerticalAlignment #'forced-distance = #12
+   }
+ }

@@ -1,0 +1,48 @@
+diff --git a/ftp/DvorakA/O95/Sym9/Sym9-lys/Mvt1_Adagio.ly b/ftp/DvorakA/O95/Sym9/Sym9-lys/Mvt1_Adagio.ly
+index f840f2e..d811120 100644
+--- a/ftp/DvorakA/O95/Sym9/Sym9-lys/Mvt1_Adagio.ly
++++ b/ftp/DvorakA/O95/Sym9/Sym9-lys/Mvt1_Adagio.ly
+@@ -5,6 +5,7 @@
+   indent = 2.5\cm
+   short-indent = 0.8\cm
+   ragged-last-bottom = ##f
++  page-limit-inter-system-space = ##t
+   system-separator-markup = \slashSeparator
+ }
+ \include "header.ily"
+diff --git a/ftp/DvorakA/O95/Sym9/Sym9-lys/Mvt2_Largo.ly b/ftp/DvorakA/O95/Sym9/Sym9-lys/Mvt2_Largo.ly
+index 03e476e..0709baa 100644
+--- a/ftp/DvorakA/O95/Sym9/Sym9-lys/Mvt2_Largo.ly
++++ b/ftp/DvorakA/O95/Sym9/Sym9-lys/Mvt2_Largo.ly
+@@ -5,6 +5,7 @@
+   indent = 2.5\cm
+   short-indent = 0.8\cm
+   ragged-last-bottom = ##f
++  page-limit-inter-system-space = ##t
+   system-separator-markup = \slashSeparator
+ }
+ \include "header.ily"
+diff --git a/ftp/DvorakA/O95/Sym9/Sym9-lys/Mvt3_Scherzo.ly b/ftp/DvorakA/O95/Sym9/Sym9-lys/Mvt3_Scherzo.ly
+index c02a3f7..dc8f071 100644
+--- a/ftp/DvorakA/O95/Sym9/Sym9-lys/Mvt3_Scherzo.ly
++++ b/ftp/DvorakA/O95/Sym9/Sym9-lys/Mvt3_Scherzo.ly
+@@ -6,6 +6,7 @@
+   indent = 2.5\cm
+   short-indent = 0.8\cm
+   ragged-last-bottom = ##f
++  page-limit-inter-system-space = ##t
+   system-separator-markup = \slashSeparator
+   %  #(define page-breaking ly:minimal-breaking)
+ }
+diff --git a/ftp/DvorakA/O95/Sym9/Sym9-lys/Mvt4_conFuoco.ly b/ftp/DvorakA/O95/Sym9/Sym9-lys/Mvt4_conFuoco.ly
+index c13e755..bea62c2 100644
+--- a/ftp/DvorakA/O95/Sym9/Sym9-lys/Mvt4_conFuoco.ly
++++ b/ftp/DvorakA/O95/Sym9/Sym9-lys/Mvt4_conFuoco.ly
+@@ -5,6 +5,7 @@
+   indent = 2.5\cm
+   short-indent = 0.8\cm
+   ragged-last-bottom = ##f
++  page-limit-inter-system-space = ##t
+   system-separator-markup = \slashSeparator
+   %  #(define page-breaking ly:minimal-breaking)
+ }

@@ -1,0 +1,32 @@
+diff --git a/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesA.ily b/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesA.ily
+index 4f95283..2e591c9 100644
+--- a/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesA.ily
++++ b/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesA.ily
+@@ -1109,6 +1109,7 @@ cellomA = \relative c {
+   <<
+     s2\ppp
+     {\repeat unfold 7 { <ds, gs,>2 ~ } <ds gs,>}
++    \tag#'part { \repeat percent 8 s2 }
+   >> %\partPageBreak
+   gs,8-. b-. b16( as gs8) as16(cs) cs(\< as) cs4 |
+   b8-. ds-. ds16( cs b8) cs16( e) e(cs) e4 |
+diff --git a/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesF.ily b/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesF.ily
+index 68d5e1b..2286e17 100644
+--- a/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesF.ily
++++ b/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesF.ily
+@@ -903,6 +903,7 @@ cellomF = \relative c {
+   <<
+     { s1\fff s1 s2 s2\> s1 s1\p s1\> }
+     \repeat unfold 32  \tuplet3/2{ e8 g b }
++    \tag#'part \repeat percent 8 s1
+   >>
+   e,4\! r4 r2 R1*5
+   r2 r4 \tuplet3/2{ b'8\ppp b b } e,-. e-. r4 r2 R1*4
+@@ -1067,6 +1068,7 @@ bassmF = \relative c, {
+   <<
+     { s1\fff s1 s2 s2\> s1 s1\p s1\> }
+     \repeat unfold 32  \tuplet3/2{ e8( g b) }
++    \tag#'part \repeat percent 8 s1
+   >>
+   <<
+     s1\pp \override PercentRepeatCounter.direction = #DOWN
