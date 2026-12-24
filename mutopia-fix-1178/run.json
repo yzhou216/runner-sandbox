@@ -1,79 +1,24 @@
 [
  {
-  "state": "c44-solace",
-  "sha": "515a2f7a355b4951dea602e654bccf82e32a3d27",
-  "piece": "JoplinS/solace",
-  "patch": "commits5/c44-solace.diff",
-  "parent": "",
-  "head": false,
-  "pub": false,
-  "commit": "b257697ad905c4fd389de8fb12ecc04865147ace",
-  "n": 44
- },
- {
-  "state": "c45-solace",
-  "sha": "515a2f7a355b4951dea602e654bccf82e32a3d27",
-  "piece": "JoplinS/solace",
-  "patch": "commits5/c45-solace.diff",
-  "parent": "c44-solace",
-  "head": false,
-  "pub": false,
-  "commit": "3d77255035229bf0edd31934c3ca083029f0d63d",
-  "n": 45
- },
- {
-  "state": "c46-solace",
-  "sha": "515a2f7a355b4951dea602e654bccf82e32a3d27",
-  "piece": "JoplinS/solace",
-  "patch": "commits5/c46-solace.diff",
-  "parent": "c45-solace",
-  "head": false,
-  "pub": false,
-  "commit": "72acb06090dca67ea71714933b7fbf0071da67ff",
-  "n": 46
- },
- {
-  "state": "c47-solace",
-  "sha": "515a2f7a355b4951dea602e654bccf82e32a3d27",
-  "piece": "JoplinS/solace",
-  "patch": "commits5/c47-solace.diff",
-  "parent": "c46-solace",
-  "head": false,
-  "pub": false,
-  "commit": "c588844a0aea826d32a63f97ef95ffdf08b4bb8e",
-  "n": 47
- },
- {
-  "state": "c48-solace",
-  "sha": "515a2f7a355b4951dea602e654bccf82e32a3d27",
-  "piece": "JoplinS/solace",
-  "patch": "commits5/c48-solace.diff",
-  "parent": "c47-solace",
-  "head": true,
-  "pub": true,
-  "commit": "5fa1f682061e6271b4b72c180c85b1c73c19472f",
-  "n": 48
- },
- {
-  "state": "v5-msp-op149-10",
+  "state": "c19-op149-10",
   "sha": "515a2f7a355b4951dea602e654bccf82e32a3d27",
   "piece": "DiabelliA/O149/op149-10",
-  "patch": "variants5/msp-op149-10.diff",
+  "patch": "commits/c19-op149-10.diff",
   "parent": "",
   "head": false,
   "pub": false,
-  "commit": "e50ccb7418fc02da266eef52222e8f68a98b7751",
-  "n": 0
+  "commit": "7bf8f330ef62c644ad6310bfff759df5639ff8dc",
+  "n": 19
  },
  {
-  "state": "v5-msp-op149-14",
+  "state": "c43-op149-10",
   "sha": "515a2f7a355b4951dea602e654bccf82e32a3d27",
-  "piece": "DiabelliA/O149/op149-14",
-  "patch": "variants5/msp-op149-14.diff",
-  "parent": "",
-  "head": false,
-  "pub": false,
-  "commit": "c8e5763df71f3b509647c32446632056c5c52d46",
-  "n": 0
+  "piece": "DiabelliA/O149/op149-10",
+  "patch": "commits6/c43-op149-10.diff",
+  "parent": "c19-op149-10",
+  "head": true,
+  "pub": true,
+  "commit": "4d04cac201968a119095a32cead6cd1b2cf70bdf",
+  "n": 43
  }
 ]

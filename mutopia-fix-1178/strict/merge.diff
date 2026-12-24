@@ -136,15 +136,11 @@ index 12170951c..832ce3c57 100644
        c2-4( f-1
        e-2 d4 c)
 diff --git a/ftp/DiabelliA/O149/op149-10/op149-10.ly b/ftp/DiabelliA/O149/op149-10/op149-10.ly
-index 7de7debe5..9b9b68506 100644
+index 7de7debe5..1fac2b3f2 100644
 --- a/ftp/DiabelliA/O149/op149-10/op149-10.ly
 +++ b/ftp/DiabelliA/O149/op149-10/op149-10.ly
-@@ -113,10 +113,9 @@ primoDown =  {
-     \accidentalStyle "modern"
-     \repeat volta 2 {
-       s1
--      b2-3^^ d^^
-+      b2-3-^ d-^
+@@ -116,7 +116,6 @@ primoDown =  {
+       b2-3^^ d^^
        c4-2 c8( b a4) d4
        d2(-1 b-3)
 -      \set fingeringOrientations = #'(left)
