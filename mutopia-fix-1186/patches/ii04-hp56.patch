@@ -1,0 +1,13 @@
+diff --git i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/04-only-begotten.ly w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/04-only-begotten.ly
+index 985e590..6a63a5f 100644
+--- i/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/04-only-begotten.ly
++++ w/ftp/Ippolitov-IvanovM/O37/ippolitov-ivanov-liturgy/ippolitov-ivanov-liturgy-lys/ippolitov-ivanov-liturgy/04-only-begotten.ly
+@@ -53,7 +53,7 @@ tenNotes = {
+ basNotes = {
+   \dtDown c4\f c8 e8 f8 e8 | c8 c8 c8 e8 f8 e8 | c4\> c8\! r8 \dtDown c4\f | c'4\> g8\! r8 g4 |
+   %5
+-  \once\override Hairpin #'extra-offset = #'(0 . -0.5) d'4\> a8\! r8 a8\f a8 | e2 f8 f8 | c2 f4 |
++  d'4\> a8\! r8 a8\f a8 | e2 f8 f8 | c2 f4 |
+   %8
+   e2 r4 | R1 | r2 a4\mf e8 e8 |
+   %11

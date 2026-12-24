@@ -1,0 +1,22 @@
+diff --git i/ftp/DuyseFv/vanduyse4/vanduyse4.ly w/ftp/DuyseFv/vanduyse4/vanduyse4.ly
+index 4c02455..4749524 100644
+--- i/ftp/DuyseFv/vanduyse4/vanduyse4.ly
++++ w/ftp/DuyseFv/vanduyse4/vanduyse4.ly
+@@ -751,7 +751,7 @@ organDown = \relative c' {
+   % 81 .. 84-
+   <<
+     {bes1 ~ | bes ~ | bes4 a g a | c bes } \\
+-    { s2. s4\cresc\! | s1 | s | s2 } \\
++    { s2.\cresc s4\! | s1 | s | s2 } \\
+     {bes,2( es | g4 f es c | f1 | bes,2) }
+   >>
+   % 84+
+@@ -760,7 +760,7 @@ organDown = \relative c' {
+   << {d4 c bes a | g1 | g2 d4 es | f g a2 |} \\ {bes4( a g f | es4 f es d | c2 ~ c2 | f1)} >>
+   % 89 .. 92-
+   <<
+-    {bes1 ~ | bes ~ | bes4 a g a | c bes } \\ {s4 s2. | s1\cresc\! | s | s2 } \\
++    {bes1 ~ | bes ~ | bes4 a g a | c bes } \\ {s4 s2.\cresc | s1\! | s | s2 } \\
+     {bes,2 es | g4 f es c | f1 | bes,2 }
+   >>
+   % 92+ .. 95

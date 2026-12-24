@@ -1,0 +1,13 @@
+diff --git i/ftp/ChopinFF/O9/chopin_nocturne_op9_n2/chopin_nocturne_op9_n2.ly w/ftp/ChopinFF/O9/chopin_nocturne_op9_n2/chopin_nocturne_op9_n2.ly
+index c4bbf98..ee7faf7 100644
+--- i/ftp/ChopinFF/O9/chopin_nocturne_op9_n2/chopin_nocturne_op9_n2.ly
++++ w/ftp/ChopinFF/O9/chopin_nocturne_op9_n2/chopin_nocturne_op9_n2.ly
+@@ -158,7 +158,7 @@ upper = \relative c'' {
+   <<
+     {
+       \oneVoice \once \override TextScript #'extra-offset = #'( 1.8 . -2.0 )
+-      \times 3/4  { \once \override PhrasingSlur #'positions = #'(5.5 . 4) \dif ef8-.-3_\ppt \(  (  ef-. ef-. ef-.)} ef (\did d16-2 ef f16. ef32)\) ef4.   (\ddd bf4.)
++      \times 3/4  { \dif ef8-.-3_\ppt \(  (  ef-. ef-. ef-.)} ef (\did d16-2 ef f16. ef32)\) ef4.   (\ddd bf4.)
+     }
+     \\
+     {\voiceTwo s4. s4. s4. s8\<s8 s8\! }

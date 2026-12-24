@@ -1,0 +1,13 @@
+diff --git i/ftp/ChopinFF/O9/chopin_nocturne_op9_n2/chopin_nocturne_op9_n2.ly w/ftp/ChopinFF/O9/chopin_nocturne_op9_n2/chopin_nocturne_op9_n2.ly
+index c4bbf98..fc5885f 100644
+--- i/ftp/ChopinFF/O9/chopin_nocturne_op9_n2/chopin_nocturne_op9_n2.ly
++++ w/ftp/ChopinFF/O9/chopin_nocturne_op9_n2/chopin_nocturne_op9_n2.ly
+@@ -319,7 +319,7 @@ lower = \relative c {
+     }
+     \\
+     {
+-      \voiceTwo  \stemDown \slurUp \once \override Slur #'extra-offset = #'(0.0 . 2.5) \once \override Slur #'positions = #'(-1.0 . -1.0) ef,8^.\ped  ( bf'' bf, ef8 bf' bf,) \once \override Slur #'extra-offset = #'(0.0 . 1.0) \once \override Slur #'positions = #'(0.0 . 0.5) ef,^. (bf'' bf, ef bf' bf,
++      \voiceTwo  \stemDown \slurUp \once \override Slur #'extra-offset = #'(0.0 . 2.5) \once \override Slur #'positions = #'(-1.0 . -1.0) ef,8^.\ped  ( bf'' bf, ef8 bf' bf,) ef,^. (bf'' bf, ef bf' bf,
+       bf'4 s8 )\stemNeutral
+       \clef treble
+       <ef bf'>4.

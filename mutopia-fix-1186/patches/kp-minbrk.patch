@@ -1,0 +1,12 @@
+diff --git i/ftp/KoppraschG/O6/KoppraschEtudesOp6/KoppraschEtudesOp6-lys/kopprasch.ly w/ftp/KoppraschG/O6/KoppraschEtudesOp6/KoppraschEtudesOp6-lys/kopprasch.ly
+index 51a4dd0..e8a3d58 100644
+--- i/ftp/KoppraschG/O6/KoppraschEtudesOp6/KoppraschEtudesOp6-lys/kopprasch.ly
++++ w/ftp/KoppraschG/O6/KoppraschEtudesOp6/KoppraschEtudesOp6-lys/kopprasch.ly
+@@ -65,7 +65,6 @@
+ 
+ \paper
+ {
+-  #(define page-breaking ly:minimal-breaking)
+   %#(define page-breaking ly:page-turn-breaking)
+ 
+   %Doesn't play nicely with minimal-breaking

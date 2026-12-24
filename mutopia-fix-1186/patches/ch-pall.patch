@@ -1,0 +1,22 @@
+diff --git i/ftp/ChopinFF/O9/chopin_nocturne_op9_n2/chopin_nocturne_op9_n2.ly w/ftp/ChopinFF/O9/chopin_nocturne_op9_n2/chopin_nocturne_op9_n2.ly
+index c4bbf98..1312e4a 100644
+--- i/ftp/ChopinFF/O9/chopin_nocturne_op9_n2/chopin_nocturne_op9_n2.ly
++++ w/ftp/ChopinFF/O9/chopin_nocturne_op9_n2/chopin_nocturne_op9_n2.ly
+@@ -158,7 +158,7 @@ upper = \relative c'' {
+   <<
+     {
+       \oneVoice \once \override TextScript #'extra-offset = #'( 1.8 . -2.0 )
+-      \times 3/4  { \once \override PhrasingSlur #'positions = #'(5.5 . 4) \dif ef8-.-3_\ppt \(  (  ef-. ef-. ef-.)} ef (\did d16-2 ef f16. ef32)\) ef4.   (\ddd bf4.)
++      \times 3/4  { \dif ef8-.-3_\ppt \(  (  ef-. ef-. ef-.)} ef (\did d16-2 ef f16. ef32)\) ef4.   (\ddd bf4.)
+     }
+     \\
+     {\voiceTwo s4. s4. s4. s8\<s8 s8\! }
+@@ -303,7 +303,7 @@ lower = \relative c {
+     { \voiceTwo  f,4}
+   >>	%31
+ 
+-  \cadenzaOn \once \override PhrasingSlur #'positions = #'(3 . 5) \stemDown bf,,8\ped [ \(\once \override TextScript #'extra-offset = #'( -0.4 . -5.5 ) bf'^\markup { \finger "15" } \did \once \override TextScript #'extra-offset = #'( 0.0 . -4.0 ) f'^\tre \dif af!-2   d-1 \did bf-5
++  \cadenzaOn \stemDown bf,,8\ped [ \(\once \override TextScript #'extra-offset = #'( -0.4 . -5.5 ) bf'^\markup { \finger "15" } \did \once \override TextScript #'extra-offset = #'( 0.0 . -4.0 ) f'^\tre \dif af!-2   d-1 \did bf-5
+   \clef treble
+   \once \override TextScript #'extra-offset = #'( 0.0 . -6.0 ) f'^\tre \once \override TextScript #'extra-offset = #'( 0.0 . -5.0 ) af]^\due\)  d2.-1\fermata
+   \clef bass

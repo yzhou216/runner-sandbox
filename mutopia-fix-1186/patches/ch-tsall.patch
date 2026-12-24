@@ -1,0 +1,123 @@
+diff --git i/ftp/ChopinFF/O9/chopin_nocturne_op9_n2/chopin_nocturne_op9_n2.ly w/ftp/ChopinFF/O9/chopin_nocturne_op9_n2/chopin_nocturne_op9_n2.ly
+index c4bbf98..84a386a 100644
+--- i/ftp/ChopinFF/O9/chopin_nocturne_op9_n2/chopin_nocturne_op9_n2.ly
++++ w/ftp/ChopinFF/O9/chopin_nocturne_op9_n2/chopin_nocturne_op9_n2.ly
+@@ -107,19 +107,15 @@ upper = \relative c'' {
+   \partial 8
+   \dis
+   \did
+-  \once \override TextScript #'extra-offset = #'( -5.0 . 2.0 )
+   bf8-1^\markup{ \bold "Andante ( "\tiny \note #"8" #1 \tiny "=132)"}
+ 
+-  \once \override TextScript #'extra-offset = #'( 0.0 . -4.8 )
+   g'4.^\markup { \finger "54" }~
+ 
+-  \once \override TextScript #'extra-offset = #'( -14 . 0.0 )
+   g8_\markup{
+     \italic
+     \normalsize "espress. dolce"
+   } f-3 (g-4 f4.-3 ef4-2) bf8-1	%1
+   ( g'4-5
+-  \once \override TextScript #'extra-offset = #'( 0.5 . -4.5 )
+   \dpp
+   c,8\<\grc c'4-5 \! g8-2 bf4.-4 af4-3 g8-2) 	%2
+ 
+@@ -132,7 +128,7 @@ upper = \relative c'' {
+ 
+   f4.^\markup { \finger "23" }\startTrillSpan \grace { e16\stopTrillSpan ([f16] } g8-.-3) g-4 (d-1) ef4.-2 (c-1)	%7
+ 
+-  \did bf8-1\f ( \dif d'-.-5) \ddd \did c-.-4\<  \( \did bf16-.-3 [af-. g-.-1 af-.  \once \override TextScript #'extra-offset = #'( -0.5 . -3.4 ) \acciaccatura af8^\qua c,16-1 d\!]\)  ef4.-3~ef8 d-2 ef	%8
++  \did bf8-1\f ( \dif d'-.-5) \ddd \did c-.-4\<  \( \did bf16-.-3 [af-. g-.-1 af-.  \acciaccatura af8^\qua c,16-1 d\!]\)  ef4.-3~ef8 d-2 ef	%8
+ 
+   f4.-4\p \dif g4-5\> (f8)\! f4.\pp (c4.)	%9
+ 
+@@ -146,18 +142,16 @@ upper = \relative c'' {
+ 
+   g-.) \ddd \dif b,-1\< (c-2) df-3 (c-1) f-2\! (\once \override TextScript #'staff-padding = #2 e-1_\markup { \italic "cresc." } ) af-3 (g-1) df' (c g bf!4.-3) (\ddd \did af4-2\> \dif g8-1\!)	%14
+ 
+-  \once \override TextScript #'extra-offset = #'( 0.5 . 0.0 )
+   f4.\p^\markup { \column {\center-align {{\lower #0.5 \finger "23"} {\musicglyph #"scripts.trill"}  } }}  \grace { e16 ([f] } g8-.-3) \dif g->-4 (d-1) ef 4.-2 c-1	%15
+ 
+   \ddd
+-  \once \override TextScript #'extra-offset = #'( 1.5 . 0.5 )
+   \did bf8-1_\fpa\< (d') cs-.-4 ( c32-.-5 b-.-3 bf-.-4 a-.-5 af-. f-. d-. cf-.->) bf d \times 2/3  {\tupletUp \once \override TupletNumber #'extra-offset = #'( 0.0 . 1.7 ) \once \override TupletBracket #'extra-offset = #'( 0.0 . 1.7 ) g-5  f-4 ef-2\!} ef4.^\markup {  \finger "12" }~ ef8 d ef	%16
+ 
+   \dif f4.-3\p (g4-4 f8) \did f4.-4 (c-1)	%17
+ 
+   <<
+     {
+-      \oneVoice \once \override TextScript #'extra-offset = #'( 1.8 . -2.0 )
++      \oneVoice
+       \times 3/4  { \once \override PhrasingSlur #'positions = #'(5.5 . 4) \dif ef8-.-3_\ppt \(  (  ef-. ef-. ef-.)} ef (\did d16-2 ef f16. ef32)\) ef4.   (\ddd bf4.)
+     }
+     \\
+@@ -167,7 +161,7 @@ upper = \relative c'' {
+ 
+   \dif bf'4.-5\f (a4 g8) \ddd <a,^1 f'-5>4.\> (<bf^2 d-4>\!)	%19
+ 
+-  <g ef'>4.  \( \stemUp \once \override TextScript #'extra-offset = #'( 0.0 . -2.2 ) <a d>8-.^\markup{\column {\center-align \lower #3 {\finger"5"}\center-align \lower #1.7 {\finger"2"}}} (\did <a c>-.^\markup{\column {\center-align \lower #3 {\finger"4"}\center-align \lower #1.7 {\finger"2"}}} <a d>-.) \)  \stemNeutral <f^1 bf-3>-. ( \once \override TextScript #'extra-offset = #'( -2.0 . 0.0 ) <fs b>-.\prl <e b'>-. <e bf' c>-. <f a c>-. <af d>-.)	%20
++  <g ef'>4.  \( \stemUp <a d>8-.^\markup{\column {\center-align \lower #3 {\finger"5"}\center-align \lower #1.7 {\finger"2"}}} (\did <a c>-.^\markup{\column {\center-align \lower #3 {\finger"4"}\center-align \lower #1.7 {\finger"2"}}} <a d>-.) \)  \stemNeutral <f^1 bf-3>-. ( <fs b>-.\prl <e b'>-. <e bf' c>-. <f a c>-. <af d>-.)	%20
+ 
+   \grace { \once \override DynamicLineSpanner #'staff-padding = #3.3 g16\sf\tei [(bf ef]} g4) \p a,16 (bf cf-> bf #(set-accidental-style 'forget) cs #(set-accidental-style 'default) d-1 \dif g16.->-4 f32) \ddd f4\> ( ef8->-2\!)~ ef16 f (ef\trill \ddd d\< ef f\!	%21
+ 
+@@ -177,7 +171,6 @@ upper = \relative c'' {
+   f4.^\markup { \finger "23" }\startTrillSpan  \grace { e16\stopTrillSpan ([f] } g8-.) g-4 (d-1) ef 4.-2 (c-1)	%23
+ 
+   \ddd
+-  \once \override TextScript #'extra-offset = #'( 1.5 . 0.5 )
+   \did bf16-1-._\fpa\< ([ \dif d'8-5 \set stemLeftBeamCount = #1 \set stemRightBeamCount = #2
+   cs16-.-4  \set stemLeftBeamCount = #2 c16-.-5 b32-.-4] bf16-.-3 [a-.-5]) af32-|-4 \did a,-1 ( bf-2 b-1 c cs d-1  \times 2/3  {\tupletUp \once \override TupletNumber #'extra-offset = #'( 0.0 . 1.5 ) \once \override TupletBracket #'extra-offset = #'( 0.0 . 1.5 ) g-4  f-3 ef-2\!} ef2.->-1)	%24
+ 
+@@ -196,7 +189,7 @@ upper = \relative c'' {
+     \normalsize "con forza"
+   } \did af,16-2 (bf af\trill g af-2 [cf-1 ef-2 af-3 ef'-5) r32 \dif f-3] (
+   \ottava #1
+-  \did g8-4 ef) <ef ef'>4-> \once \override TextScript #'extra-offset = #'( -1.0 . 0.0 ) <d d'>8_\markup{
++  \did g8-4 ef) <ef ef'>4-> <d d'>8_\markup{
+     \italic
+     \normalsize "stretto"
+   } <c! c'!>	%30
+@@ -220,8 +213,8 @@ upper = \relative c'' {
+     \ottava #0
+     bf8-4 [ af c, d-3)]
+   } \cadenzaOff \bar "|" \normalsize		%32
+-  \stemNeutral  \once \override TextScript #'extra-offset = #'( 0.0 . -2.0 ) <g, ef'-4>8_\markup{\dynamic pp} (\once \override TextScript #'extra-offset = #'( -3.0 . 0.0 ) bf-2\tei g'  <g, ef'> bf g' <g, ef'> bf g' <g, ef'> bf g'	%33
+-  \once \override TextScript #'extra-offset = #'( 0.0 . -2.0 ) <g, ef'>4._\markup{\dynamic ppp}) <g' ef'> <g,, ef'>2.\fermata \bar "|."	%34
++  \stemNeutral  <g, ef'-4>8_\markup{\dynamic pp} (bf-2\tei g'  <g, ef'> bf g' <g, ef'> bf g' <g, ef'> bf g'	%33
++  <g, ef'>4._\markup{\dynamic ppp}) <g' ef'> <g,, ef'>2.\fermata \bar "|."	%34
+ 
+ 
+ 
+@@ -244,9 +237,9 @@ lower = \relative c {
+ 
+   bf,-.\ped <f' ef'> (<bf ef af!>)\pes   bf,,-.\ped  <f'' d'> (<bf af'>)\pes  ef,,-.\ped   <g' ef'> (<bf ef g>) ef,-. <g ef'> (<bf ef g>)	%4
+ 
+-  ef,-. <g ef'>  (<bf ef g>)\pes \once \override TextScript #'extra-offset = #'( 0.0 . 3.0 ) ef,-.\ped <af d> (<cf d af'>)\pes ef,-.\ped <g ef'> (<bf ef g>)\pes \once \override TextScript #'extra-offset = #'(0.0 . 2.0 )d,-.\ped <g ef'> (<bf ef g>)\pes %5
++  ef,-. <g ef'>  (<bf ef g>)\pes ef,-.\ped <af d> (<cf d af'>)\pes ef,-.\ped <g ef'> (<bf ef g>)\pes d,-.\ped <g ef'> (<bf ef g>)\pes %5
+ 
+-  c,-.\ped <g' e'> (<bf e g>) c,-. <g' e'> (<c e bf'>)\pes f,,-.\ped <f' df'> (\once \override TextScript #'extra-offset = #'( 0.0 . 2.0 ) <bf df e!>)\pes \once \override TextScript #'extra-offset = #'( 0.0 . 3.0 ) f,-.\ped <f' c'> ( \once \override TextScript #'extra-offset = #'( 0.0 . 2.0 ) <af c f>)\pes	%6
++  c,-.\ped <g' e'> (<bf e g>) c,-. <g' e'> (<c e bf'>)\pes f,,-.\ped <f' df'> (<bf df e!>)\pes f,-.\ped <f' c'> ( <af c f>)\pes	%6
+ 
+   bf,-.\ped <f' d'!> (<bf d af'>\pes) b,-.\ped <g' f'> (<d' f g>)\pes c,-.\ped <g' ef'> (<c ef g>)\pes a,-.\ped <gf' ef'> (<c ef gf>)\pes	%7
+ 
+@@ -303,9 +296,9 @@ lower = \relative c {
+     { \voiceTwo  f,4}
+   >>	%31
+ 
+-  \cadenzaOn \once \override PhrasingSlur #'positions = #'(3 . 5) \stemDown bf,,8\ped [ \(\once \override TextScript #'extra-offset = #'( -0.4 . -5.5 ) bf'^\markup { \finger "15" } \did \once \override TextScript #'extra-offset = #'( 0.0 . -4.0 ) f'^\tre \dif af!-2   d-1 \did bf-5
++  \cadenzaOn \once \override PhrasingSlur #'positions = #'(3 . 5) \stemDown bf,,8\ped [ \( bf'^\markup { \finger "15" } \did f'^\tre \dif af!-2   d-1 \did bf-5
+   \clef treble
+-  \once \override TextScript #'extra-offset = #'( 0.0 . -6.0 ) f'^\tre \once \override TextScript #'extra-offset = #'( 0.0 . -5.0 ) af]^\due\)  d2.-1\fermata
++  f'^\tre af]^\due\)  d2.-1\fermata
+   \clef bass
+   s1  s s s s8 s\pes  \cadenzaOff \bar "|"	%32
+ 
+@@ -324,7 +317,7 @@ lower = \relative c {
+       \clef treble
+       <ef bf'>4.
+       \clef bass
+-      \once \override TextScript #'extra-offset = #'( 3.0 . 1.5 ) <ef,, bf'>2.\pes^\fermata
++      <ef,, bf'>2.\pes^\fermata
+ 
+     }
+   >>	%33
