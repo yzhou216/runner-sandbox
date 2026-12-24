@@ -89,7 +89,8 @@ def rings_to_geom(rings):
         area = 0.5 * float(np.dot(xs, np.roll(ys, -1)) - np.dot(np.roll(xs, -1), ys))
         polys.append((area, shapely.make_valid(p)))
     if not polys:
-        return None
+        # No contours, as in a space: an empty shape, not a failure
+        return shapely.Polygon()
     outer_sign = np.sign(max(polys, key=lambda x: abs(x[0]))[0]) or 1.0
     pos = [g for a, g in polys if np.sign(a) == outer_sign]
     neg = [g for a, g in polys if np.sign(a) != outer_sign]
@@ -242,7 +243,10 @@ def glyph_objects(doc, page, cache):
         dx, dy = span["dir"]
         for ucs, gid, (ox, oy), bbox in span["chars"]:
             geom = f.glyph(gid) if f else None
-            if geom is not None and not geom.is_empty:
+            # Glyph with an empty outline, such as a space: no ink
+            if geom is not None and geom.is_empty:
+                continue
+            if geom is not None:
                 k = f.scale * size
                 # Glyph space has y up, the page y down
                 g = shapely.affinity.affine_transform(geom, [k * dx, k * dy, k * dy, -k * dx, ox, oy])

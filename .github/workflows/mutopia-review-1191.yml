@@ -3,16 +3,18 @@
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 #
 # Review of MutopiaProject/MutopiaProject#1191 (LullyJB/sceaux-2.26) at
-# 89f98011f, with LilyPond 2.26.0 and the build of the tree.
+# 89f98011f and its rebase 264ba92ac, with LilyPond 2.26.0 and the build
+# of the tree.
 #
 # engrave    engraves each job of mutopia-review-1191/jobs.json (all, or
 #            those of run.txt) with engrave.sh: a commit of the pull
 #            request and the pieces it touches, the head, and variants;
 #            with a second, colored run of each score whose contacts
 #            scan.py measures and classify.py sorts.
-# check      merges the head into strict-ci, taking the 4 piece
-#            directories from the head, and runs make --keep-going check
-#            for them in the C locale, as CI does.
+# check      runs make --keep-going check for the 4 pieces on strict-ci
+#            in the C locale, as CI does, if strict-ci contains the head;
+#            otherwise merges the head into strict-ci first, taking the 4
+#            piece directories from the head.
 name: mutopia review 1191
 on:
   push:
@@ -26,7 +28,7 @@ permissions:
   contents: read
 env:
   PROJECT: MutopiaProject/MutopiaProject
-  HEAD_SHA: 89f98011fba86c0e35f317ab5d4447edf88e4eb3
+  HEAD_SHA: 264ba92acb571c99f976a393771d855789a976cf
 defaults:
   run:
     shell: bash
@@ -109,25 +111,28 @@ jobs:
       - uses: cachix/install-nix-action@v32
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
-      - name: Merge the head into strict-ci and run the check
+      - name: Run the check on strict-ci, with the head merged if needed
         working-directory: mutopia
         run: |
           git config user.name sandbox
           git config user.email sandbox@example.org
           git fetch --quiet origin "$HEAD_SHA"
           into=$(git rev-parse HEAD)
-          # Take the 4 piece directories from the head, the rest from the
-          # merge.
-          git merge --no-commit --no-ff "$HEAD_SHA" >../check.txt 2>&1 || true
+          if git merge-base --is-ancestor "$HEAD_SHA" HEAD; then
+            printf 'strict-ci %s contains the head %s\n' "$into" "$HEAD_SHA" | tee ../check.txt
+          else
+            # Take the 4 piece directories from the head, the rest from
+            # the merge.
+            git merge --no-commit --no-ff "$HEAD_SHA" >../check.txt 2>&1 || true
+            sed --expression='s|^|ftp/|' ../sandbox/mutopia-review-1191/pieces.txt >../dirs.txt
+            git restore --source="$HEAD_SHA" --staged --worktree --pathspec-from-file=../dirs.txt
+            git add --all
+            git commit --quiet --no-verify --message="merge head into strict-ci"
+            printf 'strict-ci %s, merge %s\n' "$into" "$(git rev-parse HEAD)" | tee --append ../check.txt
+          fi
+          printf 'piece directories that differ from the head:\n' | tee --append ../check.txt
           sed --expression='s|^|ftp/|' ../sandbox/mutopia-review-1191/pieces.txt >../dirs.txt
-          git restore --source="$HEAD_SHA" --staged --worktree --pathspec-from-file=../dirs.txt
-          git add --all
-          printf 'unmerged after take:\n' | tee --append ../check.txt
-          git diff --name-only --diff-filter=U | tee --append ../check.txt
-          git commit --quiet --no-verify --message="merge head into strict-ci"
-          printf 'strict-ci %s, merge %s\n' "$into" "$(git rev-parse HEAD)" | tee --append ../check.txt
-          printf 'paths that differ from the head:\n' | tee --append ../check.txt
-          git diff --stat "$HEAD_SHA" HEAD | tail -n 40 | tee --append ../check.txt
+          git diff --stat "$HEAD_SHA" HEAD --pathspec-from-file=../dirs.txt | tail -n 5 | tee --append ../check.txt
           pieces=$(tr '\n' ' ' <../sandbox/mutopia-review-1191/pieces.txt)
           printf 'pieces: %s\n' "$pieces" | tee --append ../check.txt
           # shellcheck disable=SC2016
@@ -136,7 +141,7 @@ jobs:
             make --keep-going --jobs="$(nproc)" PIECES_UNDER="$PIECES" pieces || true
             status=0
             make --keep-going check PIECES_UNDER="$PIECES" || status=$?
-            printf "make --keep-going check %s\n" "$status"' 2>&1 | tail -n 60 | tee --append ../check.txt
+            printf "make --keep-going check %s\n" "$status"' 2>&1 | tail -n 80 | tee --append ../check.txt
       - if: always()
         uses: actions/upload-artifact@v7
         with:
