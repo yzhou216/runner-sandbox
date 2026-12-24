@@ -1,0 +1,96 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Review of MutopiaProject/MutopiaProject#1180: measures the engravings of
+# the states that mutopia-review-1180e/measure.json names, from the
+# artifacts of the engrave run that it names: ink contacts, staves, gaps,
+# and ink past the paper (inkmeasure.py), MIDI notes (midinotes.py), and
+# the warnings of the log.
+name: mutopia review 1180e measure
+on:
+  push:
+    paths:
+      - mutopia-review-1180e/measure.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.sha }}
+defaults:
+  run:
+    shell: bash
+env:
+  PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.mido])
+  SESSION: sandbox/mutopia-review-1180e
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: m
+        run: |
+          printf 'matrix=%s\n' "$(jq --compact-output '[.runs[] | .run as $r | .states[] | {run: $r, state: .}]' mutopia-review-1180e/measure.json)" >>"$GITHUB_OUTPUT"
+  measure:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      STATE: ${{ matrix.state }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/download-artifact@v8
+        with:
+          name: pdfs-${{ matrix.state }}
+          run-id: ${{ matrix.run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: dl
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Measure
+        run: |
+          mkdir -p work report pdf
+          tar --extract --file=dl/pdfs.tar --directory=work
+          find work/dist -type f | sort | tee report/files.txt
+          while IFS= read -r z; do
+            unzip -q -o "$z" -d "pdf/$(basename "$z" .zip)"
+          done < <(find work/dist -name '*-pdfs.zip' -o -name '*-mids.zip')
+          find work/dist -name '*.pdf' -exec cp {} pdf/ \;
+          find work/dist -name '*.mid' -exec cp {} pdf/ \;
+          find pdf -type f | sort >report/measured.txt
+          cp work/build/logs/*/*.log report/ 2>/dev/null || find work/build/logs -name '*.log' -exec cp {} report/ \;
+          find work/build/meta -name '*.scm' -exec cp {} report/ \;
+          cp work/build/make.log work/build/variant.diff report/ || true
+          mapfile -t pdfs < <(find pdf -name '*.pdf' | sort)
+          mapfile -t mids < <(find pdf -name '*.mid' | sort)
+          # shellcheck disable=SC2016
+          nix shell --impure --expr "$PYENV" --command bash -c '
+            set -o errexit
+            python3 -I "$SESSION/inkmeasure.py" report "$@"
+          ' bash "${pdfs[@]}"
+          # shellcheck disable=SC2016
+          nix shell --impure --expr "$PYENV" --command bash -c '
+            python3 -I "$SESSION/midinotes.py" report/midi.tsv "$@"
+          ' bash "${mids[@]}"
+          for f in "${pdfs[@]}"; do
+            printf '%s\t%s\n' "$(basename "$f")" "$(nix shell nixpkgs#poppler-utils --command pdfinfo "$f" | sed -n 's/^Pages: *//p')"
+          done >report/pages.tsv
+          wc -l report/*.tsv
+      - if: always()
+        run: tar --create --file=report.tar report
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: report-${{ matrix.state }}
+          path: report.tar
+          retention-days: 30
