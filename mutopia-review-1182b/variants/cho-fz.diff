@@ -1,0 +1,13 @@
+diff --git i/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly w/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly
+index 6444a04cf..2e4d2efe3 100644
+--- i/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly
++++ w/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly
+@@ -44,7 +44,7 @@ shapeSlurL = \shape #'((0 . 0) (0 . 2) (1 . 3.5) (0 . 0)) \etc
+ shapeSlurM = \shape #'((0 . 0) (0 . 1.5) (2 . 5) (0 . 1)) \etc
+ 
+ % Position the fz and Ped. marks (used together)
+-fzLeft = { <> -\tweak extra-offset #'(-3 . 3) \fz }
++fzLeft = { <>\fz }
+ sustainShift = \tweak Y-offset -3 \tweak extra-offset #'(0 . 3) \etc
+ 
+ global = {

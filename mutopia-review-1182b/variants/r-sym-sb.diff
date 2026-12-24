@@ -1,0 +1,12 @@
+diff --git a/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesF.ily b/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesF.ily
+index 57e3041..dc210d7 100644
+--- a/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesF.ily
++++ b/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesF.ily
+@@ -36,6 +36,7 @@ conductormF = \relative c {
+   s1*22
+   \mark \default \barNumberCheck#EightmF
+   s1*24
++  \scoreBreak
+   \mark \default \barNumberCheck#NinemF
+   \tag#'part \tempo "Meno"
+   \tag#'score \tempo "Poco meno mosso"

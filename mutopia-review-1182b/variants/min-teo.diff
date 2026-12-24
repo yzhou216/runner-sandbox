@@ -1,0 +1,22 @@
+diff --git i/ftp/AdamA/minuit_chretiens/minuit_chretiens.ly w/ftp/AdamA/minuit_chretiens/minuit_chretiens.ly
+index 753e3381f..baf6fc55c 100644
+--- i/ftp/AdamA/minuit_chretiens/minuit_chretiens.ly
++++ w/ftp/AdamA/minuit_chretiens/minuit_chretiens.ly
+@@ -110,7 +110,7 @@ melodie = \relative do' {
+   | sol4 ~ sol8. sol16 la8. la16 fa8. la16
+   | \stemDown do2 \stemUp sol8 r16 sol16 fad8. mi16
+   | si'4 sol8. la16 \stemDown si4 \acciaccatura re8 do8. si16
+-  | \stemUp mi,2 r4 r8. \once \override TextScript #'extra-offset = #'(-3.0 . 0.0) sol16^\markup{\dynamic pp}
++  | \stemUp mi,2 r4 r8. sol16^\markup{\dynamic pp}
+   | sol4 la4 re,4 sol4
+   | la8. sol16 \stemDown do8. \stemUp mi,16 la4 sol8 r16 sol16
+   | sol4 la4 re,4 sol4
+@@ -173,7 +173,7 @@ dessus = \relative do {
+   %10
+   \zze \zzf
+   %11
+-  \zze \times 2/3 {\stemUp \pb  mi8 ([ \pd \once \override TextScript #'extra-offset = #'(-2.0 . 0.0) si'8^\markup{\dynamic pp} \pb sol8 \pd mi'8 si8 \pb sol8 ]) }
++  \zze \times 2/3 {\stemUp \pb  mi8 ([ \pd si'8^\markup{\dynamic pp} \pb sol8 \pd mi'8 si8 \pb sol8 ]) }
+   %12
+   \zzc \zzc
+   %13

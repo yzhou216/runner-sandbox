@@ -1,0 +1,40 @@
+diff --git i/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly w/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly
+index 6444a04cf..538a33410 100644
+--- i/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly
++++ w/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly
+@@ -68,7 +68,7 @@ rightHandUpper = \relative {
+   | c8 c c c c c
+   | df8 <df g> <df c'> <df df'> <df f> <df g>
+   \voiceOne
+-  | bf'4. \forceHShift af ~
++  | bf'4. af ~
+   \oneVoice
+   | af8 <af df> <af g'> <af bf'> <af af'> <af f'>
+   \voiceOne
+@@ -85,7 +85,7 @@ rightHandUpper = \relative {
+   \barNumberCheck 11
+   | bf8 ( <df, g bf> <df g c> <df df'> <df f> <df g>
+   \voiceOne
+-  | bf'4. \forceHShift af ) ~
++  | bf'4. af ) ~
+   \oneVoice
+   | af8 <af df> ( <af df g> <af df bf'> <af df af'> <af df f>
+   \voiceOne
+@@ -121,7 +121,7 @@ rightHandUpper = \relative {
+   \oneVoice
+   | <df, g>8 ^( q <df g c> <df g df'> <df f> <df g>
+   \voiceOne
+-  | bf'4. \forceHShift af ) ~
++  | bf'4. af ) ~
+   \oneVoice
+   | <f af>8 <af df> -\shapeSlurD ( <af df g> <af df bf'> <af df af'> <af df f>
+   \voiceOne
+@@ -190,7 +190,7 @@ rightHandUpper = \relative {
+   \oneVoice
+   | r8 <df, g bf> <df g c> <df g df'> <df f> <df g>
+   \voiceOne
+-  | bf'4. \forceHShift af
++  | bf'4. af
+   \oneVoice
+   | r8 <af df> <af df g> <af df bf'> <af df af'> <af df f>
+   \voiceOne

@@ -1,0 +1,62 @@
+diff --git i/ftp/DuyseFv/vanduyse1/vanduyse1.ly w/ftp/DuyseFv/vanduyse1/vanduyse1.ly
+index 5598270cd..99269405a 100644
+--- i/ftp/DuyseFv/vanduyse1/vanduyse1.ly
++++ w/ftp/DuyseFv/vanduyse1/vanduyse1.ly
+@@ -540,7 +540,7 @@ organDown = \relative c {
+           \set Staff.midiInstrument = "voice oohs"
+           \new Voice = sopVoice {
+             \global
+-            \autoBeamOff \dynamicUp
++            \autoBeamOff 
+             \sop
+           }
+         }
+@@ -551,7 +551,7 @@ organDown = \relative c {
+           \set Staff.midiInstrument = "voice oohs"
+           \new Voice = altVoice {
+             \global
+-            \autoBeamOff \dynamicUp
++            \autoBeamOff 
+             \alt
+           }
+         }
+@@ -562,7 +562,7 @@ organDown = \relative c {
+           \set Staff.midiInstrument = "voice oohs"
+           \new Voice = tenorVoice {
+             \global
+-            \autoBeamOff \dynamicUp
++            \autoBeamOff 
+             \tenor
+           }
+         }
+@@ -573,7 +573,7 @@ organDown = \relative c {
+           \set Staff.midiInstrument = "voice oohs"
+           \new Voice = basVoice {
+             \global
+-            \autoBeamOff \dynamicUp
++            \autoBeamOff 
+             \bas
+           }
+         }
+diff --git i/ftp/DuyseFv/vanduyse6/vanduyse6.ly w/ftp/DuyseFv/vanduyse6/vanduyse6.ly
+index 2ef424c03..7ee83fa39 100644
+--- i/ftp/DuyseFv/vanduyse6/vanduyse6.ly
++++ w/ftp/DuyseFv/vanduyse6/vanduyse6.ly
+@@ -847,7 +847,7 @@ organDown = \relative c {
+           \set Staff.midiInstrument = "voice oohs"
+           \new Voice = tenorVoice {
+             \global
+-            \autoBeamOff \dynamicUp
++            \autoBeamOff 
+             \ten
+           }
+         }
+@@ -858,7 +858,7 @@ organDown = \relative c {
+           \set Staff.midiInstrument = "voice oohs"
+           \new Voice = basVoice {
+             \global
+-            \autoBeamOff \dynamicUp
++            \autoBeamOff 
+             \bas
+           }
+         }

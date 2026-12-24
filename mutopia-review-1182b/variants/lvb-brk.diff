@@ -1,0 +1,43 @@
+diff --git i/ftp/BeethovenLv/O111/lvb_sonate_111_1/lvb_sonate_111_1-lys/lvb_sonate_111_1_1.ly w/ftp/BeethovenLv/O111/lvb_sonate_111_1/lvb_sonate_111_1-lys/lvb_sonate_111_1_1.ly
+index 36be702a7..973c40963 100644
+--- i/ftp/BeethovenLv/O111/lvb_sonate_111_1/lvb_sonate_111_1-lys/lvb_sonate_111_1_1.ly
++++ w/ftp/BeethovenLv/O111/lvb_sonate_111_1/lvb_sonate_111_1-lys/lvb_sonate_111_1_1.ly
+@@ -32,7 +32,7 @@ pianoone = {
+   <d'! g'! b'>8\sf\staccato r8 r4 r4 << { g'4^\p( a' b' c'') } \\ { b8\rest c'8 <c' fis'>4 <d' f'> <ees' g'> } >>
+   <ees' a' c''>8..([ <d' g' b'>32]) <d' g' b'>4. r8 r4
+   \clef bass << { g4^\p } \\ { a,8\rest c8 } >> <c fis a>4( <d f b> <ees g c'>) <ees aes c'>8..( <d g b>32)
+-  <d g b>2\sustainDown <d g b>4.. <d g b>16\sustainUp <d g b>1\pp \break
++  <d g b>2\sustainDown <d g b>4.. <d g b>16\sustainUp <d g b>1\pp 
+ 
+   \tempo 4 = 128
+   \setTextCresc <d g b d'>1\<^\markup { \large "Allegro con brio ed appassionato." }
+@@ -41,14 +41,14 @@ pianoone = {
+     c4\f\staccato r4 r4 r8
+     \times 2/3 { g,16\ff[ a, b,] }
+     c4\staccato ees\staccato b,4.\sf\staccato^\fermata \times 2/3 { g,16[ a, b,] }
+-    c4\staccato ees\staccato b,4.\sf\staccato aes!8\staccato \break
++    c4\staccato ees\staccato b,4.\sf\staccato aes!8\staccato 
+     g8\staccato[ f\staccato ees\staccato d\staccato] ees16 f ees d
+     c8 aes\staccato_\markup { \italic "mezzo piano" }( g8\staccato f\staccato ees\staccato d\staccato) ees16 f ees d
+     \setTextCresc c16\< aes bes^\markup { "a tempo." } aes g aes g f ees f ees d ees f ees d c g f ees
+     f16 g f ees d aes g f g aes g f e bes aes g aes c' g c' f c' fis c' b a g d' \clef treble c'\!\sf b f'! ees'!
+     d'16\sf aes'! g' f' d''\sf c'' b' f'' ees''\sf d'' aes'' g'' f''\sf d''' c''' b''
+     f'''16\sf\> ees''' d''' aes''' g''' f''' ees''' d''' c''' b'' aes'' g'' f'' ees'' d'' g''\!
+-    << { c''4 ees'' b'4. aes''8 } \\ { <ees' g'>8\p[ <ees' g'> <ees' g'> <ees' g'>] <f' g'>[ <f' g'> <f' g'> <f' g'>] } >> \break
++    << { c''4 ees'' b'4. aes''8 } \\ { <ees' g'>8\p[ <ees' g'> <ees' g'> <ees' g'>] <f' g'>[ <f' g'> <f' g'> <f' g'>] } >> 
+     <<
+       {
+         g''8[ f'' ees'' d''] ees''16 f'' ees'' d'' c''8 aes''\staccato(
+diff --git i/ftp/BeethovenLv/O111/lvb_sonate_111_1/lvb_sonate_111_1-lys/lvb_sonate_111_1_2.ly w/ftp/BeethovenLv/O111/lvb_sonate_111_1/lvb_sonate_111_1-lys/lvb_sonate_111_1_2.ly
+index 5d5ee199d..fe52a0d3d 100644
+--- i/ftp/BeethovenLv/O111/lvb_sonate_111_1/lvb_sonate_111_1-lys/lvb_sonate_111_1_2.ly
++++ w/ftp/BeethovenLv/O111/lvb_sonate_111_1/lvb_sonate_111_1-lys/lvb_sonate_111_1_2.ly
+@@ -30,7 +30,7 @@ pianotwo = {
+     { ees4( d c) fis,8..( g,32) s1 ees,4( d, c,) fis,,8..( g,,32) g,,2 g,,2 }
+   >>
+   g,,32\pp[ aes,, g,, aes,, g,, aes,, g,, aes,,] g,,[ aes,, g,, aes,, g,, aes,, g,, aes,,]
+-  g,,[ aes,, g,, aes,, g,, aes,, g,, aes,,] g,,[ aes,, g,, aes,, g,, aes,, g,, aes,,] \break
++  g,,[ aes,, g,, aes,, g,, aes,, g,, aes,,] g,,[ aes,, g,, aes,, g,, aes,, g,, aes,,] 
+ 
+   \setTextCresc g,,16\< aes,, g,, aes,, g,, aes,, g,, aes,, g,, aes,, g,, aes,, g,, aes,, g,, aes,,
+   g,, aes,, g,, aes,, g,, aes,, g,, aes,, g,, aes,, g,, aes,, g,, aes,, g,, aes,,32 b,,\!

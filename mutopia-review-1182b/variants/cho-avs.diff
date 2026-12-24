@@ -1,0 +1,13 @@
+diff --git i/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly w/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly
+index 6444a04cf..55828b32f 100644
+--- i/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly
++++ w/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly
+@@ -60,8 +60,6 @@ rightHandUpper = \relative {
+   \tempo "Allegretto." 4. = 69
+ 
+   % Articulations should be below the slurs
+-  \override Script.avoid-slur = #'inside
+-  \override Script.outside-staff-priority = ##f
+ 
+   \oneVoice
+   | c'8 ( c c c c c

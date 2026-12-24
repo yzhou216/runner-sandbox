@@ -1,0 +1,129 @@
+diff --git i/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly w/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly
+index 6444a04cf..874fa7804 100644
+--- i/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly
++++ w/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly
+@@ -102,8 +102,8 @@ rightHandUpper = \relative {
+   | cs2.
+   | cs4 bs8 <bs, gs' bs> <bs a'> <bs gs'>
+   | e'2.
+-  | e4 ( ds8 \stemDown <b ds> <b cs> b )
+-  | \stemUp gs'4 ( gs8 gs fss ds )
++  | e4 ( ds8  <b ds> <b cs> b )
++  |  gs'4 ( gs8 gs fss ds )
+   | fs4 ( fs8 fs es cs )
+   | e8 ( ds e gs4 fs8
+ 
+@@ -136,7 +136,7 @@ rightHandUpper = \relative {
+   | bf'2.
+ 
+   \barNumberCheck 43
+-  | b4. \slurDown \acciaccatura { \teeny b16 cs } \normalsize \slurNeutral
++  | b4.  \acciaccatura { \teeny b16 cs } \normalsize 
+   <b, fs' b>8 <as fs' as> <b fs' b>
+   | cs'4. b ) ~
+   | b8 <fs b> ^( <fs b cs> <fs b ds> <fs b e> <fs b fs'>
+@@ -155,7 +155,7 @@ rightHandUpper = \relative {
+   | a4. fs ) ~
+   | fs2. \(
+   | g4. ~ g8 af e
+-  | g8 [ \slurDown \grace { \teeny f16 ( g } \normalsize \slurUp
++  | g8 [  \grace { \teeny f16 ( g } \normalsize 
+   f8 ) e ] f g d
+ 
+   \barNumberCheck 57
+@@ -178,7 +178,7 @@ rightHandUpper = \relative {
+   \voiceOne
+   | ef'4. f
+   \oneVoice
+-  | r8 \stemDown <ef, bf'> <bf' ef> \stemNeutral <bf g'> <bf f'> <bf df>
++  | r8  <ef, bf'> <bf' ef>  <bf g'> <bf f'> <bf df>
+   \voiceOne
+   | c4. df
+   \oneVoice
+@@ -196,7 +196,7 @@ rightHandUpper = \relative {
+   \voiceOne
+   | ef'4. f
+   \oneVoice
+-  | r8 \stemDown <ef, bf'> <ef bf' ef> <bf' g'> <bf f'> <bf df>
++  | r8  <ef, bf'> <ef bf' ef> <bf' g'> <bf f'> <bf df>
+   \voiceOne
+   | c4. df
+   \oneVoice
+@@ -245,9 +245,9 @@ rightHandLower = \relative {
+   | r8 c c c c c
+ 
+   \barNumberCheck 19
+-  | r8 -\shapeSlurA ^( \stemUp <gs d'> q <gs d' gs> <gs d' fs> <gs d' e>
++  | r8 -\shapeSlurA ^(  <gs d'> q <gs d' gs> <gs d' fs> <gs d' e>
+   | r8 <cs a'> q q q q )
+-  | r8 -\shapeSlurB ^( \stemDown <cs gs'> <bs gs'> s4.
++  | r8 -\shapeSlurB ^(  <cs gs'> <bs gs'> s4.
+   | r8 <e cs'> q q q <e c'> )
+   | r8 <e b'> b' s4.
+   | r8 <gs css> q r <fss ds'> q
+@@ -281,8 +281,8 @@ rightHandLower = \relative {
+   | r8 <gs e'> q q <gs b e> q
+   | s2.
+   | r8 <cs, as'> q q q q
+-  | s8 \hideNotes \stemUp \tweak Stem.length 1 cs' ^(
+-  \unHideNotes \stemDown s s4.
++  | s8 \hideNotes  \tweak Stem.length 1 cs' ^(
++  \unHideNotes  s s4.
+   | r8 <as fs'>8 q <as cs fs> q q )
+ 
+   \barNumberCheck 51
+@@ -304,17 +304,17 @@ rightHandLower = \relative {
+   | s2.
+ 
+   \barNumberCheck 65
+-  | s8 \stemUp \hideNotes g -\shapeSlurG ^( \unHideNotes \stemDown s s4.
++  | s8  \hideNotes g -\shapeSlurG ^( \unHideNotes  s s4.
+   | c,8 c c c c c )
+   | s8 \hideNotes df' -\shapeSlurH ^( \unHideNotes s s4.
+   | <ef, bf'>8 q q <f df'> q q )
+   | s8 \hideNotes bf -\shapeSlurI ^( \unHideNotes s s4.
+   | <ef, af>8 q q <df af'> q q )
+-  | s8 \stemUp \hideNotes df -\shapeSlurJ ^( \unHideNotes \stemDown s s4.
++  | s8  \hideNotes df -\shapeSlurJ ^( \unHideNotes  s s4.
+   | <bf g'>8 q q q q q )
+ 
+   \barNumberCheck 73
+-  | s8 \stemUp \hideNotes g' ^( \unHideNotes \stemDown s s4.
++  | s8  \hideNotes g' ^( \unHideNotes  s s4.
+   | <df gf>8 q q <c gf'> q q )
+   | s8 \hideNotes df' -\shapeSlurL ^( \unHideNotes s s4.
+   | <ef, bf'>8 q q <f df'> q q )
+@@ -394,20 +394,20 @@ leftHand = \relative {
+ 
+   \barNumberCheck 35
+   \oneVoice
+-  | \stemDown <ef ef'>8 <ef'' bf' ef>8 q q q q
++  |  <ef ef'>8 <ef'' bf' ef>8 q q q q
+   | <af,, af'>8 <ef'' af ef'> q q q q
+   | <df,, df'>8 <f'' af df f> q q q q
+-  \stemNeutral \override Beam.auto-knee-gap = 3
++   \override Beam.auto-knee-gap = 3
+   | <ef,, ef'>8 <g'' bf g'> q <df,, df'> <f'' af df af'> q
+   | <ef,, ef'>8 <g'' bf df g> q <g bf df ef g> q <g bf df g>
+-  | \stemDown <f,, f'>8 <f'' c' f> q <bf,, bf'> <f'' bf f'> q
++  |  <f,, f'>8 <f'' c' f> q <bf,, bf'> <f'' bf f'> q
+   | <ef, ef'>8 <f' bf f'> <ef bf' ef> af, <ef' af ef'> q
+   | ef,8 <ef' ef'> q q q q
+ 
+   \barNumberCheck 43
+   | ds,8 <ds' a' ds> q q q q
+   | e,8 <e' gs e'> q q <e gs ds'> <e gs cs>
+-  | \stemUp <b, b'>8 \clef treble <b'' ds a'> q q <b cs a'> <b ds a'>
++  |  <b, b'>8 \clef treble <b'' ds a'> q q <b cs a'> <b ds a'>
+   | \clef bass <e,, e'>8 \clef treble <b'' e b'> q q
+   \clef bass <ds,, ds'> <d d'>
+   | <cs cs'>8 <es' b' es> q q q q
+@@ -438,7 +438,7 @@ leftHand = \relative {
+   \barNumberCheck 65
+   | \fzLeft af,,8 <af' ef'> q <af ef' bf'> <ef' bf'> q
+   | <ef af ef'>8 q q q q q
+-  | \stemDown \fzLeft af,,8 <f'' af df f> q q q q
++  |  \fzLeft af,,8 <f'' af df f> q q q q
+   | <g bf df g>8 q q <af df af'> q q
+   | \fzLeft af,,8 <g'' bf g'> q q q q
+   | <af c gf'>8 q q <f af f'> q q

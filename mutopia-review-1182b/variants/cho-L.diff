@@ -1,0 +1,13 @@
+diff --git i/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly w/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly
+index 6444a04cf..eedb2f011 100644
+--- i/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly
++++ w/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly
+@@ -316,7 +316,7 @@ rightHandLower = \relative {
+   \barNumberCheck 73
+   | s8 \stemUp \hideNotes g' ^( \unHideNotes \stemDown s s4.
+   | <df gf>8 q q <c gf'> q q )
+-  | s8 \hideNotes df' -\shapeSlurL ^( \unHideNotes s s4.
++  | s8 \hideNotes df' ^( \unHideNotes s s4.
+   | <ef, bf'>8 q q <f df'> q q )
+   | s8 \hideNotes bf -\shapeSlurM ^( \unHideNotes s s4.
+   | <ef, af>8 q q <df af'> q q )

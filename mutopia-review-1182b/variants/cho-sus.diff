@@ -1,0 +1,48 @@
+diff --git i/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly w/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly
+index 6444a04cf..61a186b73 100644
+--- i/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly
++++ w/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly
+@@ -541,32 +541,32 @@ pedal = {
+   | s4. s8 s s \su
+ 
+   \barNumberCheck 65
+-  | s4. -\sustainShift \sd s8 s s \su
++  | s4. \sd s8 s s \su
+   | s4. \sd s4. \su
+-  | s4. -\sustainShift \sd s8 s s \su
++  | s4. \sd s8 s s \su
+   | s4. \sd s4. \su
+-  | s4. -\sustainShift \sd s8 s s \su
++  | s4. \sd s8 s s \su
+   | s8 \sd s s \su s \sd s s \su
+-  | s4. -\sustainShift \sd s8 s s \su
++  | s4. \sd s8 s s \su
+   | s4. \sd s8 s s \su
+ 
+   \barNumberCheck 73
+-  | s4. -\sustainShift \sd s8 s s \su
++  | s4. \sd s8 s s \su
+   | s8 \sd s s \su s \sd s s \su
+-  | s4. -\sustainShift \sd s8 s s \su
++  | s4. \sd s8 s s \su
+   | s8 \sd s s \su s \sd s s \su
+-  | s4. -\sustainShift \sd s8 s s \su
++  | s4. \sd s8 s s \su
+   | s8 \sd s s \su s \sd s s \su
+-  | s4. -\sustainShift \sd s8 s s \su
++  | s4. \sd s8 s s \su
+   | s4. \sd s8 s s \su
+ 
+   \barNumberCheck 81
+-  | s4. -\sustainShift \sd s8 s s \su
++  | s4. \sd s8 s s \su
+   | s8 \sd s s \su s \sd s s \su
+   | s4. \sd s8 s s \su
+-  | s8 -\sustainShift \sd s s \su s \sd s s \su
++  | s8 \sd s s \su s \sd s s \su
+   | \repeat unfold 3 { s8 \sd s s \su s \sd s s \su }
+-  | s2. -\sustainShift \sd
++  | s2. \sd
+   | s2.
+   | s4. s4. \su |
+ }

@@ -1,0 +1,13 @@
+diff --git i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/common/definitions.ily w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/common/definitions.ily
+index 5cfad03fe..50be0b42f 100644
+--- i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/common/definitions.ily
++++ w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/common/definitions.ily
+@@ -59,7 +59,7 @@ hairpinAddPad = \once \override Hairpin.bound-padding = #3
+ 
+ fingerNoStaffPad = \temporary \override Fingering.staff-padding = #'()
+ revFingerNoStaffPad = \revert Fingering.staff-padding
+-fingerNoPad = \once \override Fingering.padding = #'()
++fingerNoPad = {}
+ fingerUnderSlur = \override Fingering #'avoid-slur = #'inside
+ fingerLeft = \set fingeringOrientations = #'(left)
+ fingerDown = \set fingeringOrientations = #'(down)

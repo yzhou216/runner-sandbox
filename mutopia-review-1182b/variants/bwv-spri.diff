@@ -1,0 +1,13 @@
+diff --git i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/common/definitions.ily w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/common/definitions.ily
+index 5cfad03fe..dd3a36966 100644
+--- i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/common/definitions.ily
++++ w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/common/definitions.ily
+@@ -68,7 +68,7 @@ scriptUnderSlur = \temporary \override Script #'avoid-slur = #'inside
+ scriptStaffPad = \temporary \override Script.staff-padding = #1.0
+ scriptPadHalf = \temporary \override Script.padding = #0.5
+ scriptPadQuart = \temporary \override Script.padding = #0.25
+-scriptPriorityA = \temporary \override Staff.TextScript.outside-staff-priority = #200  %place textscript under dynamic spanner
++scriptPriorityA = {}
+ 
+ beamLessSlant = \once \override Beam.damping = #4
+ 

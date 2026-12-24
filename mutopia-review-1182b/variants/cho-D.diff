@@ -1,0 +1,13 @@
+diff --git i/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly w/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly
+index 6444a04cf..3826fb327 100644
+--- i/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly
++++ w/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly
+@@ -123,7 +123,7 @@ rightHandUpper = \relative {
+   \voiceOne
+   | bf'4. \forceHShift af ) ~
+   \oneVoice
+-  | <f af>8 <af df> -\shapeSlurD ( <af df g> <af df bf'> <af df af'> <af df f>
++  | <f af>8 <af df> ( <af df g> <af df bf'> <af df af'> <af df f>
+   \voiceOne
+   | ef'4.-> f-> ) ~
+   \oneVoice

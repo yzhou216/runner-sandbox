@@ -1,0 +1,15 @@
+diff --git i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/common/definitions.ily w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/common/definitions.ily
+index 5cfad03fe..e61d573ab 100644
+--- i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/common/definitions.ily
++++ w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/common/definitions.ily
+@@ -61,8 +61,8 @@ fingerNoStaffPad = \temporary \override Fingering.staff-padding = #'()
+ revFingerNoStaffPad = \revert Fingering.staff-padding
+ fingerNoPad = \once \override Fingering.padding = #'()
+ fingerUnderSlur = \override Fingering #'avoid-slur = #'inside
+-fingerLeft = \set fingeringOrientations = #'(left)
+-fingerDown = \set fingeringOrientations = #'(down)
++fingerLeft = {}
++fingerDown = {}
+ 
+ scriptUnderSlur = \temporary \override Script #'avoid-slur = #'inside
+ scriptStaffPad = \temporary \override Script.staff-padding = #1.0
