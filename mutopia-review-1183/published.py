@@ -58,7 +58,8 @@ def norm_pub(piece, zipname, m):
 
 def norm_head(piece, zipname, m):
     m2 = re.sub(r"-(a4|let)\.pdf$", ".pdf", m)
-    size = "let" if m.endswith("-let.pdf") else "a4" if m.endswith("-a4.pdf") else ""
+    size = ("let" if m.endswith("-let.pdf") or "-let" in zipname
+            else "a4" if m.endswith("-a4.pdf") or "-a4" in zipname else "")
     stem, ext = os.path.splitext(m2)
     if piece == "k130":
         mm = re.fullmatch(r"k130(-\d+)?", stem)

@@ -1,0 +1,10 @@
+--- a/ftp/MozartWA/KV130/k130/k130-lys/defs.ly
++++ b/ftp/MozartWA/KV130/k130/k130-lys/defs.ly
+@@ -137,7 +137,6 @@
+   \skip 2.*15
+ 
+   s2
+-  \once \override TextScript.extra-offset = #'(-8 . 4)
+   s4^ \markup{\large "Trio."}
+ }
+ 

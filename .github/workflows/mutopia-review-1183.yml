@@ -26,14 +26,14 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}-run2
+  group: ${{ github.workflow }}-${{ github.ref }}-run3
   cancel-in-progress: true
 env:
   PROJECT: MutopiaProject/MutopiaProject
-  HEAD_SHA: 3541cb1b86ff9532e145c0e9e90565157ece4aa5
+  HEAD_SHA: 610f5e9ea1c06c575a86bc528bdca0b876f2564c
   BASE_SHA: bf927fe0eb6c1c590b7e50265388605ff207ac12
   REUSE_RUN: "51539746425"
-  ONLY: ""
+  ONLY: "k130-2-139e118 k130-3-3541cb1 op76-n5-1-dffde58 k130-trio op76-n5-slurdown k130-crescdefs"
   PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-review-1183
 defaults:

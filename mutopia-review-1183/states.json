@@ -326,5 +326,35 @@
   "patch": "patches/op76-n6-noapp.patch",
   "head": false,
   "fresh": true
+ },
+ {
+  "state": "k130-trio",
+  "sha": "610f5e9ea1c06c575a86bc528bdca0b876f2564c",
+  "piece": "MozartWA/KV130/k130",
+  "kind": "variant",
+  "parent": "k130-3-3541cb1",
+  "patch": "patches/k130-trio.patch",
+  "head": false,
+  "fresh": true
+ },
+ {
+  "state": "op76-n5-slurdown",
+  "sha": "4ac534add8e82367d4128a00685435f517f146ea",
+  "piece": "HaydnFJ/O76/op76-n5",
+  "kind": "variant",
+  "parent": "op76-n5-1-dffde58",
+  "patch": "patches/op76-n5-slurdown.patch",
+  "head": false,
+  "fresh": true
+ },
+ {
+  "state": "k130-crescdefs",
+  "sha": "332266851a95dacf3f83d659ddd3c294d2c5c61a",
+  "piece": "MozartWA/KV130/k130",
+  "kind": "variant",
+  "parent": "k130-2-139e118",
+  "patch": "patches/k130-crescdefs.patch",
+  "head": false,
+  "fresh": true
  }
 ]
