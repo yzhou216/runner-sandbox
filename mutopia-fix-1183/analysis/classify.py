@@ -1,0 +1,83 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Classify the contacts of a report directory: drop artifacts of the
+# classifier and normal contacts, keep the rest.
+import sys, csv, os, collections, json
+
+DIGITS = {"zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"}
+
+
+def bb(s):
+    return tuple(float(v) for v in s.split(","))
+
+
+def staves(d):
+    st = collections.defaultdict(list)
+    sysrows = list(csv.DictReader(open(os.path.join(d, "systems.tsv")), delimiter="\t"))
+    gaps = list(csv.DictReader(open(os.path.join(d, "gaps.tsv")), delimiter="\t"))
+    g = collections.defaultdict(list)
+    for r in gaps:
+        if r["kind"] == "staff":
+            g[(r["key"], r["page"], r["system"])].append(r)
+    for r in sysrows:
+        k = (r["key"], r["page"], r["system"])
+        tops = [float(r["top"])] + [float(x["y_lower"]) for x in sorted(g[k], key=lambda x: int(x["index"]))]
+        bots = [float(x["y_upper"]) for x in sorted(g[k], key=lambda x: int(x["index"]))] + [float(r["bottom"])]
+        for t, b in zip(tops, bots):
+            st[(r["key"], r["page"])].append((t, b, float(r["ss"]), float(r["x0"]), float(r["x1"])))
+    return st
+
+
+def classify(r, ST):
+    a, b = r["clsA"], r["clsB"]
+    A, B = bb(r["bboxA"]), bb(r["bboxB"])
+    pair = {a, b}
+    S = ST.get((r["key"], r["page"]), [])
+    ss = S[0][2] if S else 5.0
+    if pair == {"brtip", "stem"}:
+        t, s = (A, B) if a == "brtip" else (B, A)
+        if abs(t[0] - s[0]) < 0.3:
+            return "art:bracket"
+    if "diag" in pair:
+        dg = A if a == "diag" else B
+        other = b if a == "diag" else a
+        w, h = dg[2] - dg[0], dg[3] - dg[1]
+        if w > 3 * ss and h < 0.9 * ss and other in ("staff", "stem"):
+            return "art:mmrest"
+        if other == "fing":
+            return "art:figure-slash"
+    if pair == {"staff", "text"}:
+        t = B if b == "text" else A
+        name = r["nameB"] if b == "text" else r["nameA"]
+        cy = (t[1] + t[3]) / 2
+        for top, bot, sss, x0, x1 in S:
+            if top - 0.6 <= (A if a == "staff" else B)[1] + 0.25 <= bot + 0.6:
+                inside = top < cy < bot
+                if name in DIGITS:
+                    return "ok:digit-inside" if inside else "tuplet-on-staff"
+                return "text-in-staff" if inside else "text-on-staff"
+        return "text-staff?"
+    return "x:" + "x".join(sorted(pair))
+
+
+def main():
+    d = sys.argv[1]
+    ST = staves(d)
+    rows = [r for r in csv.DictReader(open(os.path.join(d, "contacts.tsv")), delimiter="\t")
+            if float(r["area"]) > 0 or float(r["dist"]) == 0]
+    out = []
+    for r in rows:
+        r["cat"] = classify(r, ST)
+        out.append(r)
+    c = collections.Counter(r["cat"] for r in out)
+    kept = [r for r in out if not r["cat"].startswith(("art:", "ok:"))]
+    print(f"{os.path.basename(d)}: {len(rows)} contacts, {len(kept)} kept; " + ", ".join(f"{k} {v}" for k, v in sorted(c.items())))
+    if len(sys.argv) > 2:
+        w = csv.DictWriter(open(sys.argv[2], "w"), fieldnames=list(out[0].keys()), delimiter="\t", lineterminator="\n")
+        w.writeheader()
+        w.writerows(kept)
+
+
+main()

@@ -1,0 +1,397 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Fix of MutopiaProject/MutopiaProject#1183 (treewide/entries): the rebuilt
+# series, which is not pushed yet, comes from mutopia-fix-1183/series.bundle
+# on treewide/pitch at BASE_SHA.  The engrave jobs engrave, with the build of
+# each commit, LilyPond 2.26.0 of its flake, and point-and-click on, each
+# piece at the base and at each commit of the series that changes it, and
+# the variants of mutopia-fix-1183/states.json, then measure the ink contacts
+# (measure.py).  The fmt job runs nix fmt at each commit (fmtcheck.sh) and
+# lint-commits.  The identical job engraves pairs of commits with the
+# unchanged build and compares the files byte for byte.  The strict job runs
+# make --keep-going check with LC_ALL=C on the series with the rest of
+# strict-ci rebased onto it (strict.bundle).  The compare job compares each
+# state with its parent (compare.py).  The published job compares the head
+# of each piece with the files of www.mutopiaproject.org (published.py).
+name: mutopia fix 1183
+on:
+  push:
+    paths:
+      - mutopia-fix-1183/run-main.txt
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  HEAD_SHA: 2ec7583c1d0be6d59843ff133c4b2811e3c4fb96
+  BASE_SHA: 1b772e632c27a196da8d15676cf78046f2fb5286
+  REUSE_RUN: ""
+  ONLY: ""
+  PIECES: MozartWA/KV130/k130 HandelGF/hallelujah HaydnFJ/O76 VivaldiA/O3/vivaldi-o3
+  IDENTICAL: "ffd3815d63f1ac88841a0c514e799f444fac5b7a:MozartWA/KV130/k130"
+  PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
+  SESSION: sandbox/mutopia-fix-1183
+defaults:
+  run:
+    shell: bash
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: m
+        run: |
+          # shellcheck disable=SC2016
+          jq --compact-output --arg only "$ONLY" \
+            'if $only == "" then . else map(select(.state as $s | $only | split(" ") | index($s))) end' \
+            mutopia-review-1183/states.json >states.run.json
+          printf 'matrix=%s\n' "$(cat states.run.json)" >>"$GITHUB_OUTPUT"
+  engrave:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      STATE: ${{ matrix.state }}
+      SHA: ${{ matrix.sha }}
+      PIECE: ${{ matrix.piece }}
+      PATCH: ${{ matrix.patch }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        if: env.REUSE_RUN == '' || matrix.fresh
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.BASE_SHA }}
+          fetch-depth: 1
+          path: mutopia
+      - name: Check out the state
+        if: env.REUSE_RUN == '' || matrix.fresh
+        working-directory: mutopia
+        run: |
+          git fetch --quiet "../$SESSION/series.bundle" refs/heads/fix-1183b:refs/heads/series
+          [[ $(git rev-parse series) == "$HEAD_SHA" ]]
+          git merge-base --is-ancestor "$SHA" "$HEAD_SHA"
+          git checkout --quiet "$SHA"
+          [[ $(git rev-parse HEAD) == "$SHA" ]]
+          if [[ -n $PATCH ]]; then
+            git apply --verbose "../$SESSION/$PATCH"
+          fi
+          sed --in-place 's/--define-default=no-point-and-click/--define-default=point-and-click/' build-aux/engrave-piece.sh
+          [[ $(grep --count -- '--define-default=point-and-click' build-aux/engrave-piece.sh) == 1 ]]
+          find ftp -xtype l -print -delete
+          git log -1 --format='%H %s'
+          git diff --stat
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Engrave the piece with the build of the state
+        if: env.REUSE_RUN == '' || matrix.fresh
+        working-directory: mutopia
+        run: |
+          # shellcheck disable=SC2016
+          nix develop --command bash -c '
+            bash "../$SESSION/wrap.sh" ../wrap
+            export PATH=$PWD/../wrap:$PATH
+            lilypond --version | head -n 1
+            make --keep-going --jobs="$(nproc)" PIECES_UNDER="$PIECE" pieces 2>&1 | tail -n 40 || true
+            make PIECES_UNDER="$PIECE" check-pieces >../check-pieces.txt 2>&1; echo "check-pieces $?" >>../check-pieces.txt
+            make PIECES_UNDER="$PIECE" check-glyphs >../check-glyphs.txt 2>&1; echo "check-glyphs $?" >>../check-glyphs.txt
+          ' || true
+          cat ../check-pieces.txt ../check-glyphs.txt || true
+          mkdir -p build/logs build/meta build/ly dist/ftp
+          cp ../check-pieces.txt ../check-glyphs.txt build/ || true
+          tar --create --file=../pdfs.tar build/check-pieces.txt build/check-glyphs.txt "build/logs/$PIECE.log" "build/meta/$PIECE.scm" "dist/ftp/$PIECE" "build/ly/$PIECE" ||
+            tar --create --file=../pdfs.tar build/logs build/meta
+      - uses: actions/download-artifact@v8
+        if: env.REUSE_RUN != '' && !matrix.fresh
+        with:
+          name: pdfs-${{ matrix.state }}
+          run-id: ${{ env.REUSE_RUN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: .
+      - name: Measure
+        run: |
+          mkdir -p work report
+          tar --extract --file=pdfs.tar --directory=work
+          meta=work/build/meta/$PIECE.scm
+          if [[ -f $meta ]]; then
+            sed --quiet 's/^ (status \. \([a-z]*\))$/\1/p' "$meta" >report/status.txt
+            cp "$meta" report/meta.scm
+          else
+            echo missing >report/status.txt
+          fi
+          cp "work/build/logs/$PIECE.log" report/piece.log || true
+          cp work/build/check-pieces.txt work/build/check-glyphs.txt report/ || true
+          cat report/status.txt
+          grep --extended-regexp --ignore-case 'warning|error|assertion|programming|compress|not smart' report/piece.log | head -n 60 || true
+          if [[ -d work/dist/ftp/$PIECE ]]; then
+            nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/measure.py" "work/dist/ftp/$PIECE" report "work/build/ly/$PIECE"
+            wc -l report/*.tsv
+          fi
+      - name: Draw contact sheets and find ink past the edges
+        if: matrix.head || matrix.kind == 'variant'
+        run: |
+          mkdir -p sheets
+          # shellcheck disable=SC2016
+          if [[ -s report/contacts.tsv && -d work/dist/ftp/$PIECE ]]; then
+            nix shell --impure --expr "$PYENV" --command bash -c '
+              python3 -I "$1/sample.py" report/contacts.tsv 4 >sheets/rows.tsv
+              python3 -I "$1/crops.py" "work/dist/ftp/$2" sheets/rows.tsv "sheets/$3"
+              python3 -I "$1/edges.py" "work/dist/ftp/$2" >report/edges.tsv
+            ' _ "$SESSION" "$PIECE" "$STATE"
+            wc -l report/edges.tsv
+            head -n 20 report/edges.tsv
+          fi
+      - if: always() && (matrix.head || matrix.kind == 'variant')
+        uses: actions/upload-artifact@v7
+        with:
+          name: sheets-${{ matrix.state }}
+          path: sheets
+          retention-days: 30
+      - if: always()
+        run: tar --create --file=report.tar report
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: report-${{ matrix.state }}
+          path: report.tar
+          retention-days: 30
+      - if: always() && (env.REUSE_RUN == '' || matrix.fresh)
+        uses: actions/upload-artifact@v7
+        with:
+          name: pdfs-${{ matrix.state }}
+          path: pdfs.tar
+          retention-days: 14
+  fmt:
+    if: github.run_attempt == 1 && !contains(github.event.head_commit.message, '[no-fmt]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.BASE_SHA }}
+          fetch-depth: 1
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Run nix fmt at each commit and lint-commits
+        working-directory: mutopia
+        run: |
+          git fetch --quiet "../$SESSION/series.bundle" refs/heads/fix-1183b:refs/heads/series
+          git checkout --quiet "$HEAD_SHA"
+          mkdir -p ../repro
+          nix develop --command lint-commits "$BASE_SHA" "$HEAD_SHA" 2>&1 | tee ../repro/lint-commits.txt
+          bash -x "../$SESSION/fmtcheck.sh" ../repro/fmt "$BASE_SHA" "$HEAD_SHA" 2>../repro/fmt.trace
+          cat ../repro/fmt/fmt.txt
+          wc -c ../repro/fmt/*.diff || true
+          ! grep --quiet --invert-match ' clean \| no LilyPond files' ../repro/fmt/fmt.txt
+  identical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.BASE_SHA }}
+          fetch-depth: 1
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Engrave each pair with the unchanged build and compare
+        working-directory: mutopia
+        run: |
+          git fetch --quiet "../$SESSION/series.bundle" refs/heads/fix-1183b:refs/heads/series
+          mkdir -p ../identical
+          for pair in $IDENTICAL; do
+            commit=${pair%%:*} piece=${pair#*:}
+            for c in "$commit^" "$commit"; do
+              git checkout --quiet --force "$c"
+              rm -rf dist build
+              nix develop --command make --keep-going --jobs="$(nproc)" PIECES_UNDER="$piece" pieces >/dev/null 2>&1 || true
+              (cd "dist/ftp/$piece" && sha256sum -- * | grep --invert-match -- '-lys.zip$') >"../identical/$(git rev-parse --short "$c").sha256"
+            done
+            p=$(git rev-parse --short "$commit^") n=$(git rev-parse --short "$commit")
+            cat "../identical/$n.sha256"
+            if diff "../identical/$p.sha256" "../identical/$n.sha256"; then
+              echo "$commit $piece identical" | tee --append ../identical/result.txt
+            else
+              echo "$commit $piece DIFFERENT" | tee --append ../identical/result.txt
+            fi
+          done
+          ! grep --quiet DIFFERENT ../identical/result.txt
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: identical
+          path: identical
+          retention-days: 30
+  strict:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.BASE_SHA }}
+          fetch-depth: 1
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Run make --keep-going check on the series with strict-ci
+        working-directory: mutopia
+        run: |
+          git fetch --quiet "../$SESSION/series.bundle" refs/heads/fix-1183b:refs/heads/series
+          git fetch --quiet "../$SESSION/strict.bundle" refs/heads/fix-strict:refs/heads/strict
+          git checkout --quiet strict
+          git log -1 --format='%H %s'
+          mkdir -p ../strict
+          # shellcheck disable=SC2086
+          LC_ALL=C nix develop --command make --keep-going --jobs="$(nproc)" PIECES_UNDER="$PIECES" check 2>&1 | tail -n 200 | tee ../strict/check.txt
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: strict
+          path: strict
+          retention-days: 30
+      - if: always()
+        run: tar --create --file=repro.tar repro
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: repro
+          path: repro.tar
+          retention-days: 30
+  compare:
+    needs: engrave
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: report-*
+          path: dl
+      - name: Unpack
+        run: |
+          mkdir -p reports
+          for d in dl/report-*; do
+            s=${d#dl/report-}
+            mkdir -p "reports/$s"
+            tar --extract --file="$d/report.tar" --directory="reports/$s" --strip-components=1
+          done
+      - name: Compare
+        run: |
+          # shellcheck disable=SC2016
+          jq --arg only "$ONLY" \
+            'if $only == "" then . else map(select(.state as $s | $only | split(" ") | index($s))) end' \
+            "$SESSION/states.json" >states.run.json
+          nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/compare.py" states.run.json reports out
+          cat out/summary.txt
+          mkdir -p out/reports
+          cp -r reports/. out/reports/
+          find out/reports -name 'meta.scm' -delete
+      - if: always()
+        run: tar --create --file=out.tar out
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: out
+          path: out.tar
+          retention-days: 30
+  published:
+    needs: engrave
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v8
+        if: env.REUSE_RUN != ''
+        with:
+          pattern: pdfs-*
+          run-id: ${{ env.REUSE_RUN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: dl
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: pdfs-*
+          path: dl
+      - name: Compare the heads with the published files
+        run: |
+          mkdir -p out w pub
+          for d in dl/pdfs-*; do
+            s=${d#dl/pdfs-}
+            mkdir -p "w/$s"
+            tar --extract --file="$d/pdfs.tar" --directory="w/$s"
+          done
+          # shellcheck disable=SC2016
+          jq --raw-output '.[] | select(.head or .kind == "variant") | [.state, .piece] | join(" ")' "$SESSION/states.json" |
+            while read -r state piece; do
+              dir=w/$state/dist/ftp/$piece
+              [[ -d $dir ]] || { echo "no output for $state"; continue; }
+              name=${piece##*/}
+              case $state in
+                *-[0-9]-*)
+                  mkdir -p "pub/$name"
+                  for f in "$dir"/*; do
+                    b=${f##*/}
+                    case $b in *-lys.zip | *-preview.*) continue ;; esac
+                    curl --silent --show-error --fail --location --max-time 120 --output "pub/$name/$b" \
+                      "https://www.mutopiaproject.org/ftp/$piece/$b" || echo "missing published $piece/$b"
+                  done
+                  ls -l "pub/$name"
+                  nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/published.py" "$name" "$dir" "pub/$name" out
+                  ;;
+              esac
+              nix shell --impure --expr "$PYENV" --command bash -c \
+                'for f in "$1"/*.pdf "$1"/*-pdfs.zip; do
+                   [[ -e $f ]] || continue
+                   case $f in *.zip) t=$(mktemp -d) && unzip -q -o "$f" -d "$t" && python3 -I "$2" "$t" cresc ;; *) python3 -I "$2" "$(dirname "$f")" cresc ;; esac
+                 done' _ "$dir" "$SESSION/findtext.py" | sort -u >"out/$state.cresc.tsv" || true
+            done
+          head -n 100 out/*.midi.tsv out/*.pages.tsv
+          cat out/*.names.txt | head -n 400
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: published
+          path: out
+          retention-days: 30
