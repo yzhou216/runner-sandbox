@@ -1,0 +1,122 @@
+--- a/ftp/BachJS/BWV542/bwv542/bwv542.ly
++++ b/ftp/BachJS/BWV542/bwv542/bwv542.ly
+@@ -32,13 +32,13 @@
+   ragged-last-bottom = ##f
+ }
+ 
+-#(set-default-paper-size "a4" 'landscape)
++#(set-default-paper-size "a4landscape")
+ #(set-global-staff-size 18)
+ diffdot           = { \override Staff.NoteCollision.merge-differently-dotted = ##t }
+ forceshift        = { \once \override NoteColumn.force-hshift = #1 }
+-halsdown          = { \stemDown \tieDown \slurDown }
+-halsneutral       = { \stemNeutral \tieNeutral \slurNeutral }
+-halsup            = { \stemUp \tieUp \slurUp}
++halsdown          = { }
++halsneutral       = { }
++halsup            = { }
+ mmrestdow         = { \once \override MultiMeasureRest.extra-offset = #'(0 . -1) }
+ mmrestdown        = { \once \override MultiMeasureRest.staff-position = #-2 }
+ mmrestdownn       = { \once \override MultiMeasureRest.staff-position = #-4 }
+@@ -118,7 +118,7 @@
+     gis16 g! f! as g f es! d \shifttieup es2~ \break
+     %% Takt 40 ==================================================
+     es4 d~ d16 c b d c b a g
+-    fis8 a g b~ b16[ \tieDown es~ es32 d c h] c[ b as g as c b as]
++    fis8 a g b~ b16[  es~ es32 d c h] c[ b as g as c b as]
+     g32[ fis es'8 d32 cis] \halsneutral b'[ as g fis g a fis g~] g[ a b16~ b32 a g fis ] \halsup g[ f e f es d cis! d~] \break
+     d16[ c!32 h c8~] c32[ b a16 b32 a g16~] g32[ fis! e! fis g c a16] g8 fis16. g32
+     g4 d'32\rest e,![ dis e e16.\prallprall dis64 e ] b'!32[ e, dis e e16.\prallprall dis64 e ] des'4~
+@@ -202,7 +202,7 @@
+     \shiftOn des4 b8\rest \halsup des a!4 ais
+     h!4 a! g c!
+     h!4 c~ \override Stem.details.beamed-lengths = #'( 4.0 ) c8 h \revert Stem.details.beamed-lengths ais4~
+-    ais8 h! h\rest c! \tieDown h!4~ \halsdown h8 d~
++    ais8 h! h\rest c!  h!4~ \halsdown h8 d~
+     d2~ d16 c h d c b a! g
+     %% Takt 40 ==================================================
+     fis8 a~ a16 c b a g8 fis g es
+@@ -291,8 +291,8 @@
+     c16 h8. c8 d c c\rest s4
+     s2 s4 es8\rest \halsup \halsdown b'~
+     b16 a b a b8 es,\rest d4\rest es8\rest <<
+-      \new Voice { \shiftOnn \stemUp c' }
+-      \new Voice { \stemDown a }
++      \new Voice { \shiftOnn  c' }
++      \new Voice {  a }
+     >>
+     \shiftOff h1
+   }
+@@ -344,7 +344,7 @@
+     fis8 e \staffdown <<
+       \new Voice { \halsup dis8 a16 c \staffup dis8 \forceshift g16 fis \staffdown e4 }
+       \new Voice {
+-        \halsdown s8 \shiftOn a,~ \stemUp a a\rest a\rest cis8~
++        \halsdown s8 \shiftOn a,~  a a\rest a\rest cis8~
+         cis8[ h]
+       }
+     >> a8\rest fis' h, e! d!4~
+@@ -356,7 +356,7 @@
+     c4 a\rest f2\rest
+     s1
+     s2 s4 s8 \staffup \staffdown g'16 f!
+-    e4~ e8 s8 s4 a,8\rest << \new Voice { \stemUp d8 } \new Voice { \stemUp \shiftOn a8 } >>
++    e4~ e8 s8 s4 a,8\rest << \new Voice {  d8 } \new Voice {  \shiftOn a8 } >>
+     <d g,>1
+   }
+ }
+@@ -453,12 +453,12 @@
+     s1*4
+     %% Takt  5 ==================================================
+     s1*4
+-    s4 r r8 \tieNeutral f16\f d h c d8
++    s4 r r8  f16\f d h c d8
+     %% Takt 10 ==================================================
+     g,16 h c8~ c c16 a fis g a8~ a4~
+     a8 g16 fis g a b!8~ b4. a16 g~
+     g8 f!16 e f g a f d f g8~ g16 a b g
+-    e8 a16 g f e d cis d e f \tieDown d~ d4
++    e8 a16 g f e d cis d e f  d~ d4
+     e4 s4 s2
+     %% Takt 15 ==================================================
+     s1*5
+@@ -834,10 +834,10 @@
+     f16 g es f d8 b es16 d c b a8 b16 c
+     d16 es c d b8 fis' g c, b fis'
+     g8 c, b fis' <<
+-      \new Voice { \stemUp             g  a d, fis!      g4.^\fermata }
+-      \new Voice { \stemUp   \shiftOn  s4. d8           d4.  }
+-      \new Voice { \stemUp   \shiftOnn s4. c8           h4.  }
+-      \new Voice { \stemDown           b8\rest c b a    g4.  }
++      \new Voice {              g  a d, fis!      g4.^\fermata }
++      \new Voice {    \shiftOn  s4. d8           d4.  }
++      \new Voice {    \shiftOnn s4. c8           h4.  }
++      \new Voice {            b8\rest c b a    g4.  }
+     >> \bar "|."
+   }
+ }
+@@ -911,8 +911,8 @@
+     g8 e a, a' f16 g e f d8 f
+     g16 b d, g b, d g, d' e f d e c8 e
+     %% Takt 55 ==================================================
+-    f8 g a16 b a b c d b c \stemUp a8 \clef "treble" a'~
+-    \stemNeutral a4 g2 \shifttiedown f4~
++    f8 g a16 b a b c d b c  a8 \clef "treble" a'~
++     a4 g2 \shifttiedown f4~
+     f4 e r8 c f e
+     f4 r8 b, c16 g' g, g' g, g' g, g'
+     g,8 g' c h c4 r8 f,
+@@ -923,10 +923,10 @@
+     \clef "bass" c16 d b c a c fis, a g b d, g b, d g, c
+     \halsup d16 a e' a, fis' g e fis g d a' d, b' d, c' d,
+     %% Takt 65 ==================================================
+-    \staffup d'8. e16 fis!4 g8. a16 \dotsDown b8. \dotsNeutral cis,16
++    \staffup d'8. e16 fis!4 g8. a16  b8.  cis,16
+     <<
+-      \new Voice { \stemDown a'4 }
+-      \new Voice { \stemUp \shiftOn d,4 }
++      \new Voice {  a'4 }
++      \new Voice {  \shiftOn d,4 }
+     >> r8 d' g16 f! es! d c es d c
+     b4 r8 b es16 d c b a c b a
+     g4 g4\rest g8\rest d g fis

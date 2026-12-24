@@ -1,0 +1,65 @@
+--- a/ftp/BachJS/BWV542/bwv542/bwv542.ly
++++ b/ftp/BachJS/BWV542/bwv542/bwv542.ly
+@@ -32,7 +32,7 @@
+   ragged-last-bottom = ##f
+ }
+ 
+-#(set-default-paper-size "a4" 'landscape)
++#(set-default-paper-size "a4landscape")
+ #(set-global-staff-size 18)
+ diffdot           = { \override Staff.NoteCollision.merge-differently-dotted = ##t }
+ forceshift        = { \once \override NoteColumn.force-hshift = #1 }
+@@ -73,7 +73,7 @@
+     g8~[\mordent g32 b a g] fis[ g fis g g16.\prallprall \tuplet 3/2 { fis64 g a] }
+     es8~[ es32 f es d] c[ d c d d16.\prallprall \tuplet 3/2 { c64 d es] }
+     h8[ g32 h a! g] d'[ c h f' es d as' g] f8[ es32 d c h!] c[ g c d es c d es]
+-    g,8[ fis32 a c es] d[ c c'16~ c32 b! a g] fis[ g a c, d es a, b] c[ fis,! g a c, es d c] \break
++    g,8[ fis32 a c es] d[ c c'16~ c32 b! a g] fis[ g a c, d es a, b] c[ fis,! g a c, es d c] 
+     b32 \unten g[ fis g a b] \oben c d es c \unten g[ a h c] \oben d es
+     f! d \unten g,[ h c d] \oben es f g es \unten c[ h! c]\oben es f g
+     %% Takt  5 ==================================================
+@@ -102,29 +102,29 @@
+     g8 f f16\rest f,32[ g as b! c d!] es![ d c h c fis g a!] g[ fis e d] d'16 fis,
+     %% Takt 25 ==================================================
+     fis8 g s4 s2
+-    s1 \break
++    s1 
+     s1*3
+     %% Takt 30 ==================================================
+-    s1 \break
++    s1 
+     s4 a, b h
+     c2~ c4 c
+     des4 d es2~
+     es2 des
+     %% Takt 35 ==================================================
+-    fes4 fes8\rest fes dis4 \shifttieup e~ \break
++    fes4 fes8\rest fes dis4 \shifttieup e~ 
+     \shifttieup e4~ \override Stem.details.beamed-lengths = #'( 3.9 ) e8 dis~ dis~ e~ e[ dis] \revert Stem.details.beamed-lengths
+     e4 fis~ \override Stem.details.beamed-lengths = #'( 4.3 ) fis8 e16 dis \revert Stem.details.beamed-lengths e4~
+     \override Stem.details.beamed-lengths = #'( 3.9 ) e8 d! \revert Stem.details.beamed-lengths fis4~ fis8 e16 fis gis4~
+-    gis16 g! f! as g f es! d \shifttieup es2~ \break
++    gis16 g! f! as g f es! d \shifttieup es2~ 
+     %% Takt 40 ==================================================
+     es4 d~ d16 c b d c b a g
+     fis8 a g b~ b16[ \tieDown es~ es32 d c h] c[ b as g as c b as]
+-    g32[ fis es'8 d32 cis] \halsneutral b'[ as g fis g a fis g~] g[ a b16~ b32 a g fis ] \halsup g[ f e f es d cis! d~] \break
++    g32[ fis es'8 d32 cis] \halsneutral b'[ as g fis g a fis g~] g[ a b16~ b32 a g fis ] \halsup g[ f e f es d cis! d~] 
+     d16[ c!32 h c8~] c32[ b a16 b32 a g16~] g32[ fis! e! fis g c a16] g8 fis16. g32
+     g4 d'32\rest e,![ dis e e16.\prallprall dis64 e ] b'!32[ e, dis e e16.\prallprall dis64 e ] des'4~
+     %% Takt 45 ==================================================
+     \override Stem.details.beamed-lengths = #'( 4.4 ) des8 c~ \revert Stem.details.beamed-lengths
+-    c32[ b as! g as c e,16] f32[ g f e f as c,16] des32[ es des c des f as16] \break
++    c32[ b as! g as c e,16] f32[ g f e f as c,16] des32[ es des c des f as16] 
+     f'8\rest as, \shifttieupppp g4~ g32[ f' es d es g h,16] c4~
+     c32[ b! c d c es fis,16] g32[ b a g a c b a] b[ g a b c d e fis] \shifttieup g4~
+     \shifttieup g4~ g8 g\rest g4\rest g8\rest \once \override Stem.length = #'7.5 fis!
+@@ -829,7 +829,7 @@
+     c16 d b c a b c d b2~
+     b16 c! a b g b a g fis g e fis g b a c
+     %% Takt 110 =================================================
+-    b16 a g a fis8.\prallprall g16 g8 r r es' \break
++    b16 a g a fis8.\prallprall g16 g8 r r es' 
+     d4 r8 d g16 f! es d c8 d16 es
+     f16 g es f d8 b es16 d c b a8 b16 c
+     d16 es c d b8 fis' g c, b fis'

@@ -1,0 +1,33 @@
+--- a/ftp/BachJS/BWV542/bwv542/bwv542.ly
++++ b/ftp/BachJS/BWV542/bwv542/bwv542.ly
+@@ -32,21 +32,21 @@
+   ragged-last-bottom = ##f
+ }
+ 
+-#(set-default-paper-size "a4" 'landscape)
++#(set-default-paper-size "a4landscape")
+ #(set-global-staff-size 18)
+ diffdot           = { \override Staff.NoteCollision.merge-differently-dotted = ##t }
+ forceshift        = { \once \override NoteColumn.force-hshift = #1 }
+ halsdown          = { \stemDown \tieDown \slurDown }
+ halsneutral       = { \stemNeutral \tieNeutral \slurNeutral }
+ halsup            = { \stemUp \tieUp \slurUp}
+-mmrestdow         = { \once \override MultiMeasureRest.extra-offset = #'(0 . -1) }
+-mmrestdown        = { \once \override MultiMeasureRest.staff-position = #-2 }
+-mmrestdownn       = { \once \override MultiMeasureRest.staff-position = #-4 }
+-mmrestdownnn      = { \once \override MultiMeasureRest.staff-position = #-6 }
+-mmrestdownnnn     = { \once \override MultiMeasureRest.staff-position = #-8 }
+-mmrestup          = { \once \override MultiMeasureRest.staff-position = #4 }
+-mmrestupp         = { \once \override MultiMeasureRest.staff-position = #6 }
+-mmrestuppp        = { \once \override MultiMeasureRest.staff-position = #8 }
++mmrestdow         = { }
++mmrestdown        = { }
++mmrestdownn       = { }
++mmrestdownnn      = { }
++mmrestdownnnn     = { }
++mmrestup          = { }
++mmrestupp         = { }
++mmrestuppp        = { }
+ staffdown         = { \change Staff = "left" \halsup }
+ staffup           = { \change Staff = "right" \halsdown }
+ shifttiedown      = { \once \override Tie.extra-offset = #'( 0 . -0.5 ) }

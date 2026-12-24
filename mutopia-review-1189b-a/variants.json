@@ -1,65 +1,344 @@
 [
  {
-  "state": "bwv542-land",
+  "state": "bwv542-nohals",
   "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
   "piece": "BachJS/BWV542/bwv542",
   "kind": "variant",
-  "parent": "bwv542-2",
-  "patch": "variants/bwv542-land.diff",
+  "parent": "bwv542-land",
+  "patch": "variants/bwv542-nohals.diff",
   "head": false
  },
  {
-  "state": "bwv582-land",
+  "state": "bwv542-voices",
+  "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "piece": "BachJS/BWV542/bwv542",
+  "kind": "variant",
+  "parent": "bwv542-land",
+  "patch": "variants/bwv542-voices.diff",
+  "head": false
+ },
+ {
+  "state": "bwv542-noshift",
+  "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "piece": "BachJS/BWV542/bwv542",
+  "kind": "variant",
+  "parent": "bwv542-land",
+  "patch": "variants/bwv542-noshift.diff",
+  "head": false
+ },
+ {
+  "state": "bwv542-notieoff",
+  "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "piece": "BachJS/BWV542/bwv542",
+  "kind": "variant",
+  "parent": "bwv542-land",
+  "patch": "variants/bwv542-notieoff.diff",
+  "head": false
+ },
+ {
+  "state": "bwv542-nostemlen",
+  "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "piece": "BachJS/BWV542/bwv542",
+  "kind": "variant",
+  "parent": "bwv542-land",
+  "patch": "variants/bwv542-nostemlen.diff",
+  "head": false
+ },
+ {
+  "state": "bwv542-nomm",
+  "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "piece": "BachJS/BWV542/bwv542",
+  "kind": "variant",
+  "parent": "bwv542-land",
+  "patch": "variants/bwv542-nomm.diff",
+  "head": false
+ },
+ {
+  "state": "bwv542-nobreak",
+  "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "piece": "BachJS/BWV542/bwv542",
+  "kind": "variant",
+  "parent": "bwv542-land",
+  "patch": "variants/bwv542-nobreak.diff",
+  "head": false
+ },
+ {
+  "state": "bwv582-triolen",
   "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
   "piece": "BachJS/BWV582/bwv582",
   "kind": "variant",
-  "parent": "bwv582-4",
-  "patch": "variants/bwv582-land.diff",
+  "parent": "bwv582-land",
+  "patch": "variants/bwv582-triolen.diff",
   "head": false
  },
  {
-  "state": "bwv652-land",
+  "state": "bwv582-noslash",
+  "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "piece": "BachJS/BWV582/bwv582",
+  "kind": "variant",
+  "parent": "bwv582-land",
+  "patch": "variants/bwv582-noslash.diff",
+  "head": false
+ },
+ {
+  "state": "bwv582-notuppad",
+  "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "piece": "BachJS/BWV582/bwv582",
+  "kind": "variant",
+  "parent": "bwv582-land",
+  "patch": "variants/bwv582-notuppad.diff",
+  "head": false
+ },
+ {
+  "state": "bwv582-noscript",
+  "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "piece": "BachJS/BWV582/bwv582",
+  "kind": "variant",
+  "parent": "bwv582-land",
+  "patch": "variants/bwv582-noscript.diff",
+  "head": false
+ },
+ {
+  "state": "bwv582-nomm",
+  "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "piece": "BachJS/BWV582/bwv582",
+  "kind": "variant",
+  "parent": "bwv582-land",
+  "patch": "variants/bwv582-nomm.diff",
+  "head": false
+ },
+ {
+  "state": "bwv582-nohals",
+  "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "piece": "BachJS/BWV582/bwv582",
+  "kind": "variant",
+  "parent": "bwv582-land",
+  "patch": "variants/bwv582-nohals.diff",
+  "head": false
+ },
+ {
+  "state": "bwv582-voices",
+  "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "piece": "BachJS/BWV582/bwv582",
+  "kind": "variant",
+  "parent": "bwv582-land",
+  "patch": "variants/bwv582-voices.diff",
+  "head": false
+ },
+ {
+  "state": "bwv582-noshift",
+  "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "piece": "BachJS/BWV582/bwv582",
+  "kind": "variant",
+  "parent": "bwv582-land",
+  "patch": "variants/bwv582-noshift.diff",
+  "head": false
+ },
+ {
+  "state": "bwv582-ssp",
+  "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "piece": "BachJS/BWV582/bwv582",
+  "kind": "variant",
+  "parent": "bwv582-land",
+  "patch": "variants/bwv582-ssp.diff",
+  "head": false
+ },
+ {
+  "state": "bwv652-tsdown",
   "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
   "piece": "BachJS/BWV652/bwv652",
   "kind": "variant",
-  "parent": "bwv652-2",
-  "patch": "variants/bwv652-land.diff",
+  "parent": "bwv652-land",
+  "patch": "variants/bwv652-tsdown.diff",
   "head": false
  },
  {
-  "state": "bwv654-land",
+  "state": "bwv652-noscript",
+  "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "piece": "BachJS/BWV652/bwv652",
+  "kind": "variant",
+  "parent": "bwv652-land",
+  "patch": "variants/bwv652-noscript.diff",
+  "head": false
+ },
+ {
+  "state": "bwv652-nomm",
+  "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "piece": "BachJS/BWV652/bwv652",
+  "kind": "variant",
+  "parent": "bwv652-land",
+  "patch": "variants/bwv652-nomm.diff",
+  "head": false
+ },
+ {
+  "state": "bwv652-nohals",
+  "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "piece": "BachJS/BWV652/bwv652",
+  "kind": "variant",
+  "parent": "bwv652-land",
+  "patch": "variants/bwv652-nohals.diff",
+  "head": false
+ },
+ {
+  "state": "bwv652-ssp",
+  "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "piece": "BachJS/BWV652/bwv652",
+  "kind": "variant",
+  "parent": "bwv652-land",
+  "patch": "variants/bwv652-ssp.diff",
+  "head": false
+ },
+ {
+  "state": "bwv654-noscript",
   "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
   "piece": "BachJS/BWV654/bwv654",
   "kind": "variant",
-  "parent": "bwv654-2",
-  "patch": "variants/bwv654-land.diff",
+  "parent": "bwv654-land",
+  "patch": "variants/bwv654-noscript.diff",
   "head": false
  },
  {
-  "state": "bwv660-land",
+  "state": "bwv654-nohals",
+  "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "piece": "BachJS/BWV654/bwv654",
+  "kind": "variant",
+  "parent": "bwv654-land",
+  "patch": "variants/bwv654-nohals.diff",
+  "head": false
+ },
+ {
+  "state": "bwv654-ssp",
+  "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "piece": "BachJS/BWV654/bwv654",
+  "kind": "variant",
+  "parent": "bwv654-land",
+  "patch": "variants/bwv654-ssp.diff",
+  "head": false
+ },
+ {
+  "state": "bwv660-notsoff",
   "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
   "piece": "BachJS/BWV660/bwv660",
   "kind": "variant",
-  "parent": "bwv660-3",
-  "patch": "variants/bwv660-land.diff",
+  "parent": "bwv660-land",
+  "patch": "variants/bwv660-notsoff.diff",
   "head": false
  },
  {
-  "state": "bwv682-land",
+  "state": "bwv660-voices",
+  "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "piece": "BachJS/BWV660/bwv660",
+  "kind": "variant",
+  "parent": "bwv660-land",
+  "patch": "variants/bwv660-voices.diff",
+  "head": false
+ },
+ {
+  "state": "bwv660-noshift",
+  "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "piece": "BachJS/BWV660/bwv660",
+  "kind": "variant",
+  "parent": "bwv660-land",
+  "patch": "variants/bwv660-noshift.diff",
+  "head": false
+ },
+ {
+  "state": "bwv660-notieoff",
+  "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "piece": "BachJS/BWV660/bwv660",
+  "kind": "variant",
+  "parent": "bwv660-land",
+  "patch": "variants/bwv660-notieoff.diff",
+  "head": false
+ },
+ {
+  "state": "bwv660-ssp",
+  "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "piece": "BachJS/BWV660/bwv660",
+  "kind": "variant",
+  "parent": "bwv660-land",
+  "patch": "variants/bwv660-ssp.diff",
+  "head": false
+ },
+ {
+  "state": "bwv682-nohals",
   "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
   "piece": "BachJS/BWV682/bwv682",
   "kind": "variant",
-  "parent": "bwv682-3",
-  "patch": "variants/bwv682-land.diff",
+  "parent": "bwv682-land",
+  "patch": "variants/bwv682-nohals.diff",
   "head": false
  },
  {
-  "state": "bwv769-land",
+  "state": "bwv682-beam",
+  "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "piece": "BachJS/BWV682/bwv682",
+  "kind": "variant",
+  "parent": "bwv682-land",
+  "patch": "variants/bwv682-beam.diff",
+  "head": false
+ },
+ {
+  "state": "bwv682-ssp",
+  "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "piece": "BachJS/BWV682/bwv682",
+  "kind": "variant",
+  "parent": "bwv682-land",
+  "patch": "variants/bwv682-ssp.diff",
+  "head": false
+ },
+ {
+  "state": "bwv769-nostemoff",
   "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
   "piece": "BachJS/BWV769/bwv769",
   "kind": "variant",
-  "parent": "bwv769-4",
-  "patch": "variants/bwv769-land.diff",
+  "parent": "bwv769-land",
+  "patch": "variants/bwv769-nostemoff.diff",
+  "head": false
+ },
+ {
+  "state": "bwv769-notie",
+  "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "piece": "BachJS/BWV769/bwv769",
+  "kind": "variant",
+  "parent": "bwv769-land",
+  "patch": "variants/bwv769-notie.diff",
+  "head": false
+ },
+ {
+  "state": "bwv769-nohals",
+  "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "piece": "BachJS/BWV769/bwv769",
+  "kind": "variant",
+  "parent": "bwv769-land",
+  "patch": "variants/bwv769-nohals.diff",
+  "head": false
+ },
+ {
+  "state": "bwv769-voices",
+  "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "piece": "BachJS/BWV769/bwv769",
+  "kind": "variant",
+  "parent": "bwv769-land",
+  "patch": "variants/bwv769-voices.diff",
+  "head": false
+ },
+ {
+  "state": "bwv769-noshift",
+  "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "piece": "BachJS/BWV769/bwv769",
+  "kind": "variant",
+  "parent": "bwv769-land",
+  "patch": "variants/bwv769-noshift.diff",
+  "head": false
+ },
+ {
+  "state": "bwv769-ssp",
+  "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
+  "piece": "BachJS/BWV769/bwv769",
+  "kind": "variant",
+  "parent": "bwv769-land",
+  "patch": "variants/bwv769-ssp.diff",
   "head": false
  }
 ]

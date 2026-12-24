@@ -1,0 +1,191 @@
+--- a/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly
++++ b/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly
+@@ -31,19 +31,19 @@
+ }
+ 
+ % Settings for A4 paper format
+-#(set-default-paper-size "a4" 'landscape)
++#(set-default-paper-size "a4landscape")
+ tiecontrolpoints = { \once\override Tie.control-points = #'( ( 1 . -2 ) ( 5 . 3 ) ( 44 . 5.5 ) ( 46.5 . -2 ) ) }
+ 
+ % Settings for Letter paper format
+ %{
+-#(set-default-paper-size "letter" 'landscape)
++#(set-default-paper-size "letterlandscape")
+ tiecontrolpoints = { \once\override Tie.control-points = #'( ( 1 . -2 ) ( 5 . 3 ) ( 41 . 5.5 ) ( 43.2 . -2 ) ) }
+ %}
+ 
+ #(set-global-staff-size 18)
+-halsdown = { \stemDown \tieDown \slurDown }
+-halsneutral = { \stemNeutral \tieNeutral \slurNeutral }
+-halsup = { \stemUp \tieUp \slurUp}mmrestdown = { \once \override MultiMeasureRest.staff-position = #-2 }
++halsdown = { }
++halsneutral = { }
++halsup = { }mmrestdown = { \once \override MultiMeasureRest.staff-position = #-2 }
+ mmrestup = { \once \override MultiMeasureRest.staff-position = #4 }
+ staffdown = { \change Staff = "left" \halsup }
+ staffup = { \change Staff = "right" \halsdown }
+@@ -262,7 +262,7 @@
+ 
+ sopranthree = {
+   \new Voice \relative c'' {
+-    \stemUp
++    
+     \mmrestup R1
+     \mmrestup R1
+     \mmrestup R1
+@@ -301,24 +301,24 @@
+ 
+ altthree = {
+   \new Voice \relative e' {
+-    \stemDown
++    
+     e4_\prallprall^\markup { \italic "Cantabile" } f16( e d c) g'4~ g16 f e d
+     e32[ d c16 c'8] e,\rest d~ d16 g b8~ b16 a \appoggiatura b a g
+     f32([ g a16) a8] r16 g a h! c8 c, \appoggiatura d16 c16 h c8
+-    c16 a'8.~ a8 g16_\prall f e4 e8\rest \tieDown a8~
++    c16 a'8.~ a8 g16_\prall f e4 e8\rest  a8~
+     %% Takt  5 ==================================================
+     a16 fis e_\prall d g fis g d e8. f32 g f16 e d c
+     d16 f g a g f e d e f g e c b \appoggiatura c b a
+     a16 g' f8~ f16 e \appoggiatura f e d d f g a~ a g \appoggiatura a g f
+     e16 d c d e fis g a \appoggiatura c h a g8 g\rest g_\turn
+-    \tieUp \appoggiatura g16 c4~ c16[ d32 c h c a16] \appoggiatura a16 g4~ g16[ a32 g f g e16]
+-    %% Takt 10 ==================================================
+-    d16 f8 e16 \appoggiatura e f8._\mordent g16 \tieDown \appoggiatura f e8 e\rest g16\rest c h a
++     \appoggiatura g16 c4~ c16[ d32 c h c a16] \appoggiatura a16 g4~ g16[ a32 g f g e16]
++    %% Takt 10 ==================================================
++    d16 f8 e16 \appoggiatura e f8._\mordent g16  \appoggiatura f e8 e\rest g16\rest c h a
+     % avoid slurs clashing into each other in bar 13
+     \overrideProperty PianoStaff.NonMusicalPaperColumn.line-break-system-details #'((fixed-alignment-extra-space . 3)) \break
+     g16 f a g f32[( e d16) e32( d c16]) h16 d g8~ g16[ f e32 f d16]
+     c8. d32 e d16 c d8~ d16 g, c h c e8 d16
+-    d16 f8 e16 \appoggiatura f e d \appoggiatura e d c c h \appoggiatura c h a \slurDown gis( a) a( h)
++    d16 f8 e16 \appoggiatura f e d \appoggiatura e d c c h \appoggiatura c h a  gis( a) a( h)
+     h16 a32 gis a16 h \appoggiatura d c h c8~ c16 a' g fis e d e fis
+     %% Takt 15 ==================================================
+     g8 g, c4\rest d~ d16 g fis e
+@@ -335,7 +335,7 @@
+     %% Takt 25 ==================================================
+     \appoggiatura c16 d4~ d16 c \appoggiatura d c b a[ h32 a h16 c] h8._\prallprall c16
+     c4~ c16( d) d( e) e f f g g a \appoggiatura a b8~
+-    \stemUp b16 a g a g f e f \appoggiatura f g2\mordent\fermata
++     b16 a g a g f e f \appoggiatura f g2\mordent\fermata
+   }
+ }
+ 
+@@ -724,8 +724,8 @@
+         \halsdown
+         g2\rest g16\rest a h c h d c h
+         \revert Stem.details c8 c h a h g a h
+-        \stemUp \shiftOn c4. d8 e a g f
+-        e8 f16 e d c h!8 \stemDown \shiftOff c2
++         \shiftOn c4. d8 e a g f
++        e8 f16 e d c h!8  \shiftOff c2
+       }
+     >>
+   }
+@@ -803,7 +803,7 @@
+     f!8 g h\rest f g b a16 fis g8
+     d'4 c8 es d4 s
+     %% Takt 40 ==================================================
+-    \staffup \dotsDown g,2\rest d4\rest e8\rest a~
++    \staffup  g,2\rest d4\rest e8\rest a~
+     a8 g4 fis8 c\rest d4 c8
+     c8\rest f!~ f16 e d8 c g' d4\rest
+     g2\rest d4\rest e8\rest a~
+--- a/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly
++++ b/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly
+@@ -32,18 +32,18 @@
+ 
+ % Settings for A4 paper format
+ %{
+-#(set-default-paper-size "a4" 'landscape)
++#(set-default-paper-size "a4landscape")
+ tiecontrolpoints = { \once\override Tie.control-points = #'( ( 1 . -2 ) ( 5 . 3 ) ( 44 . 5.5 ) ( 46.5 . -2 ) ) }
+ %}
+ 
+ % Settings for Letter paper format
+-#(set-default-paper-size "letter" 'landscape)
++#(set-default-paper-size "letterlandscape")
+ tiecontrolpoints = { \once\override Tie.control-points = #'( ( 1 . -2 ) ( 5 . 3 ) ( 41 . 5.5 ) ( 43.2 . -2 ) ) }
+ 
+ #(set-global-staff-size 18)
+-halsdown = { \stemDown \tieDown \slurDown }
+-halsneutral = { \stemNeutral \tieNeutral \slurNeutral }
+-halsup = { \stemUp \tieUp \slurUp}mmrestdown = { \once \override MultiMeasureRest.staff-position = #-2 }
++halsdown = { }
++halsneutral = { }
++halsup = { }mmrestdown = { \once \override MultiMeasureRest.staff-position = #-2 }
+ mmrestup = { \once \override MultiMeasureRest.staff-position = #4 }
+ staffdown = { \change Staff = "left" \halsup }
+ staffup = { \change Staff = "right" \halsdown }
+@@ -262,7 +262,7 @@
+ 
+ sopranthree = {
+   \new Voice \relative c'' {
+-    \stemUp
++    
+     \mmrestup R1
+     \mmrestup R1
+     \mmrestup R1
+@@ -301,24 +301,24 @@
+ 
+ altthree = {
+   \new Voice \relative e' {
+-    \stemDown
++    
+     e4_\prallprall^\markup { \italic "Cantabile" } f16( e d c) g'4~ g16 f e d
+     e32[ d c16 c'8] e,\rest d~ d16 g b8~ b16 a \appoggiatura b a g
+     f32([ g a16) a8] r16 g a h! c8 c, \appoggiatura d16 c16 h c8
+-    c16 a'8.~ a8 g16_\prall f e4 e8\rest \tieDown a8~
++    c16 a'8.~ a8 g16_\prall f e4 e8\rest  a8~
+     %% Takt  5 ==================================================
+     a16 fis e_\prall d g fis g d e8. f32 g f16 e d c
+     d16 f g a g f e d e f g e c b \appoggiatura c b a
+     a16 g' f8~ f16 e \appoggiatura f e d d f g a~ a g \appoggiatura a g f
+     e16 d c d e fis g a \appoggiatura c h a g8 g\rest g_\turn
+-    \tieUp \appoggiatura g16 c4~ c16[ d32 c h c a16] \appoggiatura a16 g4~ g16[ a32 g f g e16]
+-    %% Takt 10 ==================================================
+-    d16 f8 e16 \appoggiatura e f8._\mordent g16 \tieDown \appoggiatura f e8 e\rest g16\rest c h a
++     \appoggiatura g16 c4~ c16[ d32 c h c a16] \appoggiatura a16 g4~ g16[ a32 g f g e16]
++    %% Takt 10 ==================================================
++    d16 f8 e16 \appoggiatura e f8._\mordent g16  \appoggiatura f e8 e\rest g16\rest c h a
+     % avoid slurs clashing into each other in bar 13
+     \overrideProperty PianoStaff.NonMusicalPaperColumn.line-break-system-details #'((fixed-alignment-extra-space . 3)) \break
+     g16 f a g f32[( e d16) e32( d c16]) h16 d g8~ g16[ f e32 f d16]
+     c8. d32 e d16 c d8~ d16 g, c h c e8 d16
+-    d16 f8 e16 \appoggiatura f e d \appoggiatura e d c c h \appoggiatura c h a \slurDown gis( a) a( h)
++    d16 f8 e16 \appoggiatura f e d \appoggiatura e d c c h \appoggiatura c h a  gis( a) a( h)
+     h16 a32 gis a16 h \appoggiatura d c h c8~ c16 a' g fis e d e fis
+     %% Takt 15 ==================================================
+     g8 g, c4\rest d~ d16 g fis e
+@@ -335,7 +335,7 @@
+     %% Takt 25 ==================================================
+     \appoggiatura c16 d4~ d16 c \appoggiatura d c b a[ h32 a h16 c] h8._\prallprall c16
+     c4~ c16( d) d( e) e f f g g a \appoggiatura a b8~
+-    \stemUp b16 a g a g f e f \appoggiatura f g2\mordent\fermata
++     b16 a g a g f e f \appoggiatura f g2\mordent\fermata
+   }
+ }
+ 
+@@ -724,8 +724,8 @@
+         \halsdown
+         g2\rest g16\rest a h c h d c h
+         \revert Stem.details c8 c h a h g a h
+-        \stemUp \shiftOn c4. d8 e a g f
+-        e8 f16 e d c h!8 \stemDown \shiftOff c2
++         \shiftOn c4. d8 e a g f
++        e8 f16 e d c h!8  \shiftOff c2
+       }
+     >>
+   }
+@@ -803,7 +803,7 @@
+     f!8 g h\rest f g b a16 fis g8
+     d'4 c8 es d4 s
+     %% Takt 40 ==================================================
+-    \staffup \dotsDown g,2\rest d4\rest e8\rest a~
++    \staffup  g,2\rest d4\rest e8\rest a~
+     a8 g4 fis8 c\rest d4 c8
+     c8\rest f!~ f16 e d8 c g' d4\rest
+     g2\rest d4\rest e8\rest a~

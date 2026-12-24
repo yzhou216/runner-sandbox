@@ -1,0 +1,26 @@
+--- a/ftp/BachJS/BWV582/bwv582/bwv582.ly
++++ b/ftp/BachJS/BWV582/bwv582/bwv582.ly
+@@ -20,7 +20,7 @@
+ 
+ \include "deutsch.ly"
+ 
+-#(set-default-paper-size "a4" 'landscape)
++#(set-default-paper-size "a4landscape")
+ #(set-global-staff-size 18)
+ adjustSlash = { \once \override TextScript.extra-offset = #'( -2 . 5 ) }
+ halsdown = { \stemDown \tieDown \slurDown }
+@@ -36,10 +36,10 @@
+ noflag = { \once \override Flag.style = #'no-flag }
+ restdownnn = { \once \override MultiMeasureRest.extra-offset = #'( 0.0 . -3.0 ) }
+ restright = { \once \override Rest.extra-offset = #'( 4.0 . 0.0 ) }
+-scriptdown = { \once \override Script.extra-offset = #'(0 . -1.3) }
+-scriptdownn = { \once \override Script.extra-offset = #'(0 . -2.3) }
+-scriptdownnn = { \once \override Script.extra-offset = #'(0 . -3.3) }
+-scriptup = { \once \override Script.extra-offset = #'(0 . 1.3) }
++scriptdown = { }
++scriptdownn = { }
++scriptdownnn = { }
++scriptup = { }
+ showBrackets = { \override TupletBracket.bracket-visibility = ##t }
+ staffdown = { \change Staff = "left" \halsup }
+ staffup = { \change Staff = "right" \halsdown }

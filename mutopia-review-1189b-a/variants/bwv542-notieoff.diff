@@ -1,0 +1,28 @@
+--- a/ftp/BachJS/BWV542/bwv542/bwv542.ly
++++ b/ftp/BachJS/BWV542/bwv542/bwv542.ly
+@@ -32,7 +32,7 @@
+   ragged-last-bottom = ##f
+ }
+ 
+-#(set-default-paper-size "a4" 'landscape)
++#(set-default-paper-size "a4landscape")
+ #(set-global-staff-size 18)
+ diffdot           = { \override Staff.NoteCollision.merge-differently-dotted = ##t }
+ forceshift        = { \once \override NoteColumn.force-hshift = #1 }
+@@ -49,11 +49,11 @@
+ mmrestuppp        = { \once \override MultiMeasureRest.staff-position = #8 }
+ staffdown         = { \change Staff = "left" \halsup }
+ staffup           = { \change Staff = "right" \halsdown }
+-shifttiedown      = { \once \override Tie.extra-offset = #'( 0 . -0.5 ) }
+-shifttieup        = { \once \override Tie.extra-offset = #'( 0 . 0.5 ) }
+-shifttieupp       = { \once \override Tie.extra-offset = #'( 0 . 1 ) }
+-shifttieuppp      = { \once \override Tie.extra-offset = #'( 0 . 1.5 ) }
+-shifttieupppp     = { \once \override Tie.extra-offset = #'( 0 . 2 ) }
++shifttiedown      = { }
++shifttieup        = { }
++shifttieupp       = { }
++shifttieuppp      = { }
++shifttieupppp     = { }
+ oben              = { \staffup \halsup }
+ unten             = { \staffdown \halsdown }
+ 

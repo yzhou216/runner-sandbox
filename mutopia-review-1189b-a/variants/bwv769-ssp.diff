@@ -1,0 +1,48 @@
+--- a/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly
++++ b/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly
+@@ -1,5 +1,6 @@
+ ﻿\version "2.26.0"
+ \include "deutsch.ly"
++#(for-each (lambda (s) (let ((e (assq s default-script-alist))) (set-cdr! e (cons (cons 'avoid-slur 'outside) (cdr e))))) '(mordent prall prallprall))
+ \header {
+   mutopiatitle = "Vom Himmel hoch, da komm ich her"
+   mutopiacomposer = "BachJS"
+@@ -31,12 +32,12 @@
+ }
+ 
+ % Settings for A4 paper format
+-#(set-default-paper-size "a4" 'landscape)
++#(set-default-paper-size "a4landscape")
+ tiecontrolpoints = { \once\override Tie.control-points = #'( ( 1 . -2 ) ( 5 . 3 ) ( 44 . 5.5 ) ( 46.5 . -2 ) ) }
+ 
+ % Settings for Letter paper format
+ %{
+-#(set-default-paper-size "letter" 'landscape)
++#(set-default-paper-size "letterlandscape")
+ tiecontrolpoints = { \once\override Tie.control-points = #'( ( 1 . -2 ) ( 5 . 3 ) ( 41 . 5.5 ) ( 43.2 . -2 ) ) }
+ %}
+ 
+--- a/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly
++++ b/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly
+@@ -1,5 +1,6 @@
+ ﻿\version "2.26.0"
+ \include "deutsch.ly"
++#(for-each (lambda (s) (let ((e (assq s default-script-alist))) (set-cdr! e (cons (cons 'avoid-slur 'outside) (cdr e))))) '(mordent prall prallprall))
+ \header {
+   mutopiatitle = "Vom Himmel hoch, da komm ich her"
+   mutopiacomposer = "BachJS"
+@@ -32,12 +33,12 @@
+ 
+ % Settings for A4 paper format
+ %{
+-#(set-default-paper-size "a4" 'landscape)
++#(set-default-paper-size "a4landscape")
+ tiecontrolpoints = { \once\override Tie.control-points = #'( ( 1 . -2 ) ( 5 . 3 ) ( 44 . 5.5 ) ( 46.5 . -2 ) ) }
+ %}
+ 
+ % Settings for Letter paper format
+-#(set-default-paper-size "letter" 'landscape)
++#(set-default-paper-size "letterlandscape")
+ tiecontrolpoints = { \once\override Tie.control-points = #'( ( 1 . -2 ) ( 5 . 3 ) ( 41 . 5.5 ) ( 43.2 . -2 ) ) }
+ 
+ #(set-global-staff-size 18)

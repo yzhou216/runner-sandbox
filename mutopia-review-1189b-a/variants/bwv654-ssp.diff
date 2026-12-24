@@ -1,0 +1,19 @@
+--- a/ftp/BachJS/BWV654/bwv654/bwv654.ly
++++ b/ftp/BachJS/BWV654/bwv654/bwv654.ly
+@@ -20,6 +20,7 @@
+ }
+ 
+ \include "deutsch.ly"
++#(for-each (lambda (s) (let ((e (assq s default-script-alist))) (set-cdr! e (cons (cons 'avoid-slur 'inside) (cdr e))))) '(prall))
+ 
+ halsdown = { \stemDown \tieDown \slurDown }
+ halsup = { \stemUp \tieUp \slurUp}
+@@ -35,7 +36,7 @@
+   \accidentalStyle default
+ }
+ 
+-#(set-default-paper-size "a4" 'landscape)
++#(set-default-paper-size "a4landscape")
+ #(set-global-staff-size 18)
+ sopran = {
+   \new Voice \relative g' {

@@ -1,0 +1,19 @@
+--- a/ftp/BachJS/BWV652/bwv652/bwv652.ly
++++ b/ftp/BachJS/BWV652/bwv652/bwv652.ly
+@@ -19,6 +19,7 @@
+ }
+ 
+ \include "deutsch.ly"
++#(for-each (lambda (s) (let ((e (assq s default-script-alist))) (set-cdr! e (cons (cons 'avoid-slur 'outside) (cdr e))))) '(mordent prall prallprall))
+ 
+ global = {
+   \key g \major
+@@ -32,7 +33,7 @@
+   ragged-last-bottom = ##f
+ }
+ 
+-#(set-default-paper-size "a4" 'landscape)
++#(set-default-paper-size "a4landscape")
+ #(set-global-staff-size 18)
+ halsup            = { \stemUp \tieUp \slurUp }
+ halsdown          = { \stemDown \tieDown \slurDown }

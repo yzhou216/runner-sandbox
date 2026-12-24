@@ -1,0 +1,72 @@
+--- a/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly
++++ b/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly
+@@ -31,12 +31,12 @@
+ }
+ 
+ % Settings for A4 paper format
+-#(set-default-paper-size "a4" 'landscape)
++#(set-default-paper-size "a4landscape")
+ tiecontrolpoints = { \once\override Tie.control-points = #'( ( 1 . -2 ) ( 5 . 3 ) ( 44 . 5.5 ) ( 46.5 . -2 ) ) }
+ 
+ % Settings for Letter paper format
+ %{
+-#(set-default-paper-size "letter" 'landscape)
++#(set-default-paper-size "letterlandscape")
+ tiecontrolpoints = { \once\override Tie.control-points = #'( ( 1 . -2 ) ( 5 . 3 ) ( 41 . 5.5 ) ( 43.2 . -2 ) ) }
+ %}
+ 
+@@ -718,14 +718,14 @@
+         f16\rest d c h c a h c d8 e f4
+         e4 a\rest a16\rest d, e f e a g f
+         e4. f8 g c h! a
+-        \override Stem.details.beamed-lengths = #'( 4.3 ) g8 a16 g f e d8 \shiftOff c2\fermata
++        g8 a16 g f e d8  c2\fermata
+       }
+       \new Voice \relative g' {
+         \halsdown
+         g2\rest g16\rest a h c h d c h
+-        \revert Stem.details c8 c h a h g a h
+-        \stemUp \shiftOn c4. d8 e a g f
+-        e8 f16 e d c h!8 \stemDown \shiftOff c2
++        c8 c h a h g a h
++        \stemUp  c4. d8 e a g f
++        e8 f16 e d c h!8 \stemDown  c2
+       }
+     >>
+   }
+--- a/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly
++++ b/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly
+@@ -32,12 +32,12 @@
+ 
+ % Settings for A4 paper format
+ %{
+-#(set-default-paper-size "a4" 'landscape)
++#(set-default-paper-size "a4landscape")
+ tiecontrolpoints = { \once\override Tie.control-points = #'( ( 1 . -2 ) ( 5 . 3 ) ( 44 . 5.5 ) ( 46.5 . -2 ) ) }
+ %}
+ 
+ % Settings for Letter paper format
+-#(set-default-paper-size "letter" 'landscape)
++#(set-default-paper-size "letterlandscape")
+ tiecontrolpoints = { \once\override Tie.control-points = #'( ( 1 . -2 ) ( 5 . 3 ) ( 41 . 5.5 ) ( 43.2 . -2 ) ) }
+ 
+ #(set-global-staff-size 18)
+@@ -718,14 +718,14 @@
+         f16\rest d c h c a h c d8 e f4
+         e4 a\rest a16\rest d, e f e a g f
+         e4. f8 g c h! a
+-        \override Stem.details.beamed-lengths = #'( 4.3 ) g8 a16 g f e d8 \shiftOff c2\fermata
++        g8 a16 g f e d8  c2\fermata
+       }
+       \new Voice \relative g' {
+         \halsdown
+         g2\rest g16\rest a h c h d c h
+-        \revert Stem.details c8 c h a h g a h
+-        \stemUp \shiftOn c4. d8 e a g f
+-        e8 f16 e d c h!8 \stemDown \shiftOff c2
++        c8 c h a h g a h
++        \stemUp  c4. d8 e a g f
++        e8 f16 e d c h!8 \stemDown  c2
+       }
+     >>
+   }

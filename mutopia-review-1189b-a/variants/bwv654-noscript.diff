@@ -1,0 +1,24 @@
+--- a/ftp/BachJS/BWV654/bwv654/bwv654.ly
++++ b/ftp/BachJS/BWV654/bwv654/bwv654.ly
+@@ -25,17 +25,16 @@
+ halsup = { \stemUp \tieUp \slurUp}
+ mmrestdownn = { \once \override MultiMeasureRest.staff-position = #-4 }
+ mmrestup = { \once \override MultiMeasureRest.staff-position = #4 }
+-scriptdow = { \once \override Script.extra-offset = #'(0 . -0.3) }
+-scriptdownh = { \once \override Script.extra-offset = #'(0 . -1.8) }
+-scriptdownnn = { \once \override Script.extra-offset = #'(0 . -3.3) }
+-
++scriptdow = { }
++scriptdownh = { }
++scriptdownnn = { }
+ global = {
+   \key es \major
+   \time 3/4
+   \accidentalStyle default
+ }
+ 
+-#(set-default-paper-size "a4" 'landscape)
++#(set-default-paper-size "a4landscape")
+ #(set-global-staff-size 18)
+ sopran = {
+   \new Voice \relative g' {

@@ -1,0 +1,26 @@
+--- a/ftp/BachJS/BWV652/bwv652/bwv652.ly
++++ b/ftp/BachJS/BWV652/bwv652/bwv652.ly
+@@ -32,7 +32,7 @@
+   ragged-last-bottom = ##f
+ }
+ 
+-#(set-default-paper-size "a4" 'landscape)
++#(set-default-paper-size "a4landscape")
+ #(set-global-staff-size 18)
+ halsup            = { \stemUp \tieUp \slurUp }
+ halsdown          = { \stemDown \tieDown \slurDown }
+@@ -164,10 +164,10 @@
+     \global
+     \halsup
+     \partial 4 h4\rest
+-    \once \override MultiMeasureRest.staff-position = #6 R2.
+-    \once \override MultiMeasureRest.staff-position = #4 R2.
+-    \once \override MultiMeasureRest.staff-position = #4 R2.
+-    \once \override MultiMeasureRest.staff-position = #4 R2.
++    \once  R2.
++    \once  R2.
++    \once  R2.
++    \once  R2.
+     %% Takt  5 ==================================================
+     h4\rest h\rest g
+     h4 a4.\downprall g8

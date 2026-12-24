@@ -1,0 +1,70 @@
+--- a/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly
++++ b/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly
+@@ -31,12 +31,12 @@
+ }
+ 
+ % Settings for A4 paper format
+-#(set-default-paper-size "a4" 'landscape)
++#(set-default-paper-size "a4landscape")
+ tiecontrolpoints = { \once\override Tie.control-points = #'( ( 1 . -2 ) ( 5 . 3 ) ( 44 . 5.5 ) ( 46.5 . -2 ) ) }
+ 
+ % Settings for Letter paper format
+ %{
+-#(set-default-paper-size "letter" 'landscape)
++#(set-default-paper-size "letterlandscape")
+ tiecontrolpoints = { \once\override Tie.control-points = #'( ( 1 . -2 ) ( 5 . 3 ) ( 41 . 5.5 ) ( 43.2 . -2 ) ) }
+ %}
+ 
+@@ -293,7 +293,7 @@
+     g2 a
+     %% Takt 25 ==================================================
+     f4 e d2
+-    \tiecontrolpoints
++    
+     c1~
+     c1_\fermata
+   }
+@@ -523,7 +523,7 @@
+     %% Takt 25 ==================================================
+     a8 h c h c16\rest g8 f16 g4
+     f8 c d e f c'\rest c\rest c,
+-    d8 h' a4 \once \override Tie.staff-position = #'4 g2~
++    d8 h' a4 g2~
+     g16 c, d8 e4~ e8 a~ a16 g f e
+     d8 g e16( g h c) h8 d, g a\rest
+     %% Takt 30 ==================================================
+--- a/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly
++++ b/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly
+@@ -32,12 +32,12 @@
+ 
+ % Settings for A4 paper format
+ %{
+-#(set-default-paper-size "a4" 'landscape)
++#(set-default-paper-size "a4landscape")
+ tiecontrolpoints = { \once\override Tie.control-points = #'( ( 1 . -2 ) ( 5 . 3 ) ( 44 . 5.5 ) ( 46.5 . -2 ) ) }
+ %}
+ 
+ % Settings for Letter paper format
+-#(set-default-paper-size "letter" 'landscape)
++#(set-default-paper-size "letterlandscape")
+ tiecontrolpoints = { \once\override Tie.control-points = #'( ( 1 . -2 ) ( 5 . 3 ) ( 41 . 5.5 ) ( 43.2 . -2 ) ) }
+ 
+ #(set-global-staff-size 18)
+@@ -293,7 +293,7 @@
+     g2 a
+     %% Takt 25 ==================================================
+     f4 e d2
+-    \tiecontrolpoints
++    
+     c1~
+     c1_\fermata
+   }
+@@ -523,7 +523,7 @@
+     %% Takt 25 ==================================================
+     a8 h c h c16\rest g8 f16 g4
+     f8 c d e f c'\rest c\rest c,
+-    d8 h' a4 \once \override Tie.staff-position = #'4 g2~
++    d8 h' a4 g2~
+     g16 c, d8 e4~ e8 a~ a16 g f e
+     d8 g e16( g h c) h8 d, g a\rest
+     %% Takt 30 ==================================================

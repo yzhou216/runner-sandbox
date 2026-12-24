@@ -1,0 +1,145 @@
+--- a/ftp/BachJS/BWV582/bwv582/bwv582.ly
++++ b/ftp/BachJS/BWV582/bwv582/bwv582.ly
+@@ -20,12 +20,12 @@
+ 
+ \include "deutsch.ly"
+ 
+-#(set-default-paper-size "a4" 'landscape)
++#(set-default-paper-size "a4landscape")
+ #(set-global-staff-size 18)
+ adjustSlash = { \once \override TextScript.extra-offset = #'( -2 . 5 ) }
+-halsdown = { \stemDown \tieDown \slurDown }
+-halsneutral = { \stemNeutral \tieNeutral \slurNeutral }
+-halsup = { \stemUp \tieUp \slurUp}
++halsdown = { }
++halsneutral = { }
++halsup = { }
+ hideBrackets = { \override TupletBracket.bracket-visibility = ##f }
+ mmrestdown = { \once \override MultiMeasureRest.staff-position = #-2 }
+ mmrestdownn = { \once \override MultiMeasureRest.staff-position = #-4 }
+@@ -228,13 +228,13 @@
+     } h,4\prall
+     \tuplet 3/2 { c'16 b! as as g f f es d d es f f g a a h c }
+     %% Takt 140 =====================================================
+-    h8.*10/9 [ a16*2/3] h8 c\rest c,,\rest \stemDown \shiftOff h
++    h8.*10/9 [ a16*2/3] h8 c\rest c,,\rest  \shiftOff h
+     \tuplet 3/2 {
+-      \shiftOff c16 d es es f g g a h h c d d es f \stemUp es f d
+-      es8*3/2 g16 f es es d c \stemNeutral c' b as as g f f es d
++      \shiftOff c16 d es es f g g a h h c d d es f  es f d
++      es8*3/2 g16 f es es d c  c' b as as g f f es d
+       d16 c h h c d d es f f g as
+     } h,!8.*10/9\prall c16*2/3
+-    c8 \tuplet 3/2 { g16 f es es[ d c] } c8 \stemUp c'4~ % V 18
++    c8 \tuplet 3/2 { g16 f es es[ d c] } c8  c'4~ % V 18
+     %% Takt 145 =====================================================
+     c8 h16 a h8 c16 d es4~
+     es8 d16 c d8 es16 f h,4~
+@@ -559,7 +559,7 @@
+     s4 es16 g es8\rest h16 g' es8\rest
+     s4 c16 es c8\rest \staffdown f,16 \staffup d' c8\rest
+     s4 g'16 c g8\rest s4
+-    s4 c16 es h8\rest h8\rest \stemUp \shiftOn g \shiftOff     % V 16
++    s4 c16 es h8\rest h8\rest  \shiftOn g \shiftOff     % V 16
+     \override Staff.NoteCollision.merge-differently-dotted = ##t
+     \halsdown d'16\rest c d a \halsup h4~ \noflag h8\noBeam \noflag g8
+     %% Takt 130 =====================================================
+@@ -770,18 +770,18 @@
+     \partial 4 s4
+     s2.*127
+     s2 es8\rest \shiftOnn es \shiftOff \halsup
+-    c4\rest es8\rest g~\noBeam \stemDown g4*1/2 es4*1/2 % hide the beam
++    c4\rest es8\rest g~\noBeam  g4*1/2 es4*1/2 % hide the beam
+     %% Takt 130 ===========================================
+-    \stemUp c4\rest es8\rest f \stemDown es4*1/2 s8
+-    \stemUp c4\rest g'8\rest as~ \stemDown as4*1/2 s8
+-    \stemUp c,4\rest es8\rest g s4
++     c4\rest es8\rest f  es4*1/2 s8
++     c4\rest g'8\rest as~  as4*1/2 s8
++     c,4\rest es8\rest g s4
+     c,4\rest h'8\rest c8\noBeam g s
+-    c,4\rest h'8\rest c~\noBeam \stemDown c4*1/2 s8
++    c,4\rest h'8\rest c~\noBeam  c4*1/2 s8
+     %% Takt 135 ===========================================
+-    \stemUp c,4\rest h'8\rest \tieDown c~\noBeam \stemDown <g c>8 <g h!>
+-    \stemUp c,4\rest h'8\rest c~\noBeam \stemDown <c g>8~ \tuplet 3/2 { g16 f! es }
++     c,4\rest h'8\rest  c~\noBeam  <g c>8 <g h!>
++     c,4\rest h'8\rest c~\noBeam  <c g>8~ \tuplet 3/2 { g16 f! es }
+     s2.*31
+-    s4 s8. \stemUp \shiftOn h'!16 c4 \bar "||"
++    s4 s8.  \shiftOn h'!16 c4 \bar "||"
+   }
+ }
+ 
+@@ -814,7 +814,7 @@
+     s2.*5
+     %% Takt 30 ======================================================
+     s2.
+-    \staffup \stemUp \shiftOn \override Stem.details.beamed-lengths = #'( 4 )
++    \staffup  \shiftOn \override Stem.details.beamed-lengths = #'( 4 )
+     b''8\rest as g f es d
+     \revert Stem.beamed-lengths
+     c4 s2                                                       % V 4
+@@ -828,7 +828,7 @@
+     c16 d es f g a h c \staffup d f es d
+     es16 g c b! as! g f es d es d c
+     %% Takt 95 ======================================================
+-    h16 c d es d c h! a \staffdown \stemNeutral g as! g f
++    h16 c d es d c h! a \staffdown  g as! g f
+     es16 f g as g f es d c es d c                              % V 12
+     h8 g r g' as! b!
+     c2 des8 c~
+@@ -893,7 +893,7 @@
+     g4 g4\rest h,,8\rest g'~
+     \tuplet 3/2 {
+       g16 f es es d c c \staffdown b! as as g f f es d d c h
+-      \stemNeutral h16 a g g a h h c d d es f f g as! g as f
++       h16 a g g a h h c d d es f f g as! g as f
+       es16 f d c8*3/2 g16 f es es d c
+     } c4               % V 18
+     %% Takt 145 =====================================================
+@@ -909,9 +909,9 @@
+     \clef bass \halsup es16 f es d c4~ c16 d c h
+     c4~ c16 d c h c d c h
+     c4~ c16 as g f <<
+-      \new Voice { \stemUp c'4 }
+-      \new Voice { \stemUp \shiftOn g4 }
+-      \new Voice { \stemUp \shiftOnn es4 }
++      \new Voice {  c'4 }
++      \new Voice {  \shiftOn g4 }
++      \new Voice {  \shiftOnn es4 }
+     >>
+     \clef treble \halsneutral r8 es'( h) h c c        % Thema fugatum
+     %% Takt 170 =====================================================
+@@ -1068,10 +1068,10 @@
+     c4 r8 e f f
+     %% Takt 290 =====================================================
+     e4 d'16\rest e, d! e~ e8 f
+-    f'4\rest \clef bass c,4\rest e8\rest c16\rest \stemUp h
++    f'4\rest \clef bass c,4\rest e8\rest c16\rest  h
+     <<
+-      \new Voice { \stemUp c2. }
+-      \new Voice { \stemUp \shiftOn g2. }
++      \new Voice {  c2. }
++      \new Voice {  \shiftOn g2. }
+     >>
+   }
+ }
+@@ -1163,7 +1163,7 @@
+     %% Takt 90 ======================================================
+     s2.*30
+     %% Takt 120 =====================================================
+-    \stemDown c,,16 c' g8\rest s2                              % V 15
++     c,,16 c' g8\rest s2                              % V 15
+     g16 g' d8\rest s2
+     f,16 f' h,8\rest s2
+     as16 as' d,8\rest s2
+@@ -1189,7 +1189,7 @@
+     s2 \staffup es4~                                           % V 18
+     %% Takt 145 =====================================================
+     es8 d16 c d8 es16 f g4~
+-    g8 f16 es f8 g16 as \std \tieNeutral d,4~
++    g8 f16 es f8 g16 as \std  d,4~
+     d8 c~ c4 r8 d
+     \appoggiatura c16 h8 c16 h c8 d16 es h!4~
+     h8 c16 d es4 r8 d

@@ -1,0 +1,29 @@
+--- a/ftp/BachJS/BWV660/bwv660/bwv660.ly
++++ b/ftp/BachJS/BWV660/bwv660/bwv660.ly
+@@ -38,7 +38,7 @@
+   ragged-last-bottom = ##f
+ }
+ 
+-#(set-default-paper-size "a4" 'landscape)
++#(set-default-paper-size "a4landscape")
+ #(set-global-staff-size 18)
+ shifttiedown    = { \once \override Tie.extra-offset = #'( 0 . -0.4 ) }
+ shifttieup      = { \once \override Tie.extra-offset = #'( 0 . 0.4 ) }
+@@ -56,7 +56,7 @@
+     g4~ g16 b a32 b g16 fis4. g32 fis e d
+     b'4~ b16 a b c a c b a g fis g a
+     %% Takt 10 ==================================================
+-    \once \override TextScript.extra-offset = #'(0.8 . -0.6 )
++    
+     a2.~^\markup { \musicglyph "scripts.prall" \hspace #-0.4 \musicglyph "scripts.prall" } a8. g32 a % prallprallprall
+     g4 r r2
+     R1
+@@ -73,7 +73,7 @@
+     R1
+     R1
+     R1
+-    b4~\mordent b16 c b c \once \override TextScript.extra-offset = #'(0.8 . -0.6 )
++    b4~\mordent b16 c b c 
+     c4.~^\markup { \musicglyph "scripts.prall" \hspace #-0.4 \musicglyph "scripts.prall" } c16 b32 c
+     %% Takt 25 ==================================================
+     d4~ d16 es d c b\prall a b8~ b16 a b g

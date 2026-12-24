@@ -1,0 +1,47 @@
+--- a/ftp/BachJS/BWV654/bwv654/bwv654.ly
++++ b/ftp/BachJS/BWV654/bwv654/bwv654.ly
+@@ -21,8 +21,8 @@
+ 
+ \include "deutsch.ly"
+ 
+-halsdown = { \stemDown \tieDown \slurDown }
+-halsup = { \stemUp \tieUp \slurUp}
++halsdown = { }
++halsup = { }
+ mmrestdownn = { \once \override MultiMeasureRest.staff-position = #-4 }
+ mmrestup = { \once \override MultiMeasureRest.staff-position = #4 }
+ scriptdow = { \once \override Script.extra-offset = #'(0 . -0.3) }
+@@ -35,7 +35,7 @@
+   \accidentalStyle default
+ }
+ 
+-#(set-default-paper-size "a4" 'landscape)
++#(set-default-paper-size "a4landscape")
+ #(set-global-staff-size 18)
+ sopran = {
+   \new Voice \relative g' {
+@@ -388,7 +388,7 @@
+     d!8 c d8. es16 c8._\prall b32 c
+     b8 c d es f4~
+     %% Takt 80 ==================================================
+-    f8. g16 \dotsDown es4._\prall \dotsNeutral d16 es
++    f8. g16  es4._\prall  d16 es
+     d8 c b as! g f
+     es4 b'8. c16 as8._\prall g32 as
+     g4 es'8. f16 des8._\prall c32 des
+@@ -400,13 +400,13 @@
+     c8 d es4 b
+     as8 f c' as b4
+     %% Takt 90 ==================================================
+-    \dotsDown es4. c8 des4~
++     es4. c8 des4~
+     des4 c8 des es f
+     b,2.~
+     b8 b as g as4~
+     as4. as8 g f
+     %% Takt 95 ==================================================
+-    \dotsNeutral g2.
++     g2.
+   }
+ }
+ 

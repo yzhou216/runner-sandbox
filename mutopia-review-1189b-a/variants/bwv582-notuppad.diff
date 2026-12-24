@@ -1,0 +1,22 @@
+--- a/ftp/BachJS/BWV582/bwv582/bwv582.ly
++++ b/ftp/BachJS/BWV582/bwv582/bwv582.ly
+@@ -20,7 +20,7 @@
+ 
+ \include "deutsch.ly"
+ 
+-#(set-default-paper-size "a4" 'landscape)
++#(set-default-paper-size "a4landscape")
+ #(set-global-staff-size 18)
+ adjustSlash = { \once \override TextScript.extra-offset = #'( -2 . 5 ) }
+ halsdown = { \stemDown \tieDown \slurDown }
+@@ -881,8 +881,8 @@
+     \tuplet 3/2 {
+       \tupletDown
+       es16 d c c \staffdown h a
+-      \once \override TupletBracket.staff-padding = #-3 g a h
+-      \once \override TupletBracket.staff-padding = #-3 h c d \staffup c d es es f g
++      g a h
++      h c d \staffup c d es es f g
+       f16 g as as g f f es d d es f f g as
+     } g16. f32
+     es8[ \tuplet 3/2 {

@@ -1,0 +1,33 @@
+--- a/ftp/BachJS/BWV660/bwv660/bwv660.ly
++++ b/ftp/BachJS/BWV660/bwv660/bwv660.ly
+@@ -38,7 +38,7 @@
+   ragged-last-bottom = ##f
+ }
+ 
+-#(set-default-paper-size "a4" 'landscape)
++#(set-default-paper-size "a4landscape")
+ #(set-global-staff-size 18)
+ shifttiedown    = { \once \override Tie.extra-offset = #'( 0 . -0.4 ) }
+ shifttieup      = { \once \override Tie.extra-offset = #'( 0 . 0.4 ) }
+@@ -124,8 +124,8 @@
+     %% Takt 15 ==================================================
+     <<
+       \new Voice { \stemDown d,8 }
+-      \new Voice { \stemUp \shiftOnn \once \override Stem.length = #5 fis8 }
+-      \new Voice { \stemUp \shiftOn a8 }
++      \new Voice { \stemUp  \once \override Stem.length = #5 fis8 }
++      \new Voice { \stemUp  a8 }
+       \new Voice { \stemUp d8 }
+     >> \tempo 4 = 68 r r4 r8 g, g fis!
+     b4 a~ a8 g4 fis16 a
+@@ -162,8 +162,8 @@
+     g16 g' es c b g' \tempo 4 = 60 a, \tempo 4 = 48 fis'
+     <<
+       \new Voice { \stemDown g,8 }
+-      \new Voice { \stemUp \once \override Stem.length = #5 \shiftOnn b8 }
+-      \new Voice { \stemUp \shiftOn d8 }
++      \new Voice { \stemUp \once \override Stem.length = #5  b8 }
++      \new Voice { \stemUp  d8 }
+       \new Voice { \stemUp g8 }
+     >> r r4
+   }

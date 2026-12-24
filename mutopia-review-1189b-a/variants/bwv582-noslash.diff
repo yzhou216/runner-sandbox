@@ -1,0 +1,14 @@
+--- a/ftp/BachJS/BWV582/bwv582/bwv582.ly
++++ b/ftp/BachJS/BWV582/bwv582/bwv582.ly
+@@ -20,9 +20,9 @@
+ 
+ \include "deutsch.ly"
+ 
+-#(set-default-paper-size "a4" 'landscape)
++#(set-default-paper-size "a4landscape")
+ #(set-global-staff-size 18)
+-adjustSlash = { \once \override TextScript.extra-offset = #'( -2 . 5 ) }
++adjustSlash = { }
+ halsdown = { \stemDown \tieDown \slurDown }
+ halsneutral = { \stemNeutral \tieNeutral \slurNeutral }
+ halsup = { \stemUp \tieUp \slurUp}

@@ -1,0 +1,157 @@
+--- a/ftp/BachJS/BWV542/bwv542/bwv542.ly
++++ b/ftp/BachJS/BWV542/bwv542/bwv542.ly
+@@ -32,10 +32,10 @@
+   ragged-last-bottom = ##f
+ }
+ 
+-#(set-default-paper-size "a4" 'landscape)
++#(set-default-paper-size "a4landscape")
+ #(set-global-staff-size 18)
+ diffdot           = { \override Staff.NoteCollision.merge-differently-dotted = ##t }
+-forceshift        = { \once \override NoteColumn.force-hshift = #1 }
++forceshift        = { }
+ halsdown          = { \stemDown \tieDown \slurDown }
+ halsneutral       = { \stemNeutral \tieNeutral \slurNeutral }
+ halsup            = { \stemUp \tieUp \slurUp}
+@@ -172,11 +172,11 @@
+     s1
+     %% Takt  5 ==================================================
+     s1*3
+-    \staffup \halsup s4 s32 \diffdot d'16.~\noBeam \shiftOn d8 e2~
+-    e8[ d] \shiftOff \staffdown  s4 s2
+-    %% Takt 10 ==================================================
+-    s1*4
+-    \staffup \halsup \shiftOn s2 s4 g,8\rest cis~
++    \staffup \halsup s4 s32 \diffdot d'16.~\noBeam  d8 e2~
++    e8[ d]  \staffdown  s4 s2
++    %% Takt 10 ==================================================
++    s1*4
++    \staffup \halsup  s2 s4 g,8\rest cis~
+     %% Takt 15 ==================================================
+     cis h c,4\rest c\rest d'8\rest f!~
+     f8 es!g,4\rest e2\rest
+@@ -194,12 +194,12 @@
+     s1*4
+     %% Takt 30 ==================================================
+     s1
+-    s4 \shiftOn fis g2~
++    s4  fis g2~
+     g4 g as a
+     b2~ b2
+     \halsup as2~ as2
+     %% Takt 35 ==================================================
+-    \shiftOn des4 b8\rest \halsup des a!4 ais
++     des4 b8\rest \halsup des a!4 ais
+     h!4 a! g c!
+     h!4 c~ \override Stem.details.beamed-lengths = #'( 4.0 ) c8 h \revert Stem.details.beamed-lengths ais4~
+     ais8 h! h\rest c! \tieDown h!4~ \halsdown h8 d~
+@@ -209,13 +209,13 @@
+     d2 es 4 r8 es
+     d8 \staffdown a a\rest d cis e \staffup r8 g
+     a8 fis d e d4~ d8. es16
+-    \halsup \shiftOn f!8 e! b4\rest b\rest g'8\rest b~
++    \halsup  f!8 e! b4\rest b\rest g'8\rest b~
+     %% Takt 45 ==================================================
+     b8 as e4\rest s2
+     g8\rest f  es[ f] es g\rest c,32\rest \halsdown f[ es d es g c,16]
+-    d4~ d8 d~ d fis! b\rest \halsup \shiftOff es!16 d
+-    \shiftOn e4~ e8 b\rest b4\rest b8\rest \shiftOn d
+-    \shiftOff d1
++    d4~ d8 d~ d fis! b\rest \halsup  es!16 d
++     e4~ e8 b\rest b4\rest b8\rest  d
++     d1
+   }
+ }
+ 
+@@ -278,7 +278,7 @@
+     g!4 e8\rest g fis4 e8 fis
+     g4~ g8 fis \staffdown e4 \staffup fis
+     g4 <<
+-      \new Voice { \halsup \shiftOnn a~ \override Stem.details.beamed-lengths = #'( 4.0 ) a8[ e] \revert Stem.details.beamed-lengths }
++      \new Voice { \halsup  a~ \override Stem.details.beamed-lengths = #'( 4.0 ) a8[ e] \revert Stem.details.beamed-lengths }
+       \new Voice { \halsdown fis4 s4 }
+     >> g4~
+     g8 fis fis\rest a! gis4 s4
+@@ -291,20 +291,20 @@
+     c16 h8. c8 d c c\rest s4
+     s2 s4 es8\rest \halsup \halsdown b'~
+     b16 a b a b8 es,\rest d4\rest es8\rest <<
+-      \new Voice { \shiftOnn \stemUp c' }
++      \new Voice {  \stemUp c' }
+       \new Voice { \stemDown a }
+     >>
+-    \shiftOff h1
++     h1
+   }
+ }
+ 
+ tenorForte = {
+   \new Voice \relative g' {
+     \global
+-    \halsup \shiftOn
++    \halsup 
+     g4 b\rest fis b\rest
+     f!4 b\rest g b\rest
+-    \clef "bass" c,4 d,\rest c' d,\rest \shiftOff
++    \clef "bass" c,4 d,\rest c' d,\rest 
+     s1
+     %% Takt  5 ==================================================
+     s1*3
+@@ -313,7 +313,7 @@
+     %% Takt 10 ==================================================
+     s1*4
+     s4 r r c,8\rest <<
+-      \new Voice { \halsup \shiftOn g!8 s8 } \new Voice {
++      \new Voice { \halsup  g!8 s8 } \new Voice {
+         \halsup b!8~
+         %% Takt 15 ==================================================
+         b8[ h]
+@@ -344,7 +344,7 @@
+     fis8 e \staffdown <<
+       \new Voice { \halsup dis8 a16 c \staffup dis8 \forceshift g16 fis \staffdown e4 }
+       \new Voice {
+-        \halsdown s8 \shiftOn a,~ \stemUp a a\rest a\rest cis8~
++        \halsdown s8  a,~ \stemUp a a\rest a\rest cis8~
+         cis8[ h]
+       }
+     >> a8\rest fis' h, e! d!4~
+@@ -356,7 +356,7 @@
+     c4 a\rest f2\rest
+     s1
+     s2 s4 s8 \staffup \staffdown g'16 f!
+-    e4~ e8 s8 s4 a,8\rest << \new Voice { \stemUp d8 } \new Voice { \stemUp \shiftOn a8 } >>
++    e4~ e8 s8 s4 a,8\rest << \new Voice { \stemUp d8 } \new Voice { \stemUp  a8 } >>
+     <d g,>1
+   }
+ }
+@@ -370,8 +370,8 @@
+     s1*5
+     %% Takt 10 ==================================================
+     s1*3
+-    s2 s8 s16 d\f \shiftOn gis4
+-    \shiftOff \halsdown a4 s4 s2
++    s2 s8 s16 d\f  gis4
++     \halsdown a4 s4 s2
+     %% Takt 15 ==================================================
+     s1*5
+     %% Takt 20 ==================================================
+@@ -835,8 +835,8 @@
+     d16 es c d b8 fis' g c, b fis'
+     g8 c, b fis' <<
+       \new Voice { \stemUp             g  a d, fis!      g4.^\fermata }
+-      \new Voice { \stemUp   \shiftOn  s4. d8           d4.  }
+-      \new Voice { \stemUp   \shiftOnn s4. c8           h4.  }
++      \new Voice { \stemUp     s4. d8           d4.  }
++      \new Voice { \stemUp    s4. c8           h4.  }
+       \new Voice { \stemDown           b8\rest c b a    g4.  }
+     >> \bar "|."
+   }
+@@ -926,7 +926,7 @@
+     \staffup d'8. e16 fis!4 g8. a16 \dotsDown b8. \dotsNeutral cis,16
+     <<
+       \new Voice { \stemDown a'4 }
+-      \new Voice { \stemUp \shiftOn d,4 }
++      \new Voice { \stemUp  d,4 }
+     >> r8 d' g16 f! es! d c es d c
+     b4 r8 b es16 d c b a c b a
+     g4 g4\rest g8\rest d g fis
