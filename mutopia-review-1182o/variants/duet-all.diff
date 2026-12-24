@@ -1,0 +1,53 @@
+diff --git a/ftp/BachJS/BWV804/Bach-Duet3/Bach-Duet3.ly b/ftp/BachJS/BWV804/Bach-Duet3/Bach-Duet3.ly
+index cfc1134..59e3e88 100644
+--- a/ftp/BachJS/BWV804/Bach-Duet3/Bach-Duet3.ly
++++ b/ftp/BachJS/BWV804/Bach-Duet3/Bach-Duet3.ly
+@@ -32,28 +32,28 @@ staffHarpsichord = \new PianoStaff {
+       \clef treble
+       \key g \major
+       \relative c'' {
+-        r4. g16 fs e d b'8 a r8 r8 g16 fs e d c'8\noBreak |b r8 r8 d16 b a g e' c d b a g c a c b a g a fs|\break
+-        g d e fs g a b d c b c a b g a b c d e g fs e d cs\noBreak|a' d, e fs g a b a g fs g e fs a g fs e d cs d e fs g8~|\break
+-        g16 e fs d cs d g,8 f'4 ~ f16 d e c b c fs,8 e'4~\noBreak|
+-        e16 c d b a b e, b' c a g a d, a' b g fs g c, g' a fs e fs\break|b, d e fs g a b d c b a g fs g a b c d e a g fs e d|\noBreak
+-        g d e fs g a b g fs g c, a' b, g' fs g a, c fs, g a b c8~\break| c8 b r8 d16 b a g e'8 d r8 r8 c16 b a g g'8|\noBreak
+-        fs8 r8 r8 g16 fs e d b' g a fs e d g e g fs e d e cs \break|d4.~d16 fs, g e d e c'4.~c16 e, fs d cs d|\noBreak
++        r4. g16 fs e d b'8 a r8 r8 g16 fs e d c'8 |b r8 r8 d16 b a g e' c d b a g c a c b a g a fs|
++        g d e fs g a b d c b c a b g a b c d e g fs e d cs|a' d, e fs g a b a g fs g e fs a g fs e d cs d e fs g8~|
++        g16 e fs d cs d g,8 f'4 ~ f16 d e c b c fs,8 e'4~|
++        e16 c d b a b e, b' c a g a d, a' b g fs g c, g' a fs e fs|b, d e fs g a b d c b a g fs g a b c d e a g fs e d|
++        g d e fs g a b g fs g c, a' b, g' fs g a, c fs, g a b c8~| c8 b r8 d16 b a g e'8 d r8 r8 c16 b a g g'8|
++        fs8 r8 r8 g16 fs e d b' g a fs e d g e g fs e d e cs |d4.~d16 fs, g e d e c'4.~c16 e, fs d cs d|
+         %Page2
+-        b'4.~ b16 e, ds e fs g a8 b c~ c16 b a g fs e\break|ds16 e fs g a8~ a16 fs g e ds e b e g e ds e b e g e d e|\noBreak
+-        cs16 d e fs g8~ g16 e fs d cs d a d fs d cs d a d fs d c! d\break|
+-        b16 c d e f8~ f16 e ds e a e c' a gs a ds a fs'!8 b, a\noBreak|g16 b cs ds e fs g b a g fs e ds cs ds e fs g a fs e ds cs b|\break
+-        e g fs e a fs g b a g a fs g b a g fs e ds e fs b, a'8~\noBreak|a8 g r8 b,16 g fs e c'8 b r8 r8 a16 g fs e e'8|\break
+-        ds8 r8 r8 e16 d cs b g' e fs d cs b e cs e d cs b cs as\noBreak|b4.~ b16 as b d cs e d8 b cs\prall d gs b|\break
+-        d,4.~ d16 gs, a c b d c8 a b\prall c fs a\noBreak| c,4.~ c16 a b g fs g e b' c a g a fs c' d b a b|\break
+-        g d' e c b c a e' f d c d b8 g'4~ g16 c, f e d c \noBreak| b16 c b a g f e g f e d c b c d e f g a d c b a g |\break
++        b'4.~ b16 e, ds e fs g a8 b c~ c16 b a g fs e|ds16 e fs g a8~ a16 fs g e ds e b e g e ds e b e g e d e|
++        cs16 d e fs g8~ g16 e fs d cs d a d fs d cs d a d fs d c! d|
++        b16 c d e f8~ f16 e ds e a e c' a gs a ds a fs'!8 b, a|g16 b cs ds e fs g b a g fs e ds cs ds e fs g a fs e ds cs b|
++        e g fs e a fs g b a g a fs g b a g fs e ds e fs b, a'8~|a8 g r8 b,16 g fs e c'8 b r8 r8 a16 g fs e e'8|
++        ds8 r8 r8 e16 d cs b g' e fs d cs b e cs e d cs b cs as|b4.~ b16 as b d cs e d8 b cs\prall d gs b|
++        d,4.~ d16 gs, a c b d c8 a b\prall c fs a| c,4.~ c16 a b g fs g e b' c a g a fs c' d b a b|
++        g d' e c b c a e' f d c d b8 g'4~ g16 c, f e d c | b16 c b a g f e g f e d c b c d e f g a d c b a g |
+         %page3
+-        c16 g a b c d e g f e f d e c' b c a f g c, b c f8~\noBreak|f16 d e c b c fs8 a c~ c16 c, d b a b e,8 d'4~|\break
+-        d16 b c a gs a e' b c a gs a fs' c d b a b g' d e c b c\noBreak| a' g fs e d c b d c b a g fs e' d c b a g fs e d b'8|\break
+-        a8 r8 r8 r16 a,16 b c d e fs g a b c d g, fs e d c'8\noBreak| b r8 r8 r4. r4. d16 b a g e' c|\break
+-        d16 b a g c a b d c b c a b g fs e a fs g b a g a fs \noBreak|g e d c f d e g f e f d e f g a d, f e a b c e, g|\break
+-        fs!16 g a b e, g fs b c d fs, a g a b c fs, a g c d e g, b\noBreak|a g a b c d c b a g f'8 e r8 r8 d16 cs b a g'8|\break
+-        fs8 r8 r8 a16 fs e d c'8 b16 g a b e, g c, fs g a d, fs\noBreak|b,16 d e f b, d g, b c d g, b d, g a b d, g b, d e f b, d|\break
+-        g,8 r8 r8 e'16 d c b f'8 e r8 r8 g16 fs e d c'8\noBreak| c8\mordent r8 r8 c16 b a g e' c d b a g c a c b a g a fs \noBreak|
++        c16 g a b c d e g f e f d e c' b c a f g c, b c f8~|f16 d e c b c fs8 a c~ c16 c, d b a b e,8 d'4~|
++        d16 b c a gs a e' b c a gs a fs' c d b a b g' d e c b c| a' g fs e d c b d c b a g fs e' d c b a g fs e d b'8|
++        a8 r8 r8 r16 a,16 b c d e fs g a b c d g, fs e d c'8| b r8 r8 r4. r4. d16 b a g e' c|
++        d16 b a g c a b d c b c a b g fs e a fs g b a g a fs |g e d c f d e g f e f d e f g a d, f e a b c e, g|
++        fs!16 g a b e, g fs b c d fs, a g a b c fs, a g c d e g, b|a g a b c d c b a g f'8 e r8 r8 d16 cs b a g'8|
++        fs8 r8 r8 a16 fs e d c'8 b16 g a b e, g c, fs g a d, fs|b,16 d e f b, d g, b c d g, b d, g a b d, g b, d e f b, d|
++        g,8 r8 r8 e'16 d c b f'8 e r8 r8 g16 fs e d c'8| c8\mordent r8 r8 c16 b a g e' c d b a g c a c b a g a fs |
+         g1\fermata
+         \bar "|."
+ 

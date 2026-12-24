@@ -1,0 +1,146 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Follow-up of mutopia review 1182n for MutopiaProject/MutopiaProject#1182
+# at dad657cc8.  The engrave jobs engrave the variants of
+# mutopia-review-1182o/states.json, each one change to a commit of the pull
+# request, with the build of that commit and LilyPond 2.26.0 of its flake,
+# and measure them with measure.py of mutopia-review-1182n.  The inspect
+# job takes the engraved files of run 51474973703 and renders the crops and
+# writes the texts that mutopia-review-1182o/requests.tsv asks for.
+name: mutopia review 1182o
+on:
+  push:
+    paths:
+      - mutopia-review-1182o/run-main.txt
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  HEAD_SHA: dad657cc8e78278aa457a7d5db2064894786380c
+  SOURCE_RUN: "51474973703"
+  PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
+  SESSION: sandbox/mutopia-review-1182o
+  MEASURE: sandbox/mutopia-review-1182n/measure.py
+defaults:
+  run:
+    shell: bash
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: m
+        run: printf 'matrix=%s\n' "$(jq --compact-output . mutopia-review-1182o/states.json)" >>"$GITHUB_OUTPUT"
+  engrave:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      STATE: ${{ matrix.state }}
+      SHA: ${{ matrix.sha }}
+      PIECE: ${{ matrix.piece }}
+      PATCH: ${{ matrix.patch }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.HEAD_SHA }}
+          fetch-depth: 100
+          path: mutopia
+      - name: Check out the state
+        working-directory: mutopia
+        run: |
+          git merge-base --is-ancestor "$SHA" "$HEAD_SHA"
+          git checkout --quiet "$SHA"
+          [[ $(git rev-parse HEAD) == "$SHA" ]]
+          git apply --verbose "../$SESSION/$PATCH"
+          find ftp -xtype l -print -delete
+          git log -1 --format='%H %s'
+          git diff --stat
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Engrave the piece with the build of the state
+        working-directory: mutopia
+        run: |
+          # shellcheck disable=SC2016
+          nix develop --command bash -c '
+            lilypond --version | head -n 1
+            make --keep-going --jobs="$(nproc)" PIECES_UNDER="$PIECE" pieces
+          ' 2>&1 | tail -n 40 || true
+          mkdir -p build/logs build/meta dist/ftp
+          tar --create --file=../pdfs.tar "build/logs/$PIECE.log" "build/meta/$PIECE.scm" "dist/ftp/$PIECE" || tar --create --file=../pdfs.tar build/logs build/meta
+      - name: Measure
+        run: |
+          mkdir -p work report
+          tar --extract --file=pdfs.tar --directory=work
+          meta=work/build/meta/$PIECE.scm
+          if [[ -f $meta ]]; then
+            sed --quiet 's/^ (status \. \([a-z]*\))$/\1/p' "$meta" >report/status.txt
+            cp "$meta" report/meta.scm
+          else
+            echo missing >report/status.txt
+          fi
+          cp "work/build/logs/$PIECE.log" report/piece.log || true
+          cat report/status.txt
+          if [[ -d work/dist/ftp/$PIECE ]]; then
+            nix shell --impure --expr "$PYENV" --command python3 -I "$MEASURE" "work/dist/ftp/$PIECE" report
+            wc -l report/*.tsv
+          fi
+      - if: always()
+        run: tar --create --file=report.tar report
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: report-${{ matrix.state }}
+          path: report.tar
+          retention-days: 30
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Download the engraved files of the states
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p pdfs
+          cut --fields=2 "$SESSION/requests.tsv" | grep --invert-match '^state$' | sort --unique |
+            while read -r s; do
+              gh run download "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --name "pdfs-$s" --dir "dl/$s"
+              mkdir -p "pdfs/$s"
+              tar --extract --file="dl/$s/pdfs.tar" --directory="pdfs/$s"
+            done
+      - name: Render and extract
+        run: |
+          nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/inspect.py" pdfs "$SESSION/requests.tsv" inspect
+          ls -l inspect
+          cat inspect/*.txt | head -n 200
+      - if: always()
+        run: tar --create --file=inspect.tar inspect
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: inspect
+          path: inspect.tar
+          retention-days: 30
