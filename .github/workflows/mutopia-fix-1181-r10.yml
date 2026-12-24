@@ -1,0 +1,123 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Fixes of MutopiaProject/MutopiaProject#1181, round 10: engraving of states,
+# with LilyPond 2.26.0 and the build of each commit, of the states listed
+# in mutopia-fix-1181-r10/states.txt (NAME|COMMIT|PIECES|OVERLAY, where
+# OVERLAY names a directory of mutopia-fix-1181-r10/variants whose ftp/
+# replaces files of the commit).
+name: mutopia fix 1181 r10
+on:
+  push:
+    paths:
+      - mutopia-fix-1181-r10/**
+      - .github/workflows/mutopia-fix-1181-r10.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+defaults:
+  run:
+    shell: bash
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: m
+        run: |
+          matrix=$(jq --raw-input --slurp --compact-output \
+            'split("\n") | map(select(length > 0) | split("|") | {name: .[0], sha: .[1], pieces: .[2], overlay: .[3]}) | {include: .}' \
+            mutopia-fix-1181-r10/states.txt)
+          printf 'matrix=%s\n' "$matrix" >>"$GITHUB_OUTPUT"
+          jq . <<<"$matrix" | head -20
+
+  engrave:
+    name: engrave ${{ matrix.name }}
+    needs: setup
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.setup.outputs.matrix) }}
+    env:
+      SESSION: ../sandbox/mutopia-fix-1181-r10
+      PIECES: ${{ matrix.pieces }}
+      OVERLAY: ${{ matrix.overlay }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: mutopia
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ matrix.sha }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Put the files of the overlay in place
+        run: |
+          mkdir -p logs
+          if [[ -n $OVERLAY ]]; then
+            cp --recursive -- "$SESSION/variants/$OVERLAY/ftp/." ftp/
+          fi
+          find ftp -xtype l -print -delete
+          {
+            git log -1 --format='commit %H %s'
+            printf 'overlay %s\n' "${OVERLAY:-none}"
+            git status --short
+          } | tee logs/state.txt
+          git diff --stat
+      - name: Engrave the pieces
+        run: |
+          # shellcheck disable=SC2016
+          nix develop --command bash -c \
+            'lilypond --version | head -1; make --keep-going --jobs="$(nproc)" PIECES_UNDER="$PIECES" pieces' 2>&1 |
+            tee logs/make.log || true
+          for target in check-pieces check-glyphs; do
+            status=0
+            # shellcheck disable=SC2016
+            TARGET=$target nix develop --command bash -c 'make PIECES_UNDER="$PIECES" "$TARGET"' >"logs/$target.log" 2>&1 || status=$?
+            printf '%s %s\n' "$target" "$status" | tee --append logs/state.txt
+          done
+      - name: List the status and the warnings of each piece
+        if: always()
+        run: |
+          for piece in $PIECES; do
+            if [[ -f build/meta/$piece.scm ]]; then
+              printf '%s %s %s\n' "$piece" \
+                "$(sed --quiet --regexp-extended 's/^ \(status \. (.*)\)$/\1/p' "build/meta/$piece.scm")" \
+                "$(sed --quiet --regexp-extended 's/^ \(warnings \. (.*)\)$/\1/p' "build/meta/$piece.scm")"
+            else
+              printf 'missing %s\n' "$piece"
+            fi
+          done | tee logs/status.txt
+          for piece in $PIECES; do
+            printf '== %s\n' "$piece"
+            grep -E 'warning|error|Assertion|compress' "build/logs/$piece.log" |
+              sed -E 's#^[^ ]*/([^/ ]+:[0-9]+:[0-9]+:)#\1#' | sort | uniq -c || true
+          done | tee logs/warnings.txt
+      - name: Record the results
+        if: always()
+        run: |
+          mkdir -p dist/ftp build/logs build/meta build/ly
+          tar --create --file=evidence.tar logs build/logs build/meta build/ly dist/ftp
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: engrave-${{ matrix.name }}
+          path: mutopia/evidence.tar
+          retention-days: 30
+
