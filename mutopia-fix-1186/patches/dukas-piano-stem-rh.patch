@@ -1,0 +1,29 @@
+diff --git i/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/PianoNotes.ily w/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/PianoNotes.ily
+index 7923e29..4a339fb 100644
+--- i/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/PianoNotes.ily
++++ w/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/PianoNotes.ily
+@@ -8,9 +8,8 @@ rightHand = \relative c''
+   r4. \acciaccatura d8 <a' f c>4.~\shortfermata |
+   \revert Script.avoid-slur
+   <a f c>2. |
+-  \stemUp
+   r8 <c f,>-.( <c f,>-. <d f,>-. <c f,>-. <a f>-. |
+-  <bes f>-. <a f>-. <f c>-. \stemNeutral <g c,>-. <f c>-. <c bes>-. |
++  <bes f>-. <a f>-. <f c>-. <g c,>-. <f c>-. <c bes>-. |
+   <c a>-.) <c f,>-.( <c f,>-. <d f,>-. <c f,>-. <a f>-. |
+   <bes f>-. <a f>-. <f c>-. <g c,>-. <f c>-. <c bes>-.) |
+   <ees a,>2.~ |
+@@ -75,11 +74,11 @@ rightHand = \relative c''
+   << {aes4 aes8}\\{<f ces>4.} >> <ces' ces,>8 <des des,> <ees ees,> |
+   <f bes, f>4 <ees ees,>8 <des des,>8) r <ces,, aes>^( |
+   \change Staff=LH \stemUp <c fis,>4. <bes e,>) \stemNeutral | \change Staff=RH
+-  r8 \stemUp <c'' f,>-.^( <c f,>-. <d f,>-. <c f,>-. <a f>-. |
++  r8 <c'' f,>-.^( <c f,>-. <d f,>-. <c f,>-. <a f>-. |
+   <bes f>-. <a f>-. <f c>-. <g c,>-. <f c>-. <c bes>-. |
+   %EDIT: Surely the phrase mark here should be same as beginning and bass
+   %below it.
+-  \stemNeutral <c a>-.) <c f,>-.( <c f,>-. <d f,>-. <c f,>-. <a f>-. |
++  <c a>-.) <c f,>-.( <c f,>-. <d f,>-. <c f,>-. <a f>-. |
+   <bes f>-. <a f>-. <f c>-. <g c,>-. <f c>-. <c bes>-.) |
+ 
+   %4/4

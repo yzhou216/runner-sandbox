@@ -1,0 +1,13 @@
+diff --git i/ftp/FaureG/O12/djinns/djinns.ly w/ftp/FaureG/O12/djinns/djinns.ly
+index f22ec58..02f79ea 100644
+--- i/ftp/FaureG/O12/djinns/djinns.ly
++++ w/ftp/FaureG/O12/djinns/djinns.ly
+@@ -722,7 +722,7 @@ pianoDroite = \relative do' {
+   \override TupletBracket.bracket-visibility = #'if-no-beam
+   do1~\pp |
+   do~ |
+-  \slurUp do2( reb |
++  do2( reb |
+   <sib re>~ <sib mib>) |
+   s1*5
+   sol''2\rest sol4\rest \stemUp sib,8.( do16 |

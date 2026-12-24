@@ -1,0 +1,32 @@
+diff --git i/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/PianoNotes.ily w/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/PianoNotes.ily
+index 7923e29..2acd5c1 100644
+--- i/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/PianoNotes.ily
++++ w/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/PianoNotes.ily
+@@ -407,11 +407,9 @@ leftHand = \relative c''
+       r4. <a f c>~ |
+       <a f c>2. |
+       \change Staff=RH
+-      \stemDown
+       s8 <a f>-._( <a e>-. <a f>-. <a d,>-. <a c,>-. |
+-      <f d>-. <f c>-. <f a,>-. \change Staff=LH \stemUp <c bes>-. <c a>-. <c g>-. |
++      <f d>-. <f c>-. <f a,>-. \change Staff=LH <c bes>-. <c a>-. <c g>-. |
+       <c f,>-.) <a e>-.( <a d,>-. <a c,>-. <a d,>-. <a c,>-. |
+-      \stemNeutral
+       <f d>-. <f c>-. <f a,>-. <f bes,>-. <f a,>-. <f g,>-.) |
+     }
+     \\
+@@ -484,11 +482,11 @@ leftHand = \relative c''
+   <<
+     {
+       \change Staff=RH
+-      s8 \stemDown <a'' f>-._( <a e>-. <a f>-. <a d,>-. <a c,>-. |
++      s8 <a'' f>-._( <a e>-. <a f>-. <a d,>-. <a c,>-. |
+       <f d>-. <f c>-. <f a,>-. <c bes>-. <c a>-. <c g>-. |
+       \change Staff=LH
+-      \stemUp <c f,>-.) <a e>-.( <a d,>-. <a c,>-. <a d,>-. <a c,>-. |
+-      <f d>-. <f c>-. <f a,>-. <f bes,>-. <f a,>-. <f g,>-.) | \stemNeutral
++      <c f,>-.) <a e>-.( <a d,>-. <a c,>-. <a d,>-. <a c,>-. |
++      <f d>-. <f c>-. <f a,>-. <f bes,>-. <f a,>-. <f g,>-.) |
+     }
+     \\
+     {

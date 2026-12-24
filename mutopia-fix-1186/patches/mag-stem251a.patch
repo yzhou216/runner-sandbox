@@ -1,0 +1,13 @@
+diff --git i/ftp/JoplinS/magnetic/magnetic.ly w/ftp/JoplinS/magnetic/magnetic.ly
+index f5593ac..aa7f560 100644
+--- i/ftp/JoplinS/magnetic/magnetic.ly
++++ w/ftp/JoplinS/magnetic/magnetic.ly
+@@ -248,7 +248,7 @@ top =  \relative c' {
+     <des des'> <bes bes'>4 |
+     %\break
+     <<
+-      {\stemDown <c ges'>4. des8 ~ des4 des4 } \\
++      {<c ges'>4. des8 ~ des4 des4 } \\
+       {\stemUp bes'8 aes ges f ~ f aes f4}
+     >> |		%78
+     <<
