@@ -1,0 +1,40 @@
+--- a/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-chopin-25-02-wfp.ly
++++ b/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-chopin-25-02-wfp.ly
+@@ -622,7 +622,6 @@
+ %%%                                            --- % no-midi
+       \override Slur.direction = #1 %                  % no-midi
+       \set fontSize = #-2 %                              % no-midi
+-      #(Bogen -.2 1.5 #t) %                              % no-midi
+       \grace %                                           % no-midi
+       es %                                               % no-midi
+       ( %                                                % no-midi
+--- a/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-chopin-25-02-wfp.ly
++++ b/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-chopin-25-02-wfp.ly
+@@ -580,7 +580,6 @@
+ %%%                                            --- % no-midi
+       \override Slur.direction = #1 %                  % no-midi
+       \set fontSize = #-2 %                              % no-midi
+-      #(Bogen -.2 1.5 #t) %                              % no-midi
+       \grace es ( %                                      % no-midi
+       <<
+         {
+--- a/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-PS-chopin-25-02-i.ly
++++ b/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-PS-chopin-25-02-i.ly
+@@ -1836,7 +1836,6 @@
+ %%%                                            --- % no-midi
+       \override Slur.direction = #1 %                  % no-midi
+       \set fontSize = #-2 %                              % no-midi
+-      #(Bogen -.2 1.5 #t) %                              % no-midi
+       \grace %                                           % no-midi
+       es%N %                                             % no-midi
+       -5%F %                                             % no-midi
+--- a/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-PS-chopin-25-02-i.ly
++++ b/ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/letter-PS-chopin-25-02-i.ly
+@@ -1832,7 +1832,6 @@
+ %%%                                            --- % no-midi
+       \override Slur.direction = #1 %                  % no-midi
+       \set fontSize = #-2 %                              % no-midi
+-      #(Bogen -.2 1.5 #t) %                              % no-midi
+       \grace %                                           % no-midi
+       es%N %                                             % no-midi
+       -5%F %                                             % no-midi

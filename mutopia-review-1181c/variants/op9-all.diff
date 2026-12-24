@@ -1,0 +1,52 @@
+--- a/ftp/ChopinFF/O10/chopin-op-10-09-wfi/chopin-op-10-09-wfi.ly
++++ b/ftp/ChopinFF/O10/chopin-op-10-09-wfi/chopin-op-10-09-wfi.ly
+@@ -63,7 +63,6 @@
+ %%%%======== ------------------------------------------------ ---------
+   f-. c-. des-. c-. as-. f-.                                      | % Takt  3
+ %%%%======== ------------------------------------------------ ---------
+-  \once \override Script #'avoid-slur = #'outside
+   c2.^^)                                                      | % Takt  4
+ %%%%======== ------------------------------------------------ ---------
+   r8 f-.( g-.) r as-.( b-.)                                   | % Takt  5
+@@ -80,7 +79,6 @@
+ %%%%======== ------------------------------------------------ ---------
+   f-. c-. des-. c-. as-. f-.                                  | % Takt 11
+ %%%%======== ------------------------------------------------ ---------
+-  \once \override Script #'avoid-slur = #'outside
+   c2.^^)                                                      | % Takt 12
+ %%%%======== ------------------------------------------------ ---------
+   r8 f-.( g-.) r as-.( b-.)                                   | % Takt 13
+@@ -158,7 +156,6 @@
+ %%%%======== ------------------------------------------------ ---------
+   f-. c-.  des-\prall ( c-.) as-. f-.               | % Takt 39
+ %%%%======== ------------------------------------------------ ---------
+-  \once \override Script #'avoid-slur = #'outside
+   c2.^^\)                                                     | % Takt 40
+ %%%%======== ------------------------------------------------ ---------
+   r8 f-.( g-.) r as-.( b-.)                                   | % Takt 41
+@@ -240,9 +237,6 @@
+ 
+ links =  \context Staff \relative c{
+ %%% =========   Für das Pedal:   ==========================================
+-  \set Staff.pedalSustainStyle = #'mixed
+-  \override SustainPedalLineSpanner #'outside-staff-priority = #0
+-  \override TextScript #'outside-staff-priority = #1000
+ %%% =======================================================================
+   \Axpiano
+   f,16( \PR c'_\markup { legatissimo } as' c, b' c,)
+@@ -563,12 +557,12 @@
+   \once\set crescendoText = \markup { do }
+   s\< s s\!                                     | % Takt 51
+ %%%%======== ------------------------------------------------ ---------
+-  s8-\markup { e \hspace #3.8 stretto } s8*5                                | % Takt 52
++  s8-\markup { e stretto } s8*5                                | % Takt 52
+ %%%%======== ------------------------------------------------ ---------
+   s8 \p
+   s-\markup {
+-    sempre \hspace #3.8 più \hspace #3.8
+-    cresc. \hspace #3.8 ed \hspace #3.8 accelerando
++    sempre più
++    cresc. ed accelerando
+   }(
+   s2                             | % Takt 53
+ %%%%======== ------------------------------------------------ ---------

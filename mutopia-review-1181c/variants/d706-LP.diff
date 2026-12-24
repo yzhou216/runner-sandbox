@@ -1,0 +1,337 @@
+--- a/ftp/SchubertF/D706/SchubertF-D706-Psalm23/SchubertF-D706-Psalm23.ly
++++ b/ftp/SchubertF/D706/SchubertF-D706-Psalm23/SchubertF-D706-Psalm23.ly
+@@ -13,7 +13,7 @@
+ \include "italiano.ly"
+ 
+ \paper {
+-  #(set-paper-size "a4" 'landscape)
++  #(set-paper-size "a4landscape")
+   %#(set-paper-size "letter" 'landscape)
+   line-width = 250\mm
+   oddHeaderMarkup  = \markup \fill-line {
+@@ -1442,11 +1442,11 @@
+   %1-4
+   s1*4
+   %5-8
+-  s2 \p \PINEXO #'(0 . 1.7) s4. \cr s8 \!
++  s2 \p s4. \cr s8 \!
+   s4  \decr s4 \! s2
+   s1*2
+   %9-12
+-  s2 \PINEXO #'(0 . 2.1) s4. \cr s8 \!
++  s2 s4. \cr s8 \!
+   s8 \decr s8 \! s4 s2
+   s8 s4. \cr s4 \! \decr s8 \! s8
+   s2.. \DYNEXO #'(0 . 1) s8 \pp
+@@ -1457,7 +1457,7 @@
+   s8 \decr s8 \! s4 s2
+   %17-20
+   s4. \cr s8 \! s4. \decr s8 \!
+-  \PINEXO #'(0 . 0.5) s4. \cr s8 \! \PINEXO #'(0 . 0.5) s4. \decr s8 \!
++  s4. \cr s8 \! s4. \decr s8 \!
+   \DYNEXO #'(0 . 0.5) s1 \ppp
+   s1
+   %21-24
+@@ -1466,11 +1466,11 @@
+   s2 s4.. \cr s16 \!
+   s8 \decr s8 \! s2 s4 ^\CRESCENDO
+   %25-29
+-  s4 s4 \PINEXO #'(0 . 2.7) s4.. \cr s16 \!
+-  \PINEXO #'(0 . 2) s8. \decr s16 \! s2 s4 \cr
++  s4 s4 s4.. \cr s16 \!
++  s8. \decr s16 \! s2 s4 \cr
+   s4. \! \ff \decr s8 \! s2 \fz
+   \DYNEXO #'(0 . 2) s2 \fz \DYNEXO #'(0 . 2) s2 \fz
+-  \DYNEXO #'(0 . 2) \PINEXO #'(0 . 2) s4. \fz \cr s8 \! \PINEXO #'(0 . 2.7) s4. \decr s8 \!
++  \DYNEXO #'(0 . 2) s4. \fz \cr s8 \! s4. \decr s8 \!
+   %30-34
+   s2. \DYNEXO #'(-3 . 0) s4 \pp
+   s1
+@@ -1485,42 +1485,42 @@
+   s1 ^\DIMINUENDO
+   %40-44
+   s1
+-  \PINEXO #'(0 . 1) s2.. \cr s8 \!
++  s2.. \cr s8 \!
+   s8 \decr s8 \! s2 s4 \f
+-  \PINEXO #'(0 . 2) s8 \decr s8 \! s2 \DYNEXO #'(0 . 2) s4 \p
++  s8 \decr s8 \! s2 \DYNEXO #'(0 . 2) s4 \p
+   s2. \DYNEXO #'(0 . 2) s4 \p
+   %45-49
+-  \PINEXO #'(0 . 2) s2.. \cr s8 \!
+-  \PINEXO #'(0 . 2) s2 \decr s4 \! s4
+-  s1
+-  s4. \PINEXO #'(0 . 2) s8 \cr s4. s8 \!
+-  \PINEXO #'(0 . 1.5) s4. \decr s8 \! s2
++  s2.. \cr s8 \!
++  s2 \decr s4 \! s4
++  s1
++  s4. s8 \cr s4. s8 \!
++  s4. \decr s8 \! s2
+   %50-54
+-  s2 \PINEXO #'(0 . 2) s4 \cr s4 \!
+-  \PINEXO #'(0 . 2) s4. \decr s8 \! s2
++  s2 s4 \cr s4 \!
++  s4. \decr s8 \! s2
+   s1*3
+   %55-58
+   s2.. \DYNEXO #'(0 . 1) s8 \p
+-  \PINEXO #'(0 . 1) s4. \decr s8 \! s2
++  s4. \decr s8 \! s2
+   s8 \decr s8 \! s4 s2
+-  \PINEXO #'(0 . 1.5) s8 \decr s8 \! s4 s2
++  s8 \decr s8 \! s4 s2
+   %59-62
+-  \PINEXO #'(0 . 2) s8 \decr s8 \! s4 s2
+-  \PINEXO #'(0 . 1) s2 \cr \PINEXO #'(0 . 1) s4. \! \decr s8 \!
+-  \PINEXO #'(0 . 1.5) s4. \cr s8 \! \PINEXO #'(0 . 1.5) s4. \decr \DYNEXO #'(0 . 1.5) s8 \! \pp
++  s8 \decr s8 \! s4 s2
++  s2 \cr s4. \! \decr s8 \!
++  s4. \cr s8 \! s4. \decr \DYNEXO #'(0 . 1.5) s8 \! \pp
+   s1
+   %63-66
+-  \DYNEXO #'(0 . 0.5) \PINEXO #'(0 . 0.5) s8 \f \decr s8 \! s4 \DYNEXO #'(0 . 1) s2 \pp
++  \DYNEXO #'(0 . 0.5) s8 \f \decr s8 \! s4 \DYNEXO #'(0 . 1) s2 \pp
+   s2. \DYNEXO #'(0 . 1) s4 \p
+-  s2 \PINEXO #'(0 . 1.5) s4. \cr s8 \!
++  s2 s4. \cr s8 \!
+   %66-70
+-  \PINEXO #'(0 . 1) s8 \decr s8 \! s4 s2
+-  \PINEXO #'(0 . 1) s2 \cr \PINEXO #'(0 . 1) s4. \! \decr s8 \!
+-  s1
+-  s2 \PINEXO #'(0 . 1.5) s4. \cr s8 \!
++  s8 \decr s8 \! s4 s2
++  s2 \cr s4. \! \decr s8 \!
++  s1
++  s2 s4. \cr s8 \!
+   s8 \decr s8 \! s4 s2
+   %71-74
+-  s4. \PINEXO #'(0 . 1.5) s8 \cr s8 \! \PINEXO #'(0 . 1.5) s8 \decr s8 \! s8
++  s4. s8 \cr s8 \! s8 \decr s8 \! s8
+   s2. \DYNEXO #'(0 . 1.5) s4 \ppp
+   s1*2
+   %75-78
+@@ -1530,9 +1530,9 @@
+   s1
+   %79-82
+   s1
+-  s8 \PINEXO #'(0 . 1.5) s4. \cr \PINEXO #'(0 . 1.5) s8 \! \decr s8 \! s4
+-  \PINEXO #'(0 . 1) s1 \cr
+-  s2.. \DYNEXO #'(0 . 1) \PINEXO #'(0 . 1) s8 \! \f \decr
++  s8 s4. \cr s8 \! \decr s8 \! s4
++  s1 \cr
++  s2.. \DYNEXO #'(0 . 1) s8 \! \f \decr
+   %83-86
+   s1
+   \DYNEXO #'(0 . 1) s2 \! \pp s2
+@@ -1547,7 +1547,7 @@
+   %1-4
+   s1*4
+   %5-8
+-  s2 \p \PINEXO #'(0 . 0.5) s4. \cr s8 \!
++  s2 \p s4. \cr s8 \!
+   s4 \decr s4 \! s2
+   s1*2
+   %9-12
+@@ -1561,8 +1561,8 @@
+   s1
+   s8 \decr s8 \! s4 s2
+   %17-20
+-  \PINEXO #'(0 . 0.5) s4. \cr s8 \! \PINEXO #'(0 . 0.5) s4. \decr s8 \!
+-  \PINEXO #'(0 . 1) s4. \cr s8 \! s4. \decr s8 \!
++  s4. \cr s8 \! s4. \decr s8 \!
++  s4. \cr s8 \! s4. \decr s8 \!
+   \DYNEXO #'(0 . 0.5) s1 \ppp
+   s1
+   %21-24
+@@ -1571,11 +1571,11 @@
+   s2 s4.. \cr s16 \!
+   s4 \decr s4 \! s4 s4 ^\CRESCENDO
+   %25-29
+-  s2 \PINEXO #'(0 . 0.5) s4.. \cr s16 \!
++  s2 s4.. \cr s16 \!
+   s8. \decr s16 \! s2.
+   s2 \ff s2 \fz
+   s2 \fz s2 \fz
+-  s4. \fz \cr s8 \! \PINEXO #'(0 . 0.7) s4. \decr s8 \!
++  s4. \fz \cr s8 \! s4. \decr s8 \!
+   %30-34
+   s2. \DYNEXO #'(-3 . 0) s4 \pp
+   s1
+@@ -1610,13 +1610,13 @@
+   s1
+   %59-62
+   s8 \decr s8 \! s4 s2
+-  \PINEXO #'(0 . 1) s2 \cr \PINEXO #'(0 . 1) s4. \! \decr s8 \!
+-  \PINEXO #'(0 . 1) s4. \cr s8 \! s4. \decr s8 \! \pp
++  s2 \cr s4. \! \decr s8 \!
++  s4. \cr s8 \! s4. \decr s8 \! \pp
+   s1
+   %63-66
+   s8 \f \decr s8 \! s4 s2 \pp
+   s2. s4 \p
+-  s2 \PINEXO #'(0 . 0.3) s4. \cr s8 \!
++  s2 s4. \cr s8 \!
+   s8 \decr s8 \! s4 s2
+   %67-70
+   s2 \cr s4. \! \decr s8 \!
+@@ -1680,7 +1680,7 @@
+   s4 s2. \pp
+   s1*4
+   %42-46
+-  \times 2/3 { \PINEXO #'(2 . 0) s4 \decr s8 \! }  s2 s4 \f
++  \times 2/3 { s4 \decr s8 \! }  s2 s4 \f
+   \times 2/3 { s4 \decr s8 \! }  s4 s2 \p
+   s1*3
+   %47-51
+@@ -1707,7 +1707,7 @@
+   %81-86
+   s2 s2 \cr
+   s2.  \times 2/3 { s4 s8 \! }
+-  \PINEXO #'(1 . 0) s2 \f \decr  \times 2/3 { s4 s8 \! }  s4
++  s2 \f \decr  \times 2/3 { s4 s8 \! }  s4
+   \DYNEXO #'(1.5 . 0) s2 \pp  s4 \cr  \times 2/3 { s4 s8 \! }
+   \times 2/3 { s4 \decr s8 \! } s2.
+   s1
+@@ -1717,28 +1717,28 @@
+ dynPartPianoH = {
+   %1-4
+   s1
+-  \PINEXO #'(0 . -3) s2 \cr \times 2/3 { s4 s8 \! } \times 2/3 { s4 \PINEXO #'(0 . -3) s8 \decr }
++  s2 \cr \times 2/3 { s4 s8 \! } \times 2/3 { s4 s8 \decr }
+   s4 \times 2/3 { s4 s8 \! } s2
+   s1
+   %5-9
+-  \TSCRPAD #8 s2 -\LIGATO \PINEXO #'(0 . -9) s4 \cr \times 2/3 { s4 s8 \! }
+-  \PINEXO #'(0 . -9) s4 \decr \times 2/3 { s4 s8 \! } s2
+-  s1
+-  s2 \PINEXO #'(0 . -9) s4 \cr \times 2/3 { s4 s8 \! }
++  \TSCRPAD #8 s2 -\LIGATO s4 \cr \times 2/3 { s4 s8 \! }
++  s4 \decr \times 2/3 { s4 s8 \! } s2
++  s1
++  s2 s4 \cr \times 2/3 { s4 s8 \! }
+   s1
+   %10-14
+-  \times 2/3 { \PINEXO #'(0 . -3) s8 \decr s8 s8 \! } s4 s2
++  \times 2/3 { s8 \decr s8 s8 \! } s4 s2
+   s1*4
+   %15-18
+   s1*4
+   %19-23
+   s1*4
+-  s4 \PINEXO #'(0 . -2) s4 \cr s4 \times 2/3 { s4 s8 \! }
++  s4 s4 \cr s4 \times 2/3 { s4 s8 \! }
+   %24-27
+-  \times 2/3 { \PINEXO #'(0 . -2) s4 \decr s8 \! } s2.
+-  \TSCRPAD #2.5 s4 -\CRESCENDO s4 s4 \times 2/3 { \PINEXO #'(0 . -3) s4 \cr s8 \! }
+-  \times 2/3 { \PINEXO #'(0 . -3) s4 \decr s8 \! }  s4 \PINEXO #'(0 . -3) s4 \cr \times 2/3 { s4 s8 \! }
+-  \times 2/3 { \DYNEXO #'(0 . -3) \PINEXO #'(0 . -3) s4 \ff \decr s8 \! } s4 \DYNEXO #'(0 . -3) s2 \fz
++  \times 2/3 { s4 \decr s8 \! } s2.
++  \TSCRPAD #2.5 s4 -\CRESCENDO s4 s4 \times 2/3 { s4 \cr s8 \! }
++  \times 2/3 { s4 \decr s8 \! }  s4 s4 \cr \times 2/3 { s4 s8 \! }
++  \times 2/3 { \DYNEXO #'(0 . -3) s4 \ff \decr s8 \! } s4 \DYNEXO #'(0 . -3) s2 \fz
+   %28-32
+   s1*2
+   s4  \TSCRPAD #3.5 s4 -\DECRESCENDO s4 \times 2/3 { s4 \DYNEXO #'(0 . -5) s8 \pp }
+@@ -1746,42 +1746,42 @@
+   \TSCRPAD #3.5 s1  -\DIMINUENDO
+   %33-36
+   s1
+-  s2 \PINEXO #'(0 . -4.5) s4 \cr  \times 2/3 { s4 s8 \! }
+-  \times 2/3 { \PINEXO #'(0 . -3) s4 \decr s8 \! } \times 2/3 { s4 \DYNEXO #'(0 . -3) s8 \mf } s4 \times 2/3 { \PINEXO #'(0 . -3) s4 \decr s8 \! }
+-  s2  \DYNEXO #'(0 . -3) s4 \p  \times 2/3 { \PINEXO #'(0 . -3) s4 \decr s8 \! }
++  s2 s4 \cr  \times 2/3 { s4 s8 \! }
++  \times 2/3 { s4 \decr s8 \! } \times 2/3 { s4 \DYNEXO #'(0 . -3) s8 \mf } s4 \times 2/3 { s4 \decr s8 \! }
++  s2  \DYNEXO #'(0 . -3) s4 \p  \times 2/3 { s4 \decr s8 \! }
+   %37-41
+   s1*2
+   s4 \TSCRPAD #2.5 s2. -\DIMINUENDO
+   s1
+ 
+-  s4 \PINEXO #'(0 . -3) s2 \cr  \times 2/3 { s4 s8 \! }
++  s4 s2 \cr  \times 2/3 { s4 s8 \! }
+   %42-46
+   s1*3
+-  s2 \PINEXO #'(0 . -3) s4 \cr  \times 2/3 { s4 s8 \! }
+-  \times 2/3 { \PINEXO #'(0 . -3) s4 \decr s8 \! }  s2.
++  s2 s4 \cr  \times 2/3 { s4 s8 \! }
++  \times 2/3 { s4 \decr s8 \! }  s2.
+   %47-51
+   s1
+-  s2 \PINEXO #'(0 . -3) s4 \cr  \times 2/3 { s4 s8 \! }
+-  \PINEXO #'(0 . -3) s4 \decr \times 2/3 { s4 s8 \! }  s2
+-  s2 \PINEXO #'(0 . -3)  s4 \cr  \times 2/3 { s4 s8 \! }
+-  \PINEXO #'(0 . -3) s4 \decr \times 2/3 { s4 s8 \! }  s2
++  s2 s4 \cr  \times 2/3 { s4 s8 \! }
++  s4 \decr \times 2/3 { s4 s8 \! }  s2
++  s2  s4 \cr  \times 2/3 { s4 s8 \! }
++  s4 \decr \times 2/3 { s4 s8 \! }  s2
+   %52-56
+   s1
+-  s2.  \times 2/3 { \PINEXO #'(0 . -3) s4 \cr s8 \! }
+-  \times 2/3 { \PINEXO #'(0 . -3) s4 \decr s8 \! } s2.
++  s2.  \times 2/3 { s4 \cr s8 \! }
++  \times 2/3 { s4 \decr s8 \! } s2.
+   \DYNEXO #'(0 . -3) s1 \pp
+-  \PINEXO #'(0 . -3) s4 \decr \times 2/3 { s4 s8 \! }  s2
++  s4 \decr \times 2/3 { s4 s8 \! }  s2
+   %57-60
+   s1*4
+   %61-65
+   s1*5
+   %66-70
+   s1*2
+-  s4 \PINEXO #'(0 . -3) s2 \cr \times 2/3 { s4 s8 \! }
++  s4 s2 \cr \times 2/3 { s4 s8 \! }
+   s1*2
+   %71-75
+   s1*4
+-  \PINEXO #'(0 . -3) s4 \cr \times 2/3 { s4 s8 \! } \PINEXO #'(0 . -3) s4 \decr \times 2/3 { s4 s8 \! }
++  s4 \cr \times 2/3 { s4 s8 \! } s4 \decr \times 2/3 { s4 s8 \! }
+   %76-80
+   s1*5
+   %81-86
+@@ -1799,11 +1799,11 @@
+   s1*5
+   %10-14
+   s1*3
+-  \times 2/3 { \PINEXO #'(0 . 3) s8 \decr s8 s8 \! } s4 s2
+-  \times 2/3 { \PINEXO #'(0 . 3) s8 \decr s8 s8 \! } s4 s2
++  \times 2/3 { s8 \decr s8 s8 \! } s4 s2
++  \times 2/3 { s8 \decr s8 s8 \! } s4 s2
+   %15-18
+-  \times 2/3 { \PINEXO #'(0 . 3) s8 \decr s8 s8 \! } s4 s2
+-  \times 2/3 { \PINEXO #'(0 . 3) s8 \decr s8 s8 \! } s4 s2
++  \times 2/3 { s8 \decr s8 s8 \! } s4 s2
++  \times 2/3 { s8 \decr s8 s8 \! } s4 s2
+   s1*2
+   %19-23
+   s1*5
+@@ -1827,18 +1827,18 @@
+   s1*4
+   %61-65
+   s1*2
+-  \PINEXO #'(0 . 2) s8 \decr s8 \! s4 \DYNEXO #'(0 . 2) s2 \p
+-  s1
+-  \DYNEXO #'(0 . 2) s2 \pp \PINEXO #'(0 . 2) s4 \cr  \times 2/3 { s4 s8 \! }
++  s8 \decr s8 \! s4 \DYNEXO #'(0 . 2) s2 \p
++  s1
++  \DYNEXO #'(0 . 2) s2 \pp s4 \cr  \times 2/3 { s4 s8 \! }
+   %66-70
+-  \times 2/3 { \PINEXO #'(0 . 2) s4 \decr s8 \! } s2.
+-  s1
+-  s1
+-  s2 \PINEXO #'(0 . 2) s4 \cr \times 2/3 { s4 s8 \! }
+-  \times 2/3 { \PINEXO #'(0 . 2) s4 \decr s8 \! } s2.
++  \times 2/3 { s4 \decr s8 \! } s2.
++  s1
++  s1
++  s2 s4 \cr \times 2/3 { s4 s8 \! }
++  \times 2/3 { s4 \decr s8 \! } s2.
+   %71-75
+   s1*4
+-  \PINEXO #'(0 . 2) s4 \cr \times 2/3 { s4 s8 \! } \PINEXO #'(0 . 2) s4 \decr \times 2/3 { s4 s8 \! }
++  s4 \cr \times 2/3 { s4 s8 \! } s4 \decr \times 2/3 { s4 s8 \! }
+   %76-80
+   s1*5
+   %81-86

@@ -1,0 +1,19 @@
+--- a/ftp/EmmettDD/bmh/bmh.ly
++++ b/ftp/EmmettDD/bmh/bmh.ly
+@@ -267,12 +267,12 @@
+   r16 c ees aes c aes ees c
+   bes16\p ees g ees bes ees g ees
+   aes,16 d f d g, bes ees bes
+-  \change Staff = down ees,16^>\pp aes \change Staff = up
++  \change Staff = down ees,16->\pp aes \change Staff = up
+   ces ees
+-  \change Staff = down ees,^> aes \change Staff = up
++  \change Staff = down ees,-> aes \change Staff = up
+   ces ees
+-  \change Staff = down ees,16^> g bes \change Staff = up ees
+-  \change Staff = down ees,^> g bes \change Staff = up ees
++  \change Staff = down ees,16-> g bes \change Staff = up ees
++  \change Staff = down ees,-> g bes \change Staff = up ees
+   ees8^\markup{ "Colla voce."  } r8 ees8 r8
+   <bes ees g>8 <aes bes d>8\fermata <g bes ees>4
+   % Lead-in to next verse

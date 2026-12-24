@@ -1,0 +1,18 @@
+--- a/ftp/ChopinFF/O10/chopin-op-10-09-wfi/chopin-op-10-09-wfi.ly
++++ b/ftp/ChopinFF/O10/chopin-op-10-09-wfi/chopin-op-10-09-wfi.ly
+@@ -563,12 +563,12 @@
+   \once\set crescendoText = \markup { do }
+   s\< s s\!                                     | % Takt 51
+ %%%%======== ------------------------------------------------ ---------
+-  s8-\markup { e \hspace #3.8 stretto } s8*5                                | % Takt 52
++  s8-\markup { e stretto } s8*5                                | % Takt 52
+ %%%%======== ------------------------------------------------ ---------
+   s8 \p
+   s-\markup {
+-    sempre \hspace #3.8 più \hspace #3.8
+-    cresc. \hspace #3.8 ed \hspace #3.8 accelerando
++    sempre più
++    cresc. ed accelerando
+   }(
+   s2                             | % Takt 53
+ %%%%======== ------------------------------------------------ ---------

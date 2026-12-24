@@ -1,0 +1,10 @@
+--- a/ftp/ChopinFF/O10/chopin-op-10-09-wfi/chopin-op-10-09-wfi.ly
++++ b/ftp/ChopinFF/O10/chopin-op-10-09-wfi/chopin-op-10-09-wfi.ly
+@@ -240,7 +240,6 @@
+ 
+ links =  \context Staff \relative c{
+ %%% =========   Für das Pedal:   ==========================================
+-  \set Staff.pedalSustainStyle = #'mixed
+   \override SustainPedalLineSpanner #'outside-staff-priority = #0
+   \override TextScript #'outside-staff-priority = #1000
+ %%% =======================================================================

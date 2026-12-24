@@ -1,0 +1,10 @@
+--- a/ftp/ChopinFF/O10/10-02-i/10-02-i.ly
++++ b/ftp/ChopinFF/O10/10-02-i/10-02-i.ly
+@@ -213,7 +213,6 @@
+ rechtsUnten = \relative c{
+   \new Voice = "rechtsUnten"
+   \voiceTwo
+-  \set fingeringOrientations = #'(right)
+   <c'-1 e-2>16 s s s <e-1 a-2> s s s <a-1 d-2> s s s <d-1 f-2> s s s
+   % __________________________________________________________________________________________ Takt  1 __ >
+   <e a> s s s <a c> s s s <e a> s s s <c! e> s s s
