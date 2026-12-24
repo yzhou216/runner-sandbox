@@ -43,5 +43,7 @@ locale.
   chp1-u9 of the letter break commits of chp-10-01, and variants of its
   head without one Text call each (`chp-tc1` to `chp-tc12`) and without
   all twelve (`chp-tc-all`).
-- Round 3: the chain chp1-u9 to chp1-u10 of the commit of chp-10-01 that
-  removes the Text calls of bars 48 and 66.
+- Round 3, <https://github.com/yzhou216/runner-sandbox/actions/runs/51684542787>:
+  the chain chp1-u9 to chp1-u10 of the commit of chp-10-01 that removes
+  the Text calls of bars 48 and 66.
+- Round 4: the strict check of the rebuilt branch, with no piece states.
