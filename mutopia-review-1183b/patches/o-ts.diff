@@ -1,0 +1,73 @@
+diff --git i/ftp/HaydnFJ/O76/op76-n1/defs.ily w/ftp/HaydnFJ/O76/op76-n1/defs.ily
+index 74541313c..ac3689f1d 100644
+--- i/ftp/HaydnFJ/O76/op76-n1/defs.ily
++++ w/ftp/HaydnFJ/O76/op76-n1/defs.ily
+@@ -16,7 +16,7 @@ tupletBracket = \override TupletBracket.bracket-visibility = ##t
+ 
+ noTupletBracket = \override TupletBracket.bracket-visibility = ##f
+ 
+-preNaturalTrill = \once \override TextScript.self-alignment-X = #-0.6
++preNaturalTrill = {}
+ naturalTrill = \markup {
+   \center-column {
+     { \fontsize #-1 \natural }
+@@ -24,7 +24,7 @@ naturalTrill = \markup {
+   }
+ }
+ 
+-preFlatTrill = \once \override TextScript.self-alignment-X = #-0.6
++preFlatTrill = {}
+ flatTrill = \markup {
+   \center-column {
+     { \fontsize #-1 \flat }
+@@ -32,7 +32,7 @@ flatTrill = \markup {
+   }
+ }
+ 
+-preSharpTrill = \once \override TextScript.self-alignment-X = #-0.6
++preSharpTrill = {}
+ sharpTrill = \markup {
+   \center-column {
+     { \fontsize #-1 \sharp }
+@@ -41,8 +41,8 @@ sharpTrill = \markup {
+ }
+ 
+ preNaturalTurn = {
+-  \once \override TextScript.self-alignment-X = #-0.6
+-  \once \override TextScript.baseline-skip = #1.8
++  {}
++  {}
+ }
+ naturalTurn = \markup {
+   \center-column {
+@@ -51,8 +51,8 @@ naturalTurn = \markup {
+   }
+ }
+ preTurnNatural = {
+-  \once \override TextScript.self-alignment-X = #-0.6
+-  \once \override TextScript.baseline-skip = #1.8
++  {}
++  {}
+ }
+ turnNatural = \markup {
+   \center-column {
+@@ -61,7 +61,7 @@ turnNatural = \markup {
+   }
+ }
+ 
+-preSharpTurn = \once \override TextScript.self-alignment-X = #-0.6
++preSharpTurn = {}
+ sharpTurn = \markup {
+   \center-column {
+     { \fontsize #-2 \sharp }
+@@ -69,8 +69,8 @@ sharpTurn = \markup {
+   }
+ }
+ preTurnSharp = {
+-  \once \override TextScript.self-alignment-X = #-0.6
+-  \once \override TextScript.baseline-skip = #1.8
++  {}
++  {}
+ }
+ turnSharp = \markup {
+   \center-column {

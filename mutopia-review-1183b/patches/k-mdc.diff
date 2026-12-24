@@ -1,0 +1,13 @@
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/defs.ly w/ftp/MozartWA/KV130/k130/k130-lys/defs.ly
+index 4f7a34b60..0bcac5987 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/defs.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/defs.ly
+@@ -144,7 +144,7 @@ markingsIIIbis =  {
+   s4
+   \skip 2.*37
+ 
+-  \once \override TextScript.extra-offset = #'(-5 . -2.5)
++  
+   s2_ \markup{\large "Men.D.C."}
+ }
+ 

@@ -1,0 +1,115 @@
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/defs.ly w/ftp/MozartWA/KV130/k130/k130-lys/defs.ly
+index 4f7a34b60..e4648faec 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/defs.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/defs.ly
+@@ -25,13 +25,13 @@
+ 
+ cue = \once \override Flag.stroke-style = #'()
+ 
+-raiseDynamics = \once \override DynamicText.extra-offset = #'(0 . 1.0)
++raiseDynamics = {}
+ 
+-RaiseDynamics = \once \override DynamicText.extra-offset = #'(0 . 1.5)
++RaiseDynamics = {}
+ 
+-lowerDynamics = \once \override DynamicText.extra-offset = #'(0 . -1.0)
++lowerDynamics = {}
+ 
+-LowerDynamics = \once \override DynamicText.extra-offset = #'(0 . -1.5)
++LowerDynamics = {}
+ 
+ decresc = #'(italic "decresc.")
+ staccato = #'(italic "staccato")
+@@ -40,39 +40,39 @@ legato = #'(italic "legato")
+ aDue = \markup { \bold "a 2." }
+ solo = \markup { \bold "solo" }
+ 
+-raiseSlur = \once \override Slur.attachment-offset = #'((0 . 0.5) 0 . 0.5)
++raiseSlur = {}
+ 
+-lowerSlur = \once \override Slur.attachment-offset = #'((0 . -0.5) 0 . -0.5)
++lowerSlur = {}
+ 
+-RaiseSlur = \once \override Slur.attachment-offset = #'((0 . 1.2) 0 . 1.2)
++RaiseSlur = {}
+ 
+-LowerSlur = \once \override Slur.attachment-offset = #'((0 . -1.2) 0 . -1.2)
++LowerSlur = {}
+ 
+-raisePhrasingSlur = \once \override PhrasingSlur.attachment-offset = #'((0 . 0.5) 0 . 0.5)
++raisePhrasingSlur = {}
+ 
+-slurStemToStem = \once \override Slur.attachment = #'(stem . stem)
++slurStemToStem = {}
+ 
+-slurHeadToHead = \once \override Slur.attachment = #'(head . head)
++slurHeadToHead = {}
+ 
+-slurHeadToStem = \once \override Slur.attachment = #'(head . stem)
++slurHeadToStem = {}
+ 
+-slurStemToHead = \once \override Slur.attachment = #'(stem . head)
++slurStemToHead = {}
+ 
+-RaiseText = \once \override TextScript.extra-offset = #'(0 . 3)
++RaiseText = {}
+ 
+-raiseText = \once \override TextScript.extra-offset = #'(0 . 1)
++raiseText = {}
+ 
+-lowerText = \once \override TextScript.extra-offset = #'(0 . -1)
++lowerText = {}
+ 
+-LowerText = \once \override TextScript.extra-offset = #'(0 . -2)
++LowerText = {}
+ 
+-raiseBeam = \once \override Beam.shorten = #-1
++raiseBeam = {}
+ 
+-RaiseBeam = \once \override Beam.shorten = #-1.7
++RaiseBeam = {}
+ 
+-lowerBeam = \once \override Beam.shorten = #1
++lowerBeam = {}
+ 
+-LowerBeam = \once \override Beam.shorten = #1.7
++LowerBeam = {}
+ 
+ tupletBracket = \override TupletBracket.bracket-visibility = ##t
+ 
+@@ -80,17 +80,17 @@ noTupletBracket = \override TupletBracket.bracket-visibility = ##f
+ 
+ smartTupletBracket = \override TupletBracket.bracket-visibility = #'if-no-beam
+ 
+-raiseHairpin = \once \override Hairpin.extra-offset = #'(0 . 1)
++raiseHairpin = {}
+ 
+-lowerHairpin = \once \override Hairpin.extra-offset = #'(0 . -1)
++lowerHairpin = {}
+ 
+-raiseScript = \once \override Script.extra-offset = #'(0.0 . 1.0)
++raiseScript = {}
+ 
+-RaiseScript = \once \override Script.extra-offset = #'(0.0 . 1.5)
++RaiseScript = {}
+ 
+-lowerScript = \once \override Script.extra-offset = #'(0.0 . -1.0)
++lowerScript = {}
+ 
+-LowerScript = \once \override Script.extra-offset = #'(0.0 . 1.5)
++LowerScript = {}
+ 
+ stemOff = \override Stem.transparent = ##t
+ stemOn = \override Stem.transparent = ##f
+@@ -124,9 +124,9 @@ parentFP = #'(columns (large "(") (dynamic "fp") (large ")"))
+ parentCresc = #'(columns (upright "(") (italic "cresc.") (upright ")"))
+ parentDecresc = #'(columns (upright "(") (italic "decresc.") (upright ")"))
+ 
+-parentShift = \once \override TextScript.extra-offset = #'(-1.0 . 0.0)
++parentShift = {}
+ 
+-ParentShift = \once \override TextScript.extra-offset = #'(-1.5 . 0.0)
++ParentShift = {}
+ 
+ decresc = \markup { \large { \italic decresc. } }
+ 

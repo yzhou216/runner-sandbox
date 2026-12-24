@@ -1,0 +1,450 @@
+diff --git i/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/score.ly w/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/score.ly
+index f2eb9db3f..339be8217 100644
+--- i/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/score.ly
++++ w/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/score.ly
+@@ -21,8 +21,8 @@ markingsIV = {}
+ \layout {
+   \context {
+     \Score
+-    \override BarNumber.font-size = #1
+-    \override BarNumber.padding = #3
++    
++    
+   }
+ }
+ 
+diff --git i/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/viola.ly w/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/viola.ly
+index 7e2d86b24..3ffe52c79 100644
+--- i/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/viola.ly
++++ w/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/viola.ly
+@@ -27,8 +27,8 @@ violaOverridesIV = {}
+   \compressFullBarRests
+   \context {
+     \Score
+-    \override BarNumber.font-size = #1
+-    \override BarNumber.padding = #3
++    
++    
+   }
+ }
+ 
+diff --git i/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/violin1.ly w/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/violin1.ly
+index 0d32e5368..a54b37c08 100644
+--- i/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/violin1.ly
++++ w/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/violin1.ly
+@@ -27,8 +27,8 @@ violinIOverridesIV = {}
+   \compressFullBarRests
+   \context {
+     \Score
+-    \override BarNumber.font-size = #1
+-    \override BarNumber.padding = #3
++    
++    
+   }
+ }
+ 
+diff --git i/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/violin2.ly w/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/violin2.ly
+index bda9abca0..1cd5129a5 100644
+--- i/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/violin2.ly
++++ w/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/violin2.ly
+@@ -27,8 +27,8 @@ violinIIOverridesIV = {}
+   \compressFullBarRests
+   \context {
+     \Score
+-    \override BarNumber.font-size = #1
+-    \override BarNumber.padding = #3
++    
++    
+   }
+ }
+ 
+diff --git i/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/violoncello.ly w/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/violoncello.ly
+index 5d581b4f0..3f8ca7fad 100644
+--- i/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/violoncello.ly
++++ w/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/violoncello.ly
+@@ -27,8 +27,8 @@ celloOverridesIV = {}
+   \compressFullBarRests
+   \context {
+     \Score
+-    \override BarNumber.font-size = #1
+-    \override BarNumber.padding = #3
++    
++    
+   }
+ }
+ 
+diff --git i/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/score.ly w/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/score.ly
+index f2eb9db3f..339be8217 100644
+--- i/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/score.ly
++++ w/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/score.ly
+@@ -21,8 +21,8 @@ markingsIV = {}
+ \layout {
+   \context {
+     \Score
+-    \override BarNumber.font-size = #1
+-    \override BarNumber.padding = #3
++    
++    
+   }
+ }
+ 
+diff --git i/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/viola.ly w/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/viola.ly
+index 7e2d86b24..3ffe52c79 100644
+--- i/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/viola.ly
++++ w/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/viola.ly
+@@ -27,8 +27,8 @@ violaOverridesIV = {}
+   \compressFullBarRests
+   \context {
+     \Score
+-    \override BarNumber.font-size = #1
+-    \override BarNumber.padding = #3
++    
++    
+   }
+ }
+ 
+diff --git i/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/violin1.ly w/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/violin1.ly
+index 0d32e5368..a54b37c08 100644
+--- i/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/violin1.ly
++++ w/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/violin1.ly
+@@ -27,8 +27,8 @@ violinIOverridesIV = {}
+   \compressFullBarRests
+   \context {
+     \Score
+-    \override BarNumber.font-size = #1
+-    \override BarNumber.padding = #3
++    
++    
+   }
+ }
+ 
+diff --git i/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/violin2.ly w/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/violin2.ly
+index bda9abca0..1cd5129a5 100644
+--- i/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/violin2.ly
++++ w/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/violin2.ly
+@@ -27,8 +27,8 @@ violinIIOverridesIV = {}
+   \compressFullBarRests
+   \context {
+     \Score
+-    \override BarNumber.font-size = #1
+-    \override BarNumber.padding = #3
++    
++    
+   }
+ }
+ 
+diff --git i/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/violoncello.ly w/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/violoncello.ly
+index 5d581b4f0..3f8ca7fad 100644
+--- i/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/violoncello.ly
++++ w/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/violoncello.ly
+@@ -27,8 +27,8 @@ celloOverridesIV = {}
+   \compressFullBarRests
+   \context {
+     \Score
+-    \override BarNumber.font-size = #1
+-    \override BarNumber.padding = #3
++    
++    
+   }
+ }
+ 
+diff --git i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/score.ly w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/score.ly
+index f2eb9db3f..339be8217 100644
+--- i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/score.ly
++++ w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/score.ly
+@@ -21,8 +21,8 @@ markingsIV = {}
+ \layout {
+   \context {
+     \Score
+-    \override BarNumber.font-size = #1
+-    \override BarNumber.padding = #3
++    
++    
+   }
+ }
+ 
+diff --git i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/viola.ly w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/viola.ly
+index 7e2d86b24..3ffe52c79 100644
+--- i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/viola.ly
++++ w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/viola.ly
+@@ -27,8 +27,8 @@ violaOverridesIV = {}
+   \compressFullBarRests
+   \context {
+     \Score
+-    \override BarNumber.font-size = #1
+-    \override BarNumber.padding = #3
++    
++    
+   }
+ }
+ 
+diff --git i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/violin1.ly w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/violin1.ly
+index 0d32e5368..a54b37c08 100644
+--- i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/violin1.ly
++++ w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/violin1.ly
+@@ -27,8 +27,8 @@ violinIOverridesIV = {}
+   \compressFullBarRests
+   \context {
+     \Score
+-    \override BarNumber.font-size = #1
+-    \override BarNumber.padding = #3
++    
++    
+   }
+ }
+ 
+diff --git i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/violin2.ly w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/violin2.ly
+index bda9abca0..1cd5129a5 100644
+--- i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/violin2.ly
++++ w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/violin2.ly
+@@ -27,8 +27,8 @@ violinIIOverridesIV = {}
+   \compressFullBarRests
+   \context {
+     \Score
+-    \override BarNumber.font-size = #1
+-    \override BarNumber.padding = #3
++    
++    
+   }
+ }
+ 
+diff --git i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/violoncello.ly w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/violoncello.ly
+index 5d581b4f0..3f8ca7fad 100644
+--- i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/violoncello.ly
++++ w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/violoncello.ly
+@@ -27,8 +27,8 @@ celloOverridesIV = {}
+   \compressFullBarRests
+   \context {
+     \Score
+-    \override BarNumber.font-size = #1
+-    \override BarNumber.padding = #3
++    
++    
+   }
+ }
+ 
+diff --git i/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/score.ly w/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/score.ly
+index f2eb9db3f..339be8217 100644
+--- i/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/score.ly
++++ w/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/score.ly
+@@ -21,8 +21,8 @@ markingsIV = {}
+ \layout {
+   \context {
+     \Score
+-    \override BarNumber.font-size = #1
+-    \override BarNumber.padding = #3
++    
++    
+   }
+ }
+ 
+diff --git i/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/viola.ly w/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/viola.ly
+index 7e2d86b24..3ffe52c79 100644
+--- i/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/viola.ly
++++ w/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/viola.ly
+@@ -27,8 +27,8 @@ violaOverridesIV = {}
+   \compressFullBarRests
+   \context {
+     \Score
+-    \override BarNumber.font-size = #1
+-    \override BarNumber.padding = #3
++    
++    
+   }
+ }
+ 
+diff --git i/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/violin1.ly w/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/violin1.ly
+index 0d32e5368..a54b37c08 100644
+--- i/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/violin1.ly
++++ w/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/violin1.ly
+@@ -27,8 +27,8 @@ violinIOverridesIV = {}
+   \compressFullBarRests
+   \context {
+     \Score
+-    \override BarNumber.font-size = #1
+-    \override BarNumber.padding = #3
++    
++    
+   }
+ }
+ 
+diff --git i/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/violin2.ly w/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/violin2.ly
+index bda9abca0..1cd5129a5 100644
+--- i/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/violin2.ly
++++ w/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/violin2.ly
+@@ -27,8 +27,8 @@ violinIIOverridesIV = {}
+   \compressFullBarRests
+   \context {
+     \Score
+-    \override BarNumber.font-size = #1
+-    \override BarNumber.padding = #3
++    
++    
+   }
+ }
+ 
+diff --git i/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/violoncello.ly w/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/violoncello.ly
+index 5d581b4f0..3f8ca7fad 100644
+--- i/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/violoncello.ly
++++ w/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/violoncello.ly
+@@ -27,8 +27,8 @@ celloOverridesIV = {}
+   \compressFullBarRests
+   \context {
+     \Score
+-    \override BarNumber.font-size = #1
+-    \override BarNumber.padding = #3
++    
++    
+   }
+ }
+ 
+diff --git i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/score.ly w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/score.ly
+index f2eb9db3f..339be8217 100644
+--- i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/score.ly
++++ w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/score.ly
+@@ -21,8 +21,8 @@ markingsIV = {}
+ \layout {
+   \context {
+     \Score
+-    \override BarNumber.font-size = #1
+-    \override BarNumber.padding = #3
++    
++    
+   }
+ }
+ 
+diff --git i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/viola.ly w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/viola.ly
+index 7e2d86b24..3ffe52c79 100644
+--- i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/viola.ly
++++ w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/viola.ly
+@@ -27,8 +27,8 @@ violaOverridesIV = {}
+   \compressFullBarRests
+   \context {
+     \Score
+-    \override BarNumber.font-size = #1
+-    \override BarNumber.padding = #3
++    
++    
+   }
+ }
+ 
+diff --git i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/violin1.ly w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/violin1.ly
+index 0d32e5368..a54b37c08 100644
+--- i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/violin1.ly
++++ w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/violin1.ly
+@@ -27,8 +27,8 @@ violinIOverridesIV = {}
+   \compressFullBarRests
+   \context {
+     \Score
+-    \override BarNumber.font-size = #1
+-    \override BarNumber.padding = #3
++    
++    
+   }
+ }
+ 
+diff --git i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/violin2.ly w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/violin2.ly
+index bda9abca0..1cd5129a5 100644
+--- i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/violin2.ly
++++ w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/violin2.ly
+@@ -27,8 +27,8 @@ violinIIOverridesIV = {}
+   \compressFullBarRests
+   \context {
+     \Score
+-    \override BarNumber.font-size = #1
+-    \override BarNumber.padding = #3
++    
++    
+   }
+ }
+ 
+diff --git i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/violoncello.ly w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/violoncello.ly
+index 5d581b4f0..3f8ca7fad 100644
+--- i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/violoncello.ly
++++ w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/violoncello.ly
+@@ -27,8 +27,8 @@ celloOverridesIV = {}
+   \compressFullBarRests
+   \context {
+     \Score
+-    \override BarNumber.font-size = #1
+-    \override BarNumber.padding = #3
++    
++    
+   }
+ }
+ 
+diff --git i/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/score.ly w/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/score.ly
+index f2eb9db3f..339be8217 100644
+--- i/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/score.ly
++++ w/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/score.ly
+@@ -21,8 +21,8 @@ markingsIV = {}
+ \layout {
+   \context {
+     \Score
+-    \override BarNumber.font-size = #1
+-    \override BarNumber.padding = #3
++    
++    
+   }
+ }
+ 
+diff --git i/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/viola.ly w/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/viola.ly
+index 7e2d86b24..3ffe52c79 100644
+--- i/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/viola.ly
++++ w/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/viola.ly
+@@ -27,8 +27,8 @@ violaOverridesIV = {}
+   \compressFullBarRests
+   \context {
+     \Score
+-    \override BarNumber.font-size = #1
+-    \override BarNumber.padding = #3
++    
++    
+   }
+ }
+ 
+diff --git i/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/violin1.ly w/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/violin1.ly
+index 0d32e5368..a54b37c08 100644
+--- i/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/violin1.ly
++++ w/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/violin1.ly
+@@ -27,8 +27,8 @@ violinIOverridesIV = {}
+   \compressFullBarRests
+   \context {
+     \Score
+-    \override BarNumber.font-size = #1
+-    \override BarNumber.padding = #3
++    
++    
+   }
+ }
+ 
+diff --git i/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/violin2.ly w/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/violin2.ly
+index bda9abca0..1cd5129a5 100644
+--- i/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/violin2.ly
++++ w/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/violin2.ly
+@@ -27,8 +27,8 @@ violinIIOverridesIV = {}
+   \compressFullBarRests
+   \context {
+     \Score
+-    \override BarNumber.font-size = #1
+-    \override BarNumber.padding = #3
++    
++    
+   }
+ }
+ 
+diff --git i/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/violoncello.ly w/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/violoncello.ly
+index 5d581b4f0..3f8ca7fad 100644
+--- i/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/violoncello.ly
++++ w/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/violoncello.ly
+@@ -27,8 +27,8 @@ celloOverridesIV = {}
+   \compressFullBarRests
+   \context {
+     \Score
+-    \override BarNumber.font-size = #1
+-    \override BarNumber.padding = #3
++    
++    
+   }
+ }
+ 

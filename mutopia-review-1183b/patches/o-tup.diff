@@ -1,0 +1,21 @@
+diff --git i/ftp/HaydnFJ/O76/op76-n1/defs.ily w/ftp/HaydnFJ/O76/op76-n1/defs.ily
+index 74541313c..c326ca0e2 100644
+--- i/ftp/HaydnFJ/O76/op76-n1/defs.ily
++++ w/ftp/HaydnFJ/O76/op76-n1/defs.ily
+@@ -8,13 +8,13 @@
+ staccato = \markup { \italic staccato }
+ legato = \markup { \italic legato }
+ 
+-tupletNum = \revert TupletNumber.stencil
++tupletNum = {}
+ 
+-noTupletNum = \override TupletNumber.stencil = ##f
++noTupletNum = {}
+ 
+ tupletBracket = \override TupletBracket.bracket-visibility = ##t
+ 
+-noTupletBracket = \override TupletBracket.bracket-visibility = ##f
++noTupletBracket = {}
+ 
+ preNaturalTrill = \once \override TextScript.self-alignment-X = #-0.6
+ naturalTrill = \markup {

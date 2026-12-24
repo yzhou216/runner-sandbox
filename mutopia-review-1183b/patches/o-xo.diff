@@ -1,0 +1,12 @@
+diff --git i/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/violin1_defs.ily w/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/violin1_defs.ily
+index 581d8187f..3c25f2bdf 100644
+--- i/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/violin1_defs.ily
++++ w/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/violin1_defs.ily
+@@ -9,6 +9,6 @@ violinIBreakBeforeIII = ##t
+ violinIBreakIV = {
+   s4
+   s1*33
+-  \once \override TextScript.extra-offset = #'(5 . -1)
++  
+   s2._\markup \large \bold "V.S." \pageBreak
+ }

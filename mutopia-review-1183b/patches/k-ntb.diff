@@ -1,0 +1,123 @@
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/defs.ly w/ftp/MozartWA/KV130/k130/k130-lys/defs.ly
+index 4f7a34b60..d0079592e 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/defs.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/defs.ly
+@@ -74,11 +74,11 @@ lowerBeam = \once \override Beam.shorten = #1
+ 
+ LowerBeam = \once \override Beam.shorten = #1.7
+ 
+-tupletBracket = \override TupletBracket.bracket-visibility = ##t
++tupletBracket = {}
+ 
+-noTupletBracket = \override TupletBracket.bracket-visibility = ##f
++noTupletBracket = {}
+ 
+-smartTupletBracket = \override TupletBracket.bracket-visibility = #'if-no-beam
++smartTupletBracket = {}
+ 
+ raiseHairpin = \once \override Hairpin.extra-offset = #'(0 . 1)
+ 
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/flute1-i.ly w/ftp/MozartWA/KV130/k130/k130-lys/flute1-i.ly
+index b6c805ef3..f1c4729a7 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/flute1-i.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/flute1-i.ly
+@@ -3,7 +3,7 @@ fluteIFirstMov =  \relative f''' {
+   \key f \major
+   \clef violin
+ 
+-  \override Staff.TupletBracket.bracket-visibility = ##f
++  
+ 
+   \repeat volta 2 {
+     R1*5
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/flute1-ii.ly w/ftp/MozartWA/KV130/k130/k130-lys/flute1-ii.ly
+index 3262f319f..796d90913 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/flute1-ii.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/flute1-ii.ly
+@@ -3,7 +3,7 @@ fluteISecondMov =  \relative bes'' {
+   \key bes \major
+   \clef violin
+ 
+-  \override Staff.TupletBracket.bracket-visibility = ##f
++  
+ 
+   \repeat volta 2 {
+     | R4.*10
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/flute1-iii.ly w/ftp/MozartWA/KV130/k130/k130-lys/flute1-iii.ly
+index a8c87e81d..b683084dd 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/flute1-iii.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/flute1-iii.ly
+@@ -3,7 +3,7 @@ fluteIThirdMov =  \relative f''' {
+   \key f \major
+   \clef violin
+ 
+-  \override Staff.TupletBracket.bracket-visibility = ##f
++  
+ 
+   \repeat volta 2 {
+     r4
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/flute1-iv.ly w/ftp/MozartWA/KV130/k130/k130-lys/flute1-iv.ly
+index a1421b8aa..09dcd097b 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/flute1-iv.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/flute1-iv.ly
+@@ -3,7 +3,7 @@ fluteIFourthMov =  \relative f'' {
+   \key f \major
+   \clef violin
+ 
+-  \override Staff.TupletBracket.bracket-visibility = ##f
++  
+ 
+   \repeat volta 2 {
+     f2\f c
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/flute2-i.ly w/ftp/MozartWA/KV130/k130/k130-lys/flute2-i.ly
+index 20e6b015d..c80d67b86 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/flute2-i.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/flute2-i.ly
+@@ -3,7 +3,7 @@ fluteIIFirstMov =  \relative f''' {
+   \key f \major
+   \clef violin
+ 
+-  \override Staff.TupletBracket.bracket-visibility = ##f
++  
+ 
+   \repeat volta 2 {
+     R1*5
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/flute2-ii.ly w/ftp/MozartWA/KV130/k130/k130-lys/flute2-ii.ly
+index 08071b5c4..6dfc50fd2 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/flute2-ii.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/flute2-ii.ly
+@@ -3,7 +3,7 @@ fluteIISecondMov =  \relative bes'' {
+   \key bes \major
+   \clef violin
+ 
+-  \override Staff.TupletBracket.bracket-visibility = ##f
++  
+ 
+   \repeat volta 2 {
+     | R4.*10
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/flute2-iii.ly w/ftp/MozartWA/KV130/k130/k130-lys/flute2-iii.ly
+index d63fa8c64..6d3caa1ef 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/flute2-iii.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/flute2-iii.ly
+@@ -3,7 +3,7 @@ fluteIIThirdMov =  \relative f''' {
+   \key f \major
+   \clef violin
+ 
+-  \override Staff.TupletBracket.bracket-visibility = ##f
++  
+ 
+   \repeat volta 2 {
+     r4
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/flute2-iv.ly w/ftp/MozartWA/KV130/k130/k130-lys/flute2-iv.ly
+index 5f66ea2fa..4b50405eb 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/flute2-iv.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/flute2-iv.ly
+@@ -3,7 +3,7 @@ fluteIIFourthMov =  \relative a' {
+   \key f \major
+   \clef violin
+ 
+-  \override Staff.TupletBracket.bracket-visibility = ##f
++  
+ 
+   \repeat volta 2 {
+     a2\f a

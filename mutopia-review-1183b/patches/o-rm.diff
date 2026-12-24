@@ -1,0 +1,85 @@
+diff --git i/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/defs.ily w/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/defs.ily
+index 9d8696027..1b3ced6ff 100644
+--- i/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/defs.ily
++++ w/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/defs.ily
+@@ -41,7 +41,7 @@ markingsIII =  {
+   s4
+ 
+   s2.*33 s2
+-  \override Score.RehearsalMark.break-visibility = #begin-of-line-invisible
+-  \override Score.RehearsalMark.self-alignment-X = #1
++  
++  
+   \mark \markup { \large { \italic "Menuetto D.C." } }
+ }
+diff --git i/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/defs.ily w/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/defs.ily
+index de7a27b42..c043164f1 100644
+--- i/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/defs.ily
++++ w/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/defs.ily
+@@ -48,7 +48,7 @@ markingsIII =  {
+   s4
+ 
+   s2.*42 s2
+-  \override Score.RehearsalMark.break-visibility = #begin-of-line-invisible
+-  \override Score.RehearsalMark.self-alignment-X = #1
++  
++  
+   \mark \markup { \large { \italic "Menuetto D.C." } }
+ }
+diff --git i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/defs.ily w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/defs.ily
+index 408c8dfa1..adaa015d3 100644
+--- i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/defs.ily
++++ w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/defs.ily
+@@ -77,7 +77,7 @@ markingsIII =  {
+   s4
+ 
+   s2.*43 s2
+-  \override Score.RehearsalMark.break-visibility = #begin-of-line-invisible
+-  \override Score.RehearsalMark.self-alignment-X = #1
++  
++  
+   \mark \markup { \large { \italic "Menuetto D.C." } }
+ }
+diff --git i/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/defs.ily w/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/defs.ily
+index c43c2fa17..48ece190e 100644
+--- i/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/defs.ily
++++ w/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/defs.ily
+@@ -43,8 +43,8 @@ markingsIII =  {
+ 
+   s2.*53
+   s2
+-  \override Score.RehearsalMark.break-visibility = #begin-of-line-invisible
+-  \override Score.RehearsalMark.self-alignment-X = #1
++  
++  
+   \mark \markup { \large { \italic "Menuetto D.C." } }
+ }
+ 
+diff --git i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/defs.ily w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/defs.ily
+index 5db92aeba..7882f5cd4 100644
+--- i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/defs.ily
++++ w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/defs.ily
+@@ -49,7 +49,7 @@ markingsIII =  {
+ 
+   s2.*32
+   s2
+-  \override Score.RehearsalMark.break-visibility = #begin-of-line-invisible
+-  \override Score.RehearsalMark.self-alignment-X = #1
++  
++  
+   \mark \markup { \large { \italic "Menuetto D.C." } }
+ }
+diff --git i/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/defs.ily w/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/defs.ily
+index d7b367827..2da0845ac 100644
+--- i/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/defs.ily
++++ w/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/defs.ily
+@@ -50,7 +50,7 @@ markingsIII =  {
+   s2.*95
+ 
+   s2
+-  \override Score.RehearsalMark.break-visibility = #begin-of-line-invisible
+-  \override Score.RehearsalMark.self-alignment-X = #1
++  
++  
+   \mark \markup { \large { \italic "Menuetto D.C." } }
+ }

@@ -1,0 +1,26 @@
+diff --git i/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/1/notes3.ily w/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/1/notes3.ily
+index 0c30ba54f..9ac14bd03 100644
+--- i/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/1/notes3.ily
++++ w/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/1/notes3.ily
+@@ -883,7 +883,7 @@ bass = <<
+     s s <6 5> |
+     s1*36/4 |
+     s4 s8 <6> <6 5> s |
+-    \bassFigureStaffAlignmentDown
++
+     s2 \tuplet 3/2 {<5 4>4 <3>8} |
+     s2.
+   }
+diff --git i/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/2/notes3.ily w/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/2/notes3.ily
+index cd93af1d6..eb7b3181b 100644
+--- i/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/2/notes3.ily
++++ w/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/2/notes3.ily
+@@ -2,7 +2,7 @@
+ 
+ pMarkings = {
+   \tempo "Larghetto" \time 3/4 \key d \minor s2.*13
+-  \override Score.TimeSignature.stencil = ##f
++
+   \time 1/16 s16 \time 3/4 s2.*34 \bar "||"
+ }
+ incmidi = "2/midi3.ily"

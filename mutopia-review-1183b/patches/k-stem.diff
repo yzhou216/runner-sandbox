@@ -1,0 +1,13 @@
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/viola-iv.ly w/ftp/MozartWA/KV130/k130/k130-lys/viola-iv.ly
+index 675ab01f4..57f4a5fe3 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/viola-iv.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/viola-iv.ly
+@@ -219,7 +219,7 @@ violaFourthMov =  \relative f' {
+   | e,8 f g a bes4 g
+ 
+   % 170
+-  | \stemUp c( bes a g) \stemNeutral
++  | c( bes a g)
+   | c,4-. r r2
+   | e8\f f g a bes4 r
+   | e,8\pp f g a bes4 r
