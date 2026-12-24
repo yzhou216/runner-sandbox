@@ -1,0 +1,13 @@
+--- a/ftp/WeckmannM/MWfan/MWfan.ly
++++ b/ftp/WeckmannM/MWfan/MWfan.ly
+@@ -299,8 +299,8 @@
+   c16[ d c b]  a[ c b a]  d[ e d  c]  b[ c b a] |
+   e'[ f e d]  c[ b c a] e'4 r |
+   e8[ e e e]  c[ d16 e]  a,8[ c] |
+-  d[ e f d] \change Staff = treble \stemDown  g[ a bes g~] |
+-  g16[ e f g] \change Staff = bass \stemUp  f[ d e f] cis8 d4 c8~ |
++  d[ e f d] \change Staff = treble g[ a bes g~] |
++  g16[ e f g] \change Staff = bass f[ d e f] cis8 d4 c8~ |
+   c[ bes16 a] bes4 a2~ |
+   a  bes8[ c d e] |
+   f4.  e16[ d] e2 |

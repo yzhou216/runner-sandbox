@@ -1,0 +1,13 @@
+--- a/ftp/SousaJP/TheInvincibleEagle/TheInvincibleEagle.ly
++++ b/ftp/SousaJP/TheInvincibleEagle/TheInvincibleEagle.ly
+@@ -115,8 +115,8 @@
+ 
+   <b b,>4.^( d,) | <a a'>^( d) |
+   <<
+-    \stemDown { b,4\rest <b' d>8 <b d>4 <b d>8 | s4} \\
+-    \stemUp  {\tieNeutral <g g'>2.~ | <g g'>4 }
++    { b,4\rest <b' d>8 <b d>4 <b d>8 | s4} \\
++    {<g g'>2.~ | <g g'>4 }
+   >> <b b'>8 <b b'>4 <b b'>8 |
+ 
+   \repeat volta 2
