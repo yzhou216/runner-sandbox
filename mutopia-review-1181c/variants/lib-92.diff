@@ -1,0 +1,13 @@
+--- a/ftp/SousaJP/TheLibertyBell/TheLibertyBell.ly
++++ b/ftp/SousaJP/TheLibertyBell/TheLibertyBell.ly
+@@ -89,8 +89,8 @@
+ 
+     <a e'>4. <g e'> |
+     <<
+-      \stemUp {f'4 f8 \acciaccatura a g[^( f) g] | a4.~ a4 a8 | \acciaccatura a \stemDown g4*3/2} \\
+-      \stemDown {f,4. d' | cs2._( | <d g>8)[ r f]}
++      {f'4 f8 \acciaccatura a g[^( f) g] | a4.~ a4 a8 | \acciaccatura a g4*3/2} \\
++      {f,4. d' | cs2._( | <d g>8)[ r f]}
+     >> d8[ r bf] |
+     a4. f | g e
+ 

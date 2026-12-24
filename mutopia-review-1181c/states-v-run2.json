@@ -1,0 +1,322 @@
+[
+ {
+  "state": "ps-h",
+  "sha": "36f9cc3f019d3ec496810c1c1a98b36fcc22dd1c",
+  "piece": "ChopinFF/O25/PS-chopin-25-02",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false,
+  "pnc": false
+ },
+ {
+  "state": "op9-h",
+  "sha": "36f9cc3f019d3ec496810c1c1a98b36fcc22dd1c",
+  "piece": "ChopinFF/O10/chopin-op-10-09-wfi",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false,
+  "pnc": false
+ },
+ {
+  "state": "o102-h",
+  "sha": "36f9cc3f019d3ec496810c1c1a98b36fcc22dd1c",
+  "piece": "ChopinFF/O10/10-02-i",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false,
+  "pnc": false
+ },
+ {
+  "state": "bmh-h",
+  "sha": "36f9cc3f019d3ec496810c1c1a98b36fcc22dd1c",
+  "piece": "EmmettDD/bmh",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false,
+  "pnc": false
+ },
+ {
+  "state": "d706-L",
+  "sha": "36f9cc3f019d3ec496810c1c1a98b36fcc22dd1c",
+  "piece": "SchubertF/D706/SchubertF-D706-Psalm23",
+  "kind": "variant",
+  "parent": "",
+  "patch": "variants/d706-L.diff",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "d706-LP",
+  "sha": "36f9cc3f019d3ec496810c1c1a98b36fcc22dd1c",
+  "piece": "SchubertF/D706/SchubertF-D706-Psalm23",
+  "kind": "variant",
+  "parent": "d706-L",
+  "patch": "variants/d706-LP.diff",
+  "head": false,
+  "pnc": false
+ },
+ {
+  "state": "d706-LD",
+  "sha": "36f9cc3f019d3ec496810c1c1a98b36fcc22dd1c",
+  "piece": "SchubertF/D706/SchubertF-D706-Psalm23",
+  "kind": "variant",
+  "parent": "d706-L",
+  "patch": "variants/d706-LD.diff",
+  "head": false,
+  "pnc": false
+ },
+ {
+  "state": "ps-b",
+  "sha": "36f9cc3f019d3ec496810c1c1a98b36fcc22dd1c",
+  "piece": "ChopinFF/O25/PS-chopin-25-02",
+  "kind": "variant",
+  "parent": "ps-h",
+  "patch": "variants/ps-b.diff",
+  "head": false,
+  "pnc": false
+ },
+ {
+  "state": "ps-bd",
+  "sha": "36f9cc3f019d3ec496810c1c1a98b36fcc22dd1c",
+  "piece": "ChopinFF/O25/PS-chopin-25-02",
+  "kind": "variant",
+  "parent": "ps-h",
+  "patch": "variants/ps-bd.diff",
+  "head": false,
+  "pnc": false
+ },
+ {
+  "state": "op9-as",
+  "sha": "36f9cc3f019d3ec496810c1c1a98b36fcc22dd1c",
+  "piece": "ChopinFF/O10/chopin-op-10-09-wfi",
+  "kind": "variant",
+  "parent": "op9-h",
+  "patch": "variants/op9-as.diff",
+  "head": false,
+  "pnc": false
+ },
+ {
+  "state": "op9-hs",
+  "sha": "36f9cc3f019d3ec496810c1c1a98b36fcc22dd1c",
+  "piece": "ChopinFF/O10/chopin-op-10-09-wfi",
+  "kind": "variant",
+  "parent": "op9-h",
+  "patch": "variants/op9-hs.diff",
+  "head": false,
+  "pnc": false
+ },
+ {
+  "state": "op9-osp",
+  "sha": "36f9cc3f019d3ec496810c1c1a98b36fcc22dd1c",
+  "piece": "ChopinFF/O10/chopin-op-10-09-wfi",
+  "kind": "variant",
+  "parent": "op9-h",
+  "patch": "variants/op9-osp.diff",
+  "head": false,
+  "pnc": false
+ },
+ {
+  "state": "op9-ped",
+  "sha": "36f9cc3f019d3ec496810c1c1a98b36fcc22dd1c",
+  "piece": "ChopinFF/O10/chopin-op-10-09-wfi",
+  "kind": "variant",
+  "parent": "op9-h",
+  "patch": "variants/op9-ped.diff",
+  "head": false,
+  "pnc": false
+ },
+ {
+  "state": "op9-all",
+  "sha": "36f9cc3f019d3ec496810c1c1a98b36fcc22dd1c",
+  "piece": "ChopinFF/O10/chopin-op-10-09-wfi",
+  "kind": "variant",
+  "parent": "op9-h",
+  "patch": "variants/op9-all.diff",
+  "head": false,
+  "pnc": false
+ },
+ {
+  "state": "o102-ds",
+  "sha": "36f9cc3f019d3ec496810c1c1a98b36fcc22dd1c",
+  "piece": "ChopinFF/O10/10-02-i",
+  "kind": "variant",
+  "parent": "o102-h",
+  "patch": "variants/o102-ds.diff",
+  "head": false,
+  "pnc": false
+ },
+ {
+  "state": "o102-acc",
+  "sha": "36f9cc3f019d3ec496810c1c1a98b36fcc22dd1c",
+  "piece": "ChopinFF/O10/10-02-i",
+  "kind": "variant",
+  "parent": "o102-h",
+  "patch": "variants/o102-acc.diff",
+  "head": false,
+  "pnc": false
+ },
+ {
+  "state": "o102-fo",
+  "sha": "36f9cc3f019d3ec496810c1c1a98b36fcc22dd1c",
+  "piece": "ChopinFF/O10/10-02-i",
+  "kind": "variant",
+  "parent": "o102-h",
+  "patch": "variants/o102-fo.diff",
+  "head": false,
+  "pnc": false
+ },
+ {
+  "state": "bmh-acc",
+  "sha": "36f9cc3f019d3ec496810c1c1a98b36fcc22dd1c",
+  "piece": "EmmettDD/bmh",
+  "kind": "variant",
+  "parent": "bmh-h",
+  "patch": "variants/bmh-acc.diff",
+  "head": false,
+  "pnc": false
+ },
+ {
+  "state": "glad-h",
+  "sha": "36f9cc3f019d3ec496810c1c1a98b36fcc22dd1c",
+  "piece": "SousaJP/TheGladiator",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false,
+  "pnc": false
+ },
+ {
+  "state": "eagle-h",
+  "sha": "36f9cc3f019d3ec496810c1c1a98b36fcc22dd1c",
+  "piece": "SousaJP/TheInvincibleEagle",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false,
+  "pnc": false
+ },
+ {
+  "state": "lib-h",
+  "sha": "36f9cc3f019d3ec496810c1c1a98b36fcc22dd1c",
+  "piece": "SousaJP/TheLibertyBell",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false,
+  "pnc": false
+ },
+ {
+  "state": "sor3-h",
+  "sha": "36f9cc3f019d3ec496810c1c1a98b36fcc22dd1c",
+  "piece": "SorF/O2/sor_op2_3",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false,
+  "pnc": false
+ },
+ {
+  "state": "tant-h",
+  "sha": "36f9cc3f019d3ec496810c1c1a98b36fcc22dd1c",
+  "piece": "SchubertF/D962/SchubertF-D962-TantumErgo",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false,
+  "pnc": false
+ },
+ {
+  "state": "mw-h",
+  "sha": "36f9cc3f019d3ec496810c1c1a98b36fcc22dd1c",
+  "piece": "WeckmannM/MWfan",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false,
+  "pnc": false
+ },
+ {
+  "state": "glad-s",
+  "sha": "36f9cc3f019d3ec496810c1c1a98b36fcc22dd1c",
+  "piece": "SousaJP/TheGladiator",
+  "kind": "variant",
+  "parent": "glad-h",
+  "patch": "variants/glad-s.diff",
+  "head": false,
+  "pnc": false
+ },
+ {
+  "state": "glad-sa",
+  "sha": "36f9cc3f019d3ec496810c1c1a98b36fcc22dd1c",
+  "piece": "SousaJP/TheGladiator",
+  "kind": "variant",
+  "parent": "glad-h",
+  "patch": "variants/glad-sa.diff",
+  "head": false,
+  "pnc": false
+ },
+ {
+  "state": "eagle-s",
+  "sha": "36f9cc3f019d3ec496810c1c1a98b36fcc22dd1c",
+  "piece": "SousaJP/TheInvincibleEagle",
+  "kind": "variant",
+  "parent": "eagle-h",
+  "patch": "variants/eagle-s.diff",
+  "head": false,
+  "pnc": false
+ },
+ {
+  "state": "lib-s",
+  "sha": "36f9cc3f019d3ec496810c1c1a98b36fcc22dd1c",
+  "piece": "SousaJP/TheLibertyBell",
+  "kind": "variant",
+  "parent": "lib-h",
+  "patch": "variants/lib-s.diff",
+  "head": false,
+  "pnc": false
+ },
+ {
+  "state": "sor3-all",
+  "sha": "36f9cc3f019d3ec496810c1c1a98b36fcc22dd1c",
+  "piece": "SorF/O2/sor_op2_3",
+  "kind": "variant",
+  "parent": "sor3-h",
+  "patch": "variants/sor3-all.diff",
+  "head": false,
+  "pnc": false
+ },
+ {
+  "state": "sor3-m",
+  "sha": "36f9cc3f019d3ec496810c1c1a98b36fcc22dd1c",
+  "piece": "SorF/O2/sor_op2_3",
+  "kind": "variant",
+  "parent": "sor3-h",
+  "patch": "variants/sor3-m.diff",
+  "head": false,
+  "pnc": false
+ },
+ {
+  "state": "tant-bp",
+  "sha": "36f9cc3f019d3ec496810c1c1a98b36fcc22dd1c",
+  "piece": "SchubertF/D962/SchubertF-D962-TantumErgo",
+  "kind": "variant",
+  "parent": "tant-h",
+  "patch": "variants/tant-bp.diff",
+  "head": false,
+  "pnc": false
+ },
+ {
+  "state": "mw-s",
+  "sha": "36f9cc3f019d3ec496810c1c1a98b36fcc22dd1c",
+  "piece": "WeckmannM/MWfan",
+  "kind": "variant",
+  "parent": "mw-h",
+  "patch": "variants/mw-s.diff",
+  "head": false,
+  "pnc": false
+ }
+]

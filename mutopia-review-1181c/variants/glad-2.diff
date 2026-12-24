@@ -1,0 +1,15 @@
+--- a/ftp/SousaJP/TheGladiator/TheGladiator.ly
++++ b/ftp/SousaJP/TheGladiator/TheGladiator.ly
+@@ -160,9 +160,9 @@
+     }
+     {
+       <<
+-        \stemDown { bf'1^( | bf4) } \\
+-        \stemDown { bf,1_( | bf4) } \\
+-        \stemDown { e4\rest <d f> <d f> <d f> | <d f> }
++        { bf'1^( | bf4) } \\
++        { bf,1_( | bf4) } \\
++        { e4\rest <d f> <d f> <d f> | <d f> }
+       >> r4 r2
+     }
+   }

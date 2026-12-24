@@ -1,0 +1,158 @@
+--- a/ftp/SchubertF/D706/SchubertF-D706-Psalm23/SchubertF-D706-Psalm23.ly
++++ b/ftp/SchubertF/D706/SchubertF-D706-Psalm23/SchubertF-D706-Psalm23.ly
+@@ -13,7 +13,7 @@
+ \include "italiano.ly"
+ 
+ \paper {
+-  #(set-paper-size "a4" 'landscape)
++  #(set-paper-size "a4landscape")
+   %#(set-paper-size "letter" 'landscape)
+   line-width = 250\mm
+   oddHeaderMarkup  = \markup \fill-line {
+@@ -840,7 +840,7 @@
+   \voiceOne
+ 
+   %1-4: 3 VOIX
+-  \TUPNO \NOTEHS #-0.5
++  \TUPNO 
+   \times 2/3 { \SLURHLIM #'5 mib8([ do' mib] } \times 2/3 { mib,[ do' mib] }
+   \times 2/3 { fa,[ do' mib] } \times 2/3 { sol,[ do mib] }
+   \times 2/3 { lab,8[ do mib] } \times 2/3 { sol,[ do mib] } \times 2/3 { sib[ do mib] } \times 2/3 { lab,[ do mib] }
+@@ -934,8 +934,8 @@
+   \times 2/3 { do'[ reb mib] } \times 2/3 { sib[ do sib] } \times 2/3 { lab[ do sib] } \times 2/3 { lab[ sib do] }
+   \times 2/3 { reb8[ mib fa] } \times 2/3 { do[ reb mib] } \times 2/3 { sib[ do sib] } \times 2/3 { sol[ fa mib] }
+   \times 2/3 { do'8[ reb mib] } \times 2/3 { sib[ do sib] } \times 2/3 { lab[ do mib] } \stemNeutral \times 2/3 { lab[ do mib] }
+-  \times 2/3 { fa,8[ fa' fa,] } \times 2/3 { fa'[ fa, fa'] } \IGNCOLL \NOTEHS #-0.5 <fa, fa'>2 \NOTEHSNO
+-  \times 2/3 { mib8[ mib' mib,] } \times 2/3 { mib'[ mib, mib'] } \IGNCOLL \NOTEHS #-0.5 <mib, mib'>2 \NOTEHSNO
++  \times 2/3 { fa,8[ fa' fa,] } \times 2/3 { fa'[ fa, fa'] } <fa, fa'>2 \NOTEHSNO
++  \times 2/3 { mib8[ mib' mib,] } \times 2/3 { mib'[ mib, mib'] } <mib, mib'>2 \NOTEHSNO
+   %62-64: 2 OU 3 VOIX
+   \voiceOne
+   \times 2/3 { lab8[ do reb] } \times 2/3 { sibb[ fa' mib] } \times 2/3 { lab,[ do reb] } \times 2/3 { sibb[ fa' mib] }
+@@ -985,7 +985,7 @@
+   \times 2/3 { lab8[ mib do] } \times 2/3 { mib[ do lab] } \times 2/3 { do[ lab mib] } \times 2/3 { lab[ mib do] }
+   %84-85: 3 VOIX
+   \voiceOne
+-  \NOTEHS #-0.5 \times 2/3 { mib8[ do' mib] } \times 2/3 { mib,[ do' mib] } \times 2/3 { fa,[ do' mib] } \times 2/3 { sol,[ do mib] }
++  \times 2/3 { mib8[ do' mib] } \times 2/3 { mib,[ do' mib] } \times 2/3 { fa,[ do' mib] } \times 2/3 { sol,[ do mib] }
+   \times 2/3 { lab,8[ do mib] } \times 2/3 { sol,[ do mib] } \times 2/3 { sib[ do mib] } \times 2/3 { lab,[ do mib] } \NOTEHSNO
+ }
+ 
+@@ -1019,7 +1019,7 @@
+ pianoHII = \context Staff \relative do'' \new Voice {
+   \voiceTwo
+   %1-4: 2 VOIX
+-  \IGNCOLL \NOTEHS #-0.5 mib4 mib fa sol
++  mib4 mib fa sol
+   lab4 sol sib lab
+   sol4 fa mib reb
+   do4 do \stemUp mib do \stemDown \NOTEHSNO
+@@ -1037,8 +1037,8 @@
+   %23-45: 1 VOIX
+   s1*23
+   %46-54: 2 VOIX
+-  s2 \times 2/3 { \NOTEHS #-2 \DOTEXO #'(-3 . 0) \repeat tremolo 3 solb8 \NOTEHSNO }  \times 2/3 { \repeat tremolo 3 fa8 }
+-  s2 \times 2/3 { \NOTEHS #-2 \DOTEXO #'(-3 . 0) \repeat tremolo 3 re8 \NOTEHSNO }  \times 2/3 { \repeat tremolo 3 mi8 }
++  s2 \times 2/3 { \DOTEXO #'(-3 . 0) \repeat tremolo 3 solb8 \NOTEHSNO }  \times 2/3 { \repeat tremolo 3 fa8 }
++  s2 \times 2/3 { \DOTEXO #'(-3 . 0) \repeat tremolo 3 re8 \NOTEHSNO }  \times 2/3 { \repeat tremolo 3 mi8 }
+   s1
+   \times 4/6 { \repeat tremolo 6 <fa lab>8 }  \times 4/6 { \repeat tremolo 6 <fa lab>8 }
+   %50
+@@ -1078,7 +1078,7 @@
+   %81-83: 1 VOIX
+   s1*3
+   %84-85: 2 VOIX
+-  \IGNCOLL \NOTEHS #-0.5 mib4 s4 fa4 sol
++  mib4 s4 fa4 sol
+   lab4 sol sib lab \NOTEHSNO
+   %86: 1 VOIX
+   s1
+@@ -1106,25 +1106,25 @@
+ pianoHIV =\context Staff \relative do'' \new Voice {
+   \voiceFour
+   %1-4: VOIX 4
+-  \NOTEHS #0.5 mib,2 fa4 sol
++  mib,2 fa4 sol
+   lab4 sol sib lab
+   sol4 fa mib sol
+   lab1 \NOTEHSNO
+   %5-18 ----
+   s1*14
+   %19-20: VOIX 4
+-  \NOTEHS #0.5 <reb, fa lab>4 <reb solb sibb> <reb fa lab> <reb solb sibb> \NOTEHSNO
++  <reb, fa lab>4 <reb solb sibb> <reb fa lab> <reb solb sibb> \NOTEHSNO
+   %20
+   lab'4 lab  \repeat "percent" 2 { sol8[ \NOTEHIDE lab16 ~ \FLAGHIDE lab] }
+   %21-61 ----
+   s1*41
+   %62-63: VOIX 4
+-  \NOTEHS #0.5 <reb, fa lab>4 <reb solb sibb> <reb fa lab> <reb solb sibb> \NOTEHSNO
++  <reb, fa lab>4 <reb solb sibb> <reb fa lab> <reb solb sibb> \NOTEHSNO
+   lab'4 lab  \repeat "percent" 2 { sol8[ \NOTEHIDE lab16 ~ \FLAGHIDE lab] }
+   %64-83 ----
+   s1*20
+   %84-85: VOIX 4
+-  \NOTEHS #1 mib2 \NOTEHS #0.5 fa4 sol
++  mib2 fa4 sol
+   lab4 sol sib lab \NOTEHSNO
+   %86 ---
+   s1
+@@ -1190,7 +1190,7 @@
+   s1
+   %20-22: 2 VOIX
+   \voiceOne
+-  s2 \NOTEHS #1.5 \repeat "percent" 2 { mib4} \NOTEHSNO
++  s2 \repeat "percent" 2 { mib4} \NOTEHSNO
+   \times 2/3 { r8 mib4 } \times 2/3 { r8 mib4 } \times 2/3 { r8 mib4 } \times 2/3 { r8 mib4 }
+   \times 2/3 { r8 sib4 } \times 2/3 { r8 sib4 } \times 2/3 { r8 sib[ lab] } sol4
+   %23: 1 VOIX
+@@ -1245,7 +1245,7 @@
+   %50-51: 2 VOIX
+   %50
+   \voiceOne
+-  \NOTEHS #2 lab1 \NOTEHSNO
++  lab1 \NOTEHSNO
+   lab2.( solb4)
+   %52-55: 1 VOIX
+   \oneVoice
+@@ -1263,19 +1263,19 @@
+   %60-62: 1 VOIX
+   %60
+   \oneVoice <fa, fa'>2
+-  \voiceTwo \STAFFUP \NOTEHS #0.5 \times 2/3 { sib8[ \STEMCR sib' \STEMCR sib,] }
++  \voiceTwo \STAFFUP \times 2/3 { sib8[ \STEMCR sib' \STEMCR sib,] }
+   \times 2/3 { \STEMCR sib'[ \STEMCR sib, \STEMCR do16 \STEMCR reb] } \NOTEHSNO \STAFFDO
+   %61
+   \oneVoice
+   <mib, mib'>2
+-  \voiceTwo \STAFFUP \NOTEHS #0.5 \times 2/3 { \STEMCR lab8[ \STEMCR lab' \STEMCR lab,] }
++  \voiceTwo \STAFFUP \times 2/3 { \STEMCR lab8[ \STEMCR lab' \STEMCR lab,] }
+   \times 2/3 { \STEMCR lab'[  \STEMCR lab, \STEMCR sib16 \STEMCR do] } \NOTEHSNO \STAFFDO
+   %62
+   \oneVoice
+   s1
+   %63-64: 2 VOIX
+   \voiceOne
+-  s2 \NOTEHS #2 \repeat "percent" 2 { mib4} \NOTEHSNO
++  s2 \repeat "percent" 2 { mib4} \NOTEHSNO
+   \times 2/3 { r8 mib[ sib] } \times 2/3 { r8 mib[ sib] } \times 2/3 { r8 sib[ do] } \times 2/3 { r8 sib[ reb] }
+   %65: 1 VOIX
+   %65
+@@ -1351,7 +1351,7 @@
+   s1*6
+   %7-9: 2 VOIX
+   <mib, lab! do>2 mib
+-  \NOTEHS #0.5 lab1 \NOTEHSNO
++  lab1 \NOTEHSNO
+   <lab do>2 <lab sib reb>
+   %10-12: 1 VOIX
+   s1*3
+@@ -1377,7 +1377,7 @@
+   %27-46: 1 VOIX
+   s1*20
+   %47: 2 VOIX
+-  \NOTEHS #2 do,1 \NOTEHSNO
++  do,1 \NOTEHSNO
+   %48-49: 1 VOIX
+   s1*2
+   %50-51: 2 VOIX
