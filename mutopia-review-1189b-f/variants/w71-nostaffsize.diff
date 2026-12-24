@@ -1,0 +1,10 @@
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/common.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/common.ily
+@@ -5,7 +5,6 @@
+ %% Page layout
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ %% Staff size
+-#(set-global-staff-size 16)
+ %% Paper size
+ #(set-default-paper-size (if (ly:get-option 'letter) "letter" "a4"))
+ 

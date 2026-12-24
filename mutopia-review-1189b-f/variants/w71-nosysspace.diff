@@ -1,0 +1,14 @@
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/common.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/common.ily
+@@ -28,11 +28,9 @@
+   right-margin = 15\mm
+   #(define line-width (- paper-width (* 30 mm)))
+ 
+-  obsolete-between-system-space = 14 \mm  system-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space)  score-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space)
+   obsolete-after-title-space = 2 \mm  markup-system-spacing.basic-distance = #(/ obsolete-after-title-space staff-space)
+   obsolete-before-title-space = 10 \mm  score-markup-spacing.basic-distance = #(/ obsolete-before-title-space staff-space)
+   obsolete-between-title-space = 2 \mm  markup-markup-spacing.basic-distance = #(/ obsolete-between-title-space staff-space)
+-  obsolete-between-system-padding = 2 \mm  system-system-spacing.padding = #(/ obsolete-between-system-padding staff-space)  score-system-spacing.padding = #(/ obsolete-between-system-padding staff-space)
+ 
+   ragged-bottom = ##f
+   ragged-last-bottom = ##f

@@ -1,0 +1,10 @@
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/common/common.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/common/common.ily
+@@ -54,7 +54,6 @@
+ 
+   obsolete-between-system-space = 12 \mm  system-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space)  score-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space)
+ 
+-  ragged-bottom = ##t
+   ragged-last-bottom = ##t
+   annotate-spacing = #(*write-tweaks*)
+   \include "common/titling.ily"

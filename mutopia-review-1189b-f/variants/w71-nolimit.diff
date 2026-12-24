@@ -1,0 +1,11 @@
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/common.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/common.ily
+@@ -19,8 +19,6 @@
+ \paper {
+   %% Page breaking
+   #(define page-breaking ly:minimal-breaking)
+-  page-limit-inter-system-space = ##t
+-  page-limit-inter-system-space-factor = 1.3
+ 
+   %% Margins, line width
+   page-top-space = #(* 5 mm)

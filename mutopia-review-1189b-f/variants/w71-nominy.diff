@@ -1,0 +1,17 @@
+--- a/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/common.ily
++++ b/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/common.ily
+@@ -108,14 +108,12 @@
+   \context {
+     \Staff
+     \name Staff
+-    \override VerticalAxisGroup.minimum-Y-extent = #'(-4 . 4)
+   }
+   %% ???
+   RemoveEmptyStaffContext= \context {
+     \Staff
+     \override Beam.auto-knee-gap = #'()
+     \override VerticalAxisGroup.remove-empty = ##t
+-    \override VerticalAxisGroup.minimum-Y-extent = #'(-4 . 4)
+   }
+ }
+ 

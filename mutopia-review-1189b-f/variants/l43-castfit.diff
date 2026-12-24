@@ -1,0 +1,60 @@
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/lwv43.ly
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/lwv43.ly
+@@ -40,9 +40,7 @@
+   \null
+   \center-column {
+     \null
+-    \combine \null \vspace #17
+     \fontsize #6 \fill-line { \null ACTEURS. \null }
+-    \combine \null \vspace #3
+     \fill-line {
+       \null
+       \override #'(linewidth . 50) \column {
+@@ -68,7 +66,6 @@
+       }
+       \null
+     }
+-    \combine \null \vspace #2
+     \italic \fill-line {\null \line { La scène est à Paris. } \null }
+   }
+   \null
+--- a/ftp/LullyJB/LWV43/lwv43/lwv43-lys/common/titling.ily
++++ b/ftp/LullyJB/LWV43/lwv43/lwv43-lys/common/titling.ily
+@@ -3,37 +3,27 @@
+   %% Compositeur, libretiste
+   \fill-line {
+     \when-property #'header:composer \column {
+-      \combine \null \vspace #6
+       \fill-line { \fontsize #10 \italic \fromproperty #'header:composer }
+-      \combine \null \vspace #1
+       \when-property #'header:poet \fill-line {
+         \fontsize #10 \italic \fromproperty #'header:poet
+       }
+-      \combine \null \vspace #5
+     }
+   }
+   %% Titre
+   \fill-line {
+     \when-property #'header:title \column {
+-      \combine \null \vspace #3
+       \fill-line { \fontsize #12 \fromproperty #'header:title }
+       \when-property #'header:subtitle \column {
+-        \combine \null \vspace #4
+         \fill-line { \fontsize #8 \fromproperty #'header:subtitle }
+       }
+-      \combine \null \vspace #10
+       \fill-line { " " \postscript "-20 0 moveto 40 0 rlineto stroke" " " }
+-      \combine \null \vspace #3
+     }
+   }
+   %% Opus, date
+   \fill-line {
+     \when-property #'header:opus \column {
+-      \combine \null \vspace #1
+       \fill-line { \fontsize #5 \fromproperty #'header:opus }
+-      \combine \null \vspace #1
+       \fill-line { \fontsize #5 \fromproperty #'header:date }
+-      \combine \null \vspace #1
+     }
+   }
+ }
