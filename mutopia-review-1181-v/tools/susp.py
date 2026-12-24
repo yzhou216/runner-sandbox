@@ -7,6 +7,7 @@ music: not staff lines, stems, beams, heads, ledger lines, and bar lines
 among themselves, braces, text on text, clef digits, slurs and dashes on
 bar lines, ledger lines, staff lines, and stems; one row per contact:
 susp.py CONTACTS.jsonl.gz [v]"""
+import json, gzip, sys, collections
 NORMAL_PAIRS = {('BRACE',), }
 def kinds(c): return tuple(sorted((c['a']['k'], c['b']['k'])))
 def is_vline(o):
