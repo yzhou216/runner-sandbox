@@ -1,0 +1,58 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Review of MutopiaProject/MutopiaProject#1181 at e5db2bfbf: measurement of
+# the engravings of run 51480521903 of mutopia-review-1181-24.yml.
+name: mutopia review 1181 24 measure
+on:
+  push:
+    paths:
+      - mutopia-review-1181-measure/**
+      - .github/workflows/mutopia-review-1181-24-measure.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  RUN: 51480521903
+  STATES: head
+defaults:
+  run:
+    shell: bash
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: engrave-head
+          path: art/engrave-head
+          run-id: ${{ env.RUN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Measure
+        run: |
+          py=$(nix build --no-link --print-out-paths --impure --expr \
+            '(builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf p.fonttools p.shapely])')
+          PY=$py/bin/python3 bash sandbox/mutopia-review-1181-measure/measure.sh 2>&1 | tail -100
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: report
+          path: report
+          retention-days: 30
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: crops
+          path: crops
+          retention-days: 30
