@@ -81,7 +81,7 @@ jobs:
         run: |
           echo "NAME=${PIECE##*/}" >>"$GITHUB_ENV"
           git fetch --quiet "../$SESSION/branch.bundle" 'refs/heads/*:refs/heads/*'
-          git log --oneline -1 fix1190b
+          git log --oneline -1 fix
           jq --arg p "$PIECE" '[.[] | select(.piece == $p)]' "../$SESSION/states.json" >../states.piece.json
           jq --raw-output '.[] | [.state, .kind, .sha[0:9], .parent, .patch] | join(" ")' ../states.piece.json
       - name: Engrave every state
@@ -200,7 +200,7 @@ jobs:
           git config user.email 'sandbox@invalid'
           git fetch --quiet "$SESSION/branch.bundle" 'refs/heads/fix1190b:refs/heads/fix'
           git log --oneline -1 HEAD
-          git log --oneline -1 fix1190b
+          git log --oneline -1 fix
           mapfile -t dirs <"$SESSION/pieces.txt"
           # Keep the tree of strict-ci and take only the directories of the
           # pieces from the branch, which may sit on a newer treewide/guile
