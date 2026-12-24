@@ -1,0 +1,13 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAEvertumnePalaemon/score-basse-continue.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAEvertumnePalaemon/score-basse-continue.ily
+index 2c56b2927..50b4f424c 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAEvertumnePalaemon/score-basse-continue.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAEvertumnePalaemon/score-basse-continue.ily
+@@ -1,7 +1,7 @@
+ \score {
+   \new StaffGroupNoBar <<
+     \newTinyStaff <<
+-      \context Voice = "voix" \with { autoBeaming = ##f } <<
++      \context Voice = "voix" <<
+         \global \includeNotes "vertumne-palaemon"
+       >>
+       \new Lyrics \lyricsto "voix" { \includeLyrics "paroles" }

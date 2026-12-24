@@ -1,0 +1,13 @@
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BACaurore/score.ily w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BACaurore/score.ily
+index f91816bd3..6a2f076d0 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BACaurore/score.ily
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BACaurore/score.ily
+@@ -1,7 +1,7 @@
+ \score {
+   \new StaffGroupNoBar <<
+     \new Staff <<
+-      \new Voice = "aurore" \with { autoBeaming = ##f } <<
++      \new Voice = "aurore" <<
+         \global
+         \clef "vbas-dessus" \includeNotes "aurore"
+       >>

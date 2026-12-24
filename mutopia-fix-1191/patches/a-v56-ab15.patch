@@ -1,0 +1,13 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CEBpsycheNympheZephirAmour/psyche-nymphe-zephir-amour.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CEBpsycheNympheZephirAmour/psyche-nymphe-zephir-amour.ily
+index fcfb11338..d9e843ff9 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CEBpsycheNympheZephirAmour/psyche-nymphe-zephir-amour.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CEBpsycheNympheZephirAmour/psyche-nymphe-zephir-amour.ily
+@@ -90,7 +90,7 @@
+       re'2
+     }
+     \new Voice {
+-      \set Voice . autoBeaming = ##f \voiceTwo dod'8 |
++      \voiceTwo dod'8 |
+       re'2 la4 |
+       sib2 si4 |
+       mi'4. fa'8 re'4 |

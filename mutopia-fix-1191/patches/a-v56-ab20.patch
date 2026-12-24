@@ -1,0 +1,12 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDMapollon/score.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDMapollon/score.ily
+index d0f516048..74e6a3e22 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDMapollon/score.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDMapollon/score.ily
+@@ -2,7 +2,6 @@
+   \new StaffGroupNoBar <<
+     <<
+       \context Voice = "apollon" <<
+-        \set Voice . autoBeaming = ##f
+         \characterName \markup Apollon
+         \global \clef "vhaute-contre" \includeNotes "apollon"
+       >>

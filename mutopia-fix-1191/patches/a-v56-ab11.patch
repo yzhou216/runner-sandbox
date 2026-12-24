@@ -1,0 +1,13 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BBAaglaureCidippeLycas/aglaure-cidippe.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BBAaglaureCidippeLycas/aglaure-cidippe.ily
+index 80f4c2d4e..d1d99ce4c 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BBAaglaureCidippeLycas/aglaure-cidippe.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BBAaglaureCidippeLycas/aglaure-cidippe.ily
+@@ -98,7 +98,7 @@ r2 r4 <<
+     sib'2 ( la'4. ) sol'8 |
+     sol'1 |
+   }
+-  \new Voice \with { autoBeaming = ##f } {
++  \new Voice {
+     \voiceTwo sib'4 |
+     do''2. do''4 |
+     do''2. la'4 |

@@ -1,0 +1,12 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAGflore/score-voix.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAGflore/score-voix.ily
+index 1fab11e17..888b83b4e 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAGflore/score-voix.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAGflore/score-voix.ily
+@@ -1,6 +1,6 @@
+ \score {
+   \new Staff <<
+-    \context Voice = "flore" \with { autoBeaming = ##f } <<
++    \context Voice = "flore" <<
+       \characterName \markup Flore
+       \global \clef "vbas-dessus" \includeNotes "flore"
+     >>

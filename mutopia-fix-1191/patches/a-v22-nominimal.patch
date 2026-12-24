@@ -1,0 +1,12 @@
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/layout.ily w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/layout.ily
+index c0f8f133e..2dd90ef54 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/layout.ily
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/layout.ily
+@@ -24,7 +24,6 @@
+ 
+ \paper {
+   %% Page breaking
+-  #(define page-breaking ly:minimal-breaking)
+ 
+   %% Margins, line width
+   left-margin = 12\mm

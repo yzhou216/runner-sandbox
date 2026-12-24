@@ -1,0 +1,12 @@
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/staff.ily w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/staff.ily
+index 88801688a..0d95699e1 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/staff.ily
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/staff.ily
+@@ -19,6 +19,7 @@ withLyrics =
+    (let ((name (symbol->string (gen-unique-context))))
+      #{  <<
+        \context Voice = $name <<
++         \set Voice . autoBeaming = ##f
+          $music
+        >>
+        \new Lyrics \lyricsto $name { $lyrics }

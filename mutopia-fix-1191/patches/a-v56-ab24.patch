@@ -1,0 +1,13 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDOaDeux/score-voix.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDOaDeux/score-voix.ily
+index 6234cbe51..93ea9cb26 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDOaDeux/score-voix.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDOaDeux/score-voix.ily
+@@ -8,7 +8,7 @@
+       \new Lyrics \lyricsto "dessus" { \includeLyrics "paroles2" }
+     >>
+     <<
+-      \context Voice = "bas-dessus" \with { autoBeaming = ##f } <<
++      \context Voice = "bas-dessus" <<
+         \global \clef "vbas-dessus" \includeNotes "voix-bas-dessus"
+       >>
+       \new Lyrics \lyricsto "bas-dessus" { \includeLyrics "paroles1" }

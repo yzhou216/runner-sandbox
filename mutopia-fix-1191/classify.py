@@ -10,7 +10,8 @@ staff on its staff lines, a note head and its stem, a stem and its beam
 or flag, ledger lines and the note heads and stems they belong to, the
 note heads of one stem, unisons that LilyPond merges (same extent), slur
 ends at the stem of a bound note, bar lines and span bars, and the
-system start delimiters.  Digits and string numbers inside a staff may
+system start delimiters, but a bracket, brace, or square on staff lines
+is a collision.  Digits and string numbers inside a staff may
 cross its lines.  Every other contact is a collision, with no area
 threshold.  Slurs, phrasing slurs, and ties are classes of their own.
 
@@ -61,6 +62,9 @@ def verdict(a, b):
         on = other["name"]
         if on in DIGITS:
             return "normal:digits-in-staff"
+        # A bracket, brace, or square sits left of the staff lines
+        if on in SYSTEM_START - {"SystemStartBar"}:
+            return None
         if on in STAFF_OK and (on in CROSS_OK or other["vag"] == staff["vag"]):
             return "normal:on-staff"
         return None
