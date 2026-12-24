@@ -7,9 +7,9 @@
 # commit removes, builds of each commit before a piece engraves, nix fmt at
 # each commit, convert-ly reproductions of the updates, and ink contact
 # scans of Cairo SVG engravings with a color for each grob.  Run 51663388281
-# ran the builds, the reproductions, and the test scan; this run repeats nix
-# fmt at each commit, the scans, and looks for the source of the insane
-# spring errors of LWV22.
+# ran the builds, the reproductions, and the test scan, and run 51666505313
+# nix fmt at each commit and the scans; this run renders crops of contacts
+# that the scans find.
 name: mutopia review 1191b
 on:
   push:
@@ -26,15 +26,15 @@ defaults:
 env:
   HEAD_SHA: 0025595d8d9da8ac6e847d8e04915c9d24c97cea
 jobs:
-  commits:
+  crop:
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { id: c05, piece: LullyJB/LWV05/lwv05, commits: "8f4fa9363 f1ffde085 4e6062780 2e12fa907 782163f2b 40d120893" }
-          - { id: c08, piece: LullyJB/LWV08/lwv08, commits: "40d120893 88efac1df 4ad3f6419 c8845aeba 51f395743 009f516c5 ee43ffe88 0313a067a" }
-          - { id: c22, piece: LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee, commits: "0313a067a 190586fe7 6e366d0fb d18d7e49f ff0251ffa c737200bd c4663b6d7 dde48e9f2" }
-          - { id: c56, piece: LullyJB/LWV56/lwv56, commits: "dde48e9f2 e7f97cdf3 32b0e12d8 f52a052eb 8fe951824 6dda51da2 b2b18ca60 158c300ce" }
+          - { id: k22h, variant: head, lys: ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys, file: LWV22LesPlaisirsDeLIleEnchantee.ly, crops: "12:91:60 12:91:135" }
+          - { id: k22p, variant: v22-incipitpad, lys: ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys, file: LWV22LesPlaisirsDeLIleEnchantee.ly, crops: "12:91:60 12:91:135" }
+          - { id: k56h, variant: head, lys: ftp/LullyJB/LWV56/lwv56/lwv56-lys, file: lwv56.ly, crops: "5:87:122 8:30:629 78:92:298 43:443:461 97:316:576" }
+          - { id: k56p, variant: v56-incipitpad, lys: ftp/LullyJB/LWV56/lwv56/lwv56-lys, file: lwv56.ly, crops: "5:87:122" }
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -45,83 +45,10 @@ jobs:
       - uses: cachix/install-nix-action@v32
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
-      - run: sudo apt-get install --yes poppler-utils unzip >/dev/null
-      - name: Format each commit
-        env:
-          FMT_ONLY: 1
-        run: |
-          mkdir --parents out
-          for c in ${{ matrix.commits }}; do
-            git -C mp diff --quiet "$c" "$HEAD_SHA" -- "ftp/${{ matrix.piece }}" && echo "$c same as head" >>out/same-as-head.txt || true
-          done
-          bash r1191b/commits.sh mp "${{ matrix.piece }}" out ${{ matrix.commits }}
-          # nix fmt at the head for the piece
-          (cd mp && git reset --quiet --hard && nix fmt -- "ftp/${{ matrix.piece }}" >/dev/null 2>&1; git diff --stat >../out/head-fmt.txt; git diff >../out/head-fmt.diff; git reset --quiet --hard)
-      - if: always()
-        run: tar --create --gzip --file=commits-${{ matrix.id }}.tar.gz out
+      - run: sudo apt-get install --yes poppler-utils >/dev/null
+      - run: bash r1191b/crop.sh mp out "${{ matrix.variant }}" "${{ matrix.lys }}" "${{ matrix.file }}" a4 ${{ matrix.crops }}
       - if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: commits-${{ matrix.id }}
-          path: commits-${{ matrix.id }}.tar.gz
-  scan:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { id: s05, lys: ftp/LullyJB/LWV05/lwv05/lwv05-lys, files: "lwv05.ly", variants: "head v05-noragged v05-nospacing" }
-          - { id: s08, lys: ftp/LullyJB/LWV08/lwv08/lwv08-lys, files: "lwv08.ly", variants: "head v08-noragged v08-nospacing" }
-          - { id: s22a, lys: ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys, files: "LWV22LesPlaisirsDeLIleEnchantee.ly", variants: "head v22-autobeam v22-incipitpad" }
-          - { id: s22b, lys: ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys, files: "LWV22LesPlaisirsDeLIleEnchantee.ly", variants: "v22-ts v22-nominimal v22-nospacing" }
-          - { id: s22c, lys: ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys, files: "LWV22LesPlaisirsDeLIleEnchantee.ly", variants: "v22-staffstart v22-noragged" }
-          - { id: s56s, lys: ftp/LullyJB/LWV56/lwv56/lwv56-lys, files: "lwv56.ly", variants: "head" }
-          - { id: s56ab, lys: ftp/LullyJB/LWV56/lwv56/lwv56-lys, files: "lwv56.ly LWV56Psyche-voix.ly LWV56Psyche-basse-continue.ly", variants: "v56-autobeam" }
-          - { id: s56ip, lys: ftp/LullyJB/LWV56/lwv56/lwv56-lys, files: "lwv56.ly", variants: "v56-incipitpad" }
-          - { id: s56sp, lys: ftp/LullyJB/LWV56/lwv56/lwv56-lys, files: "lwv56.ly", variants: "v56-nospacing" }
-          - { id: s56ss, lys: ftp/LullyJB/LWV56/lwv56/lwv56-lys, files: "lwv56.ly", variants: "v56-staffstart" }
-          - { id: s56pa, lys: ftp/LullyJB/LWV56/lwv56/lwv56-lys, files: "LWV56Psyche-basse-continue.ly LWV56Psyche-voix.ly LWV56Psyche-dessus1.ly", variants: "head" }
-          - { id: s56pb, lys: ftp/LullyJB/LWV56/lwv56/lwv56-lys, files: "LWV56Psyche-dessus2.ly LWV56Psyche-haute-contre.ly LWV56Psyche-taille.ly LWV56Psyche-quinte.ly LWV56Psyche-basse.ly LWV56Psyche-trompette.ly LWV56Psyche-tambour.ly LWV56Psyche-timbales.ly", variants: "head" }
-    runs-on: ubuntu-latest
-    timeout-minutes: 300
-    steps:
-      - uses: actions/checkout@v7
-      - run: |
-          git clone --quiet --filter=blob:none https://github.com/MutopiaProject/MutopiaProject.git mp
-          git -C mp checkout --quiet "$HEAD_SHA"
-      - uses: cachix/install-nix-action@v32
-        with:
-          github_access_token: ${{ secrets.GITHUB_TOKEN }}
-      - run: python3 -m venv /tmp/venv && /tmp/venv/bin/pip install --quiet shapely
-      - name: Scan the variants
-        run: |
-          mkdir --parents out
-          for v in ${{ matrix.variants }}; do
-            bash r1191b/scan.sh mp "${{ matrix.lys }}" out "$v" ${{ matrix.files }}
-          done
-          for f in out/*/*/summary.tsv; do echo "== $f"; tail -1 "$f"; done
-      - if: always()
-        run: tar --create --gzip --file=scan-${{ matrix.id }}.tar.gz out
-      - if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: scan-${{ matrix.id }}
-          path: scan-${{ matrix.id }}.tar.gz
-  springs:
-    runs-on: ubuntu-latest
-    timeout-minutes: 180
-    steps:
-      - uses: actions/checkout@v7
-      - run: |
-          git clone --quiet --filter=blob:none https://github.com/MutopiaProject/MutopiaProject.git mp
-          git -C mp checkout --quiet "$HEAD_SHA"
-      - uses: cachix/install-nix-action@v32
-        with:
-          github_access_token: ${{ secrets.GITHUB_TOKEN }}
-      - run: bash r1191b/springs.sh mp out v22-noincipit v22-dialstaff v22-vag v22-iname v22-bfig v22-incipitpad v22-nospacing v22-noragged v22-autobeam v22-nominimal
-      - if: always()
-        run: tar --create --gzip --file=springs.tar.gz out
-      - if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: springs
-          path: springs.tar.gz
+          name: crop-${{ matrix.id }}
+          path: out
