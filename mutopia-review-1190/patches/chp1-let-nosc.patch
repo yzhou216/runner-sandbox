@@ -1,0 +1,12 @@
+diff --git i/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-let.ly w/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-let.ly
+index 14ece0b2b..f4087b013 100644
+--- i/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-let.ly
++++ w/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-let.ly
+@@ -70,7 +70,6 @@ footer = #(strftime "Mutopia-%Y/%B/%d-xxx" (localtime (current-time)))
+   ragged-last-bottom=##f              % letter
+   bottom-margin = .6\cm               % letter
+   % fuer midi auskommentieren:         % letter
+-  system-count = #34                  % letter
+ }                                     % letter
+ 
+ global = { \key c \major \time 4/4 s1*79 \bar "|." }

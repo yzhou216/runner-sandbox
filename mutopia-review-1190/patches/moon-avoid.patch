@@ -1,0 +1,128 @@
+diff --git i/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight1-a4.ly w/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight1-a4.ly
+index 63fcd45d0..5faf06bf4 100644
+--- i/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight1-a4.ly
++++ w/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight1-a4.ly
+@@ -427,8 +427,8 @@ breaking =
+       \context Staff = "up"
+       <<
+         \set Staff.midiInstrument = #"acoustic grand"
+-        \context Voice = VA { \voiceOne \override Fingering.avoid-slur = #'none \topmain }
+-        \context Voice = VB { \voiceTwo \override Fingering.avoid-slur = #'none \topsecondary }
++        \context Voice = VA { \voiceOne \topmain }
++        \context Voice = VB { \voiceTwo \topsecondary }
+       >>
+       \context Staff = "down"
+       <<
+diff --git i/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight1-let.ly w/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight1-let.ly
+index 2cb9b8eaf..1f3202fad 100644
+--- i/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight1-let.ly
++++ w/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight1-let.ly
+@@ -427,8 +427,8 @@ breaking =
+       \context Staff = "up"
+       <<
+         \set Staff.midiInstrument = #"acoustic grand"
+-        \context Voice = VA { \voiceOne \override Fingering.avoid-slur = #'none \topmain }
+-        \context Voice = VB { \voiceTwo \override Fingering.avoid-slur = #'none \topsecondary }
++        \context Voice = VA { \voiceOne \topmain }
++        \context Voice = VB { \voiceTwo \topsecondary }
+       >>
+       \context Staff = "down"
+       <<
+diff --git i/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight2-a4.ly w/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight2-a4.ly
+index 56d45b919..4df4a6c7f 100644
+--- i/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight2-a4.ly
++++ w/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight2-a4.ly
+@@ -319,11 +319,11 @@ bottom =  \relative c {
+     \new PianoStaff <<
+       \context Staff = "up" <<
+         \set Staff.midiInstrument = #"acoustic grand"
+-        \context Voice = "main" { \override Fingering.avoid-slur = #'none \top }
++        \context Voice = "main" { \top }
+       >>
+       \context Staff = "down" <<
+         \set Staff.midiInstrument = #"acoustic grand"
+-        \override Fingering.avoid-slur = #'none \bottom
++        \bottom
+       >>
+     >>
+ 
+diff --git i/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight2-let.ly w/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight2-let.ly
+index 6d2ebb9fa..5e7c5d192 100644
+--- i/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight2-let.ly
++++ w/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight2-let.ly
+@@ -321,11 +321,11 @@ bottom =  \relative c {
+     \new PianoStaff <<
+       \context Staff = "up" <<
+         \set Staff.midiInstrument = #"acoustic grand"
+-        \context Voice = "main" { \override Fingering.avoid-slur = #'none \top }
++        \context Voice = "main" { \top }
+       >>
+       \context Staff = "down" <<
+         \set Staff.midiInstrument = #"acoustic grand"
+-        \override Fingering.avoid-slur = #'none \bottom
++        \bottom
+       >>
+     >>
+ 
+diff --git i/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight3-a4.ly w/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight3-a4.ly
+index 0549addf2..96b844222 100644
+--- i/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight3-a4.ly
++++ w/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight3-a4.ly
+@@ -71,7 +71,7 @@ revertTuplet =
+ 
+ noAvoid =
+ {
+-  \once \override Fingering.avoid-slur = #'none
++  \once
+ }
+ 
+ pedalShift = #(define-music-function (shift) (pair?)
+@@ -412,7 +412,7 @@ topmain =  \relative c'
+   <fis fis,>8-5-(_\markup {\italic "cresc."} <e e,>-) <cis' cis,>-. <e, e,>-.
+   <fis fis,>-( <eis eis,>-) <cis' cis,>-. <eis, eis,>-. |
+ 
+-  \override Fingering.avoid-slur = #'none
++ 
+ 
+   <gis gis,>-( \moveFingering #'(0 . 0.6) <fis fis,>-4-) <cis' cis,>-. <fis, fis,>-.
+   <a a,>-( \moveFingering #'(0 . 0.6) <gis gis,>-4-) <cis cis,>-. <gis gis,>-. |				%177
+@@ -838,7 +838,7 @@ bottom =  \relative c {
+   \slurDown
+   <cis gis cis,> e-5-(-[ gis cis-] e gis,-5 cis e \clef treble gis cis,-5 e gis cis e,-5 gis cis-) |	%197
+ 
+-  \override Fingering.avoid-slur = #'none
++ 
+ 
+   \moveFingering #'(0 . 3) e_1-( cis gis e \moveFingering #'(0 . 2) cis'_1 gis e cis \clef bass gis'-1 e cis gis e'-1 cis gis e-) |
+   \slurDown cis'-1-( gis e cis \moveFingering #'(0 . 3) gis'_1 e cis gis \stemDown \moveFingering #'(-1.3 . -2) e'-1 cis gis e \moveFingering #'(-1.4 . -3) cis'-1 gis e gis-) \slurNeutral |
+diff --git i/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight3-let.ly w/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight3-let.ly
+index be3308228..b29cf5b01 100644
+--- i/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight3-let.ly
++++ w/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight3-let.ly
+@@ -71,7 +71,7 @@ revertTuplet =
+ 
+ noAvoid =
+ {
+-  \once \override Fingering.avoid-slur = #'none
++  \once
+ }
+ 
+ pedalShift = #(define-music-function (shift) (pair?)
+@@ -412,7 +412,7 @@ topmain =  \relative c'
+   <fis fis,>8-5-(_\markup {\italic "cresc."} <e e,>-) <cis' cis,>-. <e, e,>-.
+   <fis fis,>-( <eis eis,>-) <cis' cis,>-. <eis, eis,>-. |
+ 
+-  \override Fingering.avoid-slur = #'none
++ 
+ 
+   <gis gis,>-( \moveFingering #'(0 . 0.6) <fis fis,>-4-) <cis' cis,>-. <fis, fis,>-.
+   <a a,>-( \moveFingering #'(0 . 0.6) <gis gis,>-4-) <cis cis,>-. <gis gis,>-. |				%177
+@@ -843,7 +843,7 @@ bottom =  \relative c {
+   \slurDown
+   <cis gis cis,> e-5-(-[ gis cis-] e gis,-5 cis e \clef treble gis cis,-5 e gis cis e,-5 gis cis-) |	%197
+ 
+-  \override Fingering.avoid-slur = #'none
++ 
+ 
+   \moveFingering #'(0 . 3) e_1-( cis gis e \moveFingering #'(0 . 2) cis'_1 gis e cis \clef bass gis'-1 e cis gis e'-1 cis gis e-) |
+   \slurDown cis'-1-( gis e cis \moveFingering #'(0 . 3) gis'_1 e cis gis \stemDown \moveFingering #'(-1.3 . -2) e'-1 cis gis e \moveFingering #'(-1.4 . -3) cis'-1 gis e gis-) \slurNeutral |

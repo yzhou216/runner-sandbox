@@ -1,0 +1,148 @@
+diff --git i/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight3-a4.ly w/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight3-a4.ly
+index 0549addf2..e318b7d96 100644
+--- i/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight3-a4.ly
++++ w/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight3-a4.ly
+@@ -366,40 +366,28 @@ topmain =  \relative c'
+   cis e, gis cis e gis, cis e
+   gis cis, e gis <cis gis e cis>8-.-\sf <cis gis e cis>-. \clef bass |
+ 
+-  \override Beam.positions = #'(-5 . -4)
+   \stemDown r cis,,,32 e fisis ais \stemUp <cis ais fisis e cis>4 ~ <cis ais fisis e cis>8
+-  \revert Beam.positions
+ 
+-  \override Beam.positions = #'(-8 . -7)
+   \stemDown \clef treble cis32 e fisis ais \stemUp <cis ais fisis e cis>4 ~ |
+-  \revert Beam.positions
+ 
+   <cis ais fisis e cis>8
+ 
+-  \override Beam.positions = #'(-4 . -3)
+   \stemDown cis32 e fisis ais \stemUp
+-  \revert Beam.positions
+ 
+   <cis ais fisis e cis>2.^\fermata-\sf \clef bass |				%165
+ 
+ 
+   \stemDown r8
+ 
+-  \override Beam.positions = #'(-6 . -5)
+   a,,,!32 bis dis fis
+-  \revert Beam.positions
+ 
+   \stemUp <a! fis dis bis a>4 ~ <a fis dis bis a>8
+ 
+-  \override Beam.positions = #'(-9 . -8	)
+   \stemDown \clef treble a32 bis dis fis \stemUp <a fis dis bis a>4 ~ |
+-  \revert Beam.positions
+ 
+   %end of page
+ 
+-  \override Beam.positions = #'(-6 . -5)
+   \stemDown <a fis dis bis a>16 a bis dis \stemDown \once \override DynamicText.extra-offset = #'(0.15 . 2.1) \once \override Script.extra-offset = #'(0.7 . 0.5) <a' dis, bis a>2.^\fermata^\sf \stemNeutral |
+-  \revert Beam.positions
+ 
+   r16-\p gis, e gis cis, gis' e gis cis, gis' e gis cis, gis' e gis |
+   dis gis fis gis dis gis fis gis dis gis fis gis dis gis fis gis |		%169
+@@ -775,28 +763,20 @@ bottom =  \relative c {
+ 
+   fisis,4 ~ fisis8 \stemDown
+ 
+-  \override Beam.positions = #'(-11 . -10)
+   fisis32 ais cis e
+-  \revert Beam.positions
+ 
+   \stemUp <fisis e cis ais fisis>4 ~ <fisis e cis ais fisis>8 \stemDown
+ 
+-  \override Beam.positions = #'(-8 . -7)
+   fisis32 ais cis e |
+-  \revert Beam.positions
+ 
+   \stemUp <fisis e cis ais fisis>4 \stemNeutral <e' cis ais fisis>2.^\fermata |	%165
+   \stemUp fis,,,!4 ~ fis8 \stemDown
+ 
+-  \override Beam.positions = #'(-11 . -10)
+   fis32 a bis dis \stemUp
+-  \revert Beam.positions
+ 
+   <fis dis bis a fis>4 ~ <fis dis bis a fis>8 \stemDown
+ 
+-  \override Beam.positions = #'(-8 . -7)
+   fis32 a bis dis
+-  \revert Beam.positions |
+ 
+   %end of page
+ 
+diff --git i/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight3-let.ly w/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight3-let.ly
+index be3308228..8ae80628f 100644
+--- i/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight3-let.ly
++++ w/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight3-let.ly
+@@ -366,40 +366,28 @@ topmain =  \relative c'
+   cis e, gis cis e gis, cis e
+   gis cis, e gis <cis gis e cis>8-.-\sf <cis gis e cis>-. \clef bass |
+ 
+-  \override Beam.positions = #'(-5 . -4)
+   \stemDown r cis,,,32 e fisis ais \stemUp <cis ais fisis e cis>4 ~ <cis ais fisis e cis>8
+-  \revert Beam.positions
+ 
+-  \override Beam.positions = #'(-8 . -7)
+   \stemDown \clef treble cis32 e fisis ais \stemUp <cis ais fisis e cis>4 ~ |
+-  \revert Beam.positions
+ 
+   <cis ais fisis e cis>8
+ 
+-  \override Beam.positions = #'(-4 . -3)
+   \stemDown cis32 e fisis ais \stemUp
+-  \revert Beam.positions
+ 
+   <cis ais fisis e cis>2.^\fermata-\sf \clef bass |				%165
+ 
+ 
+   \stemDown r8
+ 
+-  \override Beam.positions = #'(-6 . -5)
+   a,,,!32 bis dis fis
+-  \revert Beam.positions
+ 
+   \stemUp <a! fis dis bis a>4 ~ <a fis dis bis a>8
+ 
+-  \override Beam.positions = #'(-9 . -8	)
+   \stemDown \clef treble a32 bis dis fis \stemUp <a fis dis bis a>4 ~ |
+-  \revert Beam.positions
+ 
+   %end of page
+ 
+-  \override Beam.positions = #'(-6 . -5)
+   \stemDown <a fis dis bis a>16 a bis dis \stemDown \once \override DynamicText.extra-offset = #'(0.15 . 2.1) \once \override Script.extra-offset = #'(0.7 . 0.5) <a' dis, bis a>2.^\fermata^\sf \stemNeutral |
+-  \revert Beam.positions
+ 
+   r16-\p gis, e gis cis, gis' e gis cis, gis' e gis cis, gis' e gis |
+   dis gis fis gis dis gis fis gis dis gis fis gis dis gis fis gis |		%169
+@@ -780,28 +768,20 @@ bottom =  \relative c {
+ 
+   fisis,4 ~ fisis8 \stemDown
+ 
+-  \override Beam.positions = #'(-11 . -10)
+   fisis32 ais cis e
+-  \revert Beam.positions
+ 
+   \stemUp <fisis e cis ais fisis>4 ~ <fisis e cis ais fisis>8 \stemDown
+ 
+-  \override Beam.positions = #'(-8 . -7)
+   fisis32 ais cis e |
+-  \revert Beam.positions
+ 
+   \stemUp <fisis e cis ais fisis>4 \stemNeutral <e' cis ais fisis>2.^\fermata |	%165
+   \stemUp fis,,,!4 ~ fis8 \stemDown
+ 
+-  \override Beam.positions = #'(-11 . -10)
+   fis32 a bis dis \stemUp
+-  \revert Beam.positions
+ 
+   <fis dis bis a fis>4 ~ <fis dis bis a fis>8 \stemDown
+ 
+-  \override Beam.positions = #'(-8 . -7)
+   fis32 a bis dis
+-  \revert Beam.positions |
+ 
+   %end of page
+ 
