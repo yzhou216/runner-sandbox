@@ -1,0 +1,21 @@
+diff --git i/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly w/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly
+index 9f6981b23..e56d9f576 100644
+--- i/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly
++++ w/ftp/ChopinFF/O28/Chop-28-17/Chop-28-17-lys/Chop-28-17.ly
+@@ -33,7 +33,6 @@ forceHShift = {
+   \once \override NoteHead.extra-spacing-width = #'(-1.0 . 0.0)
+ }
+ 
+-shapeSlurA = \shape #'((0.5 . 1.5) (0 . 1.5) (0 . 1.5) (0 . 0)) \etc
+ shapeSlurB = \shape #'((1 . 4.5) (0 . 3) (0 . 3) (0 . 0)) \etc
+ shapeSlurD = \shape #'((0 . -2) (0 . 0) (0 . 0) (0 . 0)) \etc
+ shapeSlurG = \shape #'((-0.5 . 4.5) (0 . 5) (0 . 6) (0 . 2)) \etc
+@@ -245,7 +244,7 @@ rightHandLower = \relative {
+   | r8 c c c c c
+ 
+   \barNumberCheck 19
+-  | r8 -\shapeSlurA ^( \stemUp <gs d'> q <gs d' gs> <gs d' fs> <gs d' e>
++  | r8 ( \stemUp <gs d'> q <gs d' gs> <gs d' fs> <gs d' e>
+   | r8 <cs a'> q q q q )
+   | r8 -\shapeSlurB ^( \stemDown <cs gs'> <bs gs'> s4.
+   | r8 <e cs'> q q q <e c'> )

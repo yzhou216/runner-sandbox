@@ -1,740 +1,461 @@
 [
  {
-  "state": "min-0",
-  "sha": "e5db2bfbf97903549c163cb20b9ecb3856cc55f7",
-  "piece": "AdamA/minuit_chretiens",
-  "kind": "base",
+  "state": "b6-2u",
+  "sha": "ce8b983cc7f529615d61f3900e85c3e86fe56e20",
+  "piece": "BachJS/BWV1041/bach-bwv1041-part-violin-solo",
+  "kind": "commit",
   "parent": "",
   "patch": "",
   "head": false
  },
  {
-  "state": "min-1",
-  "sha": "6df662846069dc382a0279b1e722484f13f02f2d",
-  "piece": "AdamA/minuit_chretiens",
-  "kind": "commit",
-  "parent": "min-0",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "min-2",
-  "sha": "42120a387c1f199b900ab9bdafbe9220e6caecfd",
-  "piece": "AdamA/minuit_chretiens",
-  "kind": "commit",
-  "parent": "min-1",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "min-3",
-  "sha": "76db6d0a99cac11bf213501d692526b4d64656d8",
-  "piece": "AdamA/minuit_chretiens",
-  "kind": "commit",
-  "parent": "min-2",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "min-4",
-  "sha": "452eb84e72d0a9ba6de6e5dfbef03e4010c633ae",
-  "piece": "AdamA/minuit_chretiens",
-  "kind": "commit",
-  "parent": "min-3",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "min-5",
-  "sha": "cfcd353a2a39283da484f0556f8293c2c6e1cd5a",
-  "piece": "AdamA/minuit_chretiens",
-  "kind": "commit",
-  "parent": "min-4",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "min-6",
-  "sha": "db41246676440cabe030f2164d2869bb879d725d",
-  "piece": "AdamA/minuit_chretiens",
-  "kind": "commit",
-  "parent": "min-5",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "min-7",
-  "sha": "d8232c01830f7683b9bc378e7cf48e261216441e",
-  "piece": "AdamA/minuit_chretiens",
-  "kind": "commit",
-  "parent": "min-6",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "min-8",
-  "sha": "d8e4bc83dbdd53d7c25884d2e027e9fd75d2fd17",
-  "piece": "AdamA/minuit_chretiens",
-  "kind": "commit",
-  "parent": "min-7",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "min-9",
-  "sha": "1cacd397f626fc147534a39f30e56c3971df274c",
-  "piece": "AdamA/minuit_chretiens",
-  "kind": "commit",
-  "parent": "min-8",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "min-10",
-  "sha": "e8f030bc4341eddb97e9c20f05028cf2e3e6a84f",
-  "piece": "AdamA/minuit_chretiens",
-  "kind": "commit",
-  "parent": "min-9",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "min-11",
-  "sha": "0013b2ef85f8fe1c4330e7cb0c8d3af2eb008538",
-  "piece": "AdamA/minuit_chretiens",
-  "kind": "commit",
-  "parent": "min-10",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "min-12",
-  "sha": "54b37cd63774a3ef80977cf172dda308e95ee8e5",
-  "piece": "AdamA/minuit_chretiens",
-  "kind": "commit",
-  "parent": "min-11",
-  "patch": "",
-  "head": true
- },
- {
-  "state": "bwv-0",
-  "sha": "e5db2bfbf97903549c163cb20b9ecb3856cc55f7",
-  "piece": "BachJS/BWV1041/bach-bwv1041-part-violin-solo",
-  "kind": "base",
-  "parent": "",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "bwv-1",
-  "sha": "014881e433da610445118b13e74f6aed5548cfd0",
+  "state": "b6-full",
+  "sha": "a67d4d0ef5b8b6985b8532d32778053111712382",
   "piece": "BachJS/BWV1041/bach-bwv1041-part-violin-solo",
   "kind": "commit",
-  "parent": "bwv-0",
+  "parent": "b6-2u",
   "patch": "",
   "head": false
  },
  {
-  "state": "bwv-2u",
-  "sha": "10bcadd2476f03bed3d8eb003c3518d1041a0950",
+  "state": "v-b6-pbp",
+  "sha": "ce8b983cc7f529615d61f3900e85c3e86fe56e20",
   "piece": "BachJS/BWV1041/bach-bwv1041-part-violin-solo",
-  "kind": "commit",
-  "parent": "bwv-1",
-  "patch": "",
+  "kind": "variant",
+  "parent": "b6-2u",
+  "patch": "variants/bwv-pbp.diff",
   "head": false
  },
  {
-  "state": "bwv-3",
-  "sha": "0e207e76ddbdbf34e91141286247005952f59c84",
+  "state": "v-b6-mpb",
+  "sha": "ce8b983cc7f529615d61f3900e85c3e86fe56e20",
   "piece": "BachJS/BWV1041/bach-bwv1041-part-violin-solo",
-  "kind": "commit",
-  "parent": "bwv-2u",
-  "patch": "",
+  "kind": "variant",
+  "parent": "b6-2u",
+  "patch": "variants/bwv-mpb.diff",
   "head": false
  },
  {
-  "state": "bwv-4",
-  "sha": "9297c51163a344a25a5407235dc3010615b9b48c",
+  "state": "v-b6-lbp",
+  "sha": "ce8b983cc7f529615d61f3900e85c3e86fe56e20",
   "piece": "BachJS/BWV1041/bach-bwv1041-part-violin-solo",
-  "kind": "commit",
-  "parent": "bwv-3",
-  "patch": "",
+  "kind": "variant",
+  "parent": "b6-2u",
+  "patch": "variants/bwv-lbp.diff",
   "head": false
  },
  {
-  "state": "bwv-5",
-  "sha": "7d6ec4a616d2d9e16f89eba0e2b41c7b5dfb3c0c",
+  "state": "v-b6-lbpmb",
+  "sha": "ce8b983cc7f529615d61f3900e85c3e86fe56e20",
   "piece": "BachJS/BWV1041/bach-bwv1041-part-violin-solo",
-  "kind": "commit",
-  "parent": "bwv-4",
-  "patch": "",
+  "kind": "variant",
+  "parent": "b6-2u",
+  "patch": "variants/bwv-lbpmb.diff",
   "head": false
  },
  {
-  "state": "bwv-6",
-  "sha": "921f49467c76fbfc917e585ad24d710fd13ddd38",
+  "state": "v-b6-lbpmpb",
+  "sha": "ce8b983cc7f529615d61f3900e85c3e86fe56e20",
   "piece": "BachJS/BWV1041/bach-bwv1041-part-violin-solo",
-  "kind": "commit",
-  "parent": "bwv-5",
-  "patch": "",
+  "kind": "variant",
+  "parent": "b6-2u",
+  "patch": "variants/bwv-lbpmpb.diff",
   "head": false
  },
  {
-  "state": "bwv-7",
-  "sha": "806522442e99df2810796c686304339bcdf640ec",
-  "piece": "BachJS/BWV1041/bach-bwv1041-part-violin-solo",
-  "kind": "commit",
-  "parent": "bwv-6",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "bwv-8",
-  "sha": "44a046a8e7f250622b86d4816d1bcb935f4b121d",
-  "piece": "BachJS/BWV1041/bach-bwv1041-part-violin-solo",
-  "kind": "commit",
-  "parent": "bwv-7",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "bwv-9",
-  "sha": "8ba43afa83fb417ad2af815959159ebe354f7cab",
-  "piece": "BachJS/BWV1041/bach-bwv1041-part-violin-solo",
-  "kind": "commit",
-  "parent": "bwv-8",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "bwv-10",
-  "sha": "1c70d2eb1f383879df9a4f3f466926c59afd56e5",
-  "piece": "BachJS/BWV1041/bach-bwv1041-part-violin-solo",
-  "kind": "commit",
-  "parent": "bwv-9",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "bwv-11",
-  "sha": "8139638e48d0ceaaa983234dcc3b9b74291746fe",
-  "piece": "BachJS/BWV1041/bach-bwv1041-part-violin-solo",
-  "kind": "commit",
-  "parent": "bwv-10",
-  "patch": "",
-  "head": true
- },
- {
-  "state": "duet-0",
-  "sha": "e5db2bfbf97903549c163cb20b9ecb3856cc55f7",
-  "piece": "BachJS/BWV804/Bach-Duet3",
-  "kind": "base",
-  "parent": "",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "duet-1",
-  "sha": "642e0e30ec5cdc12a49e7ff6302cadfa2b01bb7f",
-  "piece": "BachJS/BWV804/Bach-Duet3",
-  "kind": "commit",
-  "parent": "duet-0",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "duet-2",
-  "sha": "d8da20e11b31d56eeb005dc4b4871357527f5afc",
-  "piece": "BachJS/BWV804/Bach-Duet3",
-  "kind": "commit",
-  "parent": "duet-1",
-  "patch": "",
-  "head": true
- },
- {
-  "state": "duet-3",
-  "sha": "91c80ba11417f16e936a89b61606b20abd6571ed",
-  "piece": "BachJS/BWV804/Bach-Duet3",
-  "kind": "commit",
-  "parent": "duet-2",
-  "patch": "",
-  "head": true
- },
- {
-  "state": "b854-h",
-  "sha": "3cc4b911ae9f02f85c669806db7a19de2abd4c1c",
-  "piece": "BachJS/BWV854/BWV854_Praeludium_IX_rh",
-  "kind": "head",
-  "parent": "",
-  "patch": "",
-  "head": true
- },
- {
-  "state": "cor-h",
-  "sha": "d11303b91b8eb1721ffc1a9e727f92c86914a6c4",
-  "piece": "BeethovenLv/O62/Coriolan",
-  "kind": "head",
-  "parent": "",
-  "patch": "",
-  "head": true
- },
- {
-  "state": "cho-0",
-  "sha": "e5db2bfbf97903549c163cb20b9ecb3856cc55f7",
-  "piece": "ChopinFF/O28/Chop-28-17",
-  "kind": "base",
-  "parent": "",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "cho-1",
-  "sha": "4d7162e02727aebc73d3b46842868b81e9bfd88a",
+  "state": "c6-C1",
+  "sha": "778f6b212131a7f75b650d2010b689b6b0a726fd",
   "piece": "ChopinFF/O28/Chop-28-17",
   "kind": "commit",
-  "parent": "cho-0",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "cho-2",
-  "sha": "1e45002890cfeb48115b9b86a4f16fc85ce6641d",
-  "piece": "ChopinFF/O28/Chop-28-17",
-  "kind": "commit",
-  "parent": "cho-1",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "cho-3",
-  "sha": "02bcb2470983e18a45c792e560a79f247169cd61",
-  "piece": "ChopinFF/O28/Chop-28-17",
-  "kind": "commit",
-  "parent": "cho-2",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "cho-4",
-  "sha": "3e3a5bb3530a03adab4c25533bfd4a66dab31e93",
-  "piece": "ChopinFF/O28/Chop-28-17",
-  "kind": "commit",
-  "parent": "cho-3",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "cho-5",
-  "sha": "cc7be7946af354a08418b168b9e4c22224b72761",
-  "piece": "ChopinFF/O28/Chop-28-17",
-  "kind": "commit",
-  "parent": "cho-4",
-  "patch": "",
-  "head": true
- },
- {
-  "state": "cou-0",
-  "sha": "e5db2bfbf97903549c163cb20b9ecb3856cc55f7",
-  "piece": "CouperinF/ArtDeToucherLeClavecin",
-  "kind": "base",
   "parent": "",
   "patch": "",
   "head": false
  },
  {
-  "state": "cou-1",
-  "sha": "61e8f6d3a2786833ef786f05c007b715550f3235",
-  "piece": "CouperinF/ArtDeToucherLeClavecin",
+  "state": "c6-C0",
+  "sha": "7a5f7ef4b8ac0c9612d3b9c199af70ef1696e7e3",
+  "piece": "ChopinFF/O28/Chop-28-17",
   "kind": "commit",
-  "parent": "cou-0",
+  "parent": "c6-C1",
   "patch": "",
   "head": false
  },
  {
-  "state": "cou-2",
-  "sha": "61a34eaa2479e4e7791d9dc5d05cc5d7341c65fb",
-  "piece": "CouperinF/ArtDeToucherLeClavecin",
-  "kind": "commit",
-  "parent": "cou-1",
-  "patch": "",
+  "state": "v-c6-d73",
+  "sha": "778f6b212131a7f75b650d2010b689b6b0a726fd",
+  "piece": "ChopinFF/O28/Chop-28-17",
+  "kind": "variant",
+  "parent": "c6-C1",
+  "patch": "variants/cho-d73.diff",
   "head": false
  },
  {
-  "state": "cou-3",
-  "sha": "33340346aa0d029bf7e2b4816d9062a53a443ba9",
-  "piece": "CouperinF/ArtDeToucherLeClavecin",
-  "kind": "commit",
-  "parent": "cou-2",
-  "patch": "",
+  "state": "v-c6-ud73",
+  "sha": "7a5f7ef4b8ac0c9612d3b9c199af70ef1696e7e3",
+  "piece": "ChopinFF/O28/Chop-28-17",
+  "kind": "variant",
+  "parent": "c6-C0",
+  "patch": "variants/cho-ud73.diff",
   "head": false
  },
  {
-  "state": "cou-4",
-  "sha": "ea2169c114c16f9c2a69ea0d8076406f80e14746",
-  "piece": "CouperinF/ArtDeToucherLeClavecin",
-  "kind": "commit",
-  "parent": "cou-3",
-  "patch": "",
+  "state": "v-c6-uA",
+  "sha": "7a5f7ef4b8ac0c9612d3b9c199af70ef1696e7e3",
+  "piece": "ChopinFF/O28/Chop-28-17",
+  "kind": "variant",
+  "parent": "c6-C0",
+  "patch": "variants/cho-uA.diff",
   "head": false
  },
  {
-  "state": "cou-5",
-  "sha": "d64f219af4e36d27825789c92e326383ade5c06f",
-  "piece": "CouperinF/ArtDeToucherLeClavecin",
-  "kind": "commit",
-  "parent": "cou-4",
-  "patch": "",
+  "state": "v-c6-sA",
+  "sha": "7a5f7ef4b8ac0c9612d3b9c199af70ef1696e7e3",
+  "piece": "ChopinFF/O28/Chop-28-17",
+  "kind": "variant",
+  "parent": "c6-C0",
+  "patch": "variants/cho-sA.diff",
   "head": false
  },
  {
-  "state": "cou-6",
-  "sha": "d2bfee353f125c7c7f2baf120ccf9b8749fc7743",
-  "piece": "CouperinF/ArtDeToucherLeClavecin",
-  "kind": "commit",
-  "parent": "cou-5",
-  "patch": "",
+  "state": "v-c6-sAuA",
+  "sha": "7a5f7ef4b8ac0c9612d3b9c199af70ef1696e7e3",
+  "piece": "ChopinFF/O28/Chop-28-17",
+  "kind": "variant",
+  "parent": "c6-C0",
+  "patch": "variants/cho-sAuA.diff",
   "head": false
  },
  {
-  "state": "cou-7",
-  "sha": "88fa8c296fd8a256ac0a6e4eca4be0c967f36ae9",
-  "piece": "CouperinF/ArtDeToucherLeClavecin",
-  "kind": "commit",
-  "parent": "cou-6",
-  "patch": "",
+  "state": "v-c6-uH",
+  "sha": "7a5f7ef4b8ac0c9612d3b9c199af70ef1696e7e3",
+  "piece": "ChopinFF/O28/Chop-28-17",
+  "kind": "variant",
+  "parent": "c6-C0",
+  "patch": "variants/cho-uH.diff",
   "head": false
  },
  {
-  "state": "cou-8",
-  "sha": "dc0c781573319f63ce2480d12ae8f38fb9348be2",
-  "piece": "CouperinF/ArtDeToucherLeClavecin",
-  "kind": "commit",
-  "parent": "cou-7",
-  "patch": "",
+  "state": "v-c6-sH",
+  "sha": "7a5f7ef4b8ac0c9612d3b9c199af70ef1696e7e3",
+  "piece": "ChopinFF/O28/Chop-28-17",
+  "kind": "variant",
+  "parent": "c6-C0",
+  "patch": "variants/cho-sH.diff",
   "head": false
  },
  {
-  "state": "cou-9",
-  "sha": "93a12a9e9fe76828e47a06d29ec3ed5a2e2e3c17",
-  "piece": "CouperinF/ArtDeToucherLeClavecin",
-  "kind": "commit",
-  "parent": "cou-8",
-  "patch": "",
+  "state": "v-c6-sHuH",
+  "sha": "7a5f7ef4b8ac0c9612d3b9c199af70ef1696e7e3",
+  "piece": "ChopinFF/O28/Chop-28-17",
+  "kind": "variant",
+  "parent": "c6-C0",
+  "patch": "variants/cho-sHuH.diff",
   "head": false
  },
  {
-  "state": "cou-10",
-  "sha": "00ae0c56f62bde71d0064f8e119e4b40760d8267",
-  "piece": "CouperinF/ArtDeToucherLeClavecin",
-  "kind": "commit",
-  "parent": "cou-9",
-  "patch": "",
+  "state": "v-c6-uI",
+  "sha": "7a5f7ef4b8ac0c9612d3b9c199af70ef1696e7e3",
+  "piece": "ChopinFF/O28/Chop-28-17",
+  "kind": "variant",
+  "parent": "c6-C0",
+  "patch": "variants/cho-uI.diff",
   "head": false
  },
  {
-  "state": "cou-11",
-  "sha": "f98864daa3ecb700f2abe450066db5a3a762e598",
-  "piece": "CouperinF/ArtDeToucherLeClavecin",
-  "kind": "commit",
-  "parent": "cou-10",
-  "patch": "",
+  "state": "v-c6-sI",
+  "sha": "7a5f7ef4b8ac0c9612d3b9c199af70ef1696e7e3",
+  "piece": "ChopinFF/O28/Chop-28-17",
+  "kind": "variant",
+  "parent": "c6-C0",
+  "patch": "variants/cho-sI.diff",
   "head": false
  },
  {
-  "state": "cou-12",
-  "sha": "5fd8a4aa096807940d7de83ecec62d60daff0ee3",
-  "piece": "CouperinF/ArtDeToucherLeClavecin",
-  "kind": "commit",
-  "parent": "cou-11",
-  "patch": "",
+  "state": "v-c6-sIuI",
+  "sha": "7a5f7ef4b8ac0c9612d3b9c199af70ef1696e7e3",
+  "piece": "ChopinFF/O28/Chop-28-17",
+  "kind": "variant",
+  "parent": "c6-C0",
+  "patch": "variants/cho-sIuI.diff",
   "head": false
  },
  {
-  "state": "cou-13",
-  "sha": "bf882bf3964d0a022ee7a44216557921969bbb8a",
+  "state": "k6-K0",
+  "sha": "c08780ddc4c4bb28cb0fd173993c57d3c012a03c",
   "piece": "CouperinF/ArtDeToucherLeClavecin",
   "kind": "commit",
-  "parent": "cou-12",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "cou-14",
-  "sha": "d1e897dae6df0dbe733721ecbb153e14a0ce247f",
-  "piece": "CouperinF/ArtDeToucherLeClavecin",
-  "kind": "commit",
-  "parent": "cou-13",
-  "patch": "",
-  "head": true
- },
- {
-  "state": "cze-h",
-  "sha": "01ed0d7212de45a5a0e6a328f39709df55625035",
-  "piece": "CzernyC/Op_821/Czerny_Op_821_No_019",
-  "kind": "head",
   "parent": "",
   "patch": "",
-  "head": true
+  "head": false
  },
  {
-  "state": "don-h",
-  "sha": "0c0bc5717f5661b62e1b5e5ac2fc017957c5886b",
+  "state": "k6-K1",
+  "sha": "763c76a6428cda35a6d1738e5f823f3988495855",
+  "piece": "CouperinF/ArtDeToucherLeClavecin",
+  "kind": "commit",
+  "parent": "k6-K0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "k6-K2",
+  "sha": "0cadcadf6219cd4a36aad17f3336aadfde20096c",
+  "piece": "CouperinF/ArtDeToucherLeClavecin",
+  "kind": "commit",
+  "parent": "k6-K1",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "v-k6-v3",
+  "sha": "c08780ddc4c4bb28cb0fd173993c57d3c012a03c",
+  "piece": "CouperinF/ArtDeToucherLeClavecin",
+  "kind": "variant",
+  "parent": "k6-K0",
+  "patch": "variants/cou-v3.diff",
+  "head": false
+ },
+ {
+  "state": "v-k6-v3sh",
+  "sha": "c08780ddc4c4bb28cb0fd173993c57d3c012a03c",
+  "piece": "CouperinF/ArtDeToucherLeClavecin",
+  "kind": "variant",
+  "parent": "v-k6-v3",
+  "patch": "variants/cou-v3sh.diff",
+  "head": false
+ },
+ {
+  "state": "v-k6-v3shall",
+  "sha": "c08780ddc4c4bb28cb0fd173993c57d3c012a03c",
+  "piece": "CouperinF/ArtDeToucherLeClavecin",
+  "kind": "variant",
+  "parent": "v-k6-v3sh",
+  "patch": "variants/cou-v3shall.diff",
+  "head": false
+ },
+ {
+  "state": "v-k6-v3shall21",
+  "sha": "c08780ddc4c4bb28cb0fd173993c57d3c012a03c",
+  "piece": "CouperinF/ArtDeToucherLeClavecin",
+  "kind": "variant",
+  "parent": "v-k6-v3shall",
+  "patch": "variants/cou-v3shall21.diff",
+  "head": false
+ },
+ {
+  "state": "v-k6-v3b21",
+  "sha": "c08780ddc4c4bb28cb0fd173993c57d3c012a03c",
+  "piece": "CouperinF/ArtDeToucherLeClavecin",
+  "kind": "variant",
+  "parent": "v-k6-v3",
+  "patch": "variants/cou-v3b21.diff",
+  "head": false
+ },
+ {
+  "state": "v-k6-p1su",
+  "sha": "c08780ddc4c4bb28cb0fd173993c57d3c012a03c",
+  "piece": "CouperinF/ArtDeToucherLeClavecin",
+  "kind": "variant",
+  "parent": "k6-K0",
+  "patch": "variants/cou-p1su.diff",
+  "head": false
+ },
+ {
+  "state": "v-k6-p1vo",
+  "sha": "c08780ddc4c4bb28cb0fd173993c57d3c012a03c",
+  "piece": "CouperinF/ArtDeToucherLeClavecin",
+  "kind": "variant",
+  "parent": "k6-K0",
+  "patch": "variants/cou-p1vo.diff",
+  "head": false
+ },
+ {
+  "state": "v-k6-dsd",
+  "sha": "c08780ddc4c4bb28cb0fd173993c57d3c012a03c",
+  "piece": "CouperinF/ArtDeToucherLeClavecin",
+  "kind": "variant",
+  "parent": "k6-K0",
+  "patch": "variants/cou-dsd.diff",
+  "head": false
+ },
+ {
+  "state": "v-k6-p8sd",
+  "sha": "c08780ddc4c4bb28cb0fd173993c57d3c012a03c",
+  "piece": "CouperinF/ArtDeToucherLeClavecin",
+  "kind": "variant",
+  "parent": "k6-K0",
+  "patch": "variants/cou-p8sd.diff",
+  "head": false
+ },
+ {
+  "state": "v-k6-vsp",
+  "sha": "c08780ddc4c4bb28cb0fd173993c57d3c012a03c",
+  "piece": "CouperinF/ArtDeToucherLeClavecin",
+  "kind": "variant",
+  "parent": "k6-K0",
+  "patch": "variants/cou-vsp.diff",
+  "head": false
+ },
+ {
+  "state": "v-s6-A",
+  "sha": "f2bb458c7b1c62c8ca368cdb0df3878c52f9e293",
+  "piece": "DvorakA/O95/Sym9",
+  "kind": "variant",
+  "parent": "",
+  "patch": "variants/sym-SFback.diff",
+  "head": false
+ },
+ {
+  "state": "v-s6-B",
+  "sha": "f2bb458c7b1c62c8ca368cdb0df3878c52f9e293",
+  "piece": "DvorakA/O95/Sym9",
+  "kind": "variant",
+  "parent": "v-s6-A",
+  "patch": "variants/sym-Fback.diff",
+  "head": false
+ },
+ {
+  "state": "s6-C",
+  "sha": "f2bb458c7b1c62c8ca368cdb0df3878c52f9e293",
+  "piece": "DvorakA/O95/Sym9",
+  "kind": "commit",
+  "parent": "v-s6-B",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "v-s6-D",
+  "sha": "f2bb458c7b1c62c8ca368cdb0df3878c52f9e293",
+  "piece": "DvorakA/O95/Sym9",
+  "kind": "variant",
+  "parent": "s6-C",
+  "patch": "variants/sym-ss18new.diff",
+  "head": false
+ },
+ {
+  "state": "m6-3",
+  "sha": "dca70f409d313468c6a70f769a37b789df8d598e",
+  "piece": "AdamA/minuit_chretiens",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "m6-4",
+  "sha": "8ab9b8e67f66c0c8bdb79a3776932cf510cb0072",
+  "piece": "AdamA/minuit_chretiens",
+  "kind": "commit",
+  "parent": "m6-3",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "m6-5",
+  "sha": "5b517c822b4de4962d9d3210d3aa115811ccc50d",
+  "piece": "AdamA/minuit_chretiens",
+  "kind": "commit",
+  "parent": "m6-4",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "m6-6",
+  "sha": "d005fbaba14aa6276a0c761ed3649ba90384197b",
+  "piece": "AdamA/minuit_chretiens",
+  "kind": "commit",
+  "parent": "m6-5",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "m6-7",
+  "sha": "8d8b9063d40eab15e9b3d71ff3acc1cff6aa29b2",
+  "piece": "AdamA/minuit_chretiens",
+  "kind": "commit",
+  "parent": "m6-6",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "m6-8",
+  "sha": "90b7ed9141c0527fa83e88afbc6e4266dd163223",
+  "piece": "AdamA/minuit_chretiens",
+  "kind": "commit",
+  "parent": "m6-7",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "m6-9",
+  "sha": "133c8bb98a59d2b8e6e6a81df8ad52865e4edcd9",
+  "piece": "AdamA/minuit_chretiens",
+  "kind": "commit",
+  "parent": "m6-8",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "m6-10",
+  "sha": "3b8f0c1b529b83c71f4d21b3cd872b74e47f0ff1",
+  "piece": "AdamA/minuit_chretiens",
+  "kind": "commit",
+  "parent": "m6-9",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "m6-11",
+  "sha": "8f84bf70d9da27eddc24b8bd787c189f6f8387b6",
+  "piece": "AdamA/minuit_chretiens",
+  "kind": "commit",
+  "parent": "m6-10",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "m6-12",
+  "sha": "9bf13634e472e75dcb069ebee6a908a8a725ca0f",
+  "piece": "AdamA/minuit_chretiens",
+  "kind": "commit",
+  "parent": "m6-11",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "m6-13",
+  "sha": "49cd6c9401f0f47a70384c29dac68c90c667bfd8",
+  "piece": "AdamA/minuit_chretiens",
+  "kind": "commit",
+  "parent": "m6-12",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "q6-0",
+  "sha": "36f9cc3f019d3ec496810c1c1a98b36fcc22dd1c",
   "piece": "DonizettiG/quart18",
-  "kind": "head",
-  "parent": "",
-  "patch": "",
-  "head": true
- },
- {
-  "state": "vd1-h",
-  "sha": "92611fea76232a1bb577b27d26a934472eb38c90",
-  "piece": "DuyseFv/vanduyse1",
-  "kind": "head",
-  "parent": "",
-  "patch": "",
-  "head": true
- },
- {
-  "state": "vd6-h",
-  "sha": "f266e1c4d5a8672096f8d3d959fe8380f371aa99",
-  "piece": "DuyseFv/vanduyse6",
-  "kind": "head",
-  "parent": "",
-  "patch": "",
-  "head": true
- },
- {
-  "state": "sym-h",
-  "sha": "cde08aa9f75b36e699d30014152da848ceccd56b",
-  "piece": "DvorakA/O95/Sym9",
-  "kind": "head",
-  "parent": "",
-  "patch": "",
-  "head": true
- },
- {
-  "state": "hwv-0",
-  "sha": "e5db2bfbf97903549c163cb20b9ecb3856cc55f7",
-  "piece": "HandelGF/HWV361/hwv361",
   "kind": "base",
   "parent": "",
   "patch": "",
   "head": false
  },
  {
-  "state": "hwv-1",
-  "sha": "7a746adb758ba28e70602182a7b99147eff94f6d",
-  "piece": "HandelGF/HWV361/hwv361",
+  "state": "q6-1",
+  "sha": "09734bbd63d14546266f5972633eb1eca2e7c23a",
+  "piece": "DonizettiG/quart18",
   "kind": "commit",
-  "parent": "hwv-0",
+  "parent": "q6-0",
   "patch": "",
   "head": false
  },
  {
-  "state": "hwv-2",
-  "sha": "596f7776ce583730c3af472e70132267809a633e",
-  "piece": "HandelGF/HWV361/hwv361",
+  "state": "q6-2",
+  "sha": "ed7ea9c9f12e717e1e701483aa3b421a0159ffd5",
+  "piece": "DonizettiG/quart18",
   "kind": "commit",
-  "parent": "hwv-1",
+  "parent": "q6-1",
   "patch": "",
-  "head": false
- },
- {
-  "state": "hwv-3",
-  "sha": "0b11c595cb975b980539d2b693874b32ee1110ee",
-  "piece": "HandelGF/HWV361/hwv361",
-  "kind": "commit",
-  "parent": "hwv-2",
-  "patch": "",
-  "head": true
- },
- {
-  "state": "lvb-h",
-  "sha": "e5db2bfbf97903549c163cb20b9ecb3856cc55f7",
-  "piece": "BeethovenLv/O111/lvb_sonate_111_1",
-  "kind": "head",
-  "parent": "",
-  "patch": "",
-  "head": true
- },
- {
-  "state": "v-bwv-pB",
-  "sha": "8139638e48d0ceaaa983234dcc3b9b74291746fe",
-  "piece": "BachJS/BWV1041/bach-bwv1041-part-violin-solo",
-  "kind": "variant",
-  "parent": "bwv-11",
-  "patch": "variants/bwv-pB.diff",
-  "head": false
- },
- {
-  "state": "v-bwv-pD",
-  "sha": "8139638e48d0ceaaa983234dcc3b9b74291746fe",
-  "piece": "BachJS/BWV1041/bach-bwv1041-part-violin-solo",
-  "kind": "variant",
-  "parent": "bwv-11",
-  "patch": "variants/bwv-pD.diff",
-  "head": false
- },
- {
-  "state": "v-bwv-pE",
-  "sha": "8139638e48d0ceaaa983234dcc3b9b74291746fe",
-  "piece": "BachJS/BWV1041/bach-bwv1041-part-violin-solo",
-  "kind": "variant",
-  "parent": "bwv-11",
-  "patch": "variants/bwv-pE.diff",
-  "head": false
- },
- {
-  "state": "v-bwv-pF",
-  "sha": "8139638e48d0ceaaa983234dcc3b9b74291746fe",
-  "piece": "BachJS/BWV1041/bach-bwv1041-part-violin-solo",
-  "kind": "variant",
-  "parent": "bwv-11",
-  "patch": "variants/bwv-pF.diff",
-  "head": false
- },
- {
-  "state": "v-bwv-pG",
-  "sha": "8139638e48d0ceaaa983234dcc3b9b74291746fe",
-  "piece": "BachJS/BWV1041/bach-bwv1041-part-violin-solo",
-  "kind": "variant",
-  "parent": "bwv-11",
-  "patch": "variants/bwv-pG.diff",
-  "head": false
- },
- {
-  "state": "v-bwv-nsp",
-  "sha": "8139638e48d0ceaaa983234dcc3b9b74291746fe",
-  "piece": "BachJS/BWV1041/bach-bwv1041-part-violin-solo",
-  "kind": "variant",
-  "parent": "bwv-11",
-  "patch": "variants/bwv-nsp.diff",
-  "head": false
- },
- {
-  "state": "v-sym-cwo",
-  "sha": "cde08aa9f75b36e699d30014152da848ceccd56b",
-  "piece": "DvorakA/O95/Sym9",
-  "kind": "variant",
-  "parent": "sym-h",
-  "patch": "variants/sym-cwo.diff",
-  "head": false
- },
- {
-  "state": "v-sym-pbp",
-  "sha": "cde08aa9f75b36e699d30014152da848ceccd56b",
-  "piece": "DvorakA/O95/Sym9",
-  "kind": "variant",
-  "parent": "sym-h",
-  "patch": "variants/sym-pbp.diff",
-  "head": false
- },
- {
-  "state": "v-sym-sc",
-  "sha": "cde08aa9f75b36e699d30014152da848ceccd56b",
-  "piece": "DvorakA/O95/Sym9",
-  "kind": "variant",
-  "parent": "sym-h",
-  "patch": "variants/sym-sc.diff",
-  "head": false
- },
- {
-  "state": "v-sym-sb",
-  "sha": "cde08aa9f75b36e699d30014152da848ceccd56b",
-  "piece": "DvorakA/O95/Sym9",
-  "kind": "variant",
-  "parent": "sym-h",
-  "patch": "variants/sym-sb.diff",
-  "head": false
- },
- {
-  "state": "v-sym-wo",
-  "sha": "cde08aa9f75b36e699d30014152da848ceccd56b",
-  "piece": "DvorakA/O95/Sym9",
-  "kind": "variant",
-  "parent": "sym-h",
-  "patch": "variants/sym-wo.diff",
-  "head": false
- },
- {
-  "state": "v-sym-pl",
-  "sha": "cde08aa9f75b36e699d30014152da848ceccd56b",
-  "piece": "DvorakA/O95/Sym9",
-  "kind": "variant",
-  "parent": "sym-h",
-  "patch": "variants/sym-pl.diff",
-  "head": false
- },
- {
-  "state": "v-duet-pc",
-  "sha": "d8da20e11b31d56eeb005dc4b4871357527f5afc",
-  "piece": "BachJS/BWV804/Bach-Duet3",
-  "kind": "variant",
-  "parent": "duet-2",
-  "patch": "variants/duet-pc.diff",
-  "head": false
- },
- {
-  "state": "v-duet-pts",
-  "sha": "d8da20e11b31d56eeb005dc4b4871357527f5afc",
-  "piece": "BachJS/BWV804/Bach-Duet3",
-  "kind": "variant",
-  "parent": "duet-2",
-  "patch": "variants/duet-pts.diff",
-  "head": false
- },
- {
-  "state": "v-duet-lw",
-  "sha": "d8da20e11b31d56eeb005dc4b4871357527f5afc",
-  "piece": "BachJS/BWV804/Bach-Duet3",
-  "kind": "variant",
-  "parent": "duet-2",
-  "patch": "variants/duet-lw.diff",
-  "head": false
- },
- {
-  "state": "v-duet-rb",
-  "sha": "d8da20e11b31d56eeb005dc4b4871357527f5afc",
-  "piece": "BachJS/BWV804/Bach-Duet3",
-  "kind": "variant",
-  "parent": "duet-2",
-  "patch": "variants/duet-rb.diff",
-  "head": false
- },
- {
-  "state": "v-duet-rlb",
-  "sha": "d8da20e11b31d56eeb005dc4b4871357527f5afc",
-  "piece": "BachJS/BWV804/Bach-Duet3",
-  "kind": "variant",
-  "parent": "duet-2",
-  "patch": "variants/duet-rlb.diff",
-  "head": false
- },
- {
-  "state": "v-duet-paper",
-  "sha": "d8da20e11b31d56eeb005dc4b4871357527f5afc",
-  "piece": "BachJS/BWV804/Bach-Duet3",
-  "kind": "variant",
-  "parent": "duet-2",
-  "patch": "variants/duet-paper.diff",
-  "head": false
- },
- {
-  "state": "v-bwv2u-pbp",
-  "sha": "10bcadd2476f03bed3d8eb003c3518d1041a0950",
-  "piece": "BachJS/BWV1041/bach-bwv1041-part-violin-solo",
-  "kind": "variant",
-  "parent": "bwv-2u",
-  "patch": "variants/bwv2u-pbp.diff",
-  "head": false
- },
- {
-  "state": "v-bwv2u-mpb",
-  "sha": "10bcadd2476f03bed3d8eb003c3518d1041a0950",
-  "piece": "BachJS/BWV1041/bach-bwv1041-part-violin-solo",
-  "kind": "variant",
-  "parent": "bwv-2u",
-  "patch": "variants/bwv2u-mpb.diff",
   "head": false
  }
 ]

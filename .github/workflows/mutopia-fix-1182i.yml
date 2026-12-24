@@ -16,14 +16,14 @@
 # check for the pieces on strict-ci with the piece directories of the
 # head.  The compare job compares each state with its parent.
 #
-# Run 5: the BWV1041 commit that removed the page-break-permission
-# override now removes the whole manual layout: the line-break-permission
-# and page-break-permission overrides, every \mbreak and \mPageBreak, and
-# their definitions.  The BWV1041 commits from bwv-3 on get new trees.
-# ONLY engraves them, bwv-2u, the six variants of dropped overrides at the
-# head, and two variants at bwv-2u: without page-break-permission (the
-# tree of the old bwv-3), and without it and \mPageBreak.  The strict job
-# runs make check for STRICT_PIECES, the pieces that the run changes.
+# Run 6: the branch is restacked on treewide/syntax at 36f9cc3f0, with the
+# commits of the sixth fix round (fix-1182j in the bundle).  states.json
+# holds the states and variants that decide its remaining commits:
+# BWV1041 without parts of the manual layout, Chop-28-17 without slur
+# shapes and directions, ArtDeToucherLeClavecin without direction
+# commands and with \voiceThree, the Sym9 breaks and part spacing,
+# and the new minuit_chretiens and quart18 commits.  The strict job runs
+# only when STRICT_PIECES is set.
 name: mutopia fix 1182i
 on:
   push:
@@ -37,12 +37,12 @@ concurrency:
   cancel-in-progress: true
 env:
   PROJECT: MutopiaProject/MutopiaProject
-  HEAD_SHA: 0b11c595cb975b980539d2b693874b32ee1110ee
-  BASE_SHA: e5db2bfbf97903549c163cb20b9ecb3856cc55f7
+  HEAD_SHA: f2bb458c7b1c62c8ca368cdb0df3878c52f9e293
+  BASE_SHA: 36f9cc3f019d3ec496810c1c1a98b36fcc22dd1c
   OLD_HEAD: dad657cc8e78278aa457a7d5db2064894786380c
   STRICT_SHA: 5470049554650eae86cceb547c80e914b8e65765
-  ONLY: "bwv-2u bwv-3 bwv-4 bwv-5 bwv-6 bwv-7 bwv-8 bwv-9 bwv-10 bwv-11 v-bwv-nsp v-bwv-pB v-bwv-pD v-bwv-pE v-bwv-pF v-bwv-pG v-bwv2u-pbp v-bwv2u-mpb"
-  STRICT_PIECES: ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo
+  ONLY: ""
+  STRICT_PIECES: ""
   PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-fix-1182i
   PIECES: >-
@@ -97,7 +97,7 @@ jobs:
       - name: Check out the state
         working-directory: mutopia
         run: |
-          git fetch --quiet "../$SESSION/wip.bundle" refs/heads/fix-1182h:refs/heads/wip
+          git fetch --quiet "../$SESSION/wip.bundle" refs/heads/fix-1182j:refs/heads/wip
           git merge-base --is-ancestor "$SHA" "$HEAD_SHA" || [[ $SHA == "$BASE_SHA" ]]
           git checkout --quiet "$SHA"
           [[ $(git rev-parse HEAD) == "$SHA" ]]
@@ -187,7 +187,7 @@ jobs:
       - name: Reproduce the update commits
         working-directory: mutopia
         run: |
-          git fetch --quiet "../$SESSION/wip.bundle" refs/heads/fix-1182h:refs/heads/wip
+          git fetch --quiet "../$SESSION/wip.bundle" refs/heads/fix-1182j:refs/heads/wip
           git checkout --quiet "$HEAD_SHA"
           mapfile -t updates < <(git log --reverse --format='%H %s' "$BASE_SHA..$HEAD_SHA" |
             sed --quiet 's/^\([0-9a-f]*\) \(.*\): update to LilyPond 2\.26$/\1:\2/p')
@@ -215,21 +215,26 @@ jobs:
       - uses: actions/checkout@v7
         with:
           path: sandbox
-      - uses: actions/checkout@v7
+      - if: env.STRICT_PIECES == ''
+        run: echo 'No STRICT_PIECES; the strict job does nothing'
+      - if: env.STRICT_PIECES != ''
+        uses: actions/checkout@v7
         with:
           repository: ${{ env.PROJECT }}
           ref: ${{ env.STRICT_SHA }}
           fetch-depth: 1
           path: mutopia
-      - uses: cachix/install-nix-action@v32
+      - if: env.STRICT_PIECES != ''
+        uses: cachix/install-nix-action@v32
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
       - name: Put the piece directories of the head into strict-ci
+        if: env.STRICT_PIECES != ''
         working-directory: mutopia
         run: |
           [[ $(git rev-parse HEAD) == "$STRICT_SHA" ]]
           git fetch --quiet --depth=1 origin "$BASE_SHA" "$OLD_HEAD"
-          git fetch --quiet "../$SESSION/wip.bundle" refs/heads/fix-1182h:refs/heads/wip
+          git fetch --quiet "../$SESSION/wip.bundle" refs/heads/fix-1182j:refs/heads/wip
           # No commit of strict-ci after OLD_HEAD, the old head, touches these
           # directories, so this is the merge of the head into strict-ci
           # for them
@@ -243,6 +248,7 @@ jobs:
           git diff --cached --stat "$HEAD_SHA" -- $PIECES
           find ftp -xtype l -print
       - name: make check on strict-ci for the pieces
+        if: env.STRICT_PIECES != ''
         working-directory: mutopia
         run: |
           # shellcheck disable=SC2086

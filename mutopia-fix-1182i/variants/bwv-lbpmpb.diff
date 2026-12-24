@@ -1,0 +1,58 @@
+diff --git i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/common/definitions.ily w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/common/definitions.ily
+index 16e628f6f..0059bd43b 100644
+--- i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/common/definitions.ily
++++ w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/common/definitions.ily
+@@ -14,8 +14,6 @@
+ 
+ mbreak={\break}
+ %mbreak={}
+-mPageBreak={\pageBreak}
+-%mPageBreak={}
+ 
+ staffUp = \change Staff = "upper"
+ staffDown = \change Staff = "lower"
+diff --git i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/common/parts-staff-single-instr.ily w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/common/parts-staff-single-instr.ily
+index 51538cb97..d779434f7 100644
+--- i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/common/parts-staff-single-instr.ily
++++ w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/common/parts-staff-single-instr.ily
+@@ -28,8 +28,6 @@
+   \layout{
+     \context {
+       \Score
+-      \override NonMusicalPaperColumn.line-break-permission = ##f
+-      \override NonMusicalPaperColumn.page-break-permission = ##f
+     }
+   }
+ }
+diff --git i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov1/mov1-violin-solo.ily w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov1/mov1-violin-solo.ily
+index c0b202a68..9a939e783 100644
+--- i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov1/mov1-violin-solo.ily
++++ w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov1/mov1-violin-solo.ily
+@@ -133,7 +133,6 @@
+   e16 d! c b a8-.( a-.) |
+   a16^[ b c8](~ c16 b-.) a g |
+   fis16-1 g a8\( ~ a16 g fis\) e |
+-  \mPageBreak
+ 
+   % 83
+   dis8-. b'-.-4 g--\trill fis16-2( e) |
+diff --git i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov3/mov3-violin-solo.ily w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov3/mov3-violin-solo.ily
+index 4eb8ecd4c..543325c1a 100644
+--- i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov3/mov3-violin-solo.ily
++++ w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov3/mov3-violin-solo.ily
+@@ -70,7 +70,6 @@
+   | e4\f\) r8 r4. r
+   %45
+   | R1*9/8
+-  \mPageBreak
+   \mark \default
+   | e8-4\p\( b g e g b\) e\open( fis g)
+   | \acciaccatura a8 g4\trill( fis8) ais4.\( ~ ais4( b8\))
+@@ -147,7 +146,6 @@
+   | <<{ c8 s4. }\\{ a8^(\p e c a^[ c e)] }>> a\open( b c)
+   %95
+   | \appoggiatura d8 c4\trill( b8) dis4.\( ~ dis4 e8\)
+-  \mPageBreak
+   | b8^\( gis e b e gis\) b( c-1 d!)
+   | \appoggiatura e8 d4\trill( c8-1) gis'4.-2\( ~ gis4 a8\)
+   | f8\(( a) e-.\open\) f-4( cis-1) d a\open( d-1 f)

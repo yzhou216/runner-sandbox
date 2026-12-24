@@ -1,0 +1,486 @@
+diff --git i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/common/definitions.ily w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/common/definitions.ily
+index 16e628f6f..c80fec2d3 100644
+--- i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/common/definitions.ily
++++ w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/common/definitions.ily
+@@ -12,8 +12,6 @@
+ %}
+ 
+ 
+-mbreak={\break}
+-%mbreak={}
+ mPageBreak={\pageBreak}
+ %mPageBreak={}
+ 
+diff --git i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/common/parts-staff-single-instr.ily w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/common/parts-staff-single-instr.ily
+index 51538cb97..d779434f7 100644
+--- i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/common/parts-staff-single-instr.ily
++++ w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/common/parts-staff-single-instr.ily
+@@ -28,8 +28,6 @@
+   \layout{
+     \context {
+       \Score
+-      \override NonMusicalPaperColumn.line-break-permission = ##f
+-      \override NonMusicalPaperColumn.page-break-permission = ##f
+     }
+   }
+ }
+diff --git i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov1/mov1-violin-solo.ily w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov1/mov1-violin-solo.ily
+index c0b202a68..b81d94c4f 100644
+--- i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov1/mov1-violin-solo.ily
++++ w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov1/mov1-violin-solo.ily
+@@ -10,7 +10,6 @@
+   c8-. a-.\open r16 a\upbow-2( gis a) |
+   b16( a gis a) c a( gis a) |
+   d16-4 a-2( gis a) e'_[ a,( gis a)] |
+-  \mbreak
+ 
+   % 7
+   f'16\( ( g f ) e-.\) d c b a |
+@@ -21,7 +20,6 @@
+   b16 a-. \) g fis e4~ |
+   e8 fis16-1_\scrI g a8-. c,-. |
+   b8-.[ a'-. g-. b,-.] |
+-  \mbreak
+   \undo\scriptPadHalf
+   % 15
+   a16(^[ b c) b] a-4 g fis e |
+@@ -38,7 +36,6 @@
+   b'8-.[ e,_\open-2^\scrStaccato fis_3-. dis-.] |
+   e16 d! c b \undo\scriptPadQuart a8-.(  a-.) |
+   a16^[ b c8~\(] c16 b-. \) a g |
+-  \mbreak
+ 
+   % 22
+   fis16-1 g-2 a8\( ~ a16 g-. \) fis e |
+@@ -49,7 +46,6 @@
+   c'8( b) ~ b16 e,-2 ( d e) |
+   b'16 a b8~ b16 e,( d e) |
+   d'8( c) ~ c16 e,( d e) |
+-  \mbreak
+ 
+   % 29
+   c'16( b a) g f d-2( c d) |
+@@ -58,7 +54,6 @@
+   gis'16( a gis) fis e-4 d\> c b |
+   c16\p d c b a a' e g! |
+   f16( g f) e\open d c b a\open |
+-  \mbreak
+ 
+   % 35
+   b16-3 c b a g g' d f |
+@@ -67,7 +62,6 @@
+   d16_\scrCresc( e d) c b-1 a\open gis fis |
+   gis16 a gis fis e_\scrForte e' b d |
+   c16( d c) b a a' e g |
+-  \mbreak
+ 
+   % 41
+   f16( g f) e\open d f-4 b,-1 d |
+@@ -77,7 +71,6 @@
+   f32-2\( ( g a8) f16-.\) dis32-1\( ( e fis8) dis16-.\) |
+   e16-2 b g e( dis e) g b |
+   e32\( ( f g8) e16-.\) cis32-1\( ( d e8) cis16-.\) |
+-  \mbreak
+ 
+   % 47
+   d16-2 a f d( cis d) f a |
+@@ -87,7 +80,6 @@
+   \posScriptA g'16\f g,-1 b d g4\( ~ |
+   g16 c,_1-.\) e g c4\( ~ |
+   c16 c,-.\) f a c4\( ~ |
+-  \mbreak
+ 
+   % 54
+   c8[ c,-.\upbow \) d-. b'-.] |
+@@ -97,7 +89,6 @@
+   a'16\( ( bes a) g-.\) f e d c |
+   b8-.\f( g-.-1) b'4-2~ |
+   b8 a16 fis-1 a8-2-. c-3~ |
+-  \mbreak
+ 
+   % 61
+   c8 fis,16-1 g a( fis) g( e) |
+@@ -108,7 +99,6 @@
+   e16 c( b c-1) e c g' e |
+   c'8-.( c,-.) g'4_2 ~ |
+   g8 fis16-1 g a8-. c,-. |
+-  \mbreak
+ 
+   % 69
+   b8-.[ a'-. g-.( b,-.)] |
+@@ -123,7 +113,6 @@
+   fis16\p g a\) g fis a e\open a^\scrFingerOnePar |
+   dis,16-2( e-3 fis-4) e dis fis c! fis |
+   a,16-2( b c) b a c g c |
+-  \mbreak
+ 
+   % 76
+   fis,16-2( g a) g fis a e a |
+@@ -144,7 +133,6 @@
+   fis'16-3_4 e fis8~ fis16 b,-1( a b) |
+   a'8-4_\scrThreeI\( g~ g16\) e-2( dis e ) |
+   fis16-.\< e( dis e) gis-. e( dis e) |
+-  \mbreak
+ 
+   % 90
+   a16-4-. e( dis e) b'-. e,( dis e)\! |
+@@ -154,7 +142,6 @@
+   g16-.-4 d( cis d) a'-. d,( cis d) |
+   b'16-. g-2( fis g)
+   b-.-4\cresc g( fis g) |
+-  \mbreak
+ 
+   % 96
+   c16-.-1 g( fis g) d'-. g,( fis g) |
+@@ -164,7 +151,6 @@
+   a'16\f( bes a) g f e d c |
+   bes16( a bes) a' g f e\open d |
+   cis16( d cis) b! a-4 g f e |
+-  \mbreak
+ 
+   % 102
+   f16\ff ( a\open) d f a4~ |
+@@ -176,7 +162,6 @@
+   f-. d\cresc( cis d) |
+   g16-. d( cis d) a'-. d,( cis d) |
+   bes'2\f ~ |
+-  \mbreak
+ 
+   % 109
+   bes16 c,-2\p( b! c) e-.-4 c( b c) |
+@@ -187,7 +172,6 @@
+   g2-3_\espressivo ~ |
+   g16 \slurDown e-1\( ( f g \hairpinAddPad a\< b cis d |
+   e16) d(\> cis b a g\! f e) \) \slurNeutral |
+-  \mbreak
+ 
+   % 117
+   f16\p d' f,( e f) a-1 d c |
+@@ -196,7 +180,6 @@
+   a16( e) b' e, c' e, a( e) |
+   d16 b'\< d,( c d) f-1 b a\! |
+   gis16( d) a' d, b' d, gis( d) |
+-  \mbreak
+ 
+   % 123
+   c16\f a' c,( b c) e\open a e |
+@@ -206,7 +189,6 @@
+   c16-4 a( gis a) cis16-4 a( gis a) \undo\fingerNoStaffPad |
+   \scrNoPad d16_\open^\scrFingerFourPar \fingerNoPad a(-2 gis a) e'16-2 a,( gis a) |
+   f'16-3 d-2( cis d) fis d( cis d) |
+-  \mbreak
+ 
+   % 130
+   g16-4 d( cis d) a' d,( cis d) |
+@@ -215,7 +197,6 @@
+   ees'16 c-2( b\cresc c) e-4\! c( b c) |
+   f16-1 c( b c) g' c,( b c-1) |
+   aes'32-2\f\( ( bes c8) aes16-.\) fis32-1\( ( g a8) fis16-.\) |
+-  \mbreak
+ 
+   % 136
+   % TODO: fix starting slur position
+@@ -226,7 +207,6 @@
+   \mark \default
+   a16\upbow e-1 fis\cresc gis\! a-4 e b' e, |
+   c'16 gis-4 a\open b c a d a\open |
+-  \mbreak
+ 
+   % 142
+   gis16-3\f e gis b e4-2 ~ \( |
+@@ -237,7 +217,6 @@
+   e8 d16 cis-1 d8-2-. f-3 ~ |
+   f8 b,16-1 c! d( b) c( a) |
+   b16 g( fis g-4) b g d' b |
+-  \mbreak
+ 
+   % 150
+   g'8-. g,-.\upbow d'4-3_1 ~ |
+@@ -248,7 +227,6 @@
+   c8\cresc b16 c\! d8-. f,-. |
+   e8-. d'-. c-.( e,-.) |
+   d16 c'( b a ) b a-4( gis fis) |
+-  \mbreak
+ 
+   % 158
+   gis8-.-1([ f'-.\<) e-. a-.\!] |
+@@ -266,7 +244,6 @@
+   d,16-2( e f) e d f c f |
+   b,16-1( c d) c b d a d |
+   gis,16-4 d'-3 e, fis\cresc gis a b\! c |
+-  \mbreak
+ 
+   % 165
+   d16-1( e)\< fis gis a b c-2\! d |
+diff --git i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov2/mov2-violin-solo.ily w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov2/mov2-violin-solo.ily
+index 9450aad05..1a7f2b2eb 100644
+--- i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov2/mov2-violin-solo.ily
++++ w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov2/mov2-violin-solo.ily
+@@ -6,62 +6,50 @@
+   | g4-2\p ~ g32(\( f e d c16) b-.\) c( g'8.-4) ~ g32\( f( e-3 d c16) b-.-1\)
+   | \tupletSpan 8 \tuplet 3/2 { c16--[ bes'( a)] c,-- a'( g) \hideTupletNumber \hideTupletBracket b,!--[ g'( f)] c-- f-3( e) d16( fis g)  }  g,8 r4
+   | R1*2
+-  \mbreak
+   | e'4-4\p~ \tuplet 3/2 { e16[ c\( b] c e-1 a\) } a8\( d,-2^\scrTrillPar ~ \tuplet 3/2 { d16\)[ b-1\( a] b d-1 g\) }
+   \setRestezSpanner
+   %10
+   | \tuplet 3/2 { g16\([\startTextSpan fis e] fis a c\) c[( b) a] g( fis e) } d4~ \tuplet 3/2 { d16[ fis-- a--] c( b a) }
+-  \mbreak
+   \mark \default
+   | \tuplet 3/2 { b16\([ d c] b\) a-- g-- f!( e f) } f8 ~ \tuplet 3/2 { f16[ g,-1-- a--] b( c d) e( g) c } e,8 ~
+   | \tuplet 3/2 { e16[\stopTextSpan fis---1^\scrI_\scrIIPar g--] a( g a) c,-2([ b c)] } a'16.^\scrI c,32\downbow \tuplet 3/2 { c16(\upbow b a) } b8~ \tuplet 3/2 { b16[ d-- e-4--] fis!( g-1 a) }
+-  \mbreak
+   | bes4\mf ~ \tuplet 3/2 { bes16 a-- g-- } aes8~ \tuplet 3/2 { aes16 g---2 fis--} g8-1~ \tuplet 3/2 { g16 f-- ees-- d([ cis d-1)] }
+   | \tuplet 3/2 { c'16([ b a)] } b16. g32-2 fis8.\trill( g16-1) \tuplet 3/2 { g[(\< d g)] b( g b) d-4([ g,-1 b-1)] d( b\! d-1) }
+   %15
+   | g4\f r r2
+   | R1
+-  \mbreak
+   | \fingerLeft \posScriptB <bes,-2>\upbow\p\< ~ \tuplet 3/2 { bes16[\! a-3\( g] f \scriptUnderSlur e\open d\) cis\([\> bes a\open] g f e\)]\! f_\([ d f-1] a\)\< cis-- d---1  } f4\! ~
+   | \tuplet 3/2 { f16\p[ g_2^\scrII\( a] bes a g\) f-3( e d) } e8~ \tuplet 3/2 { e16[ f-2\( g] a g f\) ees-3( d cis) } d8 ~
+-  \mbreak
+   %20
+   | \tuplet 3/2 { d16[ a'-3( g)] a,--\open\( g'-4( f)\) a,---2\([ f'( e)\)]  g,--\( e'( d)\) e\( gis \undo\scriptUnderSlur a\open\) } a,8\breathe  r4
+   \mark \default
+   | R1*2
+   | f'4-3\p ~ \tuplet 3/2 { f16[ d^\scrII\( \fingerUnderSlur cis-1] d-2 f-1 bes\) } bes8\( e,^\scrTrillPar_2 ~ \tuplet 3/2 { e16\)[ \undo\fingerUnderSlur c-2\( b!] c \scriptUnderSlur e\open_1 a\)  }
+-  \mbreak
+   | \tuplet 3/2 { \fingerNoPad a16_4_\scrII-3^\scrI\([ gis\startTextSpan fis] gis b-2 d\) d( c) b-- a\([ gis!-4 fis!\)] } e4~ \tuplet 3/2 { e16[ gis---1 b---2]  d( c b) }
+   %25
+   | \tuplet 3/2 { c16-2\([ e d] c\) b-- a-- g!\( fis g\) } g8 ~ \tuplet 3/2 { g16[ \stopTextSpan a,--\open b---1] cis( \fingerUnderSlur d-1 e) f( a) d-- } f,8 ~
+-  \mbreak
+   | \tuplet 3/2 { f16[ \fingerNoPad gis---1^\scrI_2_\scrII a---2] b( a b) d,(_2 c d) } b'16._\scrI[ d,32] \tuplet 3/2 { \undo\fingerUnderSlur d16-3( c b) } c8 ~ \tuplet 3/2 { c16[ e--\open fis---1] gis!( a-1 b) }
+   | c4 ~ \tuplet 3/2 { c16 b-- a-- } bes8 ~ \tuplet 3/2 { bes16 a---2 gis---1 } a8-1 ~ \tuplet 3/2 { a16[ g-- f!--] e( dis e) }
+   | \tuplet 3/2 { d'16([ c b]) } c16. a32 b8.\trill_( a16) a4 r
+   \mark \default
+   | R1*1
+-  \mbreak
+   %30
+   | r2 \tuplet 3/2 { r16 <e,-1>\p\upbow\( d e[ a-2 b\)] c_\([ a gis] a\) c-- d-- }
+   | ees1\< ~
+   | \tuplet 3/2 { ees16\>[ d-3\( c] bes \undo\scriptUnderSlur a\open g\) fis\!\([ ees d\open] c bes a\) bes\([ g \fingerNoStaffPad bes-1] d\) fis!( g-1 bes)[ g_( bes] d) fis---1_\scrII g-- }
+-  \mbreak
+   | aes1\< ~
+   | \tuplet 3/2 { aes16\>[ g-4\( f!] ees d c\) b!\([ aes g\!] f ees d\) ees\([ c ees] g\) b-- c--\< } ees!4 ~
+   %35
+   | \tuplet 3/2 { ees16\![ f\p-2\( g] aes g f\) ees-3\( d c\) } d8~ \tuplet 3/2 { d16[ ees\(-2 f] g f ees\) des-3( c b!) } c8 ~
+-  \mbreak
+   | \tuplet 3/2 { c16[ bes'( aes)] c,--\( aes'( g)\) b,!--\([ g'( f)\)] c--\( f-3( ees)\) d( fis g) } g,8 r4
+   | R1*2
+   \mark \default \undo \fingerNoStaffPad \revFingerNoStaffPad
+   | a4-4\p ~ \tuplet 3/2 {  a16[ f\( e] f a-1 d\) } d8\(^[ g,^\scrTrillPar-2] ~ \tuplet 3/2 { g16\)[ e\(-1 d] e g-1 c\) }
+-  \mbreak
+   %40
+   | \tuplet 3/2 { c16\([ b a] b d f\) f[( e) d--] c( b a) } g4^~ \tuplet 3/2 { g16[ b-- d--] f( ees d)  }
+   | ees4~ \tuplet 3/2 { ees16 d---3 c-- } des8 ~ \tuplet 3/2 { des16 c-- b!-- } c8-1 ~ \tuplet 3/2 { c16[ bes---4 aes--] g( fis g)-1 }
+   | \tuplet 3/2 { f'!( e! d) } g16.[ c,32-1] d8.\trill( c16) c4 r4
+   | R1
+-  \mbreak
+   | r2 \tuplet 3/2 { \undo \hideTupletNumber \tupletUp r16\mf \posScriptC g[_3^\downbow\( a\open_\scrOpen] \posScriptD b c_1 d \hideTupletNumber e\) c\( d \scriptUnderSlur e\open_1[ f g\)] }
+   %45
+   | \tuplet 3/2 { a\(\f[ f g] a\) b---2_1 c-- d([ c b)] a-3_4( g f) g\([ e f] g\) \fingerNoStaffPad a---1_4 b-- c([ b a)] g(-4 f e) }
+diff --git i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov3/mov3-violin-solo.ily w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov3/mov3-violin-solo.ily
+index 4eb8ecd4c..a9797edfa 100644
+--- i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov3/mov3-violin-solo.ily
++++ w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov3/mov3-violin-solo.ily
+@@ -7,21 +7,18 @@
+   | c( b c) a( b c)\startTextSpan e,( a-4 c) \stopTextSpan
+   \setFingerSpannerOne
+   | b8( a b)\startTextSpan gis( a-4 b) e,( b' d)
+-  \mbreak
+   | c8(\stopTextSpan b c) a\open( c-1 e) a( g fis-1)
+   %5
+   | g4.\( ~ g8 fis( e)\) b'4--_2( b8-.)
+   | b8( a b) g-4( fis) e--\open b'4--\upbow_2( b8-.)
+   | \repeat unfold 3 { b4--( b8-.) }
+   | b8( a b) g4--_4( e8-._\open) fis4--_1( gis8-.)
+-  \mbreak
+   | a4--( a,8-.) c4 e8^\scrDownBow^\scrOpen_\open gis^\scrUpBow^\scrFingerTwo_1( a b)
+   %10
+   | a8( gis a) e-4_3( d e) c( \scriptUnderSlur e\open_3 a)
+   | gis8_2( fis gis) e4--( gis8-.) b( a gis)
+   | a4.-2_3( r8 r d,-.-1) e4---3_\open( a8-.)
+   | d,4--_2( f,8^.) a4_\open^-( d8^.) g,4^-( d'8-.)
+-  \mbreak
+   | d8( c d) g,-1( b d) f( e d)
+   %15
+   | e4--( f8-.) g4.( ~ g4 a,8-.)
+@@ -29,13 +26,11 @@
+   | c4--( g8^.) g'4.( ~ g4 a,8^.)
+   | b4--( g8^.) f'4.( ~ f4 d8-.)
+   | \scriptPadHalf e4--( g8-.) e4 \fingerNoStaffPad b8-3\downbow c(\upbow gis a\open)
+-  \mbreak
+   | d8-2( c d) b'4-- gis8-.\downbow \undo\fingerNoStaffPad \undo\scriptUnderSlur a4--_1\upbow( b8-.)
+   %20
+   | e,8-2( d e) a,\open( c-2 e-4) g!( f e\open)
+   | f8-3( e f) d( f a-1) a-2( bes d,)
+   | e8( d e) c( e gis-1) gis-2\(( a) a,-.\)
+-  \mbreak
+   | d4--( d8-.) d4--( d8-.) d4--( d8-.)
+   | d8( c b) e4-- a,8^.\downbow e4_-\upbow( gis8-.)
+   \mark \default
+@@ -43,28 +38,24 @@
+   | a8\p^\scrSolo^( e c a c e) a\open(^[ b c)]
+   | \acciaccatura d8 c4\trill( b8) dis4.( ~ dis4 e8)
+   | b8^\( gis e b e gis\) b( c-1 d!)
+-  \mbreak
+   | \acciaccatura e8 d4\trill( c8-1) gis'4.-2( ~ gis4 a8)
+   | f\(( a) e-.\open\) f-4( cis-1) d a\open( d-1 f)
+   %30
+   | e8\open\(( a-3) d,-.\) e-4( b) c! a\open\(( c-1 e)
+   | d8-.\upbow\) f16( e d c) b8-.-1 d16( c b a\open) gis8-.-2 b16\( a gis-3 fis
+-  \mbreak
+   | e4.~ e16\) fis\(( gis a\open b c d8) e16\upbow( d c b)\)
+   | c8\(( e) b-.\) c( gis) a-.-4 e( a-4 c)
+   | d,8\open( fis-3 a\open) c( fis) a-. c,-.\upbow\( d16( c b a\))
+-  \mbreak
+   %35
+   | b8\(( d) a-.\open\) b-4( fis-1) g-. d\open( g-1 b)
+   | c,-1( e g-.) b( e) g-. \fingerNoPad <g,-3>\upbow_.\( c16( b a g\))
+   | a8\(( c) g-1-.\) a-4( e) fis-. c( fis a)
+-  \mbreak
+   | b,8-4( dis fis) a( dis) fis-. \fingerNoPad a,-.-3\upbow\( b16( a g fis\))
+   | g8( b fis) g-1( b) dis-. dis4( e8)
+   %40
+   | a,8-2( c gis) a( c) dis-. dis4( e8)
+   | b8-1( e-4 g) b( a g) fis( g e\open)
+-  \mbreak \temporary \fingerUnderSlur
++  \temporary \fingerUnderSlur
+   | dis8-.\upbow\< b16\( cis dis-1 e\)\! fis8-. dis16_\scrII\( e fis-1 g\) a8-. b16\( a g fis\)
+   | g8.--\( fis16-3( e dis\)) e4.~ e8 g16\upbow\( fis e dis
+   | e4\f\) r8 r4. r
+@@ -78,17 +69,14 @@
+   | \acciaccatura b8 a4\trill( g8) dis'4.-3\( ~ dis4( e8)\)
+   %50
+   | c8\(( e) b-.\) c( gis) a e( a c)
+-  \mbreak
+   | b8\(( e) a,-.-1\) b( fis) g! e( g) b-.
+   | c16\upbow\( b a g fis e\) \appoggiatura e8 dis4. ~ dis16 g\( fis e \temporary \fingerUnderSlur dis-3 cis\)
+   | \appoggiatura cis8 b4. ~ b16 cis!\( dis \scriptUnderSlur e\open \undo\scriptUnderSlur fis g a8\)\( b16\upbow( a g fis)\)
+-  \mbreak
+   | g8\(( b) fis-.\) g( dis) e-4 b( e g)
+   %55
+   | a,\open( cis e\open)_\scrFingerOnePar g-3(_\scrII cis) e-. \fingerLeft <g,-3>-.^\scrII\( a16( g f! e\))
+   | \undo\fingerUnderSlur f8\(( a) e-.-2\) f( cis-1) d-1 a\open( d-1 f)
+   | g,-1( b d) f( b) d-. f,-.-3\( g16( f e d\))
+-  \mbreak
+   | e8( g d) e( g) b b4( c8)
+   | f,-2( a e) f( a) b-. b4( c8)
+   %60
+@@ -96,7 +84,6 @@
+   | g4 g,8^.-2\) e'-3( d) c-. g'4_4--( g,8_1^.)
+   | g'2.\downbow\( ~ g4. ~
+   | g4 g,8^.\) c4 e8\downbow fis\upbow( g a\open)
+-  \mbreak
+   | b,8-3( a g) d''2.\upbow\( ~
+   %65
+   | d4 d,8-._2\) b'8_3( a g) d'4---4 d,8-.-1\downbow
+@@ -105,42 +92,35 @@
+   | f( e\open f-3) d( f) a-1 d( c b!)
+   \mark \default
+   | c\downbow\f( b a) g( f e) d( e f)
+-  \mbreak
+   %70
+   | e-3( d e) c( d e) g,( c e)
+   | d( c d) b-1( c d) g,_1-2( d'f)
+   | \posScriptF e(-3\>( d e) c( e g) bes\p( a g)
+   | a( g a) e\open( f g) a,\open([ e'-2)] g
+-  \mbreak
+   | f8( e f) d( fis a) c( b a)
+   %75
+   | b( a b) fis-1( g a) b,([ fis')] a
+   | g( fis g) e( gis b-2) d( c b)
+   | c_\scrCresc( b c) g!-1( a bes) c,([ g')] bes
+-  \mbreak
+   | a8( g a) f( a c-2) e( d c)
+   | d( c d) a-1( b c) d,([ a')] c
+   %80
+   | b( a b) g( b d-2) f( e d)
+   | e( d e) b-1( c d) e,\open([ b'-2)] d
+-  \mbreak
+   \mark \default
+   | c16\f\( e,a,e'c'8\) c16\( e,a,e'c'8\) c16\( e,a,e'c'8\)
+   \setFingerSpannerOneUp
+   | c8\upbow\(( f,-2) a,-.\) \startTextSpan d,(_[ a') \stopTextSpan f'\upbow] c'-3( b) c
+   | b16\( f g, f' b8\) b16\( f g, f' b8\) b16\( f g, f' b8\)
+-  \mbreak
+   %85
+   | bes8-2\(( e,-3) g,-.-1\) c,( g') \fingerNoStaffPad e'_3\upbow bes'-2( a) bes
+   | a16-2\( e f,e' a8\) a16\( e f,e' a8\) a16\( e f,e' a8\)
+   | a16\( d,f,d' a'8\) a16\( d,f,d' a'8\) a16\( d,f,d' a'8\)
+-  \mbreak
+   | <gis \tweak #'font-size #-3 b, \tweak #'font-size #-3 e,>8-2 e,16\upbow\<\( fis gis-1 a b8\!\)_[ gis16\( a b c\)] d8-.\open b16-1^\scrII\( c-1 d e
+   | f16 e d cis d8 ~  d16\) e\( d cis d8 ~ d16\) e( d cis) d8-.\upbow
+   \mark \default
+   %90
+   | \fingerDown <b'd,e,-1>2.\arpeggio\fermata\sf r8 r e,\open\f
+-  \mbreak
+   | a8-3( g f) e-4( d c) b( c d)
+   | c( b c) a( b c) e,( a_4\open c)
+   | b( a b) gis(\> a-4) b e,\upbow( b' d)\!
+@@ -152,63 +132,54 @@
+   | \appoggiatura e8 d4\trill( c8-1) gis'4.-2\( ~ gis4 a8\)
+   | f8\(( a) e-.\open\) f-4( cis-1) d a\open( d-1 f)
+   | e8\open\(( a-3) d,-.\) e-4( b) c! a\open\(( c-1 e)
+-  \mbreak
+   %100
+   | d8-.\upbow\) f16\( e d c\) b8-.-1 d16\( c b a\open\) gis8-.-2 b16\( a gis-3 fis
+   | e4. ~ e16\) fis16 gis\(( a b c d8) e16\upbow( d c b\))
+   | c8\downbow\(( b a) ~ a16\) b\(( cis d e f g8) a16\upbow( g f e\open\))
+-  \mbreak
+   | f8\downbow-3\(( e d) ~ d16\) e\(( fis g a b c8) d16\upbow( c b a\))
+   | b16\( c d c b a  g-2 a b a g f\) e\upbow-2\( f g f e d\)
+   %105
+   | \once\stemUp e16\open\(_\scrUber \fingerUnderSlur \undo\fingerNoStaffPad e-2[ c-4 e-2] \stemUp e8\open\) \repeat unfold 2 { e16\( \stemNeutral e16[ c e] \stemUp e8\) }
+-  \mbreak
+   | e16\open\(\cresc \stemNeutral fis-2[ c-3 fis] \stemUp e8\) \repeat unfold 2 { e16\( \stemNeutral fis[ c fis] \stemUp e8\) }
+   | e16\open\( \stemNeutral gis-2[ b,-1 gis'] \stemUp e8\) \repeat unfold 2 { e16\( \stemNeutral gis[ b, gis'] \stemUp e8\) }
+   | e16\open\( \stemNeutral a-2[ c,-1 a'] \stemUp e8\) \repeat unfold 2 { e16\( \stemNeutral a[ c, a'] \stemUp e8\) }
+-  \mbreak \scriptPriorityA
++  \scriptPriorityA
+   | e16\open\( \stemNeutral b'-3_\scrFingerOpParTwo[ d,-2_\scrFingerOneClPar b'] \stemUp e,8\) \repeat unfold 2 { e16\( \stemNeutral b'[ d, b'] \stemUp e,8\) }
+   %110
+   | e16\open\( \stemNeutral c'-4_\scrFingerOpParThree[ e,-3_\scrFingerTwoClPar c'] \stemUp e,8\) \repeat unfold 2 { e16\( \stemNeutral c'[ e, c'] \stemUp e,8\) }
+   | e16\open\f\( \stemNeutral c'-4_\scrFingerOpParThree[ d,-2_\scrFingerOneClPar c'] \stemUp e,8\) \repeat unfold 2 { e16\( \stemNeutral c'[ d, c'] \stemUp e,8\) }
+-  \mbreak
+   | e16\open\( \stemNeutral b'-3_\scrFingerOpParTwo[ d,-2_\scrFingerOneClPar b'] \stemUp e,8\) \repeat unfold 2 { e16\( \stemNeutral b'[ d, b'] \stemUp e,8\) }
+   | e16\( \stemNeutral b'_\scrFingerOpParThree[ c,_\scrFingerOneClPar b'] \stemUp e,8\) \repeat unfold 2 { e16\( \stemNeutral b'[ c, b'] \stemUp e,8\) }
+   | \repeat unfold 3 { e16\( \stemNeutral a[ c, a'] \stemUp e8\) }
+-  \mbreak
+   %115
+   | e16\open\( \stemNeutral a-3[ b,-1 a'] \stemUp e8\) \repeat unfold 2 { e16\( \stemNeutral a[ b, a'] \stemUp e8\) }
+   | e16\open\( \stemNeutral gis-2[ b,-1 gis'] \stemUp e8\) e16\( \stemNeutral gis[ b, gis'] \stemUp e8\) e16\( \stemNeutral gis[ b, gis'] \stemUp e8\)\upbow \stemNeutral
+   \mark \default \undo\fingerUnderSlur
+   | a8-3\ff( g! f) e-4( d c) b( c d)
+-  \mbreak \setFingerSpannerTwo
++  \setFingerSpannerTwo
+   | c8( b c) a( b c)\startTextSpan e,( a-4 c) \stopTextSpan \setFingerSpannerOne
+   | b8( a b)\startTextSpan gis( a-4 b) e,( b'\stopTextSpan e)
+   %120
+   | c8( b c) a\open( c-1 e) a( g fis-1)
+   | g4.\( ~ g8 fis( e)\) \posScriptG b'4--_2( b8-.)
+-  \mbreak
+   | b8( a b) g-4( fis) e-.\open \posScriptG b'4--_2( b8-.)
+   | \repeat unfold 3 { b4--( b8-.) }
+   | b8( a b) g4--_4( e8-._\open) fis4--_1( gis8-.)
+   %125
+   | a4--( a,8^.) c4-- e8-.\downbow^\scrOpen_\scrOpen gis-2_1( a b)
+   | a8( gis a) e-4_3( d e) c( \scriptUnderSlur e\open_3 a) \undo\scriptUnderSlur
+-  \mbreak
+   | gis8_2( fis gis) e4--( gis8-.\downbow) b\upbow( a gis)
+   | a4.-2_3\( r8 r c,8-.-1_2\) e4---3_\open( a8-.)
+   | d,4--_2( f,8^.) a4^--3_\open( d8-.) g,4^-( d'8-.)
+   %130
+   | d8( c d) g,-1( b d) f( e d)
+   | e4--( f8-.) g4.\( ~ g4 b,8-.\)
+-  \mbreak
+   | c4--( g8^.) g'4.\( ~ g4 a,8^.\)
+   | b4--( g8^.) f'4.\( ~ f4 d8-.\)
+   | e4--( g8-.) e4 b8-3\downbow c\upbow( gis a\open)
+   %135
+   | d8-2( c d) b'4-- gis8-. \posScriptG a4_1--\upbow( b8-.)
+   | e,8-2( d e) a,\open( c-2 e-4) g!( f e\open)
+-  \mbreak
+   | f8-3( e f) d( f a-1) a-2( bes d,)
+   | e8( d e) c( e gis) gis-.-2\(( a) a,-.\)
+   | \repeat unfold 3 { d4--( d8-.) }

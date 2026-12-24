@@ -1,0 +1,68 @@
+diff --git a/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesF.ily b/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesF.ily
+index 020dcf258..57e3041c3 100644
+--- a/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesF.ily
++++ b/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesF.ily
+@@ -14,7 +14,7 @@ conductormF = \relative c {
+   <<
+     s1*33
+     \tag#'score {
+-      s1*32 \grace s8 % match ViolinI
++      s1*32 \scoreBreak \grace s8 % match ViolinI
+       s1*1
+     }
+   >>
+@@ -24,6 +24,7 @@ conductormF = \relative c {
+   s1*24
+   \mark \default \barNumberCheck#ThreemF
+   s1*24
++  \scoreBreak
+   \mark \default \barNumberCheck#FourmF
+   \grace s8 % match ViolinI
+   s1*30
+@@ -51,6 +52,7 @@ conductormF = \relative c {
+   \tag#'score \tempo \markup\normal-weight\italic"poco stringendo"
+   \once\override Staff.MultiMeasureRest.minimum-length = #12
+   s1*3
++  \scoreBreak
+   \mark \default \barNumberCheck#ElevenmF
+   \tempo "Tempo I"
+   s1*5
+diff --git a/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesS.ily b/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesS.ily
+index 68ad330f7..16025415e 100644
+--- a/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesS.ily
++++ b/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesS.ily
+@@ -14,7 +14,7 @@ conductormS = \relative c {
+     \mark \default
+     \barNumberCheck#OnemS
+     s2.*11
+-  }
++  }\scoreBreak
+   s2.*8
+   \bar "||"
+   \tag#'score \tempo "Poco Sostenuto"
+@@ -22,6 +22,7 @@ conductormS = \relative c {
+   \once\override Staff.MultiMeasureRest.minimum-length = #14
+   \set Score.tempoWholesPerMinute = #200/4
+   s2.*31
++  \scoreBreak
+   \mark \default \tempo "a tempo"
+   %\once\override Staff.MultiMeasureRest.minimum-length = #12
+   \set Score.tempoWholesPerMinute = #240/4
+@@ -37,6 +38,7 @@ conductormS = \relative c {
+   \mark \default
+   \barNumberCheck#FourmS
+   s2.*22
++  \scoreBreak
+   % Some instruments have alternate endings.
+   % Include an alternate ending in every music stream,
+   %  so that cue notes appear at consistent times,
+@@ -85,7 +87,9 @@ conductormS = \relative c {
+   \once\override Score.RehearsalMark.break-visibility
+   = #begin-of-line-invisible
+   \mark \markup{"D.C. al " \raise #1.0 \musicglyph "scripts.coda"}
++  % break before coda
+   \decrementBarNumber \thinSkip \bar""
++  \break
+   \once\override Score.RehearsalMark.break-align-symbols = #'(left-edge clef)
+   \mark \markup{\musicglyph "scripts.coda" "Coda"}
+   s2.*22
