@@ -1,0 +1,22 @@
+diff --git i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn1.ly w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn1.ly
+index 1507c9174..4153a3a8e 100644
+--- i/ftp/VivaldiA/O8/autumn/autumn-lys/autumn1.ly
++++ w/ftp/VivaldiA/O8/autumn/autumn-lys/autumn1.ly
+@@ -62,7 +62,7 @@ ViolinoPrincipaleAutumnOne =  {
+     <<
+       \context Voice = "soloup" {
+         \stemUp
+-        f'8_ \markup{"Piano"} c c c	d4 c8 c |
++        f8_ \markup{"Piano"} c c c	d4 c8 c |
+         f c c c 	d4 c8 c |
+         d4 c8 c 		s2 |
+         c4 bes a4 s |
+@@ -74,7 +74,7 @@ ViolinoPrincipaleAutumnOne =  {
+         a4 g f8_"Tutti"	a' a bes |
+       }
+     >>
+-    a8 a a bes 	a a a bes |
++    a'8 a a bes 	a a a bes |
+     a g16 a bes8 g	a4 r |
+     % 30
+     a,8_"Piano" a a bes	a a a bes |

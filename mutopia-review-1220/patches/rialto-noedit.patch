@@ -1,0 +1,72 @@
+diff --git i/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-music.ly w/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-music.ly
+index bcc37cd5f..4d8e32a1d 100644
+--- i/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-music.ly
++++ w/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-music.ly
+@@ -66,14 +66,14 @@ guitaronemelody =  \relative c''' {
+     }
+     a4)
+   >> <<
+-    d,4 \grace {
++    d4 \grace {
+       \override Flag.stroke-style = #"grace"
+       gis8(
+       \revert Flag.stroke-style
+     }
+     a4)
+   >> <<
+-    d,4 \grace {
++    d4 \grace {
+       \override Flag.stroke-style = #"grace"
+       gis8(
+       \revert Flag.stroke-style
+@@ -198,14 +198,14 @@ guitaronemelody =  \relative c''' {
+     }
+     a4)
+   >> <<
+-    d,4 \grace {
++    d4 \grace {
+       \override Flag.stroke-style = #"grace"
+       gis8(
+       \revert Flag.stroke-style
+     }
+     a4)
+   >> <<
+-    d,4 \grace {
++    d4 \grace {
+       \override Flag.stroke-style = #"grace"
+       gis8(
+       \revert Flag.stroke-style
+@@ -297,14 +297,14 @@ guitartwomelody =  \relative c'' {
+     }
+     a4)
+   >> <<
+-    d,4 \grace {
++    d4 \grace {
+       \override Flag.stroke-style = #"grace"
+       gis8(
+       \revert Flag.stroke-style
+     }
+     a4)
+   >> <<
+-    d,4 \grace {
++    d4 \grace {
+       \override Flag.stroke-style = #"grace"
+       gis8(
+       \revert Flag.stroke-style
+@@ -516,14 +516,14 @@ guitarthreemelody =  \relative c' {
+     }
+     a4)
+   >> <<
+-    d,4 \grace {
++    d4 \grace {
+       \override Flag.stroke-style = #"grace"
+       gis8(
+       \revert Flag.stroke-style
+     }
+     a4)
+   >> <<
+-    d,4 \grace {
++    d4 \grace {
+       \override Flag.stroke-style = #"grace"
+       gis8(
+       \revert Flag.stroke-style
