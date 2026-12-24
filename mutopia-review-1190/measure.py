@@ -102,6 +102,27 @@ def source(b, links):
     return best[1] if best else "-"
 
 
+def head_links(links, heads):
+    """Center and link of each note head that a link covers."""
+    out = []
+    for b in heads:
+        cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
+        for r, src in links:
+            if r[0] <= cx <= r[2] and r[1] <= cy <= r[3]:
+                out.append((cx, cy, src))
+                break
+    return out
+
+
+def nearest(c, hl, links):
+    """Link of the note head nearest to the point c, else the nearest link."""
+    if hl:
+        return min(hl, key=lambda h: (h[0] - c[0]) ** 2 + (h[1] - c[1]) ** 2)[2]
+    if links:
+        return min(links, key=lambda l: ((l[0][0] + l[0][2]) / 2 - c[0]) ** 2 + ((l[0][1] + l[0][3]) / 2 - c[1]) ** 2)[1]
+    return "-"
+
+
 def turned(page):
     """True when the page has more long vertical lines than horizontal."""
     h = v = 0
@@ -143,7 +164,7 @@ def main():
     ccsv = open(os.path.join(out, "contacts.tsv"), "w")
     gcsv = open(os.path.join(out, "gaps.tsv"), "w")
     mcsv = open(os.path.join(out, "midi.tsv"), "w")
-    print("key\tpage\tclsA\tnameA\tclsB\tnameB\tarea\tdist\tx0\ty0\tx1\ty1\tbboxA\tbboxB\tsrcA\tsrcB\ttextA\ttextB", file=ccsv)
+    print("key\tpage\tclsA\tnameA\tclsB\tnameB\tarea\tdist\tx0\ty0\tx1\ty1\tbboxA\tbboxB\tsrcA\tsrcB\ttextA\ttextB\tnear\ttextNear", file=ccsv)
     print("key\tpage\twidth\theight\trender_md5\tobjects\tstaves\tsystems\tink_x0\tink_y0\tink_x1\tink_y1\toutside", file=pcsv)
     scsv = open(os.path.join(out, "systems.tsv"), "w")
     print("key\tpage\tsystem\tstaves\tx0\tx1\ttop\tbottom\tss\tink_x1", file=scsv)
@@ -213,14 +234,32 @@ def main():
                         print(key, pno, si, "staff", ti, f"{(b['top'] - a['bottom']) / a['ss']:.3f}", f"{a['ss']:.3f}",
                               f"{a['bottom']:.2f}", f"{b['top']:.2f}", nb, sep="\t", file=gcsv)
                     prev_last = sy[-1]
-                links = page_links(page) if page is page0 else []
+                if page is page0:
+                    links = page_links(page)
+                else:
+                    # Links of a turned page, mapped onto the copy turned
+                    # back by whichever quarter turn puts more note heads
+                    # inside them
+                    W0, H0 = page0.rect.width, page0.rect.height
+                    raw = page_links(page0)
+                    hb = [o["geom"].bounds for o in objs if o["cls"] == "head"]
+                    cands = []
+                    for f in (lambda x, y: (y, W0 - x), lambda x, y: (H0 - y, x)):
+                        m = []
+                        for r, src in raw:
+                            a, b = f(r[0], r[1]), f(r[2], r[3])
+                            m.append(((min(a[0], b[0]), min(a[1], b[1]), max(a[0], b[0]), max(a[1], b[1])), src))
+                        cands.append((len(head_links(m, hb)), m))
+                    links = max(cands, key=lambda t: t[0])[1]
+                hl = head_links(links, [o["geom"].bounds for o in objs if o["cls"] == "head"])
                 for c in geom.contacts(objs, TOL, staves):
                     a, b = c["a"], c["b"]
                     sa, sb = source(a["geom"].bounds, links), source(b["geom"].bounds, links)
+                    nr = nearest(c["center"], hl, links)
                     fb = lambda g: ",".join(f"{v:.2f}" for v in g.bounds)
                     print(key, pno, a["cls"], a["name"], b["cls"], b["name"], f"{c['area']:.4f}", f"{c['dist']:.4f}",
                           *(f"{v:.2f}" for v in c["reg"]), fb(a["geom"]), fb(b["geom"]),
-                          sa, sb, text(sa), text(sb), sep="\t", file=ccsv)
+                          sa, sb, text(sa), text(sb), nr, text(nr), sep="\t", file=ccsv)
             doc.close()
     for f in (fcsv, pcsv, ccsv, gcsv, mcsv, scsv):
         f.close()

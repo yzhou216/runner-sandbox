@@ -36,7 +36,8 @@ jq --raw-output --arg p "$piece" '.[] | select(.piece == $p) | [.state, .sha, .p
     dir=$out/pdfs/$state
     mkdir -p -- "$dir/build/logs" "$dir/build/meta" "$dir/build/ly" "$dir/dist/ftp"
     cp check-pieces.txt check-glyphs.txt "$dir/build/" || true
-    cp "build/logs/$piece.log" "$dir/build/logs/" 2>/dev/null || mkdir -p "$dir/build/logs/$piece.log.missing"
+    mkdir -p "$(dirname -- "$dir/build/logs/$piece")"
+    cp "build/logs/$piece.log" "$dir/build/logs/$piece.log" 2>/dev/null || echo "no log for $state"
     mkdir -p "$(dirname -- "$dir/build/meta/$piece")" "$(dirname -- "$dir/dist/ftp/$piece")" "$(dirname -- "$dir/build/ly/$piece")"
     cp "build/meta/$piece.scm" "$dir/build/meta/$piece.scm" 2>/dev/null || true
     [[ ! -d dist/ftp/$piece ]] || cp --recursive "dist/ftp/$piece" "$dir/dist/ftp/$piece"
