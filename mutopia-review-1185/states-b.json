@@ -1,0 +1,47 @@
+[
+  {
+    "state": "v-bux-ot",
+    "sha": "100f18c719dd2ef62fc9a62ef6a0d9d72eb2ee90",
+    "piece": "BuxtehudeD/Wv185/BuxWv185",
+    "kind": "variant",
+    "parent": "bux-3",
+    "patch": "variants/bux-ot.diff",
+    "head": false
+  },
+  {
+    "state": "v-mend-legato",
+    "sha": "100f18c719dd2ef62fc9a62ef6a0d9d72eb2ee90",
+    "piece": "Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6",
+    "kind": "variant",
+    "parent": "mend-3",
+    "patch": "variants/mend-legato.diff",
+    "head": false
+  },
+  {
+    "state": "v-mend-nonull",
+    "sha": "100f18c719dd2ef62fc9a62ef6a0d9d72eb2ee90",
+    "piece": "Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6",
+    "kind": "variant",
+    "parent": "mend-3",
+    "patch": "variants/mend-nonull.diff",
+    "head": false
+  },
+  {
+    "state": "v-pha-bar",
+    "sha": "100f18c719dd2ef62fc9a62ef6a0d9d72eb2ee90",
+    "piece": "LullyJB/LWV61/LWV61Phaeton",
+    "kind": "variant",
+    "parent": "pha-8",
+    "patch": "variants/pha-bar.diff",
+    "head": false
+  },
+  {
+    "state": "v-sum-norb",
+    "sha": "100f18c719dd2ef62fc9a62ef6a0d9d72eb2ee90",
+    "piece": "VivaldiA/O8/summer",
+    "kind": "variant",
+    "parent": "sum-3",
+    "patch": "variants/sum-norb.diff",
+    "head": false
+  }
+]

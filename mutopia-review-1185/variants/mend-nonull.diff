@@ -1,0 +1,13 @@
+diff --git i/ftp/Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6/Mendelssohn_op65_6.ly w/ftp/Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6/Mendelssohn_op65_6.ly
+index 3e63fe242..881bbfb2e 100644
+--- i/ftp/Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6/Mendelssohn_op65_6.ly
++++ w/ftp/Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6/Mendelssohn_op65_6.ly
+@@ -253,7 +253,7 @@ tenor = \relative do' {
+   \hu
+   \fd
+   \otm
+-  la8  ^\markup { \musicglyph "p" \italic { \null\null\null\null "(legato e dolce)" } } ~
++  la8  ^\markup { \musicglyph "p" \italic { "(legato e dolce)" } } ~
+   |%1
+   la4. s8 \of dod-1 si
+   |%2tenor
