@@ -1,137 +1,20 @@
 [
  {
-  "state": "l43-version2",
-  "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
-  "piece": "LullyJB/LWV43/lwv43",
-  "kind": "variant",
-  "parent": "lwv43-6",
-  "patch": "mutopia-review-1189b-f/variants/l43-version2.diff",
-  "head": false
- },
- {
-  "state": "l43-noraggedbottom",
-  "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
-  "piece": "LullyJB/LWV43/lwv43",
-  "kind": "variant",
-  "parent": "lwv43-6",
-  "patch": "mutopia-review-1189b-f/variants/l43-noraggedbottom.diff",
-  "head": false
- },
- {
-  "state": "l43-noraggedlast",
-  "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
-  "piece": "LullyJB/LWV43/lwv43",
-  "kind": "variant",
-  "parent": "lwv43-6",
-  "patch": "mutopia-review-1189b-f/variants/l43-noraggedlast.diff",
-  "head": false
- },
- {
-  "state": "l43-nobeforetitle",
-  "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
-  "piece": "LullyJB/LWV43/lwv43",
-  "kind": "variant",
-  "parent": "lwv43-6",
-  "patch": "mutopia-review-1189b-f/variants/l43-nobeforetitle.diff",
-  "head": false
- },
- {
-  "state": "l43-nobetweentitle",
-  "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
-  "piece": "LullyJB/LWV43/lwv43",
-  "kind": "variant",
-  "parent": "lwv43-6",
-  "patch": "mutopia-review-1189b-f/variants/l43-nobetweentitle.diff",
-  "head": false
- },
- {
-  "state": "l43-castfit",
-  "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
-  "piece": "LullyJB/LWV43/lwv43",
-  "kind": "variant",
-  "parent": "lwv43-6",
-  "patch": "mutopia-review-1189b-f/variants/l43-castfit.diff",
-  "head": false
- },
- {
-  "state": "w71-nominimal",
+  "state": "w71-novspace",
   "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
   "piece": "LullyJB/LWV71/lwv71",
   "kind": "variant",
   "parent": "lwv71-4",
-  "patch": "mutopia-review-1189b-f/variants/w71-nominimal.diff",
+  "patch": "mutopia-review-1189b-f/variants/w71-novspace.diff",
   "head": false
  },
  {
-  "state": "w71-nolimit",
+  "state": "w71-noemptyvspace",
   "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
   "piece": "LullyJB/LWV71/lwv71",
   "kind": "variant",
   "parent": "lwv71-4",
-  "patch": "mutopia-review-1189b-f/variants/w71-nolimit.diff",
-  "head": false
- },
- {
-  "state": "w71-nostaffsize",
-  "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
-  "piece": "LullyJB/LWV71/lwv71",
-  "kind": "variant",
-  "parent": "lwv71-4",
-  "patch": "mutopia-review-1189b-f/variants/w71-nostaffsize.diff",
-  "head": false
- },
- {
-  "state": "w71-nosysspace",
-  "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
-  "piece": "LullyJB/LWV71/lwv71",
-  "kind": "variant",
-  "parent": "lwv71-4",
-  "patch": "mutopia-review-1189b-f/variants/w71-nosysspace.diff",
-  "head": false
- },
- {
-  "state": "w71-notitlespace",
-  "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
-  "piece": "LullyJB/LWV71/lwv71",
-  "kind": "variant",
-  "parent": "lwv71-4",
-  "patch": "mutopia-review-1189b-f/variants/w71-notitlespace.diff",
-  "head": false
- },
- {
-  "state": "w71-nominy",
-  "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
-  "piece": "LullyJB/LWV71/lwv71",
-  "kind": "variant",
-  "parent": "lwv71-4",
-  "patch": "mutopia-review-1189b-f/variants/w71-nominy.diff",
-  "head": false
- },
- {
-  "state": "w71-nopaper",
-  "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
-  "piece": "LullyJB/LWV71/lwv71",
-  "kind": "variant",
-  "parent": "lwv71-4",
-  "patch": "mutopia-review-1189b-f/variants/w71-nopaper.diff",
-  "head": false
- },
- {
-  "state": "w71-novspacedef",
-  "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
-  "piece": "LullyJB/LWV71/lwv71",
-  "kind": "variant",
-  "parent": "lwv71-4",
-  "patch": "mutopia-review-1189b-f/variants/w71-novspacedef.diff",
-  "head": false
- },
- {
-  "state": "w71-nocustos",
-  "sha": "da32ec27dbebf56057c66020a771bb5c337bcc2f",
-  "piece": "LullyJB/LWV71/lwv71",
-  "kind": "variant",
-  "parent": "lwv71-4",
-  "patch": "mutopia-review-1189b-f/variants/w71-nocustos.diff",
+  "patch": "mutopia-review-1189b-f/variants/w71-noemptyvspace.diff",
   "head": false
  }
 ]
