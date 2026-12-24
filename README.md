@@ -4,44 +4,39 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# Review of MutopiaProject pull request 1220 at db7caf74b with LilyPond 2.26.0
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+Review of <https://github.com/MutopiaProject/MutopiaProject/pull/1220>,
+branch remaining-failures at db7caf74b65db81240a3546c6f72ad9f53e6b039 on
+catalog-keys at 5fa3f06f7b7c392a904b76f57d8ed23f39b15d48, 11 commits.  All
+jobs run on ubuntu-latest (GNU/Linux amd64) in the Nix dev shell of the
+project, with LilyPond 2.26.0.  The scripts are in `mutopia-review-1220c/`;
+`mkstates.py` writes `states.json`, and `patches/` holds the variants.
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
+## Runs
 
-## Setup
+- 51566171814 <https://github.com/yzhou216/runner-sandbox/actions/runs/51566171814>:
+  each piece at its base and at each commit, KV594 at the head of
+  treewide/other-2 (#1180) and REMIX_AE_I at the head of treewide/pitch
+  (#1185) with and without the commit of #1220, and 16 variants at the
+  head; make check targets for each state; contacts, pages, systems, MIDI;
+  MIDI of rialto_ripples and autumn against the old site; convert-ly and
+  nix fmt reproduction.  All jobs succeed.  The update commits stop at
+  old-relative in this reproduction, so run 51570031933 repeats it.
+- 51570031933 <https://github.com/yzhou216/runner-sandbox/actions/runs/51570031933>:
+  the guitar 2 stem variant of rialto_ripples split into bar 2 (rv-g2a)
+  and bar 36 (rv-g2b); reproduction with old-relative deleted first (both
+  update commits reproduce apart from the octave edits their messages
+  list); digits on staff lines classified inside or outside the staff.
+- 51571783576 <https://github.com/yzhou216/runner-sandbox/actions/runs/51571783576>:
+  digits again with the nearest note of each; the compare job fails as
+  the run engraves a variant without its parent, and the hrn3 digits job
+  fails by design (renamed to skip it).
 
-Fork this repository, then clone it into the agent's skills directory:
+## Outcome
 
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
-
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
-
-## Contributing
-
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
-
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+Messages hold; MIDI matches the old site as the description says; the
+update commits reproduce.  The autumn collision list of the description
+misses two cello part contacts and marks two others as score only.  The
+bar 32 tie of rialto_ripples goes when the bar 36 stem direction of
+guitar 2 is removed (respacing).
