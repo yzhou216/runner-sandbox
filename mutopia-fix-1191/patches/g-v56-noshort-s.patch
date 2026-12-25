@@ -1,0 +1,17 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/clef-key.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/clef-key.ily
+index 2f0bb961fc..5515b7ee77 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/clef-key.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/clef-key.ily
+@@ -85,12 +85,6 @@ staffStart =
+                     (ly:output-def-set-variable! layout 'ragged-right #f)
+                     (ly:score-add-output-def! score layout)
+                     (set! (ly:grob-property grob 'long-text) (markup #:score score)))))
+-            ;; hack. Why are Staff.InstrumentName overrides permanent,
+-            ;; even with \once, and non re-overridable?
+-            (let ((short-text (ly:grob-property grob 'text)))
+-              (if (markup? short-text)
+-                  (set! (ly:grob-property grob 'text)
+-                        (markup #:null #:raise -4.5 #:concat (short-text #:hspace 0.5)))))
+             (system-start-text::print grob))
+        #}))
+ 
