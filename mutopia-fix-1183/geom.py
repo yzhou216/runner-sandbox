@@ -567,14 +567,15 @@ def natural(a, b, contact, shared_stem=False, region=None, staves=None):
     if (ca, cb) in NATURAL:
         return True
     if ca == "head" and cb == "head":
-        # Note heads of a chord, which share a stem, or of two voices
-        # merged into one head, or a second, are normal; two heads of one
-        # pitch in different voices that overlap without merging count
+        # Note heads of a chord or a second, at different pitches, and two
+        # heads merged into one are normal; two heads of one pitch that
+        # overlap without merging count, even where the stems of their two
+        # voices touch both
         ba, bb = a["geom"].bounds, b["geom"].bounds
         h = max(ba[3] - ba[1], bb[3] - bb[1])
         same_pitch = abs((ba[1] + ba[3]) / 2 - (bb[1] + bb[3]) / 2) < 0.2 * h
         merged = all(abs(u - v) < 0.3 for u, v in zip(ba, bb))
-        return shared_stem or merged or not same_pitch or not (a["geom"].intersection(b["geom"]).area > 0)
+        return merged or not same_pitch or not (a["geom"].intersection(b["geom"]).area > 0)
     if a["sid"] is not None and a["sid"] == b["sid"] and ca == cb and ca in SPAN_WORDS:
         # Letters or digits of one word, such as "cresc.", "ppp", or "12".
         # LilyPond 2.26 also writes the glyphs of different grobs in one
