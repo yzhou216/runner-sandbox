@@ -1,0 +1,78 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Review of MutopiaProject/MutopiaProject#1218 (catalog-keys) at 1547ed0e8:
+# engraves the three changed pieces at the base d3de81b29 and at each
+# commit with the engrave-piece.sh of that commit and LilyPond 2.26.0 of
+# the flake, compares the outputs byte for byte, and engraves scratch
+# pieces with the head script.  The awk job runs the awk program of the
+# check on the case files with the awk of macos-latest.
+name: mutopia review 1218i
+on: push
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  engrave:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: MutopiaProject/MutopiaProject
+          ref: 1547ed0e8bab8a857e43d8c3daefe73f44462f50
+          fetch-depth: 10
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Engrave and compare
+        working-directory: mutopia
+        run: |
+          nix develop --command bash -x ../sandbox/mutopia-review-1218i/engrave.sh ../out 2>../engrave-trace.txt
+          cat ../out/versions.txt ../out/status.txt ../out/compare.txt ../out/scratch.txt
+      - if: always()
+        run: |
+          mkdir -p report
+          cp out/*.txt engrave-trace.txt report/ 2>/dev/null || true
+          tar --create --gzip --file=report/res.tar.gz --directory=out res scratch 2>/dev/null || true
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: report
+          path: report
+  awk:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run the check on each case with the system awk
+        working-directory: mutopia-review-1218i
+        run: |
+          sw_vers || cat /etc/os-release
+          awk --version || awk -W version || true
+          export KEYS=$'MozartWA\nBachJS\nWadeJF\nElgarE'
+          for f in cases/*.ly; do
+            [[ $f == cases/c39b* ]] && continue
+            printf '== %s\n' "$f"
+            awk -f check.awk "$f"
+          done >awk-${{ matrix.os }}.txt 2>&1
+          printf '== all\n' >>awk-${{ matrix.os }}.txt
+          awk -f check.awk cases/*.ly >>awk-${{ matrix.os }}.txt 2>&1
+          cat awk-${{ matrix.os }}.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: awk-${{ matrix.os }}
+          path: mutopia-review-1218i/awk-${{ matrix.os }}.txt
