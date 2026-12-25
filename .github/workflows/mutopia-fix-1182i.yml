@@ -89,6 +89,13 @@
 # system-system-spacing of the parts kept until after the break
 # removals (12:20Z and 18:20Z), and variants of the code of the texts
 # that cross bar lines under a whiteout (14:40Z).
+# Run 8k, on branch mutopia/2026-12-25-fix-1182i-k: fix-1182r in the
+# bundle, where the commit that renames the vspace markup command of
+# ArtDeToucherLeClavecin also moves its definition above the chapter and
+# section commands, whose markup macro needs it defined (run 8i failed
+# from that commit on with "Not a markup command: vskip"); every
+# Couperin state from that commit to the update, and the hwv361 staff
+# size removed at the first commit of the piece.
 name: mutopia fix 1182i
 on:
   push:
@@ -102,12 +109,13 @@ concurrency:
   cancel-in-progress: true
 env:
   PROJECT: MutopiaProject/MutopiaProject
-  HEAD_SHA: 17108a6f3c76a7dd459a2da8ee2339cf6f905e54
+  HEAD_SHA: e4cbe87080b65a11709dab0188a54c399eb8378b
   BASE_SHA: f33528d69107914819039c18d5586985cee05f07
   OLD_HEAD: 1cdb16c7dc6a472fa3b24dcc8f09023ba2aa145e
   STRICT_SHA: 4c973461104fb66b60759197b10afa16b0fdf340
-  ONLY: "j-bwv-base j-bwv-15 j-duet-base j-duet-28 j-duet-29 j-854-base j-lvb-32 j-cor-base j-chop-base j-chop-36 j-chop-37 j-chop-38 j-chop-39 j-cou-base j-cou-47 j-cou-48 j-cou-49 j-cz-base j-q-73 j-q-74 j-vd1-base j-vd1-76 j-vd1-77 j-vd6-base j-vd6-79 j-vd6-80 j-hwv-base j-S82 j-S83 j-S84 j-S85 j-S86 j-S87 j-S90 j-S91 j-S91-warco j-S91-wpizz j-S91-wdiv j-S91-winxh j-S91-winxu j-S91-winxl j-S91-wuses j-S91-wtutu j-S91-wtuti j-S91-wsempd j-S91-wsempi"
-  STRICT_PIECES: ""
+  ONLY: "r-k55 r-k56 r-k57 r-k58 r-k59 r-k60 r-k61 r-k62 r-k63 r-k64 r-k65 r-k66 r-k67 r-k68 r-k69 v-r-h96-ss"
+  STRICT_PIECES: >-
+    ftp/CouperinF/ArtDeToucherLeClavecin
   PYENV: (builtins.getFlake "github:NixOS/nixpkgs/9166c1c574e359658c018c4a8a852ded7e553a18").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-fix-1182i
   PIECES: >-
@@ -162,7 +170,7 @@ jobs:
       - name: Check out the state
         working-directory: mutopia
         run: |
-          git fetch --quiet "../$SESSION/wip.bundle" refs/heads/fix-1182q-cou:refs/heads/wip
+          git fetch --quiet "../$SESSION/wip.bundle" refs/heads/fix-1182r:refs/heads/wip
           git merge-base --is-ancestor "$SHA" "$HEAD_SHA" || [[ $SHA == "$BASE_SHA" ]]
           git checkout --quiet "$SHA"
           [[ $(git rev-parse HEAD) == "$SHA" ]]
@@ -252,7 +260,7 @@ jobs:
       - name: Reproduce the update commits
         working-directory: mutopia
         run: |
-          git fetch --quiet "../$SESSION/wip.bundle" refs/heads/fix-1182q-cou:refs/heads/wip
+          git fetch --quiet "../$SESSION/wip.bundle" refs/heads/fix-1182r:refs/heads/wip
           git checkout --quiet "$HEAD_SHA"
           mapfile -t updates < <(git log --reverse --format='%H %s' "$BASE_SHA..$HEAD_SHA" |
             sed --quiet 's/^\([0-9a-f]*\) \(.*\): update to LilyPond 2\.26$/\1:\2/p')
@@ -299,7 +307,7 @@ jobs:
         run: |
           [[ $(git rev-parse HEAD) == "$STRICT_SHA" ]]
           git fetch --quiet --depth=1 origin "$BASE_SHA" "$OLD_HEAD"
-          git fetch --quiet "../$SESSION/wip.bundle" refs/heads/fix-1182q-cou:refs/heads/wip
+          git fetch --quiet "../$SESSION/wip.bundle" refs/heads/fix-1182r:refs/heads/wip
           # No commit of strict-ci after OLD_HEAD, the old head, touches these
           # directories, so this is the merge of the head into strict-ci
           # for them
