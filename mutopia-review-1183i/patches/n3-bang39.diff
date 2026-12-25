@@ -1,0 +1,13 @@
+diff --git i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-violin1.ily w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-violin1.ily
+index ca1d040981..30fc76e320 100644
+--- i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-violin1.ily
++++ w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-violin1.ily
+@@ -36,7 +36,7 @@ violinIFourthMov =  \relative es' {
+     | es e)
+     | f( g4 as)
+     | bes2( as4 g)
+-    | << { f2( g4 es!) } { s4 \preTurnNatural s4^\turnNatural } >>
++    | << { f2( g4 es) } { s4 \preTurnNatural s4^\turnNatural } >>
+     | es2( d4) f-.\p
+     | e2( f4 g)
+ 
