@@ -56,10 +56,17 @@ locale.
   tie contacts with ledger lines that the rule decisions of 2026-12-25
   count, and chp-10-01 without its two break commits (chp1-nb) and with
   one break of the letter file removed each (`chp-br*`).
-- Round 6: variants that remove the code acting on the slurs and ties
+- Round 6, <https://github.com/yzhou216/runner-sandbox/actions/runs/51722127039>:
+  variants that remove the code acting on the slurs and ties
   that touch ledger lines in moonlight (`moon-*`), chp-10-05 (`c5-*`),
   french-suite-5, Tschaikowsky-op37.1, GlazunovReveries, bwv1030 and
   BeethovenSymphony3, and for chp-10-01 the chain chp1-u7 to chp1-nb,
   one Text call removed each from chp1-u7 (`chp-tcu*`), the break after
   bar 51 removed from chp1-u7, the Tie call of bar 47 removed, and one
   system detail of page 5 of the letter file removed each (`chp-sd*`).
+- Round 7: the rebuilt branch, with the new commits of french-suite-5,
+  moonlight and Tschaikowsky-op37.1 and their parents, the heads of these
+  pieces, the update-applied chains sym3-v0 to sym3-v1 and chp1-v0 to
+  chp1-v3, moonlight with the earlier tieDown variant (moon-t), the Tie
+  call of bar 47 removed from the letter file of chp-10-01, and the
+  strict check.
