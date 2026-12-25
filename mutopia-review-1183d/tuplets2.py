@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
 """Count tuplet-number contacts with staff lines in one report directory.
 
 Each contacts.tsv row of a staff line against a glyph whose token starts
