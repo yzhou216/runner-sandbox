@@ -103,8 +103,14 @@ def iou(a, b):
     return inter / ua if ua > 0 else 0.0
 
 
+NOLINK = {"staff", "ledger", "bar", "brace", "brtip"}
+DIGITS = {"zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"}
+
+
 def link_of(o, links):
     """Source of the link whose rectangle best matches object O."""
+    if o["cls"] in NOLINK:
+        return ""
     b = o["geom"].bounds
     best, src = 0.0, ""
     for r, s in links:
@@ -150,6 +156,26 @@ def measure_pdf(arg):
         heads = [o for o in objs if o["cls"] == "head"]
         for h in heads:
             h["src_link"] = link_of(h, links)
+
+        def note_of(o):
+            """Source of the note of an accidental, the note head to its
+            right, or of a flag, the note head nearest to it in x whose
+            column it shares."""
+            b = o["geom"].bounds
+            cy = (b[1] + b[3]) / 2
+            if o["cls"] == "acc":
+                cand = [h for h in heads if h["geom"].bounds[0] >= b[2] - 0.6
+                        and h["geom"].bounds[1] - 1.0 <= cy <= h["geom"].bounds[3] + 1.0]
+                h = min(cand, key=lambda h: h["geom"].bounds[0] - b[2], default=None)
+                return h["src_link"] if h is not None else ""
+            if o["cls"] == "flag":
+                own = link_of(o, links)
+                if own:
+                    return own
+                cand = [h for h in heads if h["geom"].bounds[0] - 1.5 <= b[0] <= h["geom"].bounds[2] + 1.5]
+                h = min(cand, key=lambda h: h["geom"].distance(o["geom"]), default=None)
+                return h["src_link"] if h is not None else ""
+            return ""
         if objs:
             bx = [o["geom"].bounds for o in objs]
             ink = (min(b[0] for b in bx), min(b[1] for b in bx), max(b[2] for b in bx), max(b[3] for b in bx))
@@ -196,7 +222,7 @@ def measure_pdf(arg):
                 if o["cls"] == "staff":
                     i, s = staff_line_of(o, staves)
                     extra.append(f"line{i}" if i is not None else "line?")
-                elif o["cls"] == "fing":
+                elif o["cls"] == "fing" or (o["cls"] == "text" and o["name"] in DIGITS):
                     st = geom.staff_for((o["geom"].bounds[0] + o["geom"].bounds[2]) / 2,
                                         (o["geom"].bounds[1] + o["geom"].bounds[3]) / 2, staves, 3 * ss)
                     if st:
@@ -211,7 +237,8 @@ def measure_pdf(arg):
                                 "" if c["second"] is None else f"{c['second']:.6f}",
                                 f"{cx:.2f}", f"{cy:.2f}", fmt_box(a["geom"]), fmt_box(b["geom"]),
                                 link_of(a, links), link_of(b, links),
-                                near_head["src_link"] if near_head is not None else "", extra[0], extra[1]))
+                                near_head["src_link"] if near_head is not None else "", extra[0], extra[1],
+                                note_of(a) or note_of(b), int(c.get("ownstem", False))))
 
         keep, near = [], []
         for c in geom.contacts(objs, TOL, staves, keep, near):
@@ -230,8 +257,8 @@ HEADERS = {
     "pages": "key\tpage\twidth\theight\tobjects\tstaves\tsystems\tink_x0\tink_y0\tink_x1\tink_y1\toutside",
     "staves": "key\tpage\tsystem\tstaff\ttop\tbottom\tss\tx0\tx1\tink_x1\tink_obj\tink_src",
     "gaps": "key\tpage\tsystem\tkind\tindex\tgap_ss\tss\ty_upper\ty_lower",
-    "contacts": "key\tpage\tclsA\tnameA\tclsB\tnameB\tarea\tdist\tfarea\tfdist\tsecond\tcx\tcy\tbboxA\tbboxB\tsrcA\tsrcB\tsrcHead\textraA\textraB",
-    "near": "key\tpage\tclsA\tnameA\tclsB\tnameB\tarea\tdist\tfarea\tfdist\tsecond\tcx\tcy\tbboxA\tbboxB\tsrcA\tsrcB\tsrcHead\textraA\textraB",
+    "contacts": "key\tpage\tclsA\tnameA\tclsB\tnameB\tarea\tdist\tfarea\tfdist\tsecond\tcx\tcy\tbboxA\tbboxB\tsrcA\tsrcB\tsrcHead\textraA\textraB\tsrcNote\townstem",
+    "near": "key\tpage\tclsA\tnameA\tclsB\tnameB\tarea\tdist\tfarea\tfdist\tsecond\tcx\tcy\tbboxA\tbboxB\tsrcA\tsrcB\tsrcHead\textraA\textraB\tsrcNote\townstem",
     "curvestaff": "key\tpage\tclsA\tclsB\tarea\tdist\tcx\tcy\tsrcA",
     "outside": "key\tpage\tcls\tname\tbbox\tsrc",
     "links": "key\tpage\tx0\ty0\tx1\ty1\tsrc",

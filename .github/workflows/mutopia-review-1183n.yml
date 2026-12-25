@@ -58,17 +58,31 @@ jobs:
       PIECE: ${{ matrix.piece }}
       PATCH: ${{ matrix.patch }}
       PUB: ${{ matrix.pub }}
+      FROM_RUN: ${{ matrix.from_run }}
     steps:
       - uses: actions/checkout@v7
         with:
           path: sandbox
-      - uses: actions/checkout@v7
+      - if: matrix.from_run
+        uses: actions/download-artifact@v8
+        with:
+          name: pdfs-${{ matrix.state }}
+          run-id: ${{ matrix.from_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: from
+      - if: matrix.from_run
+        run: |
+          mv from/pdfs.tar pdfs.tar
+          mkdir -p converted
+      - if: '!matrix.from_run'
+        uses: actions/checkout@v7
         with:
           repository: ${{ env.PROJECT }}
           ref: ${{ env.HEAD_SHA }}
           fetch-depth: 200
           path: mutopia
       - name: Check out the state
+        if: '!matrix.from_run'
         working-directory: mutopia
         run: |
           git merge-base --is-ancestor "$SHA" "$HEAD_SHA"
@@ -81,6 +95,7 @@ jobs:
           git diff --stat
           git diff
       - name: Turn on point-and-click and keep the converted sources
+        if: '!matrix.from_run'
         working-directory: mutopia
         run: |
           sed --in-place 's/ --define-default=no-point-and-click//' build-aux/engrave-piece.sh
@@ -93,6 +108,7 @@ jobs:
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
       - name: Engrave the piece with the build of the state
+        if: '!matrix.from_run'
         working-directory: mutopia
         run: |
           mkdir -p ../converted

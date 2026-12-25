@@ -337,10 +337,26 @@ def drawing_geom(d, fine=False, prims=None):
         dashes = parse_dashes(d.get("dashes"))
         if prims is not None and not dashes:
             for (pts, closed), sl in zip(sps, segs):
-                for sg in sl:
-                    prims.append((sg, w / 2))
                 if closed and pts[0] != pts[-1]:
-                    prims.append((("L", pts[-1], pts[0]), w / 2))
+                    sl = sl + [("L", pts[-1], pts[0])]
+                for sg in sl:
+                    if sg[0] == "L" and lc != 1 and not closed:
+                        # A straight stroke with butt or square caps is a
+                        # rectangle, lengthened by half the width for
+                        # square caps
+                        (x0, y0), (x1, y1) = sg[1], sg[2]
+                        L = math.hypot(x1 - x0, y1 - y0)
+                        if L > 0:
+                            ux, uy = (x1 - x0) / L, (y1 - y0) / L
+                            e = w / 2 if lc == 2 else 0.0
+                            ax, ay = x0 - ux * e, y0 - uy * e
+                            bx, by = x1 + ux * e, y1 + uy * e
+                            nx, ny = -uy * w / 2, ux * w / 2
+                            q = [(ax + nx, ay + ny), (bx + nx, by + ny), (bx - nx, by - ny), (ax - nx, ay - ny)]
+                            for i in range(4):
+                                prims.append((("L", q[i], q[(i + 1) % 4]), 0.0))
+                            continue
+                    prims.append((sg, w / 2))
         for pts, closed in sps:
             if closed and pts[0] != pts[-1]:
                 pts = pts + [pts[0]]
@@ -640,9 +656,8 @@ SPAN_WORDS = {"text", "dyn", "fing"}
 
 def natural(a, b, contact, shared_stem=False, region=None, staves=None):
     ca, cb = a["cls"], b["cls"]
-    if {ca, cb} == {"flag", "head"} and shared_stem:
-        # The flag of a short stem reaching the note head of its own stem
-        return True
+    # A flag on a note head is reported even on its own stem; contacts()
+    # marks that case.
     if (ca, cb) in NATURAL:
         return True
     if a["sid"] is not None and a["sid"] == b["sid"] and ca == cb and ca in SPAN_WORDS:
@@ -874,7 +889,8 @@ def contacts(objs, tol, staves=None, keep=None, near=None):
             farea, fdist, second = area, 0.0, None
         else:
             farea, fdist, second = fine_contact(a, b)
-        c = dict(a=a, b=b, area=area, dist=dist, reg=reg, center=center, farea=farea, fdist=fdist, second=second)
+        c = dict(a=a, b=b, area=area, dist=dist, reg=reg, center=center, farea=farea, fdist=fdist, second=second,
+                 ownstem=bool(stems[i] & stems[j]))
         if farea > 0 or fdist == 0:
             out.append(c)
         elif near is not None:
