@@ -191,10 +191,10 @@ index f270df32b5..a9336b3a2d 100644
      f([ c a c)]
      f4 r
 diff --git a/ftp/DiabelliA/O149/op149-14/op149-14.ly b/ftp/DiabelliA/O149/op149-14/op149-14.ly
-index 9edfebcebe..1baab651ac 100644
+index 9edfebcebe..8b1b26ccf1 100644
 --- a/ftp/DiabelliA/O149/op149-14/op149-14.ly
 +++ b/ftp/DiabelliA/O149/op149-14/op149-14.ly
-@@ -23,8 +23,6 @@
+@@ -23,15 +23,11 @@
  }
  
  \paper {
@@ -203,7 +203,14 @@ index 9edfebcebe..1baab651ac 100644
    ragged-bottom = ##t
  }
  \layout {
-@@ -121,7 +119,6 @@ secondoAllegrettoUp =  {
+   \context {
+     \Score
+-    % add space between staves in piano staff
+-    \override StaffGrouper #'staff-staff-spacing #'padding = #5
+     % stretch measures slightly
+     \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+   }
+@@ -121,7 +117,6 @@ secondoAllegrettoUp =  {
    \key f \major
    \relative c' {
      \accidentalStyle "modern"
@@ -211,7 +218,7 @@ index 9edfebcebe..1baab651ac 100644
      \repeat volta 2 {
        r8 <a-1 c-2 f-5> r <a c f> r <a c f>
        r8 <g-1 bes-2 c-3 e-5>8[ <g bes c e> <g bes c e> ] r <g bes c e>
-@@ -308,7 +305,6 @@ secondoTrioUp =  {
+@@ -308,7 +303,6 @@ secondoTrioUp =  {
    \key aes \major
    \relative c {
      \accidentalStyle "modern"
@@ -219,7 +226,7 @@ index 9edfebcebe..1baab651ac 100644
      \repeat volta 2 {
        r8 <f-1 aes-3 c-5>16 <f aes c> <f aes c>8 <f aes c> r <f aes c>
        r8 <g-2 bes-4 c-5>16 <g bes c> <g bes c>8 <g bes c> r <g bes c>
-@@ -352,7 +348,6 @@ secondoTrioDown =  {
+@@ -352,7 +346,6 @@ secondoTrioDown =  {
        aes-2 ees-4 ees4(-> aes8) r
      }
      \repeat volta 2 {
