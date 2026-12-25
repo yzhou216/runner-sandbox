@@ -35,6 +35,11 @@ def classify(r, ST):
     A, B = bb(r["bboxA"]), bb(r["bboxB"])
     pair = {a, b}
     S = ST.get((r["key"], r["page"]), [])
+    # Strokes of a markup such as \bracket { \dynamic "f" }, which share the
+    # source location, line and column, of its text: one object
+    if r["srcA"] == r["srcB"] != "-" and pair & {"dyn", "text"} and pair & {"beam", "stem"}:
+        return "art:markup"
+
     ss = S[0][2] if S else 5.0
     if pair == {"brtip", "stem"}:
         t, s = (A, B) if a == "brtip" else (B, A)
@@ -56,7 +61,11 @@ def classify(r, ST):
             if top - 0.6 <= (A if a == "staff" else B)[1] + 0.25 <= bot + 0.6:
                 inside = top < cy < bot
                 if name in DIGITS:
-                    return "ok:digit-inside" if inside else "tuplet-on-staff"
+                    # A digit that crosses the top or bottom line of its staff
+                    # touches that outer line wherever its centre lies
+                    ly = (A if a == "staff" else B)[1] + 0.25
+                    crosses = (t[1] < top - 0.01 and abs(ly - top) < 0.6) or (t[3] > bot + 0.01 and abs(ly - bot) < 0.6)
+                    return "ok:digit-inside" if inside and not crosses else "tuplet-on-staff"
                 return "text-in-staff" if inside else "text-on-staff"
         return "text-staff?"
     return "x:" + "x".join(sorted(pair))

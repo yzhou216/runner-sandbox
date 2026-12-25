@@ -1,0 +1,72 @@
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/flute1-ii.ly w/ftp/MozartWA/KV130/k130/k130-lys/flute1-ii.ly
+index 3262f319fc..ad7f99daf8 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/flute1-ii.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/flute1-ii.ly
+@@ -3,7 +3,6 @@ fluteISecondMov =  \relative bes'' {
+   \key bes \major
+   \clef violin
+ 
+-  \override Staff.TupletBracket.bracket-visibility = ##f
+ 
+   \repeat volta 2 {
+     | R4.*10
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/flute2-ii.ly w/ftp/MozartWA/KV130/k130/k130-lys/flute2-ii.ly
+index 08071b5c4d..df0c5674f6 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/flute2-ii.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/flute2-ii.ly
+@@ -3,7 +3,6 @@ fluteIISecondMov =  \relative bes'' {
+   \key bes \major
+   \clef violin
+ 
+-  \override Staff.TupletBracket.bracket-visibility = ##f
+ 
+   \repeat volta 2 {
+     | R4.*10
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/violin1-i.ly w/ftp/MozartWA/KV130/k130/k130-lys/violin1-i.ly
+index d67c798bc5..14c24d0d1d 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/violin1-i.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/violin1-i.ly
+@@ -3,7 +3,6 @@ violinIFirstMov =  \relative f'' {
+   \key f \major
+   \clef violin
+ 
+-  \noTupletBracket
+   \tupletSpan 4
+ 
+   \repeat volta 2 {
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/violin1-iv.ly w/ftp/MozartWA/KV130/k130/k130-lys/violin1-iv.ly
+index 757d98a299..ed9fbcb2fc 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/violin1-iv.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/violin1-iv.ly
+@@ -3,7 +3,6 @@ violinIFourthMov =  \relative a' {
+   \key f \major
+   \clef violin
+ 
+-  \noTupletBracket
+   \tupletSpan 4
+ 
+   \repeat volta 2 {
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/violin2-i.ly w/ftp/MozartWA/KV130/k130/k130-lys/violin2-i.ly
+index a651686cd0..6ec34de0b9 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/violin2-i.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/violin2-i.ly
+@@ -3,7 +3,6 @@ violinIIFirstMov =  \relative f' {
+   \key f \major
+   \clef violin
+ 
+-  \noTupletBracket
+   \tupletSpan 4
+ 
+   \repeat volta 2 {
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/violin2-ii.ly w/ftp/MozartWA/KV130/k130/k130-lys/violin2-ii.ly
+index e17f80fd57..fc6674ec0e 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/violin2-ii.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/violin2-ii.ly
+@@ -3,7 +3,6 @@ violinIISecondMov =  \relative f' {
+   \key bes \major
+   \clef violin
+ 
+-  \noTupletBracket
+ 
+   \repeat volta 2 {
+     f8\p^\markup { \italic { con sordino } } d f

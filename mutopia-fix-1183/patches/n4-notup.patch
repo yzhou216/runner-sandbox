@@ -1,0 +1,24 @@
+diff --git i/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/ii-violin1.ily w/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/ii-violin1.ily
+index 6267c05789..88561da41c 100644
+--- i/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/ii-violin1.ily
++++ w/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/ii-violin1.ily
+@@ -3,7 +3,6 @@ violinISecondMov =  \relative es' {
+   \key es \major
+   \clef violin
+ 
+-  \noTupletBracket
+   \tupletSpan 8
+ 
+   es4( d es)
+diff --git i/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/ii-violin2.ily w/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/ii-violin2.ily
+index dbb584dde7..7f6ef09eb4 100644
+--- i/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/ii-violin2.ily
++++ w/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/ii-violin2.ily
+@@ -3,7 +3,6 @@ violinIISecondMov =  \relative bes {
+   \key es \major
+   \clef violin
+ 
+-  \noTupletBracket
+   \tupletSpan 8
+ 
+   bes2.

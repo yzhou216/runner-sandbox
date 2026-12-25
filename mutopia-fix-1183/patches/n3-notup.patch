@@ -1,0 +1,60 @@
+diff --git i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/i-violin1.ily w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/i-violin1.ily
+index 4a9410e6ea..76d0dab943 100644
+--- i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/i-violin1.ily
++++ w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/i-violin1.ily
+@@ -3,7 +3,6 @@ violinIFirstMov =  \relative g'' {
+   \key c \major
+   \clef violin
+ 
+-  \noTupletBracket
+   \tupletSpan 4
+ 
+   \repeat volta 2 {
+diff --git i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-viola.ily w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-viola.ily
+index ffb1687cfc..b1852ce8c8 100644
+--- i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-viola.ily
++++ w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-viola.ily
+@@ -3,7 +3,6 @@ violaFourthMov =  \relative es' {
+   \key c \minor
+   \clef alto
+ 
+-  \noTupletBracket
+   \tupletSpan 4
+ 
+   \repeat volta 2 {
+diff --git i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-violin1.ily w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-violin1.ily
+index ca1d040981..1cfbd4af68 100644
+--- i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-violin1.ily
++++ w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-violin1.ily
+@@ -3,7 +3,6 @@ violinIFourthMov =  \relative es' {
+   \key c \minor
+   \clef violin
+ 
+-  \noTupletBracket
+   \tupletSpan 4
+ 
+   \repeat volta 2 {
+diff --git i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-violin2.ily w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-violin2.ily
+index 8728798a35..a878ede2fd 100644
+--- i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-violin2.ily
++++ w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-violin2.ily
+@@ -3,7 +3,6 @@ violinIIFourthMov =  \relative es' {
+   \key c \minor
+   \clef violin
+ 
+-  \noTupletBracket
+   \tupletSpan 4
+ 
+   \repeat volta 2 {
+diff --git i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-violoncello.ily w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-violoncello.ily
+index 4acf7eea64..eb9ecdd075 100644
+--- i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-violoncello.ily
++++ w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-violoncello.ily
+@@ -3,7 +3,6 @@ celloFourthMov =  \relative c, {
+   \key c \minor
+   \clef bass
+ 
+-  \noTupletBracket
+   \tupletSpan 4
+ 
+   \repeat volta 2 {
