@@ -1,0 +1,27 @@
+--- a/ftp/DiabelliA/O149/op149-6/op149-6.ly
++++ b/ftp/DiabelliA/O149/op149-6/op149-6.ly
+@@ -130,7 +130,6 @@
+   \time 3/4
+   \clef treble
+   \relative c' {
+-    \set fingeringOrientations = #'(left)
+     \accidentalStyle "modern"
+     \repeat volta 2 {
+       r4 <c-1 e-3 g-5> <c e g>
+@@ -316,7 +315,7 @@
+ 
+ secondoTrioDynamics =  {
+   s2.\p s2. s2. s2. s2.\f s2. s2. s2.
+-  s2.\p s2. s2. <>\cresc s2. s2 <>\! s4 s2.\f  s2._\markup{Da Capo al fine}
++  s2.\p s2. s2. <>\cresc s2. s2 <>\! s4 s2.\f  s2.-\markup{Da Capo al fine}
+ }
+ 
+ secondoTrioUp =  {
+@@ -324,7 +323,6 @@
+   \clef treble
+   \key ees \major
+   \relative c' {
+-    \set fingeringOrientations = #'(left)
+     \accidentalStyle "modern"
+     \repeat volta 2 {
+       r4 <c ees-3 g-5> <c ees g>

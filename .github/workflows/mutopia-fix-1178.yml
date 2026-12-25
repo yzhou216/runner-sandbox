@@ -7,7 +7,9 @@
 # at a commit of the project with a patch of variants/ applied, with the
 # build of that commit, LilyPond 2.26.0 of its flake, and point-and-click
 # on, and measure the ink contacts, gaps, pages, and MIDI notes
-# (measure.py).  States marked pub also compare their MIDI files with
+# (measure.py), and, when extra10.py exists, the ink past the end of the
+# staff lines and the contacts of clef digits (extra10.py).  States marked
+# pub also compare their MIDI files with
 # those that mutopiaproject.org publishes (midipub.py).  The summary job
 # compares each state with its parent (summary.py): warnings by paper
 # size, compressed pages, contacts that end and that it adds, and its MIDI
@@ -115,6 +117,9 @@ jobs:
           grep --extended-regexp --ignore-case 'warning|error|assertion|programming|compress|not smart' report/piece.log | head -n 60 || true
           if [[ -d work/dist/ftp/$PIECE ]]; then
             nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/measure.py" "work/dist/ftp/$PIECE" report "work/build/ly/$PIECE"
+            if [[ -f $SESSION/extra10.py ]]; then
+              nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/extra10.py" "work/dist/ftp/$PIECE" report
+            fi
             wc -l report/*.tsv
           fi
       - name: Compare with the published MIDI files
