@@ -1,0 +1,13 @@
+--- a/ftp/BeethovenLv/O129/beethoven_rondo_op129/beethoven_rondo_op129-lys/defs.ly
++++ b/ftp/BeethovenLv/O129/beethoven_rondo_op129/beethoven_rondo_op129-lys/defs.ly
+@@ -18,8 +18,8 @@
+ %% -- Requires that staves are defined as
+ %%    \context Staff = "rh" {}
+ %%    \context Staff = "lh" {}
+-csrh = { \change Staff = "rh" }
+-cslh = { \change Staff = "lh" }
++csrh = {  }
++cslh = {  }
+ 
+ ottavaOn = \ottava #1
+ ottavaOff = \ottava #0

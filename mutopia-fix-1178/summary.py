@@ -10,7 +10,9 @@
 # pages (compress.py, with the natural gaps of the sources that LilyPond
 # read), ink outside the paper, the ink contacts less those of objects that
 # always touch (system brackets, multi-measure rests, glissando and voice
-# follower lines), and, against its parent, the contacts that end and those
+# follower lines) and, from round 19 on, less near misses, pairs of objects
+# a gap of up to measure.TOL apart that share no ink, and, against its
+# parent, the contacts that end and those
 # that it adds (matched by the source of the nearest note head, as
 # ncompare.py does), the PDF files and pages that change, and whether its
 # MIDI files are byte for byte those of its parent.  Writes OUT/summary.txt,
@@ -41,6 +43,8 @@ def bbox(s):
 
 def artifact(r):
     a, b = r["clsA"], r["clsB"]
+    if float(r["dist"]) > 0:
+        return True  # Near miss: a gap of up to measure.TOL, no shared ink
     if {a, b} == {"brtip", "stem"}:
         return True
     if "diag" in (a, b):

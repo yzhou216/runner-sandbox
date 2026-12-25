@@ -1,0 +1,233 @@
+[
+ {
+  "state": "c01-beethoven_rondo_op129",
+  "sha": "515a2f7a355b4951dea602e654bccf82e32a3d27",
+  "piece": "BeethovenLv/O129/beethoven_rondo_op129",
+  "patch": "",
+  "parent": "",
+  "head": true,
+  "pub": true,
+  "commit": "76051b9b078b2d804dfabf1115abc6c0b00102a7",
+  "n": 1
+ },
+ {
+  "state": "c01-op149-10",
+  "sha": "515a2f7a355b4951dea602e654bccf82e32a3d27",
+  "piece": "DiabelliA/O149/op149-10",
+  "patch": "commits19/c01-op149-10.diff",
+  "parent": "",
+  "head": false,
+  "pub": false,
+  "commit": "76051b9b078b2d804dfabf1115abc6c0b00102a7",
+  "n": 1
+ },
+ {
+  "state": "c01-op149-14",
+  "sha": "515a2f7a355b4951dea602e654bccf82e32a3d27",
+  "piece": "DiabelliA/O149/op149-14",
+  "patch": "commits19/c01-op149-14.diff",
+  "parent": "",
+  "head": false,
+  "pub": false,
+  "commit": "76051b9b078b2d804dfabf1115abc6c0b00102a7",
+  "n": 1
+ },
+ {
+  "state": "c14-MozartHornConcerto3",
+  "sha": "515a2f7a355b4951dea602e654bccf82e32a3d27",
+  "piece": "MozartWA/KV447/MozartHornConcerto3",
+  "patch": "commits19/c14-MozartHornConcerto3.diff",
+  "parent": "",
+  "head": true,
+  "pub": true,
+  "commit": "189959554ba5b2e99771c744fdeaf1a700031df0",
+  "n": 14
+ },
+ {
+  "state": "r19-op149-10-rb",
+  "sha": "515a2f7a355b4951dea602e654bccf82e32a3d27",
+  "piece": "DiabelliA/O149/op149-10",
+  "patch": "variants19/r19-op149-10-rb.diff",
+  "parent": "c01-op149-10",
+  "head": false,
+  "pub": false,
+  "commit": "76051b9b078b2d804dfabf1115abc6c0b00102a7",
+  "n": 0
+ },
+ {
+  "state": "r19-op149-10-rb-msp",
+  "sha": "515a2f7a355b4951dea602e654bccf82e32a3d27",
+  "piece": "DiabelliA/O149/op149-10",
+  "patch": "variants19/r19-op149-10-rb-msp.diff",
+  "parent": "c01-op149-10",
+  "head": false,
+  "pub": false,
+  "commit": "76051b9b078b2d804dfabf1115abc6c0b00102a7",
+  "n": 0
+ },
+ {
+  "state": "r19-op149-14-rb",
+  "sha": "515a2f7a355b4951dea602e654bccf82e32a3d27",
+  "piece": "DiabelliA/O149/op149-14",
+  "patch": "variants19/r19-op149-14-rb.diff",
+  "parent": "c01-op149-14",
+  "head": false,
+  "pub": false,
+  "commit": "76051b9b078b2d804dfabf1115abc6c0b00102a7",
+  "n": 0
+ },
+ {
+  "state": "r19-op149-14-rb-msp",
+  "sha": "515a2f7a355b4951dea602e654bccf82e32a3d27",
+  "piece": "DiabelliA/O149/op149-14",
+  "patch": "variants19/r19-op149-14-rb-msp.diff",
+  "parent": "c01-op149-14",
+  "head": false,
+  "pub": false,
+  "commit": "76051b9b078b2d804dfabf1115abc6c0b00102a7",
+  "n": 0
+ },
+ {
+  "state": "r19-op149-14-rb-msp-bd",
+  "sha": "515a2f7a355b4951dea602e654bccf82e32a3d27",
+  "piece": "DiabelliA/O149/op149-14",
+  "patch": "variants19/r19-op149-14-rb-msp-bd.diff",
+  "parent": "c01-op149-14",
+  "head": false,
+  "pub": false,
+  "commit": "76051b9b078b2d804dfabf1115abc6c0b00102a7",
+  "n": 0
+ },
+ {
+  "state": "r19-op149-14-rb-msp-sgp",
+  "sha": "515a2f7a355b4951dea602e654bccf82e32a3d27",
+  "piece": "DiabelliA/O149/op149-14",
+  "patch": "variants19/r19-op149-14-rb-msp-sgp.diff",
+  "parent": "c01-op149-14",
+  "head": false,
+  "pub": false,
+  "commit": "76051b9b078b2d804dfabf1115abc6c0b00102a7",
+  "n": 0
+ },
+ {
+  "state": "r19-op149-14-rb-msp-bd-sgp",
+  "sha": "515a2f7a355b4951dea602e654bccf82e32a3d27",
+  "piece": "DiabelliA/O149/op149-14",
+  "patch": "variants19/r19-op149-14-rb-msp-bd-sgp.diff",
+  "parent": "c01-op149-14",
+  "head": false,
+  "pub": false,
+  "commit": "76051b9b078b2d804dfabf1115abc6c0b00102a7",
+  "n": 0
+ },
+ {
+  "state": "h19-op129-nb",
+  "sha": "515a2f7a355b4951dea602e654bccf82e32a3d27",
+  "piece": "BeethovenLv/O129/beethoven_rondo_op129",
+  "patch": "variants19/h19-op129-nb.diff",
+  "parent": "c01-beethoven_rondo_op129",
+  "head": false,
+  "pub": false,
+  "commit": "76051b9b078b2d804dfabf1115abc6c0b00102a7",
+  "n": 0
+ },
+ {
+  "state": "h19-op129-nbd",
+  "sha": "515a2f7a355b4951dea602e654bccf82e32a3d27",
+  "piece": "BeethovenLv/O129/beethoven_rondo_op129",
+  "patch": "variants19/h19-op129-nbd.diff",
+  "parent": "c01-beethoven_rondo_op129",
+  "head": false,
+  "pub": false,
+  "commit": "76051b9b078b2d804dfabf1115abc6c0b00102a7",
+  "n": 0
+ },
+ {
+  "state": "h19-op129-nb-nbd",
+  "sha": "515a2f7a355b4951dea602e654bccf82e32a3d27",
+  "piece": "BeethovenLv/O129/beethoven_rondo_op129",
+  "patch": "variants19/h19-op129-nb-nbd.diff",
+  "parent": "c01-beethoven_rondo_op129",
+  "head": false,
+  "pub": false,
+  "commit": "76051b9b078b2d804dfabf1115abc6c0b00102a7",
+  "n": 0
+ },
+ {
+  "state": "h19-op129-nodyn",
+  "sha": "515a2f7a355b4951dea602e654bccf82e32a3d27",
+  "piece": "BeethovenLv/O129/beethoven_rondo_op129",
+  "patch": "variants19/h19-op129-nodyn.diff",
+  "parent": "c01-beethoven_rondo_op129",
+  "head": false,
+  "pub": false,
+  "commit": "76051b9b078b2d804dfabf1115abc6c0b00102a7",
+  "n": 0
+ },
+ {
+  "state": "h19-op129-noree",
+  "sha": "515a2f7a355b4951dea602e654bccf82e32a3d27",
+  "piece": "BeethovenLv/O129/beethoven_rondo_op129",
+  "patch": "variants19/h19-op129-noree.diff",
+  "parent": "c01-beethoven_rondo_op129",
+  "head": false,
+  "pub": false,
+  "commit": "76051b9b078b2d804dfabf1115abc6c0b00102a7",
+  "n": 0
+ },
+ {
+  "state": "h19-op129-nosg",
+  "sha": "515a2f7a355b4951dea602e654bccf82e32a3d27",
+  "piece": "BeethovenLv/O129/beethoven_rondo_op129",
+  "patch": "variants19/h19-op129-nosg.diff",
+  "parent": "c01-beethoven_rondo_op129",
+  "head": false,
+  "pub": false,
+  "commit": "76051b9b078b2d804dfabf1115abc6c0b00102a7",
+  "n": 0
+ },
+ {
+  "state": "h19-op129-nopaper",
+  "sha": "515a2f7a355b4951dea602e654bccf82e32a3d27",
+  "piece": "BeethovenLv/O129/beethoven_rondo_op129",
+  "patch": "variants19/h19-op129-nopaper.diff",
+  "parent": "c01-beethoven_rondo_op129",
+  "head": false,
+  "pub": false,
+  "commit": "76051b9b078b2d804dfabf1115abc6c0b00102a7",
+  "n": 0
+ },
+ {
+  "state": "h19-op129-nogss",
+  "sha": "515a2f7a355b4951dea602e654bccf82e32a3d27",
+  "piece": "BeethovenLv/O129/beethoven_rondo_op129",
+  "patch": "variants19/h19-op129-nogss.diff",
+  "parent": "c01-beethoven_rondo_op129",
+  "head": false,
+  "pub": false,
+  "commit": "76051b9b078b2d804dfabf1115abc6c0b00102a7",
+  "n": 0
+ },
+ {
+  "state": "h19-op129-nocs",
+  "sha": "515a2f7a355b4951dea602e654bccf82e32a3d27",
+  "piece": "BeethovenLv/O129/beethoven_rondo_op129",
+  "patch": "variants19/h19-op129-nocs.diff",
+  "parent": "c01-beethoven_rondo_op129",
+  "head": false,
+  "pub": false,
+  "commit": "76051b9b078b2d804dfabf1115abc6c0b00102a7",
+  "n": 0
+ },
+ {
+  "state": "h19-kv3-appo",
+  "sha": "515a2f7a355b4951dea602e654bccf82e32a3d27",
+  "piece": "MozartWA/KV447/MozartHornConcerto3",
+  "patch": "variants19/h19-kv3-appo.diff",
+  "parent": "c14-MozartHornConcerto3",
+  "head": false,
+  "pub": false,
+  "commit": "189959554ba5b2e99771c744fdeaf1a700031df0",
+  "n": 0
+ }
+]

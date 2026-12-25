@@ -1,0 +1,10 @@
+--- a/ftp/BeethovenLv/O129/beethoven_rondo_op129/beethoven_rondo_op129-lys/beethoven_rondo_op129.ly
++++ b/ftp/BeethovenLv/O129/beethoven_rondo_op129/beethoven_rondo_op129-lys/beethoven_rondo_op129.ly
+@@ -110,7 +110,6 @@
+ {
+   { \theScore }
+   \layout{
+-    \context { \Staff \RemoveEmptyStaves } % Need to keep the dynamic stave alive, though.
+     \context {
+       \PianoStaff
+       \override StaffGrouper.staff-staff-spacing.minimum-distance = #12

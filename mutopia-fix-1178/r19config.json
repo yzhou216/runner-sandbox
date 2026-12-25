@@ -1,0 +1,287 @@
+[
+ {
+  "piece": "DiabelliA/O149/op149-10",
+  "name": "r19-op149-10",
+  "before": "3023d63b8b",
+  "vars": {
+   "rb": {
+    "op149-10.ly": [
+     [
+      "dl",
+      "^\\s*ragged-bottom = ##t\\s*$"
+     ]
+    ]
+   },
+   "rb-msp": {
+    "op149-10.ly": [
+     [
+      "dl",
+      "^\\s*ragged-bottom = ##t\\s*$"
+     ],
+     [
+      "dl",
+      "^\\s*markup-system-spacing #'padding"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "piece": "DiabelliA/O149/op149-14",
+  "name": "r19-op149-14",
+  "before": "8f5e392b76",
+  "vars": {
+   "rb": {
+    "op149-14.ly": [
+     [
+      "dl",
+      "^\\s*ragged-bottom = ##t\\s*$"
+     ]
+    ]
+   },
+   "rb-msp": {
+    "op149-14.ly": [
+     [
+      "dl",
+      "^\\s*ragged-bottom = ##t\\s*$"
+     ],
+     [
+      "dl",
+      "^\\s*markup-system-spacing #'padding"
+     ]
+    ]
+   },
+   "rb-msp-bd": {
+    "op149-14.ly": [
+     [
+      "dl",
+      "^\\s*ragged-bottom = ##t\\s*$"
+     ],
+     [
+      "dl",
+      "^\\s*markup-system-spacing #'padding"
+     ],
+     [
+      "dl",
+      "^\\s*\\\\override StaffGrouper #'staff-staff-spacing #'basic-distance"
+     ]
+    ]
+   },
+   "rb-msp-sgp": {
+    "op149-14.ly": [
+     [
+      "dl",
+      "^\\s*ragged-bottom = ##t\\s*$"
+     ],
+     [
+      "dl",
+      "^\\s*markup-system-spacing #'padding"
+     ],
+     [
+      "dl",
+      "^\\s*\\\\override StaffGrouper #'staff-staff-spacing #'padding"
+     ]
+    ]
+   },
+   "rb-msp-bd-sgp": {
+    "op149-14.ly": [
+     [
+      "dl",
+      "^\\s*ragged-bottom = ##t\\s*$"
+     ],
+     [
+      "dl",
+      "^\\s*markup-system-spacing #'padding"
+     ],
+     [
+      "dl",
+      "^\\s*\\\\override StaffGrouper #'staff-staff-spacing #'basic-distance"
+     ],
+     [
+      "dl",
+      "^\\s*\\\\override StaffGrouper #'staff-staff-spacing #'padding"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "piece": "BeethovenLv/O129/beethoven_rondo_op129",
+  "name": "h19-op129",
+  "at": "head",
+  "vars": {
+   "nb": {
+    "beethoven_rondo_op129-lys/defs.ly": [
+     [
+      "sub",
+      64,
+      "\\once \\override Beam.positions = #'(1.2 . -1.0)",
+      "{}"
+     ]
+    ]
+   },
+   "nbd": {
+    "beethoven_rondo_op129-lys/pD.ly": [
+     [
+      "sub",
+      113,
+      "d^[",
+      "d["
+     ]
+    ]
+   },
+   "nb-nbd": {
+    "beethoven_rondo_op129-lys/defs.ly": [
+     [
+      "sub",
+      64,
+      "\\once \\override Beam.positions = #'(1.2 . -1.0)",
+      "{}"
+     ]
+    ],
+    "beethoven_rondo_op129-lys/pD.ly": [
+     [
+      "sub",
+      113,
+      "d^[",
+      "d["
+     ]
+    ]
+   },
+   "nodyn": {
+    "beethoven_rondo_op129-lys/beethoven_rondo_op129.ly": [
+     [
+      "dln",
+      84,
+      "Dynamics = \"dyn\""
+     ],
+     [
+      "dln",
+      85,
+      "\\\\dyn[A-F]"
+     ],
+     [
+      "dln",
+      86,
+      "\\\\dyn[A-F]"
+     ],
+     [
+      "dln",
+      87,
+      "\\\\dyn[A-F]"
+     ],
+     [
+      "dln",
+      88,
+      "\\\\dyn[A-F]"
+     ],
+     [
+      "dln",
+      89,
+      "\\\\dyn[A-F]"
+     ],
+     [
+      "dln",
+      90,
+      "\\\\dyn[A-F]"
+     ],
+     [
+      "dln",
+      91,
+      "^\\s*\\}\\s*$"
+     ]
+    ]
+   },
+   "noree": {
+    "beethoven_rondo_op129-lys/beethoven_rondo_op129.ly": [
+     [
+      "dln",
+      113,
+      "RemoveEmptyStaves"
+     ]
+    ]
+   },
+   "nosg": {
+    "beethoven_rondo_op129-lys/beethoven_rondo_op129.ly": [
+     [
+      "dln",
+      116,
+      "minimum-distance"
+     ]
+    ]
+   },
+   "nopaper": {
+    "beethoven_rondo_op129-lys/beethoven_rondo_op129.ly": [
+     [
+      "dln",
+      48,
+      "spacing.basic-distance"
+     ],
+     [
+      "dln",
+      49,
+      "spacing.basic-distance"
+     ],
+     [
+      "dln",
+      50,
+      "spacing.basic-distance"
+     ],
+     [
+      "dln",
+      51,
+      "spacing.basic-distance"
+     ]
+    ]
+   },
+   "nogss": {
+    "beethoven_rondo_op129-lys/beethoven_rondo_op129.ly": [
+     [
+      "dln",
+      60,
+      "set-global-staff-size 16"
+     ]
+    ]
+   },
+   "nocs": {
+    "beethoven_rondo_op129-lys/defs.ly": [
+     [
+      "sub",
+      21,
+      "\\change Staff = \"rh\"",
+      ""
+     ],
+     [
+      "sub",
+      22,
+      "\\change Staff = \"lh\"",
+      ""
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "piece": "MozartWA/KV447/MozartHornConcerto3",
+  "name": "h19-kv3",
+  "at": "head",
+  "vars": {
+   "appo": {
+    "MozartHornConcerto3-lys/horn.ily": [
+     [
+      "sub",
+      253,
+      "\\appoggiatura e16( d8)",
+      "\\appoggiatura e16 d8"
+     ],
+     [
+      "sub",
+      255,
+      "\\appoggiatura g16( f8)",
+      "\\appoggiatura g16 f8"
+     ]
+    ]
+   }
+  }
+ }
+]

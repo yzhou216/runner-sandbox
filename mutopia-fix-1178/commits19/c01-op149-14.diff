@@ -1,0 +1,12 @@
+diff --git a/ftp/DiabelliA/O149/op149-14/op149-14.ly b/ftp/DiabelliA/O149/op149-14/op149-14.ly
+index 9edfebcebe..1495e38c71 100644
+--- a/ftp/DiabelliA/O149/op149-14/op149-14.ly
++++ b/ftp/DiabelliA/O149/op149-14/op149-14.ly
+@@ -32,6 +32,7 @@
+     \Score
+     % add space between staves in piano staff
+     \override StaffGrouper #'staff-staff-spacing #'padding = #5
++    \override StaffGrouper #'staff-staff-spacing #'basic-distance = #16
+     % stretch measures slightly
+     \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+   }

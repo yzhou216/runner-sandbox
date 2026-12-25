@@ -1,0 +1,17 @@
+--- a/ftp/BeethovenLv/O129/beethoven_rondo_op129/beethoven_rondo_op129-lys/beethoven_rondo_op129.ly
++++ b/ftp/BeethovenLv/O129/beethoven_rondo_op129/beethoven_rondo_op129-lys/beethoven_rondo_op129.ly
+@@ -81,14 +81,6 @@
+         \rhE
+         \rhF
+       }
+-      \new Dynamics = "dyn" {
+-        \dynA \bar "||"
+-        \dynB \bar "||"
+-        \dynC \bar "||"
+-        \dynD
+-        \dynE
+-        \dynF \bar "|."
+-      }
+       \new Staff = "lh" {
+         \tupletSpan 4
+         \clef bass

@@ -1,0 +1,11 @@
+--- a/ftp/BeethovenLv/O129/beethoven_rondo_op129/beethoven_rondo_op129-lys/defs.ly
++++ b/ftp/BeethovenLv/O129/beethoven_rondo_op129/beethoven_rondo_op129-lys/defs.ly
+@@ -61,7 +61,7 @@
+ partialA = \set Timing.measurePosition = #(ly:make-moment 7/8)
+ 
+ posHairpinA = \once \override Hairpin.extra-offset = #'( 0 . 0 )
+-posBeamA = \once \override Beam.positions = #'(1.2 . -1.0)
++posBeamA = {}
+ 
+ %Modify beat structure
+ setBeatStructureHalf = {
