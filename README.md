@@ -4,44 +4,44 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# MutopiaProject #1183 at b11a5b681, each commit and its parent engraved with LilyPond 2.26.0
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+Review of <https://github.com/MutopiaProject/MutopiaProject/pull/1183>,
+branch `treewide/entries`, range 1b772e632..b11a5b681 (21 commits on
+`treewide/pitch`).  Pieces: MozartWA/KV130/k130, HandelGF/hallelujah,
+HaydnFJ/O76/op76-n1 to op76-n6, and VivaldiA/O3/vivaldi-o3.
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
+Files are in `mutopia-review-1183h/`:
 
-## Setup
+- `states.json`: 19 jobs, each a list of states `LABEL SHA PIECE PATCH`.
+- `engrave-states.sh`: checks out each state, applies
+  `patches/PATCH.diff` when given, runs
+  `make --keep-going PIECES_UNDER=PIECE pieces` on ubuntu-24.04 with
+  point-and-click on, and measures the result.
+- `measure.py`, `geom.py`, `links.py`, `annot.py`: page gaps, ink contacts
+  from the PDF vector geometry, point-and-click links, and MIDI notes.
+- `fmtcheck.sh`: `nix fmt` check at each commit.
+- `patches/`: variants k130-nocresc, k130-cresc, k130-keepdefs,
+  op76n1-deprecated, op76n1-nocresc.
 
-Fork this repository, then clone it into the agent's skills directory:
+## Runs
 
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
+- 51723335127
+  <https://github.com/yzhou216/runner-sandbox/actions/runs/51723335127>:
+  engrave matrix, all 19 jobs complete.  Its fmt job failed because it ran
+  `nix build .#lint-commits`, which is an app, not a package.
+- 51723673419
+  <https://github.com/yzhou216/runner-sandbox/actions/runs/51723673419>:
+  `nix run .#lint-commits` on the range and on each commit, and `nix fmt`
+  at each commit.  Success.
 
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
+## Outcome
 
-## Contributing
-
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
-
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+- lint-commits passes on the range and on each of the 21 commits, and
+  `nix fmt` changes nothing at any commit.
+- Every engrave, contact, page, and MIDI claim of the commit messages
+  holds, except ba3edf121 (HaydnFJ/O76/op76-n5: remove the \slurDown of
+  the violins): at its parent, violin2.pdf page 5 in each paper size also
+  has a natural touching the \slurDown slur of iv-violin2.ily:64, so there
+  are 6 contacts per paper size, not 5, and that one stays after the
+  commit with the slur above the natural.
