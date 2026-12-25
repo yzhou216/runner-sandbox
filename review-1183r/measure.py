@@ -1138,7 +1138,7 @@ SOURCE_ROOT = None
 
 
 def desc(e, links):
-    d = {"cls": e.cls, "kind": e.kind, "bbox": [round(v, 4) for v in e.bbox], "staff": e.staff, "obj": e.obj,
+    d = {"i": e.i, "cls": e.cls, "kind": e.kind, "bbox": [round(v, 4) for v in e.bbox], "staff": e.staff, "obj": e.obj,
          "seq": e.seq}
     if e.name:
         d["name"] = e.name
