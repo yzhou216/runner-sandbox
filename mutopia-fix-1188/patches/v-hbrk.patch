@@ -57,7 +57,7 @@ index 0000000000..38fe63efe1
 +      (else (loop (cdr gs))))))
 +
 +#(define (brkscan-report pages)
-+   (ly:message "BRKSCAN pages ~a" (length pages))
++   (ly:warning "BRKSCAN pages ~a" (length pages))
 +   (for-each
 +    (lambda (page)
 +      (let ((n (ly:prob-property page 'page-number))
@@ -75,7 +75,7 @@ index 0000000000..38fe63efe1
 +                             (recs (hashq-ref brkscan-origins orig '())))
 +                        (for-each
 +                         (lambda (r)
-+                           (ly:message "BRKSCAN page ~a system ~a ~a ~a first-note ~a"
++                           (ly:warning "BRKSCAN page ~a system ~a ~a ~a first-note ~a"
 +                                       n i side r note))
 +                         recs)))
 +                    (list 'start 'end)
