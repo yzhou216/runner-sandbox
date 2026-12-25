@@ -1,0 +1,9 @@
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/templates/score-basse-continue.ily
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/templates/score-basse-continue.ily
+@@ -17,6 +17,5 @@
+     indent = #(if (*instrument-name*)
+                   largeindent
+                   (or (*score-indent*) smallindent))
+-    ragged-last = #(*score-ragged*)
+   }
+ }

@@ -1,0 +1,10 @@
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/templates/score-silence.ily
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/templates/score-silence.ily
+@@ -16,7 +16,6 @@
+     indent = #(if (*instrument-name*)
+                   largeindent
+                   (or (*score-indent*) smallindent))
+-    ragged-last = #(*score-ragged*)
+     \context { \Score \override RehearsalMark.font-size = #0 }
+   }
+ }

@@ -45,3 +45,7 @@ fD*, fH*: one more break command removed.
 Round G (run.txt): parents = round F's with DCBjonathasDavidSaulJoadab/score-basse-continue.ily:5
 after bar 34 (FD049) and EFEmenuet/global.ily:2 (FH052) removed; GD* (parts only;
 no break of the score qualifies at round F), GH*: one more break removed.
+
+Round S (run.txt): the David score after its break procedure (no break of the score qualifies
+at round F), parent SD0s = round G's parent, colored: one page setting (20:10Z list) or page-breaking
+setting removed (SD*, SD-index.tsv); SDm3 removes both margins and the line width.

@@ -1,0 +1,11 @@
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/includes.ily
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/includes.ily
+@@ -287,7 +287,7 @@
+    (define (get-part-piece parts piece-specs)
+      (if (null? parts)
+          ;; default silent piece
+-         (make-piece (list #:ragged #t
++         (make-piece (list
+                            #:notes "silence"
+                            #:score-template "score-silence")
+                      #:clef #f)

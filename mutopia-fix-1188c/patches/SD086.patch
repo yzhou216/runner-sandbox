@@ -1,0 +1,10 @@
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/layout.ily
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/layout.ily
+@@ -24,7 +24,6 @@
+ 
+ \paper {
+   %% Page breaking
+-  #(define page-breaking ly:minimal-breaking)
+ 
+   %% Margins, line width
+   left-margin = 12\mm
