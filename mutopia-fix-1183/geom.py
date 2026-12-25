@@ -564,9 +564,7 @@ SPAN_WORDS = {"text", "dyn", "fing"}
 
 def natural(a, b, contact, shared_stem=False, region=None, staves=None):
     ca, cb = a["cls"], b["cls"]
-    if {ca, cb} == {"flag", "head"} and shared_stem:
-        # The flag of a short stem reaching the note head of its own stem
-        return True
+    # A flag that touches a note head counts, even that of its own stem
     if (ca, cb) in NATURAL:
         return True
     if a["sid"] is not None and a["sid"] == b["sid"] and ca == cb and ca in SPAN_WORDS:
