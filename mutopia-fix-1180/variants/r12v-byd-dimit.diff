@@ -1,0 +1,13 @@
+diff --git a/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/bydlo.ly b/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/bydlo.ly
+index 42d18f6..9648f68 100644
+--- a/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/bydlo.ly
++++ b/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/bydlo.ly
+@@ -24,7 +24,7 @@
+ 
+ simile = \markup { \italic "simile" }
+ dimin = \markup { \italic "dim." }
+-dimEditor = \markup { \whiteout \italic "[dim.]" }
++dimEditor = \markup { \whiteout "[dim.]" }
+ cres = \markup { \italic "cresc." }
+ rit = \markup { \italic "ritard." }
+ perd = \markup { \whiteout \italic "perdendosi" }

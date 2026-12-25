@@ -1,0 +1,13 @@
+diff --git a/ftp/VerdiG/Traviata_13/Traviata_13.ly b/ftp/VerdiG/Traviata_13/Traviata_13.ly
+index 9577366..6ca933d 100644
+--- a/ftp/VerdiG/Traviata_13/Traviata_13.ly
++++ b/ftp/VerdiG/Traviata_13/Traviata_13.ly
+@@ -350,7 +350,7 @@ upper = \relative c'' {
+   \time 2/4
+   \override TextSpanner #'edge-text = #'("con 8ª ad libitum " . "")
+   \once\override TextScript #'padding = #-1
+-  c4->-1_\markup{\dynamic f "Velocissimo."}\startTextSpan d8-> ees-> |
++  c4->-1-\markup{\dynamic f "Velocissimo."}\startTextSpan d8-> ees-> |
+   \noBreak
+   c4-> d8-> ees-> |
+   c4-> d8-> ees-> |

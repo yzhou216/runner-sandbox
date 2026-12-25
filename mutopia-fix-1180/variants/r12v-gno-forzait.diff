@@ -1,0 +1,13 @@
+diff --git a/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/gnomus.ly b/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/gnomus.ly
+index 4d17c86..c7fadd9 100644
+--- a/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/gnomus.ly
++++ b/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/gnomus.ly
+@@ -53,7 +53,7 @@ pocoAccel = {
+   \mark "Poco a poco accelerando"
+ }
+ veloc = \markup { \italic "velocissimo" }
+-forza = \markup { \italic "con tutta forza" }
++forza = \markup { "con tutta forza" }
+ noDash = \override DynamicTextSpanner.dash-period = #-1.0
+ 
+ upper = {

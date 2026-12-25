@@ -1,0 +1,13 @@
+diff --git a/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/catacombae.ly b/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/catacombae.ly
+index 4904052..ce17e86 100644
+--- a/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/catacombae.ly
++++ b/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/catacombae.ly
+@@ -30,7 +30,7 @@
+ 
+ dimin = \markup { \italic "dim." }
+ cres = \markup { \italic "cresc." }
+-pocoCresc = \markup { \whiteout { \italic "poco a poco cresc." } }
++pocoCresc = \markup { \whiteout { "poco a poco cresc." } }
+ attacca = \markup { \italic "     attacca" }
+ ffsf = #(make-dynamic-script "ffsf")
+ fsfdim = \markup { \dynamic "fsf" \italic "dim." }

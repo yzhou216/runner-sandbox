@@ -1,0 +1,142 @@
+[
+ {
+  "state": "r11-rach-3e1545d",
+  "sha": "3e1545ddb150e11c5cbef0da0f318a15501b1ef6",
+  "piece": "RachmaninoffS/O23/rach-prelude23-05",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "r11v-rach-dyn",
+  "sha": "3e1545ddb150e11c5cbef0da0f318a15501b1ef6",
+  "piece": "RachmaninoffS/O23/rach-prelude23-05",
+  "kind": "variant",
+  "parent": "r11-rach-3e1545d",
+  "patch": "variants/r11v-rach-dyn.diff",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "r11-pict-5c5f202",
+  "sha": "5c5f202e93600b29da328508e18d75217b94c442",
+  "piece": "MussorgskyM/pictures-at-an-exhibition",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "r11v-gg-shift",
+  "sha": "5c5f202e93600b29da328508e18d75217b94c442",
+  "piece": "MussorgskyM/pictures-at-an-exhibition",
+  "kind": "variant",
+  "parent": "r11-pict-5c5f202",
+  "patch": "variants/r11v-gg-shift.diff",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "r11v-gg-clash",
+  "sha": "5c5f202e93600b29da328508e18d75217b94c442",
+  "piece": "MussorgskyM/pictures-at-an-exhibition",
+  "kind": "variant",
+  "parent": "r11-pict-5c5f202",
+  "patch": "variants/r11v-gg-clash.diff",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "r11-pict-b54ac60",
+  "sha": "b54ac6088e0f163501511afb06ce9e6b92bd74fa",
+  "piece": "MussorgskyM/pictures-at-an-exhibition",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "r11v-cat-off6",
+  "sha": "b54ac6088e0f163501511afb06ce9e6b92bd74fa",
+  "piece": "MussorgskyM/pictures-at-an-exhibition",
+  "kind": "variant",
+  "parent": "r11-pict-b54ac60",
+  "patch": "variants/r11v-cat-off6.diff",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "r11-pict-1c27326",
+  "sha": "1c2732699d23c4d4bc643eec3babded11d495800",
+  "piece": "MussorgskyM/pictures-at-an-exhibition",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "r11v-baba-d102",
+  "sha": "1c2732699d23c4d4bc643eec3babded11d495800",
+  "piece": "MussorgskyM/pictures-at-an-exhibition",
+  "kind": "variant",
+  "parent": "r11-pict-1c27326",
+  "patch": "variants/r11v-baba-d102.diff",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "r11-fan-ba85303",
+  "sha": "ba85303f56a4f5790a1cbe56f4d2d916f7e1ac0c",
+  "piece": "MozartWA/KV594/Fantasia",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "r11v-fan-acc",
+  "sha": "ba85303f56a4f5790a1cbe56f4d2d916f7e1ac0c",
+  "piece": "MozartWA/KV594/Fantasia",
+  "kind": "variant",
+  "parent": "r11-fan-ba85303",
+  "patch": "variants/r11v-fan-acc.diff",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "r11-trav-c5d59c0",
+  "sha": "c5d59c0391a9f9f963b792fd2e1a109d907829cf",
+  "piece": "VerdiG/Traviata_13",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "r11v-trav-f614",
+  "sha": "c5d59c0391a9f9f963b792fd2e1a109d907829cf",
+  "piece": "VerdiG/Traviata_13",
+  "kind": "variant",
+  "parent": "r11-trav-c5d59c0",
+  "patch": "variants/r11v-trav-f614.diff",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "r11v-trav-sd85",
+  "sha": "c5d59c0391a9f9f963b792fd2e1a109d907829cf",
+  "piece": "VerdiG/Traviata_13",
+  "kind": "variant",
+  "parent": "r11-trav-c5d59c0",
+  "patch": "variants/r11v-trav-sd85.diff",
+  "head": false,
+  "pnc": true
+ }
+]
