@@ -1,0 +1,18 @@
+--- a/ftp/SzervacA/REMIX_AE_I/REMIX_AE_I.ly
++++ b/ftp/SzervacA/REMIX_AE_I/REMIX_AE_I.ly
+@@ -27,7 +27,6 @@
+       }
+     }
+   }
+-  obsolete-between-system-padding = #1  system-system-spacing.padding = #(/ obsolete-between-system-padding staff-space)  score-system-spacing.padding = #(/ obsolete-between-system-padding staff-space)
+   ragged-bottom=##f
+   ragged-last-bottom=##f
+ }
+@@ -86,7 +85,6 @@
+ 
+ 
+ % #(set-global-staff-size 11)
+-#(set-default-paper-size "a4")
+ VoiceI = \context Voice = VoiceI {
+   %	\set Staff.midiInstrument = "acoustic grand"
+   \time 15/8
