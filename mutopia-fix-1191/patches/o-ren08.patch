@@ -1,0 +1,270 @@
+diff --git i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/AFouverture/score.ily w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/AFouverture/score.ily
+index 60069feae2..55d0c670c1 100644
+--- i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/AFouverture/score.ily
++++ w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/AFouverture/score.ily
+@@ -4,7 +4,7 @@
+   \header {
+     titre = \markup \column {
+       \fill-line { "On commence le ballet." }
+-      \combine \null \vspace #1
++      \combine \null \sceaux-vspace #1
+       \fill-line { "Ouverture pour le premier divertissement" }
+     }
+   }
+diff --git i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/common/functions.ily w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/common/functions.ily
+index b2e419b7a0..41b4816071 100644
+--- i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/common/functions.ily
++++ w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/common/functions.ily
+@@ -251,7 +251,7 @@ newStaffWithLyrics =
+        (ly:make-stencil '()  '(1 . -1) '(1 . -1))))
+ 
+ %% vertical space skip
+-#(define-markup-command (vspace layout props amount) (number?)
++#(define-markup-command (sceaux-vspace layout props amount) (number?)
+    "This produces a invisible object taking vertical space."
+    (let ((amount (* amount 3.0)))
+      (if (> amount 0)
+@@ -262,9 +262,9 @@ newStaffWithLyrics =
+ 
+ #(define-markup-command (verTitre layout props arg) (markup?)
+    (interpret-markup layout props
+-                     (markup #:column (#:vspace 1
++                     (markup #:column (#:sceaux-vspace 1
+                                                 #:fill-line (#:null #:fontsize 4 arg #:null)
+-                                                #:vspace 0.5))))
++                                                #:sceaux-vspace 0.5))))
+ 
+ #(define-markup-command (ver layout props markp) (markup?)
+    (interpret-markup layout props
+@@ -303,26 +303,26 @@ newStaffWithLyrics =
+ %% Actes, scènes
+ #(define-markup-command (act layout props arg) (markup?)
+    (interpret-markup layout props
+-                     (markup #:column (#:vspace 3
++                     (markup #:column (#:sceaux-vspace 3
+                                                 #:fill-line (#:fontsize 6 arg)))))
+ 
+ #(define-markup-command (scene layout props arg) (markup?)
+    (interpret-markup layout props
+-                     (markup #:column (#:vspace 1
++                     (markup #:column (#:sceaux-vspace 1
+                                                 #:fill-line (#:fontsize 4 arg)
+-                                                #:vspace 1))))
++                                                #:sceaux-vspace 1))))
+ 
+ #(define-markup-command (scenePersonnages layout props arg) (markup?)
+    (interpret-markup layout props
+                      (markup #:column (#:fill-line (#:override '(linewidth . 50)
+                                                                #:italic #:fontsize 2 arg)
+-                                                   #:vspace 1))))
++                                                   #:sceaux-vspace 1))))
+ 
+ #(define-markup-command (titre layout props arg) (markup?)
+    (interpret-markup layout props
+-                     (markup #:column (#:vspace 1
++                     (markup #:column (#:sceaux-vspace 1
+                                                 #:fill-line (#:italic #:fontsize 3 arg)
+-                                                #:vspace 1))))
++                                                #:sceaux-vspace 1))))
+ 
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ %% Custos note heads
+diff --git i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/common/titling.ily w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/common/titling.ily
+index c7b8e2092d..0072bacf18 100644
+--- i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/common/titling.ily
++++ w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/common/titling.ily
+@@ -3,37 +3,37 @@ balletBookTitleMarkup = \markup \column {
+   %% Compositeur, libretiste
+   \fill-line {
+     \when-property #'header:composer \column {
+-      \combine \null \vspace #6
++      \combine \null \sceaux-vspace #6
+       \fill-line { \fontsize #10 \italic \fromproperty #'header:composer }
+-      \combine \null \vspace #1
++      \combine \null \sceaux-vspace #1
+       \when-property #'header:poet \fill-line {
+         \fontsize #10 \italic \fromproperty #'header:poet
+       }
+-      \combine \null \vspace #5
++      \combine \null \sceaux-vspace #5
+     }
+   }
+   %% Titre
+   \fill-line {
+     \when-property #'header:title \column {
+-      \combine \null \vspace #3
++      \combine \null \sceaux-vspace #3
+       \fill-line { \fontsize #12 \fromproperty #'header:title }
+       \when-property #'header:subtitle \column {
+-        \combine \null \vspace #4
++        \combine \null \sceaux-vspace #4
+         \fill-line { \fontsize #8 \fromproperty #'header:subtitle }
+       }
+-      \combine \null \vspace #10
++      \combine \null \sceaux-vspace #10
+       \fill-line { " " \postscript "-20 0 moveto 40 0 rlineto stroke" " " }
+-      \combine \null \vspace #3
++      \combine \null \sceaux-vspace #3
+     }
+   }
+   %% Opus, date
+   \fill-line {
+     \when-property #'header:opus \column {
+-      \combine \null \vspace #1
++      \combine \null \sceaux-vspace #1
+       \fill-line { \fontsize #5 \fromproperty #'header:opus }
+-      \combine \null \vspace #1
++      \combine \null \sceaux-vspace #1
+       \fill-line { \fontsize #5 \fromproperty #'header:date }
+-      \combine \null \vspace #1
++      \combine \null \sceaux-vspace #1
+     }
+   }
+ }
+@@ -42,14 +42,14 @@ balletScoreTitleMarkup = \markup \override #'(baseline-skip . 3) \column {
+   %% Partie
+   \fill-line {
+     \when-property #'header:partie \column {
+-      \combine \null \vspace #1
++      \combine \null \sceaux-vspace #1
+       \fill-line { \fontsize #6 \fromproperty #'header:partie }
+-      \combine \null \vspace #1
++      \combine \null \sceaux-vspace #1
+       \fill-line {
+         \when-property #'header:partieTitre
+         \column {
+           \fill-line { \italic \fontsize #3 \fromproperty #'header:partieTitre }
+-          \combine \null \vspace #1
++          \combine \null \sceaux-vspace #1
+         }
+       }
+       \fill-line {
+@@ -63,14 +63,14 @@ balletScoreTitleMarkup = \markup \override #'(baseline-skip . 3) \column {
+   %% Entree
+   \fill-line {
+     \when-property #'header:entree \column {
+-      \combine \null \vspace #1
++      \combine \null \sceaux-vspace #1
+       \fill-line { \fontsize #4 \fromproperty #'header:entree }
+-      \combine \null \vspace #1
++      \combine \null \sceaux-vspace #1
+       \fill-line {
+         \when-property #'header:entreeTitre
+         \italic \column {
+           \fill-line { \fontsize #3 \fromproperty #'header:entreeTitre }
+-          \combine \null \vspace #1
++          \combine \null \sceaux-vspace #1
+         }
+       }
+       \fill-line {
+@@ -85,14 +85,14 @@ balletScoreTitleMarkup = \markup \override #'(baseline-skip . 3) \column {
+   %% Simple titre
+   \fill-line {
+     \when-property #'header:titre \column {
+-      \combine \null \vspace #1
++      \combine \null \sceaux-vspace #1
+       \fill-line { \fontsize #3 \fromproperty #'header:titre }
+     }
+   }
+   %% Simple titre, plus petit
+   \fill-line {
+     \when-property #'header:petitTitre \column {
+-      \combine \null \vspace #1
++      \combine \null \sceaux-vspace #1
+       \fill-line { \fontsize #2 \fromproperty #'header:petitTitre }
+     }
+   }
+diff --git i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/lwv08.ly w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/lwv08.ly
+index 80136fecac..3b03aa6a64 100644
+--- i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/lwv08.ly
++++ w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/lwv08.ly
+@@ -459,7 +459,7 @@
+ 
+ 
+ \markup \column {
+-  \combine \null \vspace #1
++  \combine \null \sceaux-vspace #1
+   \personnage "Le Dépit."
+   \verTexte {
+     "Sans beaucoup de difficulté"
+@@ -477,7 +477,7 @@
+ \includeScore #"AMritournelle"
+ 
+ \markup \column {
+-  \combine \null \vspace #1
++  \combine \null \sceaux-vspace #1
+   \personnage "Le Temps."
+   \verCourt "Hélas ! ce n'est pas de ce jour"
+   \verCourt "Que l'astrologie en amour"
+@@ -495,7 +495,7 @@
+ \includeScore #"AQritournelle"
+ 
+ \markup \column {
+-  \combine \null \vspace #1
++  \combine \null \sceaux-vspace #1
+   \personnage "La Raison."
+   \verCourt "Combien de malheureux amants"
+   \ver "Qui cherchent des trésors d'amour et de constance,"
+@@ -525,7 +525,7 @@
+ \includeScore #"AZritournelle"
+ 
+ \markup \column {
+-  \combine \null \vspace #1
++  \combine \null \sceaux-vspace #1
+   \personnage "Les docteurs"
+   \verCourt "Faisons raisonner jusqu'aux cieux"
+   \verCourt "Les louanges de la sagesse,"
+@@ -543,7 +543,7 @@
+ \includeScore #"BDritournelle"
+ 
+ \markup \column {
+-  \combine \null \vspace #1
++  \combine \null \sceaux-vspace #1
+   \personnage "Le Temps"
+   \verCourt "L'amour est une douce chasse"
+   \verCourt "Où l'on s'exerce jour et nuit ;"
+@@ -557,7 +557,7 @@
+ \includeScore #"BFritournelle"
+ 
+ \markup \column {
+-  \combine \null \vspace #1
++  \combine \null \sceaux-vspace #1
+   \personnage "Le Dépit"
+   \ver "Dieux ! que je plains un malheureux amant"
+   \ver "Qui se prétend faire aimer constamment"
+@@ -576,7 +576,7 @@
+ \includeScore #"BJritournelle"
+ 
+ \markup \column {
+-  \combine \null \vspace #1
++  \combine \null \sceaux-vspace #1
+   \personnage "La Raison"
+   \verCourt "Ces Indiens que nous voyons"
+   \ver "Après que le soleil a noirci leurs visages"
+@@ -594,7 +594,7 @@
+ \includeScore #"BMritournelle"
+ 
+ \markup \column {
+-  \combine \null \vspace #1
++  \combine \null \sceaux-vspace #1
+   \personnage "Le Temps"
+   \verCourt "Parmi ces galands d'importance"
+   \verCourt "Qui sont jaloux jusqu'à l'excès,"
+@@ -611,7 +611,7 @@
+ \includeScore #"BRritournelle"
+ 
+ \markup \column {
+-  \combine \null \vspace #1
++  \combine \null \sceaux-vspace #1
+   \personnage "Les paysans"
+   \ver "Qui nous prendrait pour gens d'entendement"
+   \verCourt "Se tromperait bien lourdement ;"
+@@ -629,7 +629,7 @@
+ \includeScore #"BWritournelle"
+ 
+ \markup \column {
+-  \combine \null \vspace #1
++  \combine \null \sceaux-vspace #1
+   \personnage "Amour"
+   \verCourt "Oh ! Que ce divertissement"
+   \ver "M'a donné dans mes maux une trève agréable !"

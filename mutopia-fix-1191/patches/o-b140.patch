@@ -1,0 +1,12 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly
+index c00373a..132b253 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly
+@@ -327,7 +327,6 @@
+ \includeScore "FDAprelude"
+ \pieceToc \markup { Jupiter, Vénus, Psyché, l'Amour }
+ \includeScore "FDBjupiterVenusPsycheAmour"
+-%{ ======== %} \partPageBreak #'(basse-continue)
+ \pieceToc \markup { Jupiter : \italic { Aimez sans trouble et sans alarmes }}
+ \includeScore "FDCjupiter"
+ \pieceToc \markup Ritournelle

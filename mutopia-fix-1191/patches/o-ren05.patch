@@ -1,0 +1,163 @@
+diff --git i/ftp/LullyJB/LWV05/lwv05/lwv05-lys/common/functions.ily w/ftp/LullyJB/LWV05/lwv05/lwv05-lys/common/functions.ily
+index b2e419b7a0..41b4816071 100644
+--- i/ftp/LullyJB/LWV05/lwv05/lwv05-lys/common/functions.ily
++++ w/ftp/LullyJB/LWV05/lwv05/lwv05-lys/common/functions.ily
+@@ -251,7 +251,7 @@ newStaffWithLyrics =
+        (ly:make-stencil '()  '(1 . -1) '(1 . -1))))
+ 
+ %% vertical space skip
+-#(define-markup-command (vspace layout props amount) (number?)
++#(define-markup-command (sceaux-vspace layout props amount) (number?)
+    "This produces a invisible object taking vertical space."
+    (let ((amount (* amount 3.0)))
+      (if (> amount 0)
+@@ -262,9 +262,9 @@ newStaffWithLyrics =
+ 
+ #(define-markup-command (verTitre layout props arg) (markup?)
+    (interpret-markup layout props
+-                     (markup #:column (#:vspace 1
++                     (markup #:column (#:sceaux-vspace 1
+                                                 #:fill-line (#:null #:fontsize 4 arg #:null)
+-                                                #:vspace 0.5))))
++                                                #:sceaux-vspace 0.5))))
+ 
+ #(define-markup-command (ver layout props markp) (markup?)
+    (interpret-markup layout props
+@@ -303,26 +303,26 @@ newStaffWithLyrics =
+ %% Actes, scènes
+ #(define-markup-command (act layout props arg) (markup?)
+    (interpret-markup layout props
+-                     (markup #:column (#:vspace 3
++                     (markup #:column (#:sceaux-vspace 3
+                                                 #:fill-line (#:fontsize 6 arg)))))
+ 
+ #(define-markup-command (scene layout props arg) (markup?)
+    (interpret-markup layout props
+-                     (markup #:column (#:vspace 1
++                     (markup #:column (#:sceaux-vspace 1
+                                                 #:fill-line (#:fontsize 4 arg)
+-                                                #:vspace 1))))
++                                                #:sceaux-vspace 1))))
+ 
+ #(define-markup-command (scenePersonnages layout props arg) (markup?)
+    (interpret-markup layout props
+                      (markup #:column (#:fill-line (#:override '(linewidth . 50)
+                                                                #:italic #:fontsize 2 arg)
+-                                                   #:vspace 1))))
++                                                   #:sceaux-vspace 1))))
+ 
+ #(define-markup-command (titre layout props arg) (markup?)
+    (interpret-markup layout props
+-                     (markup #:column (#:vspace 1
++                     (markup #:column (#:sceaux-vspace 1
+                                                 #:fill-line (#:italic #:fontsize 3 arg)
+-                                                #:vspace 1))))
++                                                #:sceaux-vspace 1))))
+ 
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ %% Custos note heads
+diff --git i/ftp/LullyJB/LWV05/lwv05/lwv05-lys/common/titling.ily w/ftp/LullyJB/LWV05/lwv05/lwv05-lys/common/titling.ily
+index c7b8e2092d..0072bacf18 100644
+--- i/ftp/LullyJB/LWV05/lwv05/lwv05-lys/common/titling.ily
++++ w/ftp/LullyJB/LWV05/lwv05/lwv05-lys/common/titling.ily
+@@ -3,37 +3,37 @@ balletBookTitleMarkup = \markup \column {
+   %% Compositeur, libretiste
+   \fill-line {
+     \when-property #'header:composer \column {
+-      \combine \null \vspace #6
++      \combine \null \sceaux-vspace #6
+       \fill-line { \fontsize #10 \italic \fromproperty #'header:composer }
+-      \combine \null \vspace #1
++      \combine \null \sceaux-vspace #1
+       \when-property #'header:poet \fill-line {
+         \fontsize #10 \italic \fromproperty #'header:poet
+       }
+-      \combine \null \vspace #5
++      \combine \null \sceaux-vspace #5
+     }
+   }
+   %% Titre
+   \fill-line {
+     \when-property #'header:title \column {
+-      \combine \null \vspace #3
++      \combine \null \sceaux-vspace #3
+       \fill-line { \fontsize #12 \fromproperty #'header:title }
+       \when-property #'header:subtitle \column {
+-        \combine \null \vspace #4
++        \combine \null \sceaux-vspace #4
+         \fill-line { \fontsize #8 \fromproperty #'header:subtitle }
+       }
+-      \combine \null \vspace #10
++      \combine \null \sceaux-vspace #10
+       \fill-line { " " \postscript "-20 0 moveto 40 0 rlineto stroke" " " }
+-      \combine \null \vspace #3
++      \combine \null \sceaux-vspace #3
+     }
+   }
+   %% Opus, date
+   \fill-line {
+     \when-property #'header:opus \column {
+-      \combine \null \vspace #1
++      \combine \null \sceaux-vspace #1
+       \fill-line { \fontsize #5 \fromproperty #'header:opus }
+-      \combine \null \vspace #1
++      \combine \null \sceaux-vspace #1
+       \fill-line { \fontsize #5 \fromproperty #'header:date }
+-      \combine \null \vspace #1
++      \combine \null \sceaux-vspace #1
+     }
+   }
+ }
+@@ -42,14 +42,14 @@ balletScoreTitleMarkup = \markup \override #'(baseline-skip . 3) \column {
+   %% Partie
+   \fill-line {
+     \when-property #'header:partie \column {
+-      \combine \null \vspace #1
++      \combine \null \sceaux-vspace #1
+       \fill-line { \fontsize #6 \fromproperty #'header:partie }
+-      \combine \null \vspace #1
++      \combine \null \sceaux-vspace #1
+       \fill-line {
+         \when-property #'header:partieTitre
+         \column {
+           \fill-line { \italic \fontsize #3 \fromproperty #'header:partieTitre }
+-          \combine \null \vspace #1
++          \combine \null \sceaux-vspace #1
+         }
+       }
+       \fill-line {
+@@ -63,14 +63,14 @@ balletScoreTitleMarkup = \markup \override #'(baseline-skip . 3) \column {
+   %% Entree
+   \fill-line {
+     \when-property #'header:entree \column {
+-      \combine \null \vspace #1
++      \combine \null \sceaux-vspace #1
+       \fill-line { \fontsize #4 \fromproperty #'header:entree }
+-      \combine \null \vspace #1
++      \combine \null \sceaux-vspace #1
+       \fill-line {
+         \when-property #'header:entreeTitre
+         \italic \column {
+           \fill-line { \fontsize #3 \fromproperty #'header:entreeTitre }
+-          \combine \null \vspace #1
++          \combine \null \sceaux-vspace #1
+         }
+       }
+       \fill-line {
+@@ -85,14 +85,14 @@ balletScoreTitleMarkup = \markup \override #'(baseline-skip . 3) \column {
+   %% Simple titre
+   \fill-line {
+     \when-property #'header:titre \column {
+-      \combine \null \vspace #1
++      \combine \null \sceaux-vspace #1
+       \fill-line { \fontsize #3 \fromproperty #'header:titre }
+     }
+   }
+   %% Simple titre, plus petit
+   \fill-line {
+     \when-property #'header:petitTitre \column {
+-      \combine \null \vspace #1
++      \combine \null \sceaux-vspace #1
+       \fill-line { \fontsize #2 \fromproperty #'header:petitTitre }
+     }
+   }

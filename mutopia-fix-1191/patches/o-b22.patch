@@ -1,0 +1,13 @@
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BEBsatyre/score.ily w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BEBsatyre/score.ily
+index cc3717c..743bc88 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BEBsatyre/score.ily
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BEBsatyre/score.ily
+@@ -4,7 +4,7 @@
+       \newHaraKiriStaff <<
+         {
+           s1_"Violons" s1*17 \break
+-          s1*11 \break
++          s1*11
+         }
+         \global \clef "dessus" \includeNotes "dessus1"
+       >>

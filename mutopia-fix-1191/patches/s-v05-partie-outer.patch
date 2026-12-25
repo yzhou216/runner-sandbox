@@ -1,0 +1,42 @@
+diff --git i/ftp/LullyJB/LWV05/lwv05/lwv05-lys/common/titling.ily w/ftp/LullyJB/LWV05/lwv05/lwv05-lys/common/titling.ily
+index c7b8e20..dc3a445 100644
+--- i/ftp/LullyJB/LWV05/lwv05/lwv05-lys/common/titling.ily
++++ w/ftp/LullyJB/LWV05/lwv05/lwv05-lys/common/titling.ily
+@@ -40,23 +40,21 @@ balletBookTitleMarkup = \markup \column {
+ 
+ balletScoreTitleMarkup = \markup \override #'(baseline-skip . 3) \column {
+   %% Partie
+-  \fill-line {
+-    \when-property #'header:partie \column {
+-      \combine \null \vspace #1
+-      \fill-line { \fontsize #6 \fromproperty #'header:partie }
+-      \combine \null \vspace #1
+-      \fill-line {
+-        \when-property #'header:partieTitre
+-        \column {
+-          \fill-line { \italic \fontsize #3 \fromproperty #'header:partieTitre }
+-          \combine \null \vspace #1
+-        }
++  \when-property #'header:partie \column {
++    \combine \null \vspace #1
++    \fill-line { \fontsize #6 \fromproperty #'header:partie }
++    \combine \null \vspace #1
++    \fill-line {
++      \when-property #'header:partieTitre
++      \column {
++        \fill-line { \italic \fontsize #3 \fromproperty #'header:partieTitre }
++        \combine \null \vspace #1
+       }
+-      \fill-line {
+-        \when-property #'header:partieTexte \column {
+-          \override #'(linewidth . 70)
+-          \fontsize #2 \fromproperty #'header:partieTexte
+-        }
++    }
++    \fill-line {
++      \when-property #'header:partieTexte \column {
++        \override #'(linewidth . 70)
++        \fontsize #2 \fromproperty #'header:partieTexte
+       }
+     }
+   }

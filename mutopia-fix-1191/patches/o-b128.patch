@@ -1,0 +1,12 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly
+index c00373a..997fe6f 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly
+@@ -131,7 +131,6 @@
+ %{ ======== %} \partPageBreak #'(dessus1 dessus2 basse-continue)
+ \pieceToc \markup Ritournelle
+ \includeScore "BBDritournelle"
+-%{ ======== %} \partPageBreak #'(basse-continue)
+ \pieceToc \markup \italic { Com'esser può fra voi }
+ \includeScore "BBEaffliges"
+ \pieceToc \markup Ritournelle

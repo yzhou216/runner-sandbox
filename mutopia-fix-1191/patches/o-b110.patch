@@ -1,0 +1,13 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part-specs.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part-specs.ily
+index fbfb905..779e93a 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part-specs.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part-specs.ily
+@@ -150,7 +150,7 @@
+ 
+             (BBBritournelle)
+             (BBFritournelle
+-             #:music ,#{ \repeat unfold 10 {s1\noBreak} s1 \break
++             #:music ,#{ \repeat unfold 10 {s1} s1 \break
+                          \repeat unfold 11 {s1\noBreak} s1 \break
+                          \repeat unfold 10 {s1\noBreak}
+              #})

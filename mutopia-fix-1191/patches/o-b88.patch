@@ -1,0 +1,13 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAFpsycheFuries/score-basse-continue.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAFpsycheFuries/score-basse-continue.ily
+index 14571ab..09b7a1a 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAFpsycheFuries/score-basse-continue.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAFpsycheFuries/score-basse-continue.ily
+@@ -10,7 +10,7 @@
+     \new Staff <<
+       \global \clef "basse" \includeNotes "basse"
+       \includeFigures "chiffres"
+-      { s1*2 s2. s1 s2.*2 s1*2 s1*24 \pageBreak }
++      { s1*2 s2. s1 s2.*2 s1*2 s1*24 }
+     >>
+   >>
+   \layout { }

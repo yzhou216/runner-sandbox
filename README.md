@@ -134,3 +134,30 @@ mutopia/2026-12-24-review-1191.
   A4; the heading of the first choir of the LWV56 prologue, 2.99 and
   14.48 points in the score, and one heading of the prologue in each
   part, 15.36 points in A4 and 16.36 in letter.  No other grob.
+- <https://github.com/yzhou216/runner-sandbox/actions/runs/51797455216>
+  (run K, jobs k-* and l-*): at r2-h8 83e7c36e3, the incipit overrides
+  of LWV22 and LWV56 put back in each subset, the four argument spaces
+  of LWV08 put back three at a time, the max-stretch overrides of LWV56
+  put back in layout.ily and in part.ly apart, and the font settings of
+  the LWV22 title and the LWV56 headings and of the LWV05 and LWV08
+  entree texts each removed alone.  The right alignment and the padding
+  of the incipit each clear the 288 contacts of incipit staff lines with
+  the bracket.  Without `\abs-fontsize #12`, the LWV22 title ends within
+  the staves.
+- <https://github.com/yzhou216/runner-sandbox/actions/runs/51800158731>
+  (run L, jobs m-* and n-*): at r2-h8, the heads with the gaps between
+  systems measured as well, a page being compressed where two staves of
+  one system are less than 5 staff spaces apart edge to edge or two
+  systems less than 8, 0.02 staff spaces of tolerance; each of the 153
+  break commands and staff sizes removed alone; each autoBeaming setting
+  removed alone; each setting of the LWV56 headings and of the entree
+  text of LWV05 and LWV08 removed alone.  288 of 291 jobs succeed, 3 are
+  skipped.  Compressed pages at the head, A4 and letter: LWV05 7 and 6,
+  LWV08 28 and 21, LWV22 23 and 18, LWV56 score 28 and 32.
+- run M (jobs o-*): r3-h2 b8b19aa8c, r2-h8 with the autoBeaming
+  settings and the `\noBreak` after bar 25 of BDApsycheRoi back, the
+  incipit padding back, and the LWV22 title without `\abs-fontsize #12`:
+  the heads, the break screen again for the outputs with sung staves,
+  chains of break removals, the spacing settings each removed alone, the
+  Partie text of LWV05, the incipit Y-offset, the commands renamed for
+  the warnings, and the old auto-beam setting of LWV05 put back.

@@ -1,0 +1,12 @@
+diff --git i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/common/common.ily w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/common/common.ily
+index 84a30b9..ae5e35e 100644
+--- i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/common/common.ily
++++ w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/common/common.ily
+@@ -66,7 +66,6 @@
+   obsolete-before-title-space = 0.1 \mm  score-markup-spacing.basic-distance = #(/ obsolete-before-title-space staff-space)
+   obsolete-between-title-space = 0.1 \mm  markup-markup-spacing.basic-distance = #(/ obsolete-between-title-space staff-space)
+ 
+-  obsolete-between-system-space = 12 \mm  system-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space)  score-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space)
+ 
+   ragged-last-bottom = ##t
+   \include "common/titling.ily"

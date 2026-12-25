@@ -1,0 +1,12 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly
+index c00373a..aee2df7 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly
+@@ -219,7 +219,6 @@
+ %{ ======== %} \partPageBreak #'(basse-continue)
+ \pieceToc \markup { Première Nymphe : \italic { Aimable jeunesse, suivez la tendresse }}
+ \includeScore "CFFnymphe"
+-%{ ======== %} \partPageBreak #'(basse-continue)
+ \pieceToc \markup { Deuxième et troisième Nymphes : \italic { Chacun est obligé d'aimer à son tour }}
+ \includeScore "CFGnymphes"
+ \actEnd \markup { "FIN DU SECOND ACTE" }

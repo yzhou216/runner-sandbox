@@ -1,0 +1,12 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly
+index c00373a..60ff871 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly
+@@ -197,7 +197,6 @@
+ }
+ \pieceTocTitle "Ritournelle"
+ \includeScore "CEAritournelle"
+-%{ ======== %} \partPageBreak #'(basse-continue)
+ \pieceToc \markup { Psyché, une Nymphe, Zéphir, l'Amour }
+ \includeScore "CEBpsycheNympheZephirAmour"
+ %%

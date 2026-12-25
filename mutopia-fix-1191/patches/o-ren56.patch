@@ -1,0 +1,239 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/common14.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/common14.ily
+index e087bef2ba..ef16959735 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/common14.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/common14.ily
+@@ -14,27 +14,27 @@
+ %%%
+ \paper {
+   bookTitleMarkup = \markup \when-property #'header:title \column {
+-  \combine \null \vspace #9
++  \combine \null \sceaux-vspace #9
+   \fill-line { \fontsize #11 \italic \fromproperty #'header:composer
+ }
+-\combine \null \vspace #1
++\combine \null \sceaux-vspace #1
+ \fill-line { \fontsize #11 \italic \fromproperty #'header:poet }
+-\combine \null \vspace #9
++\combine \null \sceaux-vspace #9
+ \fill-line { \fontsize #13 \fromproperty #'header:title }
+-\combine \null \vspace #9
++\combine \null \sceaux-vspace #9
+ \fill-line { \postscript "-20 0 moveto 40 0 rlineto stroke" }
+-\combine \null \vspace #9
++\combine \null \sceaux-vspace #9
+ \fill-line { \fontsize #6 \fromproperty #'header:date }
+-\combine \null \vspace #1
++\combine \null \sceaux-vspace #1
+ \on-the-fly #(lambda (layout props arg)
+                (if (*part*)
+                    (interpret-markup layout props
+-                                     (markup #:fill-line (#:column (#:vspace 6
++                                     (markup #:fill-line (#:column (#:sceaux-vspace 6
+                                                                              #:fill-line (#:fontsize 6 (*part-name*))))))
+                    empty-stencil))
+ \fill-line {
+   \when-property #'header:arrangement \column {
+-    \combine \null \vspace #6
++    \combine \null \sceaux-vspace #6
+     \fill-line { \fontsize #3 \fromproperty #'header:arrangement }
+   }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/common16.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/common16.ily
+index 7cb33335bb..4094466bc7 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/common16.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/common16.ily
+@@ -14,27 +14,27 @@
+ %%%
+ \paper {
+   bookTitleMarkup = \markup \when-property #'header:title \column {
+-  \combine \null \vspace #8
++  \combine \null \sceaux-vspace #8
+   \fill-line { \fontsize #10 \italic \fromproperty #'header:composer
+ }
+-\combine \null \vspace #1
++\combine \null \sceaux-vspace #1
+ \fill-line { \fontsize #10 \italic \fromproperty #'header:poet }
+-\combine \null \vspace #8
++\combine \null \sceaux-vspace #8
+ \fill-line { \fontsize #12 \fromproperty #'header:title }
+-\combine \null \vspace #8
++\combine \null \sceaux-vspace #8
+ \fill-line { \postscript "-20 0 moveto 40 0 rlineto stroke" }
+-\combine \null \vspace #8
++\combine \null \sceaux-vspace #8
+ \fill-line { \fontsize #5 \fromproperty #'header:date }
+-\combine \null \vspace #1
++\combine \null \sceaux-vspace #1
+ \on-the-fly #(lambda (layout props arg)
+                (if (*part*)
+                    (interpret-markup layout props
+-                                     (markup #:fill-line (#:column (#:vspace 4
++                                     (markup #:fill-line (#:column (#:sceaux-vspace 4
+                                                                              #:fill-line (#:fontsize 4 (*part-name*))))))
+                    empty-stencil))
+ \fill-line {
+   \when-property #'header:arrangement \column {
+-    \combine \null \vspace #4
++    \combine \null \sceaux-vspace #4
+     \fill-line { \fontsize #3 \fromproperty #'header:arrangement }
+   }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/common18.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/common18.ily
+index a4951f517e..29bae60086 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/common18.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/common18.ily
+@@ -26,27 +26,27 @@
+     }
+   }
+   bookTitleMarkup = \markup \when-property #'header:title \column {
+-  \combine \null \vspace #7
++  \combine \null \sceaux-vspace #7
+   \fill-line { \fontsize #9 \italic \fromproperty #'header:composer
+ }
+-\combine \null \vspace #1
++\combine \null \sceaux-vspace #1
+ \fill-line { \fontsize #9 \italic \fromproperty #'header:poet }
+-\combine \null \vspace #7
++\combine \null \sceaux-vspace #7
+ \fill-line { \fontsize #10 \fromproperty #'header:title }
+-\combine \null \vspace #7
++\combine \null \sceaux-vspace #7
+ \fill-line { \postscript "-20 0 moveto 40 0 rlineto stroke" }
+-\combine \null \vspace #7
++\combine \null \sceaux-vspace #7
+ \fill-line { \fontsize #4 \fromproperty #'header:date }
+-\combine \null \vspace #1
++\combine \null \sceaux-vspace #1
+ \on-the-fly #(lambda (layout props arg)
+                (if (*part*)
+                    (interpret-markup layout props
+-                                     (markup #:fill-line (#:column (#:vspace 4
++                                     (markup #:fill-line (#:column (#:sceaux-vspace 4
+                                                                              #:fill-line (#:fontsize 4 (*part-name*))))))
+                    empty-stencil))
+ \fill-line {
+   \when-property #'header:arrangement \column {
+-    \combine \null \vspace #3
++    \combine \null \sceaux-vspace #3
+     \fill-line { \fontsize #2 \fromproperty #'header:arrangement }
+   }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/common20.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/common20.ily
+index fc8377350e..79d7d04f36 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/common20.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/common20.ily
+@@ -26,27 +26,27 @@
+     }
+   }
+   bookTitleMarkup = \markup \when-property #'header:title \column {
+-  \combine \null \vspace #6
++  \combine \null \sceaux-vspace #6
+   \fill-line { \fontsize #8 \italic \fromproperty #'header:composer
+ }
+-\combine \null \vspace #1
++\combine \null \sceaux-vspace #1
+ \fill-line { \fontsize #8 \italic \fromproperty #'header:poet }
+-\combine \null \vspace #6
++\combine \null \sceaux-vspace #6
+ \fill-line { \fontsize #10 \fromproperty #'header:title }
+-\combine \null \vspace #6
++\combine \null \sceaux-vspace #6
+ \fill-line { \postscript "-20 0 moveto 40 0 rlineto stroke" }
+-\combine \null \vspace #6
++\combine \null \sceaux-vspace #6
+ \fill-line { \fontsize #4 \fromproperty #'header:date }
+-\combine \null \vspace #1
++\combine \null \sceaux-vspace #1
+ \on-the-fly #(lambda (layout props arg)
+                (if (*part*)
+                    (interpret-markup layout props
+-                                     (markup #:fill-line (#:column (#:vspace 3
++                                     (markup #:fill-line (#:column (#:sceaux-vspace 3
+                                                                              #:fill-line (#:fontsize 4 (*part-name*))))))
+                    empty-stencil))
+ \fill-line {
+   \when-property #'header:arrangement \column {
+-    \combine \null \vspace #3
++    \combine \null \sceaux-vspace #3
+     \fill-line { \fontsize #2 \fromproperty #'header:arrangement }
+   }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/markup.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/markup.ily
+index f07a5016e8..e61bed12df 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/markup.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/markup.ily
+@@ -4,7 +4,7 @@
+ %%%
+ %%% Markup commands
+ %%% ===============
+-%%%   \vspace <amount>
++%%%   \sceaux-vspace <amount>
+ %%%     like \hspace, but for vertical space
+ %%%
+ %%%   \smallCaps <string>
+@@ -29,7 +29,7 @@
+ %%%   \wordwrap-center-lines <markup-list>
+ %%%     make a markup list composed centered lines of text.
+ 
+-#(define-markup-command (vspace layout props amount) (number?)
++#(define-markup-command (sceaux-vspace layout props amount) (number?)
+    "This produces a invisible object taking vertical space."
+    (let ((amount (* amount 3.0)))
+      (if (> amount 0)
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/titling.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/titling.ily
+index 823c7c9e03..bd5b200079 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/titling.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/titling.ily
+@@ -157,16 +157,16 @@
+    (interpret-markup layout props
+                      (if (*part*)
+                          (markup #:pad-markup 2 #:fill-line (#:fontsize 6 arg))
+-                         (markup #:column (#:vspace 3
++                         (markup #:column (#:sceaux-vspace 3
+                                                     #:pad-markup 3 #:fill-line (#:fontsize 6 arg))))))
+ 
+ #(define-markup-command (scene layout props arg) (markup?)
+    (interpret-markup layout props
+                      (if (*part*)
+                          (markup #:pad-markup 0.5 #:fill-line (#:fontsize 4 arg))
+-                         (markup #:column (#:vspace 1
++                         (markup #:column (#:sceaux-vspace 1
+                                                     #:fill-line (#:fontsize 4 arg)
+-                                                    #:vspace 1)))))
++                                                    #:sceaux-vspace 1)))))
+ 
+ #(define-markup-command (scene-description layout props arg) (markup?)
+    (interpret-markup layout props
+@@ -174,7 +174,7 @@
+                          empty-markup
+                          (markup #:column (#:fill-line (#:override '(line-width . 80)
+                                                                    #:fontsize 2 arg)
+-                                                       #:vspace 1)))))
++                                                       #:sceaux-vspace 1)))))
+ 
+ #(define-markup-command (title layout props arg) (markup?)
+    (interpret-markup layout props
+@@ -198,9 +198,9 @@
+                                         default))))
+ \paper {
+   tocTitleMarkup = \markup \column {
+-    \combine \null \vspace #2
++    \combine \null \sceaux-vspace #2
+     \fontsize #6 \fill-line { \paper-prop #'tocTitle "TABLE OF CONTENTS" }
+-    \combine \null \vspace #2
++    \combine \null \sceaux-vspace #2
+   }
+   tocPieceMarkup = \markup \fill-line {
+     \line-width-ratio #0.7 \fill-line {
+@@ -218,9 +218,9 @@
+     \fill-line { \fromproperty #'toc:text }
+   }
+   tocActMarkup = \markup \large \italic \column {
+-    \combine \null \vspace #1
++    \combine \null \sceaux-vspace #1
+     \fontsize #2 \fill-line { \fromproperty #'toc:text }
+-    \combine \null \vspace #1
++    \combine \null \sceaux-vspace #1
+   }
+ }
+ 

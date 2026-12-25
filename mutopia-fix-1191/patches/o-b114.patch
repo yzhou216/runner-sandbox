@@ -1,0 +1,13 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part-specs.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part-specs.ily
+index fbfb905..b359fc1 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part-specs.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part-specs.ily
+@@ -152,7 +152,7 @@
+             (BBFritournelle
+              #:music ,#{ \repeat unfold 10 {s1\noBreak} s1 \break
+                          \repeat unfold 11 {s1\noBreak} s1 \break
+-                         \repeat unfold 10 {s1\noBreak}
++                         \repeat unfold 10 {s1}
+              #})
+ 
+             (CAAsymphonie)

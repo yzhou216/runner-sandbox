@@ -1,0 +1,13 @@
+diff --git i/ftp/LullyJB/LWV05/lwv05/lwv05-lys/common/titling.ily w/ftp/LullyJB/LWV05/lwv05/lwv05-lys/common/titling.ily
+index c7b8e20..33cc4d6 100644
+--- i/ftp/LullyJB/LWV05/lwv05/lwv05-lys/common/titling.ily
++++ w/ftp/LullyJB/LWV05/lwv05/lwv05-lys/common/titling.ily
+@@ -55,7 +55,7 @@ balletScoreTitleMarkup = \markup \override #'(baseline-skip . 3) \column {
+       \fill-line {
+         \when-property #'header:partieTexte \column {
+           \override #'(linewidth . 70)
+-          \fontsize #2 \fromproperty #'header:partieTexte
++          \fromproperty #'header:partieTexte
+         }
+       }
+     }

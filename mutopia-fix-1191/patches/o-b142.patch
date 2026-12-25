@@ -1,0 +1,12 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly
+index c00373a..7bf66da 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly
+@@ -335,7 +335,6 @@
+ %{ ======== %} \partPageBreak #'(basse-continue)
+ \pieceToc \markup { Apollon : \italic { Unissons-nous, troupe immortelle }}
+ \includeScore "FDEapollon"
+-%{ ======== %} \partPageBreak #'(basse basse-continue)
+ \pieceTocAndTitle \markup CHŒUR \markup { Chœur : \italic { Célébrons ce grand jour }}
+ \includeScore "FDFchoeur"
+ \pieceToc \markup Ritournelle

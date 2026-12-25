@@ -1,0 +1,12 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly
+index c00373a..387ab46 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly
+@@ -92,7 +92,6 @@
+     page \page-refII #'AACchoeur .
+   }
+ }
+-%{ ======== %} \partPageBreak #'(basse-continue)
+ \pieceToc \markup { Vénus : \italic { Pourquoi du ciel m'obliger à descendre }}
+ \includeScore "AAHvenus"
+ %{ ======== %} \partPageBreak #'(basse-continue)

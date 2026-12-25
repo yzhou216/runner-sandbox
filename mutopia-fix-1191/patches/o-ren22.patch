@@ -1,0 +1,593 @@
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/AAsonnetRoi.ily w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/AAsonnetRoi.ily
+index 619959c725..d384006e60 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/AAsonnetRoi.ily
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/AAsonnetRoi.ily
+@@ -1,6 +1,6 @@
+ \markuplist {
+   \act "LES PLAISIRS DE L'ÎLE ENCHANTÉE"
+-  \vspace #3
++  \sceaux-vspace #3
+   \scene-description \justify {
+     Course de bague, collation ornée de machines, comédie de Molière
+     intitulée la Princesse d'Élide, mêlée de danse et de musique, ballet
+@@ -8,7 +8,7 @@
+     magnifiques, faites par le Roi à Versailles le 7 mai 1664, et
+     continuées plusieurs autres jours.
+   }
+-  \vspace #3
++  \sceaux-vspace #3
+   \paragraph {
+     Le Roi, voulant donner aux Reines et à toute sa cour le plaisir de
+     quelques fêtes peu communes, dans un lieu orné de tous les agréments
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BBacteI.ily w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BBacteI.ily
+index ed7103a346..c7841d59cf 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BBacteI.ily
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BBacteI.ily
+@@ -1,8 +1,8 @@
+ \pageBreak
+ \markup \column {
+-  \combine \null \vspace #10
++  \combine \null \sceaux-vspace #10
+   \fill-line { \scene \line { NOMS DES ACTEURS DE LE COMÉDIE } }
+-  \combine \null \vspace #3
++  \combine \null \sceaux-vspace #3
+   \fill-line {
+     \override #'(baseline-skip . 4) \large \column {
+       \line { LA PRINCESSE D'ÉLIDE : \italic { Mademoiselle de Molière } }
+@@ -27,9 +27,9 @@
+ \tocPiece "Scène Première"
+ \markuplist {
+   \act "ACTE PREMIER"
+-  \vspace #1
++  \sceaux-vspace #1
+   \title \line { ARGUMENT }
+-  \vspace #1
++  \sceaux-vspace #1
+   \paragraph \italic {
+     Cette chasse qui se préparait ainsi, était celle d'un prince
+     d'Élide, lequel étant d'humeur galante et magnifique, et
+@@ -48,7 +48,7 @@
+     loua de son amour, au lieu de l'en blâmer, en des termes fort
+     galants.
+   }
+-  \scene-description \wordwrap-center \smallCaps { Euryale, Arbate. }
++  \scene-description \wordwrap-center \sceaux-small-caps { Euryale, Arbate. }
+   \personnage Arbate
+   \verse-lines {
+     \line { Ce silence rêveur, dont la sombre habitude }
+@@ -255,7 +255,7 @@
+     peur, et leur disant cent choses plaisantes sur son peu de
+     bravoure.
+   }
+-  \scene-description \wordwrap-center \smallCaps { Moron, Arbate, Euryale. }
++  \scene-description \wordwrap-center \sceaux-small-caps { Moron, Arbate, Euryale. }
+   \personnage Moron
+   \didascalie { sans être vu. }
+   \verse-lines {
+@@ -469,8 +469,8 @@
+     fût peut-être bien encore venue à bout de celui-ci.
+   }
+   \scene-description \wordwrap-center {
+-    \smallCaps { La Princesse } et sa suite,
+-    \smallCaps { Aristomène, Théocle, Euryale, Arbate, Moron. }
++    \sceaux-small-caps { La Princesse } et sa suite,
++    \sceaux-small-caps { Aristomène, Théocle, Euryale, Arbate, Moron. }
+   }
+   \personnage Aristomène
+   \verse-lines {
+@@ -531,7 +531,7 @@
+     \line { Les bontés que pour moi votre amour vous inspire. }
+   }
+   \scene "SCÈNE IV"
+-  \scene-description \wordwrap-center \smallCaps { Euryale, Moron, Arbate. }
++  \scene-description \wordwrap-center \sceaux-small-caps { Euryale, Moron, Arbate. }
+   \personnage Moron
+   \verse-lines {
+     \line { Heu ! a-t-on jamais vu de plus farouche esprit ? }
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BCintermedeII.ily w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BCintermedeII.ily
+index 8ea2550a52..0d121cb64c 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BCintermedeII.ily
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BCintermedeII.ily
+@@ -2,9 +2,9 @@
+ \tocPartie "Deuxième intermède"
+ \markuplist {
+   \act "DEUXIÈME INTERMÈDE"
+-  \vspace #1
++  \sceaux-vspace #1
+   \title \line { ARGUMENT }
+-  \vspace #1
++  \sceaux-vspace #1
+   \paragraph \italic {
+     L'agréable Moron laissa aller le Prince pour parler de sa passion
+     naissante aux bois et aux rochers, et faisant retentir partout le
+@@ -23,12 +23,12 @@
+     des ours, et par la fuite de l'autre.
+   }
+   \scene "SCÈNE I"
+-  \scene-description \wordwrap-center \smallCaps { Moron }
++  \scene-description \wordwrap-center \sceaux-small-caps { Moron }
+   \texte {
+     Jusqu'au revoir ; pour moi je reste ici, et j'ai une petite
+     conversation à faire avec ces arbres et ces rochers.
+   }
+-  \vspace #1
++  \sceaux-vspace #1
+   \verse-lines {
+     \line { Bois, prés, fontaines, fleurs qui voyez mon teint blême, }
+     \line { Si vous ne le savez, je vous apprends que j'aime ; }
+@@ -46,7 +46,7 @@
+     \line { Uh uh uh. Voilà un écho qui est bouffon ! }
+   }
+   \scene "SCÈNE II"
+-  \scene-description \wordwrap-center { Un ours, \smallCaps Moron }
++  \scene-description \wordwrap-center { Un ours, \sceaux-small-caps Moron }
+   \personnage Moron
+   \texte {
+     Ah ! Monsieur l'ours, je suis votre serviteur de tout mon "cœur :"
+@@ -74,7 +74,7 @@
+     de cette bête, maintenant que vous l'avez tuée, je m'en vais
+     l'achever, et en triompher avec vous.
+   }
+-  \vspace #1
++  \sceaux-vspace #1
+   \paragraph \italic {
+     Ces heureux chasseurs, n'eurent pas plus tôt remporté cette
+     victoire, que Moron, devenu brave par l'éloignement du péril,
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BDacteII.ily w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BDacteII.ily
+index 68e7dadcfc..b0d627589e 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BDacteII.ily
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BDacteII.ily
+@@ -3,9 +3,9 @@
+ \tocPiece "Scène Première"
+ \markuplist {
+   \act "ACTE DEUXIÈME"
+-  \vspace #1
++  \sceaux-vspace #1
+   \title \line { ARGUMENT }
+-  \vspace #1
++  \sceaux-vspace #1
+   \paragraph \italic {
+ 
+     Le Prince d'Ithaque et la Princesse eurent une conversation fort
+@@ -36,7 +36,7 @@
+ 
+   }
+   \scene "SCÈNE PREMIÈRE"
+-  \scene-description \wordwrap-center \smallCaps { La Princesse, Aglante, Cynthie. }
++  \scene-description \wordwrap-center \sceaux-small-caps { La Princesse, Aglante, Cynthie. }
+ 
+   \personnage "La Princesse"
+   \verse-lines {
+@@ -173,7 +173,7 @@
+ \tocPiece "Scène II"
+ \markuplist {
+   \scene "SCÈNE II"
+-  \scene-description \wordwrap-center \smallCaps {
++  \scene-description \wordwrap-center \sceaux-small-caps {
+     Moron, La Princesse, Aglante, Cynthie, Philis.
+   }
+   \personnage Aglante
+@@ -222,7 +222,7 @@
+ \tocPiece "Scène III"
+ \markuplist {
+   \scene "SCÈNE III"
+-  \scene-description \wordwrap-center \smallCaps {
++  \scene-description \wordwrap-center \sceaux-small-caps {
+     Lycas, La Princesse, Aglante, Cynthie, Philis, Moron.
+   }
+   \personnage Lycas
+@@ -241,7 +241,7 @@
+ \tocPiece "Scène IV"
+ \markuplist {
+   \scene "SCÈNE IV"
+-  \scene-description \wordwrap-center \smallCaps {
++  \scene-description \wordwrap-center \sceaux-small-caps {
+     Le Prince, Euryale, Aristomène, Théocle, La Princesse, Aglante,
+     Cynthie, Philis, Moron.
+   }
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BEAdialogue/score.ily w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BEAdialogue/score.ily
+index 0b3d6e6b26..7073fedfcd 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BEAdialogue/score.ily
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BEAdialogue/score.ily
+@@ -9,7 +9,7 @@
+       \override StaffSymbol.line-count = #1
+     }
+     {
+-      \characterName \markup { \smallCaps Moron \hspace #8 }
++      \characterName \markup { \sceaux-small-caps Moron \hspace #8 }
+       \includeNotes "moron"
+     }
+     \new Staff \withLyrics <<
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BEintermedeIII.ily w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BEintermedeIII.ily
+index 2e0b737bdb..fa12d5da3e 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BEintermedeIII.ily
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BEintermedeIII.ily
+@@ -3,7 +3,7 @@
+ \markuplist {
+   \act "TROISIÈME INTERMÈDE"
+   \scene "SCÈNE I"
+-  \scene-description \wordwrap-center \smallCaps { Moron, Philis. }
++  \scene-description \wordwrap-center \sceaux-small-caps { Moron, Philis. }
+   \personnage Moron
+   \texte {
+     Philis, demeure ici.
+@@ -102,7 +102,7 @@
+     autres. Bon voici justement mon homme.
+   }
+   \scene "SCÈNE II"
+-  \scene-description \wordwrap-center \smallCaps { Satyre, Moron. }
++  \scene-description \wordwrap-center \sceaux-small-caps { Satyre, Moron. }
+ }
+ \includeScore "BEAdialogue"
+ \pieceToc \markup { Satyre : \italic { Je portais dans une cage deux moineaux } }
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BFacteIII.ily w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BFacteIII.ily
+index e3348fa89c..01e4990c02 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BFacteIII.ily
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BFacteIII.ily
+@@ -3,9 +3,9 @@
+ \tocPiece "Scène Première"
+ \markuplist {
+   \act "ACTE TROISIÈME"
+-  \vspace #1
++  \sceaux-vspace #1
+   \title \line { ARGUMENT }
+-  \vspace #1
++  \sceaux-vspace #1
+   \paragraph \italic {
+     La Princesse d'Élide était cependant dans d'étranges "inquiétudes :"
+     le Prince d'Ithaque avait gagné le prix des courses, elle avait
+@@ -21,7 +21,7 @@
+     ne le touchait.
+   }
+   \scene "SCÈNE PREMIÈRE"
+-  \scene-description \wordwrap-center \smallCaps {
++  \scene-description \wordwrap-center \sceaux-small-caps {
+     La Princesse, Aglante, Cynthie, Philis.
+   }
+   \personnage Cynthie
+@@ -45,7 +45,7 @@
+ \tocPiece "Scène II"
+ \markuplist {
+   \scene "SCÈNE II"
+-  \scene-description \wordwrap-center \smallCaps { Euryale, Moron, Arbate. }
++  \scene-description \wordwrap-center \sceaux-small-caps { Euryale, Moron, Arbate. }
+   \personnage Euryale
+   \texte {
+     "Ah !" Moron, je te l'avoue, j'ai été enchanté, et jamais tant de
+@@ -93,7 +93,7 @@
+ \tocPiece "Scène III"
+ \markuplist {
+   \scene "SCÈNE III"
+-  \scene-description \wordwrap-center \smallCaps { La Princesse, Moron. }
++  \scene-description \wordwrap-center \sceaux-small-caps { La Princesse, Moron. }
+   \personnage "La Princesse"
+   \texte {
+     Tu as donc familiarité, Moron, avec le prince "d'Ithaque ?"
+@@ -193,7 +193,7 @@
+ \tocPiece "Scène IV"
+ \markuplist {
+   \scene "SCÈNE IV"
+-  \scene-description \wordwrap-center \smallCaps {
++  \scene-description \wordwrap-center \sceaux-small-caps {
+     La Princesse, Euryale, Moron, Arbate.
+   }
+   \personnage Moron
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BGintermedeIV.ily w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BGintermedeIV.ily
+index b994868cf4..1c428a07ba 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BGintermedeIV.ily
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BGintermedeIV.ily
+@@ -3,7 +3,7 @@
+ \markuplist {
+   \act "QUATRIÈME INTERMÈDE"
+   \scene "SCÈNE I"
+-  \scene-description \wordwrap-center \smallCaps { Philis, Tircis. }
++  \scene-description \wordwrap-center \sceaux-small-caps { Philis, Tircis. }
+   \personnage { Philis }
+   \texte {
+     Viens, Tircis, laissons-les aller, et me dis un peu ton martyre de
+@@ -21,7 +21,7 @@
+     que tu aies composée pour moi.
+   }
+   \scene "SCÈNE II"
+-  \scene-description \wordwrap-center \smallCaps {
++  \scene-description \wordwrap-center \sceaux-small-caps {
+     Moron, Philis, Tircis.
+   }
+   \personnage Moron
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BHacteIV.ily w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BHacteIV.ily
+index 89e8c56f99..b08f9e5909 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BHacteIV.ily
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BHacteIV.ily
+@@ -3,9 +3,9 @@
+ \tocPiece "Scène Première"
+ \markuplist {
+   \act "ACTE QUATRIÈME"
+-  \vspace #1
++  \sceaux-vspace #1
+   \title \line { ARGUMENT }
+-  \vspace #1
++  \sceaux-vspace #1
+   \paragraph \italic {
+     La Princesse espérant par une feinte pouvoir découvrir les
+     sentiments du Prince d'Ithaque, elle lui fit confidence qu'elle
+@@ -22,7 +22,7 @@
+     présence.
+   }
+   \scene "SCÈNE PREMIÈRE"
+-  \scene-description \wordwrap-center \smallCaps {
++  \scene-description \wordwrap-center \sceaux-small-caps {
+     Euryale, La Princesse, Moron.
+   }
+   \personnage "La Princesse"
+@@ -142,7 +142,7 @@
+ \tocPiece "Scène II"
+ \markuplist {
+   \scene "SCÈNE II"
+-  \scene-description \wordwrap-center \smallCaps {
++  \scene-description \wordwrap-center \sceaux-small-caps {
+     La Princesse, Moron.
+   }
+   \personnage "La Princesse"
+@@ -164,7 +164,7 @@
+ \tocPiece "Scène III"
+ \markuplist {
+   \scene "SCÈNE III"
+-  \scene-description \wordwrap-center \smallCaps {
++  \scene-description \wordwrap-center \sceaux-small-caps {
+     La Princesse, Aglante, Moron.
+   }
+   \personnage "La Princesse"
+@@ -209,7 +209,7 @@
+ \tocPiece "Scène IV"
+ \markuplist {
+   \scene "SCÈNE IV"
+-  \scene-description \wordwrap-center \smallCaps {
++  \scene-description \wordwrap-center \sceaux-small-caps {
+     Aristomène, Moron, La Princesse, Aglante.
+   }
+   \personnage Aristomène
+@@ -259,7 +259,7 @@
+ \tocPiece "Scène V"
+ \markuplist {
+   \scene "SCÈNE V"
+-  \scene-description \wordwrap-center \smallCaps {
++  \scene-description \wordwrap-center \sceaux-small-caps {
+     La Princesse, Aglante, Moron.
+   }
+   \personnage "La Princesse"
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BIintermedeV.ily w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BIintermedeV.ily
+index 362d90a094..99834980a2 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BIintermedeV.ily
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BIintermedeV.ily
+@@ -2,7 +2,7 @@
+ \tocPartie "Cinquième intermède"
+ \markuplist {
+   \act "CINQUIÈME INTERMÈDE"
+-  \scene-description \wordwrap-center \smallCaps { Clymène, Philis. }
++  \scene-description \wordwrap-center \sceaux-small-caps { Clymène, Philis. }
+ }
+ \pieceTocTitle "Ritournelle"
+ \includeScore "BIAritournelle"
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BJacteV.ily w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BJacteV.ily
+index c3e692a732..a8df00403c 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BJacteV.ily
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BJacteV.ily
+@@ -3,9 +3,9 @@
+ \tocPiece "Scène Première"
+ \markuplist {
+   \act "ACTE CINQUIÈME"
+-  \vspace #1
++  \sceaux-vspace #1
+   \title \line { ARGUMENT }
+-  \vspace #1
++  \sceaux-vspace #1
+   \paragraph \italic {
+     Il se passait dans le cœur du Prince de Messène des choses bien
+     "différentes ;" la joie que lui avait donnée le Prince d'Ithaque,
+@@ -45,7 +45,7 @@
+     qu'elle se répandit par tous les environs.
+   }
+   \scene "SCÈNE PREMIÈRE"
+-  \scene-description \wordwrap-center \smallCaps {
++  \scene-description \wordwrap-center \sceaux-small-caps {
+     Le Prince Iphitas, Euryale, Moron, Aglante, Cynthie.
+   }
+   \personnage Moron
+@@ -76,7 +76,7 @@
+ \tocPiece "Scène II"
+ \markuplist {
+   \scene "SCÈNE II"
+-  \scene-description \wordwrap-center \smallCaps {
++  \scene-description \wordwrap-center \sceaux-small-caps {
+     La Princesse, Le Prince Iphitas, Euryale, Aglante, Cynthie, Moron.
+   }
+   \personnage "La Princesse"
+@@ -270,7 +270,7 @@
+ \tocPiece "Scène III"
+ \markuplist {
+   \scene "SCÈNE III"
+-  \scene-description \wordwrap-center \smallCaps {
++  \scene-description \wordwrap-center \sceaux-small-caps {
+     Aristomène, Théocle, Le Prince Iphitas, La Princesse, Aglante,
+     Cynthie, Moron.
+   }
+@@ -288,7 +288,7 @@
+     alliance.
+   }
+   \scene "SCÈNE IV"
+-  \scene-description \wordwrap-center \smallCaps {
++  \scene-description \wordwrap-center \sceaux-small-caps {
+     Philis, Aristomène, Théocle, Le Prince Iphitas, La Princesse,
+     Aglante, Cynthie, Moron.
+   }
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/CAballet.ily w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/CAballet.ily
+index bd6f9b6801..de682f2e0d 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/CAballet.ily
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/CAballet.ily
+@@ -63,8 +63,8 @@
+     et Alcine commença des vers, auxquels ses compagnes répondirent,
+     et qui furent à la louange de la Reine Mère du Roi.
+   }
+-  \vspace #1
+-  \scene-description \wordwrap-center \smallCaps { Alcine, Célie, Dircé. }
++  \sceaux-vspace #1
++  \scene-description \wordwrap-center \sceaux-small-caps { Alcine, Célie, Dircé. }
+   \personnage Alcine
+   \verse-lines {
+     \line { Vous à qui je fais part de ma félicité, }
+@@ -199,7 +199,7 @@
+     \line { Dans notre désespoir cherchons notre défense,  }
+     \line { Et ne nous rendons pas au moins sans résistance. }
+   }
+-  \vspace #2
++  \sceaux-vspace #2
+   \fill-line {
+     \line {
+       \column {
+@@ -215,7 +215,7 @@
+       }
+     }
+   }
+-  \vspace #2
++  \sceaux-vspace #2
+   \paragraph {
+     Lorsqu’elles eurent achevé, et qu’Alcine se fut retirée pour aller
+     redoubler les gardes du palais, le concert des violons se fit
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/common.ily w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/common.ily
+index 4e8a83e6c3..808e37c549 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/common.ily
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/common.ily
+@@ -74,7 +74,7 @@
+ \null \null \null \null \null \null
+ \fill-line {
+   \fontsize #12
+-  \apply-fromproperty #make-smallCaps-markup #'header:title
++  \apply-fromproperty #make-sceaux-small-caps-markup #'header:title
+ }
+ \null \null \null \null \null \null
+ \fill-line {
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/marks.ily w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/marks.ily
+index 16db7655d7..d94ca46cd9 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/marks.ily
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/marks.ily
+@@ -1,6 +1,6 @@
+ #(define-markup-command (characteri paper props name) (markup?)
+    (interpret-markup paper props
+-                     (markup #:huge #:smallCaps name)))
++                     (markup #:huge #:sceaux-small-caps name)))
+ 
+ #(define-markup-command (character paper props name) (markup?)
+    (interpret-markup paper props
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/markup.ily w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/markup.ily
+index 9aaa9f3bce..c2ef9c8a8d 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/markup.ily
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/markup.ily
+@@ -4,11 +4,11 @@
+ %%%
+ %%% Markup commands
+ %%% ===============
+-%%%   \vspace <amount>
++%%%   \sceaux-vspace <amount>
+ %%%     like \hspace, but for vertical space
+ %%%
+-%%%   \smallCaps <string>
+-%%%     like built-in \smallCaps, but dealing with accented letters
++%%%   \sceaux-small-caps <string>
++%%%     like built-in \sceaux-small-caps, but dealing with accented letters
+ %%%
+ %%%   \when-property <symbol> <markup>
+ %%%     if symbol is find in properties, interpret the markup
+@@ -29,7 +29,7 @@
+ %%%   \wordwrap-center-lines <markup-list>
+ %%%     make a markup list composed centered lines of text.
+ 
+-#(define-markup-command (vspace layout props amount) (number?)
++#(define-markup-command (sceaux-vspace layout props amount) (number?)
+    "This produces a invisible object taking vertical space."
+    (let ((amount (* amount 3.0)))
+      (if (> amount 0)
+@@ -167,7 +167,7 @@
+ #(use-modules (ice-9 regex))
+ #(define-public string-upper-case string-upcase)
+ 
+-#(define-markup-command (smallCaps layout props text) (markup?)
++#(define-markup-command (sceaux-small-caps layout props text) (markup?)
+    "Turn @code{text}, which should be a string, to small caps.
+ @example
+ \\markup \\small-caps \"Text between double quotes\"
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/music-commands.ily w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/music-commands.ily
+index b8fdc2a41a..5d1440b38c 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/music-commands.ily
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/music-commands.ily
+@@ -180,4 +180,4 @@ instrumentName =
+ 
+ characterName =
+ #(define-music-function (name) (markup?)
+-   #{ \set Staff . instrumentName = \markup \large \smallCaps $name #})
++   #{ \set Staff . instrumentName = \markup \large \sceaux-small-caps $name #})
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/test-markup.ly w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/test-markup.ly
+index a33d718fb7..7c169aeddb 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/test-markup.ly
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/test-markup.ly
+@@ -1,3 +1,3 @@
+ \version "2.26.0"
+ \include "markup.ily"
+-\markup { \smallCaps "éàêèçœæìôÉÀÊÈÇŒÆÌÔéàêèçœæìô" }
++\markup { \sceaux-small-caps "éàêèçœæìôÉÀÊÈÇŒÆÌÔéàêèçœæìô" }
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/titling.ily w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/titling.ily
+index 2a00bae19f..78ffad5ae8 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/titling.ily
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/titling.ily
+@@ -157,16 +157,16 @@
+    (interpret-markup layout props
+                      (if (*part*)
+                          (markup #:pad-markup 2 #:fill-line (#:fontsize 6 arg))
+-                         (markup #:column (#:vspace 3
++                         (markup #:column (#:sceaux-vspace 3
+                                                     #:pad-markup 3 #:fill-line (#:fontsize 6 arg))))))
+ 
+ #(define-markup-command (scene layout props arg) (markup?)
+    (interpret-markup layout props
+                      (if (*part*)
+                          (markup #:pad-markup 0.5 #:fill-line (#:fontsize 4 arg))
+-                         (markup #:column (#:vspace 1
++                         (markup #:column (#:sceaux-vspace 1
+                                                     #:fill-line (#:fontsize 4 arg)
+-                                                    #:vspace 1)))))
++                                                    #:sceaux-vspace 1)))))
+ 
+ #(define-markup-command (scene-description layout props arg) (markup?)
+    (interpret-markup layout props
+@@ -174,7 +174,7 @@
+                          empty-markup
+                          (markup #:column (#:fill-line (#:override '(line-width . 80)
+                                                                    #:fontsize 2 arg)
+-                                                       #:vspace 1)))))
++                                                       #:sceaux-vspace 1)))))
+ 
+ #(define-markup-command (title layout props arg) (markup?)
+    (interpret-markup layout props
+@@ -198,9 +198,9 @@
+                                         default))))
+ \paper {
+   tocTitleMarkup = \markup \column {
+-    \combine \null \vspace #2
++    \combine \null \sceaux-vspace #2
+     \fontsize #6 \fill-line { \paper-prop #'tocTitle "TABLE OF CONTENTS" }
+-    \combine \null \vspace #2
++    \combine \null \sceaux-vspace #2
+   }
+   tocPieceMarkup = \markup \fill-line {
+     \line-width-ratio #(if (< (*staff-size*) 18) 0.7 0.8) \fill-line {
+@@ -218,9 +218,9 @@
+     \fill-line { \fromproperty #'toc:text }
+   }
+   tocActMarkup = \markup \large \italic \column {
+-    \combine \null \vspace #1
++    \combine \null \sceaux-vspace #1
+     \fontsize #2 \fill-line { \fromproperty #'toc:text }
+-    \combine \null \vspace #1
++    \combine \null \sceaux-vspace #1
+   }
+ }
+ 
