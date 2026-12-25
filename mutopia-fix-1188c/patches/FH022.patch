@@ -1,0 +1,11 @@
+--- a/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/BEAmercurePluton/score.ily
++++ b/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/BEAmercurePluton/score.ily
+@@ -23,7 +23,7 @@
+     >> \includeLyrics "paroles"
+     \new Staff <<
+       \instrumentName \markup Basses
+-      { s2.*8 s1 \break }
++      { s2.*8 s1 }
+       \global \includeNotes "basse"
+     >>
+   >>

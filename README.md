@@ -36,3 +36,8 @@ BDCdavidAchis/score.ily:7 (bD018) and AABsaul/score-basse-continue.ily:5
 after bar 61 (bD004) removed; eH0 (colored) = that state with
 CGHchoeur/score.ily:31 after bar 79 (bH032) removed.  eD*, eH*: one more
 break command removed.
+
+Round F (run.txt): parents fD0s/fD0p/fH0 (colored) = those of round E with
+FFCchoeur/score.ily:19 after bar 23 (eD083), DBAsaul/score-basse-continue.ily:5
+after bar 84 (eD043) and CGHchoeur/score.ily:31 after bar 87 (eH031) removed;
+fD*, fH*: one more break command removed.

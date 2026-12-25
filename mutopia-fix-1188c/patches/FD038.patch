@@ -1,0 +1,11 @@
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/DAAsymphonie/score.ily
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/DAAsymphonie/score.ily
+@@ -12,7 +12,7 @@
+       >>
+       \newHaraKiriStaffB <<
+         \global \clef "dessus"
+-        { s1*7 \break \includeNotes "dessus-b2" \break }
++        { s1*7 \includeNotes "dessus-b2" \break }
+       >>
+     >>
+     \newHaraKiriStaff << \global \clef "haute-contre" \includeNotes "haute-contre" >>

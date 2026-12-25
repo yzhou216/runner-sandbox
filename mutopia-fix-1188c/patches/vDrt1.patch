@@ -1,0 +1,38 @@
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CBDjoadab/parts.ily
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CBDjoadab/parts.ily
+@@ -1,30 +1,30 @@
+ \piecePartSpecs #`((dessus1 #:ragged #t
+                             #:music ,#{ s1*9
+-                                        s4 -\markup \column {
++                                        s4 -\markup {
+                                           \line { Ritournelle comme }
+                                           \line { ci-devant page \page-refII #'CBAjoadab . }
+                             } #})
+                    (dessus2 #:ragged #t
+                             #:music ,#{ s1*9
+-                                        s4 -\markup \column {
++                                        s4 -\markup {
+                                           \line { Ritournelle comme }
+                                           \line { ci-devant page \page-refII #'CBAjoadab . }
+                             } #})
+                    (haute-contre #:ragged #t
+                                  #:music ,#{ s1*9
+-                                             s4 -\markup \column {
++                                             s4 -\markup {
+                                                \line { Ritournelle comme }
+                                                \line { ci-devant page \page-refII #'CBAjoadab . }
+                                  } #})
+                    (taille #:ragged #t
+                            #:music ,#{ s1*9
+-                                       s4 -\markup \column {
++                                       s4 -\markup {
+                                          \line { Ritournelle comme }
+                                          \line { ci-devant page \page-refII #'CBAjoadab . }
+                            } #})
+                    (basse #:ragged #t
+                           #:music ,#{ s1*9
+-                                      s4 -\markup \column {
++                                      s4 -\markup {
+                                         \line { Ritournelle comme }
+                                         \line { ci-devant page \page-refII #'CBAjoadab . }
+                           } #})
