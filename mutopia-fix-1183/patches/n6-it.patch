@@ -1,0 +1,48 @@
+diff --git i/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/i-viola.ily w/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/i-viola.ily
+index cc51ea0226..04a743fc63 100644
+--- i/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/i-viola.ily
++++ w/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/i-viola.ily
+@@ -71,7 +71,7 @@ violaFirstMov =  \relative bes {
+     | c8-. r r8. bes16-.
+ 
+     % 60
+-    | as8-. r r8. f16-.-\markup { \italic "dim." }
++    | as8-. r r8. f16-.-\markup { "dim." }
+     | as8-. r r8. d16\p
+     | es4( f
+     | es d)
+diff --git i/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/i-violin2.ily w/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/i-violin2.ily
+index 8f1ad191a4..7bbd8053b2 100644
+--- i/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/i-violin2.ily
++++ w/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/i-violin2.ily
+@@ -54,7 +54,7 @@ violinIIFirstMov =  \relative es' {
+   }
+ 
+   \repeat volta 2 {
+-    bes'16-\markup { \italic "dolce" }
++    bes'16-\markup { "dolce" }
+     | g4( as)
+     | bes8 r r8. c16
+     | f,4( g)
+@@ -88,7 +88,7 @@ violinIIFirstMov =  \relative es' {
+     | as,8-. r r8. c16-.
+ 
+     % 60
+-    | f,8-. r r8. ces'16-.-\markup { \italic "dim." }
++    | f,8-. r r8. ces'16-.-\markup { "dim." }
+     | d,8-. r r8. ces'16(\p
+     | es,8)[-. r16 bes'(] c,!8)[-. r16 as'(]
+     | bes,8)[-. r16 g'(] as,8)[-. r16 f']
+diff --git i/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/iv-viola.ily w/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/iv-viola.ily
+index 9ca9b87e46..886bf535b0 100644
+--- i/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/iv-viola.ily
++++ w/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/iv-viola.ily
+@@ -204,7 +204,7 @@ violaFourthMov =  \relative es' {
+     | es8-. b'-. c-. g-. as-. e-.
+     | f-. es!-. r es-. d-. d'-.
+     | es-. es,-. r g-.-> as-. bes!-.
+-    | c-.\p c,-. c-. c-. c-.-\markup { \italic "cresc." } c-.
++    | c-.\p c,-. c-. c-. c-.-\markup { "cresc." } c-.
+     | c-. c-. c-. c-. c-. c-.
+     | bes-.\fz bes-. bes-. bes-.-\> bes-. bes-.-\!
+ 

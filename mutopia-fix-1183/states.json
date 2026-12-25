@@ -441,5 +441,55 @@
   "patch": "patches/n6-bang2.patch",
   "head": false,
   "fresh": true
+ },
+ {
+  "state": "k130-it",
+  "sha": "5166852b3d7c8fa36d23efccd26eb8f211493ae1",
+  "piece": "MozartWA/KV130/k130",
+  "kind": "variant",
+  "parent": "k130-3-5166852",
+  "patch": "patches/k130-it.patch",
+  "head": false,
+  "fresh": true
+ },
+ {
+  "state": "n1-it",
+  "sha": "4b109b1db508e8ecf163bcdf61a1090c5fdda4ee",
+  "piece": "HaydnFJ/O76/op76-n1",
+  "kind": "variant",
+  "parent": "op76-n1-3-4b109b1",
+  "patch": "patches/n1-it.patch",
+  "head": false,
+  "fresh": true
+ },
+ {
+  "state": "n2-it",
+  "sha": "58bf12b312f4ccf6ef9492cf911d642277391b3f",
+  "piece": "HaydnFJ/O76/op76-n2",
+  "kind": "variant",
+  "parent": "op76-n2-2-58bf12b",
+  "patch": "patches/n2-it.patch",
+  "head": false,
+  "fresh": true
+ },
+ {
+  "state": "n4-it",
+  "sha": "359954d20a14ecae382b921f1dafe8929f2bc586",
+  "piece": "HaydnFJ/O76/op76-n4",
+  "kind": "variant",
+  "parent": "op76-n4-1-359954d",
+  "patch": "patches/n4-it.patch",
+  "head": false,
+  "fresh": true
+ },
+ {
+  "state": "n6-it",
+  "sha": "359954d20a14ecae382b921f1dafe8929f2bc586",
+  "piece": "HaydnFJ/O76/op76-n6",
+  "kind": "variant",
+  "parent": "op76-n6-1-359954d",
+  "patch": "patches/n6-it.patch",
+  "head": false,
+  "fresh": true
  }
 ]

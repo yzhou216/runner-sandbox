@@ -1,0 +1,65 @@
+diff --git i/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/i-viola.ily w/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/i-viola.ily
+index 94a9617989..cbcca132bb 100644
+--- i/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/i-viola.ily
++++ w/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/i-viola.ily
+@@ -123,7 +123,7 @@ violaFirstMov =  \relative f {
+   | d r r8 d'-. r bes-.
+   | r es-. r c-. r  a-. r a-.
+   | bes-! bes-.
+-  bes-.-\markup { \italic "(poco a poco decresc.)" } bes-.
++  bes-.-\markup { "(poco a poco decresc.)" } bes-.
+   bes-. r a-. r
+   | g,-. g'-. g-. g-. g-. r f-. r
+ 
+diff --git i/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/i-violin1.ily w/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/i-violin1.ily
+index 75ce92fd23..a9a9f94372 100644
+--- i/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/i-violin1.ily
++++ w/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/i-violin1.ily
+@@ -122,7 +122,7 @@ violinIFirstMov =  \relative e' {
+   | a r <a, fis'> r
+   | g'8 d'-. d-. d-. d-. r bes-. r
+   | es-. r c-. r a-. r d-. r
+-  | bes4-. r-\markup { \italic "(poco a poco decresc.)" }
++  | bes4-. r-\markup { "(poco a poco decresc.)" }
+   r8 g-. r f!-.
+   | r es-. es-. es-. r es-. r d-.
+ 
+diff --git i/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/i-violin2.ily w/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/i-violin2.ily
+index 2b3b1ae8d2..9cdbc87ade 100644
+--- i/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/i-violin2.ily
++++ w/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/i-violin2.ily
+@@ -127,7 +127,7 @@ violinIIFirstMov =  \relative d' {
+   | es r c r
+   | bes8 bes'-. bes-. bes-. bes-. r g-. r
+   | c-. r a-. r fis-. r fis-. r
+-  | g-! d-.-\markup { \italic "(poco a poco decresc.)" } d-. d-.  d-. r c-. r
++  | g-! d-.-\markup { "(poco a poco decresc.)" } d-. d-.  d-. r c-. r
+   | bes,-. bes'-. bes-. bes-. bes-. r a-. r
+ 
+   % 100
+diff --git i/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/iv-violin1.ily w/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/iv-violin1.ily
+index 4ab2aeee68..8bd476f43b 100644
+--- i/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/iv-violin1.ily
++++ w/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/iv-violin1.ily
+@@ -4,7 +4,7 @@ violinIFourthMov =  \relative f'' {
+   \clef violin
+ 
+   \repeat volta 2 {
+-    f8(-\markup { \italic "mezza voce" } es)
++    f8(-\markup { "mezza voce" } es)
+     | d4( es) c-. d8( c)
+     | bes4( c) \grace { g16[( f e] } f4) g8( a)
+     | bes4-! c-! d-! \grace { es16[( f] } g4)-!\fz
+diff --git i/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/iv-violin2.ily w/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/iv-violin2.ily
+index 973699f9d5..61da969dc4 100644
+--- i/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/iv-violin2.ily
++++ w/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/iv-violin2.ily
+@@ -4,7 +4,7 @@ violinIIFourthMov =  \relative f' {
+   \clef violin
+ 
+   \repeat volta 2 {
+-    f8(-\markup { \italic "mezza voce" } a)
++    f8(-\markup { "mezza voce" } a)
+     | bes4 es,8( f) g4-. f8( es)
+     | d4 c8( bes) a4 bes8( c)
+     | d4-! es-! f-! \grace { g16[( a] } bes4)\fz-!
