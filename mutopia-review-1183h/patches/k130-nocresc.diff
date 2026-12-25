@@ -1,0 +1,44 @@
+--- a/ftp/MozartWA/KV130/k130/k130-lys/violin1-i.ly
++++ b/ftp/MozartWA/KV130/k130/k130-lys/violin1-i.ly
+@@ -41,7 +41,7 @@
+     | f2\p es
+     | d4 r r f'8( d)
+     | \grace { c8 } bes4 a8 bes g4 c
+-    | \LowerText a4:16\deprecatedcresc bes8: c: d: e: f: g:
++    | \LowerText a4:16 bes8: c: d: e: f: g:
+     | a2: a:
+ 
+     % 20
+--- a/ftp/MozartWA/KV130/k130/k130-lys/violin2-i.ly
++++ b/ftp/MozartWA/KV130/k130/k130-lys/violin2-i.ly
+@@ -26,7 +26,7 @@
+     | c8\p c4 c c c8
+     | bes bes4 bes bes d8
+     | <g, e'>8 <g e'>4 <g e'> <g e'> <g e'>8
+-    | f'4:\deprecatedcresc g8: a: bes:\f c: d: e:
++    | f'4: g8: a: bes:\f c: d: e:
+     | f2: f:
+ 
+     % 20
+--- a/ftp/MozartWA/KV130/k130/k130-lys/violin1-iii.ly
++++ b/ftp/MozartWA/KV130/k130/k130-lys/violin1-iii.ly
+@@ -62,7 +62,7 @@
+     | gis'2.\p
+     | a
+     | b
+-    | c8( b) c(\deprecatedcresc b) c( b)
++    | c8( b) c( b) c( b)
+     | c4\f e, d\trill
+     | c2
+   }
+--- a/ftp/MozartWA/KV130/k130/k130-lys/violin2-iii.ly
++++ b/ftp/MozartWA/KV130/k130/k130-lys/violin2-iii.ly
+@@ -58,7 +58,7 @@
+     | r d'\p d
+     | r c c
+     | r d d
+-    | es8( d) es(\deprecatedcresc d) es( d)
++    | es8( d) es( d) es( d)
+     | e!4\f c b\trill
+     | c2
+   }
