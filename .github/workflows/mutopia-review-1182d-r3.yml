@@ -1,0 +1,63 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Third round of the fresh review of MutopiaProject/MutopiaProject#1182
+# (treewide/other-1) at 86aa1bb09: the probe job of
+# mutopia-review-1182d-r2.yml again, with probe.py fixed to find geom.py,
+# in a workflow of its own so that the engrave jobs of the second round
+# keep running.
+name: mutopia review 1182d r3
+on:
+  push:
+    paths:
+      - mutopia-review-1182d/run3.txt
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
+  SESSION: sandbox/mutopia-review-1182d
+defaults:
+  run:
+    shell: bash
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN1: "51701807006"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Probe the PDFs of states of the first run
+        run: |
+          mkdir -p probe
+          while read -r state piece; do
+            [[ -n $state ]] || continue
+            gh run download "$RUN1" --repo "$GITHUB_REPOSITORY" --name "pdfs-$state" --dir "dl/$state"
+            mkdir -p "work/$state"
+            tar --extract --file="dl/$state/pdfs.tar" --directory="work/$state"
+            grep "^$state " "$SESSION/probe-queries.txt" | cut --delimiter=' ' --fields=2- >"q-$state.txt"
+            # shellcheck disable=SC2016
+            nix shell --impure --expr "$PYENV" --command \
+              python3 -I "$SESSION/probe.py" "work/$state/dist/ftp/$piece" "q-$state.txt" \
+              | sed "s/^/$state /" | tee --append probe/probe.txt
+            rm -r --force -- "dl/$state" "work/$state"
+          done <"$SESSION/probe-states.txt"
+      - if: always()
+        run: tar --create --file=probe.tar probe
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: probe
+          path: probe.tar
+          retention-days: 30

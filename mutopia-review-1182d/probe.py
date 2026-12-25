@@ -15,7 +15,8 @@ import zipfile
 import pymupdf
 import shapely
 
-import geom
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import geom  # noqa: E402
 
 
 def members(piecedir):
