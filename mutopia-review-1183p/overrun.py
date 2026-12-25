@@ -85,6 +85,15 @@ def main():
                       or abs((o["geom"].bounds[1] + o["geom"].bounds[3]) / 2 - st["bottom"]) < 0.3]
                 ls = [o for o in ls if abs(o["geom"].bounds[0] - st["x0"]) < 3]
                 return min((o["geom"].bounds[3] - o["geom"].bounds[1] for o in ls), default=0.0)
+            def exact(st):
+                # Unrounded centres of the top and bottom lines of a staff
+                ys = []
+                for y in (st["top"], st["bottom"]):
+                    c = [(o["geom"].bounds[1] + o["geom"].bounds[3]) / 2 for o in staffobjs
+                         if abs((o["geom"].bounds[1] + o["geom"].bounds[3]) / 2 - y) < 0.05
+                         and o["geom"].bounds[0] <= st["x0"] + 3 and o["geom"].bounds[2] >= st["x1"] - 3]
+                    ys.append(c[0] if c else y)
+                return ys[0], ys[1], (ys[1] - ys[0]) / 4
             prev = None
             for si, sy in enumerate(systs):
                 pairs = []
@@ -93,9 +102,11 @@ def main():
                 pairs += [("staff", si, ti, sy[ti - 1], sy[ti]) for ti in range(1, len(sy))]
                 for kind, a_i, b_i, a, b in pairs:
                     w = lw(a)
-                    c = (b["top"] - a["bottom"]) / a["ss"]
-                    e = (b["top"] - a["bottom"] - w) / a["ss"]
-                    print(key, page.number + 1, kind, a_i, b_i, f"{a['ss']:.6f}", f"{b['ss']:.6f}", f"{c:.6f}", f"{e:.6f}",
+                    at, ab, ass = exact(a)
+                    bt, bb, bss = exact(b)
+                    c = (bt - ab) / ass
+                    e = (bt - ab - w) / ass
+                    print(key, page.number + 1, kind, a_i, b_i, f"{ass:.6f}", f"{bss:.6f}", f"{c:.6f}", f"{e:.6f}",
                           f"{w:.4f}", sep="\t", file=go)
                 prev = sy[-1]
         doc.close()
