@@ -10,3 +10,4 @@ run 9: every state of the series of round 5, fmt, identical, strict
 run 10: measure the PDFs of run 9 again, with flags on note heads counted
 run 10b: the same, and compare heads with an index of two digits with the published files
 run 11: round 6, the changed op76-n1 and op76-n2 states, the arco and n6 "!" variants, fmt, identical, strict
+run 12: run 11 again with nixpkgs pinned for the measurement, flags take the source of the note head of their stem, and every head

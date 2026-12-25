@@ -101,6 +101,25 @@ def acc_source(b, links):
     return best[1] if best else None
 
 
+def flag_source(b, name, links):
+    """Link of the note head on the stem of the flag in box b: a flag has
+    no link of its own.  The stem meets the flag at its left edge, which
+    is the right edge of the head of an up stem below the flag and the left
+    edge of the head of a down stem above it."""
+    up = ".u" in name
+    best = None
+    for r, s in links:
+        if r[2] - r[0] > 12:
+            continue
+        edge = r[2] if up else r[0]
+        dy = r[1] - b[3] if up else b[1] - r[3]
+        if abs(edge - b[0]) > 1.5 or not (-4 <= dy <= 80):
+            continue
+        if best is None or dy < best[0]:
+            best = (dy, s)
+    return best[1] if best else None
+
+
 def turned(page):
     """True when the page has more long vertical lines than horizontal."""
     h = v = 0
@@ -227,6 +246,11 @@ def main():
                         sa = acc_source(a["geom"].bounds, links) or sa
                     if b["cls"] == "acc":
                         sb = acc_source(b["geom"].bounds, links) or sb
+                    # The note of a flag, from the note head of its stem
+                    if a["cls"] == "flag":
+                        sa = flag_source(a["geom"].bounds, a["name"], links) or sa
+                    if b["cls"] == "flag":
+                        sb = flag_source(b["geom"].bounds, b["name"], links) or sb
                     fb = lambda g: ",".join(f"{v:.2f}" for v in g.bounds)
                     print(key, pno, a["cls"], a["name"], b["cls"], b["name"], f"{c['area']:.4f}", f"{c['dist']:.4f}",
                           *(f"{v:.2f}" for v in c["reg"]), fb(a["geom"]), fb(b["geom"]),
