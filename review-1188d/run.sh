@@ -93,4 +93,5 @@ python3 -I "$here/midi.py" "$out/midi-letter.json" $(find "$out/plain/letter" -n
 for f in "$out"/plain/*/*.pdf; do
   printf '%s %s\n' "${f#"$out"/plain/}" "$(python3 -I -c 'import fitz,sys; d=fitz.open(sys.argv[1]); print(len(d), round(d[0].rect.width,1), round(d[0].rect.height,1))' "$f")"
 done >"$out/pages.txt"
+if [[ $piece == test ]]; then "$here/gstest.sh" "$out/color/a4/test.ps" >"$out/logs/gstest.log" 2>&1; fi
 rm -rf "$out/tmp"
