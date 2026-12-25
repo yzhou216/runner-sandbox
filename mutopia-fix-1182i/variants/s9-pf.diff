@@ -1,0 +1,13 @@
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesF.ily w/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesF.ily
+index 57e3041c35..ed83c9dd25 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesF.ily
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesF.ily
+@@ -113,7 +113,7 @@ timpanimF = \relative c {
+   r4 d8\pp d r2
+   R1
+   \cueWhile "cellomF" "cello" #UP R1*2
+-  r4 d8\pp d r2 R1*14 \partPageBreak
++  r4 d8\pp d r2 R1*14
+   \trCueWhile "violin1mF" "violin 15ma" #UP c, R1*4
+   d1:16\p\< | <<
+     s1\ff
