@@ -1,0 +1,157 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+--- a/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/i-viola.ily
++++ b/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/i-viola.ily
+@@ -106,7 +106,7 @@
+   | bes1
+   | \repeat unfold 2 { d16-. d'( cis d) fis,-. d'-. e,-. d'-. }
+   | d,1 ~
+-  | d8 r d16( es! d c) bes8 r d16( es d c)
++  | d8 r d16( es d c) bes8 r d16( es d c)
+   | bes4 <as f'>2 f'4
+   | g8-. r es-! f-! g-! r es-! f-!
+   | g1(
+@@ -123,7 +123,7 @@
+   | d r r8 d'-. r bes-.
+   | r es-. r c-. r  a-. r a-.
+   | bes-! bes-.
+-  bes-.-\markup { \italic "(poco a poco decresc.)" } bes-.
++  bes-.-\markup { "(poco a poco decresc.)" } bes-.
+   bes-. r a-. r
+   | g,-. g'-. g-. g-. g-. r f-. r
+ 
+@@ -166,7 +166,7 @@
+   % 130
+   | c1
+   | bes!4 r des4.\fz c8\p
+-  | bes( a! bes c) des4.\fz c8\p
++  | bes( a bes c) des4.\fz c8\p
+   | bes( a bes as) ges\fz bes4 as8\p
+   | ges( f ges as) bes2
+   | a!8-!\f r a-! bes-! c-! r c-! r
+--- a/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/i-violin1.ily
++++ b/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/i-violin1.ily
+@@ -58,7 +58,7 @@
+     | \repeat unfold 2 { as4.\fz g8\p f( e f g) }
+     | as8\fz as4 ges8\p f( es! des es)
+     | f8\fz f4 es8\p des( c bes c)
+-    | des\fz des4 c8\p bes( a! bes a)
++    | des\fz des4 c8\p bes( a bes a)
+     | bes2(\< b)
+ 
+     % 50
+@@ -122,7 +122,7 @@
+   | a r <a, fis'> r
+   | g'8 d'-. d-. d-. d-. r bes-. r
+   | es-. r c-. r a-. r d-. r
+-  | bes4-. r-\markup { \italic "(poco a poco decresc.)" }
++  | bes4-. r-\markup { "(poco a poco decresc.)" }
+   r8 g-. r f!-.
+   | r es-. es-. es-. r es-. r d-.
+ 
+--- a/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/i-violin2.ily
++++ b/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/i-violin2.ily
+@@ -127,7 +127,7 @@
+   | es r c r
+   | bes8 bes'-. bes-. bes-. bes-. r g-. r
+   | c-. r a-. r fis-. r fis-. r
+-  | g-! d-.-\markup { \italic "(poco a poco decresc.)" } d-. d-.  d-. r c-. r
++  | g-! d-.-\markup { "(poco a poco decresc.)" } d-. d-.  d-. r c-. r
+   | bes,-. bes'-. bes-. bes-. bes-. r a-. r
+ 
+   % 100
+--- a/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/i-violoncello.ily
++++ b/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/i-violoncello.ily
+@@ -162,7 +162,7 @@
+   | bes4 r r2
+   | R1
+   | r2 ges4.\fz f8\p
+-  | es( d! es f) ges2
++  | es( d es f) ges2
+   | f8-.\f f'-. r f f, f' f, f'
+   | \repeat unfold 2 { f, f' r f f, f' f, f' }
+   | f,1 ~
+--- a/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/ii-violin1.ily
++++ b/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/ii-violin1.ily
+@@ -21,7 +21,7 @@
+   | as4( g f8) f'
+   | es4( d2)\trill
+   | es4 des,,4..(\trill c32 des)
+-  | c8 c' ~ c16 b( d! c f es c as)
++  | c8 c' ~ c16 b( d c f es c as)
+   | g( as a bes) as,4..( g32 as)
+   | g4r r
+   | c'(\p b c)
+@@ -60,7 +60,7 @@
+   | es4( d8)-. r \tuplet 3/2 { a16[( bes b c des d)] }
+   | es4( d es)
+   | f-\< << { ges2\fermata } { s4-\!-\> s4-\! } >>
+-  | as4( g! as)
++  | as4( g as)
+   | bes-\< << { ces2\fermata } { s4-\!-\> s4-\! } >>
+   | ces4( bes ces)
+ 
+@@ -101,7 +101,7 @@
+   | a4 bes2\fz
+   | b4 c4.( bes8)
+   | a2( bes4)
+-  | g2( as!4)
++  | g2( as4)
+ 
+   % 60
+   | as2( g4)
+--- a/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/ii-violin2.ily
++++ b/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/ii-violin2.ily
+@@ -71,7 +71,7 @@
+   | es'4(\p d es)
+   | f( g) r
+   | r ges,(\fz f)
+-  | r as(\fz g!)
++  | r as(\fz g)
+   | r4 bes8.( as16 g8 c)
+   | \tuplet 3/2 {
+     c16[( es f) a-. f-. es]-.
+--- a/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/iv-violin1.ily
++++ b/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/iv-violin1.ily
+@@ -4,7 +4,7 @@
+   \clef violin
+ 
+   \repeat volta 2 {
+-    f8(-\markup { \italic "mezza voce" } es)
++    f8(-\markup { "mezza voce" } es)
+     | d4( es) c-. d8( c)
+     | bes4( c) \grace { g16[( f e] } f4) g8( a)
+     | bes4-! c-! d-! \grace { es16[( f] } g4)-!\fz
+@@ -128,7 +128,7 @@
+   | \acciaccatura g8 f4( es8 d) c4 d\fz-!
+ 
+   % 90
+-  | e8( f g a!) bes4-! e,-!
++  | e8( f g a) bes4-! e,-!
+   | f\trill e f\trill e
+   | f\trill e f a,8-. bes-.
+   | c( a) c-. d-. es!( c) es-. f-.
+--- a/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/iv-violin2.ily
++++ b/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/iv-violin2.ily
+@@ -4,7 +4,7 @@
+   \clef violin
+ 
+   \repeat volta 2 {
+-    f8(-\markup { \italic "mezza voce" } a)
++    f8(-\markup { "mezza voce" } a)
+     | bes4 es,8( f) g4-. f8( es)
+     | d4 c8( bes) a4 bes8( c)
+     | d4-! es-! f-! \grace { g16[( a] } bes4)\fz-!
+--- a/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/iv-violoncello.ily
++++ b/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/iv-violoncello.ily
+@@ -149,7 +149,7 @@
+   | R1
+   | r8 es'[( d c)] b4-! r
+   | R1
+-  | r8 a[( bes! c)] d4-! r
++  | r8 a[( bes c)] d4-! r
+   | r d( c) r
+ 
+   % 120

@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+--- a/ftp/HandelGF/hallelujah/hallelujah-lys/bass.ly
++++ b/ftp/HandelGF/hallelujah/hallelujah-lys/bass.ly
+@@ -7,7 +7,6 @@
+ 
+ BassNotes = \relative c {
+ 
+-  \autoBeamOff
+   \key d \major
+   \time 4/4
+   \clef bass

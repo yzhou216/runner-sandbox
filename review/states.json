@@ -4,76 +4,159 @@
   "tag": "k130",
   "piece": "MozartWA/KV130/k130",
   "sha": "b11a5b681b05c4a9795985047f6c4955f178b89b",
-  "patch": ""
+  "patch": "",
+  "plain": ""
  },
  {
   "state": "hallelujah",
   "tag": "hallelujah",
   "piece": "HandelGF/hallelujah",
   "sha": "b11a5b681b05c4a9795985047f6c4955f178b89b",
-  "patch": ""
+  "patch": "",
+  "plain": ""
  },
  {
   "state": "vivaldi-o3",
   "tag": "vivaldi-o3",
   "piece": "VivaldiA/O3/vivaldi-o3",
   "sha": "b11a5b681b05c4a9795985047f6c4955f178b89b",
-  "patch": ""
+  "patch": "",
+  "plain": ""
  },
  {
   "state": "op76-n1",
   "tag": "op76-n1",
   "piece": "HaydnFJ/O76/op76-n1",
   "sha": "b11a5b681b05c4a9795985047f6c4955f178b89b",
-  "patch": ""
+  "patch": "",
+  "plain": ""
  },
  {
   "state": "op76-n2",
   "tag": "op76-n2",
   "piece": "HaydnFJ/O76/op76-n2",
   "sha": "b11a5b681b05c4a9795985047f6c4955f178b89b",
-  "patch": ""
+  "patch": "",
+  "plain": ""
  },
  {
   "state": "op76-n3",
   "tag": "op76-n3",
   "piece": "HaydnFJ/O76/op76-n3",
   "sha": "b11a5b681b05c4a9795985047f6c4955f178b89b",
-  "patch": ""
- },
- {
-  "state": "op76-n4",
-  "tag": "op76-n4",
-  "piece": "HaydnFJ/O76/op76-n4",
-  "sha": "b11a5b681b05c4a9795985047f6c4955f178b89b",
-  "patch": ""
+  "patch": "",
+  "plain": ""
  },
  {
   "state": "op76-n5",
   "tag": "op76-n5",
   "piece": "HaydnFJ/O76/op76-n5",
   "sha": "b11a5b681b05c4a9795985047f6c4955f178b89b",
-  "patch": ""
+  "patch": "",
+  "plain": ""
  },
  {
-  "state": "op76-n6",
-  "tag": "op76-n6",
-  "piece": "HaydnFJ/O76/op76-n6",
+  "state": "n5-nobeam",
+  "tag": "op76-n5",
+  "piece": "HaydnFJ/O76/op76-n5",
   "sha": "b11a5b681b05c4a9795985047f6c4955f178b89b",
-  "patch": ""
+  "patch": "n5-nobeam.patch",
+  "plain": ""
  },
  {
-  "state": "k130-nobeam",
+  "state": "hal-nostemdown",
+  "tag": "hallelujah",
+  "piece": "HandelGF/hallelujah",
+  "sha": "b11a5b681b05c4a9795985047f6c4955f178b89b",
+  "patch": "hal-nostemdown.patch",
+  "plain": ""
+ },
+ {
+  "state": "hal-autobeam",
+  "tag": "hallelujah",
+  "piece": "HandelGF/hallelujah",
+  "sha": "b11a5b681b05c4a9795985047f6c4955f178b89b",
+  "patch": "hal-autobeam.patch",
+  "plain": ""
+ },
+ {
+  "state": "k130-nobeam2",
   "tag": "k130",
   "piece": "MozartWA/KV130/k130",
   "sha": "b11a5b681b05c4a9795985047f6c4955f178b89b",
-  "patch": "k130-nobeam.patch"
+  "patch": "k130-nobeam2.patch",
+  "plain": ""
  },
  {
-  "state": "n1-nostaffsize",
+  "state": "k130-code",
+  "tag": "k130",
+  "piece": "MozartWA/KV130/k130",
+  "sha": "b11a5b681b05c4a9795985047f6c4955f178b89b",
+  "patch": "k130-code.patch",
+  "plain": ""
+ },
+ {
+  "state": "n1-code",
   "tag": "op76-n1",
   "piece": "HaydnFJ/O76/op76-n1",
   "sha": "b11a5b681b05c4a9795985047f6c4955f178b89b",
-  "patch": "n1-nostaffsize.patch"
+  "patch": "n1-code.patch",
+  "plain": ""
+ },
+ {
+  "state": "n2-code",
+  "tag": "op76-n2",
+  "piece": "HaydnFJ/O76/op76-n2",
+  "sha": "b11a5b681b05c4a9795985047f6c4955f178b89b",
+  "patch": "n2-code.patch",
+  "plain": ""
+ },
+ {
+  "state": "n3-code",
+  "tag": "op76-n3",
+  "piece": "HaydnFJ/O76/op76-n3",
+  "sha": "b11a5b681b05c4a9795985047f6c4955f178b89b",
+  "patch": "n3-code.patch",
+  "plain": ""
+ },
+ {
+  "state": "n4-code",
+  "tag": "op76-n4",
+  "piece": "HaydnFJ/O76/op76-n4",
+  "sha": "b11a5b681b05c4a9795985047f6c4955f178b89b",
+  "patch": "n4-code.patch",
+  "plain": ""
+ },
+ {
+  "state": "n5-code",
+  "tag": "op76-n5",
+  "piece": "HaydnFJ/O76/op76-n5",
+  "sha": "b11a5b681b05c4a9795985047f6c4955f178b89b",
+  "patch": "n5-code.patch",
+  "plain": ""
+ },
+ {
+  "state": "n6-code",
+  "tag": "op76-n6",
+  "piece": "HaydnFJ/O76/op76-n6",
+  "sha": "b11a5b681b05c4a9795985047f6c4955f178b89b",
+  "patch": "n6-code.patch",
+  "plain": ""
+ },
+ {
+  "state": "vivaldi-plain",
+  "tag": "vivaldi-o3",
+  "piece": "VivaldiA/O3/vivaldi-o3",
+  "sha": "b11a5b681b05c4a9795985047f6c4955f178b89b",
+  "patch": "",
+  "plain": "1"
+ },
+ {
+  "state": "k130-plain",
+  "tag": "k130",
+  "piece": "MozartWA/KV130/k130",
+  "sha": "b11a5b681b05c4a9795985047f6c4955f178b89b",
+  "patch": "",
+  "plain": "1"
  }
 ]

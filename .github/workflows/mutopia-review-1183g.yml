@@ -46,6 +46,7 @@ jobs:
       SHA: ${{ matrix.sha }}
       PATCH: ${{ matrix.patch }}
       PUBTAG: ${{ matrix.tag }}
+      PLAIN: ${{ matrix.plain }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -80,13 +81,15 @@ jobs:
           wc --lines "$work/inkjobs.txt"
           start=$SECONDS
           mapfile -t jobs <"$work/inkjobs.txt"
-          nix shell --impure --expr "$PYENV" --command python3 -I sandbox/review/svgink.py "$res" "${jobs[@]}"
+          if [[ $PLAIN != 1 ]]; then
+            nix shell --impure --expr "$PYENV" --command python3 -I sandbox/review/svgink.py "$res" "${jobs[@]}"
+          fi
           printf 'ink seconds %d\n' $((SECONDS - start)) >>"$res/times.txt"
           mkdir --parents "$res/samples"
           head --lines=1 "$work/inkjobs.txt" | cut --delimiter=: --fields=4- | xargs --no-run-if-empty cp --target-directory="$res/samples"
-          wc --lines "$res"/*.jsonl
+          wc --lines "$res"/*.jsonl || true
       - name: Compare with the published files
-        if: env.PATCH == ''
+        if: env.PATCH == '' && env.PLAIN != '1'
         run: |
           work=$RUNNER_TEMP/work/$TAG res=$GITHUB_WORKSPACE/results/$TAG
           bash sandbox/review/fetch-published.sh "$PIECE" "$work/pub"
@@ -97,6 +100,11 @@ jobs:
         run: |
           work=$RUNNER_TEMP/work/$TAG res=$GITHUB_WORKSPACE/results/$TAG
           nix shell --impure --expr "$PYENV" --command python3 -I sandbox/review/crops.py "$TAG" sandbox/review/crops.txt "$work/new/pdf" "$res/crops"
+      - name: Find words in the PDFs
+        if: hashFiles('sandbox/review/words.txt') != ''
+        run: |
+          work=$RUNNER_TEMP/work/$TAG res=$GITHUB_WORKSPACE/results/$TAG
+          nix shell --impure --expr "$PYENV" --command python3 -I sandbox/review/words.py "$TAG" sandbox/review/words.txt "$work/new/pdf" | tee "$res/words.txt"
       - name: Pack the results
         if: always()
         run: |

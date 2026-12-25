@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+--- a/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/i-viola.ily
++++ b/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/i-viola.ily
+@@ -71,8 +71,8 @@
+   | f8 r a' g4.
+   | f e
+   | d16-! f32( g) a-. g-. f-. e-. d-. c-. bes-. a-. gis4.
+-  | a8 r cis[( d)] r f[(
+-  | e)] r e[( f)] r d(
++  | a8 r cis[( d)] r f(
++  | e) r e[( f)] r d(
+   | a') a,-. a-. a-. r r
+ 
+   \bar "||"
+--- a/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/i-violin2.ily
++++ b/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/i-violin2.ily
+@@ -81,8 +81,8 @@
+   | c8 r r r16 g'32( a) bes-. a-. g-. f-. e-. d-. c-. bes-.
+   | a8 r r r16 e'32( f) g-. f-. e-. d-. cis-. bes!-. a-. g-.
+   | f16-! f32( g) a g f e d c bes a gis8 d' d
+-  | cis r e[( f)] r a[(
+-  | g)] r cis[( d)] r f(
++  | cis r e[( f)] r a(
++  | g) r cis[( d)] r f(
+   | e) a,-. a-. a-. r r
+ 
+   \bar "||"

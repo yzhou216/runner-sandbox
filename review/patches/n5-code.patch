@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+--- a/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/ii-viola.ily
++++ b/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/ii-viola.ily
+@@ -67,7 +67,7 @@
+   % 50
+   | << a2.\fermata { s2\> s4\! } >> d,4\p
+   | g( b d) b8.( g16)
+-  | cis!2( dis!4) dis,
++  | cis!2( dis4) dis,
+   | e!( g b) g8.( e16)
+   | eis!2 eis'!
+   | \repeat unfold 2 { fis8(-. fis-. fis-. fis)-. }
+--- a/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/iii-violin1.ily
++++ b/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/iii-violin1.ily
+@@ -20,9 +20,9 @@
+     | gis8( a) b,4-. ais'8( b)
+ 
+     % 10
+-    | b,4-. fis'8( g!) a,!4-.
++    | b,4-. fis'8( g) a,!4-.
+     | gis'8( a) a,4-. cis'8( d)
+-    | ais( b) fis( g!) ais( b)
++    | ais( b) fis( g) ais( b)
+     | fis( g) dis( e) ais,( b)
+     | fis( g) dis( e fis g)
+     | dis( e fis g a b)
+--- a/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/iv-violin1.ily
++++ b/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/iv-violin1.ily
+@@ -253,7 +253,7 @@
+   | R2*3
+   | c8\p c c c
+   | c c c c
+-  | b-.\f b16( cis!) dis8-. dis16( e)
++  | b-.\f b16( cis) dis8-. dis16( e)
+   | fis8-. fis16( g) a8-. dis,-.
+   | e-. e16( fis) g8-. g16( a)
+ 

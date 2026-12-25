@@ -43,7 +43,11 @@ svg)
   # shellcheck source=/dev/null
   source build-aux/piece-files.sh
   settings=$work/settings.ly
-  cp -- "$here/attrs.ily" "$settings"
+  if [[ ${PLAIN:-} == 1 ]]; then
+    : >"$settings"
+  else
+    cp -- "$here/attrs.ily" "$settings"
+  fi
   incl=()
   if ! sets_composer "$work/ly"; then
     printf '\\include "composers.ily"\n' >>"$settings"

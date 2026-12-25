@@ -1,0 +1,108 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+--- a/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/i-violin1.ily
++++ b/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/i-violin1.ily
+@@ -203,7 +203,7 @@
+   | bes! a' g f e d c bes a g' f e d c bes a
+   | gis8 d'4 f e d8
+   | cis a'4 a a a8
+-  | bes16( c! bes a) bes( c bes a) bes8-. bes-. r bes
++  | bes16( c bes a) bes( c bes a) bes8-. bes-. r bes
+   | a16( bes a gis) a( bes a gis) a8-. a-. r a(
+   | gis)-. gis-. r gis( g)-. g-. r g
+   | f2 fis4.(\trill e16 fis)
+--- a/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/i-violin2.ily
++++ b/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/i-violin2.ily
+@@ -50,7 +50,7 @@
+     | as2( des,)
+     | es( g,)
+     | as( f')
+-    | g4( e!) c( g')
++    | g4( e) c( g')
+ 
+     % 40
+     | as4 as2 f4
+--- a/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/ii-violin1.ily
++++ b/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/ii-violin1.ily
+@@ -6,7 +6,7 @@
+   \noTupletBracket
+ 
+   \repeat volta 2 {
+-    a8(-\markup { \italic { mezza voce } }
++    a8(-\markup { { mezza voce } }
+     | fis[)-. fis]-. \acciaccatura a16 g16[( fis32 g])
+     a4^\markup { \italic { ten. } } b8\fz
+     | e,4 \acciaccatura e16 d16( cis32 b) a4 a'8(
+--- a/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/iii-viola.ily
++++ b/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/iii-viola.ily
+@@ -65,7 +65,7 @@
+ 
+   \repeat volta 2 {
+     | R2.
+-    | r4 r f'-.^\markup { \italic { sempre stacc. } }
++    | r4 r f'-.-\markup { { sempre stacc. } }
+     _\markup { \dynamic p \italic cresc. }
+     | f-. f-. f-.
+     | f-. f-. <a, fis'!>-.\f
+--- a/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/iii-violin2.ily
++++ b/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/iii-violin2.ily
+@@ -62,7 +62,7 @@
+   % Trio
+ 
+   \repeat volta 2 {
+-    d4-.\p^\markup { \italic { sempre stacc. } }
++    d4-.\p-\markup { { sempre stacc. } }
+     | d-. d-. d-.
+     | d-. d-. a'-.
+     | a-.-\markup { \italic { cresc. } } a-. a-.
+--- a/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/iii-violoncello.ily
++++ b/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/iii-violoncello.ily
+@@ -65,7 +65,7 @@
+   \repeat volta 2 {
+     | R2.
+     | r4 r d''-._\markup { \dynamic p \italic { cresc. } }
+-    ^\markup { \italic { sempre stacc. } }
++    -\markup { { sempre stacc. } }
+     | d-. d-. d-.
+     | d-. d-. d,-.\f
+     | d-. d-. d-.
+--- a/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/iv-violin1.ily
++++ b/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/iv-violin1.ily
+@@ -23,7 +23,7 @@
+     | e'-. e4 d16( f)
+ 
+     % 10
+-    | e8( g! bes! a)
++    | e8( g! bes a)
+     | e-. e4 d16( f)
+     | e8( g bes a)
+     | d-. d-. d,16( e f d)
+@@ -208,7 +208,7 @@
+   | gis-. gis-. gis16( a b gis)
+   | a4\fermata a'8\noBeam\fermata a,,
+   | e'-. e4 d16( f)
+-  | e8( g bes! a)
++  | e8( g bes a)
+   | e-. e4 d16( f)
+ 
+ 
+--- a/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/iv-violoncello.ily
++++ b/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/iv-violoncello.ily
+@@ -122,12 +122,12 @@
+   | d'2 ~
+   | d ~
+   | d4. d8-.
+-  | d4( e!8) fis-.
++  | d4( e8) fis-.
+   | g( bes) cis-. d-.
+   | fis,( a) cis-. d-.
+   | g,( bes) cis-. d-.
+-  | a( c!) cis-. d-.
+-  | bes( c!) cis-. d-.
++  | a( c) cis-. d-.
++  | bes( c) cis-. d-.
+ 
+ 
+   % 120
