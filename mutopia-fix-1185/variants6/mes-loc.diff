@@ -7,7 +7,7 @@ index 05ce4263db..f20aea3639 100644
  #(define-music-function (pathname) (string?)
     (let ((include-file (include-pathname pathname)))
 -     #{ \notemode { \include $include-file } #}))
-+     (parameterize ((*location* #f)) #{ \notemode { \include $include-file } #})))
++     (with-fluids (((@@ (lily) %location) #f)) #{ \notemode { \include $include-file } #})))
  
  includeLyrics =
  #(define-music-function (pathname) (string?)
