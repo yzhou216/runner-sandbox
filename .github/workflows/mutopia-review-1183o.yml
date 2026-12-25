@@ -1,0 +1,211 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Review of MutopiaProject/MutopiaProject#1183 (treewide/entries) at
+# 2652f3f90, commit by commit.  The engrave jobs engrave each piece at
+# each commit that touches it and at the base, A4 and letter, with the
+# build of that commit and point-and-click on (off for the two np
+# states); measure.py measures contacts, gaps, system ends, ink outside
+# the page, and MIDI notes and meta events; compare.py compares each state
+# with its parent.  The fmt job runs nix fmt at each commit and the
+# lint job lint-commits.
+name: mutopia review 1183o
+on:
+  push:
+    paths:
+      - r1183o/run.txt
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  BASE_SHA: 1b772e632c27a196da8d15676cf78046f2fb5286
+  HEAD_SHA: 2652f3f9087edfefc82b40881d9d9b02bb5ffd8f
+  ONLY: ""
+  PYENV: (builtins.getFlake "github:NixOS/nixpkgs/9166c1c574e359658c018c4a8a852ded7e553a18").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
+  SESSION: sandbox/r1183o
+defaults:
+  run:
+    shell: bash
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: m
+        run: |
+          # shellcheck disable=SC2016
+          jq --compact-output --arg only "$ONLY" \
+            'if $only == "" then . else map(select(.state as $s | $only | split(" ") | index($s))) end' \
+            r1183o/states.json >states.run.json
+          jq length states.run.json
+          printf 'matrix=%s\n' "$(cat states.run.json)" >>"$GITHUB_OUTPUT"
+  engrave:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      STATE: ${{ matrix.state }}
+      SHA: ${{ matrix.sha }}
+      PIECE: ${{ matrix.piece }}
+      PATCH: ${{ matrix.patch }}
+      PNC: ${{ matrix.pnc }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.HEAD_SHA }}
+          fetch-depth: 100
+          path: mutopia
+      - name: Check out the state
+        working-directory: mutopia
+        run: |
+          git merge-base --is-ancestor "$SHA" "$HEAD_SHA"
+          git checkout --quiet "$SHA"
+          [[ $(git rev-parse HEAD) == "$SHA" ]]
+          if [[ -n $PATCH ]]; then
+            git apply --verbose "../sandbox/$PATCH"
+          fi
+          git log -1 --format='%H %s'
+          git diff --stat
+      - name: Turn on point-and-click and keep the converted sources
+        if: matrix.pnc
+        working-directory: mutopia
+        run: |
+          sed --in-place 's/ --define-default=no-point-and-click//' build-aux/engrave-piece.sh
+          # shellcheck disable=SC2016
+          sed --in-place '/^mapfile -t scores < <(scores_of "\$dir")$/i [[ -z ${PNC_KEEP:-} ]] || cp --recursive -- "$dir" "$PNC_KEEP/"' build-aux/engrave-piece.sh
+          [[ $(grep --count 'no-point-and-click' build-aux/engrave-piece.sh) == 0 ]]
+          [[ $(grep --count 'PNC_KEEP' build-aux/engrave-piece.sh) == 1 ]]
+          git diff build-aux/engrave-piece.sh
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Engrave the piece with the build of the state
+        working-directory: mutopia
+        run: |
+          mkdir -p ../converted
+          export PNC_KEEP=
+          if [[ $PNC == true ]]; then PNC_KEEP=$(realpath ../converted); fi
+          # shellcheck disable=SC2016
+          nix develop --command bash -c '
+            lilypond --version | head -n 1
+            make --keep-going --jobs="$(nproc)" PIECES_UNDER="$PIECE" pieces 2>&1 | tail -n 40 || true
+          ' 2>&1 | tail -n 60 || true
+          mkdir -p build/logs build/meta dist/ftp
+          tar --create --file=../pdfs.tar "build/logs/$PIECE.log" "build/meta/$PIECE.scm" "dist/ftp/$PIECE" || tar --create --file=../pdfs.tar build/logs build/meta
+      - name: Measure
+        run: |
+          mkdir -p work report
+          tar --extract --file=pdfs.tar --directory=work
+          meta=work/build/meta/$PIECE.scm
+          if [[ -f $meta ]]; then
+            sed --quiet 's/^ (status \. \([a-z]*\))$/\1/p' "$meta" >report/status.txt
+            cp "$meta" report/meta.scm
+          else
+            echo missing >report/status.txt
+          fi
+          cp "work/build/logs/$PIECE.log" report/piece.log || true
+          cat report/status.txt
+          grep --extended-regexp --ignore-case 'warning|error|programming|failed' report/piece.log | head -n 60 || true
+          if [[ -d work/dist/ftp/$PIECE ]]; then
+            ls -la "work/dist/ftp/$PIECE"
+            nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/measure.py" "work/dist/ftp/$PIECE" report
+            wc -l report/*.tsv
+          fi
+          if [[ $PNC == true ]]; then cp --recursive converted report/converted; fi
+      - if: always()
+        run: tar --create --file=report.tar report
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: report-${{ matrix.state }}
+          path: report.tar
+          retention-days: 30
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pdfs-${{ matrix.state }}
+          path: pdfs.tar
+          retention-days: 30
+  compare:
+    needs: engrave
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: report-*
+          path: dl
+      - name: Unpack and compare
+        run: |
+          mkdir -p reports out
+          for d in dl/report-*; do
+            s=${d#dl/report-}
+            mkdir -p "reports/$s"
+            tar --extract --file="$d/report.tar" --directory="reports/$s" --strip-components=1
+          done
+          python3 -I "$SESSION/compare.py" "$SESSION/states.json" reports out
+          cat out/summary.txt
+          for s in reports/*; do
+            mkdir -p "out/tsv/${s#reports/}"
+            cp "$s"/*.tsv "$s"/piece.log "$s"/status.txt "$s"/meta.scm "out/tsv/${s#reports/}/" 2>/dev/null || true
+          done
+      - if: always()
+        run: tar --create --file=out.tar out
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: out
+          path: out.tar
+          retention-days: 30
+  fmt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.HEAD_SHA }}
+          fetch-depth: 100
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: nix fmt at each commit and lint-commits
+        working-directory: mutopia
+        run: |
+          mkdir -p ../fmt
+          nix run .#lint-commits -- "$BASE_SHA" "$HEAD_SHA" >../fmt/lint.txt 2>&1 && echo "lint-commits clean" >>../fmt/lint.txt || echo "lint-commits exit $?" >>../fmt/lint.txt
+          cat ../fmt/lint.txt
+          bash "../$SESSION/fmt.sh" "$BASE_SHA" "$HEAD_SHA" ../fmt || echo "fmt.sh exit $?" >>../fmt/summary.txt
+          cat ../fmt/summary.txt
+      - if: always()
+        run: tar --create --file=fmt.tar fmt
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: fmt
+          path: fmt.tar
+          retention-days: 30
