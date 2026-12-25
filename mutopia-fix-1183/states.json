@@ -99,8 +99,8 @@
   "head": false
  },
  {
-  "state": "k130-11-c348cf7",
-  "sha": "c348cf726f61800736660eae6539a66b7e8c77f6",
+  "state": "k130-11-9ffc50b",
+  "sha": "9ffc50bc2d3cb077acfef725b14eef8a8b578726",
   "piece": "MozartWA/KV130/k130",
   "kind": "commit",
   "parent": "k130-10-e350576",
@@ -126,8 +126,8 @@
   "head": false
  },
  {
-  "state": "hallelujah-2-e1b2eb4",
-  "sha": "e1b2eb409578e8796e8860d12845b3a361b6110b",
+  "state": "hallelujah-2-75d4834",
+  "sha": "75d4834508ee1f68e960bbb066432a46067f73bf",
   "piece": "HandelGF/hallelujah",
   "kind": "commit",
   "parent": "hallelujah-1-8ed417a",
@@ -135,29 +135,20 @@
   "head": false
  },
  {
-  "state": "hallelujah-3-b6826df",
-  "sha": "b6826df5d17c54d225574c6a38b2863b8f7092a4",
+  "state": "hallelujah-3-d4eb697",
+  "sha": "d4eb69729fb58beb746639c25e02ab70bc4ae162",
   "piece": "HandelGF/hallelujah",
   "kind": "commit",
-  "parent": "hallelujah-2-e1b2eb4",
+  "parent": "hallelujah-2-75d4834",
   "patch": "",
   "head": false
  },
  {
-  "state": "hallelujah-4-2fe8b96",
-  "sha": "2fe8b961bd19879fc8d59df6f02a87c11a8e7037",
+  "state": "hallelujah-4-15e289f",
+  "sha": "15e289fd7030596333dd7d313c39f0df74e7ac24",
   "piece": "HandelGF/hallelujah",
   "kind": "commit",
-  "parent": "hallelujah-3-b6826df",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "hallelujah-5-0bc63e4",
-  "sha": "0bc63e421bec2ba5d35d6f3c727f52fd848050ba",
-  "piece": "HandelGF/hallelujah",
-  "kind": "commit",
-  "parent": "hallelujah-4-2fe8b96",
+  "parent": "hallelujah-3-d4eb697",
   "patch": "",
   "head": true
  },
@@ -171,8 +162,8 @@
   "head": false
  },
  {
-  "state": "op76-n1-1-f5d0c82",
-  "sha": "f5d0c82e473d752d357bb05584f70069e0fb1eaf",
+  "state": "op76-n1-1-ece9431",
+  "sha": "ece943112d35cd5ca7d6cc36bc0febc90fdea237",
   "piece": "HaydnFJ/O76/op76-n1",
   "kind": "commit",
   "parent": "op76-n1-0-1b772e6",
@@ -180,38 +171,38 @@
   "head": false
  },
  {
-  "state": "op76-n1-2-5baad6b",
-  "sha": "5baad6b1cdeb53750d966897ffebcd8aa1760cf3",
+  "state": "op76-n1-2-4e6dbc4",
+  "sha": "4e6dbc4e9780ca9155ba9eccad488b0d110f86e2",
   "piece": "HaydnFJ/O76/op76-n1",
   "kind": "commit",
-  "parent": "op76-n1-1-f5d0c82",
+  "parent": "op76-n1-1-ece9431",
   "patch": "",
   "head": false
  },
  {
-  "state": "op76-n1-3-286f97c",
-  "sha": "286f97cbbe7a69c9305ac15d687631feca6212e0",
+  "state": "op76-n1-3-8f531e6",
+  "sha": "8f531e68a62fe2857fa975a8c6e7aeaf7e2edcdd",
   "piece": "HaydnFJ/O76/op76-n1",
   "kind": "commit",
-  "parent": "op76-n1-2-5baad6b",
+  "parent": "op76-n1-2-4e6dbc4",
   "patch": "",
   "head": false
  },
  {
-  "state": "op76-n1-4-0cee515",
-  "sha": "0cee515fba899c567ef26d378ff3e70c80d1125d",
+  "state": "op76-n1-4-e634282",
+  "sha": "e63428268625d8c8aa008896c3aac3586705f2e3",
   "piece": "HaydnFJ/O76/op76-n1",
   "kind": "commit",
-  "parent": "op76-n1-3-286f97c",
+  "parent": "op76-n1-3-8f531e6",
   "patch": "",
   "head": false
  },
  {
-  "state": "op76-n1-5-06986d9",
-  "sha": "06986d9a12bd3dcc77b7d572f6f4335d7149169f",
+  "state": "op76-n1-5-cc79458",
+  "sha": "cc794581b7ac09f438c50c7026c68780ae1c3b33",
   "piece": "HaydnFJ/O76/op76-n1",
   "kind": "commit",
-  "parent": "op76-n1-4-0cee515",
+  "parent": "op76-n1-4-e634282",
   "patch": "",
   "head": true
  },
@@ -225,8 +216,8 @@
   "head": false
  },
  {
-  "state": "op76-n2-1-5baad6b",
-  "sha": "5baad6b1cdeb53750d966897ffebcd8aa1760cf3",
+  "state": "op76-n2-1-4e6dbc4",
+  "sha": "4e6dbc4e9780ca9155ba9eccad488b0d110f86e2",
   "piece": "HaydnFJ/O76/op76-n2",
   "kind": "commit",
   "parent": "op76-n2-0-1b772e6",
@@ -234,20 +225,20 @@
   "head": false
  },
  {
-  "state": "op76-n2-2-0a6cf99",
-  "sha": "0a6cf992b3e48236e35ce25312d57795a7935e5c",
+  "state": "op76-n2-2-9429ce3",
+  "sha": "9429ce3092d6150d922a52dc57f538fd7be229c5",
   "piece": "HaydnFJ/O76/op76-n2",
   "kind": "commit",
-  "parent": "op76-n2-1-5baad6b",
+  "parent": "op76-n2-1-4e6dbc4",
   "patch": "",
   "head": false
  },
  {
-  "state": "op76-n2-3-02a68b2",
-  "sha": "02a68b289693b0a952ce9af2362644e324455289",
+  "state": "op76-n2-3-8134970",
+  "sha": "8134970ac7f17b09bbc82379e0177046a8f00f59",
   "piece": "HaydnFJ/O76/op76-n2",
   "kind": "commit",
-  "parent": "op76-n2-2-0a6cf99",
+  "parent": "op76-n2-2-9429ce3",
   "patch": "",
   "head": true
  },
@@ -261,8 +252,8 @@
   "head": false
  },
  {
-  "state": "op76-n3-1-5baad6b",
-  "sha": "5baad6b1cdeb53750d966897ffebcd8aa1760cf3",
+  "state": "op76-n3-1-4e6dbc4",
+  "sha": "4e6dbc4e9780ca9155ba9eccad488b0d110f86e2",
   "piece": "HaydnFJ/O76/op76-n3",
   "kind": "commit",
   "parent": "op76-n3-0-1b772e6",
@@ -270,11 +261,11 @@
   "head": false
  },
  {
-  "state": "op76-n3-2-04d807c",
-  "sha": "04d807cfb68b3e6332c574d11cab2e833f16f430",
+  "state": "op76-n3-2-2579578",
+  "sha": "25795781a2ca080794a6b15ba54b5d153f6b6c6d",
   "piece": "HaydnFJ/O76/op76-n3",
   "kind": "commit",
-  "parent": "op76-n3-1-5baad6b",
+  "parent": "op76-n3-1-4e6dbc4",
   "patch": "",
   "head": true
  },
@@ -288,8 +279,8 @@
   "head": false
  },
  {
-  "state": "op76-n4-1-5baad6b",
-  "sha": "5baad6b1cdeb53750d966897ffebcd8aa1760cf3",
+  "state": "op76-n4-1-4e6dbc4",
+  "sha": "4e6dbc4e9780ca9155ba9eccad488b0d110f86e2",
   "piece": "HaydnFJ/O76/op76-n4",
   "kind": "commit",
   "parent": "op76-n4-0-1b772e6",
@@ -297,11 +288,11 @@
   "head": false
  },
  {
-  "state": "op76-n4-2-be9af93",
-  "sha": "be9af93d84dd99505f509b6bce2bb7c04f14d181",
+  "state": "op76-n4-2-19764d9",
+  "sha": "19764d9feeed190cb591e137e932ab91c329f6be",
   "piece": "HaydnFJ/O76/op76-n4",
   "kind": "commit",
-  "parent": "op76-n4-1-5baad6b",
+  "parent": "op76-n4-1-4e6dbc4",
   "patch": "",
   "head": true
  },
@@ -315,8 +306,8 @@
   "head": false
  },
  {
-  "state": "op76-n5-1-5baad6b",
-  "sha": "5baad6b1cdeb53750d966897ffebcd8aa1760cf3",
+  "state": "op76-n5-1-4e6dbc4",
+  "sha": "4e6dbc4e9780ca9155ba9eccad488b0d110f86e2",
   "piece": "HaydnFJ/O76/op76-n5",
   "kind": "commit",
   "parent": "op76-n5-0-1b772e6",
@@ -324,29 +315,29 @@
   "head": false
  },
  {
-  "state": "op76-n5-2-cad17c9",
-  "sha": "cad17c9bb794152c465c4b655c052cd931854cc1",
+  "state": "op76-n5-2-06fa6f7",
+  "sha": "06fa6f765661f2bbdc42a10efc830ac921938d92",
   "piece": "HaydnFJ/O76/op76-n5",
   "kind": "commit",
-  "parent": "op76-n5-1-5baad6b",
+  "parent": "op76-n5-1-4e6dbc4",
   "patch": "",
   "head": false
  },
  {
-  "state": "op76-n5-3-855e774",
-  "sha": "855e774cdee40bf163d0b8943b45ee04b8f28596",
+  "state": "op76-n5-3-37ce042",
+  "sha": "37ce0422b78243ded25fb0b98df139da6fca9f31",
   "piece": "HaydnFJ/O76/op76-n5",
   "kind": "commit",
-  "parent": "op76-n5-2-cad17c9",
+  "parent": "op76-n5-2-06fa6f7",
   "patch": "",
   "head": false
  },
  {
-  "state": "op76-n5-4-8aaf772",
-  "sha": "8aaf772650de36975c0d068589a2527d2182db64",
+  "state": "op76-n5-4-ee5a561",
+  "sha": "ee5a561646f83187e6a1f84ad7273e2d022d7b42",
   "piece": "HaydnFJ/O76/op76-n5",
   "kind": "commit",
-  "parent": "op76-n5-3-855e774",
+  "parent": "op76-n5-3-37ce042",
   "patch": "",
   "head": true
  },
@@ -360,8 +351,8 @@
   "head": false
  },
  {
-  "state": "op76-n6-1-5baad6b",
-  "sha": "5baad6b1cdeb53750d966897ffebcd8aa1760cf3",
+  "state": "op76-n6-1-4e6dbc4",
+  "sha": "4e6dbc4e9780ca9155ba9eccad488b0d110f86e2",
   "piece": "HaydnFJ/O76/op76-n6",
   "kind": "commit",
   "parent": "op76-n6-0-1b772e6",
@@ -369,20 +360,20 @@
   "head": false
  },
  {
-  "state": "op76-n6-2-4195715",
-  "sha": "4195715128e635de1e29324f587d17a36e5512e8",
+  "state": "op76-n6-2-e1aeb93",
+  "sha": "e1aeb932e96d09bd09000065f2f7241438624880",
   "piece": "HaydnFJ/O76/op76-n6",
   "kind": "commit",
-  "parent": "op76-n6-1-5baad6b",
+  "parent": "op76-n6-1-4e6dbc4",
   "patch": "",
   "head": false
  },
  {
-  "state": "op76-n6-3-ffbaafd",
-  "sha": "ffbaafd70520c008a63435a28ebeded804adf926",
+  "state": "op76-n6-3-94e70ab",
+  "sha": "94e70abdf744920b903bf38321b28ce762851f12",
   "piece": "HaydnFJ/O76/op76-n6",
   "kind": "commit",
-  "parent": "op76-n6-2-4195715",
+  "parent": "op76-n6-2-e1aeb93",
   "patch": "",
   "head": true
  },
@@ -396,8 +387,8 @@
   "head": false
  },
  {
-  "state": "vivaldi-o3-1-cfe37cf",
-  "sha": "cfe37cfdc259b2e5a071ed4c38c6af9efff818eb",
+  "state": "vivaldi-o3-1-695db6f",
+  "sha": "695db6f63ce7a82276f6ed013bc45711d6b3de7d",
   "piece": "VivaldiA/O3/vivaldi-o3",
   "kind": "commit",
   "parent": "vivaldi-o3-0-1b772e6",
@@ -405,30 +396,50 @@
   "head": false
  },
  {
-  "state": "vivaldi-o3-2-35e1133",
-  "sha": "35e1133211d1ad807f0ef242db93e81b41f45c68",
+  "state": "vivaldi-o3-2-97252bc",
+  "sha": "97252bc3848e723c555cfb8845bfeb9241bd7d43",
   "piece": "VivaldiA/O3/vivaldi-o3",
   "kind": "commit",
-  "parent": "vivaldi-o3-1-cfe37cf",
+  "parent": "vivaldi-o3-1-695db6f",
   "patch": "",
   "head": false
  },
  {
-  "state": "vivaldi-o3-3-9a29757",
-  "sha": "9a29757043d01054b45fb33ade4447e292c0f26a",
+  "state": "vivaldi-o3-3-4517da2",
+  "sha": "4517da2967af41028cba7ab814427c2d3193aec8",
   "piece": "VivaldiA/O3/vivaldi-o3",
   "kind": "commit",
-  "parent": "vivaldi-o3-2-35e1133",
+  "parent": "vivaldi-o3-2-97252bc",
   "patch": "",
   "head": true
  },
  {
-  "state": "n6-pocof",
-  "sha": "5baad6b1cdeb53750d966897ffebcd8aa1760cf3",
+  "state": "n1-sz-violin2",
+  "sha": "cc794581b7ac09f438c50c7026c68780ae1c3b33",
+  "piece": "HaydnFJ/O76/op76-n1",
+  "kind": "variant",
+  "parent": "op76-n1-5-cc79458",
+  "patch": "patches/n1-sz-violin2.patch",
+  "head": false,
+  "fresh": true
+ },
+ {
+  "state": "n3-sz-score",
+  "sha": "25795781a2ca080794a6b15ba54b5d153f6b6c6d",
+  "piece": "HaydnFJ/O76/op76-n3",
+  "kind": "variant",
+  "parent": "op76-n3-2-2579578",
+  "patch": "patches/n3-sz-score.patch",
+  "head": false,
+  "fresh": true
+ },
+ {
+  "state": "n6-sz-score",
+  "sha": "94e70abdf744920b903bf38321b28ce762851f12",
   "piece": "HaydnFJ/O76/op76-n6",
   "kind": "variant",
-  "parent": "op76-n6-1-5baad6b",
-  "patch": "patches/n6-pocof.patch",
+  "parent": "op76-n6-3-94e70ab",
+  "patch": "patches/n6-sz-score.patch",
   "head": false,
   "fresh": true
  }
