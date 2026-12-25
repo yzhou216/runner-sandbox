@@ -1,0 +1,104 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Review of MutopiaProject/MutopiaProject#1183 (treewide/entries) at its
+# head: engrave each piece with its build (LilyPond 2.26.0 of the flake),
+# A4 and letter, then again with the SVG backend and review/attrs.ily, and
+# measure the ink of the SVG pages (review/svgink.py), the page counts, and
+# the MIDI files against the published ones (review/compare.py).
+name: mutopia review 1183g
+on:
+  push:
+    paths:
+      - review/run.txt
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.shapely])
+defaults:
+  run:
+    shell: bash
+jobs:
+  engrave:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { tag: k130, piece: MozartWA/KV130/k130 }
+          - { tag: hallelujah, piece: HandelGF/hallelujah }
+          - { tag: vivaldi-o3, piece: VivaldiA/O3/vivaldi-o3 }
+          - { tag: op76-n1, piece: HaydnFJ/O76/op76-n1 }
+          - { tag: op76-n2, piece: HaydnFJ/O76/op76-n2 }
+          - { tag: op76-n3, piece: HaydnFJ/O76/op76-n3 }
+          - { tag: op76-n4, piece: HaydnFJ/O76/op76-n4 }
+          - { tag: op76-n5, piece: HaydnFJ/O76/op76-n5 }
+          - { tag: op76-n6, piece: HaydnFJ/O76/op76-n6 }
+    env:
+      TAG: ${{ matrix.tag }}
+      PIECE: ${{ matrix.piece }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - name: Read the state
+        run: |
+          sha=$(sed --quiet 's/^sha=//p' sandbox/review/run.txt)
+          patch=$(sed --quiet 's/^patch=//p' sandbox/review/run.txt)
+          printf 'SHA=%s\nPATCH=%s\n' "$sha" "$patch" >>"$GITHUB_ENV"
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.SHA }}
+          fetch-depth: 1
+          path: mp
+      - name: Apply the variant patch
+        if: env.PATCH != ''
+        working-directory: mp
+        run: git apply --verbose "../sandbox/review/patches/$PATCH"
+      - uses: cachix/install-nix-action@v32
+      - name: Engrave with the build
+        working-directory: mp
+        run: |
+          export WORK=$RUNNER_TEMP/work RESULTS=$GITHUB_WORKSPACE/results
+          git -C . log -1 --format='%H %s' >"$RUNNER_TEMP/head.txt"
+          nix develop --command bash ../sandbox/review/run.sh build "$PIECE" "$TAG"
+          cp "$RUNNER_TEMP/head.txt" "$RESULTS/$TAG/"
+      - name: Engrave the SVG pages
+        working-directory: mp
+        run: |
+          export WORK=$RUNNER_TEMP/work RESULTS=$GITHUB_WORKSPACE/results
+          nix develop --command bash ../sandbox/review/run.sh svg "$PIECE" "$TAG"
+      - name: Measure the ink
+        run: |
+          work=$RUNNER_TEMP/work/$TAG res=$GITHUB_WORKSPACE/results/$TAG
+          nix shell --impure --expr "$PYENV" --command python3 -I sandbox/review/svgjobs.py "$work" "$res" >"$work/inkjobs.txt"
+          wc --lines "$work/inkjobs.txt"
+          start=$SECONDS
+          mapfile -t jobs <"$work/inkjobs.txt"
+          nix shell --impure --expr "$PYENV" --command python3 -I sandbox/review/svgink.py "$res" "${jobs[@]}"
+          printf 'ink seconds %d\n' $((SECONDS - start)) >>"$res/times.txt"
+          wc --lines "$res"/*.jsonl
+      - name: Compare with the published files
+        if: env.PATCH == ''
+        run: |
+          work=$RUNNER_TEMP/work/$TAG res=$GITHUB_WORKSPACE/results/$TAG
+          bash sandbox/review/fetch-published.sh "$PIECE" "$work/pub"
+          cp "$work/pub/files.txt" "$res/published-files.txt"
+          nix shell --impure --expr "$PYENV" --command python3 -I sandbox/review/compare.py "$TAG" "$work/new" "$work/pub" "$res"
+      - name: Pack the results
+        if: always()
+        run: |
+          mkdir --parents results
+          tar --create --gzip --file "results-$TAG.tar.gz" results
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: results-${{ matrix.tag }}
+          path: results-${{ matrix.tag }}.tar.gz
