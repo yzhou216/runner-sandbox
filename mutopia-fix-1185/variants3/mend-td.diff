@@ -1,0 +1,12 @@
+diff --git i/ftp/Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6/Mendelssohn_op65_6.ly w/ftp/Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6/Mendelssohn_op65_6.ly
+index 021460a57b..91d7e71262 100644
+--- i/ftp/Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6/Mendelssohn_op65_6.ly
++++ w/ftp/Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6/Mendelssohn_op65_6.ly
+@@ -294,6 +294,7 @@ basse =    \relative do {
+   \global
+   \fd
+   \slurDown
++  \tieDown
+   \partial 8
+   \clef "bass"
+   fad8-2-4

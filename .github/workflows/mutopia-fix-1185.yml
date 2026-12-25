@@ -15,7 +15,8 @@
 # each commit.  The strict job runs make check for the 30 pieces on
 # strict-ci with the series merged into it (strict.bundle, merge base the
 # old head OLD_HEAD).  The compare job compares each state with its
-# parent.  measure.py, links.py, compare.py, geom.py, links.ily,
+# parent.  rotscan.py scans the pages of the organ pieces, which LilyPond
+# 2.26 prints sideways, turned so that the staves run across.  measure.py, links.py, compare.py, geom.py, links.ily,
 # links-composers.ily, and reproduce.sh come from
 # mutopia/2026-12-24-review-1185.
 name: mutopia fix 1185
@@ -32,13 +33,15 @@ concurrency:
 env:
   PROJECT: MutopiaProject/MutopiaProject
   BASE_SHA: 1cdb16c7dc6a472fa3b24dcc8f09023ba2aa145e
-  HEAD_SHA: cbfcdcb1c67fd65c38a00f7a7bbcc1112d7923be
+  HEAD_SHA: 1f4bbc925493d0842070e99beeedb26ed31b624c
   OLD_HEAD: 1b772e632c27a196da8d15676cf78046f2fb5286
   STRICT_SHA: 4c973461104fb66b60759197b10afa16b0fdf340
-  STRICT_MERGE: 90e0634424e90037c333193e2d71b265512b919c
+  STRICT_MERGE: b6317378da7c70bf2b313e64be224359c39579ca
   ONLY: ""
   PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-fix-1185
+  ORGAN: >-
+    BachJS/BWV549/BWV549prelude BachJS/BWV599/bwv599 BachJS/BWV609/Lobt BachJS/BWV625/ChristlagMut BachJS/BWV639/Ich_ruf_zu_dir2 BachJS/BWV646/Womut BuxtehudeD/Wv185/BuxWv185 Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6
   PIECES: >-
     ftp/BachJS/BWV549/BWV549prelude ftp/BachJS/BWV599/bwv599 ftp/BachJS/BWV609/Lobt ftp/BachJS/BWV625/ChristlagMut ftp/BachJS/BWV639/Ich_ruf_zu_dir2 ftp/BachJS/BWV646/Womut ftp/BachJS/BWV774/bach-invention-03 ftp/BachJS/BWV775/bach-invention-04 ftp/BachJS/BWV779/bach-invention-08 ftp/BachJS/BWVAnh114/Minuet-xpose ftp/BuxtehudeD/Wv185/BuxWv185 ftp/ChopinFF/O28/Chop-28-2 ftp/GiordanoG/caromioben ftp/HandelGF/HWV56/Messiah ftp/LullyJB/LWV61/LWV61Phaeton ftp/Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6 ftp/MonteverdiC/Laudate_Dominum ftp/MonteverdiC/SV260/Et_resurrexit ftp/MonteverdiC/SV268/Beatus_vir_primo ftp/MonteverdiC/SV299/Ecce_sacrum_paratum_convivium ftp/MozartWA/KV581/k581 ftp/RoyerJNP/PremierLivre ftp/ScheidemannH/HSpre13 ftp/SzervacA/Ostia ftp/SzervacA/REMIX_AE_I ftp/SzervacA/Tritto ftp/TownerDB/TrustAndObey ftp/ValvasensiLG/Valvasensi_Concerti ftp/VivaldiA/O8/spring ftp/VivaldiA/O8/summer
 defaults:
@@ -141,6 +144,18 @@ jobs:
             nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/links.py" "work/dist/ftp/$PIECE" links report 2>&1 | tail -n 20 || echo "links.py failed" >>report/links-error.txt
             wc -l report/*.tsv
           fi
+      - name: Scan the sideways pages of the organ pieces turned
+        run: |
+          case " $ORGAN " in
+            *" $PIECE "*)
+              if [[ -d work/dist/ftp/$PIECE ]]; then
+                mapfile -t pdfs < <(find "work/dist/ftp/$PIECE" -maxdepth 1 -name '*.pdf' | sort)
+                nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/rotscan.py" "$SESSION" report/rot.tsv "${pdfs[@]}" 2>report/rot.log
+                cat report/rot.log
+                wc -l report/rot.tsv
+              fi
+              ;;
+          esac
       - if: always()
         run: tar --create --file=report.tar report
       - if: always()

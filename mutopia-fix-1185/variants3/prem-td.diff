@@ -1,0 +1,13 @@
+diff --git i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaMajestueuse/score.ily w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaMajestueuse/score.ily
+index e963b812e5..8bc68585c5 100644
+--- i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaMajestueuse/score.ily
++++ w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaMajestueuse/score.ily
+@@ -143,7 +143,7 @@
+           la,4 la,, r |
+           <la,, la,> <la, dod mi la> ~ <sol la dod' mi'> |
+           \set Staff.tieWaitForNote = ##t
+-          << { fa8 la ~ re' ~ fa' <fa la re'>4 } \\ fa2 >>|
++          << { \tieDown fa8 la ~ re' ~ fa' <fa la re'>4 } \\ fa2 >>|
+           <<
+             {
+               re'4. do'8 ~ do'4 |
