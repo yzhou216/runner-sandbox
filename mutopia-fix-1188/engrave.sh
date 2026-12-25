@@ -116,7 +116,7 @@ for piece in "${pieces[@]}"; do
 done >evidence/dist.txt
 find allpdf mids "dist/ftp" -type f \( -name '*.pdf' -o -name '*.mid' -o -name '*.png' \) -exec md5sum {} + | sort -k 2 >evidence/md5.txt || true
 find allpdf -name '*.pdf' | sort >evidence/pdfs.txt
-PY='(builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf p.shapely p.numpy p.fonttools])'
+PY='(builtins.getFlake "github:NixOS/nixpkgs/9166c1c574e359658c018c4a8a852ded7e553a18").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf p.shapely p.numpy p.fonttools])'
 HERE=$here nix shell --impure --expr "$PY" --command bash -c '
   set -o errexit -o nounset -o pipefail
   xargs --no-run-if-empty --arg-file=evidence/pdfs.txt python3 -I "$HERE/gaps.py" >evidence/gaps.txt

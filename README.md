@@ -74,3 +74,10 @@ series.bundle on base.txt.
   G): the forced breaks on compressed pages removed one at a time on G
   (patches/f-*.patch), forced breaks by page, and crops of the ink past
   the right margin (overrun.py with OVERRUN_CROPS).
+- Round 15, run 51743266343: on G, the FFCchoeur line 44 removal no
+  longer lowers a count (letter 9 to 10); line 46 lowers the letter
+  count but starts or ends systems only on uncompressed pages; no other
+  removal lowers a count.  vGs failed twice: the registry nixpkgs had no
+  cached mupdf, so engrave.sh now pins the nixpkgs of flake.lock.
+- Round 16, on the final head (FDBdavidChoeur line 21, EAAprelude, and
+  FFCchoeur line 19 removed): heads, convert, check, commits, published.
