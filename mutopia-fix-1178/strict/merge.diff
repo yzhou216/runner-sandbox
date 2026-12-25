@@ -1,5 +1,5 @@
 diff --git a/ftp/BeethovenLv/O129/beethoven_rondo_op129/beethoven_rondo_op129-lys/beethoven_rondo_op129.ly b/ftp/BeethovenLv/O129/beethoven_rondo_op129/beethoven_rondo_op129-lys/beethoven_rondo_op129.ly
-index 065e6afe7..9a307b941 100644
+index 065e6afe79..9a307b941e 100644
 --- a/ftp/BeethovenLv/O129/beethoven_rondo_op129/beethoven_rondo_op129-lys/beethoven_rondo_op129.ly
 +++ b/ftp/BeethovenLv/O129/beethoven_rondo_op129/beethoven_rondo_op129-lys/beethoven_rondo_op129.ly
 @@ -47,7 +47,6 @@
@@ -22,7 +22,7 @@ index 065e6afe7..9a307b941 100644
  }
  
 diff --git a/ftp/ChopinFF/O64/chopin_valse_op64_no1/chopin_valse_op64_no1-lys/sec4.ly b/ftp/ChopinFF/O64/chopin_valse_op64_no1/chopin_valse_op64_no1-lys/sec4.ly
-index fd7c8735a..49e4bcfae 100644
+index fd7c8735a6..49e4bcfaea 100644
 --- a/ftp/ChopinFF/O64/chopin_valse_op64_no1/chopin_valse_op64_no1-lys/sec4.ly
 +++ b/ftp/ChopinFF/O64/chopin_valse_op64_no1/chopin_valse_op64_no1-lys/sec4.ly
 @@ -188,10 +188,10 @@ secFourRHnotes =  \relative af' {
@@ -39,66 +39,10 @@ index fd7c8735a..49e4bcfae 100644
    \normalsize
    df2) r4 |
 diff --git a/ftp/DiabelliA/O149/diabeli.op149.1/diabeli.op149.1.ly b/ftp/DiabelliA/O149/diabeli.op149.1/diabeli.op149.1.ly
-index abfbe4f76..706cddfc4 100644
+index abfbe4f76b..4b4f14dd51 100644
 --- a/ftp/DiabelliA/O149/diabeli.op149.1/diabeli.op149.1.ly
 +++ b/ftp/DiabelliA/O149/diabeli.op149.1/diabeli.op149.1.ly
-@@ -23,19 +23,6 @@
- }
- 
- \paper {
--  % add space between composer and the first staff
--  markup-system-spacing =
--  #'((basic-distance . 24)
--     (minimum-distance . 12)
--     (padding . 1)
--     (stretchability . 30))
--
--  system-system-spacing =
--  #'((basic-distance . 22)
--     (minimum-distance . 16)
--     (padding . 1)
--     (stretchability . 60))
--
-   top-margin = #16
- }
- \layout {
-@@ -43,7 +30,6 @@
-     \Score
-     % add space between staves in piano staff
-     \override StaffGrouper #'staff-staff-spacing #'padding = #5
--    \override StaffGrouper #'staff-staff-spacing #'basic-distance = #20
-   }
- }
- 
-@@ -99,7 +85,6 @@ secondoUp =  {
-   \clef bass
-   \relative c' {
-     \accidentalStyle "modern"
--    \set fingeringOrientations = #'(left)
-     \repeat volta 2 {
-       <g e'-4 g>2   <g b-2 g'>
-       <g c-2 g'>    <g e'-4 g>
-@@ -144,7 +129,6 @@ secondoDown =  {
-   \time 4/4
-   \clef bass
-   \relative c, {
--    \set fingeringOrientations = #'(down)
-     \repeat volta 2 {
-       c4-.-3 e-.-2  g-.-1 g,-.
-       c-.-3  e-.-2  g-.-1 c-.-2
-@@ -178,7 +162,6 @@ secondoDown =  {
-     \alternative {
-       { c-.-3 g'-.-1 e-.-2 c-.-3 }
-       {
--        \set fingeringOrientations = #'(left)
-         <c-5 c'-1>1
-       }
-     }
-diff --git a/ftp/DiabelliA/O149/diabeli.op149.2/diabeli.op149.2.ly b/ftp/DiabelliA/O149/diabeli.op149.2/diabeli.op149.2.ly
-index 12170951c..832ce3c57 100644
---- a/ftp/DiabelliA/O149/diabeli.op149.2/diabeli.op149.2.ly
-+++ b/ftp/DiabelliA/O149/diabeli.op149.2/diabeli.op149.2.ly
-@@ -31,12 +31,6 @@
+@@ -30,22 +30,8 @@
       (padding . 1)
       (stretchability . 30))
  
@@ -110,16 +54,54 @@ index 12170951c..832ce3c57 100644
 -
    top-margin = #16
  }
- 
-@@ -45,7 +39,6 @@
-     \Score
-     % add space between staves in piano staff
-     \override StaffGrouper #'staff-staff-spacing #'padding = #5
+-\layout {
+-  \context {
+-    \Score
+-    % add space between staves in piano staff
+-    \override StaffGrouper #'staff-staff-spacing #'padding = #5
 -    \override StaffGrouper #'staff-staff-spacing #'basic-distance = #20
-   }
+-  }
+-}
+ 
+ dynamics =  {
+   s1\f
+@@ -99,7 +85,6 @@ secondoUp =  {
+   \clef bass
+   \relative c' {
+     \accidentalStyle "modern"
+-    \set fingeringOrientations = #'(left)
+     \repeat volta 2 {
+       <g e'-4 g>2   <g b-2 g'>
+       <g c-2 g'>    <g e'-4 g>
+@@ -178,7 +163,6 @@ secondoDown =  {
+     \alternative {
+       { c-.-3 g'-.-1 e-.-2 c-.-3 }
+       {
+-        \set fingeringOrientations = #'(left)
+         <c-5 c'-1>1
+       }
+     }
+diff --git a/ftp/DiabelliA/O149/diabeli.op149.2/diabeli.op149.2.ly b/ftp/DiabelliA/O149/diabeli.op149.2/diabeli.op149.2.ly
+index 12170951cb..f1c127d222 100644
+--- a/ftp/DiabelliA/O149/diabeli.op149.2/diabeli.op149.2.ly
++++ b/ftp/DiabelliA/O149/diabeli.op149.2/diabeli.op149.2.ly
+@@ -40,15 +40,6 @@
+   top-margin = #16
  }
  
-@@ -166,7 +159,6 @@ secondoUp =  {
+-\layout {
+-  \context {
+-    \Score
+-    % add space between staves in piano staff
+-    \override StaffGrouper #'staff-staff-spacing #'padding = #5
+-    \override StaffGrouper #'staff-staff-spacing #'basic-distance = #20
+-  }
+-}
+-
+ primoDynamics =  {
+   s1\p s4\< s2 s4\!
+   s1\p s1
+@@ -166,7 +157,6 @@ secondoUp =  {
      }
      \alternative{
        {
@@ -127,7 +109,7 @@ index 12170951c..832ce3c57 100644
          <g-1 c-3 e-5>1
        }
        { <g c e>1 }
-@@ -180,7 +172,6 @@ secondoDown =  {
+@@ -180,7 +170,6 @@ secondoDown =  {
    \time 4/4
    \clef bass
    \relative c, {
@@ -136,18 +118,10 @@ index 12170951c..832ce3c57 100644
        c2-4( f-1
        e-2 d4 c)
 diff --git a/ftp/DiabelliA/O149/op149-10/op149-10.ly b/ftp/DiabelliA/O149/op149-10/op149-10.ly
-index 7de7debe5..1fac2b3f2 100644
+index 7de7debe56..12728dd46b 100644
 --- a/ftp/DiabelliA/O149/op149-10/op149-10.ly
 +++ b/ftp/DiabelliA/O149/op149-10/op149-10.ly
-@@ -116,7 +116,6 @@ primoDown =  {
-       b2-3^^ d^^
-       c4-2 c8( b a4) d4
-       d2(-1 b-3)
--      \set fingeringOrientations = #'(left)
-       <c-2 d-1>4 <c d> <b-3 d-1> <b d>
-       <c d> <c d> <b d> <b d>
-       <a-4 d>2 <g-5 d>
-@@ -181,9 +180,8 @@ secondoUp =  {
+@@ -181,9 +181,8 @@ secondoUp =  {
    \relative c' {
      \accidentalStyle "modern"
      \repeat volta 2 {
@@ -159,7 +133,7 @@ index 7de7debe5..1fac2b3f2 100644
        <g c e-4>4 <g c e> <a c d-3 fis-5> <a c d fis>
        <b d-2 g-5> <b d g> <b d g> <b d g>
        c8(-1 d-2 fis-4 d) b(-1 d-2 g-5 d)
-@@ -253,7 +251,6 @@ secondoDown =  {
+@@ -253,7 +252,6 @@ secondoDown =  {
  
        fis4-3 r4 g-2 r
        d-5 fis-3 a2-1
@@ -168,7 +142,7 @@ index 7de7debe5..1fac2b3f2 100644
        <d-3 a'-1>8 r <a-5 a'-1> r <d a'>8 r <a a'> r
        d8(-5 d'-1 cis-2 d-1 a-2 d-1 fis,-4 a-2)
 diff --git a/ftp/DiabelliA/O149/op149-12/op149-12.ly b/ftp/DiabelliA/O149/op149-12/op149-12.ly
-index fdeafdc45..862286932 100644
+index fdeafdc455..862286932f 100644
 --- a/ftp/DiabelliA/O149/op149-12/op149-12.ly
 +++ b/ftp/DiabelliA/O149/op149-12/op149-12.ly
 @@ -136,7 +136,6 @@ secondoUp =  {
@@ -180,10 +154,10 @@ index fdeafdc45..862286932 100644
        f(-1 a-2 d-5 a-2 <f d'> a)
        <a-2 ees'-5>( f <a ees'> f <a ees'> f)
 diff --git a/ftp/DiabelliA/O149/op149-13/op149-13.ly b/ftp/DiabelliA/O149/op149-13/op149-13.ly
-index f270df32b..b219a6496 100644
+index f270df32b5..a9336b3a2d 100644
 --- a/ftp/DiabelliA/O149/op149-13/op149-13.ly
 +++ b/ftp/DiabelliA/O149/op149-13/op149-13.ly
-@@ -187,19 +187,14 @@ secondoUp =  {
+@@ -187,15 +187,11 @@ secondoUp =  {
      }
      e'8([-5 c-3 bes-2 c)]
      a([-1 c-3 f c)]
@@ -199,12 +173,8 @@ index f270df32b..b219a6496 100644
      f'([-5 c-2 a-1 c)]
      f([ c a c)]
      f4 r
--    \set fingeringOrientations = #'(left)
-     <f, a c-4> r
-     <f a c>2 \fermata \bar "|."
-   }
 diff --git a/ftp/DiabelliA/O149/op149-14/op149-14.ly b/ftp/DiabelliA/O149/op149-14/op149-14.ly
-index 9edfebceb..e708a0090 100644
+index 9edfebcebe..e708a00909 100644
 --- a/ftp/DiabelliA/O149/op149-14/op149-14.ly
 +++ b/ftp/DiabelliA/O149/op149-14/op149-14.ly
 @@ -121,7 +121,6 @@ secondoAllegrettoUp =  {
@@ -232,7 +202,7 @@ index 9edfebceb..e708a0090 100644
        << { f8[-5 <aes-3 c-1> <aes c> <aes c>8] f[ <aes c>8] } \\ { f2 f4 } >>
        << { e8[-5 <bes'-2 c-1> <bes c> <bes c>8] e,[ <bes' c>8] } \\ { e,2 e4 } >>
 diff --git a/ftp/DiabelliA/O149/op149-15/op149-15.ly b/ftp/DiabelliA/O149/op149-15/op149-15.ly
-index bbaf98b9e..73fb588e2 100644
+index bbaf98b9e0..73fb588e2b 100644
 --- a/ftp/DiabelliA/O149/op149-15/op149-15.ly
 +++ b/ftp/DiabelliA/O149/op149-15/op149-15.ly
 @@ -173,7 +173,6 @@ secondoUp =  {
@@ -244,7 +214,7 @@ index bbaf98b9e..73fb588e2 100644
      \repeat volta 2 {
        r4
 diff --git a/ftp/DiabelliA/O149/op149-16/op149-16.ly b/ftp/DiabelliA/O149/op149-16/op149-16.ly
-index 4e003ee49..7b3d23d50 100644
+index 4e003ee49a..7b3d23d508 100644
 --- a/ftp/DiabelliA/O149/op149-16/op149-16.ly
 +++ b/ftp/DiabelliA/O149/op149-16/op149-16.ly
 @@ -207,7 +207,6 @@ secondoUp =  {
@@ -264,7 +234,7 @@ index 4e003ee49..7b3d23d50 100644
        \set Timing.measureLength = #(ly:make-moment 1 8)
        r8
 diff --git a/ftp/DiabelliA/O149/op149-17/op149-17.ly b/ftp/DiabelliA/O149/op149-17/op149-17.ly
-index 88e1f0957..2ff1e2e85 100644
+index 88e1f0957a..2ff1e2e85c 100644
 --- a/ftp/DiabelliA/O149/op149-17/op149-17.ly
 +++ b/ftp/DiabelliA/O149/op149-17/op149-17.ly
 @@ -26,13 +26,6 @@
@@ -290,7 +260,7 @@ index 88e1f0957..2ff1e2e85 100644
        <d-1 fis-3>8[-. a'-5-. <d, fis>-. a']-.
        <d, fis>[-. a' <d, fis>-. a']-.
 diff --git a/ftp/DiabelliA/O149/op149-19/op149-19.ly b/ftp/DiabelliA/O149/op149-19/op149-19.ly
-index 939d47208..9e8ae9e60 100644
+index 939d472083..91c6e73817 100644
 --- a/ftp/DiabelliA/O149/op149-19/op149-19.ly
 +++ b/ftp/DiabelliA/O149/op149-19/op149-19.ly
 @@ -156,7 +156,6 @@ secondoUp =  {
@@ -301,27 +271,28 @@ index 939d47208..9e8ae9e60 100644
      \repeat volta 2 {
        \set Timing.measureLength = #(ly:make-moment 1 8)
        a8-5-.
-@@ -247,7 +246,6 @@ secondoDown =  {
-       }
-       { d2 }
-     }
--    \set fingeringOrientations = #'(left)
-     <d-5 f-3 gis-2 b-1>2
-     <d-5 f-3 a-1>2
- 
 diff --git a/ftp/DiabelliA/O149/op149-20/op149-20.ly b/ftp/DiabelliA/O149/op149-20/op149-20.ly
-index 6c168e714..7064d50bb 100644
+index 6c168e7142..7d40b755f3 100644
 --- a/ftp/DiabelliA/O149/op149-20/op149-20.ly
 +++ b/ftp/DiabelliA/O149/op149-20/op149-20.ly
-@@ -32,7 +32,6 @@
-     % add space between staves in piano staff
-     \override StaffGrouper #'staff-staff-spacing #'padding = #5
-     \override StaffGrouper #'staff-staff-spacing #'basic-distance = #16
--    \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
-   }
+@@ -22,16 +22,9 @@
+   tagline = \markup { \override #'(box-padding . 1.0) \override #'(baseline-skip . 2.7) \box \center-column { \small \line { Sheet music from \with-url #"http://www.MutopiaProject.org" \line { \concat { \teeny www. \normalsize MutopiaProject \teeny .org } \hspace #0.5 } • \hspace #0.5 \italic Free to download, with the \italic freedom to distribute, modify and perform. } \line { \small \line { Typeset using \with-url #"http://www.LilyPond.org" \line { \concat { \teeny www. \normalsize LilyPond \teeny .org }} by \concat { \maintainer . } \hspace #0.5 Copyright © 2013. \hspace #0.5 Reference: \footer } } \line { \teeny \line { Licensed under the Creative Commons Attribution-ShareAlike 3.0 (Unported) License, for details \concat { see: \hspace #0.3 \with-url #"http://creativecommons.org/licenses/by-sa/3.0" http://creativecommons.org/licenses/by-sa/3.0 } } } } }
  }
  
-@@ -118,7 +117,6 @@ secondoUp =  {
+-\paper {
+-  % add space between composer and the first staff
+-  markup-system-spacing #'padding = #5
+-}
+ \layout {
+   \context {
+     \Score
+-    % add space between staves in piano staff
+-    \override StaffGrouper #'staff-staff-spacing #'padding = #5
+-    \override StaffGrouper #'staff-staff-spacing #'basic-distance = #16
+     \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+   }
+ }
+@@ -118,7 +111,6 @@ secondoUp =  {
    \key f \major
    \relative c' {
      \accidentalStyle "modern"
@@ -330,7 +301,7 @@ index 6c168e714..7064d50bb 100644
        r8 <a d-2 f-4>4 <a d f>8
        r8 <a d f>4 <a d f>8
 diff --git a/ftp/DiabelliA/O149/op149-21/op149-21.ly b/ftp/DiabelliA/O149/op149-21/op149-21.ly
-index 810805309..18ae432e1 100644
+index 810805309e..be84cbb5bf 100644
 --- a/ftp/DiabelliA/O149/op149-21/op149-21.ly
 +++ b/ftp/DiabelliA/O149/op149-21/op149-21.ly
 @@ -22,14 +22,6 @@
@@ -348,23 +319,7 @@ index 810805309..18ae432e1 100644
  primoDynamics =  {
    \override DynamicTextSpanner #'style = #'none
    s4\f s4\p s4 s4  s4\> s4\! s2 s4\> s4\! s2 s1
-@@ -47,7 +39,6 @@ primoUp =  {
-     \override Score.OttavaBracket   #'padding = #2
-     \ottava #1
-     \accidentalStyle "modern"
--    \set fingeringOrientations = #'(left)
-     \repeat volta 2 {
-       <cis-3 e-5>4.( <b d>8 <a cis>) <a cis> <a cis> <a cis>
-       <cis e>4( <b d>) r b8.(-2 d16)-4
-@@ -89,7 +80,6 @@ primoDown =  {
-   \key a \major
-   \relative c'' {
-     \accidentalStyle "modern"
--    \set fingeringOrientations = #'(left)
-     \repeat volta 2 {
-       <cis-1 e-3>4.( <b d>8 <a cis>) <a cis> <a cis> <a cis>
-       <cis e>4( <b d>) r b8.(-4 d16)-2
-@@ -143,7 +133,6 @@ secondoUp =  {
+@@ -143,7 +135,6 @@ secondoUp =  {
    \key a \major
    \relative c' {
      \accidentalStyle "modern"
@@ -372,16 +327,8 @@ index 810805309..18ae432e1 100644
      \repeat volta 2 {
        a16(-1 cis-3 e-5 cis) a( cis e cis) a( cis e cis) a( cis e cis)
        ais(-2 cis-3 e-5 cis) b(-1 d-4 e-5 d) b( d e d) gis,(-2 d'-4 e-4 d)
-@@ -188,7 +177,6 @@ secondoDown =  {
-   \key a \major
-   \relative c {
-     \accidentalStyle "modern"
--    \set fingeringOrientations = #'(left)
-     \repeat volta 2 {
-       a8-5 r cis-3 r e-1 r r4
-       e,8 r e'4-> r e,8 r8
 diff --git a/ftp/DiabelliA/O149/op149-22/op149-22.ly b/ftp/DiabelliA/O149/op149-22/op149-22.ly
-index 4490e4c46..6cb1f6791 100644
+index 4490e4c460..aceb5bdee1 100644
 --- a/ftp/DiabelliA/O149/op149-22/op149-22.ly
 +++ b/ftp/DiabelliA/O149/op149-22/op149-22.ly
 @@ -49,7 +49,6 @@ primoUp =  {
@@ -392,15 +339,7 @@ index 4490e4c46..6cb1f6791 100644
      \repeat volta 2 {
        a8[(-1 cis-3 e-5 d]-4	    cis4 b)
        a8[( cis-3 e-5 d]	    cis4 b)
-@@ -76,7 +75,6 @@ primoDown =  {
-   \key a \major
-   \relative c'' {
-     \accidentalStyle "modern"
--    \set fingeringOrientations = #'(left)
-     \repeat volta 2 {
-       r2 a8([-5 cis-3 e-1 d]-2  cis4 b)
-       a8([-5 cis-3 e-1 d] cis[-3 b a cis])
-@@ -113,7 +111,6 @@ secondoUp =  {
+@@ -113,7 +112,6 @@ secondoUp =  {
    \key a \major
    \relative c' {
      \accidentalStyle "modern"
@@ -408,16 +347,8 @@ index 4490e4c46..6cb1f6791 100644
      \repeat volta 2 {
        <a-1 cis-3>8[( e' <gis,-1 b-2> e'])
        <a,-1 cis-3>8[( e' <gis,-1 d'-4> e'])
-@@ -152,7 +149,6 @@ secondoDown =  {
-   \key a \major
-   \relative c {
-     \accidentalStyle "modern"
--    \set fingeringOrientations = #'(left)
-     \repeat volta 2 {
-       <a-3 e'>2 <a e'> <a e'> <a e'> <a e'>
-       <e e'>8 r <a e'> r	    <e e'>8 r <a e'> r
 diff --git a/ftp/DiabelliA/O149/op149-23/op149-23.ly b/ftp/DiabelliA/O149/op149-23/op149-23.ly
-index 85f23dca6..a32551195 100644
+index 85f23dca61..5ffc1358b0 100644
 --- a/ftp/DiabelliA/O149/op149-23/op149-23.ly
 +++ b/ftp/DiabelliA/O149/op149-23/op149-23.ly
 @@ -51,7 +51,6 @@ primoUp =  {
@@ -428,15 +359,7 @@ index 85f23dca6..a32551195 100644
      \repeat volta 2 {
        a8-1-. a4->-1 cis16(-3 b a b cis d)
        e8-5-. cis-3-. e4.(-5-> cis8)
-@@ -92,7 +91,6 @@ primoDown =  {
-   \key a \major
-   \relative c'' {
-     \accidentalStyle "modern"
--    \set fingeringOrientations = #'(left)
-     \repeat volta 2 {
-       <a-5 cis-3>8( e'-1 <a, cis> e' <a, cis> e')
-       <a, cis>8( e' <a, cis> e' <a, cis> e')
-@@ -141,7 +139,6 @@ secondoUp =  {
+@@ -141,7 +140,6 @@ secondoUp =  {
    \key a \major
    \relative c' {
      \accidentalStyle "modern"
@@ -444,16 +367,8 @@ index 85f23dca6..a32551195 100644
      \set doubleSlurs = ##t
      \repeat volta 2 {
        r8 <a-1 cis-3 e-5>16 <a cis e> <a cis e>8 <a cis e> r <a cis e>
-@@ -183,7 +180,6 @@ secondoDown =  {
-   \key a \major
-   \relative c {
-     \accidentalStyle "modern"
--    \set fingeringOrientations = #'(left)
-     \set doubleSlurs = ##t
-     \repeat volta 2 {
-       a8-2 r r4 a8 r a r r4 a8 r
 diff --git a/ftp/DiabelliA/O149/op149-24/op149-24.ly b/ftp/DiabelliA/O149/op149-24/op149-24.ly
-index ede93d5d8..77fabd5f4 100644
+index ede93d5d85..22e17ed3d3 100644
 --- a/ftp/DiabelliA/O149/op149-24/op149-24.ly
 +++ b/ftp/DiabelliA/O149/op149-24/op149-24.ly
 @@ -53,7 +53,6 @@ primoUp =  {
@@ -464,15 +379,7 @@ index ede93d5d8..77fabd5f4 100644
      \repeat volta 2 {
        \set Timing.measureLength = #(ly:make-moment 1 4)
        e8.(-5 c16)-3
-@@ -103,7 +102,6 @@ primoDown =  {
-   \key c \major
-   \relative c'' {
-     \accidentalStyle "modern"
--    \set fingeringOrientations = #'(left)
-     \repeat volta 2 {
-       \set Timing.measureLength = #(ly:make-moment 1 4)
-       e8.(-1 c16)-3
-@@ -160,7 +158,6 @@ secondoUp =  {
+@@ -160,7 +159,6 @@ secondoUp =  {
    \key c \major
    \relative c' {
      \accidentalStyle "modern"
@@ -480,16 +387,8 @@ index ede93d5d8..77fabd5f4 100644
      \repeat volta 2 {
        \set Timing.measureLength = #(ly:make-moment 1 4)
        r4
-@@ -208,7 +205,6 @@ secondoDown =  {
-   \key c \major
-   \relative c {
-     \accidentalStyle "modern"
--    \set fingeringOrientations = #'(left)
-     \repeat volta 2 {
-       \set Timing.measureLength = #(ly:make-moment 1 4)
-       r4
 diff --git a/ftp/DiabelliA/O149/op149-25/op149-25.ly b/ftp/DiabelliA/O149/op149-25/op149-25.ly
-index ea43fb41c..0c32e5aec 100644
+index ea43fb41c6..a412747be7 100644
 --- a/ftp/DiabelliA/O149/op149-25/op149-25.ly
 +++ b/ftp/DiabelliA/O149/op149-25/op149-25.ly
 @@ -23,19 +23,6 @@
@@ -512,23 +411,7 @@ index ea43fb41c..0c32e5aec 100644
  primoDynamics =  {
    \override DynamicTextSpanner #'style = #'none
    s1\p s1 s4 s4 s8 s8\< s8 s8\! s1\f
-@@ -52,7 +39,6 @@ primoUp =  {
-     \override Score.OttavaBracket   #'padding = #2
-     \ottava #1
-     \accidentalStyle "modern"
--    \set fingeringOrientations = #'(left)
-     \repeat volta 2 {
-       c16(-3 d b c) a8-. r c16(-3 d b c) a8-. r
-       d16(-4 e c d) b8-. r d16(-4 e c d) b8-. r
-@@ -84,7 +70,6 @@ primoDown =  {
-   \key c \major
-   \relative c'' {
-     \accidentalStyle "modern"
--    \set fingeringOrientations = #'(down)
-     \repeat volta 2 {
-       c8[-3 b-. a]-. r c[-. b a]-. r
-       d[-2 c-. b]-. r d[-. c-. b]-. r
-@@ -124,7 +109,6 @@ secondoUp =  {
+@@ -124,7 +111,6 @@ secondoUp =  {
    \key c \major
    \relative c' {
      \accidentalStyle "modern"
@@ -536,16 +419,8 @@ index ea43fb41c..0c32e5aec 100644
      \repeat volta 2 {
        e8[-3-. d-2-. c]-1-. r e[-. d-. c]-. r
        b[-4-. a-3-. gis]-.-2 r b[-. a-. gis]-. r
-@@ -156,7 +140,6 @@ secondoDown =  {
-   \key c \major
-   \relative c {
-     \accidentalStyle "modern"
--    \set fingeringOrientations = #'(left)
-     \repeat volta 2 {
-       a4-3 r8 e'8-. a,4 r8 e'-.
-       e,4 r8 e'-. e,4 r8 e'-.
 diff --git a/ftp/DiabelliA/O149/op149-26/op149-26.ly b/ftp/DiabelliA/O149/op149-26/op149-26.ly
-index bbb0aea0f..75ba1e056 100644
+index bbb0aea0f5..33a784b2ef 100644
 --- a/ftp/DiabelliA/O149/op149-26/op149-26.ly
 +++ b/ftp/DiabelliA/O149/op149-26/op149-26.ly
 @@ -48,7 +48,6 @@ primoUp =  {
@@ -572,16 +447,8 @@ index bbb0aea0f..75ba1e056 100644
      \repeat volta 2 {
        \set Timing.measureLength = #(ly:make-moment 1 8)
        r8
-@@ -176,7 +173,6 @@ secondoDown =  {
-   \key c \major
-   \relative c, {
-     \accidentalStyle "modern"
--    \set fingeringOrientations = #'(left)
-     \repeat volta 2 {
-       \set Timing.measureLength = #(ly:make-moment 1 8)
-       r8
 diff --git a/ftp/DiabelliA/O149/op149-27/op149-27.ly b/ftp/DiabelliA/O149/op149-27/op149-27.ly
-index aa3a971e0..5efe9732d 100644
+index aa3a971e05..cf22ee8b1f 100644
 --- a/ftp/DiabelliA/O149/op149-27/op149-27.ly
 +++ b/ftp/DiabelliA/O149/op149-27/op149-27.ly
 @@ -48,7 +48,6 @@ primoUp =  {
@@ -592,15 +459,7 @@ index aa3a971e0..5efe9732d 100644
      \repeat volta 2 {
        b4..(-5-> gis16-3 e4)-1 r8. gis16
        b4..(-> a16-4 fis4)-2 r8. fis16
-@@ -80,7 +79,6 @@ primoDown =  {
-   \key e \major
-   \relative c'' {
-     \accidentalStyle "modern"
--    \set fingeringOrientations = #'(left)
-     \repeat volta 2 {
-       <gis-3 b-1>2 r8 <gis b>8(-. <gis b>-. <gis b>)-.
-       <a-2 b-1>2 r8 <a b>8(-. <a b>-. <a b>)-.
-@@ -123,7 +121,6 @@ secondoUp =  {
+@@ -123,7 +122,6 @@ secondoUp =  {
    \key e \major
    \relative c' {
      \accidentalStyle "modern"
@@ -608,16 +467,8 @@ index aa3a971e0..5efe9732d 100644
      \repeat volta 2 {
        r16 gis(-2 b-3 e-5 b-3 gis b e) r gis,( b e b gis b e)
        r16 a,(-1 b-2 fis'-5 b,-2 a b fis') r a,( b fis' b, a b fis')
-@@ -157,7 +154,6 @@ secondoDown =  {
-   \key e \major
-   \relative c, {
-     \accidentalStyle "modern"
--    \set fingeringOrientations = #'(left)
-     \repeat volta 2 {
-       <e e'>4 r e8 r e' r
-       <dis,-4 dis'>4 r dis8 r dis' r
 diff --git a/ftp/DiabelliA/O149/op149-28/op149-28.ly b/ftp/DiabelliA/O149/op149-28/op149-28.ly
-index 5bd5c6cfd..0a58e8e89 100644
+index 5bd5c6cfd4..cf57fa3aa4 100644
 --- a/ftp/DiabelliA/O149/op149-28/op149-28.ly
 +++ b/ftp/DiabelliA/O149/op149-28/op149-28.ly
 @@ -51,7 +51,6 @@ primoUp =  {
@@ -628,23 +479,7 @@ index 5bd5c6cfd..0a58e8e89 100644
      \repeat volta 2 {
        e8[-1-. b'-5-. g-3-. fis]-. e4 r
        e8[-1-. fis-. g-. a]-. b4-5 r
-@@ -83,7 +82,6 @@ primoDown =  {
-   \key g \major
-   \relative c' {
-     \accidentalStyle "modern"
--    \set fingeringOrientations = #'(left)
-     \repeat volta 2 {
-       <e-5 g-3 b-1>4 r e8[-.-5 b'-1-. g-3-. fis]-.
-       e4 r e8[-5-. fis-. g-. a]-.
-@@ -123,7 +121,6 @@ secondoUp =  {
-   \key g \major
-   \relative c {
-     \accidentalStyle "modern"
--    \set fingeringOrientations = #'(left)
-     \repeat volta 2 {
-       <e-1 g-3 b-5>8(-. <e g b>-. <e g b>-. <e g b>-. <e g b>-. <e g b>-. <e g b>-. <e g b>)-.
-       <e g b>(-. <e g b>-. <e g b>-. <e g b>-. <e g b>-. <e g b>-. <e g b>-. <e g b>)-.
-@@ -164,7 +161,6 @@ secondoDown =  {
+@@ -164,7 +163,6 @@ secondoDown =  {
    \key g \major
    \relative c, {
      \accidentalStyle "modern"
@@ -653,10 +488,10 @@ index 5bd5c6cfd..0a58e8e89 100644
        e4-2 r r2
        e4-2 b e r
 diff --git a/ftp/DiabelliA/O149/op149-3/op149-3.ly b/ftp/DiabelliA/O149/op149-3/op149-3.ly
-index 6058d1817..04346a7f6 100644
+index 6058d18175..3c953c66f8 100644
 --- a/ftp/DiabelliA/O149/op149-3/op149-3.ly
 +++ b/ftp/DiabelliA/O149/op149-3/op149-3.ly
-@@ -24,18 +24,6 @@
+@@ -24,28 +24,8 @@
  
  \paper {
    %  annotate-spacing = ##t
@@ -674,24 +509,18 @@ index 6058d1817..04346a7f6 100644
 -
    top-margin = #16
  }
- \layout {
-@@ -43,7 +31,6 @@
-     \Score
-     % add space between staves in piano staff
-     \override StaffGrouper #'staff-staff-spacing #'padding = #4
+-\layout {
+-  \context {
+-    \Score
+-    % add space between staves in piano staff
+-    \override StaffGrouper #'staff-staff-spacing #'padding = #4
 -    \override StaffGrouper #'staff-staff-spacing #'basic-distance = #20
-   }
- }
+-  }
+-}
  
-@@ -183,7 +170,6 @@ primoDown =  {
-     c4-5-. e-3-.
-     c-. e-.
-     c r
--    \set fingeringOrientations = #'(left)
-     <c-1 e-3 g-5> r
-     <c e g>2\fermata
-     \bar "|."
-@@ -262,7 +248,6 @@ secondoUp =  {
+ primoDynamics =  {
+ 
+@@ -262,7 +242,6 @@ secondoUp =  {
      r g-1([ <c-3 e-5> g)]
      r a-1([ <c-3 e-5> a)]
  
@@ -699,16 +528,8 @@ index 6058d1817..04346a7f6 100644
      r <a-1 c-2 d-4> r <a c d>
      r <g-1 c-3 e-5> r <g c e>
      r <g-1 b-2 f'-5> r <g b f'>
-@@ -334,7 +319,6 @@ secondoDown =  {
-     c8 r c' r
-     c, r c' r
-     c,4 r
--    \set fingeringOrientations = #'(left)
-     <c-1 g'-2 c> r
-     <c g' c>2\fermata
-     \bar "|."
 diff --git a/ftp/DiabelliA/O149/op149-4/op149-4.ly b/ftp/DiabelliA/O149/op149-4/op149-4.ly
-index 94c432ffa..19e135ae6 100644
+index 94c432ffa2..19e135ae68 100644
 --- a/ftp/DiabelliA/O149/op149-4/op149-4.ly
 +++ b/ftp/DiabelliA/O149/op149-4/op149-4.ly
 @@ -31,22 +31,8 @@
@@ -735,7 +556,7 @@ index 94c432ffa..19e135ae6 100644
  primoDynamics =  {
    s1\p s1 s1 s1 s1\f
 diff --git a/ftp/DiabelliA/O149/op149-6/op149-6.ly b/ftp/DiabelliA/O149/op149-6/op149-6.ly
-index aa74fae8c..e0c60dc95 100644
+index aa74fae8cf..e0c60dc95f 100644
 --- a/ftp/DiabelliA/O149/op149-6/op149-6.ly
 +++ b/ftp/DiabelliA/O149/op149-6/op149-6.ly
 @@ -130,7 +130,6 @@ secondoAllegroUp =  {
@@ -755,24 +576,10 @@ index aa74fae8c..e0c60dc95 100644
      \repeat volta 2 {
        r4 <c ees-3 g-5> <c ees g>
 diff --git a/ftp/DiabelliA/O149/op149-7/op149-7.ly b/ftp/DiabelliA/O149/op149-7/op149-7.ly
-index 01ad214cc..4269e1d19 100644
+index 01ad214cc0..e854e232eb 100644
 --- a/ftp/DiabelliA/O149/op149-7/op149-7.ly
 +++ b/ftp/DiabelliA/O149/op149-7/op149-7.ly
-@@ -26,13 +26,6 @@
-   % add space between composer and the first staff
-   markup-system-spacing #'padding = #4
- }
--\layout {
--  \context {
--    \Score
--    % add space between staves in piano staff
--    \override StaffGrouper #'staff-staff-spacing #'padding = #5
--  }
--}
- 
- 
- primoMarciaDynamics =  {
-@@ -88,7 +81,6 @@ primoMarciaDown =  {
+@@ -88,7 +88,6 @@ primoMarciaDown =  {
    \clef treble
    \relative c'' {
      \set tupletSpannerDuration = #(ly:make-moment 1 4)
@@ -780,7 +587,7 @@ index 01ad214cc..4269e1d19 100644
      \repeat volta 2 {
        <e-3 g-1>2 <e g>
        <f-2 g-1>4 <f g> <e-3 g-1> <e g>
-@@ -132,7 +124,6 @@ secondoMarciaUp =  {
+@@ -132,7 +131,6 @@ secondoMarciaUp =  {
    \time 4/4
    \clef bass
    \relative c' {
@@ -788,7 +595,7 @@ index 01ad214cc..4269e1d19 100644
      \accidentalStyle "modern"
      \set tupletSpannerDuration = #(ly:make-moment 1 4)
      \repeat volta 2 {
-@@ -187,9 +178,9 @@ secondoMarciaDown =  {
+@@ -187,9 +185,9 @@ secondoMarciaDown =  {
      }
      \repeat volta 2 {
        g4-1 r g, r
@@ -800,16 +607,8 @@ index 01ad214cc..4269e1d19 100644
        g r <g, g'> <g g'>8. <g g'>16
        <g g'>4 r <g g'> <g g'>8. <g g'>16
        <g g'>8 r <b b'> r <c c'> r <e e'> r
-@@ -323,7 +314,6 @@ secondoTrioUp =  {
-   \key ees \major
-   \clef treble
-   \relative c' {
--    \set fingeringOrientations = #'(left)
-     \accidentalStyle "modern"
-     \repeat volta 2 {
-       <c-1 ees-3>8-. g'-. g-. g-. c,-1-. g'-. g-. g-.
 diff --git a/ftp/DiabelliA/O149/op149-8/op149-8.ly b/ftp/DiabelliA/O149/op149-8/op149-8.ly
-index c3582a153..8892efbb0 100644
+index c3582a1530..8892efbb0d 100644
 --- a/ftp/DiabelliA/O149/op149-8/op149-8.ly
 +++ b/ftp/DiabelliA/O149/op149-8/op149-8.ly
 @@ -279,7 +279,7 @@ secondoDown =  {
@@ -822,26 +621,10 @@ index c3582a153..8892efbb0 100644
      \bar "|."
    }
 diff --git a/ftp/DiabelliA/O163/diabeli.op163.s1-1/diabeli.op163.s1-1.ly b/ftp/DiabelliA/O163/diabeli.op163.s1-1/diabeli.op163.s1-1.ly
-index de3c46de4..bdeff521d 100644
+index de3c46de4f..bba29e3172 100644
 --- a/ftp/DiabelliA/O163/diabeli.op163.s1-1/diabeli.op163.s1-1.ly
 +++ b/ftp/DiabelliA/O163/diabeli.op163.s1-1/diabeli.op163.s1-1.ly
-@@ -38,7 +38,6 @@ primoUp =  {
-     \override Score.OttavaBracket   #'padding = #2
-     #(set-octavation 1)
-     #(set-accidental-style 'modern)
--    \set fingeringOrientations = #'(left)
-     <c-1 e-3 g-5>2 <c e g>4 <c e g>4
-     <d-2 f-4 g-5>4.(\arpeggio f8 d4) r
-     <d f g>2 <d f g>4 <d f g>
-@@ -94,7 +93,6 @@ primoDown =  {
-   \key c \major
-   \relative c'' {
-     #(set-accidental-style 'modern)
--    \set fingeringOrientations = #'(left)
- 
-     <c-5 e-3 g-1>2 <c e g>4 <c e g>4
-     <d-4 f-2 g-1>4.(\arpeggio f8 d4) r
-@@ -164,7 +162,6 @@ secondoUp =  {
+@@ -164,7 +164,6 @@ secondoUp =  {
    \key c \major
    \relative c' {
      #(set-accidental-style 'modern)
@@ -849,27 +632,11 @@ index de3c46de4..bdeff521d 100644
  
      % First line
  
-@@ -230,7 +227,6 @@ secondoDown =  {
-   \key c \major
-   \relative c, {
-     #(set-accidental-style 'modern)
--    \set fingeringOrientations = #'(left)
- 
-     % First line
- 
 diff --git a/ftp/DiabelliA/O163/diabeli.op163.s1-2/diabeli.op163.s1-2.ly b/ftp/DiabelliA/O163/diabeli.op163.s1-2/diabeli.op163.s1-2.ly
-index 9cecb6278..35dad3c93 100644
+index 9cecb62785..ba754375c3 100644
 --- a/ftp/DiabelliA/O163/diabeli.op163.s1-2/diabeli.op163.s1-2.ly
 +++ b/ftp/DiabelliA/O163/diabeli.op163.s1-2/diabeli.op163.s1-2.ly
-@@ -49,7 +49,6 @@ primoUp =  {
-     \override Score.OttavaBracket   #'padding = #2
-     #(set-octavation 1)
-     #(set-accidental-style 'modern)
--    \set fingeringOrientations = #'(left)
- 
-     \repeat volta 2 {
-       %% line 1
-@@ -97,7 +96,7 @@ primoUp =  {
+@@ -97,7 +97,7 @@ primoUp =  {
      d4 r8 g-5 f[( ees d c])
  
      % line 7
@@ -878,15 +645,7 @@ index 9cecb6278..35dad3c93 100644
      g'2.\fermata  e8[(-3 f])
      g4.(-5 e8-3 c4)-1-. c-.
      d4.( e8 d4) d8(-2 e)
-@@ -135,7 +134,6 @@ primoDown =  {
-   \key c \major
-   \relative c'' {
-     #(set-accidental-style 'modern)
--    \set fingeringOrientations = #'(left)
-     \repeat volta 2 {
-       %% line 1
-       \partial 4*1 e8([-3 f])-2
-@@ -182,7 +180,7 @@ primoDown =  {
+@@ -182,7 +182,7 @@ primoDown =  {
      d4 r8 g-1 f[( ees d c])
  
      % line 7
@@ -895,7 +654,7 @@ index 9cecb6278..35dad3c93 100644
      g'2.\fermata  e8[(-3 f])
      g4.(-1 e8-3 c4)-5-. c-.
      d4.( e8 d4) d8(-4 e)
-@@ -243,7 +241,6 @@ secondoUp =  {
+@@ -243,7 +243,6 @@ secondoUp =  {
    \key c \major
    \relative c' {
      #(set-accidental-style 'modern)
@@ -903,16 +662,16 @@ index 9cecb6278..35dad3c93 100644
  
      \repeat volta 2 {
        \partial 4*1 r4
-@@ -330,7 +327,6 @@ secondoDown =  {
-   \key c \major
-   \relative c, {
-     #(set-accidental-style 'modern)
--    \set fingeringOrientations = #'(left)
- 
-     \repeat volta 2 {
-       \partial 4*1 r4
+@@ -493,7 +492,6 @@ secondoDown =  {
+     }
+   }
+   \header {
+-    breakbefore = ##t
+     title = "JUGENDFREUDEN."
+     subtitle = "Sechs Sonatinen."
+     subsubtitle = "I"
 diff --git a/ftp/DiabelliA/O163/diabeli.op163.s1-3/diabeli.op163.s1-3.ly b/ftp/DiabelliA/O163/diabeli.op163.s1-3/diabeli.op163.s1-3.ly
-index 4de60d82e..c1a4623f8 100644
+index 4de60d82e6..170dbeeda2 100644
 --- a/ftp/DiabelliA/O163/diabeli.op163.s1-3/diabeli.op163.s1-3.ly
 +++ b/ftp/DiabelliA/O163/diabeli.op163.s1-3/diabeli.op163.s1-3.ly
 @@ -41,12 +41,11 @@ primoUp =  {
@@ -929,12 +688,7 @@ index 4de60d82e..c1a4623f8 100644
      a4.(-1 c16[ b]) a4 r
      c2-3 c4 c
  
-@@ -99,12 +98,11 @@ primoDown =  {
-   \key c \major
-   \relative c'' {
-     #(set-accidental-style 'modern)
--    \set fingeringOrientations = #'(left)
- 
+@@ -104,7 +103,7 @@ primoDown =  {
      % line 1
      e2(-1 a,4)-5 a
      b4.(-4 c8 b4) r
@@ -943,7 +697,7 @@ index 4de60d82e..c1a4623f8 100644
      a4.(-5 c16[ b]) a4 r
      c2-3 c4 c
  
-@@ -171,7 +169,6 @@ secondoUp =  {
+@@ -171,7 +170,6 @@ secondoUp =  {
    \key c \major
    \relative c {
      #(set-accidental-style 'modern)
@@ -951,16 +705,8 @@ index 4de60d82e..c1a4623f8 100644
  
      % line 1
      e8[(-1 a-3 c-5 a] e[ a c a])
-@@ -229,7 +226,6 @@ secondoDown =  {
-   \key c \major
-   \relative c {
-     #(set-accidental-style 'modern)
--    \set fingeringOrientations = #'(left)
- 
-     % line 1
-     a1(-1 	  gis)	  e(-4	  a)-1      g(-2
 diff --git a/ftp/DiabelliA/O163/diabeli.op163.s1-4/diabeli.op163.s1-4.ly b/ftp/DiabelliA/O163/diabeli.op163.s1-4/diabeli.op163.s1-4.ly
-index e67c0e08d..b2451e1ea 100644
+index e67c0e08da..f2202e177c 100644
 --- a/ftp/DiabelliA/O163/diabeli.op163.s1-4/diabeli.op163.s1-4.ly
 +++ b/ftp/DiabelliA/O163/diabeli.op163.s1-4/diabeli.op163.s1-4.ly
 @@ -43,7 +43,6 @@ primoUp =  {
@@ -971,15 +717,7 @@ index e67c0e08d..b2451e1ea 100644
  
      % line 1
      \repeat volta 2 {
-@@ -140,7 +139,6 @@ primoDown =  {
-   \key c \major
-   \relative c'' {
-     #(set-accidental-style 'modern)
--    \set fingeringOrientations = #'(left)
- 
-     % line 1
-     \repeat volta 2 {
-@@ -254,7 +252,6 @@ secondoUp =  {
+@@ -254,7 +253,6 @@ secondoUp =  {
    \key c \major
    \relative c '{
      #(set-accidental-style 'modern)
@@ -987,7 +725,7 @@ index e67c0e08d..b2451e1ea 100644
  
      % line 1
      \repeat volta 2 {
-@@ -312,7 +309,6 @@ secondoUp =  {
+@@ -312,7 +310,6 @@ secondoUp =  {
        <b,-1 f'-4>[-. g'-. <b, f'>-. g']-.
        <c,-1 e-3>[-. g'-. <c, e>]-. r
      }
@@ -995,16 +733,8 @@ index e67c0e08d..b2451e1ea 100644
      r <bes-1 c-2 e-4> r <bes c e>
      r <a-1 c-2 f-5> r <a c f>
      r <aes-1 b-2 d-3 f-5> r <aes b d f>
-@@ -352,7 +348,6 @@ secondoDown =  {
-   \key c \major
-   \relative c, {
-     #(set-accidental-style 'modern)
--    \set fingeringOrientations = #'(left)
- 
-     % line 1
-     \repeat volta 2 {
 diff --git a/ftp/DiabelliA/O163/diabeli.op163.s2-2/diabeli.op163.s2-2.ly b/ftp/DiabelliA/O163/diabeli.op163.s2-2/diabeli.op163.s2-2.ly
-index f59593d7e..85b6e10a0 100644
+index f59593d7e5..86cd38f86c 100644
 --- a/ftp/DiabelliA/O163/diabeli.op163.s2-2/diabeli.op163.s2-2.ly
 +++ b/ftp/DiabelliA/O163/diabeli.op163.s2-2/diabeli.op163.s2-2.ly
 @@ -36,7 +36,6 @@ primoUp =  {
@@ -1015,15 +745,7 @@ index f59593d7e..85b6e10a0 100644
  
      \repeat "volta" 2 {
        % line 1
-@@ -106,7 +105,6 @@ primoDown =  {
-   \key g \major
-   \relative c'' {
-     #(set-accidental-style 'modern)
--    \set fingeringOrientations = #'(left)
- 
-     \repeat "volta" 2 {
-       % linha 1
-@@ -186,7 +184,6 @@ secondoUp =  {
+@@ -186,7 +185,6 @@ secondoUp =  {
    \key g \major
    \relative c' {
      #(set-accidental-style 'modern)
@@ -1031,7 +753,7 @@ index f59593d7e..85b6e10a0 100644
  
      \repeat "volta" 2 {
        % line 1
-@@ -260,7 +257,6 @@ secondoDown =  {
+@@ -260,7 +258,6 @@ secondoDown =  {
    \key g \major
    \relative c {
      #(set-accidental-style 'modern)
@@ -1040,7 +762,7 @@ index f59593d7e..85b6e10a0 100644
      \repeat "volta" 2 {
        % line 1
 diff --git a/ftp/JoplinS/maple/maple.ly b/ftp/JoplinS/maple/maple.ly
-index b7cae9e59..cf2a1a2b6 100644
+index b7cae9e590..cf2a1a2b62 100644
 --- a/ftp/JoplinS/maple/maple.ly
 +++ b/ftp/JoplinS/maple/maple.ly
 @@ -25,7 +25,6 @@
@@ -1070,7 +792,7 @@ index b7cae9e59..cf2a1a2b6 100644
    r16 as-( ces as'-) r as-( ces as'-) |
    <as as,>8-\mf \< <as as,> <as as,> <as as,>16 <as as,> ~ |
 diff --git a/ftp/JoplinS/solace/solace-lys/partFive.ly b/ftp/JoplinS/solace/solace-lys/partFive.ly
-index abcd11bad..3d76fec2b 100644
+index abcd11badb..3d76fec2bd 100644
 --- a/ftp/JoplinS/solace/solace-lys/partFive.ly
 +++ b/ftp/JoplinS/solace/solace-lys/partFive.ly
 @@ -132,9 +132,7 @@ partFiveLHnotes =  \relative g, {
@@ -1084,7 +806,7 @@ index abcd11bad..3d76fec2b 100644
          \once\override NoteColumn.force-hshift = #-0.6
          ef f8.
 diff --git a/ftp/JoplinS/solace/solace-lys/partFour.ly b/ftp/JoplinS/solace/solace-lys/partFour.ly
-index 57eb376ae..cec8a03f6 100644
+index 57eb376ae1..cec8a03f6b 100644
 --- a/ftp/JoplinS/solace/solace-lys/partFour.ly
 +++ b/ftp/JoplinS/solace/solace-lys/partFour.ly
 @@ -31,7 +31,6 @@ partFourRHnotes =  \relative f' {
@@ -1114,7 +836,7 @@ index 57eb376ae..cec8a03f6 100644
        }
      >> |
 diff --git a/ftp/MozartWA/KV447/MozartHornConcerto3/MozartHornConcerto3-lys/bassoon1.ily b/ftp/MozartWA/KV447/MozartHornConcerto3/MozartHornConcerto3-lys/bassoon1.ily
-index e9fcb0a9d..d3b987d26 100644
+index e9fcb0a9da..d3b987d26e 100644
 --- a/ftp/MozartWA/KV447/MozartHornConcerto3/MozartHornConcerto3-lys/bassoon1.ily
 +++ b/ftp/MozartWA/KV447/MozartHornConcerto3/MozartHornConcerto3-lys/bassoon1.ily
 @@ -162,7 +162,7 @@ bassoonIRomanze = \relative c'
@@ -1127,7 +849,7 @@ index e9fcb0a9d..d3b987d26 100644
    ees r des r c4 r |
    R1*2 |
 diff --git a/ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys/HornMvtIII.ily b/ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys/HornMvtIII.ily
-index ce62222fb..0746d4bde 100644
+index ce62222fba..0746d4bde4 100644
 --- a/ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys/HornMvtIII.ily
 +++ b/ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys/HornMvtIII.ily
 @@ -3,7 +3,7 @@
@@ -1176,7 +898,7 @@ index ce62222fb..0746d4bde 100644
    %Z
    c8-. c-. c-. \repeat tremolo 3 c8^\staccatoThree |
 diff --git a/ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys/ViolaMvtI.ily b/ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys/ViolaMvtI.ily
-index 737c1e67f..f5fa19135 100644
+index 737c1e67fa..f5fa191355 100644
 --- a/ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys/ViolaMvtI.ily
 +++ b/ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys/ViolaMvtI.ily
 @@ -51,7 +51,7 @@ violaMvtI = \relative c'
