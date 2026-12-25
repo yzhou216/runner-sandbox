@@ -87,17 +87,12 @@ concurrency:
   cancel-in-progress: true
 env:
   PROJECT: MutopiaProject/MutopiaProject
-  HEAD_SHA: c4897b68148e2be6237e3323a624becd59f26987
+  HEAD_SHA: 3fe56a8adad9a51dbe19c7622b7b9576fadc478d
   BASE_SHA: f33528d69107914819039c18d5586985cee05f07
   OLD_HEAD: 1cdb16c7dc6a472fa3b24dcc8f09023ba2aa145e
   STRICT_SHA: 4c973461104fb66b60759197b10afa16b0fdf340
-  ONLY: "n-m0 n-m1 n-m2 n-m3 n-m4 n-m5 n-m6 n-m7 n-m8 n-m9 n-m10 n-m11 n-m12 n-m13 n-m14 n-b19 n-b20 n-b21 n-b22 n-b23 n-b24 n-b25 n-b26 n-b27 n-d3-h n-854-h n-lv32 n-lv33 n-co35 n-c46 n-k55 n-k56 n-k57 n-k58 n-k59 n-k60 n-k61 n-k62 n-k63 n-k64 n-k65 n-k66 n-k67 n-k68 n-cz-h n-q71 n-q72 n-q73 n-q74 n-vd1-h n-vd81 n-s89 n-s90 n-s91 n-s92 n-s93 n-s94 n-s95 n-h96 n-h97 n-h98 n-h99 v-n-s92-sms v-n-s92-wss v-n-s92-bf739 v-n-s92-ps171 v-n-s92-l158 v-n-q71-va26 v-n-q71-v226 v-n-h97-ss v-n-b19-psd v-n-k58-su66"
-  STRICT_PIECES: >-
-    ftp/AdamA/minuit_chretiens ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo
-    ftp/BeethovenLv/O62/Coriolan ftp/BeethovenLv/O111/lvb_sonate_111_1
-    ftp/ChopinFF/O28/Chop-28-17 ftp/CouperinF/ArtDeToucherLeClavecin
-    ftp/DonizettiG/quart18 ftp/DuyseFv/vanduyse6 ftp/DvorakA/O95/Sym9
-    ftp/HandelGF/HWV361/hwv361
+  ONLY: "n-k-h n-k59s"
+  STRICT_PIECES: ftp/CouperinF/ArtDeToucherLeClavecin
   PYENV: (builtins.getFlake "github:NixOS/nixpkgs/9166c1c574e359658c018c4a8a852ded7e553a18").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-fix-1182i
   PIECES: >-
@@ -152,7 +147,7 @@ jobs:
       - name: Check out the state
         working-directory: mutopia
         run: |
-          git fetch --quiet "../$SESSION/wip.bundle" refs/heads/fix-1182m:refs/heads/wip
+          git fetch --quiet "../$SESSION/wip.bundle" refs/heads/fix-1182n:refs/heads/wip
           git merge-base --is-ancestor "$SHA" "$HEAD_SHA" || [[ $SHA == "$BASE_SHA" ]]
           git checkout --quiet "$SHA"
           [[ $(git rev-parse HEAD) == "$SHA" ]]
@@ -242,7 +237,7 @@ jobs:
       - name: Reproduce the update commits
         working-directory: mutopia
         run: |
-          git fetch --quiet "../$SESSION/wip.bundle" refs/heads/fix-1182m:refs/heads/wip
+          git fetch --quiet "../$SESSION/wip.bundle" refs/heads/fix-1182n:refs/heads/wip
           git checkout --quiet "$HEAD_SHA"
           mapfile -t updates < <(git log --reverse --format='%H %s' "$BASE_SHA..$HEAD_SHA" |
             sed --quiet 's/^\([0-9a-f]*\) \(.*\): update to LilyPond 2\.26$/\1:\2/p')
@@ -289,7 +284,7 @@ jobs:
         run: |
           [[ $(git rev-parse HEAD) == "$STRICT_SHA" ]]
           git fetch --quiet --depth=1 origin "$BASE_SHA" "$OLD_HEAD"
-          git fetch --quiet "../$SESSION/wip.bundle" refs/heads/fix-1182m:refs/heads/wip
+          git fetch --quiet "../$SESSION/wip.bundle" refs/heads/fix-1182n:refs/heads/wip
           # No commit of strict-ci after OLD_HEAD, the old head, touches these
           # directories, so this is the merge of the head into strict-ci
           # for them
