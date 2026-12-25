@@ -1,0 +1,13 @@
+diff --git i/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/score.ly w/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/score.ly
+index f2eb9db3f9..28849a0e82 100644
+--- i/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/score.ly
++++ w/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/score.ly
+@@ -22,7 +22,7 @@ markingsIV = {}
+   \context {
+     \Score
+     \override BarNumber.font-size = #1
+-    \override BarNumber.padding = #3
++
+   }
+ }
+ 

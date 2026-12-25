@@ -1,0 +1,15 @@
+diff --git i/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/violin2.ly w/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/violin2.ly
+index bda9abca0c..5f05f34c8f 100644
+--- i/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/violin2.ly
++++ w/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/violin2.ly
+@@ -27,8 +27,8 @@ violinIIOverridesIV = {}
+   \compressFullBarRests
+   \context {
+     \Score
+-    \override BarNumber.font-size = #1
+-    \override BarNumber.padding = #3
++
++
+   }
+ }
+ 

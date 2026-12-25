@@ -1,0 +1,24 @@
+diff --git i/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/violin2.ly w/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/violin2.ly
+index bda9abca0c..ba607e22ca 100644
+--- i/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/violin2.ly
++++ w/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/violin2.ly
+@@ -28,7 +28,7 @@ violinIIOverridesIV = {}
+   \context {
+     \Score
+     \override BarNumber.font-size = #1
+-    \override BarNumber.padding = #3
++
+   }
+ }
+ 
+diff --git i/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/violin2_defs.ily w/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/violin2_defs.ily
+index ef144b623f..b72ef4010e 100644
+--- i/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/violin2_defs.ily
++++ w/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/violin2_defs.ily
+@@ -9,5 +9,5 @@ violinIIBreakIII = {
+ 
+ violinIIBreakIV = {
+   s4
+-  s1*15 \pageBreak
++
+ }

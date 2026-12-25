@@ -1,0 +1,43 @@
+diff --git i/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/violin2.ly w/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/violin2.ly
+index bda9abca0c..7ce2ebbca8 100644
+--- i/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/violin2.ly
++++ w/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/violin2.ly
+@@ -21,14 +21,14 @@ violinIIOverridesII = {}
+ violinIIOverridesIII = {}
+ violinIIOverridesIV = {}
+ 
+-#(set-global-staff-size 16.0)
++
+ 
+ \layout {
+   \compressFullBarRests
+   \context {
+     \Score
+-    \override BarNumber.font-size = #1
+-    \override BarNumber.padding = #3
++
++
+   }
+ }
+ 
+diff --git i/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/violin2_defs.ily w/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/violin2_defs.ily
+index ef144b623f..b66e59ff3f 100644
+--- i/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/violin2_defs.ily
++++ w/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/violin2_defs.ily
+@@ -1,13 +1,13 @@
+ \version "2.18.0"
+ 
+-violinIIBreakBeforeII = ##t
++violinIIBreakBeforeII = ##f
+ 
+ violinIIBreakIII = {
+   s4
+-  s1*10 \noBreak
++
+ }
+ 
+ violinIIBreakIV = {
+   s4
+-  s1*15 \pageBreak
++
+ }
