@@ -1,0 +1,68 @@
+diff --git c/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly w/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly
+index 2bd915dfd6..ba55c2fc39 100644
+--- c/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly
++++ w/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly
+@@ -32,10 +32,12 @@
+ 
+ % Settings for A4 paper format
+ #(set-default-paper-size "a4" 'landscape)
++tiecontrolpoints = { \once\override Tie.control-points = #'( ( 1 . -2 ) ( 5 . 3 ) ( 44 . 5.5 ) ( 46.5 . -2 ) ) }
+ 
+ % Settings for Letter paper format
+ %{
+ #(set-default-paper-size "letter" 'landscape)
++tiecontrolpoints = { \once\override Tie.control-points = #'( ( 1 . -2 ) ( 5 . 3 ) ( 41 . 5.5 ) ( 43.2 . -2 ) ) }
+ %}
+ 
+ #(set-global-staff-size 18)
+@@ -291,6 +293,7 @@ sopranthree = {
+     g2 a
+     %% Takt 25 ==================================================
+     f4 e d2
++    \tiecontrolpoints
+     c1~
+     c1_\fermata
+   }
+@@ -520,7 +523,7 @@ altfour = {
+     %% Takt 25 ==================================================
+     a8 h c h c16\rest g8 f16 g4
+     f8 c d e f c'\rest c\rest c,
+-    d8 h' a4 g2~
++    d8 h' a4 \once \override Tie.staff-position = #'4 g2~
+     g16 c, d8 e4~ e8 a~ a16 g f e
+     d8 g e16( g h c) h8 d, g a\rest
+     %% Takt 30 ==================================================
+diff --git c/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly w/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly
+index d653ef1b4a..6f94863f04 100644
+--- c/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly
++++ w/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly
+@@ -33,10 +33,12 @@
+ % Settings for A4 paper format
+ %{
+ #(set-default-paper-size "a4" 'landscape)
++tiecontrolpoints = { \once\override Tie.control-points = #'( ( 1 . -2 ) ( 5 . 3 ) ( 44 . 5.5 ) ( 46.5 . -2 ) ) }
+ %}
+ 
+ % Settings for Letter paper format
+ #(set-default-paper-size "letter" 'landscape)
++tiecontrolpoints = { \once\override Tie.control-points = #'( ( 1 . -2 ) ( 5 . 3 ) ( 41 . 5.5 ) ( 43.2 . -2 ) ) }
+ 
+ #(set-global-staff-size 18)
+ halsdown = { \voiceTwo }
+@@ -291,6 +293,7 @@ sopranthree = {
+     g2 a
+     %% Takt 25 ==================================================
+     f4 e d2
++    \tiecontrolpoints
+     c1~
+     c1_\fermata
+   }
+@@ -520,7 +523,7 @@ altfour = {
+     %% Takt 25 ==================================================
+     a8 h c h c16\rest g8 f16 g4
+     f8 c d e f c'\rest c\rest c,
+-    d8 h' a4 g2~
++    d8 h' a4 \once \override Tie.staff-position = #'4 g2~
+     g16 c, d8 e4~ e8 a~ a16 g f e
+     d8 g e16( g h c) h8 d, g a\rest
+     %% Takt 30 ==================================================

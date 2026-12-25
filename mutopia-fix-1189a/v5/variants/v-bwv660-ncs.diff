@@ -1,0 +1,26 @@
+diff --git c/ftp/BachJS/BWV660/bwv660/bwv660.ly w/ftp/BachJS/BWV660/bwv660/bwv660.ly
+index 2ee009a15d..77041381fb 100644
+--- c/ftp/BachJS/BWV660/bwv660/bwv660.ly
++++ w/ftp/BachJS/BWV660/bwv660/bwv660.ly
+@@ -123,8 +123,8 @@ left = {
+     %% Takt 15 ==================================================
+     <<
+       \new Voice { \stemDown d,8 }
+-      \new Voice { \stemUp \once \override Stem.length = #5 fis8 }
+-      \new Voice { \stemUp a8 }
++      \new Voice { \stemUp \shiftOnn \once \override Stem.length = #5 fis8 }
++      \new Voice { \stemUp \shiftOn a8 }
+       \new Voice { \stemUp d8 }
+     >> \tempo 4 = 68 r r4 r8 g, g fis!
+     b4 a~ a8 g4 fis16 a
+@@ -161,8 +161,8 @@ left = {
+     g16 g' es c b g' \tempo 4 = 60 a, \tempo 4 = 48 fis'
+     <<
+       \new Voice { \stemDown g,8 }
+-      \new Voice { \stemUp \once \override Stem.length = #5 b8 }
+-      \new Voice { \stemUp d8 }
++      \new Voice { \stemUp \once \override Stem.length = #5 \shiftOnn b8 }
++      \new Voice { \stemUp \shiftOn d8 }
+       \new Voice { \stemUp g8 }
+     >> r r4
+   }

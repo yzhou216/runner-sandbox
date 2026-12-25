@@ -1,0 +1,103 @@
+diff --git c/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/definitions.ily w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/definitions.ily
+index a508817eb6..5daa38c3ce 100644
+--- c/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/definitions.ily
++++ w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/definitions.ily
+@@ -1,11 +1,12 @@
+ schleifer =
+-#(define-music-function (parser location note) (ly:music?)
++#(define-music-function (parser location note offset) (ly:music? number?)
+    #{ \once \override Voice.Accidental.stencil =
+       #ly:text-interface::print
+       \once \override Staff.AccidentalPlacement.right-padding = #1.4
+       \once \override Voice.Accidental.text =
+       \markup {
+         \halign #-1
++        \translate #(cons 0 offset)
+         \musicglyph "scripts.prall"
+         \postscript "-0.75 -1.2 moveto
+                       0 0 0.25 0.35 0.4 0.7 0.55 1.1 rcurveto
+diff --git c/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/parts/bwv0036b_08.ily w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/parts/bwv0036b_08.ily
+index eb9b257bb9..3db14be7e9 100644
+--- c/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/parts/bwv0036b_08.ily
++++ w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/parts/bwv0036b_08.ily
+@@ -50,7 +50,7 @@ fluteMusic = \relative fis'' {
+   \clef "treble" \global
+   \tempo 4=120
+   \partial 2 fis4 e4 | % 1
+-  \schleifer g!4 fis4 e4 d4 | % 2
++  \schleifer g!4 #-1 fis4 e4 d4 | % 2
+   cis4\trill b8( a8) a'4 \appoggiatura g8 fis4 | % 3
+   \appoggiatura e8 d4 g4 e4 a4 | % 4
+   \appoggiatura g8 fis2 e4 e4 | % 5
+@@ -58,7 +58,7 @@ fluteMusic = \relative fis'' {
+   e4 d8 cis8 d8( e8 fis8 d8) | % 7
+   e8( cis8 b8 a8) cis4 b4 | % 8
+   a2 fis'4 e4 | % 9
+-  \schleifer g!4 fis4 e4 d4 | % 10
++  \schleifer g!4 #-1 fis4 e4 d4 | % 10
+   cis4\trill b8( a8) a'4 \appoggiatura g8 fis4 | % 11
+   \appoggiatura e8 d4 g4 e4 a4 | % 12
+   \appoggiatura g8 fis2 e4 e4 | % 13
+@@ -109,7 +109,7 @@ fluteMusic = \relative fis'' {
+   \tempo 4=60
+   R1*2 | % 65
+   r2 \tempo 4=120 fis4 e4 | % 66
+-  \schleifer g!4 fis4 e4 d4 | % 67
++  \schleifer g!4 #-1 fis4 e4 d4 | % 67
+   cis4\trill b8( a8) a'4 \appoggiatura g8 fis4 | % 68
+   \appoggiatura e8 d4 g4 e4 a4 | % 69
+   \appoggiatura g8 fis2 e4 e4 | % 70
+@@ -117,7 +117,7 @@ fluteMusic = \relative fis'' {
+   e4 d8 cis8 d8( e8 fis8 d8) | % 72
+   e8( cis8 b8 a8) cis4 b4 | % 73
+   a2 fis'4_\markup{ \italic "piano" } e4 | % 74
+-  \schleifer g!4 fis4 e4 d4 | % 75
++  \schleifer g!4 #-1 fis4 e4 d4 | % 75
+   cis4\trill b8( a8) a'4 \appoggiatura g8 fis4 | % 76
+   \appoggiatura e8 d4 g4 e4 a4 | % 77
+   \appoggiatura g8 fis2 e4 e4 | % 78
+@@ -336,7 +336,7 @@ sopranoMusicOne = \relative fis'' {
+   \autoBeamOff
+   \partial 2 r2 R1*7 | % 8
+   r2 fis4 e4 | % 9
+-  \schleifer g!4 fis4 e4 d4 | % 10
++  \schleifer g!4 #-1 fis4 e4 d4 | % 10
+   cis4 b8[( a8]) a'4 fis4 | % 11
+   d4 g4 e4 a4 | % 12
+   fis2 e4 e4 | % 13
+@@ -941,7 +941,7 @@ trebKeybA = \relative fis'' {
+   \tempo 4=64
+   \voiceOne
+   \partial 2 fis4 e4 | % 1
+-  \schleifer g!4 fis4 e4 d4 | % 2
++  \schleifer g!4 #-1 fis4 e4 d4 | % 2
+   cis4\trill b8( a8) a'4 \appoggiatura g8 fis4 | % 3
+   \appoggiatura e8 d4 g4 e4 a4 | % 4
+   \appoggiatura g8 fis2 e4 e4 | % 5
+@@ -949,7 +949,7 @@ trebKeybA = \relative fis'' {
+   e4 d8 cis8 d8( e8 fis8 d8) | % 7
+   e8( cis8 b8 a8) cis4 b4 | % 8
+   a2 fis'4 e4 | % 9
+-  \schleifer g!4 fis4 e4 d4 | % 10
++  \schleifer g!4 #-1 fis4 e4 d4 | % 10
+   cis4\trill b8( a8) a'4 \appoggiatura g8 fis4 | % 11
+   \appoggiatura e8 d4 g4 e4 a4 | % 12
+   \appoggiatura g8 fis2 e4 e4 | % 13
+@@ -1000,7 +1000,7 @@ trebKeybA = \relative fis'' {
+   \tempo 4=60
+   R1*2 | % 65
+   r2 \tempo 4=120 \voiceOne fis4 e4 | % 66
+-  \schleifer g!4 fis4 e4 d4 | % 67
++  \schleifer g!4 #-1 fis4 e4 d4 | % 67
+   cis4\trill b8( a8) a'4 \appoggiatura g8 fis4 | % 68
+   \appoggiatura e8 d4 g4 e4 a4 | % 69
+   \appoggiatura g8 fis2 e4 e4 | % 70
+@@ -1008,7 +1008,7 @@ trebKeybA = \relative fis'' {
+   e4 d8 cis8 d8( e8 fis8 d8) | % 72
+   e8( cis8 b8 a8) cis4 b4 | % 73
+   a2 fis'4 e4 | % 74
+-  \schleifer g!4 fis4 e4 d4 | % 75
++  \schleifer g!4 #-1 fis4 e4 d4 | % 75
+   cis4\trill b8( a8) a'4 \appoggiatura g8 fis4 | % 76
+   \appoggiatura e8 d4 g4 e4 a4 | % 77
+   \appoggiatura g8 fis2 e4 e4 | % 78

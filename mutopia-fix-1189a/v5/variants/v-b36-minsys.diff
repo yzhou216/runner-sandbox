@@ -1,0 +1,24 @@
+diff --git c/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_vocal.ly w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_vocal.ly
+index 56407170c5..bbcb127c55 100644
+--- c/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_vocal.ly
++++ w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_vocal.ly
+@@ -27,6 +27,9 @@ keybMarkup = \markup {
+ }
+ \bookpart {
+   \include "common/title_section.ily"
++  \paper {
++    min-systems-per-page = #3
++  }
+   \score {
+     \header { piece = \pieceName }
+     <<
+@@ -181,6 +184,9 @@ keybMarkup = \markup {
+   }
+ }
+ \bookpart {
++  \paper {
++    min-systems-per-page = #3
++  }
+   \score {
+     \header { piece = \pieceName }
+     <<

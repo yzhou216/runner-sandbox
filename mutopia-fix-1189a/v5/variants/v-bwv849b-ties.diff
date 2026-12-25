@@ -1,0 +1,48 @@
+diff --git c/ftp/BachJS/BWV849/bwv849b/bwv849b.ly w/ftp/BachJS/BWV849/bwv849b/bwv849b.ly
+index e36c08dae4..38ecf22772 100644
+--- c/ftp/BachJS/BWV849/bwv849b/bwv849b.ly
++++ w/ftp/BachJS/BWV849/bwv849b/bwv849b.ly
+@@ -179,11 +179,11 @@ alto = \relative do'' \context Staff = "one" \new Voice {
+   r2 sold |
+   mid la | \voiceThree
+   sold fad ~ |
+-  fad dod' ~ |
++  fad \tieDown dod' ~ | \tieUp
+   %15
+   dod si ~ |
+   \shiftOff si \shiftOn la |
+-  sold la ~ |
++  sold \tieDown la ~ | \tieUp
+   la4 sold fad mi |
+   lad2 sold ~ | \voiceTwo
+   %20
+@@ -199,9 +199,9 @@ alto = \relative do'' \context Staff = "one" \new Voice {
+   fad4 mi!2. ~ |
+   mi2 red | \voiceThree
+   %30
+-  mi1 ~ |
++  \tieDown mi1 ~ |
+   mi4 red mi fad8 sold |
+-  fad2 si ~ |
++  fad2 si ~ | \tieUp
+   si4 dod si la |
+   sold2 r |
+   %35
+@@ -289,7 +289,7 @@ alto = \relative do'' \context Staff = "one" \new Voice {
+   r4 dod fad fad |
+   fad mi8 red mi2 ~ |
+   %105
+-  mi4 fad8 sold la4 sold ~ |
++  mi4 fad8 sold la4 \tieDown sold ~ | \tieUp
+   sold mi la la |
+   la sold8 fad sold4 lad8 sid |
+   dod2 lad |
+@@ -549,7 +549,7 @@ bariton = \relative do \context Staff = "two" \new Voice {
+   %85
+   sold fad | \voiceThree \shiftOn
+   sold1 \voiceThree
+-  la2 fad ~ | \voiceThree
++  la2 \tieDown fad ~ | \voiceThree
+   fad8 fad mi red mi4 dod |
+   sold'1 \voiceThree
+   %90

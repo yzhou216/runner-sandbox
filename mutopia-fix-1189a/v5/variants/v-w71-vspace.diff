@@ -1,0 +1,19 @@
+diff --git c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/marking-commands.ily w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/marking-commands.ily
+index f3ed39101d..35cde815dc 100644
+--- c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/marking-commands.ily
++++ w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/marking-commands.ily
+@@ -163,6 +163,14 @@ characterMark =
+                                    (format #f "~a-~a" year this-year))
+                                maintainer))))
+ 
++%% vertical space skip
++#(define-markup-command (vspace layout props amount) (number?)
++   "This produces a invisible object taking vertical space."
++   (let ((amount (* amount 3.0)))
++     (if (> amount 0)
++         (ly:make-stencil "" (cons -1 1) (cons 0 amount))
++         (ly:make-stencil "" (cons -1 1) (cons amount amount)))))
++
+ %% Centered, word wrapped lines
+ #(define-markup-list-command (wordwrap-center-lines layout props args)
+    (markup-list?)

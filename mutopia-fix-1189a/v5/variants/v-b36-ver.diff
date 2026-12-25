@@ -1,0 +1,100 @@
+diff --git c/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_conductor.ly w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_conductor.ly
+index cd1b589b14..6d34597e71 100644
+--- c/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_conductor.ly
++++ w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_conductor.ly
+@@ -1,5 +1,3 @@
+-\version "2.26.0"
+-
+ #(ly:set-option 'relative-includes #t)
+ 
+ #(set-global-staff-size 14.5)
+diff --git c/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_continuo.ly w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_continuo.ly
+index 0182d33c38..3388d8a165 100644
+--- c/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_continuo.ly
++++ w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_continuo.ly
+@@ -1,5 +1,3 @@
+-\version "2.26.0"
+-
+ #(ly:set-option 'relative-includes #t)
+ 
+ layoutStaffSize = #16.5
+diff --git c/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_flute.ly w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_flute.ly
+index 49166c538d..d10e120eaf 100644
+--- c/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_flute.ly
++++ w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_flute.ly
+@@ -1,5 +1,3 @@
+-\version "2.26.0"
+-
+ #(ly:set-option 'relative-includes #t)
+ 
+ layoutStaffSize = #17.5
+diff --git c/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_midi.ly w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_midi.ly
+index ac76077fcd..f238d3f145 100644
+--- c/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_midi.ly
++++ w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_midi.ly
+@@ -1,5 +1,3 @@
+-\version "2.26.0"
+-
+ #(ly:set-option 'relative-includes #t)
+ 
+ \include "common/version.ily"
+diff --git c/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_oboe.ly w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_oboe.ly
+index 45048f6836..6dd773481b 100644
+--- c/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_oboe.ly
++++ w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_oboe.ly
+@@ -1,5 +1,3 @@
+-\version "2.26.0"
+-
+ #(ly:set-option 'relative-includes #t)
+ 
+ layoutStaffSize = #17.5
+diff --git c/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_viola.ly w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_viola.ly
+index 906c676877..3a273743cb 100644
+--- c/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_viola.ly
++++ w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_viola.ly
+@@ -1,5 +1,3 @@
+-\version "2.26.0"
+-
+ #(ly:set-option 'relative-includes #t)
+ 
+ layoutStaffSize = #17.5
+diff --git c/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_violinI.ly w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_violinI.ly
+index d948dd1b5a..13448e4433 100644
+--- c/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_violinI.ly
++++ w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_violinI.ly
+@@ -1,5 +1,3 @@
+-\version "2.26.0"
+-
+ #(ly:set-option 'relative-includes #t)
+ 
+ layoutStaffSize = #17.5
+diff --git c/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_violinII.ly w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_violinII.ly
+index 2eccc2ca0b..4f46e898f2 100644
+--- c/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_violinII.ly
++++ w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_violinII.ly
+@@ -1,5 +1,3 @@
+-\version "2.26.0"
+-
+ #(ly:set-option 'relative-includes #t)
+ 
+ layoutStaffSize = #17.5
+diff --git c/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_violin_solo.ly w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_violin_solo.ly
+index 50262f1056..d037ced8c2 100644
+--- c/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_violin_solo.ly
++++ w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_violin_solo.ly
+@@ -1,5 +1,3 @@
+-\version "2.26.0"
+-
+ #(ly:set-option 'relative-includes #t)
+ 
+ layoutStaffSize = #16.5
+diff --git c/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_vocal.ly w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_vocal.ly
+index 56407170c5..99f9c77237 100644
+--- c/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_vocal.ly
++++ w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_vocal.ly
+@@ -1,5 +1,3 @@
+-\version "2.26.0"
+-
+ #(ly:set-option 'relative-includes #t)
+ 
+ \include "common/bwv0036b.ily"

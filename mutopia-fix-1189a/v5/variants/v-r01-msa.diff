@@ -1,0 +1,35 @@
+diff --git c/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly w/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly
+index 4ca4df2686..4701ac268c 100644
+--- c/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly
++++ w/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly
+@@ -143,7 +143,21 @@ moveDyn =
+     \once \override DynamicText.extra-offset = #real
+   #})
+ 
+-tenutoAlt = \tenuto
++% Default tenuto hides inside slur, pushing slurs outwards and prevent
++% staves to be compacted. And padding is too small, so it can stick
++% very close to beams.
++#(define my-script-alist (list-copy default-script-alist))
++#(set! my-script-alist
++       (acons "tenutoalt"
++              (acons 'avoid-slur 'outside
++                     (acons 'quantize-position #f
++                            (acons 'padding 0.4
++                                   (assoc-ref default-script-alist "tenuto"))))
++              my-script-alist))
++
++#(assoc-set! (assoc-ref my-script-alist "tenuto") 'padding 0.4)
++
++tenutoAlt = #(make-articulation 'tenutoalt)
+ 
+ 
+ %-------- The following funcs are for slur shape tuning
+@@ -820,6 +834,7 @@ Dynamics = {
+   \layout {
+     \context {
+       \Score
++      scriptDefinitions = #my-script-alist
+       \omit TupletBracket
+       \override TupletBracket.avoid-slur = #'ignore
+       \override DynamicTextSpanner.font-size = 0

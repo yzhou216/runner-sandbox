@@ -1,0 +1,33 @@
+diff --git c/ftp/BachJS/BWV582/bwv582/bwv582.ly w/ftp/BachJS/BWV582/bwv582/bwv582.ly
+index 9d69916b6a..25d60ab7e3 100644
+--- c/ftp/BachJS/BWV582/bwv582/bwv582.ly
++++ w/ftp/BachJS/BWV582/bwv582/bwv582.ly
+@@ -35,6 +35,10 @@ mmrestupppp = { \once \override MultiMeasureRest.staff-position = #10 }
+ noflag = { \once \override Flag.style = #'no-flag }
+ restdownnn = { \once \override MultiMeasureRest.extra-offset = #'( 0.0 . -3.0 ) }
+ restright = { \once \override Rest.extra-offset = #'( 4.0 . 0.0 ) }
++scriptdown = { \once \override Script.extra-offset = #'(0 . -1.3) }
++scriptdownn = { \once \override Script.extra-offset = #'(0 . -2.3) }
++scriptdownnn = { \once \override Script.extra-offset = #'(0 . -3.3) }
++scriptup = { \once \override Script.extra-offset = #'(0 . 1.3) }
+ showBrackets = { \override TupletBracket.bracket-visibility = ##t }
+ staffdown = { \change Staff = "left" \halsup }
+ staffup = { \change Staff = "right" \halsdown }
+@@ -501,7 +505,7 @@ alt = {
+     %% Takt 70 ======================================================
+     es16\rest h c d es c d es f4~
+     f16 as g f es g f es d4
+-    c16 c es c g'8. f16 es4\prall                 % V 9
++    c16 c es c g'8. f16 \scriptdownnn es4\prall                 % V 9
+     d4 es8\rest g4.
+     as4 es\rest b'!
+     %% Takt 75 ======================================================
+@@ -747,7 +751,7 @@ alt = {
+     f16 g f g d8 g g g
+     g16 g f g d8 g g g
+     %% Takt 285 =====================================================
+-    f8\fermata g\rest g\rest g g16 as f g
++    \scriptdownn f8\fermata g\rest g\rest g g16 as f g
+     as4 g4. f8
+     e16 g f as g8 c c c
+     c16 c b c g8 g as as

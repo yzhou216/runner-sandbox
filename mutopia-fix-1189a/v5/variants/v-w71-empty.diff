@@ -1,0 +1,36 @@
+diff --git c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/marking-commands.ily w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/marking-commands.ily
+index f3ed39101d..0f3778e4ad 100644
+--- c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/marking-commands.ily
++++ w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/marking-commands.ily
+@@ -80,6 +80,9 @@
+                      (markup #:override (cons 'line-width (* width-ratio (chain-assoc-get 'line-width props)))
+                              arg)))
+ 
++#(define-markup-command (empty layout props) ()
++   empty-stencil)
++
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ %% Instrument names
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+diff --git c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/parts.ily w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/parts.ily
+index 8d052e6323..27b074755c 100644
+--- c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/parts.ily
++++ w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/parts.ily
+@@ -115,5 +115,5 @@ partDoublePageBreak =
+   }
+ }
+ }
+-scoreTitleMarkup = ##f
++scoreTitleMarkup = \markup \empty
+ }
+diff --git c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/titling-commands.ily w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/titling-commands.ily
+index 8c556e6238..d638754cc6 100644
+--- c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/titling-commands.ily
++++ w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/titling-commands.ily
+@@ -171,5 +171,5 @@
+   }
+ }
+ }
+-scoreTitleMarkup = ##f
++scoreTitleMarkup = \markup \empty
+ }

@@ -1,0 +1,51 @@
+diff --git c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BBAarmideHidraot/score.ily w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BBAarmideHidraot/score.ily
+index 08a2db2025..b95af88e52 100644
+--- c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BBAarmideHidraot/score.ily
++++ w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BBAarmideHidraot/score.ily
+@@ -9,6 +9,12 @@
+     >>
+     \newStaffWithLyrics <<
+       %%\override Score.VerticalAxisGroup.remove-first = ##t
++      {
++        s1*5 s1*2 s2. s1*4 s2. s1*4 s2.*2 s1 s2.*3 s1*6 s2.
++        \set Staff . voltaOnThisStaff = ##t
++        s2.*10
++        \set Staff . voltaOnThisStaff = ##f
++      }
+       \characterName \markup "Armide"
+       \set Staff . shortInstrumentName = "A."
+       \global \basDessus \includeNotes "armide"
+diff --git c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/DBAarmidePheniceSidonie/score.ily w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/DBAarmidePheniceSidonie/score.ily
+index f91b991b3f..e95438ada2 100644
+--- c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/DBAarmidePheniceSidonie/score.ily
++++ w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/DBAarmidePheniceSidonie/score.ily
+@@ -9,6 +9,11 @@
+       \characterName \markup "Sidonie"
+       \set Staff . shortInstrumentName = "S."
+       \global \basDessus \includeNotes "sidonie"
++      {
++        s1*10 s2. s1 s2. s1 s2.*15 s1*7 s2. s1*14 s1.*34 s1*4
++        \set Staff.voltaOnThisStaff = ##t s1*3
++        \set Staff.voltaOnThisStaff = ##f
++      }
+     >> \includeLyrics "paroles-sidonie"
+     \newStaffWithLyrics <<
+       \characterName \markup "Armide"
+diff --git c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FABarmideRenaud/score.ily w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FABarmideRenaud/score.ily
+index 0599fa9edf..ed8acffc8a 100644
+--- c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FABarmideRenaud/score.ily
++++ w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FABarmideRenaud/score.ily
+@@ -9,6 +9,13 @@
+       \characterName \markup Renaud
+       \set Staff . shortInstrumentName = "R."
+       \global \voixHauteContre \includeNotes "renaud"
++      {
++        s1*4 s2. s1 s2. s1*6 s2.*3 s1*4 s2. s1 s1 s2. s1*2 s2.*4 s1
++        s2. s1 s2.*16 s2.*11
++        \set Staff . voltaOnThisStaff = ##t
++        s2.*4
++        \set Staff . voltaOnThisStaff = ##f
++      }
+ 
+     >> \includeLyrics "paroles-renaud"
+     \newStaff <<

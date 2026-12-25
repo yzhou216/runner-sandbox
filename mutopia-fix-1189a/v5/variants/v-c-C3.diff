@@ -1,0 +1,33 @@
+diff --git a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/book-titling.ily b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/book-titling.ily
+index fe36c60c94..d0adc726ed 100644
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/book-titling.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/book-titling.ily
+@@ -25,6 +25,7 @@
+                              arg)))
+ 
+ %%% Guile does not deal with accented letters
++#(use-modules (ice-9 regex))
+ %%;; actually defined below, in a closure
+ #(define-public string-upper-case #f)
+ #(define accented-char-upper-case? #f)
+@@ -43,8 +44,18 @@
+           (group-by-2 (string->list lower-case-accented-string) (list)))
+          (upper-case-accented-chars
+           (group-by-2 (string->list upper-case-accented-string) (list))))
+-     ;; Guile 2 and later upcase accented letters themselves
+-     (set! string-upper-case string-upcase)
++     (set! string-upper-case
++           (lambda (str)
++             (define (replace-chars str froms tos)
++               (if (null? froms)
++                   str
++                   (replace-chars (regexp-substitute/global #f (car froms) str
++                                                            'pre (car tos) 'post)
++                                  (cdr froms)
++                                  (cdr tos))))
++             (string-upcase (replace-chars str
++                                           lower-case-accented-chars
++                                           upper-case-accented-chars))))
+      (set! accented-char-upper-case?
+            (lambda (char1 char2)
+              (member (string char1 char2) upper-case-accented-chars string=?)))

@@ -1,0 +1,16 @@
+diff --git a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/book-titling.ily b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/book-titling.ily
+index fe36c60c94..dd09693117 100644
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/book-titling.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/book-titling.ily
+@@ -244,9 +244,8 @@ scoreTitleMarkup = \markup \null
+ 
+   %--Function to detect positive page numbers
+   #(define (print-positive-page-number layout props arg)
+-     (if (and (> (chain-assoc-get 'page:page-number props -1) 0)
+-              (eq? (ly:output-def-lookup layout 'print-page-number) #t))
+-         (interpret-markup layout props arg)
++     (if (> (chain-assoc-get 'page:page-number props -1) 0)
++         (create-page-number-stencil layout props arg)
+          empty-stencil))
+ 
+   evenHeaderMarkup = \markup { \column { \on-the-fly #print-positive-page-number { \abs-fontsize #10 \even-header \null } } }

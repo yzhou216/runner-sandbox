@@ -1,0 +1,69 @@
+diff --git a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/book-titling.ily b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/book-titling.ily
+index fe36c60c94..e71f6c87fc 100644
+--- a/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/book-titling.ily
++++ b/ftp/ClementiM/O42/clementi-op42/clementi-op42-lys/ilys/book-titling.ily
+@@ -304,32 +304,6 @@ scoreTitleMarkup = \markup \null
+ #(define *book-title* (make-parameter ""))
+ #(define *use-rehearsal-numbers* (make-parameter #f))
+ 
+-#(define-markup-command (chapter-title layout props title) (markup?)
+-   (interpret-markup layout props
+-                     (markup #:column (#:vspace 3
+-                                                #:pad-markup 3 #:fill-line (#:fontsize 5 title)))))
+-
+-#(define-markup-command (section-title layout props title) (markup?)
+-   (interpret-markup layout props
+-                     (markup #:column (#:vspace 1
+-                                                #:fill-line (#:fontsize 3 title)
+-                                                #:vspace 1))))
+-
+-#(define-markup-command (piece-title layout props title) (markup?)
+-   (interpret-markup layout props
+-                     (markup #:fill-line (#:override '(line-width . 80) #:bold title))))
+-
+-#(define-markup-command (rehearsal-number layout props number) (markup?)
+-   (interpret-markup layout props
+-                     (markup #:huge #:bold number)))
+-
+-#(define-markup-command (piece-title-with-number layout props number title)
+-   (markup? markup?)
+-   (interpret-markup layout props
+-                     (markup #:rehearsal-number number
+-                             #:hspace 1
+-                             #:huge title)))
+-
+ useRehearsalNumbers =
+ #(define-music-function (parser location use-numbers) (boolean?)
+    (*use-rehearsal-numbers* use-numbers)
+@@ -377,4 +351,31 @@ titledPiece =
+    (add-no-page-break parser)
+    (make-music 'Music 'void #t))
+ 
++#(define-markup-command (chapter-title layout props title) (markup?)
++   (interpret-markup layout props
++                     (markup #:column (#:vspace 3
++                                                #:pad-markup 3 #:fill-line (#:fontsize 5 title)))))
++
++#(define-markup-command (section-title layout props title) (markup?)
++   (interpret-markup layout props
++                     (markup #:column (#:vspace 1
++                                                #:fill-line (#:fontsize 3 title)
++                                                #:vspace 1))))
++
++#(define-markup-command (piece-title layout props title) (markup?)
++   (interpret-markup layout props
++                     (markup #:fill-line (#:override '(line-width . 80) #:bold title))))
++
++#(define-markup-command (rehearsal-number layout props number) (markup?)
++   (interpret-markup layout props
++                     (markup #:huge #:bold number)))
++
++#(define-markup-command (piece-title-with-number layout props number title)
++   (markup? markup?)
++   (interpret-markup layout props
++                     (markup #:rehearsal-number number
++                             #:hspace 1
++                             #:huge title)))
++
++
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

@@ -1,0 +1,44 @@
+diff --git c/ftp/BachJS/BWV848/bwv848b/bwv848b.ly w/ftp/BachJS/BWV848/bwv848b/bwv848b.ly
+index 20eb3a1961..ad73f37e3f 100644
+--- c/ftp/BachJS/BWV848/bwv848b/bwv848b.ly
++++ w/ftp/BachJS/BWV848/bwv848b/bwv848b.ly
+@@ -108,7 +108,7 @@ soprano = \relative do'' {
+ alto = \relative do {
+   r1
+   r1
+-  r4 r8 dod'8 mid16 red dod red sid'8 sold |
++  fa4\rest r8 dod'8 mid16 red dod red sid'8 sold |
+   red dod16 sid dod8 lad' \st sid, \so sold' \st lad, \so fadd' |
+   \st sold, \so sold'16 fadd sold lad sid sold dod sid lad sid dod sid lad sold |
+   %5
+@@ -124,9 +124,9 @@ alto = \relative do {
+   red4 r4 r2 |
+   s1
+   %15
+-  \so r4 r8 mid' \tieLow lad4 ~ lad16 dod red lad |
+-  sid8 r8 r8 red, sold4 ~ sold16 sid dod sold |
+-  lad8 r8 r8 dod, \tieLow fadd4 ~ fadd16 lad sid fadd |
++  \so fa4\rest r8 mid' \tieLow lad4 ~ lad16 dod red lad |
++  sid8 la,8\rest r8 red sold4 ~ sold16 sid dod sold |
++  lad8 la,8\rest r8 dod \tieLow fadd4 ~ fadd16 lad sid fadd |
+   sold4 r8 sid, dod16 sid lad sid sold'8 mid |
+   sid8 \st lad16 sold lad8 \so fadd'! \st sold, \so mid' \st fadd, \so redd'! |
+   %20
+@@ -136,7 +136,7 @@ alto = \relative do {
+   \st sid dod red sid sold4 ~ sold16 sold lad sid dod8 r |
+   \so r4 sid'2 lad4 ~ |
+   %25
+-  lad8 sold fadd lad red,16 r16 r8 \st r8 sold, |
++  lad8 sold fadd lad red,16 la16\rest la8\rest \st r8 sold |
+   lad16 sold fad sold \so mid'8 dod \st sold fad16 mid fad8 \so red' |
+   \st mid, \so dod' \st red, \so sid' dod4 r8 sold''16 mid |
+   dod4 r8 dod16 lad fadd4 r8 dod'8 |
+@@ -157,7 +157,7 @@ alto = \relative do {
+   red dod sid dod lad'8 fadd \st \oneVoice dod sid16 lad sid sold lad sid |
+   dod red mid red fad mid red dod fad8 lad,16 sid dod sid lad sold |
+   lad4 ~ lad16 sold fad lad sold fad mid sold fad mid fad red |
+-  \so r4 r8 dod'16 red mid red dod red sid'8 sold |
++  \so fa4\rest r8 dod'16 red mid red dod red sid'8 sold |
+   red dod16 sid dod8 lad' \st sid, \so sold' \st lad, \so fadd' |
+   %45
+   \st sold,8 \so sold'16 fad sold lad sid sold dod sid lad sid dod sid lad sold |

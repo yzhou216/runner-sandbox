@@ -1,0 +1,41 @@
+diff --git c/ftp/BachJS/BWV654/bwv654/bwv654.ly w/ftp/BachJS/BWV654/bwv654/bwv654.ly
+index 13f98e85ff..5175422ba0 100644
+--- c/ftp/BachJS/BWV654/bwv654/bwv654.ly
++++ w/ftp/BachJS/BWV654/bwv654/bwv654.ly
+@@ -25,6 +25,9 @@ halsdown = { \voiceTwo }
+ halsup = { \voiceOne }
+ mmrestdownn = { \once \override MultiMeasureRest.staff-position = #-4 }
+ mmrestup = { \once \override MultiMeasureRest.staff-position = #4 }
++scriptdow = { \once \override Script.extra-offset = #'(0 . -0.3) }
++scriptdownh = { \once \override Script.extra-offset = #'(0 . -1.8) }
++scriptdownnn = { \once \override Script.extra-offset = #'(0 . -3.3) }
+ 
+ global = {
+   \key es \major
+@@ -108,7 +111,7 @@ sopran = {
+     R2.*5
+     %% Takt 65 ==================================================
+     R2.
+-    << { f2. } { s2 s4\turn } >>
++    << { f2. } { s2 \scriptdownnn s4\turn } >>
+     g2.\downprall
+     as2 as4~
+     as4 g8 e f des'
+@@ -300,7 +303,7 @@ tenor = {
+       \mmrestdownn R2.
+       f4\rest g' f8._\prall es32 f
+       es8 c des f es des
+-      c8 b c8. des16 des8.\prall c32 des
++      c8 b c8. des16 \scriptdow des8.\prall c32 des
+       es4 f b,
+       %% Takt 20 ==================================================
+       c2 b4~
+@@ -341,7 +344,7 @@ tenor = {
+     b2 a4
+     a8\rest b as! g f as
+     g8 c b as g b
+-    a8 h h4.\prall a16 h
++    a8 h \scriptdownh h4.\prall a16 h
+     c2~ c8 b!
+     %% Takt 45 ==================================================
+     a2~ a8 a

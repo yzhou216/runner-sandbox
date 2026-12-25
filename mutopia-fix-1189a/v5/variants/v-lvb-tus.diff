@@ -1,0 +1,40 @@
+diff --git c/ftp/BeethovenLv/O2/LVB_Sonate_02no1_2/LVB_Sonate_02no1_2-lys/beethoven-op2-no1-adagio.ly w/ftp/BeethovenLv/O2/LVB_Sonate_02no1_2/LVB_Sonate_02no1_2-lys/beethoven-op2-no1-adagio.ly
+index 6bc0403a08..1c2fe15cad 100644
+--- c/ftp/BeethovenLv/O2/LVB_Sonate_02no1_2/LVB_Sonate_02no1_2-lys/beethoven-op2-no1-adagio.ly
++++ w/ftp/BeethovenLv/O2/LVB_Sonate_02no1_2/LVB_Sonate_02no1_2-lys/beethoven-op2-no1-adagio.ly
+@@ -64,9 +64,14 @@ txtTurnD = \markup { \override #'( baseline-skip . 2 ) \center-column { \musicgl
+ txtSharpTurnE = \markup { \override #'( baseline-skip . 0.8 ) \center-align \center-column \tiny { \finger "432" \normalsize \musicglyph "scripts.turn" \sharp } }
+ 
+ omitDyn = \once\omit DynamicText
++scriptUnderSlur = \temporary \override TextScript.avoid-slur = #'inside
+ csBracket = \override PianoStaff.Arpeggio.stencil = #ly:chord-bracket::print
+ hideTupletBracket = \temporary \override TupletBracket.bracket-visibility = ##f
+ hideTupletNumber = \temporary \override TupletNumber.transparent = ##t
++textUnderSlur = {
++  \once \override TextScript.outside-staff-priority = ##f
++  \once \override TextScript.avoid-slur = #'inside
++}
+ 
+ #(define-markup-command (tied-finger-up layout props f1 f2)
+    (string? string?)
+@@ -201,7 +206,7 @@ upperStaffB = \relative c' {
+   | s2.
+   %15
+   | s2.
+-  | s2 s8 s32 \hideNotes r32 \scriptLiftB r32-\txtSharpTurn r \unHideNotes
++  | s2 s8 s32 \hideNotes r32 \scriptUnderSlur \scriptLiftB r32-\txtSharpTurn r \unHideNotes
+   | r16 <f, d>_3_5( <g e> <a f>) r <a f>( <gis e > <a f>) r <a f>( <g e> <f d>)
+   | r16 <g e>_3_5( <a f>_1_4 <bes g>_2_3) r <bes g>_2_3( <a fis>_1_4 <bes g>) r <bes g>_1_3( \scriptLiftC <a f>_\txtNatTurnA <g e>)
+   | r16 <e cis>_3_5( <f d> <g e>) r <g e>( <fis dis> <g e>) r <g e>( <f d> <e cis>)
+@@ -223,9 +228,9 @@ upperStaffB = \relative c' {
+   | f4 g f
+   %35
+   | f4_2( e8) s4.
+-  | s8. s16^\turn^\markup \center-align \finger "4321" s2
++  | s8. \textUnderSlur s16^\turn^\markup \center-align \finger "4321" s2
+   | s4 \once\hideNotes b8\rest s16 s8^\turn s8.
+-  | s8 \once\hideNotes b8\rest s8. s16^\txtTurnD s4
++  | s8 \once\hideNotes b8\rest s8. \textUnderSlur s16^\txtTurnD s4
+   | s2.
+   %40
+   | s2 s8 s8^\turn^\finger " 1"

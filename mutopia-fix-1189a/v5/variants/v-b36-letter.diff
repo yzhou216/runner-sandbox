@@ -1,0 +1,10 @@
+diff --git c/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/cantataStyle.ily w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/cantataStyle.ily
+index d70d460371..62d189e2f1 100644
+--- c/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/cantataStyle.ily
++++ w/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/cantataStyle.ily
+@@ -1,4 +1,5 @@
+ \paper {
++  #(set-paper-size "letter")
+   two-sided = ##t
+   top-margin = 1.00\cm % 1.25
+   bottom-margin = 1.25\cm % 1.5

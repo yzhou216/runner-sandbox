@@ -1,0 +1,21 @@
+diff --git c/ftp/BeethovenLv/O2/LVB_Sonate_02no1_2/LVB_Sonate_02no1_2-lys/beethoven-op2-no1-adagio.ly w/ftp/BeethovenLv/O2/LVB_Sonate_02no1_2/LVB_Sonate_02no1_2-lys/beethoven-op2-no1-adagio.ly
+index 6bc0403a08..3ce7a42748 100644
+--- c/ftp/BeethovenLv/O2/LVB_Sonate_02no1_2/LVB_Sonate_02no1_2-lys/beethoven-op2-no1-adagio.ly
++++ w/ftp/BeethovenLv/O2/LVB_Sonate_02no1_2/LVB_Sonate_02no1_2-lys/beethoven-op2-no1-adagio.ly
+@@ -84,6 +84,7 @@ hideTupletNumber = \temporary \override TupletNumber.transparent = ##t
+ 
+ fingerFourThree = \finger \markup { \tied-finger-up #"4" #"3" }
+ fingerOneTwo = \finger \markup { \tied-finger-up #"1" #"2" }
++fingerDown = \set fingeringOrientations = #'(down)
+ 
+ scriptLiftA = \once \override Script.extra-offset = #'( 0 . 1 )
+ scriptLiftB = \once \override TextScript.extra-offset = #'( 0.5 . 11.5 )
+@@ -308,7 +309,7 @@ lowerStaffA = \relative c' {
+   | <c c,>4. r8 r4
+   %5
+   | \voiceOne c4-2\( d8 c bes a-4
+-  | \oneVoice <bes-3 d-1>4\) <bes-4 c-2> <a f'>
++  | \oneVoice \fingerDown <bes-3 d-1>4\) <bes-4 c-2> <a f'>
+   | <bes-4 f'> <c f> c,16_5\( e g bes_1
+   | <bes-2 f-4_~>4 <a f>8-1\) r r4
+   | \voiceOne <g-3>16\( bes c bes g bes c bes <f-3> a c a

@@ -1,0 +1,20 @@
+diff --git i/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-3/L117-prel-3-lys/debussy-L117-prel-3-mus.ily w/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-3/L117-prel-3-lys/debussy-L117-prel-3-mus.ily
+index deb3531c3f..bc5e856d72 100644
+--- i/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-3/L117-prel-3-lys/debussy-L117-prel-3-mus.ily
++++ w/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-3/L117-prel-3-lys/debussy-L117-prel-3-mus.ily
+@@ -52,11 +52,11 @@ upperOne = \relative c' {
+ 
+   \break
+   \tuplet 6/4 {
+-    \staffDown \once\stemUp bes,16 \staffUp ces'\( ^\markup{"a tempo"} bes' ces bes ces, \staffDown \once\stemUp bes \staffUp ces bes' ces bes ces,
++    \staffDown bes,16 \staffUp ces'\( ^\markup{"a tempo"} bes' ces bes ces, \staffDown bes \staffUp ces bes' ces bes ces,
+     \clef treble
+-    \repeat unfold 2 { \staffDown \once\stemUp bes' \staffUp ces bes' ces bes ces, } |
+-    \repeat unfold 3 { \staffDown \once\stemUp bes \staffUp ces' bes' ces bes ces, }
+-    \staffDown \once\stemUp bes, \staffUp ces' bes' ces bes ces,\) |
++    \repeat unfold 2 { \staffDown bes' \staffUp ces bes' ces bes ces, } |
++    \repeat unfold 3 { \staffDown bes \staffUp ces' bes' ces bes ces, }
++    \staffDown bes, \staffUp ces' bes' ces bes ces,\) |
+ 
+     \staffDown \once\stemUp beses,16 \staffUp ces\( beses' ces beses ces, \repeat unfold 3 { s ces beses' ces beses ces, } |
+     \repeat unfold 3 { \unrest ces beses' ces beses ces, } \unrest ces beses' ces beses ces,\) |

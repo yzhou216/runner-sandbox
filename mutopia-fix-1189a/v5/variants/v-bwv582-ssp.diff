@@ -1,0 +1,16 @@
+diff --git a/ftp/BachJS/BWV582/bwv582/bwv582.ly b/ftp/BachJS/BWV582/bwv582/bwv582.ly
+index e1c79a38b4..96586435ec 100644
+--- a/ftp/BachJS/BWV582/bwv582/bwv582.ly
++++ b/ftp/BachJS/BWV582/bwv582/bwv582.ly
+@@ -22,6 +22,11 @@
+ 
+ #(set-default-paper-size "a4" 'landscape)
+ #(set-global-staff-size 18)
++#(define set-script-property (lambda (script property value)
++                               (append! (cdr (assoc script default-script-alist))
++                                        (list (cons property value)))))
++#(set-script-property "prall" 'avoid-slur 'outside)
++
+ adjustSlash = { \once \override TextScript #'extra-offset = #'( -2 . 5 ) }
+ halsdown = { \stemDown \tieDown \slurDown }
+ halsneutral = { \stemNeutral \tieNeutral \slurNeutral }
