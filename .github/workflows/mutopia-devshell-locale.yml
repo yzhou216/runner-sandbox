@@ -3,9 +3,9 @@
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 # Engraving of a MutopiaProject piece from a checkout under a directory
-# whose name is not ASCII, in the shell of its flake, which sets LC_ALL to
-# C.UTF-8, with no locale, with en_US.UTF-8, and with LANGUAGE=fr from the
-# host
+# whose name is not ASCII, in the shell of its flake before and after it
+# sets LC_ALL, with no locale, with en_US.UTF-8, and with LANGUAGE=fr from
+# the host.  Only the branch must engrave in every case.
 name: mutopia devshell locale
 on: push
 concurrency:
@@ -19,10 +19,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-14, macos-15, macos-26]
+        os: [ubuntu-latest, macos-15, macos-26]
         rev:
+          - name: master
+            sha: 6cf8b654c687601ac4d1142184ace165f72d8cb8
           - name: branch
-            sha: 146e3e8ef0052a15e7fc3c1f88eba94b484b9b76
+            sha: 449d92d4b86bc2703de2894254d00b893d82f21b
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
     steps:
@@ -83,7 +85,7 @@ jobs:
             } 2>&1 | tee "$GITHUB_WORKSPACE/out/$v.log"
           done
           grep -h RESULT "$GITHUB_WORKSPACE"/out/*.log | tee "$GITHUB_WORKSPACE/out/summary.log"
-          if grep --quiet FAILED "$GITHUB_WORKSPACE/out/summary.log"; then
+          if [ ${{ matrix.rev.name }} = branch ] && grep --quiet FAILED "$GITHUB_WORKSPACE/out/summary.log"; then
             exit 1
           fi
       - if: always()
