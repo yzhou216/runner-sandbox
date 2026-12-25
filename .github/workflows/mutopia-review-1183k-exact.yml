@@ -1,0 +1,75 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Exact measurement of one accidental against the curves near it, on the
+# PDFs that a run of the mutopia review 1183k workflow uploaded.  Each
+# line of mutopia-review-1183k/exact.txt reads
+#
+#   RUN STATE LINKSUBSTR GLYPH
+#
+# and runs exact.py on the score and violin1 PDFs, A4 and letter, of the
+# pdfs-STATE artifact of run RUN.
+name: mutopia review 1183k exact
+on:
+  push:
+    paths:
+      - mutopia-review-1183k/exact.txt
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PYENV: (builtins.getFlake "github:NixOS/nixpkgs/9166c1c574e359658c018c4a8a852ded7e553a18").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy p.scipy])
+  SESSION: sandbox/mutopia-review-1183k
+defaults:
+  run:
+    shell: bash
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: cachix/install-nix-action@v32
+      - name: measure
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -o errexit -o nounset -o pipefail
+          mkdir --parents report
+          grep --invert-match '^#' "$SESSION/exact.txt" | while read -r run state sub glyph; do
+            [[ -n $run && -n $state ]] || continue
+            dir="pdfs/$state"
+            mkdir --parents "$dir"
+            gh run download "$run" --repo "$REPO" --name "pdfs-$state" --dir "$dir" </dev/null
+            mkdir --parents "report/$state"
+            find "$dir/dist" -name '*-pdfs.zip' | sort | while read -r z; do
+              tag=$(basename "$z" -pdfs.zip)
+              unz="unz/$state/$tag"
+              mkdir --parents "$unz"
+              unzip -q -o "$z" -d "$unz"
+              for f in "$unz/score.pdf" "$unz/violin1.pdf"; do
+                [[ -f $f ]] || continue
+                out="report/$state/$tag-$(basename "$f" .pdf).txt"
+                nix shell --impure --expr "$PYENV" --command \
+                  python3 -I "$SESSION/exact.py" "$f" "$sub" "$glyph" "$out" "report/$state" </dev/null
+              done
+            done
+          done
+          for f in report/*/*.txt; do
+            if grep --quiet '^== page' "$f"; then
+              echo "=== $f"
+              grep --invert-match '^     ' "$f"
+            fi
+          done
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: exact
+          path: report

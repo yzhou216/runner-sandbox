@@ -6,9 +6,9 @@
 #
 # Exact distance between one accidental and the curves (slurs and ties)
 # near it on every page of PDF.  The accidental is the glyph named GLYPH
-# (such as accidentals.flat) whose point-and-click link contains
-# LINKSUBSTR (such as iv-violin1.ily:39:).  For each curve whose ink lies
-# within 1 pt of it, three methods:
+# (such as accidentals.flat) just left of the note head whose
+# point-and-click link contains LINKSUBSTR (such as iv-violin1.ily:39:).
+# For each curve whose ink lies within 1 pt of it, three methods:
 #
 #   A. polygons: the glyph outline from the embedded font and the curve's
 #      path from the PDF, flattened to within 1e-7 pt, the stroke of the
@@ -18,8 +18,8 @@
 #      glyph outline and those of the curve's path, by dense sampling and
 #      Newton refinement on the two curve parameters, less half the
 #      stroke width of the curve; overlap by point-in-polygon tests.
-#   C. raster: MuPDF renders the page without antialiasing at 0.0005 pt
-#      and 0.00005 pt a pixel around the nearest points; the pixels on the
+#   C. raster: MuPDF renders the page without antialiasing at 0.005,
+#      0.0005 and 0.00005 pt a pixel around the nearest points; the pixels on the
 #      segment between the two nearest ink points and the connected ink
 #      components of a small window tell whether the inks join.
 import sys
@@ -137,11 +137,15 @@ def main():
         geom.FLAT_TOL = 1e-4
         objs, staves, ss, erasers, unerased = geom.page_objects(doc, page, fonts.page_fonts(page.number))
         accs = []
+        # Accidentals have no links of their own: take the one whose right
+        # edge lies just left of a note-head-sized link containing LINKSUBSTR
+        # and overlapping it vertically
         for o in objs:
             if o["cls"] == "acc" and o["name"] == gname:
                 x0, y0, x1, y1 = o["geom"].bounds
                 for r, u in links:
-                    if sub in u and r[0] <= (x0 + x1) / 2 <= r[2] and r[1] <= (y0 + y1) / 2 <= r[3]:
+                    if (sub in u and r[2] - r[0] < 12 and r[3] - r[1] < 12
+                            and x1 - 1.0 <= r[0] <= x1 + 3.0 and r[1] < y1 and r[3] > y0):
                         accs.append((o, u))
                         break
         drawings = {d["seqno"]: d for d in page.get_drawings()}
@@ -205,9 +209,18 @@ def main():
                     pink = pc + u * half
                     mid = (pg + pink) / 2
                     pymupdf.TOOLS.set_aa_level(0)
-                    for zoom, rad in ((2000.0, 0.05), (20000.0, 0.005)):
+                    seglen = float(np.hypot(*(pg - pink)))
+                    for zoom in (200.0, 2000.0, 20000.0):
+                        # Window covering the segment with 20 pixels to spare
+                        rad = 0.5 * seglen + 20 / zoom
+                        if 2 * rad * zoom > 4000:
+                            P(f"C raster zoom {zoom:g}: skipped, window {2 * rad * zoom:.0f} px")
+                            continue
                         clip = pymupdf.Rect(mid[0] - rad, mid[1] - rad, mid[0] + rad, mid[1] + rad)
-                        pix = page.get_pixmap(matrix=pymupdf.Matrix(zoom, zoom), clip=clip, colorspace=pymupdf.csGRAY, alpha=False)
+                        # Translated so that the window sits at the device origin: MuPDF
+                        # draws nothing about 2^20 pixels away from it
+                        m = pymupdf.Matrix(zoom, 0, 0, zoom, -clip.x0 * zoom, -clip.y0 * zoom)
+                        pix = page.get_pixmap(matrix=m, clip=clip, colorspace=pymupdf.csGRAY, alpha=False)
                         a = np.frombuffer(pix.samples, np.uint8).reshape(pix.height, pix.width)
                         inkm = a < 128
                         tag = f"{os.path.basename(pdf)}-p{page.number + 1}-{int(zoom)}"
@@ -239,7 +252,14 @@ def main():
                         if cg and cc and cg != cc:
                             dt = ndimage.distance_transform_edt(lab != cc)
                             pxgap = f"; nearest pixels of the two components {dt[lab == cg].min():.1f} px apart ({dt[lab == cg].min() / zoom:.6g} pt, pixel centres)"
-                        P(f"C raster zoom {zoom:g} ({72 * zoom:g} dpi, {1 / zoom:g} pt a pixel), window {2 * rad} pt: "
+                        # Sanity check: the ink pixels at the two nearest points
+                        gx, gy = topx(pg + u * 2 / zoom)
+                        cx, cy = topx(pink - u * 2 / zoom)
+                        sane = (0 <= gx < pix.width and 0 <= gy < pix.height and 0 <= cx < pix.width and 0 <= cy < pix.height)
+                        P(f"C raster zoom {zoom:g}: window {pix.width}x{pix.height} px, ink fraction {inkm.mean():.4f}, "
+                          f"inside the glyph 2 px from its nearest point {'ink' if sane and inkm[gy, gx] else 'white or outside'}, "
+                          f"inside the curve ink 2 px from its nearest point {'ink' if sane and inkm[cy, cx] else 'white or outside'}")
+                        P(f"C raster zoom {zoom:g} ({72 * zoom:g} dpi, {1 / zoom:g} pt a pixel), window {2 * rad:.6g} pt: "
                           f"{whites} of {n + 1} samples on the segment between the nearest ink points are white "
                           f"(segment {np.hypot(*(pg - pink)) * zoom:.2f} px); ink components in the window {nlab}; "
                           f"component at the glyph side {cg}, at the curve side {cc}: {'joined' if cg and cg == cc else 'separate'}{pxgap}")
