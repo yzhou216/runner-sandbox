@@ -59,9 +59,9 @@ def pubname(new, piece):
     if name == "hallelujah":
         return "combined-score.mid" if new == "hallelujah.mid" else new
     if name == "vivaldi-o3":
-        m = re.match(r"concerto-(\d)(?:-([A-Za-z]+))?-(\d+)\.mid$", new)
+        m = re.match(r"concerto-(\d)(?:-([A-Za-z]+))?(-\d+)?\.mid$", new)
         if m:
-            return f"{m.group(1)}/{m.group(2) or 'score'}-{m.group(3)}.mid"
+            return f"{m.group(1)}/{m.group(2) or 'score'}{m.group(3) or ''}.mid"
     return new
 
 
