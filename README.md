@@ -80,4 +80,9 @@ locale.
   second voice of bar 166 of moonlight3 kept and the Tie call of bar 47
   removed from both files of chp-10-01: the moonlight commit and its
   parent, the update-applied chain chp1-v2 to chp1-v3, the heads of
-  moonlight and chp-10-01, and the strict check.
+  moonlight and chp-10-01, and the strict check.  The first attempt,
+  <https://github.com/yzhou216/runner-sandbox/actions/runs/51758410075>,
+  passed the strict check, but its piece jobs stopped where the Python
+  environment of the analysis failed to build at the newest nixpkgs
+  (mupdf 1.28.5); the workflow now takes that environment from the
+  nixpkgs that the flake of the project locks, 9166c1c574e3.
