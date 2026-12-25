@@ -1,0 +1,58 @@
+[
+ {
+  "state": "n1-head",
+  "sha": "e59e763c6916c9dc102ce8405e05f81f058d7482",
+  "piece": "HaydnFJ/O76/op76-n1",
+  "kind": "commit",
+  "parent": "",
+  "patch": ""
+ },
+ {
+  "state": "n3-head",
+  "sha": "e59e763c6916c9dc102ce8405e05f81f058d7482",
+  "piece": "HaydnFJ/O76/op76-n3",
+  "kind": "commit",
+  "parent": "",
+  "patch": ""
+ },
+ {
+  "state": "n6-head",
+  "sha": "e59e763c6916c9dc102ce8405e05f81f058d7482",
+  "piece": "HaydnFJ/O76/op76-n6",
+  "kind": "commit",
+  "parent": "",
+  "patch": ""
+ },
+ {
+  "state": "n1-v2size",
+  "sha": "e59e763c6916c9dc102ce8405e05f81f058d7482",
+  "piece": "HaydnFJ/O76/op76-n1",
+  "kind": "variant",
+  "parent": "n1-head",
+  "patch": "patches/n1-v2size.diff"
+ },
+ {
+  "state": "n3-brk3",
+  "sha": "e59e763c6916c9dc102ce8405e05f81f058d7482",
+  "piece": "HaydnFJ/O76/op76-n3",
+  "kind": "variant",
+  "parent": "n3-head",
+  "patch": "patches/n3-brk3.diff"
+ },
+ {
+  "state": "n3-size",
+  "sha": "e59e763c6916c9dc102ce8405e05f81f058d7482",
+  "piece": "HaydnFJ/O76/op76-n3",
+  "kind": "variant",
+  "parent": "n3-head",
+  "patch": "patches/n3-size.diff"
+ },
+ {
+  "state": "n6-size",
+  "sha": "e59e763c6916c9dc102ce8405e05f81f058d7482",
+  "piece": "HaydnFJ/O76/op76-n6",
+  "kind": "variant",
+  "parent": "n6-head",
+  "patch": "patches/n6-size.diff"
+ }
+]
