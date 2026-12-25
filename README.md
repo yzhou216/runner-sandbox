@@ -66,12 +66,12 @@ locale.
   system detail of page 5 of the letter file removed each (`chp-sd*`).
 - Round 7: the rebuilt branch, with the new commits of french-suite-5,
   moonlight, Tschaikowsky-op37.1 and chp-10-05 and their parents, the
-  heads of these pieces, the update-applied chains sym3-v0 to sym3-v1
-  and chp1-v0 to chp1-v3, moonlight with the earlier tieDown variant
-  (moon-t), the Tie call of bar 47 removed from the letter file of
-  chp-10-01, and the strict check.  The first attempt,
+  heads of these pieces and of chp-10-01, the update-applied chains
+  sym3-v0 to sym3-v1 and chp1-v0 to chp1-v3, moonlight with the earlier
+  tieDown variant (moon-t), the Tie call of bar 47 removed from the
+  letter file of chp-10-01, and the strict check.  Three attempts,
   <https://github.com/yzhou216/runner-sandbox/actions/runs/51726499704>,
-  and the second,
-  <https://github.com/yzhou216/runner-sandbox/actions/runs/51727705525>,
-  were cancelled before any job ran, to add chp-10-05 and then to
-  replace its commit.
+  <https://github.com/yzhou216/runner-sandbox/actions/runs/51727705525>
+  and <https://github.com/yzhou216/runner-sandbox/actions/runs/51728240695>,
+  were cancelled before any job ran, to add commits of chp-10-05 and
+  chp-10-01.
