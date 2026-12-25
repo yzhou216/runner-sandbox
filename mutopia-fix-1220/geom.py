@@ -544,7 +544,6 @@ for a, bs in {
     "staff": ["head", "acc", "clef", "timesig", "rest", "flag", "stem", "bar", "beam", "curve", "arp", "brtip"],
     # A slur or tie on a ledger line counts as a contact
     "ledger": ["head", "stem", "ledger", "rest"],
-    "head": ["head"],
     "stem": ["flag", "beam"],
     "bar": ["bar", "brtip", "curve", "dashed", "diag"],
     "timesig": ["timesig"],
@@ -576,6 +575,14 @@ def natural(a, b, contact, shared_stem=False, region=None, staves=None):
         return True
     if ca == "text" and cb == "text" and a.get("base") is not None and b.get("base") is not None \
             and abs(a["base"] - b["base"]) < 0.1 * max(a["size"], b["size"]):
+        return True
+    if {ca, cb} == {"bar", "arp"}:
+        # A trill spanner across a bar line
+        n = a["name"] if ca == "arp" else b["name"]
+        if "trill" in n:
+            return True
+    if {ca, cb} == {"bar", "hline"}:
+        # The line of a text spanner or an ottava bracket across a bar line
         return True
     if {ca, cb} == {"script", "arp"}:
         n = a["name"] if ca == "script" else b["name"]
@@ -616,13 +623,6 @@ def natural(a, b, contact, shared_stem=False, region=None, staves=None):
             abs(u - v) < 0.3 for u, v in zip(a["geom"].bounds, b["geom"].bounds)):
         # The same accidental printed twice at one place
         return True
-    if {ca, cb} == {"fing", "staff"} and staves is not None:
-        # A fingering beside a note within the staff
-        f = a if ca == "fing" else b
-        fy = (f["geom"].bounds[1] + f["geom"].bounds[3]) / 2
-        fx = (f["geom"].bounds[0] + f["geom"].bounds[2]) / 2
-        if any(s["x0"] <= fx <= s["x1"] and s["top"] - 0.5 * s["ss"] <= fy <= s["bottom"] + 0.5 * s["ss"] for s in staves):
-            return True
     return False
 
 

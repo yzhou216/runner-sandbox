@@ -1,5 +1,5 @@
 diff --git a/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/Fantasia.ly b/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/Fantasia.ly
-index a15477fe9..4e32b9713 100644
+index a15477fe93..4e32b9713d 100644
 --- a/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/Fantasia.ly
 +++ b/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/Fantasia.ly
 @@ -61,34 +61,7 @@
@@ -38,10 +38,54 @@ index a15477fe9..4e32b9713 100644
    \midi {
      \context {
        \type "Performer_group_performer"
+diff --git a/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/primo2.ly b/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/primo2.ly
+index 1e887f0ae6..464fe3e206 100644
+--- a/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/primo2.ly
++++ b/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/primo2.ly
+@@ -64,7 +64,7 @@ primoRightii = \relative c'' {
+     f2)( e) | es4.\trill( d16 es d) es d es f es f d |
+     << {c'2( h) } \context Voice="two" {\voiceThree c1} >> |
+     \oneVoice b4.\trill( a16 b as4) r |
+-    <<{\context Voice="one" {\voiceOne ges2 s}}{\voiceTwo\tieUp as~as~}>> |
++    <<{\context Voice="one" {\voiceOne ges2 s}}{\voiceTwo as~as~}>> |
+     \oneVoice\tieNeutral as8 as\staccato b2.~ |
+     b8 b\staccato c2.~ | c16 f, g f a! f g f b f g f h f g f |
+     c'4 r16 a, b! c d e f g a\trill g a b | c4 r16 a, b c d e f g a b h c |d2( c4 h|
+diff --git a/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/secondo2.ly b/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/secondo2.ly
+index 54ef5cdfc0..c6354fdf56 100644
+--- a/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/secondo2.ly
++++ b/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/secondo2.ly
+@@ -51,7 +51,7 @@ secondoRightii = {
+       g16 a! g a b a b g as b as b c b c as |
+       as\f b as b c b c as f as ges f es ges f es|
+       f as ges as f as g f g b as g f as g f | g b as b g b as g as c b as g b as g |
+-      as8 r <<f es>> r <<f d>> r <<f as>> r \clef F | c,,16( f a! f c4) r2 |
++      as8 r <<f es>> r <<f d>> r <<f as>> r \clef F | c,,16( f a f c4) r2 |
+       c16( f a f c4) r2 | h'2( c4 des) | r16 c,( d e f g a b! c8 d! e f) |
+       <<b,1\startTrillSpan {s2. s8..\stopTrillSpan \grace{a32([ b]}}>> |
+       a8) r \clef G <<a' f>> r <<f g>> r <<g e>> r |
 diff --git a/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/secondo3.ly b/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/secondo3.ly
-index 78fd1792c..4228898ab 100644
+index 78fd1792c5..f6809390af 100644
 --- a/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/secondo3.ly
 +++ b/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/secondo3.ly
+@@ -3,7 +3,7 @@
+ 
+ secondoOutroiii = {
+   f8)( a c f c a |
+-  f) b( des! f des b | f) a( c f c a | f) b( des f des b | f2.) | f2.~ |
++  f) b( des f des b | f) a( c f c a | f) b( des f des b | f2.) | f2.~ |
+   f8 e( f c f c | f)
+ }
+ 
+@@ -16,7 +16,7 @@ secondoRightiii = {
+     \mark \default
+     r r <<{g\fp( as b as g as g f g e)}{e f g f e f es d e c}>> | c <<h2 f'~>> |
+     <<c8 f>> r r4 c4~ | c8 es!( des! c b as \clef F | g2.) | g2( b4 | as2 b4) |
+-    r8 c,( des! es f ges | f) g!( as b c des | d) d,( c2)( |
++    r8 c,( des es f ges | f) g!( as b c des | d) d,( c2)( |
+     %% MARK H
+     \mark \default
+     \secondoOutroiii r8 f r f r | f2 r4 \bar "||"
 @@ -39,6 +39,6 @@ secondoLeftiii = {
  
  secondoDynamicsiii = {

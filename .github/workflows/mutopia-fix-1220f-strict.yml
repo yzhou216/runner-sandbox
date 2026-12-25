@@ -1,0 +1,94 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Strict check of the sixth fix round of MutopiaProject/MutopiaProject#1220:
+# strict-ci 4c9734611 (#1221) with the round-6 head merged
+# (mutopia-fix-1220/strict-merge.patch), every piece engraved with
+# make pack in 16 shards, then make --keep-going check, as review 1218r
+# did for #1218
+name: mutopia fix 1220f strict
+on:
+  push:
+    paths:
+      - mutopia-fix-1220/strict.txt
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+env:
+  S_SHA: 4c973461104fb66b60759197b10afa16b0fdf340
+jobs:
+  pieces:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sb
+      - name: Check out strict-ci with the head merged
+        run: |
+          git init -q repo
+          git -C repo fetch -q --depth 1 https://github.com/MutopiaProject/MutopiaProject "$S_SHA"
+          git -C repo checkout -q FETCH_HEAD
+          git -C repo apply --index "$PWD/sb/mutopia-fix-1220/strict-merge.patch"
+          git -C repo log -1 --format='%H %s'
+          git -C repo diff --cached --stat | tail -n 1
+      - uses: cachix/install-nix-action@v31
+      - name: Engrave the shard
+        working-directory: repo
+        run: nix develop --command make --jobs="$(nproc)" SOURCE_URL= SHARD=${{ matrix.shard }}/16 pack
+      - uses: actions/upload-artifact@v7
+        with:
+          name: shard-${{ matrix.shard }}
+          path: repo/build/shard.tar
+          retention-days: 7
+  check:
+    needs: pieces
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sb
+      - name: Check out strict-ci with the head merged
+        run: |
+          git init -q repo
+          git -C repo fetch -q --depth 1 https://github.com/MutopiaProject/MutopiaProject "$S_SHA"
+          git -C repo checkout -q FETCH_HEAD
+          git -C repo apply --index "$PWD/sb/mutopia-fix-1220/strict-merge.patch"
+      - uses: cachix/install-nix-action@v31
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: shard-*
+          path: shards
+      - run: find shards -mindepth 1 -maxdepth 1 | wc -l
+      - working-directory: repo
+        run: nix develop --command make unpack SOURCE_URL= SHARDS="$PWD/../shards/*/shard.tar"
+      - name: make --keep-going check
+        working-directory: repo
+        run: |
+          mkdir -p ../out
+          set +e
+          nix develop --command make --keep-going SOURCE_URL= check 2>&1 | tee ../out/check.txt
+          echo "exit ${PIPESTATUS[0]}" | tee -a ../out/check.txt
+          for f in failed glyphs unknown-composers unknown-typesetters unknown-instruments unknown-styles; do
+            printf '### build/%s.txt\n' "$f"
+            cat "build/$f.txt" 2>/dev/null
+          done >../out/lists.txt
+          cat ../out/lists.txt
+          while read -r p; do echo "== $p"; head -n 30 "build/logs/$p.log"; done <build/failed.txt >../out/failed-logs.txt 2>/dev/null
+          find build/logs -name "*.log" | wc -l >../out/logs-count.txt
+          true
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: check
+          path: out

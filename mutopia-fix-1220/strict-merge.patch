@@ -1,0 +1,3580 @@
+diff --git a/build-aux/engrave-piece.sh b/build-aux/engrave-piece.sh
+index 90bbe2745f..326ccc6bda 100755
+--- a/build-aux/engrave-piece.sh
++++ b/build-aux/engrave-piece.sh
+@@ -34,10 +34,12 @@
+ # website use these fields, unless a file of the piece refers to the
+ # field, as in title = \mutopiatitle.  Each line mutopiacomposer = "KEY"
+ # whose name a score took from the catalog becomes composer = "NAME", so
+-# that the source compiles without the catalog.  The piece fails when a
+-# file of the piece sets mutopiacomposer to a key that the catalog lacks,
+-# even if the piece sets composer, or when no file has a line of this
+-# form for a key whose name a score took.
++# that the source compiles without the catalog.  The piece fails when the
++# catalog lacks a key that a score looked up, or when no file has a line
++# of this form for a key whose name a score took.  A check before LilyPond
++# runs also fails it, even if it sets composer, when the check reads a key
++# of mutopiacomposer that the catalog lacks in a file of the piece.  The
++# comment of the check describes what it reads and its known limits.
+ #
+ # It then writes the metadata of the piece to META and the messages of
+ # LilyPond to LOG.  The metadata is an association list for Guile's read,
+@@ -329,22 +331,37 @@ elif [[ -n $duplicates ]]; then
+   status=failed
+ fi
+ 
+-# Lines of the log for the keys that the files of the piece set
+-# mutopiacomposer to and that catalog/composers.scm lacks.  Every such key
+-# must be in the catalog, even in a piece that sets composer and so takes
+-# no name from it.  The keys of the catalog are read first, so that a
+-# failure of Guile stops the script.  The awk program, which keeps to
+-# POSIX awk, drops line comments and %{ %} block comments, and reads each
+-# mutopiacomposer = "KEY" or mutopiacomposer = #"KEY" that follows the
+-# start of a line, a space, or an opening brace.  It does not parse
+-# strings or Scheme: a % in a string, as in subtitle = "100%", hides the
+-# rest of its line, a %{ in a string starts a block comment, and an
+-# assignment after a ; comment of Scheme inside #(...) counts.  It does
+-# not read a value on the line after the =.  Every assignment counts, even
+-# one that a later one on the same line overrides, which LilyPond ignores.
+-# A known #"KEY" passes here, but a piece that sets no composer then fails
+-# on the rule at the top, since only a line mutopiacomposer = "KEY"
+-# becomes composer = "NAME" in the published source.
++# Lines of the log for the keys of mutopiacomposer that the awk program
++# reads in the files of the piece and that catalog/composers.scm
++# lacks.  Every key of mutopiacomposer must be in the catalog, even in a
++# piece that sets composer and so takes no name from it.  The keys of the
++# catalog are read first, so that a failure of Guile stops the script.  The
++# awk program, which keeps to POSIX awk, takes a % outside a comment for
++# the start of a line comment, or, when { follows it, of a block comment
++# that ends at the next %} of its file, and drops these comments.  It reads
++# mutopiacomposer = "KEY" and mutopiacomposer = #"KEY" in an assignment
++# written on one line, outside these comments, after the start of a line,
++# white space, an opening brace, or a block comment, and so not one
++# straight after the closing quote of another.  It reads no assignment that
++# goes on to the next line, with the = or the value there, and no value of
++# another form, such as the variable in mutopiacomposer = \composerKey.  A
++# key is the text up to the next quote as written, so #"Bach\x4aS" gives
++# Bach\x4aS and not BachJS.  Apart from finding these comments, the
++# program parses neither LilyPond nor Scheme, strings included, so it can
++# read an assignment where LilyPond sets none, miss one that LilyPond sets,
++# or read a key other than the one that LilyPond sets.  For example,
++# subtitle = "100%" hides the rest of its line, subtitle = "%{" hides the
++# text up to the next %}, the text of a ;, #;, #| |#, or #! !# comment of
++# Scheme can be read as an assignment,
++# title = \markup { " mutopiacomposer =" "x" } gives the key " ", and
++# \markup { mutopiacomposer = "x" } gives the key x.  Every assignment that
++# it reads counts, even one that a later one on the same line overrides,
++# which LilyPond ignores.  A known #"KEY" passes here.  Only a line
++# mutopiacomposer = "KEY" becomes composer = "NAME" in the published
++# source, so a piece that sets no composer fails on the rule at the top
++# when a score took a name from the catalog by a #"KEY" and no file has
++# such a line for that key.  When a file has one, the piece passes, and a
++# file that has only the #"KEY" form gains no composer line.
+ keys=$(guile --no-auto-compile -l "$catalog/schema.scm" -l "$catalog/composers.scm" -c \
+   '(for-each (lambda (entry) (display (car entry)) (newline)) (composer-entries))')
+ # The program is awk's, which xargs runs, so $0 is not the shell's
+@@ -357,7 +374,8 @@ unknown=$(sources_under "$dir" | KEYS=$keys xargs --no-run-if-empty --delimiter=
+   }
+   FNR == 1 { block = 0 }
+   {
+-    # Text of the line outside comments, with a space for each comment
++    # Text of the line outside comments, with a space for each comment that
++    # starts on the line
+     rest = $0
+     text = ""
+     while (rest != "") {
+@@ -382,7 +400,9 @@ unknown=$(sources_under "$dir" | KEYS=$keys xargs --no-run-if-empty --delimiter=
+     }
+     while (match(text, /(^|[{[:space:]])mutopiacomposer[[:space:]]*=[[:space:]]*#?"[^"]*"/)) {
+       key = substr(text, RSTART, RLENGTH)
+-      text = substr(text, RSTART + RLENGTH)
++      # Rest of the text, after a quote, so that ^ does not match an
++      # assignment right after this one
++      text = "\"" substr(text, RSTART + RLENGTH)
+       sub(/^[^"]*"/, "", key)
+       sub(/"$/, "", key)
+       if (!(key in known))
+diff --git a/build-aux/list-pieces.sh b/build-aux/list-pieces.sh
+index fe1747769e..09272a0265 100755
+--- a/build-aux/list-pieces.sh
++++ b/build-aux/list-pieces.sh
+@@ -4,8 +4,8 @@
+ # Prints the pieces under ftp/, one path relative to ftp/ per line, and
+ # writes a stamp file STAMPDIR/PIECE.stamp for each piece.  A stamp lists
+ # the SHA-256 of every file of the piece, the name that
+-# catalog/composers.scm gives each composer key in a mutopiacomposer field
+-# of the piece, the LilyPond version, and the hashes of the lilypond on the
++# catalog/composers.scm gives each composer key that keys() below reads
++# in the piece, the LilyPond version, and the hashes of the lilypond on the
+ # PATH, of the engraving script and the functions that it sources, and of
+ # catalog/composers.ily and the catalog/schema.scm that it loads, and it
+ # is rewritten only when that list changes.
+@@ -55,9 +55,17 @@ names() {
+     's/^\(composer ([^ ]+) ("([^"\\]|\\.)*").*/\1\t\2/p' catalog/composers.scm
+ }
+ 
+-# Composer key of each mutopiacomposer field under ftp/, written "KEY" or
+-# #"KEY", as lines of the file, a tab, and the key, sorted by file,
+-# following symbolic links as find does below
++# Keys of mutopiacomposer that the grep reads under ftp/, as lines of the
++# file, a tab, and the key, sorted by file, following symbolic links as
++# find does below.  The grep takes each key from text of the form
++# mutopiacomposer = "KEY" or mutopiacomposer = #"KEY", with or without
++# white space around the =, and parses neither strings nor comments.  So
++# it misses some fields that engrave-piece.sh reads, for example one with
++# a block comment between the name, the =, and the value, or one after
++# %{ mutopiacomposer = " %} or title = "mutopiacomposer = " on its line,
++# where it reads the text between the quote after that = and the opening
++# quote of the key as a key.  A piece that fails on the key of such a
++# field alone is not engraved again when the catalog gains the key.
+ keys() {
+   { grep --dereference-recursive --only-matching --with-filename \
+     --extended-regexp 'mutopiacomposer[[:space:]]*=[[:space:]]*#?"[^"]*"' \
+diff --git a/catalog/typesetters.scm b/catalog/typesetters.scm
+index f4c674fda0..fc8661784c 100644
+--- a/catalog/typesetters.scm
++++ b/catalog/typesetters.scm
+@@ -269,6 +269,7 @@
+             #:web "http://www.geocities.com/zio_tom78/")
+ (typesetter TreutweinG "G. Treutwein")
+ (typesetter TryonR "Robinson Tryon")
++(typesetter TyznikM "Michael Tyznik" #:web "https://tyznik.com")
+ (typesetter UberR "Ross Uber")
+ (typesetter UsherM "Martin Usher")
+ (typesetter vanBommelL "Louie van Bommel")
+diff --git a/doc/building.texi b/doc/building.texi
+index 7a84e7a1dc..d8184ef1c7 100644
+--- a/doc/building.texi
++++ b/doc/building.texi
+@@ -78,9 +78,12 @@ Each directory directly under @file{ftp/} is the key of a composer in
+ @file{catalog/composers.scm}, which gives the name that the scores print
+ and the short name and the dates that the website shows, in the form
+ that @file{catalog/schema.scm} describes.  A piece names its composer by
+-that key in the @code{mutopiacomposer} field of its header, and it fails
+-when a file sets this field to a key that the catalog lacks, even if the
+-piece sets @code{composer}.  For a piece whose files set no
++that key in the @code{mutopiacomposer} field of its header.  A check
++fails the piece, even if it sets @code{composer}, when it reads a key
++that the catalog lacks for this field.  It reads most lines that set the
++field to @code{"@var{key}"} or @code{#"@var{key}"}, and the comment
++above the check in @file{build-aux/engrave-piece.sh} describes what it
++reads and its known limits.  For a piece whose files set no
+ @code{composer} field, LilyPond includes @file{catalog/composers.ily}
+ before each score, which gives each header the name from the catalog.  A
+ piece that sets @code{composer}, as in the header of a @code{\bookpart},
+diff --git a/doc/contributing.texi b/doc/contributing.texi
+index b241ed3f7f..4d2dfd8cd6 100644
+--- a/doc/contributing.texi
++++ b/doc/contributing.texi
+@@ -174,8 +174,11 @@ A subtitle.
+ The key of the composer in @file{catalog/composers.scm}, the directory
+ of the piece under @file{ftp/}, as in @samp{BachJS}.  The score prints
+ the name of the entry, and the website shows its short name and dates.
+-@samp{make check} fails when the catalog has no such key, even if the
+-piece sets @code{composer}.
++@samp{make check} fails, even if the piece sets @code{composer}, when
++the check in @file{build-aux/engrave-piece.sh} reads a key that the
++catalog lacks for this field.  It reads most lines that set the field to
++@code{"@var{key}"} or @code{#"@var{key}"}, and its comment describes
++what it reads and its known limits.
+ 
+ @item composer
+ The composer as the score prints it, only when it differs from the name
+diff --git a/doc/po/mutopia.pot b/doc/po/mutopia.pot
+index e1df1c5fed..0af5f3a1d1 100644
+--- a/doc/po/mutopia.pot
++++ b/doc/po/mutopia.pot
+@@ -7,7 +7,7 @@
+ msgid ""
+ msgstr ""
+ "Project-Id-Version: Mutopia Project Manual VERSION\n"
+-"POT-Creation-Date: 2026-12-24 04:51-0800\n"
++"POT-Creation-Date: 2026-12-24 22:00-0800\n"
+ "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+ "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+ "Language-Team: LANGUAGE <LL@li.org>\n"
+@@ -258,7 +258,7 @@ msgid "The fields that the website reads."
+ msgstr ""
+ 
+ #. type: section
+-#: contributing.texi:30 contributing.texi:272 contributing.texi:273
++#: contributing.texi:30 contributing.texi:275 contributing.texi:276
+ #, no-wrap
+ msgid "Commit messages"
+ msgstr ""
+@@ -269,7 +269,7 @@ msgid "The format of commit messages."
+ msgstr ""
+ 
+ #. type: section
+-#: contributing.texi:30 contributing.texi:370 contributing.texi:371
++#: contributing.texi:30 contributing.texi:373 contributing.texi:374
+ #, no-wrap
+ msgid "Large language models"
+ msgstr ""
+@@ -501,75 +501,78 @@ msgid "mutopiacomposer"
+ msgstr ""
+ 
+ #. type: table
+-#: contributing.texi:179
++#: contributing.texi:182
+ msgid ""
+ "The key of the composer in @file{catalog/composers.scm}, the directory of "
+ "the piece under @file{ftp/}, as in @samp{BachJS}.  The score prints the name "
+ "of the entry, and the website shows its short name and dates.  @samp{make "
+-"check} fails when the catalog has no such key, even if the piece sets "
+-"@code{composer}."
++"check} fails, even if the piece sets @code{composer}, when the check in "
++"@file{build-aux/engrave-piece.sh} reads a key that the catalog lacks for "
++"this field.  It reads most lines that set the field to @code{\"@var{key}\"} "
++"or @code{#\"@var{key}\"}, and its comment describes what it reads and its "
++"known limits."
+ msgstr ""
+ 
+ #. type: item
+-#: contributing.texi:180
++#: contributing.texi:183
+ #, no-wrap
+ msgid "composer"
+ msgstr ""
+ 
+ #. type: table
+-#: contributing.texi:183
++#: contributing.texi:186
+ msgid ""
+ "The composer as the score prints it, only when it differs from the name of "
+ "the entry."
+ msgstr ""
+ 
+ #. type: item
+-#: contributing.texi:184
++#: contributing.texi:187
+ #, no-wrap
+ msgid "opus"
+ msgstr ""
+ 
+ #. type: table
+-#: contributing.texi:187
++#: contributing.texi:190
+ msgid "The opus or catalogue number, as in @samp{Op. 4, No. 1} or @samp{BWV 776}."
+ msgstr ""
+ 
+ #. type: item
+-#: contributing.texi:188
++#: contributing.texi:191
+ #, no-wrap
+ msgid "poet"
+ msgstr ""
+ 
+ #. type: itemx
+-#: contributing.texi:189
++#: contributing.texi:192
+ #, no-wrap
+ msgid "lyricist"
+ msgstr ""
+ 
+-#. type: table
+-#: contributing.texi:191
+-msgid "The author of the lyrics."
+-msgstr ""
+-
+-#. type: item
+-#: contributing.texi:192
+-#, no-wrap
+-msgid "arranger"
+-msgstr ""
+-
+ #. type: table
+ #: contributing.texi:194
+-msgid "The arranger."
++msgid "The author of the lyrics."
+ msgstr ""
+ 
+ #. type: item
+ #: contributing.texi:195
+ #, no-wrap
++msgid "arranger"
++msgstr ""
++
++#. type: table
++#: contributing.texi:197
++msgid "The arranger."
++msgstr ""
++
++#. type: item
++#: contributing.texi:198
++#, no-wrap
+ msgid "instrument"
+ msgstr ""
+ 
+ #. type: table
+-#: contributing.texi:203
++#: contributing.texi:206
+ msgid ""
+ "The instruments, as in @samp{Harpsichord, Piano}.  The website files the "
+ "piece under each instrument of @file{catalog/instruments.scm} whose name or "
+@@ -581,13 +584,13 @@ msgid ""
+ msgstr ""
+ 
+ #. type: item
+-#: contributing.texi:204
++#: contributing.texi:207
+ #, no-wrap
+ msgid "style"
+ msgstr ""
+ 
+ #. type: table
+-#: contributing.texi:210
++#: contributing.texi:213
+ msgid ""
+ "The style of the music, such as Renaissance, Baroque, Classical, Romantic, "
+ "Modern, Folk, Hymn, or Song.  The website files the piece under each style "
+@@ -596,37 +599,37 @@ msgid ""
+ msgstr ""
+ 
+ #. type: item
+-#: contributing.texi:211
++#: contributing.texi:214
+ #, no-wrap
+ msgid "date"
+ msgstr ""
+ 
+ #. type: table
+-#: contributing.texi:213
++#: contributing.texi:216
+ msgid "The date of composition."
+ msgstr ""
+ 
+ #. type: item
+-#: contributing.texi:214
++#: contributing.texi:217
+ #, no-wrap
+ msgid "source"
+ msgstr ""
+ 
+ #. type: table
+-#: contributing.texi:217
++#: contributing.texi:220
+ msgid ""
+ "The source edition with its publisher and, where known, the year, as in "
+ "@samp{Schirmer, 1880}."
+ msgstr ""
+ 
+ #. type: item
+-#: contributing.texi:218
++#: contributing.texi:221
+ #, no-wrap
+ msgid "license"
+ msgstr ""
+ 
+ #. type: table
+-#: contributing.texi:224
++#: contributing.texi:227
+ msgid ""
+ "The license of the piece, as its SPDX identifier: @samp{CC0-1.0} to dedicate "
+ "it to the public domain, @samp{CC-BY-4.0} for Creative Commons Attribution "
+@@ -636,13 +639,13 @@ msgid ""
+ msgstr ""
+ 
+ #. type: item
+-#: contributing.texi:225
++#: contributing.texi:228
+ #, no-wrap
+ msgid "maintainer"
+ msgstr ""
+ 
+ #. type: table
+-#: contributing.texi:229
++#: contributing.texi:232
+ msgid ""
+ "Your name, or @samp{Anonymous}.  The website shows it as the typesetter.  "
+ "Each name needs an entry, or a spelling of one, in "
+@@ -650,13 +653,13 @@ msgid ""
+ msgstr ""
+ 
+ #. type: item
+-#: contributing.texi:230
++#: contributing.texi:233
+ #, no-wrap
+ msgid "maintainerEmail"
+ msgstr ""
+ 
+ #. type: table
+-#: contributing.texi:234
++#: contributing.texi:237
+ msgid ""
+ "Your email address, which is optional.  The website does not show it, but "
+ "the published source contains it, so write it in a form that spam programs "
+@@ -664,13 +667,13 @@ msgid ""
+ msgstr ""
+ 
+ #. type: item
+-#: contributing.texi:235
++#: contributing.texi:238
+ #, no-wrap
+ msgid "maintainerWeb"
+ msgstr ""
+ 
+ #. type: table
+-#: contributing.texi:239
++#: contributing.texi:242
+ msgid ""
+ "The address of your home page, which is optional.  The website does not show "
+ "it.  The page of a typesetter on the website links the address that "
+@@ -678,13 +681,13 @@ msgid ""
+ msgstr ""
+ 
+ #. type: item
+-#: contributing.texi:240
++#: contributing.texi:243
+ #, no-wrap
+ msgid "moreInfo"
+ msgstr ""
+ 
+ #. type: table
+-#: contributing.texi:249
++#: contributing.texi:252
+ msgid ""
+ "Further information about the piece.  The website shows it as text, with the "
+ "links, paragraphs, lists, line breaks, and emphasis of the HTML in it when "
+@@ -697,12 +700,12 @@ msgid ""
+ msgstr ""
+ 
+ #. type: Plain text
+-#: contributing.texi:252
++#: contributing.texi:255
+ msgid "For example:"
+ msgstr ""
+ 
+ #. type: example
+-#: contributing.texi:265
++#: contributing.texi:268
+ #, no-wrap
+ msgid ""
+ "\\header @{\n"
+@@ -719,7 +722,7 @@ msgid ""
+ msgstr ""
+ 
+ #. type: Plain text
+-#: contributing.texi:271
++#: contributing.texi:274
+ msgid ""
+ "A new piece has no @code{footer}, @code{copyright}, or @code{tagline}.  The "
+ "@code{footer} of a published piece, as in @samp{Mutopia-2008/06/15-55}, "
+@@ -728,14 +731,14 @@ msgid ""
+ msgstr ""
+ 
+ #. type: Plain text
+-#: contributing.texi:277
++#: contributing.texi:280
+ msgid ""
+ "Write the subject line as @samp{@var{area}: @var{description}}, as in the "
+ "Linux kernel and Nixpkgs.  Keep the subject to about 72 characters."
+ msgstr ""
+ 
+ #. type: Plain text
+-#: contributing.texi:288
++#: contributing.texi:291
+ msgid ""
+ "CI runs @command{lint-commits} on each pull request.  It fails if a subject "
+ "lacks the form @samp{@var{area}: @var{description}}, ends with a period, "
+@@ -750,13 +753,13 @@ msgid ""
+ msgstr ""
+ 
+ #. type: subsection
+-#: contributing.texi:289
++#: contributing.texi:292
+ #, no-wrap
+ msgid "Area"
+ msgstr ""
+ 
+ #. type: Plain text
+-#: contributing.texi:299
++#: contributing.texi:302
+ msgid ""
+ "The area is the deepest directory that contains the files of the main change "
+ "of the commit.  Files that only support that change, such as the manual that "
+@@ -769,44 +772,44 @@ msgid ""
+ msgstr ""
+ 
+ #. type: item
+-#: contributing.texi:301
++#: contributing.texi:304
+ #, no-wrap
+ msgid "One piece"
+ msgstr ""
+ 
+ #. type: table
+-#: contributing.texi:304
++#: contributing.texi:307
+ msgid ""
+ "The piece directory, as in @samp{BachJS/BWV776/bach-invention-05: fix "
+ "left-hand note in bar 17}."
+ msgstr ""
+ 
+ #. type: item
+-#: contributing.texi:305
++#: contributing.texi:308
+ #, no-wrap
+ msgid "Several pieces in one opus"
+ msgstr ""
+ 
+ #. type: table
+-#: contributing.texi:308
++#: contributing.texi:311
+ msgid ""
+ "@samp{@var{Composer}/@var{Opus}}, as in @samp{BurgmullerJFF/O100: update to "
+ "LilyPond 2.26}."
+ msgstr ""
+ 
+ #. type: item
+-#: contributing.texi:309
++#: contributing.texi:312
+ #, no-wrap
+ msgid "Several pieces by one composer"
+ msgstr ""
+ 
+ #. type: table
+-#: contributing.texi:311
++#: contributing.texi:314
+ msgid "@samp{@var{Composer}}, as in @samp{BrownCJ: update maintainerWeb}."
+ msgstr ""
+ 
+ #. type: item
+-#: contributing.texi:312
++#: contributing.texi:315
+ #, no-wrap
+ msgid ""
+ "Pieces by several composers, or one change across several top-level "
+@@ -814,25 +817,25 @@ msgid ""
+ msgstr ""
+ 
+ #. type: table
+-#: contributing.texi:314
++#: contributing.texi:317
+ msgid "@samp{treewide}, as in @samp{treewide: remove \\pointAndClickOff}."
+ msgstr ""
+ 
+ #. type: item
+-#: contributing.texi:315
++#: contributing.texi:318
+ #, no-wrap
+ msgid "Files outside @file{ftp/}"
+ msgstr ""
+ 
+ #. type: table
+-#: contributing.texi:318
++#: contributing.texi:321
+ msgid ""
+ "The directory or file, as in @samp{catalog: add a collection to "
+ "collections.scm}."
+ msgstr ""
+ 
+ #. type: Plain text
+-#: contributing.texi:324
++#: contributing.texi:327
+ msgid ""
+ "The area of a piece ends at the piece directory and never includes a "
+ "@file{-lys} directory or a file name.  For example, the area for "
+@@ -841,7 +844,7 @@ msgid ""
+ msgstr ""
+ 
+ #. type: Plain text
+-#: contributing.texi:330
++#: contributing.texi:333
+ msgid ""
+ "Directory names are copied exactly, including case, and are not abbreviated "
+ "or translated.  If the subject is too long, shorten the description.  A new "
+@@ -850,20 +853,20 @@ msgid ""
+ msgstr ""
+ 
+ #. type: Plain text
+-#: contributing.texi:334
++#: contributing.texi:337
+ msgid ""
+ "A commit whose files belong to two unrelated areas, such as a new piece and "
+ "its entry in @file{catalog/collections.scm}, is split into two commits."
+ msgstr ""
+ 
+ #. type: subsection
+-#: contributing.texi:335
++#: contributing.texi:338
+ #, no-wrap
+ msgid "Description"
+ msgstr ""
+ 
+ #. type: Plain text
+-#: contributing.texi:341
++#: contributing.texi:344
+ msgid ""
+ "The description begins with a lowercase verb in the imperative mood and has "
+ "no final period.  A commit that adds a new piece uses the description "
+@@ -872,53 +875,53 @@ msgid ""
+ msgstr ""
+ 
+ #. type: item
+-#: contributing.texi:343
++#: contributing.texi:346
+ #, no-wrap
+ msgid "New piece"
+ msgstr ""
+ 
+ #. type: samp{#1}
+-#: contributing.texi:345
++#: contributing.texi:348
+ msgid "Hulak-ArtemovskyS/StoitYavirNadVodoiu: init"
+ msgstr ""
+ 
+ #. type: item
+-#: contributing.texi:346
++#: contributing.texi:349
+ #, no-wrap
+ msgid "Note correction"
+ msgstr ""
+ 
+ #. type: samp{#1}
+-#: contributing.texi:349
++#: contributing.texi:352
+ msgid "BurgmullerJFF/O100/25EF-01: move octave mark before duration in bar 9"
+ msgstr ""
+ 
+ #. type: item
+-#: contributing.texi:350
++#: contributing.texi:353
+ #, no-wrap
+ msgid "LilyPond update"
+ msgstr ""
+ 
+ #. type: samp{#1}
+-#: contributing.texi:352
++#: contributing.texi:355
+ msgid "ChopinFF/O23/chopin-op23-ballade-1: update to LilyPond 2.26"
+ msgstr ""
+ 
+ #. type: Plain text
+-#: contributing.texi:356
++#: contributing.texi:359
+ msgid ""
+ "The body of a commit that changes the music states what changed and cites "
+ "the source edition, with the page or bar number."
+ msgstr ""
+ 
+ #. type: subsection
+-#: contributing.texi:357
++#: contributing.texi:360
+ #, no-wrap
+ msgid "Pull requests"
+ msgstr ""
+ 
+ #. type: Plain text
+-#: contributing.texi:363
++#: contributing.texi:366
+ msgid ""
+ "Each commit does one thing.  A pull request that adds several pieces has one "
+ "@samp{init} commit per piece, and one that corrects a piece and updates it "
+@@ -927,7 +930,7 @@ msgid ""
+ msgstr ""
+ 
+ #. type: Plain text
+-#: contributing.texi:369
++#: contributing.texi:372
+ msgid ""
+ "Pull request titles use the same format as commit subjects, because a squash "
+ "merge uses the title as the subject of its commit.  The title of a pull "
+@@ -937,7 +940,7 @@ msgid ""
+ msgstr ""
+ 
+ #. type: Plain text
+-#: contributing.texi:377
++#: contributing.texi:380
+ msgid ""
+ "Contributions made with the assistance of a large language model (LLM)  are "
+ "accepted, and disclosure is not required.  A contributor who chooses to "
+@@ -945,13 +948,13 @@ msgid ""
+ msgstr ""
+ 
+ #. type: example
+-#: contributing.texi:380
++#: contributing.texi:383
+ #, no-wrap
+ msgid "Assisted-by: LLM\n"
+ msgstr ""
+ 
+ #. type: Plain text
+-#: contributing.texi:382
++#: contributing.texi:385
+ msgid "The trailer does not name a specific model or tool."
+ msgstr ""
+ 
+@@ -2351,7 +2354,7 @@ msgid "What @command{nix flake check} tests."
+ msgstr ""
+ 
+ #. type: section
+-#: development.texi:16 development.texi:168 development.texi:169
++#: development.texi:16 development.texi:166 development.texi:167
+ #, no-wrap
+ msgid "Manual"
+ msgstr ""
+@@ -2571,16 +2574,14 @@ msgid ""
+ msgstr ""
+ 
+ #. type: Plain text
+-#: development.texi:167
++#: development.texi:165
+ msgid ""
+ "CI also runs @command{lint-commits} on the commits of each pull request, as "
+-"described in @ref{Commit messages}, and builds the pieces and the website as "
+-"@ref{Deployment} describes, which fails the pull request if @samp{make "
+-"check} fails."
++"described in @ref{Commit messages}."
+ msgstr ""
+ 
+ #. type: Plain text
+-#: development.texi:182
++#: development.texi:180
+ msgid ""
+ "@samp{make --directory=doc} builds this manual into @file{doc/build/} as "
+ "@file{mutopia.info} and @file{mutopia.html} with @command{makeinfo} from GNU "
+@@ -2596,7 +2597,7 @@ msgid ""
+ msgstr ""
+ 
+ #. type: Plain text
+-#: development.texi:200
++#: development.texi:198
+ msgid ""
+ "The translations of this manual are in @file{doc/po/}, one PO file for each "
+ "language, such as @file{zh_CN.po} for Simplified Chinese, which translates "
+@@ -2617,7 +2618,7 @@ msgid ""
+ msgstr ""
+ 
+ #. type: Plain text
+-#: development.texi:212
++#: development.texi:210
+ msgid ""
+ "A translation keeps code and other literal text in English and translates a "
+ "node name the same way wherever it appears, since the menus and "
+@@ -2674,7 +2675,7 @@ msgid "Engraving the pieces."
+ msgstr ""
+ 
+ #. type: section
+-#: building.texi:24 building.texi:129 building.texi:130
++#: building.texi:24 building.texi:132 building.texi:133
+ #, no-wrap
+ msgid "Books"
+ msgstr ""
+@@ -2685,7 +2686,7 @@ msgid "Engraving the books of the collections."
+ msgstr ""
+ 
+ #. type: section
+-#: building.texi:24 building.texi:205 building.texi:206
++#: building.texi:24 building.texi:208 building.texi:209
+ #, no-wrap
+ msgid "Website"
+ msgstr ""
+@@ -2696,7 +2697,7 @@ msgid "Building the website."
+ msgstr ""
+ 
+ #. type: section
+-#: building.texi:24 building.texi:298 building.texi:299
++#: building.texi:24 building.texi:301 building.texi:302
+ #, no-wrap
+ msgid "Deployment"
+ msgstr ""
+@@ -2774,15 +2775,18 @@ msgid ""
+ msgstr ""
+ 
+ #. type: Plain text
+-#: building.texi:89
++#: building.texi:92
+ msgid ""
+ "Each directory directly under @file{ftp/} is the key of a composer in "
+ "@file{catalog/composers.scm}, which gives the name that the scores print and "
+ "the short name and the dates that the website shows, in the form that "
+ "@file{catalog/schema.scm} describes.  A piece names its composer by that key "
+-"in the @code{mutopiacomposer} field of its header, and it fails when a file "
+-"sets this field to a key that the catalog lacks, even if the piece sets "
+-"@code{composer}.  For a piece whose files set no @code{composer} field, "
++"in the @code{mutopiacomposer} field of its header.  A check fails the piece, "
++"even if it sets @code{composer}, when it reads a key that the catalog lacks "
++"for this field.  It reads most lines that set the field to "
++"@code{\"@var{key}\"} or @code{#\"@var{key}\"}, and the comment above the "
++"check in @file{build-aux/engrave-piece.sh} describes what it reads and its "
++"known limits.  For a piece whose files set no @code{composer} field, "
+ "LilyPond includes @file{catalog/composers.ily} before each score, which "
+ "gives each header the name from the catalog.  A piece that sets "
+ "@code{composer}, as in the header of a @code{\\bookpart}, keeps a header "
+@@ -2790,7 +2794,7 @@ msgid ""
+ msgstr ""
+ 
+ #. type: Plain text
+-#: building.texi:97
++#: building.texi:100
+ msgid ""
+ "The fields whose names begin with @code{mutopia} serve the archive and the "
+ "website, which reads them from the sources in the repository.  The published "
+@@ -2802,7 +2806,7 @@ msgid ""
+ msgstr ""
+ 
+ #. type: Plain text
+-#: building.texi:104
++#: building.texi:107
+ msgid ""
+ "Each typesetter has an entry in @file{catalog/typesetters.scm}, with the "
+ "name that the website shows and their website, in the form that "
+@@ -2812,7 +2816,7 @@ msgid ""
+ msgstr ""
+ 
+ #. type: Plain text
+-#: building.texi:114
++#: building.texi:117
+ msgid ""
+ "The website files each piece under its instruments and styles, which "
+ "@file{catalog/instruments.scm} and @file{catalog/styles.scm} list with the "
+@@ -2825,7 +2829,7 @@ msgid ""
+ msgstr ""
+ 
+ #. type: Plain text
+-#: building.texi:119
++#: building.texi:122
+ msgid ""
+ "Each collection has an entry in @file{catalog/collections.scm}, with the "
+ "title that the website shows, the Mutopia IDs of its pieces, and its "
+@@ -2834,7 +2838,7 @@ msgid ""
+ msgstr ""
+ 
+ #. type: Plain text
+-#: building.texi:128
++#: building.texi:131
+ msgid ""
+ "@samp{make check} lists the pieces that did not engrave, with their logs in "
+ "@file{build/logs/}, the pieces whose scores lack characters, the composers "
+@@ -2847,7 +2851,7 @@ msgid ""
+ msgstr ""
+ 
+ #. type: Plain text
+-#: building.texi:140
++#: building.texi:143
+ msgid ""
+ "A collection with a file @file{collections/@var{key}/book.ly} has a book, a "
+ "LilyPond book of score files of its pieces, which the page of the collection "
+@@ -2860,7 +2864,7 @@ msgid ""
+ msgstr ""
+ 
+ #. type: example
+-#: building.texi:144
++#: building.texi:147
+ #, no-wrap
+ msgid ""
+ "\\version \"2.26.0\"\n"
+@@ -2869,7 +2873,7 @@ msgid ""
+ msgstr ""
+ 
+ #. type: example
+-#: building.texi:148
++#: building.texi:151
+ #, no-wrap
+ msgid ""
+ "\\header @{\n"
+@@ -2879,7 +2883,7 @@ msgid ""
+ msgstr ""
+ 
+ #. type: example
+-#: building.texi:158
++#: building.texi:161
+ #, no-wrap
+ msgid ""
+ "\\bookpart @{\n"
+@@ -2895,7 +2899,7 @@ msgid ""
+ msgstr ""
+ 
+ #. type: example
+-#: building.texi:162
++#: building.texi:165
+ #, no-wrap
+ msgid ""
+ "\\piece \"SorF/O2/sor_op2_1/sor_op2_1.ly\"\n"
+@@ -2904,7 +2908,7 @@ msgid ""
+ msgstr ""
+ 
+ #. type: Plain text
+-#: building.texi:171
++#: building.texi:174
+ msgid ""
+ "A book names score files rather than pieces, so that it can take the score "
+ "of a piece without its parts.  Each score file starts on a new page with the "
+@@ -2916,7 +2920,7 @@ msgid ""
+ msgstr ""
+ 
+ #. type: Plain text
+-#: building.texi:186
++#: building.texi:189
+ msgid ""
+ "@samp{make books} engraves each book with @file{build-aux/engrave-book.sh} "
+ "into @file{build/books/@var{key}/@var{key}-a4.pdf} and "
+@@ -2933,20 +2937,20 @@ msgid ""
+ msgstr ""
+ 
+ #. type: Plain text
+-#: building.texi:189
++#: building.texi:192
+ msgid ""
+ "To engrave one book, @code{PIECES_UNDER} names the directories of its "
+ "pieces:"
+ msgstr ""
+ 
+ #. type: example
+-#: building.texi:192
++#: building.texi:195
+ #, no-wrap
+ msgid "nix develop --command make PIECES_UNDER=ftp/SorF/O1 books\n"
+ msgstr ""
+ 
+ #. type: Plain text
+-#: building.texi:197
++#: building.texi:200
+ msgid ""
+ "Once make has engraved its pieces, LilyPond also compiles a book by hand in "
+ "its directory, or from @file{ftp/} with @option{--include=../../ftp} when "
+@@ -2954,7 +2958,7 @@ msgid ""
+ msgstr ""
+ 
+ #. type: example
+-#: building.texi:203
++#: building.texi:206
+ #, no-wrap
+ msgid ""
+ "cd collections/sorop1\n"
+@@ -2964,7 +2968,7 @@ msgid ""
+ msgstr ""
+ 
+ #. type: Plain text
+-#: building.texi:214
++#: building.texi:217
+ msgid ""
+ "@samp{make site} builds the website from the metadata of the pieces, the "
+ "composers, the typesetters, the instruments, the styles, and the collections "
+@@ -2974,7 +2978,7 @@ msgid ""
+ msgstr ""
+ 
+ #. type: Plain text
+-#: building.texi:224
++#: building.texi:227
+ msgid ""
+ "The page of a collection shows its description.  The files of "
+ "@file{collections/@var{key}} but its book, the files that LilyPond writes "
+@@ -2988,7 +2992,7 @@ msgid ""
+ msgstr ""
+ 
+ #. type: Plain text
+-#: building.texi:242
++#: building.texi:245
+ msgid ""
+ "@samp{make serve} serves @file{dist/} with miniserve on "
+ "@url{http://localhost:8000}, or on another port with @samp{make serve "
+@@ -3009,7 +3013,7 @@ msgid ""
+ msgstr ""
+ 
+ #. type: Plain text
+-#: building.texi:256
++#: building.texi:259
+ msgid ""
+ "The search page finds pieces, composers, instruments, styles, collections, "
+ "or typesetters, with a link to each of these categories that gives the "
+@@ -3026,7 +3030,7 @@ msgid ""
+ msgstr ""
+ 
+ #. type: Plain text
+-#: building.texi:262
++#: building.texi:265
+ msgid ""
+ "Each page holds speculation rules, with which a browser that supports them, "
+ "such as Chrome, fetches a page of the site when the pointer rests on a link "
+@@ -3036,7 +3040,7 @@ msgid ""
+ msgstr ""
+ 
+ #. type: Plain text
+-#: building.texi:275
++#: building.texi:278
+ msgid ""
+ "The scripts in @file{site/static/js/} are free software under the GNU "
+ "General Public License, version 3 or later, as GNU recommends for JavaScript "
+@@ -3051,7 +3055,7 @@ msgid ""
+ msgstr ""
+ 
+ #. type: Plain text
+-#: building.texi:289
++#: building.texi:292
+ msgid ""
+ "The website has each page in every language that @file{site/haunt.scm} "
+ "lists: in English at the top of the site, and in another language under its "
+@@ -3068,7 +3072,7 @@ msgid ""
+ msgstr ""
+ 
+ #. type: Plain text
+-#: building.texi:297
++#: building.texi:300
+ msgid ""
+ "The website includes this manual as one HTML page at @file{manual/} in each "
+ "language.  After @file{doc/Makefile} builds and checks the manual and its "
+@@ -3081,20 +3085,17 @@ msgstr ""
+ #. type: Plain text
+ #: building.texi:315
+ msgid ""
+-"On every pull request and every push to master, CI splits the pieces over 16 "
+-"jobs by a hash of their paths, as @samp{make SHARD=@var{k}/16} does.  Each "
+-"job keeps the stamps, the metadata, the logs, the engraved pieces, and the "
+-"copies that LilyPond compiled of its share in a cache, so that it engraves "
+-"only the pieces that changed, removes the outputs of deleted pieces with "
+-"@samp{make prune}, and passes its output on with @samp{make pack}.  Only a "
+-"run on master saves the cache, and a pull request starts from that of "
+-"master.  One more job runs @samp{make unpack} on the outputs of all of them, "
+-"then @samp{make site}, which engraves the books as well, @samp{make "
+-"summary}, and @samp{make --keep-going check}, and the run fails if a check "
+-"fails.  On master, another job then deploys @file{dist/} as the website.  "
+-"The job @code{result} passes only when the 16 jobs of the pieces and the job "
+-"of the site passed, and does not wait for the deployment.  The source of "
+-"GitHub Pages in the settings of the repository is GitHub Actions."
++"On every push to master, CI splits the pieces over 16 jobs by a hash of "
++"their paths, as @samp{make SHARD=@var{k}/16} does.  Each job keeps the "
++"stamps, the metadata, the logs, the engraved pieces, and the copies that "
++"LilyPond compiled of its share in a cache, so that it engraves only the "
++"pieces that changed, removes the outputs of deleted pieces with @samp{make "
++"prune}, and passes its output on with @samp{make pack}.  One more job runs "
++"@samp{make unpack} on the outputs of all of them, then @samp{make site}, "
++"which engraves the books as well, @samp{make summary}, and @samp{make "
++"--keep-going check}, whose failures do not stop the deployment, and a last "
++"job deploys @file{dist/} to GitHub Pages.  The source of GitHub Pages in the "
++"settings of the repository is GitHub Actions."
+ msgstr ""
+ 
+ #. type: chapter
+diff --git a/doc/po/zh_CN.po b/doc/po/zh_CN.po
+index 5f5267b469..435c9ba57c 100644
+--- a/doc/po/zh_CN.po
++++ b/doc/po/zh_CN.po
+@@ -5,7 +5,7 @@
+ msgid ""
+ msgstr ""
+ "Project-Id-Version: Mutopia Project Manual\n"
+-"POT-Creation-Date: 2026-12-24 04:51-0800\n"
++"POT-Creation-Date: 2026-12-24 22:00-0800\n"
+ "PO-Revision-Date: 2026-12-18 17:00-0800\n"
+ "Last-Translator: none\n"
+ "Language-Team: none\n"
+@@ -267,7 +267,7 @@ msgid "The fields that the website reads."
+ msgstr "网站读取的字段。"
+ 
+ #. type: section
+-#: contributing.texi:30 contributing.texi:272 contributing.texi:273
++#: contributing.texi:30 contributing.texi:275 contributing.texi:276
+ #, no-wrap
+ msgid "Commit messages"
+ msgstr "commit message 规范"
+@@ -278,7 +278,7 @@ msgid "The format of commit messages."
+ msgstr "commit message 的格式。"
+ 
+ #. type: section
+-#: contributing.texi:30 contributing.texi:370 contributing.texi:371
++#: contributing.texi:30 contributing.texi:373 contributing.texi:374
+ #, no-wrap
+ msgid "Large language models"
+ msgstr "大语言模型"
+@@ -560,80 +560,85 @@ msgid "mutopiacomposer"
+ msgstr ""
+ 
+ #. type: table
+-#: contributing.texi:179
++#: contributing.texi:182
+ msgid ""
+ "The key of the composer in @file{catalog/composers.scm}, the directory of "
+ "the piece under @file{ftp/}, as in @samp{BachJS}.  The score prints the name "
+ "of the entry, and the website shows its short name and dates.  @samp{make "
+-"check} fails when the catalog has no such key, even if the piece sets "
+-"@code{composer}."
++"check} fails, even if the piece sets @code{composer}, when the check in "
++"@file{build-aux/engrave-piece.sh} reads a key that the catalog lacks for "
++"this field.  It reads most lines that set the field to @code{\"@var{key}\"} "
++"or @code{#\"@var{key}\"}, and its comment describes what it reads and its "
++"known limits."
+ msgstr ""
+ "作曲家在 @file{catalog/composers.scm} 中的键，也就是乐曲在 @file{ftp/} 下所属"
+ "的目录，例如 @samp{BachJS}。乐谱上印的是该条目中的名字，网站上显示的是作曲家"
+-"的简称和生卒年。即使乐曲设置了 @code{composer}，只要名录中没有这个键，"
+-"@samp{make check} 也会失败。"
++"的简称和生卒年。即使乐曲设置了 @code{composer}，只要 @file{build-aux/engrave-"
++"piece.sh} 中的检查为这个字段读到名录中没有的键，@samp{make check} 也会失败。"
++"检查会读取大多数把该字段设为 @code{\"@var{key}\"} 或 @code{#\"@var{key}\"} 的"
++"行，它的注释说明了它读取什么，以及已知的局限。"
+ 
+ #. type: item
+-#: contributing.texi:180
++#: contributing.texi:183
+ #, no-wrap
+ msgid "composer"
+ msgstr ""
+ 
+ #. type: table
+-#: contributing.texi:183
++#: contributing.texi:186
+ msgid ""
+ "The composer as the score prints it, only when it differs from the name of "
+ "the entry."
+ msgstr "乐谱上印的作曲家名字，仅在与条目中的名字不同时才填写。"
+ 
+ #. type: item
+-#: contributing.texi:184
++#: contributing.texi:187
+ #, no-wrap
+ msgid "opus"
+ msgstr ""
+ 
+ #. type: table
+-#: contributing.texi:187
++#: contributing.texi:190
+ msgid ""
+ "The opus or catalogue number, as in @samp{Op. 4, No. 1} or @samp{BWV 776}."
+ msgstr "作品号或作品目录编号，例如 @samp{Op. 4, No. 1} 或 @samp{BWV 776}。"
+ 
+ #. type: item
+-#: contributing.texi:188
++#: contributing.texi:191
+ #, no-wrap
+ msgid "poet"
+ msgstr ""
+ 
+ #. type: itemx
+-#: contributing.texi:189
++#: contributing.texi:192
+ #, no-wrap
+ msgid "lyricist"
+ msgstr ""
+ 
+ #. type: table
+-#: contributing.texi:191
++#: contributing.texi:194
+ msgid "The author of the lyrics."
+ msgstr "词作者。"
+ 
+ #. type: item
+-#: contributing.texi:192
++#: contributing.texi:195
+ #, no-wrap
+ msgid "arranger"
+ msgstr ""
+ 
+ #. type: table
+-#: contributing.texi:194
++#: contributing.texi:197
+ msgid "The arranger."
+ msgstr "改编者。"
+ 
+ #. type: item
+-#: contributing.texi:195
++#: contributing.texi:198
+ #, no-wrap
+ msgid "instrument"
+ msgstr ""
+ 
+ #. type: table
+-#: contributing.texi:203
++#: contributing.texi:206
+ msgid ""
+ "The instruments, as in @samp{Harpsichord, Piano}.  The website files the "
+ "piece under each instrument of @file{catalog/instruments.scm} whose name or "
+@@ -651,13 +656,13 @@ msgstr ""
+ "@code{mutopiainstrument}。"
+ 
+ #. type: item
+-#: contributing.texi:204
++#: contributing.texi:207
+ #, no-wrap
+ msgid "style"
+ msgstr ""
+ 
+ #. type: table
+-#: contributing.texi:210
++#: contributing.texi:213
+ msgid ""
+ "The style of the music, such as Renaissance, Baroque, Classical, Romantic, "
+ "Modern, Folk, Hymn, or Song.  The website files the piece under each style "
+@@ -670,37 +675,37 @@ msgstr ""
+ "check} 会失败。"
+ 
+ #. type: item
+-#: contributing.texi:211
++#: contributing.texi:214
+ #, no-wrap
+ msgid "date"
+ msgstr ""
+ 
+ #. type: table
+-#: contributing.texi:213
++#: contributing.texi:216
+ msgid "The date of composition."
+ msgstr "创作时间。"
+ 
+ #. type: item
+-#: contributing.texi:214
++#: contributing.texi:217
+ #, no-wrap
+ msgid "source"
+ msgstr ""
+ 
+ #. type: table
+-#: contributing.texi:217
++#: contributing.texi:220
+ msgid ""
+ "The source edition with its publisher and, where known, the year, as in "
+ "@samp{Schirmer, 1880}."
+ msgstr "底本及其出版商，已知年份时也写上年份，例如 @samp{Schirmer, 1880}。"
+ 
+ #. type: item
+-#: contributing.texi:218
++#: contributing.texi:221
+ #, no-wrap
+ msgid "license"
+ msgstr ""
+ 
+ #. type: table
+-#: contributing.texi:224
++#: contributing.texi:227
+ msgid ""
+ "The license of the piece, as its SPDX identifier: @samp{CC0-1.0} to dedicate "
+ "it to the public domain, @samp{CC-BY-4.0} for Creative Commons Attribution "
+@@ -714,13 +719,13 @@ msgstr ""
+ "可证发布乐曲。"
+ 
+ #. type: item
+-#: contributing.texi:225
++#: contributing.texi:228
+ #, no-wrap
+ msgid "maintainer"
+ msgstr ""
+ 
+ #. type: table
+-#: contributing.texi:229
++#: contributing.texi:232
+ msgid ""
+ "Your name, or @samp{Anonymous}.  The website shows it as the typesetter.  "
+ "Each name needs an entry, or a spelling of one, in @file{catalog/"
+@@ -731,13 +736,13 @@ msgstr ""
+ "check} 会失败。"
+ 
+ #. type: item
+-#: contributing.texi:230
++#: contributing.texi:233
+ #, no-wrap
+ msgid "maintainerEmail"
+ msgstr ""
+ 
+ #. type: table
+-#: contributing.texi:234
++#: contributing.texi:237
+ msgid ""
+ "Your email address, which is optional.  The website does not show it, but "
+ "the published source contains it, so write it in a form that spam programs "
+@@ -747,13 +752,13 @@ msgstr ""
+ "程序识别不了的形式，例如 @samp{jane (at) example.org}。"
+ 
+ #. type: item
+-#: contributing.texi:235
++#: contributing.texi:238
+ #, no-wrap
+ msgid "maintainerWeb"
+ msgstr ""
+ 
+ #. type: table
+-#: contributing.texi:239
++#: contributing.texi:242
+ msgid ""
+ "The address of your home page, which is optional.  The website does not show "
+ "it.  The page of a typesetter on the website links the address that "
+@@ -763,13 +768,13 @@ msgstr ""
+ "typesetters.scm} 中该制谱者条目里 @code{#:web} 给出的地址。"
+ 
+ #. type: item
+-#: contributing.texi:240
++#: contributing.texi:243
+ #, no-wrap
+ msgid "moreInfo"
+ msgstr ""
+ 
+ #. type: table
+-#: contributing.texi:249
++#: contributing.texi:252
+ msgid ""
+ "Further information about the piece.  The website shows it as text, with the "
+ "links, paragraphs, lists, line breaks, and emphasis of the HTML in it when "
+@@ -788,12 +793,12 @@ msgstr ""
+ "@code{&rdquo;}、@code{&hellip;} 和 @code{&copy;}。"
+ 
+ #. type: Plain text
+-#: contributing.texi:252
++#: contributing.texi:255
+ msgid "For example:"
+ msgstr "例如："
+ 
+ #. type: example
+-#: contributing.texi:265
++#: contributing.texi:268
+ #, no-wrap
+ msgid ""
+ "\\header @{\n"
+@@ -810,7 +815,7 @@ msgid ""
+ msgstr ""
+ 
+ #. type: Plain text
+-#: contributing.texi:271
++#: contributing.texi:274
+ msgid ""
+ "A new piece has no @code{footer}, @code{copyright}, or @code{tagline}.  The "
+ "@code{footer} of a published piece, as in @samp{Mutopia-2008/06/15-55}, "
+@@ -822,7 +827,7 @@ msgstr ""
+ "及发布日期或最后更新日期，网站会显示这些信息。"
+ 
+ #. type: Plain text
+-#: contributing.texi:277
++#: contributing.texi:280
+ msgid ""
+ "Write the subject line as @samp{@var{area}: @var{description}}, as in the "
+ "Linux kernel and Nixpkgs.  Keep the subject to about 72 characters."
+@@ -831,7 +836,7 @@ msgstr ""
+ "Nixpkgs 的做法相同。标题长度控制在 72 个字符左右。"
+ 
+ #. type: Plain text
+-#: contributing.texi:288
++#: contributing.texi:291
+ msgid ""
+ "CI runs @command{lint-commits} on each pull request.  It fails if a subject "
+ "lacks the form @samp{@var{area}: @var{description}}, ends with a period, "
+@@ -855,13 +860,13 @@ msgstr ""
+ "检查。"
+ 
+ #. type: subsection
+-#: contributing.texi:289
++#: contributing.texi:292
+ #, no-wrap
+ msgid "Area"
+ msgstr "范围"
+ 
+ #. type: Plain text
+-#: contributing.texi:299
++#: contributing.texi:302
+ msgid ""
+ "The area is the deepest directory that contains the files of the main change "
+ "of the commit.  Files that only support that change, such as the manual that "
+@@ -880,13 +885,13 @@ msgstr ""
+ "库根目录来写。"
+ 
+ #. type: item
+-#: contributing.texi:301
++#: contributing.texi:304
+ #, no-wrap
+ msgid "One piece"
+ msgstr "单首乐曲"
+ 
+ #. type: table
+-#: contributing.texi:304
++#: contributing.texi:307
+ msgid ""
+ "The piece directory, as in @samp{BachJS/BWV776/bach-invention-05: fix left-"
+ "hand note in bar 17}."
+@@ -895,13 +900,13 @@ msgstr ""
+ "bar 17}。"
+ 
+ #. type: item
+-#: contributing.texi:305
++#: contributing.texi:308
+ #, no-wrap
+ msgid "Several pieces in one opus"
+ msgstr "同一作品号下的多首乐曲"
+ 
+ #. type: table
+-#: contributing.texi:308
++#: contributing.texi:311
+ msgid ""
+ "@samp{@var{Composer}/@var{Opus}}, as in @samp{BurgmullerJFF/O100: update to "
+ "LilyPond 2.26}."
+@@ -910,42 +915,42 @@ msgstr ""
+ "LilyPond 2.26}。"
+ 
+ #. type: item
+-#: contributing.texi:309
++#: contributing.texi:312
+ #, no-wrap
+ msgid "Several pieces by one composer"
+ msgstr "同一作曲家的多首乐曲"
+ 
+ #. type: table
+-#: contributing.texi:311
++#: contributing.texi:314
+ msgid "@samp{@var{Composer}}, as in @samp{BrownCJ: update maintainerWeb}."
+ msgstr "@samp{@var{Composer}}，例如 @samp{BrownCJ: update maintainerWeb}。"
+ 
+ #. type: item
+-#: contributing.texi:312
++#: contributing.texi:315
+ #, no-wrap
+ msgid "Pieces by several composers, or one change across several top-level directories"
+ msgstr "多位作曲家的乐曲，或跨多个顶层目录的改动"
+ 
+ #. type: table
+-#: contributing.texi:314
++#: contributing.texi:317
+ msgid "@samp{treewide}, as in @samp{treewide: remove \\pointAndClickOff}."
+ msgstr "@samp{treewide}，例如 @samp{treewide: remove \\pointAndClickOff}。"
+ 
+ #. type: item
+-#: contributing.texi:315
++#: contributing.texi:318
+ #, no-wrap
+ msgid "Files outside @file{ftp/}"
+ msgstr "@file{ftp/} 以外的文件"
+ 
+ #. type: table
+-#: contributing.texi:318
++#: contributing.texi:321
+ msgid ""
+ "The directory or file, as in @samp{catalog: add a collection to "
+ "collections.scm}."
+ msgstr "目录或文件，例如 @samp{catalog: add a collection to collections.scm}。"
+ 
+ #. type: Plain text
+-#: contributing.texi:324
++#: contributing.texi:327
+ msgid ""
+ "The area of a piece ends at the piece directory and never includes a @file{-"
+ "lys} directory or a file name.  For example, the area for @file{ftp/ChopinFF/"
+@@ -957,7 +962,7 @@ msgstr ""
+ "ballade-1-defs.ly} 的范围是 @samp{ChopinFF/O23/chopin-op23-ballade-1}。"
+ 
+ #. type: Plain text
+-#: contributing.texi:330
++#: contributing.texi:333
+ msgid ""
+ "Directory names are copied exactly, including case, and are not abbreviated "
+ "or translated.  If the subject is too long, shorten the description.  A new "
+@@ -969,7 +974,7 @@ msgstr ""
+ "@var{area}} 就能列出该范围的 commit。"
+ 
+ #. type: Plain text
+-#: contributing.texi:334
++#: contributing.texi:337
+ msgid ""
+ "A commit whose files belong to two unrelated areas, such as a new piece and "
+ "its entry in @file{catalog/collections.scm}, is split into two commits."
+@@ -978,13 +983,13 @@ msgstr ""
+ "@file{catalog/collections.scm} 中的条目，就要拆成两个 commit。"
+ 
+ #. type: subsection
+-#: contributing.texi:335
++#: contributing.texi:338
+ #, no-wrap
+ msgid "Description"
+ msgstr "描述"
+ 
+ #. type: Plain text
+-#: contributing.texi:341
++#: contributing.texi:344
+ msgid ""
+ "The description begins with a lowercase verb in the imperative mood and has "
+ "no final period.  A commit that adds a new piece uses the description "
+@@ -995,40 +1000,40 @@ msgstr ""
+ "作描述，与 Nixpkgs 新增软件包时的做法相同，因为范围已经指明了是哪首乐曲。"
+ 
+ #. type: item
+-#: contributing.texi:343
++#: contributing.texi:346
+ #, no-wrap
+ msgid "New piece"
+ msgstr "新乐曲"
+ 
+ #. type: samp{#1}
+-#: contributing.texi:345
++#: contributing.texi:348
+ msgid "Hulak-ArtemovskyS/StoitYavirNadVodoiu: init"
+ msgstr ""
+ 
+ #. type: item
+-#: contributing.texi:346
++#: contributing.texi:349
+ #, no-wrap
+ msgid "Note correction"
+ msgstr "音符修正"
+ 
+ #. type: samp{#1}
+-#: contributing.texi:349
++#: contributing.texi:352
+ msgid "BurgmullerJFF/O100/25EF-01: move octave mark before duration in bar 9"
+ msgstr ""
+ 
+ #. type: item
+-#: contributing.texi:350
++#: contributing.texi:353
+ #, no-wrap
+ msgid "LilyPond update"
+ msgstr "LilyPond 版本升级"
+ 
+ #. type: samp{#1}
+-#: contributing.texi:352
++#: contributing.texi:355
+ msgid "ChopinFF/O23/chopin-op23-ballade-1: update to LilyPond 2.26"
+ msgstr ""
+ 
+ #. type: Plain text
+-#: contributing.texi:356
++#: contributing.texi:359
+ msgid ""
+ "The body of a commit that changes the music states what changed and cites "
+ "the source edition, with the page or bar number."
+@@ -1036,13 +1041,13 @@ msgstr ""
+ "修改音乐内容的 commit，正文要写明改了什么，并引用底本，注明页码或小节号。"
+ 
+ #. type: subsection
+-#: contributing.texi:357
++#: contributing.texi:360
+ #, no-wrap
+ msgid "Pull requests"
+ msgstr "PR"
+ 
+ #. type: Plain text
+-#: contributing.texi:363
++#: contributing.texi:366
+ msgid ""
+ "Each commit does one thing.  A pull request that adds several pieces has one "
+ "@samp{init} commit per piece, and one that corrects a piece and updates it "
+@@ -1054,7 +1059,7 @@ msgstr ""
+ "commit。这样的 PR 用 rebase 方式 merge，而不是 squash。"
+ 
+ #. type: Plain text
+-#: contributing.texi:369
++#: contributing.texi:372
+ msgid ""
+ "Pull request titles use the same format as commit subjects, because a squash "
+ "merge uses the title as the subject of its commit.  The title of a pull "
+@@ -1067,7 +1072,7 @@ msgstr ""
+ "@samp{@{WilbyeJ/draw-on-sweet-night,BurleighHT/balm-in-gilead@}: init}。"
+ 
+ #. type: Plain text
+-#: contributing.texi:377
++#: contributing.texi:380
+ msgid ""
+ "Contributions made with the assistance of a large language model (LLM)  are "
+ "accepted, and disclosure is not required.  A contributor who chooses to "
+@@ -1077,13 +1082,13 @@ msgstr ""
+ "助的贡献者，在 commit message 中加上以下 trailer："
+ 
+ #. type: example
+-#: contributing.texi:380
++#: contributing.texi:383
+ #, no-wrap
+ msgid "Assisted-by: LLM\n"
+ msgstr ""
+ 
+ #. type: Plain text
+-#: contributing.texi:382
++#: contributing.texi:385
+ msgid "The trailer does not name a specific model or tool."
+ msgstr "trailer 中不写具体的模型或工具。"
+ 
+@@ -2671,7 +2676,7 @@ msgid "What @command{nix flake check} tests."
+ msgstr "@command{nix flake check} 会测试什么。"
+ 
+ #. type: section
+-#: development.texi:16 development.texi:168 development.texi:169
++#: development.texi:16 development.texi:166 development.texi:167
+ #, no-wrap
+ msgid "Manual"
+ msgstr "构建手册"
+@@ -2960,22 +2965,16 @@ msgstr ""
+ "master 运行这项检查。"
+ 
+ #. type: Plain text
+-#: development.texi:167
+-#, fuzzy
+-#| msgid ""
+-#| "CI also runs @command{lint-commits} on the commits of each pull request, "
+-#| "as described in @ref{Commit messages}."
++#: development.texi:165
+ msgid ""
+ "CI also runs @command{lint-commits} on the commits of each pull request, as "
+-"described in @ref{Commit messages}, and builds the pieces and the website as "
+-"@ref{Deployment} describes, which fails the pull request if @samp{make "
+-"check} fails."
++"described in @ref{Commit messages}."
+ msgstr ""
+ "CI 还会对每个 PR 中的 commit 运行 @command{lint-commits}，详见 @ref{commit "
+ "message 规范}。"
+ 
+ #. type: Plain text
+-#: development.texi:182
++#: development.texi:180
+ msgid ""
+ "@samp{make --directory=doc} builds this manual into @file{doc/build/} as "
+ "@file{mutopia.info} and @file{mutopia.html} with @command{makeinfo} from GNU "
+@@ -3000,7 +2999,7 @@ msgstr ""
+ "HTML 手册，运行检查，并把它们安装到 @file{result/}。"
+ 
+ #. type: Plain text
+-#: development.texi:200
++#: development.texi:198
+ msgid ""
+ "The translations of this manual are in @file{doc/po/}, one PO file for each "
+ "language, such as @file{zh_CN.po} for Simplified Chinese, which translates "
+@@ -3033,7 +3032,7 @@ msgstr ""
+ "@var{lang}.scm} 中提供页面文本（参见@ref{构建网站}）。"
+ 
+ #. type: Plain text
+-#: development.texi:212
++#: development.texi:210
+ msgid ""
+ "A translation keeps code and other literal text in English and translates a "
+ "node name the same way wherever it appears, since the menus and cross-"
+@@ -3105,7 +3104,7 @@ msgid "Engraving the pieces."
+ msgstr "排版乐曲。"
+ 
+ #. type: section
+-#: building.texi:24 building.texi:129 building.texi:130
++#: building.texi:24 building.texi:132 building.texi:133
+ #, no-wrap
+ msgid "Books"
+ msgstr "排版合订本"
+@@ -3116,7 +3115,7 @@ msgid "Engraving the books of the collections."
+ msgstr "排版曲集的合订本。"
+ 
+ #. type: section
+-#: building.texi:24 building.texi:205 building.texi:206
++#: building.texi:24 building.texi:208 building.texi:209
+ #, no-wrap
+ msgid "Website"
+ msgstr "构建网站"
+@@ -3127,7 +3126,7 @@ msgid "Building the website."
+ msgstr "构建网站。"
+ 
+ #. type: section
+-#: building.texi:24 building.texi:298 building.texi:299
++#: building.texi:24 building.texi:301 building.texi:302
+ #, no-wrap
+ msgid "Deployment"
+ msgstr "部署"
+@@ -3235,32 +3234,37 @@ msgid ""
+ msgstr ""
+ 
+ #. type: Plain text
+-#: building.texi:89
++#: building.texi:92
+ msgid ""
+ "Each directory directly under @file{ftp/} is the key of a composer in "
+ "@file{catalog/composers.scm}, which gives the name that the scores print and "
+ "the short name and the dates that the website shows, in the form that "
+ "@file{catalog/schema.scm} describes.  A piece names its composer by that key "
+-"in the @code{mutopiacomposer} field of its header, and it fails when a file "
+-"sets this field to a key that the catalog lacks, even if the piece sets "
+-"@code{composer}.  For a piece whose files set no @code{composer} field, "
+-"LilyPond includes @file{catalog/composers.ily} before each score, which "
+-"gives each header the name from the catalog.  A piece that sets "
+-"@code{composer}, as in the header of a @code{\\bookpart}, keeps a header "
+-"that it leaves without one, such as that of a cover page, as it is."
++"in the @code{mutopiacomposer} field of its header.  A check fails the piece, "
++"even if it sets @code{composer}, when it reads a key that the catalog lacks "
++"for this field.  It reads most lines that set the field to @code{\"@var{key}"
++"\"} or @code{#\"@var{key}\"}, and the comment above the check in @file{build-"
++"aux/engrave-piece.sh} describes what it reads and its known limits.  For a "
++"piece whose files set no @code{composer} field, LilyPond includes "
++"@file{catalog/composers.ily} before each score, which gives each header the "
++"name from the catalog.  A piece that sets @code{composer}, as in the header "
++"of a @code{\\bookpart}, keeps a header that it leaves without one, such as "
++"that of a cover page, as it is."
+ msgstr ""
+ "@file{ftp/} 下的每个直接子目录都是 @file{catalog/composers.scm} 中一位作曲家"
+ "的键。这个文件按 @file{catalog/schema.scm} 描述的格式，给出乐谱上印的名字，以"
+ "及网站上显示的简称和生卒年。乐曲在 header 的 @code{mutopiacomposer} 字段中用"
+-"这个键指定作曲家；只要有一个文件把这个字段设为名录中没有的键，即使乐曲设置了 "
+-"@code{composer}，该乐曲也会排版失败。如果乐曲的文件都没有设置 "
+-"@code{composer} 字段，LilyPond 会在每个乐谱文件之前包含 @file{catalog/"
+-"composers.ily}，由它给每个 header 填上名录中的名字。如果乐曲设置了 "
+-"@code{composer}（例如在某个 @code{\\bookpart} 的 header 中），那么乐曲中其他"
+-"没有设置该字段的 header（例如封面页的 header）保持原样。"
++"这个键指定作曲家。即使乐曲设置了 @code{composer}，只要检查为这个字段读到名录"
++"中没有的键，该乐曲也会排版失败。检查会读取大多数把该字段设为 "
++"@code{\"@var{key}\"} 或 @code{#\"@var{key}\"} 的行，@file{build-aux/engrave-"
++"piece.sh} 中检查上方的注释说明了它读取什么，以及已知的局限。如果乐曲的文件都"
++"没有设置 @code{composer} 字段，LilyPond 会在每个乐谱文件之前包含 "
++"@file{catalog/composers.ily}，由它给每个 header 填上名录中的名字。如果乐曲设"
++"置了 @code{composer}（例如在某个 @code{\\bookpart} 的 header 中），那么乐曲中"
++"其他没有设置该字段的 header（例如封面页的 header）保持原样。"
+ 
+ #. type: Plain text
+-#: building.texi:97
++#: building.texi:100
+ msgid ""
+ "The fields whose names begin with @code{mutopia} serve the archive and the "
+ "website, which reads them from the sources in the repository.  The published "
+@@ -3277,7 +3281,7 @@ msgstr ""
+ "\"@var{name}\"}，这样源文件不依赖名录也能编译。"
+ 
+ #. type: Plain text
+-#: building.texi:104
++#: building.texi:107
+ msgid ""
+ "Each typesetter has an entry in @file{catalog/typesetters.scm}, with the "
+ "name that the website shows and their website, in the form that "
+@@ -3291,7 +3295,7 @@ msgstr ""
+ "其他拼写，把每个名字对应到条目。"
+ 
+ #. type: Plain text
+-#: building.texi:114
++#: building.texi:117
+ msgid ""
+ "The website files each piece under its instruments and styles, which "
+ "@file{catalog/instruments.scm} and @file{catalog/styles.scm} list with the "
+@@ -3311,7 +3315,7 @@ msgstr ""
+ "Piano} 而作的乐曲会归入人声、管风琴和钢琴之下。"
+ 
+ #. type: Plain text
+-#: building.texi:119
++#: building.texi:122
+ msgid ""
+ "Each collection has an entry in @file{catalog/collections.scm}, with the "
+ "title that the website shows, the Mutopia IDs of its pieces, and its "
+@@ -3323,7 +3327,7 @@ msgstr ""
+ "（如果有）。"
+ 
+ #. type: Plain text
+-#: building.texi:128
++#: building.texi:131
+ msgid ""
+ "@samp{make check} lists the pieces that did not engrave, with their logs in "
+ "@file{build/logs/}, the pieces whose scores lack characters, the composers "
+@@ -3341,7 +3345,7 @@ msgstr ""
+ "会运行全部检查。"
+ 
+ #. type: Plain text
+-#: building.texi:140
++#: building.texi:143
+ msgid ""
+ "A collection with a file @file{collections/@var{key}/book.ly} has a book, a "
+ "LilyPond book of score files of its pieces, which the page of the collection "
+@@ -3361,7 +3365,7 @@ msgstr ""
+ "开头这样："
+ 
+ #. type: example
+-#: building.texi:144
++#: building.texi:147
+ #, no-wrap
+ msgid ""
+ "\\version \"2.26.0\"\n"
+@@ -3370,7 +3374,7 @@ msgid ""
+ msgstr ""
+ 
+ #. type: example
+-#: building.texi:148
++#: building.texi:151
+ #, no-wrap
+ msgid ""
+ "\\header @{\n"
+@@ -3380,7 +3384,7 @@ msgid ""
+ msgstr ""
+ 
+ #. type: example
+-#: building.texi:158
++#: building.texi:161
+ #, no-wrap
+ msgid ""
+ "\\bookpart @{\n"
+@@ -3396,7 +3400,7 @@ msgid ""
+ msgstr ""
+ 
+ #. type: example
+-#: building.texi:162
++#: building.texi:165
+ #, no-wrap
+ msgid ""
+ "\\piece \"SorF/O2/sor_op2_1/sor_op2_1.ly\"\n"
+@@ -3405,7 +3409,7 @@ msgid ""
+ msgstr ""
+ 
+ #. type: Plain text
+-#: building.texi:171
++#: building.texi:174
+ msgid ""
+ "A book names score files rather than pieces, so that it can take the score "
+ "of a piece without its parts.  Each score file starts on a new page with the "
+@@ -3422,7 +3426,7 @@ msgstr ""
+ "不会收入。合订本本身不设置纸张大小。"
+ 
+ #. type: Plain text
+-#: building.texi:186
++#: building.texi:189
+ msgid ""
+ "@samp{make books} engraves each book with @file{build-aux/engrave-book.sh} "
+ "into @file{build/books/@var{key}/@var{key}-a4.pdf} and @file{@var{key}-"
+@@ -3450,19 +3454,19 @@ msgstr ""
+ "任何乐曲的合订本。"
+ 
+ #. type: Plain text
+-#: building.texi:189
++#: building.texi:192
+ msgid ""
+ "To engrave one book, @code{PIECES_UNDER} names the directories of its pieces:"
+ msgstr "要排版单本合订本，用 @code{PIECES_UNDER} 指定其中乐曲所在的目录："
+ 
+ #. type: example
+-#: building.texi:192
++#: building.texi:195
+ #, no-wrap
+ msgid "nix develop --command make PIECES_UNDER=ftp/SorF/O1 books\n"
+ msgstr ""
+ 
+ #. type: Plain text
+-#: building.texi:197
++#: building.texi:200
+ msgid ""
+ "Once make has engraved its pieces, LilyPond also compiles a book by hand in "
+ "its directory, or from @file{ftp/} with @option{--include=../../ftp} when "
+@@ -3473,7 +3477,7 @@ msgstr ""
+ "@file{ftp/} 读取："
+ 
+ #. type: example
+-#: building.texi:203
++#: building.texi:206
+ #, no-wrap
+ msgid ""
+ "cd collections/sorop1\n"
+@@ -3483,7 +3487,7 @@ msgid ""
+ msgstr ""
+ 
+ #. type: Plain text
+-#: building.texi:214
++#: building.texi:217
+ msgid ""
+ "@samp{make site} builds the website from the metadata of the pieces, the "
+ "composers, the typesetters, the instruments, the styles, and the collections "
+@@ -3497,7 +3501,7 @@ msgstr ""
+ "@uref{https://pagefind.app/, Pagefind} 建立搜索索引。"
+ 
+ #. type: Plain text
+-#: building.texi:224
++#: building.texi:227
+ msgid ""
+ "The page of a collection shows its description.  The files of "
+ "@file{collections/@var{key}} but its book, the files that LilyPond writes "
+@@ -3517,7 +3521,7 @@ msgstr ""
+ "乐曲列表之间给出它们的链接（参见@ref{排版合订本}）。"
+ 
+ #. type: Plain text
+-#: building.texi:242
++#: building.texi:245
+ msgid ""
+ "@samp{make serve} serves @file{dist/} with miniserve on @url{http://"
+ "localhost:8000}, or on another port with @samp{make serve "
+@@ -3551,7 +3555,7 @@ msgstr ""
+ "help} 会列出所有目标和变量。"
+ 
+ #. type: Plain text
+-#: building.texi:256
++#: building.texi:259
+ msgid ""
+ "The search page finds pieces, composers, instruments, styles, collections, "
+ "or typesetters, with a link to each of these categories that gives the "
+@@ -3575,7 +3579,7 @@ msgstr ""
+ "语言的页面，某种语言的搜索页面只查找该语言的页面。"
+ 
+ #. type: Plain text
+-#: building.texi:262
++#: building.texi:265
+ msgid ""
+ "Each page holds speculation rules, with which a browser that supports them, "
+ "such as Chrome, fetches a page of the site when the pointer rests on a link "
+@@ -3588,7 +3592,7 @@ msgstr ""
+ "匹配以斜杠结尾的地址：页面的地址以斜杠结尾，乐曲文件的地址则不然。"
+ 
+ #. type: Plain text
+-#: building.texi:275
++#: building.texi:278
+ msgid ""
+ "The scripts in @file{site/static/js/} are free software under the GNU "
+ "General Public License, version 3 or later, as GNU recommends for JavaScript "
+@@ -3611,7 +3615,7 @@ msgstr ""
+ "脚本（采用 Expat 许可证），这样 LibreJS 就会允许运行网站上的每个脚本。"
+ 
+ #. type: Plain text
+-#: building.texi:289
++#: building.texi:292
+ msgid ""
+ "The website has each page in every language that @file{site/haunt.scm} "
+ "lists: in English at the top of the site, and in another language under its "
+@@ -3636,7 +3640,7 @@ msgstr ""
+ "曲元数据和名录中的其他数据（例如乐曲标题和作曲家姓名）保持原样。"
+ 
+ #. type: Plain text
+-#: building.texi:297
++#: building.texi:300
+ msgid ""
+ "The website includes this manual as one HTML page at @file{manual/} in each "
+ "language.  After @file{doc/Makefile} builds and checks the manual and its "
+@@ -3653,35 +3657,18 @@ msgstr ""
+ 
+ #. type: Plain text
+ #: building.texi:315
+-#, fuzzy
+-#| msgid ""
+-#| "On every push to master, CI splits the pieces over 16 jobs by a hash of "
+-#| "their paths, as @samp{make SHARD=@var{k}/16} does.  Each job keeps the "
+-#| "stamps, the metadata, the logs, the engraved pieces, and the copies that "
+-#| "LilyPond compiled of its share in a cache, so that it engraves only the "
+-#| "pieces that changed, removes the outputs of deleted pieces with "
+-#| "@samp{make prune}, and passes its output on with @samp{make pack}.  One "
+-#| "more job runs @samp{make unpack} on the outputs of all of them, then "
+-#| "@samp{make site}, which engraves the books as well, @samp{make summary}, "
+-#| "and @samp{make --keep-going check}, whose failures do not stop the "
+-#| "deployment, and a last job deploys @file{dist/} to GitHub Pages.  The "
+-#| "source of GitHub Pages in the settings of the repository is GitHub "
+-#| "Actions."
+ msgid ""
+-"On every pull request and every push to master, CI splits the pieces over 16 "
+-"jobs by a hash of their paths, as @samp{make SHARD=@var{k}/16} does.  Each "
+-"job keeps the stamps, the metadata, the logs, the engraved pieces, and the "
+-"copies that LilyPond compiled of its share in a cache, so that it engraves "
+-"only the pieces that changed, removes the outputs of deleted pieces with "
+-"@samp{make prune}, and passes its output on with @samp{make pack}.  Only a "
+-"run on master saves the cache, and a pull request starts from that of "
+-"master.  One more job runs @samp{make unpack} on the outputs of all of them, "
+-"then @samp{make site}, which engraves the books as well, @samp{make "
+-"summary}, and @samp{make --keep-going check}, and the run fails if a check "
+-"fails.  On master, another job then deploys @file{dist/} as the website.  "
+-"The job @code{result} passes only when the 16 jobs of the pieces and the job "
+-"of the site passed, and does not wait for the deployment.  The source of "
+-"GitHub Pages in the settings of the repository is GitHub Actions."
++"On every push to master, CI splits the pieces over 16 jobs by a hash of "
++"their paths, as @samp{make SHARD=@var{k}/16} does.  Each job keeps the "
++"stamps, the metadata, the logs, the engraved pieces, and the copies that "
++"LilyPond compiled of its share in a cache, so that it engraves only the "
++"pieces that changed, removes the outputs of deleted pieces with @samp{make "
++"prune}, and passes its output on with @samp{make pack}.  One more job runs "
++"@samp{make unpack} on the outputs of all of them, then @samp{make site}, "
++"which engraves the books as well, @samp{make summary}, and @samp{make --keep-"
++"going check}, whose failures do not stop the deployment, and a last job "
++"deploys @file{dist/} to GitHub Pages.  The source of GitHub Pages in the "
++"settings of the repository is GitHub Actions."
+ msgstr ""
+ "每次推送到 master 时，CI 按乐曲路径的哈希值把乐曲分到 16 个 job 中，与 "
+ "@samp{make SHARD=@var{k}/16} 的分法相同。每个 job 把自己那一份的 stamp 文件、"
+diff --git a/ftp/ChopinFF/O18/chopin-waltz-op18/chopin-waltz-op18.ly b/ftp/ChopinFF/O18/chopin-waltz-op18/chopin-waltz-op18.ly
+new file mode 100644
+index 0000000000..2c7f193ea9
+--- /dev/null
++++ b/ftp/ChopinFF/O18/chopin-waltz-op18/chopin-waltz-op18.ly
+@@ -0,0 +1,1495 @@
++\version "2.26.0"
++\language "english"
++
++\header {
++  title = "Grande Valse Brillante"
++  composer = "Frédéric Chopin"
++  opus = "Op. 18"
++  mutopiacomposer = "ChopinFF"
++  mutopiainstrument = "Piano"
++  style = "Romantic"
++  source = "Paris: Durand & Cie, 1915 (Edition classique, ed. Claude Debussy, Plate D. & F. 9709)"
++  license = "CC0-1.0"
++  maintainer = "Michael Tyznik"
++  maintainerEmail = "first name at last name dot com"
++  maintainerWeb = "https://tyznik.com"
++}
++
++\markup "à Mademoiselle Laura Harsford"
++
++% Decrescendo spanner with a text of its own, for smorzando
++textDecresc =
++#(define-music-function (mymarkup) (markup?)
++   (make-music 'DecrescendoEvent
++               'span-direction START
++               'span-type 'text
++               'span-text mymarkup))
++
++global = {
++  \key ef \major
++  \time 3/4
++}
++
++
++% Passages that occur more than once in the upper staff
++
++upperThemeOpening = {
++  bf4-.-1 d8-2( ef <d f>4 |
++  bf4-.) ef8-2( f <ef g>4 |
++  bf4-.) f'8-2( g <f af>4) |
++}
++
++upperThemeSequence = {
++  <df g bf>2-5 <df g bf>8-4-. <df g bf>-. |
++  <<
++    {
++      bf'4-4->( c8 bf af4-.-3) |
++      af-4->( bf8 af g4-.-3) |
++      g-4->( af8 g f4-.) |
++      f-4->( g8 f ef4-.) |
++    }
++    \\
++    {
++      <df g>2 c4 |
++      cf2 bf4 |
++      bf2 af4 |
++      af2 g4 |
++    }
++  >>
++}
++
++upperThemeOctaves = {
++  <bf bf'>4-! d8-2( ef <d f>4) |
++  <bf bf'>-! ef8-2( f <ef g>4) |
++}
++
++upperThemeMergedVoiceOne = {
++  % Slurs and accents above the stems of the half notes, clear of them
++  df8-\tweak padding #2.3 ->-1-\shape #'((1.0 . 1.6) (0.4 . 0.6) (0 . 0) (0 . 0)) ( bf'-4 c bf af4-.-3) |
++  cf,8-\tweak padding #2.3 ->-\shape #'((1.0 . 1.6) (0.4 . 0.6) (0 . 0) (0 . 0)) ( af'-4 bf af g4-.-3) |
++}
++
++upperThemeMergedVoiceTwo = {
++  \voiceOne df2 \voiceTwo c4 |
++  \voiceOne cf2 \voiceTwo bf4 |
++  \voiceOne bf2 \voiceTwo af4 |
++}
++
++upperLeggiermenteA = {
++  ef8-.-3 ef-.-2 ef-.-1 ef-.-3 ef-. ef-. |
++  % Beam below the notes and slur above them, as in the source
++  f-3(_[ ef c-1 af-4 ef-2 e-1)] |
++}
++
++upperLeggiermenteB = {
++  f8-.-3 f-.-2 f-.-1 f-.-3 f-. f-. |
++  ef-2( af-4 c-1 ef af e-1) |
++}
++
++upperLeggiermenteC = {
++  % Slur clear of the flat
++  f4-5-\tweak details.accidental-collision #1000 ( ef8 df g,4-.) |
++  bf-4( af8 ef c4-.) |
++}
++
++upperLeggiermente = {
++  % Beam below the notes and slur above them, as in the source
++  f8-3(_[ ef c-1 af-4 ef-2 e-1)] |
++  \upperLeggiermenteB
++  f-.-3 f-.-2 f-.-1 f-.-3 f-. f-. |
++  \tuplet 3/2 { f-2\( g f } ef af-2 c4-4-.\) |
++  \upperLeggiermenteC
++}
++
++upperLeggiermenteReprise = {
++  \upperLeggiermenteA
++  \upperLeggiermenteB
++  f8-3-. f-2-. f-1-. f-.-3 f-. f-. |
++}
++
++upperDflatPhraseStart = {
++  <ef' gf>2-4-5( <b d>4-1-3 |
++  <c ef>-.) af8-.-3 af-. af4-^ |
++}
++
++upperDflatPhrase = {
++  \upperDflatPhraseStart
++  <gf' bf>2-3-5( <e g>4-1-4 |
++}
++
++upperDflatMiddle = {
++  <c ef>4-.) af8-.-3 af-.-2 af4-1-^ |
++  <gf' bf>2-3-5( <e g>4-1-4 |
++}
++
++upperDflatEndVoiceOne = {
++  % Stems down, with the slur and fingerings above, as in the source
++  \stemDown
++  % Slur starting above the stem of the quarter note, clear of it
++  bf,8-1-\shape #'((1.1 . 2.3) (0.9 . 2.0) (0.3 . 0.6) (0 . 0)) ( af'-5) \voiceOne gf4-4-^\(~ |
++  gf4. gf8-5 f4-4-^~ |
++  % Fingering clear of its stem
++  f4. f8-5 ef4-\tweak self-alignment-X #RIGHT -4 |
++}
++
++upperDflatEndVoiceTwo = {
++  \voiceOne bf4 \voiceTwo ef~ |
++  ef af, df~ |
++  df gf, gf |
++}
++
++upperGraceArpeggio = {
++  g,4-!-^ \slashedGrace f'8( <ef) g,>4-! g,-! |
++  af8-2( c-1 ef af c4) |
++}
++
++upperGraceChords = {
++  % Fingering of the upper note, above the chord, as in the source
++  % Slur of the grace note clear of the natural
++  % Fingering of the grace note clear of its stem
++  \slashedGrace f8-\tweak self-alignment-X #RIGHT -4-\shape #'((0 . 0) (0 . 0.15) (0 . 0.15) (0 . 0)) ( <ef^3) g,>4-! g,-! \slashedGrace f'8( <ef) g,>4-! |
++  g,-! \slashedGrace f'8( <ef) g,>4-! g,-! |
++}
++
++upperConAnimaMiddle = {
++  % Fingerings with ^ above the chords, as in the source
++  <f af,>4-!) r8 ef-.-4 <ef^5 gf,^1>4->( |
++  <c^4 e,^1>-!) r8 df-.-3 <df^2 f,^1>4->( |
++}
++
++upperConAnimaEnd = {
++  <gf bf>4-!) r <bf-1 df-3>-. |
++  % Fingerings clear of the ledger line
++  \once \override Fingering.X-padding = #0.5
++  <bf-2 gf'-5>2.->( |
++  % Fingerings clear of the ledger line
++  \once \override Fingering.X-padding = #0.5 <af-1 f'-4>4-!) r8 ef'-.-3 <ef-4 gf,-1>4->( |
++  % Fingering 4 above the second chord, as in the source
++  <f-5 af,-2>-!) r8 ef-.-3 <ef^4 gf,>4->( |
++  % Fingering 4 above the second chord, as in the source
++  <f af,>-!) r8 ef-.-3 <ef^4 gf,>4->( |
++}
++
++upperCodaInner = {
++  <g-3>4( af8 g f4-.) |
++  <f-3>4( g8 f ef4-.) |
++}
++
++upper = \relative c'' {
++  \global
++  \clef treble
++  \tempo "Vivo"
++
++
++  bf2-^-1 bf8-.-3 bf-.-2 | %m1
++  bf2-^-1 bf8-. bf-. |
++  bf4-^ bf8-. bf-. bf4-^ |
++  bf8-. bf-. bf4-^ bf8-. bf-. |
++  \repeat volta 2 {
++    \upperThemeOpening
++    \upperThemeSequence
++    \upperThemeOpening
++    <df g bf>4. <g bf>8-4( df <g bf>) |
++    % Half notes sharing note heads with the eighths, as in the source
++    \mergeDifferentlyHeadedOn
++    <<
++      {
++        % Stems down, with the slur and fingerings above, as in the source
++        \stemDown
++        \upperThemeMergedVoiceOne
++        % Slur and accent above the stem of the half note, clear of it
++        bf,8-\tweak padding #2.3 ->-\shape #'((1.0 . 1.6) (0.4 . 0.6) (0 . 0) (0 . 0)) ( g'-4 af g f4-.) |
++      }
++      \\
++      \upperThemeMergedVoiceTwo
++    >>
++    \mergeDifferentlyHeadedOff
++  }
++  \alternative {
++    { <g ef'>4-! bf8-3-. bf-2-. bf-1-. bf-2-. | }
++    { <g ef'>4-! ef'8-4-. ef-3-. ef-2-. ef-1-. | }
++  }
++  % Text above the staff, as in the source
++  ef-3-.^"leggiermente" ef-.-2 ef-.-1 ef-.-3 ef-. ef-. |
++  \upperLeggiermente
++  \upperLeggiermenteA
++  f-.-3 f-.-2 f-.-1 f-. f-. f-. |
++  ef-2( af-4 c-1 ef af e-1) |
++  f-.-3 f-.-2 f-.-1 f-. f-. f-. |
++  \tuplet 3/2 { f-2\( g f } ef af c4-3-.\) |
++  % Slur clear of the flat
++  f-5-\tweak details.accidental-collision #1000 ( ef8 df g,4-.) |
++  % Chord fingerings left of the notes, as in the source
++  \set fingeringOrientations = #'(left)
++  % Natural above the trill, as in the source
++  af2-4( <c,-2>4->\trill^\markup \natural |
++  bf-1) d8-2( ef <d f>4 |
++  bf4) ef8-2( f <ef g>4 |
++  bf4) f'8-2( g <f af>4) |
++  \upperThemeSequence
++  bf8-1( d-2 ef e-4 <d f>4) |
++  bf8-1( d-2 ef f <ef g>4) |
++  % Slur clear of the natural
++  bf8-1-\tweak details.accidental-collision #1000 ( e-2 f g <f af>4) |
++  <df g bf>4.-4 <g bf>8( df <g bf>) |
++  % Half notes sharing note heads with the eighths, as in the source
++  \mergeDifferentlyHeadedOn
++  <<
++    {
++      % Stems down, with the slur and fingerings above, as in the source
++      \stemDown
++      \upperThemeMergedVoiceOne
++      % Slur and accent above the stem of the half note, clear of it
++      bf,8-\tweak padding #2.3 ->-\shape #'((1.0 . 1.6) (0.4 . 0.6) (0 . 0) (0 . 0)) ( g'-4 af g f4-3 |
++      ef-.) ef8-.-4 ef-.-3 ef-.-2 ef-.-1 |
++    }
++    \\
++    {
++      \upperThemeMergedVoiceTwo
++      g4
++    }
++  >>
++  \mergeDifferentlyHeadedOff
++  % Text above the staff, as in the source
++  ef'8-3-.^"leggiermente" ef-.-2 ef-.-1 ef-.-3 ef-. ef-. |
++  \upperLeggiermente
++  ef8-.-3 ef-. ef-. ef-.-3 ef-. ef-. |
++  % Beam below the notes and slur above them, as in the source
++  f-3(_[ ef c-1 af-4 ef-2 e-1)] |
++  f-.-3 f-. f-. f-.-3 f-. f-. |
++  ef-2( af-4 c-1 ef af e-1) |
++  f-.-3 f-. f-. f-.-3 f-. f-. |
++  \tuplet 3/2 { f-2->\( g f } ef af-2 c4-4-.\) |
++  f-5( ef8 df g,4 |
++  af2) af,4-1 |
++  \section
++  \key df \major
++  \repeat volta 2 {
++    <ef' gf>2-4-5( <b d>4-1-3 |
++    \upperDflatMiddle
++    <f af>-.-2-3) af,8-3-. af-2-. af4-1-^ |
++    <ef' gf>2-4-5( <b d>4-1-3 |
++    <c ef>-.) af8-.-3 af-.-2 af4-1-^ |
++    <bf gf'>-2-5( <af f'>-1-5 <gf ef'>-1-4 |
++    <f df'>-1-3-.) af8-3-. af-2-. af4-1-^ |
++    \upperDflatPhrase
++    <f af>-.-2-3) af,8-3-. af-. af4-> |
++    af'
++    <<
++      \upperDflatEndVoiceOne
++      \\
++      \upperDflatEndVoiceTwo
++    >>
++  }
++  \alternative {
++    {
++      << { df'-3\) } \\ { \voiceOne f, } >> af8-3-. af-2-. af4-1-^ |
++    } {
++      << { df\repeatTie } \\ { \voiceOne f, } >> r <f f'>-. |
++    }
++  }
++  % Slur of the grace note clear of the natural
++  % Fingering of the grace note clear of its stem
++  \slashedGrace f'8-\tweak self-alignment-X #RIGHT -4-\shape #'((0 . 0) (0 . 0.15) (0 . 0.15) (0 . 0)) ( <ef) g,>4-^-!-3 g,-! \slashedGrace f'8( <ef) g,>4-! |
++  \upperGraceArpeggio
++  \tuplet 3/2 { af8-3->\( bf af } f d ef4-3\) |
++  \upperGraceChords
++  % Phrasing slur above, clear of the naturals
++  \tuplet 3/2 { ef8-2^\( f ef } d-1 ef c'-5 bf-3 |
++  af-2\prall g af bf c-1 df-2\) |
++  % Fingering of the upper note, above the chord, as in the source
++  % Slur of the grace note clear of the natural
++  % Fingering of the grace note clear of its stem
++  \slashedGrace f8-\tweak self-alignment-X #RIGHT -4-\shape #'((0 . 0) (0 . 0.15) (0 . 0.15) (0 . 0)) ( <ef^3) g,>4-^-! g,-! \slashedGrace f'8( <ef) g,>4 |
++  \upperGraceArpeggio
++  \tuplet 3/2 { af8-3\( bf af } f d ef4-3-!\) |
++  \upperGraceChords
++  % Text of the poco rit. spanner
++  \override TextSpanner.bound-details.left.text = \markup {"poco rit. "}
++  % Text not repeated after a line break
++  \override TextSpanner.bound-details.left-broken.text = ##f
++  af8-2\prall(\startTextSpan g af bf c-1 df |
++  % One beam across the bar, as in the source
++  ef[ f-1 gf g bf8.-5 af16])\stopTextSpan \caesura |
++  % Chord fingerings left of the notes, as in the source
++  \set fingeringOrientations = #'(left)
++  \tempo "a tempo" <ef-4 gf-5>2( <b d>4-1-3 |
++
++  \upperDflatMiddle
++  <f af>-.-2-3) af,8-3-. af-. af4-^ |
++  \upperDflatPhraseStart
++  <bf gf'>-2-5( <af f'>-1-5 <gf ef'>-1-4 |
++  <f df'>-3-.) af8-3-. af-2-. af4-1-^ |
++  \upperDflatPhrase
++  <f af>-.-2-3) af,8-3-. af-. af4->( |
++  af')
++  <<
++    {
++      \upperDflatEndVoiceOne
++      df\)
++    }
++    \\
++    {
++      \upperDflatEndVoiceTwo
++      f
++    }
++  >>
++  df8-3-. df-2-. df4-1 |
++  \repeat volta 2 {
++    \tempo "con anima" <f-2 af-4> r <f-1 af-3>( |
++    % Fingerings with ^ above the chords, as in the source
++    \grace af16-2 \grace bf-4 <f af^3>4-.) r8 <ef^1 gf^3>( <f af>4 |
++    <gf bf>-.) r <bf^1 df^3> |
++    <bf^2 gf'^5>2.->( |
++    <af^1 f'^4>4-!) r8 ef'-.-3 <ef^4 gf,^1>4->( |
++    <f^5 af,^2>-!) r8 ef-3-. <ef^4 gf,>4->( |
++    \upperConAnimaMiddle
++    <f-4 af-5>-!) r8 <f^2 af^4>-. <f^1 af^3>4->( |
++    \grace af16-2 \grace bf-4 <f af^3>4-!) r8 <ef-1 gf-3>( <f af>4 |
++    \upperConAnimaEnd
++  }
++  \alternative {
++    {
++      % Fingering above the chord, clear of its ledger line
++      <df^2 f,>) r df,,-1 |
++    }
++    {
++      % Fingering above the chord, clear of its ledger line
++      <df''^2\repeatTie f,> r f,-3 |
++    }
++  }
++  \repeat volta 2 {
++    % Slurs of the grace notes clear of the accidentals
++    % Fingerings of the grace notes clear of their stems
++    \acciaccatura f8-\tweak self-alignment-X #RIGHT -2 gf4-.-^ \acciaccatura { \shape #'((0 . 0) (0 . 0) (-0.5 . 0) (-0.7 . 0)) Slur gf8 } e4-.-1 \acciaccatura e8 f4-.-2 |
++    \acciaccatura f8 gf4-.-3 \acciaccatura { \shape #'((0 . 0) (0 . 0) (-0.5 . 0) (-0.7 . 0)) Slur gf8 } e4-.-1 \acciaccatura e8 f4-.-2 |
++    \acciaccatura f8-\tweak self-alignment-X #RIGHT -1 df'4-4-.-^ \acciaccatura df8-\tweak self-alignment-X #RIGHT -3 c4-.-2 \acciaccatura { \shape #'((0 . 0) (0 . 0) (-0.5 . 0) (-0.7 . 0)) Slur c8-\tweak self-alignment-X #RIGHT -3 } b4-.-2 |
++    \acciaccatura cf8-\tweak self-alignment-X #RIGHT -3 bf4-.-2 \acciaccatura { \shape #'((0 . 0) (0 . 0) (-0.5 . 0) (-0.7 . 0)) Slur bf8 } a4-. \acciaccatura bff8 af4-. |
++    \acciaccatura { \shape #'((0 . 0) (0 . 0) (-0.5 . 0) (-0.7 . 0)) Slur af8 } g4-. \acciaccatura aff8 gf4-. \acciaccatura gf8 f4-. |
++    \acciaccatura { \shape #'((0 . 0) (0 . 0) (-0.5 . 0) (-0.7 . 0)) Slur f8 } e4-. \acciaccatura ff8 ef4-. \acciaccatura ef8-\tweak self-alignment-X #RIGHT -3 c4-.-1 |
++    \acciaccatura c8-\tweak self-alignment-X #RIGHT -2 df4-. \acciaccatura df8 a4-.-1 \acciaccatura a8-2 bf4-.-3 |
++    \acciaccatura bf8-\tweak self-alignment-X #RIGHT -2 df4-.-3 \acciaccatura df8-\tweak self-alignment-X #RIGHT -2 ef4-. \acciaccatura { \shape #'((0 . 0) (0 . 0) (-0.5 . 0) (-0.7 . 0)) Slur ef8 } e4-. |
++    \acciaccatura e8-\tweak self-alignment-X #RIGHT -2 gf4-.-^-4 \acciaccatura gf8-\tweak self-alignment-X #RIGHT -3 e4-.-1 \acciaccatura e8-\tweak self-alignment-X #RIGHT -2 f4-.-3 |
++    \acciaccatura f8-\tweak self-alignment-X #RIGHT -2 gf4-.-3 \acciaccatura { \shape #'((0 . 0) (0 . 0) (-0.5 . 0) (-0.7 . 0)) Slur gf8 } e4-. \acciaccatura e8 f4-. |
++    \acciaccatura f8 f'4-.-^\( \acciaccatura f8 df4-.-3 \acciaccatura df8-\tweak self-alignment-X #RIGHT -3 bf4-.-2 |
++    % Fingering of the last note inside the phrasing slur, clear of it
++    \acciaccatura bf8-\tweak self-alignment-X #RIGHT -3 gf4-.-1 \acciaccatura gf8-\tweak self-alignment-X #RIGHT -4 ef4-.-2 \acciaccatura ef8-\tweak self-alignment-X #RIGHT -2 c4-.-\tweak avoid-slur #'inside -1\) |
++    \acciaccatura gf'8-\tweak self-alignment-X #RIGHT -3 f4-.-2 \acciaccatura { \shape #'((0 . 0) (0 . 0) (-0.5 . 0) (-0.7 . 0)) Slur f8-\tweak self-alignment-X #RIGHT -3 } e4-.-2 \acciaccatura ff8 ef4-. |
++    \acciaccatura { \shape #'((0 . 0) (0 . 0) (-0.5 . 0) (-0.7 . 0)) Slur ef8 } d4-. \acciaccatura eff8 df4-. \acciaccatura df8 c4-. |
++    \acciaccatura c8 cf4-. \acciaccatura cf8 bf4-. \acciaccatura bf8 a4-. |
++    \acciaccatura bff8 af4-. \acciaccatura af8 g4-. \acciaccatura aff8 gf4-. |
++    % Fingerings with ^ above the chords, as in the source
++    <f af>4-^ r8 <f^2 af^4>8 <f^1 af^3>4->\( |
++    \grace af16-2 \grace bf-4 <f af^3>4-!\) r8 <ef^1 gf^3>\( <f af>4 |
++    <gf bf>-!\) r <bf^1 df^3>-. |
++    <bf-2 gf'-5>2.->( |
++    <af-1 f'-4>4-!) r8 ef'-.-3 <ef^4 gf,^1>4->( |
++    <f af,>-!) r8 ef-.-3 <ef^4 gf,>4->( |
++    \upperConAnimaMiddle
++    <f^4 af^5>-!) r8 <f^2 af^4>-. <f^1 af^3>4( |
++    \grace af16-2 \grace bf-4 <f af^3>4-!) r8 <ef^1 gf^3>( <f af>4 |
++    \upperConAnimaEnd
++  }
++
++  \alternative {
++    {
++      <df f,>-!) r f,\laissezVibrer |
++    }
++    {
++      <df'\repeatTie f,>-! r df,8-3 df-2 |
++    }
++  }
++  df-1( ef-3 df-2 c df d |
++  f2-5 ef4) |
++  af,8-1( bf-3 af-2 g af a |
++  % Beams grouped as in the source
++  % Slur clear of the flat
++  bf4-4 gf8-.-2) bf-3-\tweak details.accidental-collision #1000 ([ cf-1 c-2] |
++  df\prall[ c-1 df-2 bf')] af-4( gf |
++  f2-1 ef4-3) |
++  % Tuplet number below, clear of the fingering 3
++  \tupletDown
++  \tuplet 3/2 { af,8-1\( bf-3 af-2 } g af-3 cf-5 bf |
++  \tupletNeutral
++  gf-.-2\) c,-1( df f-1 gf bf) |
++  df-4\( ef df-3 c-1 df d |
++  % Fingering of the grace note clear of its stem
++  % Fingering of the half note inside the phrasing slur, clear of it
++  \acciaccatura d8-\tweak self-alignment-X #RIGHT -2 f2-\tweak avoid-slur #'inside -4 ef4\) |
++  af,8-1( bf-3 af\prall g-1 af a |
++  % Beams grouped as in the source
++  % Slur clear of the flat
++  bf4-4 gf8-2-.) bf-3-\tweak details.accidental-collision #1000 ([ cf-1 c-2)] |
++  % Phrasing slur clear of the flat
++  df\prall-\tweak details.accidental-collision #1000 \( c-1 \tuplet 3/2 { df-2 cf'-5\) bf-3-. } \tuplet 3/2 { bf-4 af gf } |
++  f2-1( ef4-3) |
++  % Tuplet number below, clear of the fingering 3
++  \tupletDown
++  \tuplet 3/2 { af,8-1\( bf-3 af-2 } g af-3 cf-5 bf |
++  \tupletNeutral
++  gf4-.-2\) r bf8-3-. bf-2-. |
++  bf4-.-1 r bf8-. bf-. |
++  bf4-. r bf8-. bf-.|
++  bf4-. <bf bf'>8-. <bf bf'>-. <bf bf'>4-. |
++  <bf bf'>8-. <bf bf'>-. <bf bf'>4-. <bf bf'>8-. <bf bf'>-. |
++  <bf bf'>4-. r <bf, f' bf>8-. <bf bf'>-. |
++  <bf e bf'>4-. r <bf ef bf'>8-. <bf bf'>-. |
++  <bf d bf'>4-. <bf bf'>8-. <bf bf'>-. <bf bf'>4-. |
++  <bf bf'>8-. <bf bf'>-. <bf bf'>4-. <bf bf'>8-. <bf bf'>-. |
++  \section
++  \key ef \major <bf bf'>4-! d'8-2( ef <d f>4 |
++  bf-!) ef8-2( f <ef g>4 |
++  bf-!) f'8-2( g <f af>4) |
++  \upperThemeSequence
++  \upperThemeOctaves
++  <bf bf'>-! f'8( g <f af>4) |
++  <df g bf>4. <g bf>8-4( df-1 <g bf>) |
++  % Half notes sharing note heads with the eighths, as in the source
++  \mergeDifferentlyHeadedOn
++  <<
++    {
++      % Stems down, with the slur and fingerings above, as in the source
++      \stemDown
++      \upperThemeMergedVoiceOne
++      % Slur and accent above the stem of the half note, clear of it
++      bf,8-\tweak padding #2.3 ->-\shape #'((1.0 . 1.6) (0.4 . 0.6) (0 . 0) (0 . 0)) ( g'-4 af g f4 |
++      ef-.)
++    }
++    \\
++    {
++      \upperThemeMergedVoiceTwo
++      g4
++    }
++  >>
++  \mergeDifferentlyHeadedOff
++  % Text above the staff as in the source, clear of the span bar
++  ef'8-4-.^"leggiermente" ef-3-. ef-2-. ef-1-. |
++  \upperLeggiermenteReprise
++  \tuplet 3/2 { f-2->( g f } ef af-2 c4-.) |
++  \upperLeggiermenteC
++  \upperLeggiermenteReprise
++  \tuplet 3/2 { f8-2->( g f } ef af c4-4) |
++  % Slur clear of the flat
++  f-5-\tweak details.accidental-collision #1000 ( ef8 df g,4-.) |
++  % Chord fingerings left of the notes, as in the source
++  \set fingeringOrientations = #'(left)
++  % Natural above the trill, as in the source
++  af r <c,-2>->(\trill^\markup \natural |
++  bf-.-1) d8-2( ef <d f>4 |
++  bf-.) ef8-2( f <ef g>4 |
++  bf-.-1) f'8-2( g <f af>4) |
++  \upperThemeSequence
++  \upperThemeOctaves
++  <bf bf'>-! f'8-2( g <f af>4) |
++  <df g bf>-^ r r |
++  R2. |
++  r4 r <df g bf>8-.-4 <df g bf>-. |
++  <<
++    {
++      bf'4->-4( c8 bf af4-3-.) |
++      af-4->( bf8 af g4-.) |
++      g-4->( af8 g f4-.) |
++    }
++    \\
++    {
++      <df g>2 c4 |
++      cf2 bf4 |
++      bf2 af4 |
++    }
++  >>
++  R2. \caesura |
++  \tempo "a tempo" R2.*4 |
++  \barNumberCheck 247
++  ef8-4-. ef-3-. ef-2-. ef-1-. ef4-4-^ |
++  g,8-1( bf ef g-1 c4-4-^) |
++  % Slurs of the grace notes clear of the accidentals
++  % Fingerings of the grace notes clear of their stems
++  \acciaccatura { \shape #'((0 . 0) (0 . 0) (-0.5 . 0) (-0.7 . 0)) Slur c8-\tweak self-alignment-X #RIGHT -3 } b4-.-2 \acciaccatura cf8-\tweak self-alignment-X #RIGHT -3 bf4-2-. \acciaccatura bf8-3 a4-.-2 |
++  \acciaccatura bff8 af4-. \acciaccatura af8 g4-. \acciaccatura g8 f4-. |
++  ef8-4-. ef-. ef-. ef-.-1 ef4---2 |
++  c8-1( ef af c-1 f4---4) |
++  \acciaccatura g8-\tweak self-alignment-X #RIGHT -3 f4-.-2 \acciaccatura { \shape #'((0 . 0) (0 . 0) (-0.5 . 0) (-0.7 . 0)) Slur f8-\tweak self-alignment-X #RIGHT -3 } e4-.-2 \acciaccatura ff8 ef4-. |
++  \acciaccatura ef8 d4-. \acciaccatura eff8 df4-. \acciaccatura df8 c4-. |
++  cf8-.-3 cf-.-2 cf-.-1 cf-.-3 cf-. cf-. |
++  % Slur clear of the flat
++  af-2-\tweak details.accidental-collision #1000 ( cf-1 d f cf'4) |
++  \acciaccatura cf8-\tweak self-alignment-X #RIGHT -3 bf4-.-2 \acciaccatura { \shape #'((0 . 0) (0 . 0) (-0.5 . 0) (-0.7 . 0)) Slur bf8-\tweak self-alignment-X #RIGHT -3 } a4-.-2 \acciaccatura bff8 af4-. |
++  \acciaccatura af8 g4-. \acciaccatura aff8 gf4-. \acciaccatura gf8 f4-. |
++  \acciaccatura f8 g'4-.-3 \acciaccatura g8 f4-. \acciaccatura { \shape #'((0 . 0) (0 . 0) (-0.5 . 0) (-0.7 . 0)) Slur f8 } e4-. |
++  \acciaccatura ff8 ef4-. \acciaccatura ef8 d4-. \acciaccatura eff8 df4-. |
++  \acciaccatura df8 c4-. \acciaccatura { \shape #'((0 . 0) (0 . 0) (-0.5 . 0) (-0.7 . 0)) Slur c8 } b4-. \acciaccatura cf8 bf4-. |
++  \acciaccatura { \shape #'((0 . 0) (0 . 0) (-0.5 . 0) (-0.7 . 0)) Slur bf8 } a4-. \acciaccatura bff8 af4-. \acciaccatura af8 f4-. |
++  <ef ef'>-!-^ g8-2( af <g bf>4) |
++  % Slur clear of the double flat
++  <ef ef'>-!-^ gf8-\tweak details.accidental-collision #1000 ( af <gf bff>4) |
++  <ef ef'>-!-^ f8( g <f af>4) |
++  <g bf bf,>2-^ <g bf bf,>8-. <g bf bf,>-. |
++  <<
++    {
++      <bf bf,>2.-^ |
++      <bf bf,>-^ |
++      % Chord fingerings left of the notes, as in the source
++      \set fingeringOrientations = #'(left)
++      <g-5>2->( <f-5>4-.) |
++      <f-5>2->( <ef-5>4-.) |
++      <ef ef,>2.-> |
++      <ef ef,>-> |
++      <ef ef,>-> |
++      <bf g bf,>2-^ <bf g bf,>8-. <bf g bf,>-. |
++      <bf bf,>2.-^ |
++      <bf bf,>2.-^ |
++      cf8-5-. cf-4-. cf-3-. cf-2-. cf-1-. cf-3-. |
++      cf8-5( bf g ef bf4-.-1) |
++      <bf bf'>2.-^ |
++      <bf bf'>-^ |
++      c'8-5-. c-4-. c-3-. c-2-. c-1-. c-3-. |
++      c-5( bf g ef bf4-1-.) |
++      cf'8-5-. cf-. cf-. cf-. cf-1-. cf-3-. |
++    }
++    \\
++    {
++      % Chord fingerings left of the notes, as in the source
++      \set fingeringOrientations = #'(left)
++      % Fingering above the note, as in the source
++      <g'-3>4( af8 g f4-.^2) |
++      <f-3>( g8 f ef4-.) |
++      bf-2( c8-3 bf-2 af4-.-1) |
++      af-2( bf8-3 af-2 g4-.) |
++      ef( af8-2 bf <af c>4-.) |
++      ef( af8 bf <af cf>4-.) |
++      ef( g8 af <g bf>4-.) |
++      s2. |
++      \upperCodaInner
++      d8 s8 s4 s |
++      s2. |
++      \upperCodaInner
++      d8 s8 s2 |
++      s2. |
++      d8 s8 s2 |
++    }
++  >>
++  cf'8-5( bf af f d4-.) |
++  g'8(-5 f d cf af4-.) |
++  cf'8-5( af f d cf4-.) |
++  % Ottava 8 clear of the fingering and the slur
++  \tweak extra-offset #'(0 . 2) \ottava 1
++  % Slur clear of the flat
++  cf''8-4-\tweak details.accidental-collision #1000 ( g-2 cf-5 af-3 f d-1 |
++  \ottava 0
++  cf-4 g-2 cf-5 af f d |
++  cf-4 g-2 cf-5 af f d |
++  \change Staff = "lower"
++  \voiceOne
++  cf-4 g cf-5 af f d |
++  % Fingerings under the cross-staff slur, clear of the accelerando and the ottava above it
++  \override Fingering.avoid-slur = #'inside
++  ef) r g-1( af bf c-1 |
++  \oneVoice
++  \change Staff = "upper"
++  d ef f-1 g af a-1 |
++  % Accelerando clear of the cross-staff slur
++  \once \override Score.MetronomeMark.outside-staff-padding = #2
++  \tempo "accelerando" c-4 bf-3 g af bf c-1 |
++  d ef f-1 g af a-1 |
++  c-4 bf g-1 af bf c-1 |
++  % Ottava 8 clear of the cross-staff slur
++  \tweak outside-staff-padding #2 \ottava 1
++  d ef f-1 g af a-1 |
++  c-4 bf g-1 af a-1 bf-3 |
++  c bf g-1 af a-1 bf |
++  \revert Fingering.avoid-slur
++  ef-!) r g,-1( af a-1 bf-3 |
++  ef4-!-5) g,8( af a bf |
++  ef4-!) g,8( af a bf |
++  ef4-!) g,8( af a bf |
++  ef4-!) g,8( af a bf |
++  ef4-!) g,8( af a bf |
++  ef4-.) g,8( af a bf |
++  ef4-.) g,8( af a bf |
++  ef4-.) \ottava 0 r r |
++  R2. |
++  <g,, bf ef g>4-! r r |
++  <g, bf ef g>-! <g bf ef g>-! <g bf ef g>-! |
++  \change Staff = "lower"
++  \voiceOne ef,2.\fermata |
++  % Final bar line in the upper staff too
++  \change Staff = "upper"
++  \fine
++}
++
++% Passages that occur more than once in the lower staff
++
++lowerThemeAEnd = {
++  ef,4-. <bf' ef g> <bf ef g> |
++  d,-. <bf' f' af> <bf f' af> |
++}
++
++lowerThemeA = {
++  bf4-. <bf' f' af> <bf f' af> |
++  \lowerThemeAEnd
++}
++
++lowerThemeB = {
++  ef,4-. <bf' df g>-. e,-5( |
++  f-.-4) <af f'>-. af,-. |
++}
++
++lowerThemeC = {
++  bf4-. <g' ef'> <g ef'> |
++  bf,-. <f' d'> <bf d> |
++}
++
++lowerThemeOctaves = {
++  <ef, ef,>4-! <bf' ef g> <bf ef g> |
++  <bf bf,>-! <bf d af'> <bf d af'> |
++}
++
++lowerLeggiermenteA = {
++  af,4 <ef' af c> <ef af c> |
++  af, <ef' af c> <ef af c> |
++  af, <d af' b> <d af' b> |
++}
++
++lowerLeggiermenteB = {
++  af <ef' af c> <ef af c> |
++  d <af' b f'> <af b f'> |
++}
++
++lowerLeggiermente = {
++  \lowerLeggiermenteA
++  \lowerLeggiermenteB
++  ef \clef treble <c' ef af> <c ef af> |
++  \clef bass ef, \clef treble <df' ef g> <df ef g> |
++}
++
++lowerDflatOpening = {
++  % Fingerings below the chords, as in the source
++  af,4-. <ef'_5 c'_2>( <af_3 gf'_1>) |
++  af,-. <ef' c'>( <af gf'>) |
++}
++
++lowerDflatCadence = {
++  df,4-. <f df'>( <af f'>) |
++  % Fingerings below the chords, as in the source
++  gf,-. <gf'_5 d'_2>( <bf_3 ef_1>) |
++  af,-. <f'_5 c'_2>( <af_3 df_1>) |
++}
++
++lowerStaccatissimo = {
++  <ef bf' df>4-! r <ef bf' df>-! |
++  <ef bf' df>-! r <ef bf' df>-! |
++  af, <ef' af c> <ef af c> |
++  af, << { <af' b>4( <af c>-!) } \\ { d,8-5( f-3) ef4-4 } >> |
++  % Fingering of the lower note, below the chord, as in the source
++  <ef bf' df>-!_5 r <ef bf' df>-! |
++}
++
++lowerConAnima = {
++  df,4-. <df' af' cf> <df af' cf> |
++  gf,-. <df' gf bf> <df gf bf> |
++  % Fingering of the lower note, below the chord, as in the source
++  % Fingering below the stem, clear of it
++  gf,-. <d'-\tweak add-stem-support ##t _4 bf'>( <ef bf'>) |
++  af,-. <ef' af c> <ef af c> |
++  af,-. <ef' af c> <ef af c> |
++  af,-. <ef' af c> <ef af c> |
++  <<
++    {
++      r <af df> <af df> |
++    }
++    \\
++    {
++      df,2. |
++    }
++  >>
++  df4-. \clef treble <df' af' cf> <df af' cf> |
++  \clef bass df,-. \clef treble <df' af' cf> <df af' cf> |
++  gf,-. <df' gf bf> <df gf bf> |
++}
++
++lowerAcciaccatura = {
++  a,4-. <f' c' ef> <f c' ef> |
++  bf,-. <f' bf df> <f bf df> |
++  ef-. <bf' c gf'> <bf c gf'> |
++  f-. <bf df f> <bf df f> |
++  f-. <a ef' f> <a ef' f> |
++}
++
++lowerDolceA = {
++  cf4 <gf' af ef'> <gf af ef'> |
++  <<
++    { r <f cf'> <f cf'> | }
++    \\
++    { df2. | }
++  >>
++}
++
++lowerDolceB = {
++  gf,4 <df' bf'> <df bf'> |
++  <<
++    { r <gf df'> <gf df'> | }
++    \\
++    { bf,2. | }
++  >>
++}
++
++lowerCodaEnd = {
++  ef,4 <bf' ef g> <bf ef g> |
++  ef, <bf' f' af> <bf f' af> |
++}
++
++lowerCoda = {
++  ef,4 <bf' ef g> <bf ef g> |
++  ef, <bf' d af'> <bf d af'> |
++  \lowerCodaEnd
++}
++
++lower = \relative c {
++  \global
++  \clef bass
++
++  R2.*4 | %m1
++  \barNumberCheck 5
++  \repeat volta 2 {
++    \lowerThemeA
++    \lowerThemeB
++    \lowerThemeC
++    <<
++      {
++        r4 <bf ef> <bf ef> |
++      }
++      \\
++      {
++        ef,2. |
++      }
++    >>
++    \lowerThemeA
++    \lowerThemeB
++    \lowerThemeC
++  }
++  \alternative {
++    {
++      <ef, bf' ef>4 r r |
++    }
++    {
++      <<
++        { r <g ef'>( <g df'>) | }
++        \\
++        { ef2 ef4 | }
++      >>
++    }
++  }
++  \lowerLeggiermente
++  af <c ef af> <c ef af> |
++  \clef bass
++  \lowerLeggiermente
++  <<
++    % Slur below, so that it does not read as a tie
++    { r <c af'>_( <f af>) |}
++    \\
++    { af,2. |}
++  >>
++  \clef bass <bf, bf'>4-! <bf' f' af> <bf f' af> |
++  ef,-! <bf' ef g> <bf ef g> |
++  d,-! <bf' f' af> <bf f' af> |
++  \lowerThemeB
++  \lowerThemeC
++  <<
++    { r <bf ef> <bf ef> |}
++    \\
++    { ef,2. |}
++  >>
++  \lowerThemeA
++  \lowerThemeB
++  bf4-. <g' ef'> <g ef'> |
++  bf,-. <f' d'> <bf d>~ |
++  <ef, bf' ef> r <ef g df'> |
++  \lowerLeggiermente
++  <<
++    { r <c ef af> <c ef af> | }
++    \\
++    { af2. | }
++  >>
++  \clef bass
++  \lowerLeggiermenteA
++  \lowerLeggiermenteB
++  <<
++    {
++      r4 <af c ef> <af c ef> |
++      r <bf df ef> <bf ef df> |
++    }
++    \\
++    {
++      ef,2. |
++      ef2. |
++    }
++  >>
++  % Slur starting above the stem of its first note, clear of it
++  af,4-\shape #'((1.1 . 2.3) (0.7 . 1.5) (0.2 . 0.3) (0 . 0)) ( <ef' c'>) r |
++  \section
++  \key df \major
++  \repeat volta 2 {
++    \lowerDflatOpening
++    % Fingerings below the chords, as in the source
++    df,-. <f_5 df'_2>( <af_4 f'_1>) |
++    df,-. <f df'>( <af f'>) |
++    % Fingerings below the second chord, as in the source
++    af,-. <ef' c'-2>( <af_3 gf'_1>) |
++    af,-. <ef' c'>( <af gf'>) |
++    <<
++      {
++        r af( c) |
++        \oneVoice <df, df'>-. <f df'-2>4( <af f'>) |
++      }
++      \\
++      { df,2. | }
++    >>
++    af4-. <ef' c'>( <af gf'>) |
++    af,-. <ef' c'>( <af gf'>) |
++    df,,-. <f' df'>( <af f'>) |
++    \lowerDflatCadence
++    af, <ef' af c> <ef af c> |
++  }
++  \alternative {
++    {
++      <df af' df> r r |
++    }
++    {
++      <df af' df> r <df af' df> |
++    }
++  }
++  \lowerStaccatissimo
++  <ef bf' df>-! r <ef bf' df>-! |
++  ef, <g' df'> <ef df'> |
++  af, <af' c> <ef c'> |
++  \lowerStaccatissimo
++  <ef bf' df>-! r <ef bf' df>( |
++  <af c>) r r |
++  R2. |
++  \lowerDflatOpening
++  df,,4-. <f' df'-2>( <af f'>)-4-1 |
++  df,-. <f df'>( <af f'>) |
++  af,4-. <ef' c'>( <af gf'>) |
++  af,-. <ef' c'>( <af gf'>) |
++  <<
++    {
++      r af( c |
++      \oneVoice <df, df'>-.) <f df'-2>4( <af f'>) |
++    }
++    \\
++    { df,2. | }
++  >>
++  af4-. <ef' c'-2>( <af-3 gf'-1>) |
++  af,4-. <ef' c'>( <af gf'>) |
++  df,,-. <f' df'-2>( <af f'>) |
++  \lowerDflatCadence
++  af,-. <ef' af c> <ef af c> |
++  <df af' df> r r |
++  \repeat volta 2 {
++    df,-. <df' af' cf> <df af' cf> |
++    \lowerConAnima
++    % Fingering of the lower note, below the chord, as in the source
++    gf,-. <d'_4 bf'>( <ef bf'>) |
++    af,-. <ef' af c> <ef af c> |
++    af,-. <ef' af c> <ef af c> |
++    af,-. <ef' af c> <ef af c> |
++  }
++  \alternative {
++    {
++      <df af' df> r r |
++    }
++    {
++      <df af' df> r r \clef bass |
++    }
++  }
++  \repeat volta 2 {
++    \grace s8 bf,4-. <f' df'> <f df'> |
++    \lowerAcciaccatura
++    bf,-. <f' df'> <f df'> |
++    bf,-. <f' df'> <f df'> |
++    bf,-. <f' df'> <f df'> |
++    \lowerAcciaccatura
++    <bf df f> r r |
++    R2. |
++    df,,4-. <df' af' cf> <df af' cf> |
++    \lowerConAnima
++    gf,-. <d' bf'>( <ef bf'>) |
++    af,-. <ef' af c> <ef af c> |
++    af,-. <ef' af c> <ef af c> |
++    af,-. <ef' af c> <ef af c> |
++  }
++  \alternative {
++    {
++      <df af' df>-! r r |
++    }
++    {
++      <df af' df>-! r r | \clef bass
++    }
++  }
++  <<
++    {
++      r <gf, df'> <gf df'> |
++    }
++    \\
++    {
++      bf,2. |
++    }
++  >>
++  \lowerDolceA
++  \lowerDolceB
++  \lowerDolceA
++  \lowerDolceB
++  % Fingering of the lower note, below the chord, as in the source
++  cf4 <g'_3( ef'> <af) ef'> |
++  <<
++    { r <f cf'> <f cf'> | }
++    \\
++    { df2. | }
++  >>
++  \lowerDolceB
++  \lowerDolceA
++  gf,4 <df' bf'> r |
++  % Fingerings of the lower notes, below the chords, as in the source
++  <bf bf,>-. r <af'_3 bf f'>->( |
++  % Slur clear of the natural after the line break
++  <g_4 bf e>) r <gf_4 bf ef>->-\shape #'(() ((0 . 0.35) (0 . 0.35) (0 . 0.35) (0 . 0.35))) ( |
++  <f_5 bf d>) <bf, bf,>8-. <bf bf,>-. <bf bf,>4-. |
++  <bf bf,>8-. <bf bf,>-. <bf bf,>4-. <bf bf,>8-. <bf bf,>-. |
++  <bf bf,>4-. r <bf af'-2>( |
++  <bf g'-1>) r <bf gf'>( |
++  <bf f'>) r r |
++  R2. |
++  \section
++  \key ef \major
++  <bf bf,>4-! <bf' f' af> <bf f' af> |
++  <ef, ef,>-! <bf' ef g> <bf ef g> |
++  <bf bf,>-! <bf f' af> <bf f' af> |
++  \lowerThemeB
++  \lowerThemeC
++  <<
++    { r <bf ef> <bf ef> | }
++    \\
++    { ef,2. | }
++  >>
++  <bf bf'>4-! <bf' f' af> <bf f' af> |
++  \lowerThemeOctaves
++  \lowerThemeB
++  bf-. <g' ef'> <g ef'> |
++  bf,-. <f' d'> <bf~ d> |
++  <ef, bf' ef> r <ef g df'> |
++  \lowerLeggiermente
++  af <c ef af> <c ef af> |
++  \clef bass
++  \lowerLeggiermente
++  <<
++    { r <c af'> <c f af> | }
++    \\
++    { af2. | }
++  >>
++  \clef bass <bf bf,>4-. <bf f' af> <bf f' af> |
++  \lowerThemeAEnd
++  ef,-. <bf' df g>-. e,( |
++  f-.) <af f'>-. af,-. |
++  \lowerThemeC
++  <<
++    { r <bf ef> <bf ef> | }
++    \\
++    { ef,2. | }
++  >>
++  <bf bf,>4-! <bf' f' af> <bf f' af> |
++  \lowerThemeOctaves
++  <bf ef, df' g>-^\arpeggio r r |
++  R2. |
++  r4 r e,-. |
++  f-. <af f'>-. af,-. |
++  bf-. <g' ef'> <g ef'> |
++  bf,-. <f' bf d> <f bf d> |
++  R2. |
++  ef,4 <bf' g'> <bf g'>-^ |
++  ef,4 <bf' g'> <bf g'>-^ |
++  ef,4 <bf' g'> <bf g'>-^ |
++  ef,4 <bf' g'> <bf g'>-^ |
++  ef,4 <bf' g'> <bf g'> |
++  ef,4 <bf' g'> <bf g'> |
++  ef,4 <ef' g df'> <ef g df'> |
++  <ef g df'> <ef g df'> <ef g df'> |
++  ef, <ef' af c> <ef af c> |
++  ef, <ef' af c> <ef af c> |
++  ef, <ef' af c> <ef af c> |
++  <ef af c> <ef af c> <ef af c> |
++  <ef ef,> <ef af d> <ef af d> |
++  <ef ef,> <ef af d> <ef af d> |
++  <ef ef,> <ef af cf d> <ef af cf d> |
++  <ef af cf d> <ef af cf d> <ef af cf d> |
++  <ef af cf d> <ef af cf d> <ef af cf d> |
++  <ef af cf d> <ef af cf d> <ef af cf d> |
++  <ef af bf d> <ef af bf d> <ef af bf d> |
++  <ef af bf d> <ef af bf d> <ef af bf d> |
++  <ef ef,>-! \clef treble <df' ef g bf> <df ef g bf> |
++  \clef bass <ef, ef,>-! \clef treble <c' ef gf bff> <c ef gf bff> |
++  \clef bass <ef, ef,>-! \clef treble <cf' ef f af> <cf ef f af> |
++  \clef bass <ef, ef,>-! <g bf ef g> <g bf ef g> |
++  <bf, bf,>-! <af' bf d f> <af bf d f> |
++  <ef ef,>-! <g bf ef> <g bf ef> |
++  <bf bf,>-! <bf d af f> <bf d af f> |
++  <ef, ef,>-! <ef bf' df> <ef bf' df> |
++  <af af,> <af c ef,> <af c ef,> |
++  <af af,> <af cf ef,> <af cf ef,> |
++  ef, <bf' ef g> <bf ef g> |
++  \lowerCoda
++  \lowerCoda
++  \lowerCodaEnd
++  ef, <bf' f' af> <bf f' af> |
++  ef, <bf' f' af> <bf f' af> |
++  ef, <bf' f' af> <bf f' af> |
++  <ef ef,> <ef af cf d> r |
++  <ef af cf d> <ef af cf d> r |
++  <ef af cf d> <ef af cf d> r |
++  \voiceTwo R2. |
++  <ef, ef,>8 r r4 r |
++  \oneVoice
++  R2. |
++  r4 <g' bf ef> <g bf ef g> |
++  <g bf ef g> <g bf ef g> <g bf ef g> |
++  <g bf ef g> <g bf ef g> <g bf ef g> |
++  <g bf ef g> <g bf ef g> <g bf ef g> |
++  <g bf ef g> <g bf ef g> <g bf ef g> |
++  <g bf ef g> <g bf ef g> <g bf ef g> |
++  <g bf ef g> r r |
++  <g ef ef'> r r |
++  <g bf ef g> r r |
++  \clef treble <bf g' bf> r r |
++  <ef g ef'> r r |
++  <bf g' bf> r r |
++  <g' ef' g>-. r r |
++  <bf g' bf>-. r r |
++  <g' ef' g>-. r r |
++  R2. |
++  <ef bf ef,>4-! r r |
++  \clef bass <ef, bf ef,>-! <ef bf ef,>-! <ef bf ef,>-! |
++  \voiceTwo <ef,, ef,>2. |
++  \fine
++}
++
++% Passages that occur more than once in the dynamics
++
++dynamicsTheme = {
++  s4 s s\! |
++  s\sf s s |
++  s\p s s |
++}
++
++dynamicsDecrescendo = {
++  s4\> s s |
++  s2. |
++  s4 s s\! |
++}
++
++dynamicsCrescendo = {
++  s4\f s s |
++  s\< s s |
++  s s s\! |
++}
++
++dynamicsSforzando = {
++  s4\sf s s |
++  \dynamicsDecrescendo
++}
++
++dynamicsLeggiermente = {
++  s8\< s s s s s\! |
++  s\> s s s s s\! |
++  s2. |
++  s8\< s s s s s\! |
++  s2. |
++}
++
++dynamicsLeggiermenteEnd = {
++  s4 s8\< s s4\! |
++  s4\p s s |
++  s s s |
++}
++
++dynamicsConAnima = {
++  s4\f s s |
++  s s8 s\< s4 |
++  s s s\! |
++  s s\parenthesize \> s\! |
++}
++
++dynamics = {
++  \global
++
++  s4\f s s |
++  s2.*3 |
++  \repeat volta 2 {
++    s4\parenthesize \f s s\< |
++    s2.|
++    \dynamicsTheme
++    \dynamicsDecrescendo
++    \dynamicsCrescendo
++    \dynamicsSforzando
++  }
++  \alternative {
++    { s2. | }
++    { s4 s\> s8 s\! | }
++  }
++  s4\p\< s s\! |
++  s\> s s8 s\! |
++  s2. |
++  s4\< s s8 s\! |
++  s2.*2 |
++  s4\p s s |
++  s s s |
++  \dynamicsLeggiermente
++  \dynamicsLeggiermenteEnd
++  s\f s s\< |
++  s s s |
++  s s s\! |
++  s4\sf s\> s |
++  s2.*3 |
++  s4 s s\! |
++  s8\p s\< s s s4\! |
++  s8\< s s s s4\! |
++  s8\< s s s s4\! |
++  \dynamicsSforzando
++  s4 s8\p s s s |
++  \dynamicsLeggiermente
++  \dynamicsLeggiermenteEnd
++  \dynamicsLeggiermente
++  s4 s8\< s s4\! |
++  s2. |
++  s2. |
++  \repeat volta 2 {
++    s2\mf s4 |
++    s2.*5 |
++    s4\> s s\! |
++    s2.*8 |
++  }
++  \alternative {
++    { s4\sf s s | }
++    { s\sf s s\ff | }
++  }
++  s2.*2 |
++  s8\p s8 s2 |
++  s2.|
++  s4\f s s |
++  s2. |
++  s4\p\< s s |
++  s s s8 s\! |
++  s4\ff s s |
++  s2. |
++  s8\p s s2 |
++  \tuplet 3/2 { s8\> s s\! } s2 |
++  s4\f s s |
++  s2. |
++  s8\< s-"dolce" s2|
++  s2. |
++  s2\mf s4 |
++  s2.*4 |
++  s4 s8\< s s4\! |
++  s\> s s\! |
++  s2.*9 |
++  \repeat volta 2 {
++    s4\f s s |
++    s4 s8 s\< s4 |
++    s\! s2 |
++    s4 s\parenthesize \> s\! |
++    s s\p s |
++    s2.*3 |
++    \dynamicsConAnima
++    s4 s\p s |
++    s2.*2 |
++  }
++  \alternative {
++    { s2. | }
++    { s4 s s\p | }
++  }
++  \repeat volta 2 {
++    \grace s8 s4\p s s |
++    s2. |
++    s4\> s s |
++    s2.*2 |
++    s4 s s\! |
++    s\p s s |
++    s\< s s |
++    s2. |
++    s4 s s\! |
++    s2.*2 |
++    % Cresc. clear of the bar line that crosses it
++    % Part after a line break without text, as a plain \cresc prints it
++    s4 s s-\tweak bound-details.left.text \markup \override #'(thickness . 3) \whiteout "cresc." -\tweak bound-details.left-broken.text ##f \cresc |
++    s2. |
++    s2. |
++    s4 s s |
++    \dynamicsConAnima
++    s s\mf s |
++    s2.*3 |
++    \dynamicsConAnima
++    s4 s\mf s |
++    s2.*2 |
++  }
++  \alternative {
++    { s2. | }
++    { s4 s s8\p s | }
++  }
++  s8-"dolce" s8 s\< s s s\! |
++  s2\> s4\! |
++  s8 s s s\< s s\! |
++  s4\> s8\! s\< s s |
++  s s s s s s\! |
++  s4\> s s\! |
++  s2. |
++  s8 s\< s4 s |
++  s s s8 s\! |
++  s4\> s s\! |
++  s8\< s s s s s\! |
++  s4\> s s\! |
++  s8\< s s4 \tuplet 3/2 {s8 s s\!} |
++  s4\> s s\! |
++  s2.*2 |
++  s4\p s s |
++  s2. |
++  s4 s8\ff s s4 |
++  s2. |
++  s4 s\p s |
++  s2. |
++  s4 s8\cresc s s4 |
++  s s s8 s\! |
++  s4\f s s |
++  s s8\< s s4 |
++  \dynamicsTheme
++  s4\> s s |
++  s2. |
++  s4\! s s |
++  s\sf s s |
++  s\sf s s |
++  s\sf s s |
++  s\sf s s |
++  s2. |
++  s8\> s s2 |
++  s s4\! |
++  s s8\p s s4 |
++  \dynamicsLeggiermente
++  s4 s8\< s s4 |
++  s\> s s |
++  s s s\! |
++  \dynamicsLeggiermente
++  s4 s\< s\! |
++  s s8\> s s4\! |
++  s2. |
++  \dynamicsCrescendo
++  s2\sf s4 |
++  s2. |
++  \dynamicsDecrescendo
++  s4\sf s s |
++  s\sf s s |
++  s\sf s8\< s s4\! |
++  s\sf s s |
++  s2. |
++  % Text of the poco rit. spanner, clear of the bar line that crosses it
++  \override TextSpanner.bound-details.left.text = \markup \override #'(thickness . 3) \whiteout "poco rit. "
++  % Text not repeated after a line break
++  \override TextSpanner.bound-details.left-broken.text = ##f
++  s4 s s8\p\startTextSpan s |
++  s4\> s s |
++  s2. |
++  s4 s s\!\stopTextSpan |
++  s2. |
++  % Pp clear of the bar line that crosses it
++  s4-\tweak whiteout #3 \pp s s |
++  s2.*3 |
++  s8\p s s2 |
++  s2. |
++  s4-"poco a poco" s s |
++  s s s |
++  s s s |
++  s s s |
++  s\cresc s s |
++  s s s |
++  s s s |
++  s\< s s\! |
++  s s s\> |
++  s s s\! |
++  s\f s s |
++  s2.*3 |
++  s4\ff s8\< s s4\! |
++  s s8\< s s4\! |
++  s s8\< s s4\! |
++  s2\sf s4 |
++  s2.*4 |
++  s4 s4\dim s |
++  s s s |
++  s s s |
++  s s s |
++  s2. |
++  s4 s s |
++  s8\p s s2 |
++  s2. |
++  s4\pp s s |
++  s2.*3 |
++  s8 s8\cresc s2 |
++  s4 s s |
++  s2. |
++  s4 s s |
++  s8\ff s s2 |
++  s2.*3 |
++  s8 s\p s2 |
++  s2.*3 |
++  s8\cresc s s2 |
++  s4 s s |
++  s s s8 s\! |
++  s2. |
++  s4 s\dim s |
++  s s s |
++  s s s |
++  s4 s s |
++  s4 s s |
++  % Smorzando clear of the bar line that crosses it
++  s4 s8\textDecresc \markup \override #'(thickness . 3) \whiteout "smorzando" s s4 |
++  s2. |
++  s2. |
++  s4\! s s |
++  s2. |
++  s4\sf s s |
++  s\ff s s |
++}
++
++
++% Passages that occur more than once in the pedal
++
++% Pedal held through two bars
++pedalTwoBars = {
++  s4\sustainOn s s |
++  s s s\sustainOff |
++}
++
++pedalTheme = {
++  s4\sustainOn s s\sustainOff |
++  s\sustainOn s s\sustainOff |
++  s\sustainOn s s\sustainOff |
++  s\sustainOn s\sustainOff s |
++  s2. |
++  s4\sustainOn s s\sustainOff |
++  s\sustainOn s s\sustainOff |
++  s2. |
++  s4\sustainOn s s\sustainOff |
++}
++
++pedalLeggiermente = {
++  \pedalTwoBars
++  \repeat unfold 4 { s4\sustainOn s s\sustainOff | }
++}
++
++pedalDflat = {
++  \repeat unfold 3 \pedalTwoBars
++  s2. |
++  s4\sustainOn s s\sustainOff |
++  \repeat unfold 2 \pedalTwoBars
++}
++
++pedalConAnima = {
++  \pedalTwoBars
++  s4\sustainOn s s |
++  s s\sustainOff s |
++  s\sustainOn s s |
++  s s s |
++  s s s\sustainOff |
++}
++
++pedal = {
++  \global
++
++  s2.*4 |
++  \repeat volta 2 {
++    \pedalTheme
++    s2.*6 |
++  }
++  \alternative {
++    { s2. | }
++    { s2. | }
++  }
++  \pedalLeggiermente
++  s4\sustainOn s s\sustainOff |
++  s2. |
++  \pedalLeggiermente
++  s2.*34 |
++  \repeat volta 2 {
++    \pedalDflat
++    s2.*3 |
++  }
++  \alternative {
++    { s2. | }
++    { s2. | }
++  }
++  s2.*2 |
++  s4\sustainOn s s\sustainOff |
++  s2.*7 |
++  s4\sustainOn s s\sustainOff |
++  s2.*3 |
++  s4\sustainOn s s\sustainOff |
++  s2. |
++  \pedalDflat
++  s2.*4 |
++  \repeat volta 2 {
++    \pedalConAnima
++    s4 s s |
++    \pedalConAnima
++  }
++  \alternative {
++    { s2. | }
++    { s2. | }
++  }
++  \repeat volta 2 {
++    \grace s8 s2.*8 |
++    \repeat unfold 4 { s4\sustainOn s s\sustainOff | }
++    s2.*4 |
++    \pedalConAnima
++    s4 s s |
++    \pedalConAnima
++  }
++  \alternative {
++    { s2. | }
++    { s2. | }
++  }
++  s2.*24 |
++  \pedalTheme
++  s4\sustainOn s s\sustainOff |
++  s\sustainOn s s\sustainOff |
++  s2.*39 |
++  s4\sustainOn s s |
++  s2.*4 |
++  s4 s s\sustainOff |
++  s2.*2 |
++  \pedalTwoBars
++  s2.*2 |
++  \repeat unfold 3 \pedalTwoBars
++  \pedalLeggiermente
++}
++
++
++
++\score {
++  \new PianoStaff \with { instrumentName = "Piano" }
++  <<
++    \new Staff = "upper" \upper
++    \new Dynamics = "dynamics" \dynamics
++    \new Staff = "lower" \lower
++    \new Dynamics = "pedal" \pedal
++  >>
++
++  \layout {}
++}
++
++\score {
++  \unfoldRepeats <<
++    \new Staff = "upper" << \dynamics \upper \pedal >>
++    \new Staff = "lower" << \dynamics \lower \pedal >>
++  >>
++
++  \midi {
++    \context { \Staff \accepts Dynamics }
++    \context { \Staff \consists "Dynamic_performer" }
++    \tempo 4 = 180
++  }
++}
+diff --git a/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-music.ly b/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-music.ly
+index 3ff261c0b2..a637d06f82 100644
+--- a/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-music.ly
++++ b/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-music.ly
+@@ -226,7 +226,7 @@ guitaronemelody =  \relative c''' {
+   a'' r
+ }
+ guitaronebass =  \relative c {
+-  \voiceTwo
++  \stemDown
+   s1 s s s s s s s
+   % 9
+   d1 d d d4 d d d
+@@ -239,8 +239,8 @@ guitaronebass =  \relative c {
+   % 29
+   \skip 1*60
+   % 89
+-  \oneVoice
+-  <g g'>4 <c e> c <c e> <g g'> <c e> c \voiceTwo <c e>
++  \stemNeutral
++  <g g'>4 <c e> c <c e> <g g'> <c e> c \stemDown <c e>
+   s1 s
+   % 93
+   s s s s
+@@ -252,9 +252,9 @@ guitaronebass =  \relative c {
+ 
+ guitartwomelody =  \relative c'' {
+   <a c e>2 <gis d' e>
+-  \voiceOne
++  \stemUp
+   \tuplet 3/2 {  c8[ d c] }  a8[ ais] b e4.
+-  \oneVoice
++  \stemNeutral
+   r1 r2 <gis, d e,>
+   % 5
+   <c a e>2 ~ <c a e>8 <e b e,>4.->
+@@ -320,7 +320,7 @@ guitartwomelody =  \relative c'' {
+   f e4 d8 ~ d cis, d dis
+   e d4 c8 <c c,>4 <d d,>
+   <dis dis,> <dis dis,> <e e,> <d e,>
+-  <c e, a,> a-> bes-> b->
++  <c e, a,> \stemDown a-> \stemNeutral bes-> b->
+   % 37
+   a'8 c,4 gis'8 ~ gis b, gis'4
+   g?8 bes,4 f'8 ~ f a, f'4
+@@ -440,9 +440,7 @@ guitartwobass =  \relative c' {
+ guitarthreemelody =  \relative c' {
+   r1 <a cis>2 <gis d' e>
+   <dis' a' c>4 <dis a' c>2 <dis a' b>4
+-  \shiftOn
+   e'1
+-  \shiftOff
+   % 5
+   e,4 fis g gis
+   e   fis g gis
+diff --git a/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-sonnet.ly b/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-sonnet.ly
+index e552ec8939..65b52d4e6e 100644
+--- a/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-sonnet.ly
++++ b/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-sonnet.ly
+@@ -33,7 +33,7 @@ SonnetAutumnTwo = \new Voice {
+   \override TextScript.outside-staff-priority = #9999
+   % mark "D"
+   %s2.^ \markup{ \column {"Fà ch'ogn'uno tralasci e balli canti"  "L'aria che temperata dà piacere,"  "E la Staggion ch'invita tanti e tanti"}}
+-  s2.^ \markup{\smaller "Fà ch'ogn'uno tralasci e balli canti  L'aria che temperata dà piacere,  E la Staggion ch'invita tanti e tanti"}
++  s2.^ \markup{\hspace #-10 \smaller "Fà ch'ogn'uno tralasci e balli canti  L'aria che temperata dà piacere,  E la Staggion ch'invita tanti e tanti"}
+   s2.*44
+ }
+ 
+@@ -46,9 +46,11 @@ SonnetAutumnThree = \new Voice {
+   s4.^ \markup{"Fugge la belua, e Seguono la traccia;"}
+   s4.*5
+   % mark "G" : measure 82
++  \break
+   s4.^ \markup{"Già Sbigottita, e lassa al gran rumore  De'Schioppi e canni, ferita minaccia"}
+   s4.*46
+   % mark "H" : measure 129
+   s4.^ \markup{\hspace #1 "Languida di fuggir, mà oppressa muore."}
++  \noBreak
+   s4.*27
+ }
+diff --git a/ftp/VivaldiA/O8/autumn/autumn-lys/autumn2d.ly b/ftp/VivaldiA/O8/autumn/autumn-lys/autumn2d.ly
+index 82e503ca2f..3435b76a29 100644
+--- a/ftp/VivaldiA/O8/autumn/autumn-lys/autumn2d.ly
++++ b/ftp/VivaldiA/O8/autumn/autumn-lys/autumn2d.ly
+@@ -14,17 +14,17 @@ VioloncelloAutumnTwo =  {
+     cis2. ~ |
+     cis2. ~ |
+     cis2. (
+-    c!2. ) |
++    c2. ) |
+     d2. (
+     dis2. ) ~ |
+     dis |
+     ais ~ |
+     ais (
+-    a! ) |
++    a ) |
+     g |
+     gis ~ |
+     gis (
+-    g! )|
++    g )|
+     f |
+     e ~ |
+     e |
+diff --git a/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3.ly b/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3.ly
+index b03e6d0d62..65a74a1006 100644
+--- a/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3.ly
++++ b/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3.ly
+@@ -194,7 +194,7 @@ ViolinoPrincipaleAutumnThree =  {
+     } 	g16 r |
+     % 90
+     \tuplet 3/2 {
+-      e''16[ d32( c b a]	gis16[ fis e]) 	gis![( b! d]) |
++      e''16[ d32( c b a]	gis16[ fis e]) 	gis![( b d]) |
+       c[ a e] 	c[ a e]
+     } 	a16 r |
+     \tuplet 3/2 {

@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
-# Fifth fix round of MutopiaProject/MutopiaProject#1220
+# Sixth fix round of MutopiaProject/MutopiaProject#1220
 # (remaining-failures).  The new commits are not pushed:
 # mutopia-fix-1220/fix1220.bundle holds them on master 6cf8b654c, on
 # f73fd8005, the head of #1218.  The engrave jobs engrave, with the build
@@ -21,7 +21,7 @@
 # files of the commits that change only header fields with those of
 # their parents and master (samepages.py), and draws crops of the head
 # states.
-name: mutopia fix 1220e
+name: mutopia fix 1220f
 on:
   push:
     paths:
@@ -37,7 +37,7 @@ env:
   PUSHED_SHA: f060ae2dfdd6234f8e7baf5267b461eb405904e3
   MASTER_SHA: 6cf8b654c687601ac4d1142184ace165f72d8cb8
   NEW_BASE: f73fd8005a59a0554078a569ba2b3923f726e474
-  NEW_HEAD: 0e36a63b7eb0b9a90777aba49619b772cd3044f1
+  NEW_HEAD: 99280e3bbb7db9ebd7de9fd2ad6a451fe4becf23
   BUNDLE_REF: refs/heads/tmp-fix1220-bundle
   PYENV: (builtins.getFlake "github:NixOS/nixpkgs/9166c1c574e359658c018c4a8a852ded7e553a18").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-fix-1220
@@ -186,8 +186,8 @@ jobs:
         run: |
           mkdir -p ../repro
           nix develop --command bash "../$SESSION/reproduce.sh" ../repro \
-            62a6d579dba5a2c557b5e7e8dd813d7b3e59d5d1:GershwinG/rialto_ripples \
-            2cd2ff2916e1fe687d1b951e4c6490e1c315796d:VivaldiA/O8/autumn
+            e483eb781425c56873e333dc054ae6be806dc583:GershwinG/rialto_ripples \
+            a3b3f206085595c525a950ce9144dc4f6808048f:VivaldiA/O8/autumn
           head -n 100 ../repro/*.stat
           cat ../repro/*.diff | head -n 300
       - name: Run nix fmt at each commit

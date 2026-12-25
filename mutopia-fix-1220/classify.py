@@ -5,22 +5,27 @@
 # Usage: classify.py CONTACTS.tsv PIECEDIR OUT.tsv
 #
 # Sorts the contacts of measure.py for one state into collisions and
-# contacts that the notation draws on purpose.  A contact is a distance of
-# 0 or a shared area; a pair within the tolerance of geom.py but apart is
-# left out.  On purpose are the tips of a system bracket on its line
-# (brtip x stem); the bar of a multi-measure rest on its end lines and on
-# the staff line that it covers (diag x stem, diag x staff, for a diag
-# more than four times as wide as it is high, which a hook of a tuplet
-# bracket is not); a hook of a tuplet bracket on its own arm, a short
-# horizontal line that geom.py may take for a ledger line (diag x ledger
-# or hline, with one source for both and an end of the hook on the arm);
-# and a digit whose centre lies within the staff on a staff line.  A
-# digit whose centre lies outside the staff on its top or bottom line,
-# such as a tuplet number set on the staff from above or below, is a
-# collision.  Everything else is a collision.  Writes the collisions to
-# OUT.tsv, with the paper, the file, the page, the class, the sources,
-# and the source text, and to OUT.raw.tsv with the columns of
-# CONTACTS.tsv for crops.py, and prints a count by class and source.
+# contacts that the notation draws on purpose or that are normal.  A
+# contact is a distance of 0 or a shared area; a pair within the tolerance
+# of geom.py but apart is left out.  Each row is a pair of objects: a
+# glyph (each glyph of a text or number is one object), a staff line, a
+# ledger line, a stem, a beam, a slur or tie, or another drawn line.  On
+# purpose are the tips of a system bracket on its line (brtip x stem); the
+# bar of a multi-measure rest on its end lines and on the staff line that
+# it covers (diag x stem, diag x staff, for a diag more than four times as
+# wide as it is high, which a hook of a tuplet bracket is not); a hook of
+# a tuplet bracket on its own arm, a short horizontal line that geom.py
+# may take for a ledger line (diag x ledger or hline, with one source for
+# both and an end of the hook on the arm); a digit on an inner staff line
+# (a line other than the top and bottom ones); and two note heads
+# of one column merged at one place, a second apart side by side, or a
+# third apart one above the other.  A digit on the top or bottom line of
+# its staff, from inside or outside, any other glyph on any staff line,
+# and any other pair of note heads that overlap are collisions.
+# Everything else is a collision.  Writes the collisions to OUT.tsv, with
+# the paper, the file, the page, the class, the sources, and the source
+# text, and to OUT.raw.tsv with the columns of CONTACTS.tsv for crops.py,
+# and prints a count by class and source.
 import sys
 import os
 import io
@@ -82,21 +87,41 @@ def joint(r):
     return at_end and a[1] >= d[1] - 0.5 and a[3] <= d[3] + 0.8
 
 
-def outer_digit(r, data):
-    """Where the digit lies against the staff of the line it touches."""
-    line, digit = (r["bboxA"], r["bboxB"]) if r["clsA"] == "staff" else (r["bboxB"], r["bboxA"])
+def staff_line(r, data):
+    """Whether the staff line of the row is an outer line of its staff, and
+    whether the glyph's centre lies outside the staff."""
+    line, glyph = (r["bboxA"], r["bboxB"]) if r["clsA"] == "staff" else (r["bboxB"], r["bboxA"])
     lx0, ly0, lx1, ly1 = bbox(line)
-    dx0, dy0, dx1, dy1 = bbox(digit)
-    ly, dy, dx = (ly0 + ly1) / 2, (dy0 + dy1) / 2, (dx0 + dx1) / 2
+    gx0, gy0, gx1, gy1 = bbox(glyph)
+    ly, gy, gx = (ly0 + ly1) / 2, (gy0 + gy1) / 2, (gx0 + gx1) / 2
     for s in staves(data, r["key"], int(r["page"])):
-        if not s["x0"] - 1 <= dx <= s["x1"] + 1:
+        if not s["x0"] - 1 <= gx <= s["x1"] + 1:
             continue
         if not any(abs(ly - y) < 0.3 for y in s["lines"]):
             continue
         outer = abs(ly - s["top"]) < 0.3 or abs(ly - s["bottom"]) < 0.3
-        outside = dy < s["top"] or dy > s["bottom"]
-        return "outside" if outer and outside else "inside"
-    return "nostaff"
+        outside = gy < s["top"] or gy > s["bottom"]
+        return ("outer" if outer else "inner"), ("outside" if outside else "inside")
+    return "nostaff", "nostaff"
+
+
+GLYPHS = {"text", "digit", "fing", "dyn", "other"}
+
+
+def heads(r):
+    """Normal placement of two touching note heads, or None."""
+    a, b = bbox(r["bboxA"]), bbox(r["bboxB"])
+    wa, wb = a[2] - a[0], b[2] - b[0]
+    h = min(a[3] - a[1], b[3] - b[1])
+    dx = abs((a[0] + a[2]) - (b[0] + b[2])) / 2
+    dy = abs((a[1] + a[3]) - (b[1] + b[3])) / 2
+    if dx < 0.2 * min(wa, wb) and dy < 0.2 * h:
+        return "merged unison"
+    if 0.3 * h <= dy <= 0.7 * h and dx >= 0.8 * (wa + wb) / 2:
+        return "second side by side"
+    if 0.8 * h <= dy <= 1.2 * h and dx < 0.3 * min(wa, wb):
+        return "third one above the other"
+    return None
 
 
 def main():
@@ -121,12 +146,20 @@ def main():
         if joint(r):
             purpose["bracket joint"] += 1
             continue
-        if {"staff", "text"} == set(pair):
-            where = outer_digit(r, data)
-            if where != "outside":
-                purpose[f"{kind} {where}"] += 1
+        if "staff" in pair and (set(pair) - {"staff"}) <= GLYPHS and pair != ("staff", "staff"):
+            g = r["nameB"] if r["clsA"] == "staff" else r["nameA"]
+            gc = r["clsB"] if r["clsA"] == "staff" else r["clsA"]
+            digit = gc in ("digit", "fing") or g in geom.DIGITS
+            line, where = staff_line(r, data)
+            if digit and line == "inner":
+                purpose[f"{kind} digit on inner line"] += 1
                 continue
-            kind += " outside"
+            kind += f" {line} {where}"
+        if pair == ("head", "head"):
+            n = heads(r)
+            if n:
+                purpose[f"headxhead {n}"] += 1
+                continue
         paper, file = r["key"].split("-pdfs.zip/") if "-pdfs.zip/" in r["key"] else ("-", r["key"])
         paper = paper.rsplit("-", 1)[-1]
         src = lambda s: s.split("/", 1)[-1] if s != "-" else s

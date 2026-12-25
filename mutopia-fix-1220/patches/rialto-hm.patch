@@ -1,0 +1,56 @@
+diff --git i/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-music.ly w/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-music.ly
+index a637d06f82..f8c3f6ffbd 100644
+--- i/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-music.ly
++++ w/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-music.ly
+@@ -150,9 +150,9 @@ guitaronemelody =  \relative c''' {
+   <c a e>2 ~ <c a e>8 <e b e,>4.->
+   a,,8 r bes''4 bes-> a
+   % 57
+-  \tuplet 3/2 {  f8[ g f] }  d8[ dis] e a4-> g8
+-  \tuplet 3/2 {  f8[ g f] }  d8[ dis] e a4-> g8
+-  \tuplet 3/2 {  f8[ g f] }  d8[ dis] e a4-> f8
++  \tuplet 3/2 {  f8 g f }  d8 dis e a4-> g8
++  \tuplet 3/2 {  f8 g f }  d8 dis e a4-> g8
++  \tuplet 3/2 {  f8 g f }  d8 dis e a4-> f8
+   d2 ~ d8 r r4
+   % 61
+   <d gis,>4 <d gis,> <d gis,>8 <d gis,>4 <d gis>8 ~
+@@ -262,9 +262,9 @@ guitartwomelody =  \relative c'' {
+   <c a e>2 ~ <c a e>8 <e b e,>4.->
+   a,,8 r bes''4 bes-> a
+   % 9
+-  \tuplet 3/2 {  f8[ g f] }  d8[ dis] e a4-> g8
+-  \tuplet 3/2 {  f8[ g f] }  d8[ dis] e a4-> g8
+-  \tuplet 3/2 {  f8[ g f] }  d8[ dis] e a4-> f8
++  \tuplet 3/2 {  f8 g f }  d8 dis e a4-> g8
++  \tuplet 3/2 {  f8 g f }  d8 dis e a4-> g8
++  \tuplet 3/2 {  f8 g f }  d8 dis e a4-> f8
+   d2 ~ d8 r r4
+   % 13
+   <d gis,>4 <d gis,> <d gis,>8 <d gis,>4 <d gis>8 ~
+@@ -405,9 +405,9 @@ guitartwomelody =  \relative c'' {
+   <c a e>2 ~ <c a e>8 <e b e,>4.->
+   a,,8 r bes''4 bes-> a
+   % 97
+-  \tuplet 3/2 {  f8[ g f] }  d8[ dis] e a4-> g8
+-  \tuplet 3/2 {  f8[ g f] }  d8[ dis] e a4-> g8
+-  \tuplet 3/2 {  f8[ g f] }  d8[ dis] e a4-> f8
++  \tuplet 3/2 {  f8 g f }  d8 dis e a4-> g8
++  \tuplet 3/2 {  f8 g f }  d8 dis e a4-> g8
++  \tuplet 3/2 {  f8 g f }  d8 dis e a4-> f8
+   d2 ~ d8 r r4
+   % 101
+   <d gis,>4 <d gis,> <d gis,>8 <d gis,>4 <d gis>8 ~
+@@ -465,9 +465,9 @@ guitarthreemelody =  \relative c' {
+   <c a e>2 ~ <c a e>8 <e b e,>4.->
+   a,,8 r bes''4 bes-> a
+   % 25
+-  \tuplet 3/2 {  f8[ g f] }  d8[ dis] e a4-> g8
+-  \tuplet 3/2 {  f8[ g f] }  d8[ dis] e a4-> g8
+-  \tuplet 3/2 {  f8[ g f] }  d8[ dis] e a4-> f8
++  \tuplet 3/2 {  f8 g f }  d8 dis e a4-> g8
++  \tuplet 3/2 {  f8 g f }  d8 dis e a4-> g8
++  \tuplet 3/2 {  f8 g f }  d8 dis e a4-> f8
+   d2 ~ d8 r r4
+   % 29
+   <d gis,>4 <d gis,> <d gis,>8 <d gis,>4 <d gis>8 ~

@@ -1,0 +1,13 @@
+diff --git i/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-music.ly w/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-music.ly
+index a637d06f82..13ebc4b23d 100644
+--- i/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-music.ly
++++ w/ftp/GershwinG/rialto_ripples/rialto_ripples-lys/rialto_ripples-music.ly
+@@ -40,7 +40,7 @@ global = {
+ % {{{ guitar one music
+ 
+ guitaronemelody =  \relative c''' {
+-  \tuplet 3/2 {  c8[ d c] }  a8[ ais] b e4.
++  \tuplet 3/2 {  c8 d c }  a8 ais b e4.
+   r1
+   \grace {
+     \override Flag.stroke-style = #"grace"
