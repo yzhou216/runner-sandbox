@@ -29,18 +29,6 @@ index 65b52d4..064229b 100644
 -  \noBreak
    s4.*27
  }
-diff --git a/ftp/VivaldiA/O8/autumn/autumn-lys/autumn1.ly b/ftp/VivaldiA/O8/autumn/autumn-lys/autumn1.ly
-index fdce505..1507c91 100644
---- a/ftp/VivaldiA/O8/autumn/autumn-lys/autumn1.ly
-+++ b/ftp/VivaldiA/O8/autumn/autumn-lys/autumn1.ly
-@@ -91,6 +91,7 @@ ViolinoPrincipaleAutumnOne =  {
-     r2
- %%%#(XXXOLD_override_auto_beam_setting '(begin 1 24 * *)  1 8)
- %%%#(XXXOLD_override_auto_beam_setting '(end 1 24 * *)  1 8)
-+    \tupletSpan 8
-     \tuplet 3/2 {
-       c'16[ d c]  f[ g f]  g[ a g]  a[ bes a] |
-       % 40
 diff --git a/ftp/VivaldiA/O8/autumn/autumn-lys/autumn2d.ly b/ftp/VivaldiA/O8/autumn/autumn-lys/autumn2d.ly
 index 3435b76..82e503c 100644
 --- a/ftp/VivaldiA/O8/autumn/autumn-lys/autumn2d.ly
@@ -67,18 +55,10 @@ index 3435b76..82e503c 100644
      e ~ |
      e |
 diff --git a/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3.ly b/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3.ly
-index 69a490c..2df87c5 100644
+index 65a74a1..2df87c5 100644
 --- a/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3.ly
 +++ b/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3.ly
-@@ -121,6 +121,7 @@ ViolinoPrincipaleAutumnThree =  {
-       }
-     }
-   >>
-+  \tupletSpan 8
-   \relative f'' {
-     \tuplet 6/4 {
-       b!32[( f g, g, g' f')]	b!32[( f g, g, g' f')]	b!32[( f g, g, g' f')] |
-@@ -129,7 +130,7 @@ ViolinoPrincipaleAutumnThree =  {
+@@ -130,7 +130,7 @@ ViolinoPrincipaleAutumnThree =  {
    % 60
    <<
      \context Voice = SoloUp {
@@ -87,7 +67,7 @@ index 69a490c..2df87c5 100644
        <f'' d'''>4.:32
        <e'' d'''>:
        <e'' c'''>:
-@@ -142,7 +143,7 @@ ViolinoPrincipaleAutumnThree =  {
+@@ -143,7 +143,7 @@ ViolinoPrincipaleAutumnThree =  {
        <d'' b''>:
        <g' e'' c'''> |
      } \context Voice = SoloDown {
@@ -96,7 +76,7 @@ index 69a490c..2df87c5 100644
        <g g'>4.:32 ~
        <g g'>: ~
        <g g'>: ~
-@@ -193,7 +194,7 @@ ViolinoPrincipaleAutumnThree =  {
+@@ -194,7 +194,7 @@ ViolinoPrincipaleAutumnThree =  {
      } 	g16 r |
      % 90
      \tuplet 3/2 {
@@ -105,7 +85,7 @@ index 69a490c..2df87c5 100644
        c[ a e] 	c[ a e]
      } 	a16 r |
      \tuplet 3/2 {
-@@ -266,7 +267,7 @@ ViolinoPrincipaleAutumnThree =  {
+@@ -267,7 +267,7 @@ ViolinoPrincipaleAutumnThree =  {
      ges( a!  bes) |
      c( des  e!) |
      % 140

@@ -38,25 +38,3 @@ index 3435b76..82e503c 100644
      f |
      e ~ |
      e |
-diff --git a/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3.ly b/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3.ly
-index 69a490c..fb6846b 100644
---- a/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3.ly
-+++ b/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3.ly
-@@ -193,7 +193,7 @@ ViolinoPrincipaleAutumnThree =  {
-     } 	g16 r |
-     % 90
-     \tuplet 3/2 {
--      e''16[ d32( c b a]	gis16[ fis e]) 	gis![( b d]) |
-+      e''16[ d32( c b a]	gis16[ fis e]) 	gis![( b! d]) |
-       c[ a e] 	c[ a e]
-     } 	a16 r |
-     \tuplet 3/2 {
-@@ -266,7 +266,7 @@ ViolinoPrincipaleAutumnThree =  {
-     ges( a!  bes) |
-     c( des  e!) |
-     % 140
--    f8 ~ f32[ a f c]	a[ c a f] |
-+    f8[] ~ f32[ a f c]	a[ c a f] |
-     c16 f g4\trill |
-     f8 a'16_"Tutti" a a bes |
-     c8 a a |

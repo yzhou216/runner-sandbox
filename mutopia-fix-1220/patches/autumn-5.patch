@@ -1,30 +1,20 @@
 diff --git a/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-score.ly b/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-score.ly
-index aceba65..b5489be 100644
+index aceba65..7c14e6e 100644
 --- a/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-score.ly
 +++ b/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-score.ly
-@@ -23,6 +23,10 @@
+@@ -23,6 +23,7 @@
  
  % part=x
  %% score-only settings
 +#(set-global-staff-size 18)  % or bigger paper for score?
-+\paper {
-+  ragged-bottom = ##t
-+}
  % end
  
  \score {
 diff --git a/ftp/VivaldiA/O8/autumn/autumn-lys/autumn2d.ly b/ftp/VivaldiA/O8/autumn/autumn-lys/autumn2d.ly
-index 3435b76..82e503c 100644
+index 3435b76..2e39a27 100644
 --- a/ftp/VivaldiA/O8/autumn/autumn-lys/autumn2d.ly
 +++ b/ftp/VivaldiA/O8/autumn/autumn-lys/autumn2d.ly
-@@ -14,17 +14,17 @@ VioloncelloAutumnTwo =  {
-     cis2. ~ |
-     cis2. ~ |
-     cis2. (
--    c2. ) |
-+    c!2. ) |
-     d2. (
-     dis2. ) ~ |
+@@ -20,7 +20,7 @@ VioloncelloAutumnTwo =  {
      dis |
      ais ~ |
      ais (
@@ -33,8 +23,3 @@ index 3435b76..82e503c 100644
      g |
      gis ~ |
      gis (
--    g )|
-+    g! )|
-     f |
-     e ~ |
-     e |

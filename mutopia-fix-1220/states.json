@@ -2,7 +2,7 @@
  {
   "state": "rialto-0",
   "src": "bundle",
-  "sha": "ab84e79c4cf494c3b33ff01fe4d481208c9aa3ce",
+  "sha": "62a6d579dba5a2c557b5e7e8dd813d7b3e59d5d1",
   "piece": "GershwinG/rialto_ripples",
   "kind": "variant",
   "parent": "",
@@ -12,7 +12,7 @@
  {
   "state": "rialto-1",
   "src": "bundle",
-  "sha": "ab84e79c4cf494c3b33ff01fe4d481208c9aa3ce",
+  "sha": "62a6d579dba5a2c557b5e7e8dd813d7b3e59d5d1",
   "piece": "GershwinG/rialto_ripples",
   "kind": "variant",
   "parent": "rialto-0",
@@ -22,7 +22,7 @@
  {
   "state": "rialto-h",
   "src": "bundle",
-  "sha": "ab84e79c4cf494c3b33ff01fe4d481208c9aa3ce",
+  "sha": "62a6d579dba5a2c557b5e7e8dd813d7b3e59d5d1",
   "piece": "GershwinG/rialto_ripples",
   "kind": "commit",
   "parent": "rialto-1",
@@ -32,7 +32,7 @@
  {
   "state": "rialto-hb",
   "src": "bundle",
-  "sha": "ab84e79c4cf494c3b33ff01fe4d481208c9aa3ce",
+  "sha": "62a6d579dba5a2c557b5e7e8dd813d7b3e59d5d1",
   "piece": "GershwinG/rialto_ripples",
   "kind": "variant",
   "parent": "rialto-h",
@@ -42,7 +42,7 @@
  {
   "state": "rialto-o1",
   "src": "bundle",
-  "sha": "6fbe1c8a9e01bebdc618bcb1ac2bc192057f3eca",
+  "sha": "8ad90070ae307ba721c11e5f856bb95702ffb548",
   "piece": "GershwinG/rialto_ripples",
   "kind": "commit",
   "parent": "",
@@ -52,7 +52,7 @@
  {
   "state": "rialto-o2",
   "src": "bundle",
-  "sha": "04712318be501bfbd4db0788b4dd7e46f43a6f57",
+  "sha": "f7494ec0297f2c4b7205bb6894f913d7a762e501",
   "piece": "GershwinG/rialto_ripples",
   "kind": "commit",
   "parent": "",
@@ -62,7 +62,7 @@
  {
   "state": "autumn-0",
   "src": "bundle",
-  "sha": "18d6d1edc85a02bb34914cc3efab0f70c0f02ac6",
+  "sha": "2cd2ff2916e1fe687d1b951e4c6490e1c315796d",
   "piece": "VivaldiA/O8/autumn",
   "kind": "variant",
   "parent": "",
@@ -72,7 +72,7 @@
  {
   "state": "autumn-1",
   "src": "bundle",
-  "sha": "18d6d1edc85a02bb34914cc3efab0f70c0f02ac6",
+  "sha": "2cd2ff2916e1fe687d1b951e4c6490e1c315796d",
   "piece": "VivaldiA/O8/autumn",
   "kind": "variant",
   "parent": "autumn-0",
@@ -82,7 +82,7 @@
  {
   "state": "autumn-2",
   "src": "bundle",
-  "sha": "18d6d1edc85a02bb34914cc3efab0f70c0f02ac6",
+  "sha": "2cd2ff2916e1fe687d1b951e4c6490e1c315796d",
   "piece": "VivaldiA/O8/autumn",
   "kind": "variant",
   "parent": "autumn-1",
@@ -92,7 +92,7 @@
  {
   "state": "autumn-3",
   "src": "bundle",
-  "sha": "18d6d1edc85a02bb34914cc3efab0f70c0f02ac6",
+  "sha": "2cd2ff2916e1fe687d1b951e4c6490e1c315796d",
   "piece": "VivaldiA/O8/autumn",
   "kind": "variant",
   "parent": "autumn-2",
@@ -102,7 +102,7 @@
  {
   "state": "autumn-4",
   "src": "bundle",
-  "sha": "18d6d1edc85a02bb34914cc3efab0f70c0f02ac6",
+  "sha": "2cd2ff2916e1fe687d1b951e4c6490e1c315796d",
   "piece": "VivaldiA/O8/autumn",
   "kind": "variant",
   "parent": "autumn-3",
@@ -112,7 +112,7 @@
  {
   "state": "autumn-5",
   "src": "bundle",
-  "sha": "18d6d1edc85a02bb34914cc3efab0f70c0f02ac6",
+  "sha": "2cd2ff2916e1fe687d1b951e4c6490e1c315796d",
   "piece": "VivaldiA/O8/autumn",
   "kind": "variant",
   "parent": "autumn-4",
@@ -122,7 +122,7 @@
  {
   "state": "autumn-6",
   "src": "bundle",
-  "sha": "18d6d1edc85a02bb34914cc3efab0f70c0f02ac6",
+  "sha": "2cd2ff2916e1fe687d1b951e4c6490e1c315796d",
   "piece": "VivaldiA/O8/autumn",
   "kind": "variant",
   "parent": "autumn-5",
@@ -130,39 +130,19 @@
   "head": false
  },
  {
-  "state": "autumn-7",
-  "src": "bundle",
-  "sha": "18d6d1edc85a02bb34914cc3efab0f70c0f02ac6",
-  "piece": "VivaldiA/O8/autumn",
-  "kind": "variant",
-  "parent": "autumn-6",
-  "patch": "patches/autumn-7.patch",
-  "head": false
- },
- {
-  "state": "autumn-8",
-  "src": "bundle",
-  "sha": "18d6d1edc85a02bb34914cc3efab0f70c0f02ac6",
-  "piece": "VivaldiA/O8/autumn",
-  "kind": "variant",
-  "parent": "autumn-7",
-  "patch": "patches/autumn-8.patch",
-  "head": false
- },
- {
   "state": "autumn-h",
   "src": "bundle",
-  "sha": "18d6d1edc85a02bb34914cc3efab0f70c0f02ac6",
+  "sha": "2cd2ff2916e1fe687d1b951e4c6490e1c315796d",
   "piece": "VivaldiA/O8/autumn",
   "kind": "commit",
-  "parent": "autumn-8",
+  "parent": "autumn-6",
   "patch": "",
   "head": true
  },
  {
   "state": "autumn-hh",
   "src": "bundle",
-  "sha": "18d6d1edc85a02bb34914cc3efab0f70c0f02ac6",
+  "sha": "2cd2ff2916e1fe687d1b951e4c6490e1c315796d",
   "piece": "VivaldiA/O8/autumn",
   "kind": "variant",
   "parent": "autumn-h",
@@ -172,7 +152,7 @@
  {
   "state": "autumn-hk",
   "src": "bundle",
-  "sha": "18d6d1edc85a02bb34914cc3efab0f70c0f02ac6",
+  "sha": "2cd2ff2916e1fe687d1b951e4c6490e1c315796d",
   "piece": "VivaldiA/O8/autumn",
   "kind": "variant",
   "parent": "autumn-h",
@@ -182,7 +162,7 @@
  {
   "state": "autumn-hm",
   "src": "bundle",
-  "sha": "18d6d1edc85a02bb34914cc3efab0f70c0f02ac6",
+  "sha": "2cd2ff2916e1fe687d1b951e4c6490e1c315796d",
   "piece": "VivaldiA/O8/autumn",
   "kind": "variant",
   "parent": "autumn-h",
@@ -190,9 +170,19 @@
   "head": false
  },
  {
+  "state": "autumn-hl",
+  "src": "bundle",
+  "sha": "2cd2ff2916e1fe687d1b951e4c6490e1c315796d",
+  "piece": "VivaldiA/O8/autumn",
+  "kind": "variant",
+  "parent": "autumn-h",
+  "patch": "patches/autumn-hl.patch",
+  "head": false
+ },
+ {
   "state": "autumn-0k",
   "src": "bundle",
-  "sha": "18d6d1edc85a02bb34914cc3efab0f70c0f02ac6",
+  "sha": "2cd2ff2916e1fe687d1b951e4c6490e1c315796d",
   "piece": "VivaldiA/O8/autumn",
   "kind": "variant",
   "parent": "autumn-0",
@@ -202,7 +192,7 @@
  {
   "state": "autumn-o1",
   "src": "bundle",
-  "sha": "725a99ccdb7e64d1c4d6142e073629c2eba588a2",
+  "sha": "396e6a480371b45079657f80b00badc19e09b11c",
   "piece": "VivaldiA/O8/autumn",
   "kind": "commit",
   "parent": "",
@@ -212,7 +202,7 @@
  {
   "state": "autumn-o2",
   "src": "bundle",
-  "sha": "c861c2c75d7763d0b7aa5a1d63bc1bd2d32b4e95",
+  "sha": "a22b8e820003a7295e43fb3dae87e0d6708828e1",
   "piece": "VivaldiA/O8/autumn",
   "kind": "commit",
   "parent": "",
@@ -222,7 +212,7 @@
  {
   "state": "autumn-o3",
   "src": "bundle",
-  "sha": "a9c21f9e4e5fee299100774f95a6a5471d2a8260",
+  "sha": "1f71413b9d046853a4a8efcae47c8a2d0264a99a",
   "piece": "VivaldiA/O8/autumn",
   "kind": "commit",
   "parent": "",
@@ -232,7 +222,7 @@
  {
   "state": "autumn-o4",
   "src": "bundle",
-  "sha": "3e3877d3f65eacca57dc876b3e9a114327daaf55",
+  "sha": "39a6225d750576371982c4a045a4c72827fd3c46",
   "piece": "VivaldiA/O8/autumn",
   "kind": "commit",
   "parent": "",
@@ -242,7 +232,7 @@
  {
   "state": "autumn-o5",
   "src": "bundle",
-  "sha": "22b2e9d2ed9a9a350fd4e7c7dbccc3b57399b09b",
+  "sha": "195fe3b6cfd4e00d142f314a3e3aee291ee91326",
   "piece": "VivaldiA/O8/autumn",
   "kind": "commit",
   "parent": "",
@@ -252,7 +242,7 @@
  {
   "state": "autumn-o6",
   "src": "bundle",
-  "sha": "fd9020f07724f69801ae2644568c1f13210fbcff",
+  "sha": "616638755d5b1583125a602f7d2b344e2710c3cd",
   "piece": "VivaldiA/O8/autumn",
   "kind": "commit",
   "parent": "",
@@ -262,27 +252,7 @@
  {
   "state": "autumn-o7",
   "src": "bundle",
-  "sha": "7dde2d726f23d2d695d6a4eebe86a26a2e21832a",
-  "piece": "VivaldiA/O8/autumn",
-  "kind": "commit",
-  "parent": "",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "autumn-o8",
-  "src": "bundle",
-  "sha": "da4bd3e7a2447961ec4d7539e00e5a83d263fbb2",
-  "piece": "VivaldiA/O8/autumn",
-  "kind": "commit",
-  "parent": "",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "autumn-o9",
-  "src": "bundle",
-  "sha": "9bb1a500774386c58a02043e9752359850fdcb75",
+  "sha": "23436a7285ed89df0c1bc1225d60be954f83d5a2",
   "piece": "VivaldiA/O8/autumn",
   "kind": "commit",
   "parent": "",
@@ -292,7 +262,7 @@
  {
   "state": "kv594-0",
   "src": "bundle",
-  "sha": "18d6d1edc85a02bb34914cc3efab0f70c0f02ac6",
+  "sha": "2cd2ff2916e1fe687d1b951e4c6490e1c315796d",
   "piece": "MozartWA/KV594/Fantasia",
   "kind": "base",
   "parent": "",
@@ -302,7 +272,7 @@
  {
   "state": "kv594-1",
   "src": "bundle",
-  "sha": "e8f268d07a85273ba1d544b1a55b57891a9118dd",
+  "sha": "11fab7d11771d3bbb161532138e12f7fc66cfec9",
   "piece": "MozartWA/KV594/Fantasia",
   "kind": "commit",
   "parent": "kv594-0",
@@ -312,7 +282,7 @@
  {
   "state": "kv594-0x",
   "src": "bundle",
-  "sha": "18d6d1edc85a02bb34914cc3efab0f70c0f02ac6",
+  "sha": "2cd2ff2916e1fe687d1b951e4c6490e1c315796d",
   "piece": "MozartWA/KV594/Fantasia",
   "kind": "variant",
   "parent": "",
@@ -322,7 +292,7 @@
  {
   "state": "kv594-1x",
   "src": "bundle",
-  "sha": "e8f268d07a85273ba1d544b1a55b57891a9118dd",
+  "sha": "11fab7d11771d3bbb161532138e12f7fc66cfec9",
   "piece": "MozartWA/KV594/Fantasia",
   "kind": "variant",
   "parent": "kv594-0x",
@@ -332,7 +302,7 @@
  {
   "state": "remix-0",
   "src": "bundle",
-  "sha": "e8f268d07a85273ba1d544b1a55b57891a9118dd",
+  "sha": "11fab7d11771d3bbb161532138e12f7fc66cfec9",
   "piece": "SzervacA/REMIX_AE_I",
   "kind": "base",
   "parent": "",
@@ -342,7 +312,7 @@
  {
   "state": "remix-1",
   "src": "bundle",
-  "sha": "d660017dfa833428656e9caf9b3c1cade07040d1",
+  "sha": "0e36a63b7eb0b9a90777aba49619b772cd3044f1",
   "piece": "SzervacA/REMIX_AE_I",
   "kind": "commit",
   "parent": "remix-0",
@@ -352,7 +322,7 @@
  {
   "state": "remix-0x",
   "src": "bundle",
-  "sha": "e8f268d07a85273ba1d544b1a55b57891a9118dd",
+  "sha": "11fab7d11771d3bbb161532138e12f7fc66cfec9",
   "piece": "SzervacA/REMIX_AE_I",
   "kind": "variant",
   "parent": "",
@@ -362,7 +332,7 @@
  {
   "state": "remix-1x",
   "src": "bundle",
-  "sha": "d660017dfa833428656e9caf9b3c1cade07040d1",
+  "sha": "0e36a63b7eb0b9a90777aba49619b772cd3044f1",
   "piece": "SzervacA/REMIX_AE_I",
   "kind": "variant",
   "parent": "remix-0x",
@@ -372,7 +342,7 @@
  {
   "state": "glad-0",
   "src": "bundle",
-  "sha": "3e610b4e984ff7c49f73dc3d76639181239d349b",
+  "sha": "f73fd8005a59a0554078a569ba2b3923f726e474",
   "piece": "SousaJP/TheGladiator",
   "kind": "base",
   "parent": "",
@@ -382,7 +352,7 @@
  {
   "state": "glad-1",
   "src": "bundle",
-  "sha": "2133a63e8d084b74f82f00a0872c23c1898fd9db",
+  "sha": "e25fc24fbbc555f51a5b8ff78bf26afe4aa8f803",
   "piece": "SousaJP/TheGladiator",
   "kind": "commit",
   "parent": "glad-0",
@@ -392,7 +362,7 @@
  {
   "state": "eagle-0",
   "src": "bundle",
-  "sha": "3e610b4e984ff7c49f73dc3d76639181239d349b",
+  "sha": "f73fd8005a59a0554078a569ba2b3923f726e474",
   "piece": "SousaJP/TheInvincibleEagle",
   "kind": "base",
   "parent": "",
@@ -402,7 +372,7 @@
  {
   "state": "eagle-1",
   "src": "bundle",
-  "sha": "2133a63e8d084b74f82f00a0872c23c1898fd9db",
+  "sha": "e25fc24fbbc555f51a5b8ff78bf26afe4aa8f803",
   "piece": "SousaJP/TheInvincibleEagle",
   "kind": "commit",
   "parent": "eagle-0",
@@ -412,7 +382,7 @@
  {
   "state": "bell-0",
   "src": "bundle",
-  "sha": "3e610b4e984ff7c49f73dc3d76639181239d349b",
+  "sha": "f73fd8005a59a0554078a569ba2b3923f726e474",
   "piece": "SousaJP/TheLibertyBell",
   "kind": "base",
   "parent": "",
@@ -422,7 +392,7 @@
  {
   "state": "bell-1",
   "src": "bundle",
-  "sha": "2133a63e8d084b74f82f00a0872c23c1898fd9db",
+  "sha": "e25fc24fbbc555f51a5b8ff78bf26afe4aa8f803",
   "piece": "SousaJP/TheLibertyBell",
   "kind": "commit",
   "parent": "bell-0",
@@ -432,7 +402,7 @@
  {
   "state": "hrn3-0",
   "src": "bundle",
-  "sha": "2133a63e8d084b74f82f00a0872c23c1898fd9db",
+  "sha": "e25fc24fbbc555f51a5b8ff78bf26afe4aa8f803",
   "piece": "MozartWA/KV447/mozart-hrn-3",
   "kind": "base",
   "parent": "",
@@ -442,7 +412,7 @@
  {
   "state": "hrn3-1",
   "src": "bundle",
-  "sha": "fa5e4497470bb695e8e553757f8a40899e0d2fae",
+  "sha": "1d8931e3010103dfcfbe61f4202c2ba5e8eab7d7",
   "piece": "MozartWA/KV447/mozart-hrn-3",
   "kind": "commit",
   "parent": "hrn3-0",
@@ -452,7 +422,7 @@
  {
   "state": "romanze-0",
   "src": "bundle",
-  "sha": "fa5e4497470bb695e8e553757f8a40899e0d2fae",
+  "sha": "1d8931e3010103dfcfbe61f4202c2ba5e8eab7d7",
   "piece": "SchumannR/O28/romanze-op28-2",
   "kind": "base",
   "parent": "",
@@ -462,7 +432,7 @@
  {
   "state": "romanze-1",
   "src": "bundle",
-  "sha": "c89d1e85a890d27d6058f2a7e8e85f251a711ee5",
+  "sha": "0451d344a15ea9c8c864f41cc1eb47ccf6944139",
   "piece": "SchumannR/O28/romanze-op28-2",
   "kind": "commit",
   "parent": "romanze-0",
@@ -472,7 +442,7 @@
  {
   "state": "glad-m",
   "src": "bundle",
-  "sha": "d3de81b29086be3399c10c38981746f092b582c2",
+  "sha": "6cf8b654c687601ac4d1142184ace165f72d8cb8",
   "piece": "SousaJP/TheGladiator",
   "kind": "base",
   "parent": "",
@@ -482,7 +452,7 @@
  {
   "state": "eagle-m",
   "src": "bundle",
-  "sha": "d3de81b29086be3399c10c38981746f092b582c2",
+  "sha": "6cf8b654c687601ac4d1142184ace165f72d8cb8",
   "piece": "SousaJP/TheInvincibleEagle",
   "kind": "base",
   "parent": "",
@@ -492,7 +462,7 @@
  {
   "state": "bell-m",
   "src": "bundle",
-  "sha": "d3de81b29086be3399c10c38981746f092b582c2",
+  "sha": "6cf8b654c687601ac4d1142184ace165f72d8cb8",
   "piece": "SousaJP/TheLibertyBell",
   "kind": "base",
   "parent": "",
@@ -502,7 +472,7 @@
  {
   "state": "hrn3-m",
   "src": "bundle",
-  "sha": "d3de81b29086be3399c10c38981746f092b582c2",
+  "sha": "6cf8b654c687601ac4d1142184ace165f72d8cb8",
   "piece": "MozartWA/KV447/mozart-hrn-3",
   "kind": "base",
   "parent": "",
@@ -512,7 +482,7 @@
  {
   "state": "romanze-m",
   "src": "bundle",
-  "sha": "d3de81b29086be3399c10c38981746f092b582c2",
+  "sha": "6cf8b654c687601ac4d1142184ace165f72d8cb8",
   "piece": "SchumannR/O28/romanze-op28-2",
   "kind": "base",
   "parent": "",
