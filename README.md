@@ -23,3 +23,11 @@ the head and variants on ubuntu-latest with LilyPond 2.26.0.
   BCAplutonChoeur (vHhc), `^"Bassons"` of CGIair (vHbs), and the two
   `^"Hautbois"` of EFHgavotte/dessus2 (vHhb5, vHhb9, both vHhb); the
   combinations vDc and vHc.  Jobs ending in p engrave the David parts.
+- Round 1, run 51777979680: removing `^` clears the contact of
+  "Flûtes" (vDfl, A4 page 86) and of "Bassons" (vHbs, both papers) with
+  the same breaks and horizontal note positions; removing `\italic`
+  clears that of "Samuel disparaît" (vDsi, letter page 19) but moves
+  note heads of that system by up to 0.67 pt; the other variants leave
+  the contacts (vDsr and vDso are byte-identical to the head).
+- Round 2, on af75d4ae1fd3680cf8f91923b31720b540a1275c (the series with the two `^` removals before the
+  updates): heads, convert, check, commits, published.
