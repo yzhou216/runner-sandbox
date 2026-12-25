@@ -8,9 +8,10 @@
 # checks out master d3de81b29, merges site-rust (#1233), applies
 # mutopia-midi.patch, the unpushed commit that adds the player, and
 # mutopia-abegg.patch, the commit of #1235, and unpacks the shards of the
-# Pages run of master d3de81b29, so make engraves only the new piece
-# before it builds the site.  The tunnel starts first, so that the site is built for its
-# address.  A later push to the branch without [skip ci] ends the preview.
+# Pages run of master d3de81b29, kept as an artifact of this repository,
+# so make engraves only the new piece before it builds the site.  The
+# tunnel starts first, so that the site is built for its address.  A
+# later push to the branch without [skip ci] ends the preview.
 name: mutopia abegg preview
 on: push
 concurrency:
@@ -31,8 +32,9 @@ env:
   # Head of site-rust, MutopiaProject/MutopiaProject#1233, based on master
   # e47a25fe0; it merges into MASTER without conflicts
   COMMIT: d58185f030f1040ffcc30d52748b540fa3152be9
-  # Pages run of MASTER, whose shards expire on 2026-12-25 at 02:30 UTC
-  SHARDS_RUN: "51491875697"
+  # Run of this repository that kept the shards of the Pages run of MASTER
+  # as the artifact shards, which expires on 2027-01-23
+  SHARDS_RUN: "51670153500"
   # Piece that #1235 adds, and the directory that holds it.  make reads
   # PIECES and PIECES_UNDER from the environment, which would leave every
   # other piece out of the site (run 51225461014), so these names differ.
@@ -67,19 +69,11 @@ jobs:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/download-artifact@v8
         with:
-          pattern: shard-*
-          repository: MutopiaProject/MutopiaProject
+          name: shards
+          repository: ${{ github.repository }}
           run-id: ${{ env.SHARDS_RUN }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: mutopia/shards
-      # A copy of the shards in this repository, for later runs once the
-      # artifacts of the Pages run have expired
-      - uses: actions/upload-artifact@v7
-        with:
-          name: shards
-          path: mutopia/shards
-          retention-days: 30
-          compression-level: 0
       - working-directory: mutopia
         run: |
           mkdir --parents ../logs

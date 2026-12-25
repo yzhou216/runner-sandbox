@@ -1,4 +1,4 @@
-From b0160182ed584a2562400e539514c524f2cd67e3 Mon Sep 17 00:00:00 2001
+From 482057641db9505d4055754549208d65ed6f6e63 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 22 Dec 2026 16:46:04 -0800
 Subject: [PATCH] SchumannR/O1/abegg-variations: init
@@ -21,16 +21,16 @@ Print a treble clef at the second ending in bar 56, where neither
 edition has a clef.  Apply each dynamic to both hands in the MIDI
 output.
 ---
- .../O1/abegg-variations/abegg-variations.ly   | 1204 +++++++++++++++++
- 1 file changed, 1204 insertions(+)
+ .../O1/abegg-variations/abegg-variations.ly   | 1205 +++++++++++++++++
+ 1 file changed, 1205 insertions(+)
  create mode 100644 ftp/SchumannR/O1/abegg-variations/abegg-variations.ly
 
 diff --git a/ftp/SchumannR/O1/abegg-variations/abegg-variations.ly b/ftp/SchumannR/O1/abegg-variations/abegg-variations.ly
 new file mode 100644
-index 000000000..571e4df04
+index 0000000000..9a404e2a4b
 --- /dev/null
 +++ b/ftp/SchumannR/O1/abegg-variations/abegg-variations.ly
-@@ -0,0 +1,1204 @@
+@@ -0,0 +1,1205 @@
 +\version "2.26.0"
 +
 +\header {
@@ -214,9 +214,10 @@ index 000000000..571e4df04
 +    % staff under one slur and is written as one cross-staff voice.
 +    % The long arc over the melody is a phrasing slur from cis'16 to d'' in
 +    % bar 51.  LilyPond cannot end a slur in another voice, so it starts here
-+    % on e'8, the first note of the melody voice.  The short slur from e' to
-+    % g' is printed below it.
-+    << { \voiceTwo cis'16-3 bes-2 \change Staff = "lower" a16 e cis bes, a,-1 g, e,-1 cis, bes,, a,,) \change Staff = "upper" } \new Voice = "p03s5mel" { \voiceOne s8 e'8-1\p\<\(( g'8-2)-"marcato" bes'8\!\cresc <a' cis''>4-> } \new Voice = "p03s5in" { \voiceTwo s8 r8 g'4 <a' cis''>8 g'8( } >> \oneVoice |  % 50
++    % on e'8, the first note of the melody voice.  The source ties e'8 (beamed,
++    % stem up) to a hollow e'2 with a down stem; the e'8 is written in both
++    % voices so that the slur and the tie each stay in one voice.
++    << { \voiceTwo cis'16-3 bes-2 \change Staff = "lower" a16 e cis bes, a,-1 g, e,-1 cis, bes,, a,,) \change Staff = "upper" } \new Voice = "p03s5mel" { \voiceOne s8 e'8-1\p\<\( g'8-2-"marcato" bes'8\!\cresc <a' cis''>4-> } \new Voice { \voiceTwo s8 e'8~ e'2 } \new Voice = "p03s5in" { \voiceTwo s2 <a' cis''>8 g'8( } >> \oneVoice |  % 50
 +    % The sharp of cis''' in beat 1.5 (printed c'' under the 8va) also holds
 +    % for cis'' in beat 2.5, at the same staff position.
 +    << { \voiceTwo s8 \ottava #1 cis'''16 <g'' e'''> d''' f'' \ottava #0 cis'' <g' e''> d'' e' f' g' } \context Voice = "p03s5mel" { \voiceOne d''8-.\) a'''8\sf f'''8 a''8\sf f''8 b'8( } \context Voice = "p03s5in" { \voiceTwo f'8) } >> \oneVoice |  % 51
@@ -265,7 +266,7 @@ index 000000000..571e4df04
 +    << { \voiceOne \after 8. \! d'4\< dis'4 e'4 } \new Voice { \voiceTwo r16 <f gis>8 <f gis>16 r16 <fis a>8 <fis a>16 r16 <g a>8 <g a>16 } >> \oneVoice |  % 74
 +    << { \voiceOne f'4) cis'4( d'4 } \new Voice { \voiceTwo r16 <f a>8 <f a>16 r16 <g bes>8 <g bes>16 r16 <f a>8 <f a>16 } >> \oneVoice |  % 75
 +    << { \voiceOne c'4 bes4) b4( } \new Voice { \voiceTwo r16 <d a>8 <d a>16 r16 <d g>8 <d g>16 r16 <d f>8 <d f>16 } >> \oneVoice |  % 76
-+    << { \voiceOne c'4\dimText "poco a poco" b4 c'4 } \new Voice { \voiceTwo r16 <c f>8 <c f>16 r16 <d f>8 <d f>16 r16 <c f>8 <c f>16 } >> \oneVoice |  % 77
++    << { \voiceOne \after 8 \dimText "poco a poco" c'4 b4 c'4 } \new Voice { \voiceTwo r16 <c f>8 <c f>16 r16 <d f>8 <d f>16 r16 <c f>8 <c f>16 } >> \oneVoice |  % 77
 +    << { \voiceOne b4\< \after 16 \> c'4\! \after 8. \! b4) } \new Voice { \voiceTwo r16 <d f>8 <d f>16 r16 <d f>8 <d f>16 r16 <d f>8 <d f>16 } >> \oneVoice |  % 78
 +    << { \voiceOne <bes c'>4->\decresc <bes c'>4-> <bes c'>4-> } \new Voice { \voiceTwo r16 <c g>8 <c g>16 r16 <c fis>8 <c fis>16 r16 <c g>8 <c g>16 } >> \oneVoice |  % 79
 +    \alternative {
