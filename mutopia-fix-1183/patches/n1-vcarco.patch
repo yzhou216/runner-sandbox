@@ -1,0 +1,13 @@
+diff --git i/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/iv-violoncello.ily w/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/iv-violoncello.ily
+index dc233d6257..ac4ce0fe1d 100644
+--- i/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/iv-violoncello.ily
++++ w/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/iv-violoncello.ily
+@@ -231,7 +231,7 @@ celloFourthMov =  \relative e, {
+   | c' d, c' d,
+   | c' r r2
+   | g4-\markup { \italic cresc. } r g r
+-  | g r r b,\ff^\markup { arco }
++  | g r r b,\ff-\markup { arco }
+   | c r d r
+   | g r r2
+   | R1
