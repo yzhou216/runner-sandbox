@@ -1,0 +1,288 @@
+[
+ {
+  "state": "k-bd729",
+  "piece": "MozartWA/KV130/k130",
+  "sha": "bd729a00e9e7de6c1269d2e7bed19dd8661a284e",
+  "pnc": true
+ },
+ {
+  "state": "k-dde78",
+  "piece": "MozartWA/KV130/k130",
+  "sha": "dde78269d29b56ec69f758113eec3b1eaad947a8",
+  "pnc": true,
+  "parent": "k-bd729"
+ },
+ {
+  "state": "k-51668",
+  "piece": "MozartWA/KV130/k130",
+  "sha": "5166852b3d7c8fa36d23efccd26eb8f211493ae1",
+  "pnc": true
+ },
+ {
+  "state": "k-51668-it",
+  "piece": "MozartWA/KV130/k130",
+  "sha": "5166852b3d7c8fa36d23efccd26eb8f211493ae1",
+  "pnc": true,
+  "parent": "k-51668",
+  "patch": "patches/k-5166852b3-it.diff"
+ },
+ {
+  "state": "k-51668-up",
+  "piece": "MozartWA/KV130/k130",
+  "sha": "5166852b3d7c8fa36d23efccd26eb8f211493ae1",
+  "pnc": true,
+  "parent": "k-51668",
+  "patch": "patches/k-5166852b3-up.diff"
+ },
+ {
+  "state": "k-head",
+  "piece": "MozartWA/KV130/k130",
+  "sha": "a3b6bcd6477e206697136e954bb6afa0e54003ae",
+  "pnc": true
+ },
+ {
+  "state": "k-head-it",
+  "piece": "MozartWA/KV130/k130",
+  "sha": "a3b6bcd6477e206697136e954bb6afa0e54003ae",
+  "pnc": true,
+  "parent": "k-head",
+  "patch": "patches/k-a3b6bcd64-it.diff"
+ },
+ {
+  "state": "k-head-up",
+  "piece": "MozartWA/KV130/k130",
+  "sha": "a3b6bcd6477e206697136e954bb6afa0e54003ae",
+  "pnc": true,
+  "parent": "k-head",
+  "patch": "patches/k-a3b6bcd64-up.diff"
+ },
+ {
+  "state": "n1-76114",
+  "piece": "HaydnFJ/O76/op76-n1",
+  "sha": "76114dfe0784c8e35426b72fead3f4e1a9eb9712",
+  "pnc": true
+ },
+ {
+  "state": "n1-0ad53",
+  "piece": "HaydnFJ/O76/op76-n1",
+  "sha": "0ad5322bc14642bfb96258ee66fbb3ee1dcb5e17",
+  "pnc": true,
+  "parent": "n1-76114"
+ },
+ {
+  "state": "n1-0ad53-a142",
+  "piece": "HaydnFJ/O76/op76-n1",
+  "sha": "0ad5322bc14642bfb96258ee66fbb3ee1dcb5e17",
+  "pnc": true,
+  "parent": "n1-0ad53",
+  "patch": "patches/n1-0ad5322bc-a142.diff"
+ },
+ {
+  "state": "n1-76114-it",
+  "piece": "HaydnFJ/O76/op76-n1",
+  "sha": "76114dfe0784c8e35426b72fead3f4e1a9eb9712",
+  "pnc": true,
+  "parent": "n1-76114",
+  "patch": "patches/n1-76114dfe0-it.diff"
+ },
+ {
+  "state": "n1-76114-arco",
+  "piece": "HaydnFJ/O76/op76-n1",
+  "sha": "76114dfe0784c8e35426b72fead3f4e1a9eb9712",
+  "pnc": true,
+  "parent": "n1-76114",
+  "patch": "patches/n1-76114dfe0-arco.diff"
+ },
+ {
+  "state": "n1-head",
+  "piece": "HaydnFJ/O76/op76-n1",
+  "sha": "a3b6bcd6477e206697136e954bb6afa0e54003ae",
+  "pnc": true
+ },
+ {
+  "state": "n1-head-it",
+  "piece": "HaydnFJ/O76/op76-n1",
+  "sha": "a3b6bcd6477e206697136e954bb6afa0e54003ae",
+  "pnc": true,
+  "parent": "n1-head",
+  "patch": "patches/n1-a3b6bcd64-it.diff"
+ },
+ {
+  "state": "n2-f5d0c",
+  "piece": "HaydnFJ/O76/op76-n2",
+  "sha": "f5d0c82e473d752d357bb05584f70069e0fb1eaf",
+  "pnc": true
+ },
+ {
+  "state": "n2-5baad",
+  "piece": "HaydnFJ/O76/op76-n2",
+  "sha": "5baad6b1cdeb53750d966897ffebcd8aa1760cf3",
+  "pnc": true,
+  "parent": "n2-f5d0c"
+ },
+ {
+  "state": "n2-0a6cf",
+  "piece": "HaydnFJ/O76/op76-n2",
+  "sha": "0a6cf992b3e48236e35ce25312d57795a7935e5c",
+  "pnc": true,
+  "parent": "n2-5baad"
+ },
+ {
+  "state": "n2-02a68",
+  "piece": "HaydnFJ/O76/op76-n2",
+  "sha": "02a68b289693b0a952ce9af2362644e324455289",
+  "pnc": true,
+  "parent": "n2-0a6cf"
+ },
+ {
+  "state": "n2-5baad-vcit",
+  "piece": "HaydnFJ/O76/op76-n2",
+  "sha": "5baad6b1cdeb53750d966897ffebcd8aa1760cf3",
+  "pnc": true,
+  "parent": "n2-5baad",
+  "patch": "patches/n2-5baad6b1c-vcit.diff"
+ },
+ {
+  "state": "n2-5baad-it",
+  "piece": "HaydnFJ/O76/op76-n2",
+  "sha": "5baad6b1cdeb53750d966897ffebcd8aa1760cf3",
+  "pnc": true,
+  "parent": "n2-5baad",
+  "patch": "patches/n2-5baad6b1c-it.diff"
+ },
+ {
+  "state": "n2-5baad-up",
+  "piece": "HaydnFJ/O76/op76-n2",
+  "sha": "5baad6b1cdeb53750d966897ffebcd8aa1760cf3",
+  "pnc": true,
+  "parent": "n2-5baad",
+  "patch": "patches/n2-5baad6b1c-up.diff"
+ },
+ {
+  "state": "n2-head",
+  "piece": "HaydnFJ/O76/op76-n2",
+  "sha": "a3b6bcd6477e206697136e954bb6afa0e54003ae",
+  "pnc": true
+ },
+ {
+  "state": "n2-head-it",
+  "piece": "HaydnFJ/O76/op76-n2",
+  "sha": "a3b6bcd6477e206697136e954bb6afa0e54003ae",
+  "pnc": true,
+  "parent": "n2-head",
+  "patch": "patches/n2-a3b6bcd64-it.diff"
+ },
+ {
+  "state": "n2-head-up",
+  "piece": "HaydnFJ/O76/op76-n2",
+  "sha": "a3b6bcd6477e206697136e954bb6afa0e54003ae",
+  "pnc": true,
+  "parent": "n2-head",
+  "patch": "patches/n2-a3b6bcd64-up.diff"
+ },
+ {
+  "state": "n3-02a68",
+  "piece": "HaydnFJ/O76/op76-n3",
+  "sha": "02a68b289693b0a952ce9af2362644e324455289",
+  "pnc": true,
+  "exact": true
+ },
+ {
+  "state": "n3-7573b",
+  "piece": "HaydnFJ/O76/op76-n3",
+  "sha": "7573bfe09d665d2ee84aae47e30b819c7b3e978b",
+  "pnc": true,
+  "parent": "n3-02a68",
+  "exact": true
+ },
+ {
+  "state": "n3-02a68-es39",
+  "piece": "HaydnFJ/O76/op76-n3",
+  "sha": "02a68b289693b0a952ce9af2362644e324455289",
+  "pnc": true,
+  "parent": "n3-02a68",
+  "patch": "patches/n3-02a68b289-es39.diff",
+  "exact": true
+ },
+ {
+  "state": "n3-7573b-es39back",
+  "piece": "HaydnFJ/O76/op76-n3",
+  "sha": "7573bfe09d665d2ee84aae47e30b819c7b3e978b",
+  "pnc": true,
+  "parent": "n3-7573b",
+  "patch": "patches/n3-7573bfe09-es39back.diff",
+  "exact": true
+ },
+ {
+  "state": "n4-5baad",
+  "piece": "HaydnFJ/O76/op76-n4",
+  "sha": "5baad6b1cdeb53750d966897ffebcd8aa1760cf3",
+  "pnc": true
+ },
+ {
+  "state": "n4-5baad-it",
+  "piece": "HaydnFJ/O76/op76-n4",
+  "sha": "5baad6b1cdeb53750d966897ffebcd8aa1760cf3",
+  "pnc": true,
+  "parent": "n4-5baad",
+  "patch": "patches/n4-5baad6b1c-it.diff"
+ },
+ {
+  "state": "n4-head",
+  "piece": "HaydnFJ/O76/op76-n4",
+  "sha": "a3b6bcd6477e206697136e954bb6afa0e54003ae",
+  "pnc": true
+ },
+ {
+  "state": "n4-head-it",
+  "piece": "HaydnFJ/O76/op76-n4",
+  "sha": "a3b6bcd6477e206697136e954bb6afa0e54003ae",
+  "pnc": true,
+  "parent": "n4-head",
+  "patch": "patches/n4-a3b6bcd64-it.diff"
+ },
+ {
+  "state": "n6-5baad",
+  "piece": "HaydnFJ/O76/op76-n6",
+  "sha": "5baad6b1cdeb53750d966897ffebcd8aa1760cf3",
+  "pnc": true
+ },
+ {
+  "state": "n6-5baad-it",
+  "piece": "HaydnFJ/O76/op76-n6",
+  "sha": "5baad6b1cdeb53750d966897ffebcd8aa1760cf3",
+  "pnc": true,
+  "parent": "n6-5baad",
+  "patch": "patches/n6-5baad6b1c-it.diff"
+ },
+ {
+  "state": "n6-5baad-vcpocof",
+  "piece": "HaydnFJ/O76/op76-n6",
+  "sha": "5baad6b1cdeb53750d966897ffebcd8aa1760cf3",
+  "pnc": true,
+  "parent": "n6-5baad",
+  "patch": "patches/n6-5baad6b1c-vcpocof.diff"
+ },
+ {
+  "state": "n6-head",
+  "piece": "HaydnFJ/O76/op76-n6",
+  "sha": "a3b6bcd6477e206697136e954bb6afa0e54003ae",
+  "pnc": true
+ },
+ {
+  "state": "n6-head-it",
+  "piece": "HaydnFJ/O76/op76-n6",
+  "sha": "a3b6bcd6477e206697136e954bb6afa0e54003ae",
+  "pnc": true,
+  "parent": "n6-head",
+  "patch": "patches/n6-a3b6bcd64-it.diff"
+ },
+ {
+  "state": "n6-head-vcpocof",
+  "piece": "HaydnFJ/O76/op76-n6",
+  "sha": "a3b6bcd6477e206697136e954bb6afa0e54003ae",
+  "pnc": true,
+  "parent": "n6-head",
+  "patch": "patches/n6-a3b6bcd64-vcpocof.diff"
+ }
+]

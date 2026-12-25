@@ -1,0 +1,60 @@
+--- a/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/iv-viola.ily
++++ b/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/iv-viola.ily
+@@ -236,7 +236,7 @@
+   | d' fis, d' fis,
+   | d' r r2
+   | <b d>4-\markup { \italic cresc. } r <b d> r
+-  | <b d> r r d'4\f^\markup { arco }
++  | <b d> r r d'4\f-\markup { arco }
+   | \tuplet 3/2 { e8[-. d-. c]-. b[-. a-. g]-. fis[-. e-. d]-. c[-. b-. a]-. }
+   | g4 r r b\p^\markup { pizz. }
+   | d b d b
+@@ -246,7 +246,7 @@
+   | d' fis, d' fis,
+   | d' r r2
+   | <b d>4-\markup { \italic cresc. } r <b d> r
+-  | <b d> r r d'4\ff^\markup { arco }
++  | <b d> r r d'4\ff-\markup { arco }
+   | \tuplet 3/2 { e8[-. d-. c]-. b[-. a-. g]-. fis[-. e-. d]-. c[-. b-. a]-. }
+   | g4 r r2
+   | R1
+--- a/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/iv-violin2.ily
++++ b/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/iv-violin2.ily
+@@ -236,7 +236,7 @@
+   | fis a fis a
+   | fis a c g
+   | d-\markup { \italic cresc. } b' g d'
+-  | b g' r g\f^\markup { arco }
++  | b g' r g\f-\markup { arco }
+   | \tuplet 3/2 { g8[-. fis-. e]-. d[-. c-. b]-. a[-. g-. fis]-. e[-. d-. c]-. }
+   | b4 r r b'\p^\markup { pizz. }
+   | g b g b
+@@ -246,7 +246,7 @@
+   | fis a fis a
+   | fis a c g
+   | d-\markup { \italic cresc. } b' g d'
+-  | b g' r g\ff^\markup { arco }
++  | b g' r g\ff-\markup { arco }
+   | \tuplet 3/2 { g8[-. fis-. e]-. d[-. c-. b]-. a[-. g-. fis]-. e[-. d-. c]-. }
+   | b4-. d-. g-. d-.
+   | b-. d-. g-. d-.
+--- a/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/iv-violoncello.ily
++++ b/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/iv-violoncello.ily
+@@ -221,7 +221,7 @@
+   | c'! d, c' d,
+   | c' r r2
+   | g4-\markup { \italic cresc. } r g r
+-  | g r r b,\f^\markup { arco }
++  | g r r b,\f-\markup { arco }
+   | c r d r
+   | g, r r g'\p^\markup { pizz. }
+   | b g b g
+@@ -231,7 +231,7 @@
+   | c' d, c' d,
+   | c' r r2
+   | g4-\markup { \italic cresc. } r g r
+-  | g r r b,\ff^\markup { arco }
++  | g r r b,\ff-\markup { arco }
+   | c r d r
+   | g r r2
+   | R1
