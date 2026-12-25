@@ -1,0 +1,22 @@
+diff --git a/ftp/BachJS/BWV662/bwv662/bwv662.ly b/ftp/BachJS/BWV662/bwv662/bwv662.ly
+index 8c0b540170..4d7b03ac0e 100644
+--- a/ftp/BachJS/BWV662/bwv662/bwv662.ly
++++ b/ftp/BachJS/BWV662/bwv662/bwv662.ly
+@@ -172,7 +172,7 @@ alt = {
+     h16 fis' e d e fis
+     \once \override TextScript.extra-offset = #'( 0.4 . -0.4 ) fis^\markup { \teeny \natural }^\prall e32 fis g16 e d cis d e e\prall d32 e
+     %% Takt 25 ==================================================
+-    fis16 \slx h gis! a h gis a \slx cis a32 gis a h e,16 d cis h \override Stem.details.beamed-lengths = #'( 3.6 ) a gis a h
++    fis16 \slx h gis a h gis a \slx cis a32 gis a h e,16 d cis h \override Stem.details.beamed-lengths = #'( 3.6 ) a gis a h
+     \revert Stem.details.beamed-lengths e,8 a' \slx a fis \slx fis d \slx d h gis'4 fis8
+     e16 cis' h a gis fis eis \slx a fis gis8 eis! fis16 gis gis a
+     a16 h32 a gis16 a32 h eis,8. fis16 fis8 fis gis ais
+@@ -207,7 +207,7 @@ tenor = {
+     cis8 fis \slx fis d \slx d h \slx h gis e'4 d8
+     \repeat volta 2 {
+       cis4 h cis8. h16 cis dis dis cis32 dis
+-      e4 cis~ cis8 h cis \slx gis' dis!
++      e4 cis~ cis8 h cis \slx gis' dis
+       e16 h e4 dis8_\turn e8 h16 a h cis
+       \once \override Script.extra-offset = #'(0 . -1.8 )
+       \once \override TextScript.extra-offset = #'( 0.4 . 1.6 ) cis_\markup { \teeny \natural }_\prall h32 cis

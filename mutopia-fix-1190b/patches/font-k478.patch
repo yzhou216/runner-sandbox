@@ -1,0 +1,119 @@
+diff --git a/ftp/MozartWA/KV478/k478/k478-lys/defs.ly b/ftp/MozartWA/KV478/k478/k478-lys/defs.ly
+index 767d2d1ba6..168241a5f5 100644
+--- a/ftp/MozartWA/KV478/k478/k478-lys/defs.ly
++++ b/ftp/MozartWA/KV478/k478/k478-lys/defs.ly
+@@ -26,7 +26,7 @@ staccato = \markup { \italic "staccato" }
+ legato = \markup { \italic "legato" }
+ pizz = \markup "pizz."
+ arco = \markup "arco"
+-crescText = \markup { \italic "cresc." }
++crescText = \markup { "cresc." }
+ dimText = \markup { \italic "dim." }
+ ritText = \markup { \italic "rit." }
+ 
+diff --git a/ftp/MozartWA/KV478/k478/k478-lys/k478-piano-1.ly b/ftp/MozartWA/KV478/k478/k478-lys/k478-piano-1.ly
+index 8362cabf0d..ca12ea9b55 100644
+--- a/ftp/MozartWA/KV478/k478/k478-lys/k478-piano-1.ly
++++ b/ftp/MozartWA/KV478/k478/k478-lys/k478-piano-1.ly
+@@ -604,7 +604,7 @@ pianoDynamicsI = {
+   | s2.-\p s4-\sf
+   | s1-\p
+   | \skip 1*10
+-  | s1-\markup { \dynamic "p" \italic "dolce" }
++  | s1-\markup { \dynamic "p" "dolce" }
+   | \skip 1*3
+   | s1-\f
+   | \skip 1*10
+@@ -666,7 +666,7 @@ pianoDynamicsI = {
+   | \skip 1*12
+ 
+   % 197
+-  | s1-\markup { \dynamic "p" \italic "dolce" }
++  | s1-\markup { \dynamic "p" "dolce" }
+   | \skip 1*3
+   | s1-\f
+   | \skip 1*3
+@@ -688,6 +688,6 @@ pianoDynamicsI = {
+   | \skip 1*4
+   | s1-\crescText
+   | \skip 1*2
+-  | s1-\markup { \dynamic "ff" \italic "legato" }
++  | s1-\markup { \dynamic "ff" "legato" }
+   | \skip 1*12
+ }
+diff --git a/ftp/MozartWA/KV478/k478/k478-lys/k478-piano-3.ly b/ftp/MozartWA/KV478/k478/k478-lys/k478-piano-3.ly
+index 69e7facf26..6c9b543748 100644
+--- a/ftp/MozartWA/KV478/k478/k478-lys/k478-piano-3.ly
++++ b/ftp/MozartWA/KV478/k478/k478-lys/k478-piano-3.ly
+@@ -771,7 +771,7 @@ pianoDynamicsIII = {
+ 
+   s4-\p
+   | \skip 1*8
+-  | s1-\markup { \dynamic "f" \italic "legato" }
++  | s1-\markup { \dynamic "f" "legato" }
+   | \skip 1*6
+   | s8 s8-\p s2.
+   | \skip 1*17
+@@ -782,7 +782,7 @@ pianoDynamicsIII = {
+   | \skip 1*5
+   | s1-\p
+   | \skip 1*15
+-  | s1-\markup { \italic "dolce" }
++  | s1-\markup { "dolce" }
+   | \skip 1*6
+   | s1-\f
+   | \skip 1*7
+@@ -796,7 +796,7 @@ pianoDynamicsIII = {
+   % 87
+   | s1-\p
+   | \skip 1*13
+-  | s1-\markup { \dynamic "f" \italic "legato" }
++  | s1-\markup { \dynamic "f" "legato" }
+   | \skip 1*17
+   | s8 s4.-\p s2
+   | \skip 1*11
+@@ -804,7 +804,7 @@ pianoDynamicsIII = {
+   | \skip 1*3
+   | s2. s4-\p
+   | \skip 1*8
+-  | s1-\markup { \dynamic "f" \italic "legato" }
++  | s1-\markup { \dynamic "f" "legato" }
+   | \skip 1*6
+   | s8 s4.-\p s2
+   | \skip 1*17
+@@ -812,7 +812,7 @@ pianoDynamicsIII = {
+   | \skip 1*3
+   | s2. s4-\f
+   | \skip 1*5
+-  | s1-\markup { \dynamic "f" \italic "legato" }
++  | s1-\markup { \dynamic "f" "legato" }
+   | \skip 1*14
+   | s2 s8 s4.-\p
+   | \skip 1*3
+@@ -822,7 +822,7 @@ pianoDynamicsIII = {
+   % 208
+   | s1-\f
+   | \skip 1*8
+-  | s1-\markup { \italic "legato" }
++  | s1-\markup { "legato" }
+   | \skip 1*5
+   | s2 s2-\sf
+   | s4 s2.-\p
+@@ -843,7 +843,7 @@ pianoDynamicsIII = {
+   | s1
+   | s1-\markup { \dynamic "p" \italic "legato" }
+   | \skip 1*13
+-  | s1-\markup { \dynamic "f" \italic "legato" }
++  | s1-\markup { \dynamic "f" "legato" }
+   | \skip 1*16
+   | s1-\p
+   | \skip 1*24
+@@ -851,7 +851,7 @@ pianoDynamicsIII = {
+   | \skip 1*7
+ 
+   % 330
+-  | s1-\markup { \dynamic "f" \italic "legato" }
++  | s1-\markup { \dynamic "f" "legato" }
+   | \skip 1*11
+   | s2. s4-\p
+   | \skip 1*6

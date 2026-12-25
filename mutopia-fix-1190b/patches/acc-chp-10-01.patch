@@ -1,0 +1,62 @@
+diff --git a/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-a4.ly b/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-a4.ly
+index d119df62ff..ae3e02cabe 100644
+--- a/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-a4.ly
++++ b/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-a4.ly
+@@ -3433,7 +3433,7 @@ rechts = \context Staff \relative c'{
+   r%N
+   b%N
+   -1%F
+-  e!%N
++  e%N
+   -2%F
+   g%N
+   -3%F
+@@ -3728,7 +3728,7 @@ links =  \context Staff \relative c{
+   \break\bar ""
+   <a a'>                                           % TAKT 18
+   <gis gis'>1                                      % TAKT 19
+-  <a a'>2 <g! g'!>                                 % TAKT 20
++  <a a'>2 <g! g'>                                 % TAKT 20
+   %\set Score.skipTypesetting = ##f
+   <f f'>1 ~                                        % TAKT 21
+   <f f'>                                           % TAKT 22
+@@ -3801,7 +3801,7 @@ links =  \context Staff \relative c{
+   #(Text 2.9 1.4 #t)
+   <fis fis'>-\markup { \finger 4 }                 % TAKT 63
+   #(Text 3 1.7 #t)
+-  <f! f'!>-\markup { \finger 5 - \finger 4 }       % TAKT 64
++  <f! f'>-\markup { \finger 5 - \finger 4 }       % TAKT 64
+   #(Text 3 5.2 #t)
+   <e e'>-\markup { \finger 1 - \finger 5 } ~       % TAKT 65
+   <e' e'>-\markup { \finger 5 - \finger 4 }        % TAKT 66
+diff --git a/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-let.ly b/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-let.ly
+index 0869202915..73fd742c86 100644
+--- a/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-let.ly
++++ b/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-let.ly
+@@ -3427,7 +3427,7 @@ rechts = \context Staff \relative c'{
+   r%N
+   b%N
+   -1%F
+-  e!%N
++  e%N
+   -2%F
+   g%N
+   -3%F
+@@ -3727,7 +3727,7 @@ links =  \context Staff \relative c{
+   \break\bar ""
+   <a a'>                                           % Takt 18
+   <gis gis'>1                                      % Takt 19
+-  <a a'>2 <g! g'!>                                 % Takt 20
++  <a a'>2 <g! g'>                                 % Takt 20
+   %\set Score.skipTypesetting = ##f
+   <f f'>1 ~                                        % Takt 21
+   <f f'>                                           % Takt 22
+@@ -3814,7 +3814,7 @@ links =  \context Staff \relative c{
+   #(Text 2.9 1.4 #t)
+   <fis fis'>-\markup { \finger 4 }                 % Takt 63
+   #(Text 3 1.7 #t)
+-  <f! f'!>-\markup { \finger 5 - \finger 4 }       % Takt 64
++  <f! f'>-\markup { \finger 5 - \finger 4 }       % Takt 64
+   #(Text 3 5.2 #t)
+   <e e'>-\markup { \finger 1 - \finger 5 } ~       % Takt 65
+   <e' e'>-\markup { \finger 5 - \finger 4 }        % Takt 66

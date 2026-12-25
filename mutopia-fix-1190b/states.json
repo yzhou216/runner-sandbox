@@ -1,29 +1,1046 @@
 [
  {
-  "state": "chp1-v4",
-  "sha": "5ef70e1a350b2d74cac953ab56c852f457ff50f8",
+  "state": "bwv-1004_3_sarabanda-2-bd6eff9",
+  "sha": "bd6eff9bc0850c8777b76aea5e24748e76737480",
+  "piece": "BachJS/BWV1004/bwv-1004_3_sarabanda",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "bwv1030-3-02bbf5b",
+  "sha": "02bbf5b81404b72c41c6bb23005ebc94b598e82c",
+  "piece": "BachJS/BWV1030/bwv1030",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "contrapunctusXII-2-41e3339",
+  "sha": "41e33395271c301403524a4ba238deb3be3ed4e2",
+  "piece": "BachJS/BWV1080/contrapunctusXII",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "contrapunctusXVI-2-ce317d2",
+  "sha": "ce317d2d37bf2509f7cdcd640fdcd090345d624b",
+  "piece": "BachJS/BWV1080/contrapunctusXVI",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "contrapunctusXVII-4-9514d80",
+  "sha": "9514d80eeebcf894cad51b302ba85c0222a18161",
+  "piece": "BachJS/BWV1080/contrapunctusXVII",
+  "kind": "commit",
+  "parent": "cp17-v1",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "rectus-2-5d5ad72",
+  "sha": "5d5ad7279e20f45db0bfd18d4d08d508187394c1",
+  "piece": "BachJS/BWV1080/rectus",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "SonataIV-2-cf9ea2f",
+  "sha": "cf9ea2f10dd35b607432c460f44f77b0a1fddb9b",
+  "piece": "BachJS/BWV528/SonataIV",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "bwv544-4-cf6a08d",
+  "sha": "cf6a08d0aa6bd5abe2a3304c776d46155825bbbd",
+  "piece": "BachJS/BWV544/bwv544",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "bwv605-2-0061e10",
+  "sha": "0061e10c95ad11012c6696b3992be54bb32caeb9",
+  "piece": "BachJS/BWV605/bwv605",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "bwv616-2-2c12e05",
+  "sha": "2c12e0588c09566a9cab9c14c5316809c7b07da9",
+  "piece": "BachJS/BWV616/bwv616",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "bwv617-3-eb9c872",
+  "sha": "eb9c8728a8bb9ed05d90ba02d1acb7ea9250a008",
+  "piece": "BachJS/BWV617/bwv617",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "bwv618-2-6aa6222",
+  "sha": "6aa6222d485caa0ad528ab2f00391cb676806d32",
+  "piece": "BachJS/BWV618/bwv618",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "bwv624-2-1c401c5",
+  "sha": "1c401c58d56f3e2a7e095a36938cb712851964d0",
+  "piece": "BachJS/BWV624/bwv624",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "bwv635-2-1e65180",
+  "sha": "1e65180d9b654d6f8c9aa921623f620934fb0cd5",
+  "piece": "BachJS/BWV635/bwv635",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "bwv638-2-85d60d7",
+  "sha": "85d60d768382120e36103658b695886bd4a03847",
+  "piece": "BachJS/BWV638/bwv638",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "bwv641-4-16cc0c1",
+  "sha": "16cc0c16ba4584c5d6bc23d25deeac1287282fe5",
+  "piece": "BachJS/BWV641/bwv641",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "bwv642-2-c612d98",
+  "sha": "c612d98a2c01fcdec3054665f4f62b0f6ee7516c",
+  "piece": "BachJS/BWV642/bwv642",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "bwv659-2-ee0fcb4",
+  "sha": "ee0fcb4ce4f9761e637ca340b36afc52f2fb6b30",
+  "piece": "BachJS/BWV659/bwv659",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "bwv662-4-3ae4808",
+  "sha": "3ae480862d6ebfa320a33df65c3143b95fa3fdcb",
+  "piece": "BachJS/BWV662/bwv662",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "bwv675-2-e348cbb",
+  "sha": "e348cbb2e201c910069835210ffe4966b45be8e9",
+  "piece": "BachJS/BWV675/bwv675",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "bwv678-3-4928ae6",
+  "sha": "4928ae64ddf29b8fb710412f30e41d32596ead96",
+  "piece": "BachJS/BWV678/bwv678",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "bwv680-4-275927e",
+  "sha": "275927eb5f95422c421fe28724268d140a6d314d",
+  "piece": "BachJS/BWV680/bwv680",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "bwv681-3-6ce64ed",
+  "sha": "6ce64ed56c911b577dd9b90432a2257461815ef2",
+  "piece": "BachJS/BWV681/bwv681",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "bwv687-2-359a134",
+  "sha": "359a1342f58e7e0cbf4abdcb0d9c8416631e9c1f",
+  "piece": "BachJS/BWV687/bwv687",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "french-suite-5-5-0314d1f",
+  "sha": "0314d1f759a7ab4604a02c496a0b9f6eaca422ca",
+  "piece": "BachJS/BWV816/french-suite-5",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "1-Partita-2-fa13316",
+  "sha": "fa13316f64c7a87b39796f101ef636f471fcd341",
+  "piece": "BachJS/BWV825/1-Partita",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "2-Partita-2-cde4922",
+  "sha": "cde49227b8b6ec97842d2d8a449e6f3133df1d1a",
+  "piece": "BachJS/BWV826/2-Partita",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "bwv849a-3-0a0c391",
+  "sha": "0a0c3919bd4da8ad52fbc0b2739b6bc56007376e",
+  "piece": "BachJS/BWV849/bwv849a",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "bwv851a-5-21cca5b",
+  "sha": "21cca5b941c84e8d90616a06b9d200ecbb7ba654",
+  "piece": "BachJS/BWV851/bwv851a",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "bwv855a-7-9b6eb49",
+  "sha": "9b6eb49432a45113e38403a5a4cb84773689ee7b",
+  "piece": "BachJS/BWV855/bwv855a",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "O17-5-1966124",
+  "sha": "196612408470145207b9db68539f192fb54acc1d",
+  "piece": "BeethovenLv/O17",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "moonlight-10-66b0423",
+  "sha": "66b04235abd0567dcb5c332e019f2f9d1cd438ac",
+  "piece": "BeethovenLv/O27/moonlight",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "BeethovenSymphony3-5-2444962",
+  "sha": "2444962032e528a346285d705fee04ef08be65f9",
+  "piece": "BeethovenLv/O55/BeethovenSymphony3",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "benoit_magnificat-2-172886a",
+  "sha": "172886a3fe0fd189b6c132389b2679d9c48a4a81",
+  "piece": "BenoitP/benoit_magnificat",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "bagatelle1-2-91fe3bc",
+  "sha": "91fe3bc76d1d29c596d43d3243bab3caef788463",
+  "piece": "BrownCJ/bagatelle1",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "BuxWV69-5-19c3189",
+  "sha": "19c318990465368f367e37babd0e02bfe0d735a9",
+  "piece": "BuxtehudeD/Wv69/BuxWV69",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "CavalliniNo1-2-7abd832",
+  "sha": "7abd83225e3a7caf043802e9690a9687adb82f3f",
+  "piece": "CavalliniE/CavalliniNo1",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "CavalliniNo3-2-1eb3ce1",
+  "sha": "1eb3ce1015b46832a0c38c5fb8a7a68602498fa7",
+  "piece": "CavalliniE/CavalliniNo3",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "chp-10-01-13-30d49fe",
+  "sha": "30d49fe414d8a9f6157ddfe28750b750c71dd1db",
   "piece": "ChopinFF/O10/chp-10-01",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "chp-10-05-5-17e588f",
+  "sha": "17e588ffdf09b4e740116d3b995d87f157e4614b",
+  "piece": "ChopinFF/O10/chp-10-05",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "Chop-28-4a-5-d7fe7b3",
+  "sha": "d7fe7b33b6fbb0bd0ab77c496bb8f9a834cc54f4",
+  "piece": "ChopinFF/O28/Chop-28-4a",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "chp-op-35-4-scholz-fi-2-bd61392",
+  "sha": "bd613924a557012adb53117e0d5bcbc915b50b98",
+  "piece": "ChopinFF/O35/chp-op-35-4-scholz-fi",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "nocturne_in_b-flat_minor-3-4bf952c",
+  "sha": "4bf952c448f7df878f01dad8b3a5077c87e97e03",
+  "piece": "ChopinFF/O9/nocturne_in_b-flat_minor",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "Dussek_Op46_1-2-f0f504e",
+  "sha": "f0f504e1a11d660cfea72407e7751dbcf882dc3e",
+  "piece": "DussekJL/O46/Dussek_Op46_1",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "Dussek_Op46_2-2-89e088e",
+  "sha": "89e088eb4af597507cbf69fb8882323a8241bdd7",
+  "piece": "DussekJL/O46/Dussek_Op46_2",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "Dussek_Op46_3-2-9728c56",
+  "sha": "9728c56647cdc0a2fb61eaea3d094d40cd67f56b",
+  "piece": "DussekJL/O46/Dussek_Op46_3",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "Dussek_Op46_4-2-9899f7e",
+  "sha": "9899f7e69c7587c115a3be08b6e0d98023a52e86",
+  "piece": "DussekJL/O46/Dussek_Op46_4",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "Dussek_Op46_5-2-ee3ef81",
+  "sha": "ee3ef81266eedf6684fa7a1c468a07a91a14d602",
+  "piece": "DussekJL/O46/Dussek_Op46_5",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "Dussek_Op46_6-2-59e007a",
+  "sha": "59e007a1fd5ab24324b2b185898284203ffa41f6",
+  "piece": "DussekJL/O46/Dussek_Op46_6",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "vanduyse2-2-716e54e",
+  "sha": "716e54eb23fd2fc35e440da2e48ba4d0a7b827b1",
+  "piece": "DuyseFv/vanduyse2",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "vanduyse3-2-2bebc8d",
+  "sha": "2bebc8d108412d81ea68fe36e8ad4cc6ed1e4342",
+  "piece": "DuyseFv/vanduyse3",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "giuliani-op50n10-2-bae2627",
+  "sha": "bae26273210eab0054eec01ffa18421a3f2eb30d",
+  "piece": "GiulianiM/O50/giuliani-op50n10",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "GlazunovReveries-2-9add78f",
+  "sha": "9add78f8ddd80fd6f5166c9a3c184ccc131920c3",
+  "piece": "GlazunovA/O24/GlazunovReveries",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "NineGermanArias-5-1dd59a6",
+  "sha": "1dd59a60d32d1f5f5fde73e5316ce081484b9d45",
+  "piece": "HandelGF/HWV202/NineGermanArias",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "GloriaInExcelsisDeo-6-ea86397",
+  "sha": "ea8639795b8a7ce66b40f7e5127724ee1e312e4a",
+  "piece": "HandelGF/HWVdeest/GloriaInExcelsisDeo",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "CwmRhondda-2-357e66e",
+  "sha": "357e66ed04df43d328f9bd101f887398739cad66",
+  "piece": "HughesJ/CwmRhondda",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "5.Inquietude-8-6bae6b6",
+  "sha": "6bae6b626ffad1120bfba74e0deaf04e4b182ed0",
+  "piece": "Mendelssohn-BartholdyF/O19/5.Inquietude",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "nr3-2-9dafb40",
+  "sha": "9dafb4065c13b129627250c10ba05fd9cbd0f0a8",
+  "piece": "Mendelssohn-BartholdyF/O37/nr3",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "kv191-bassoon-concerto-3-eac7683",
+  "sha": "eac7683f15990119c3a5440f80e88bd8e1e3f4f5",
+  "piece": "MozartWA/KV191/kv191-bassoon-concerto",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "k379-5-ab7f81a",
+  "sha": "ab7f81a7a308f90075546f1fe5ffb601f0729829",
+  "piece": "MozartWA/KV379/k379",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "MozartHornQuintet-2-0188fe2",
+  "sha": "0188fe2a4ee2596c5c2646cc5bd65820a780b1ec",
+  "piece": "MozartWA/KV407/MozartHornQuintet",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "k478-4-282f4a4",
+  "sha": "282f4a40910aa5ab031017b3d2094d40fb3602da",
+  "piece": "MozartWA/KV478/k478",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "twelvetone-2-092934a",
+  "sha": "092934aff061f6f2b70963e7b60fce341b23a27c",
+  "piece": "PapezikR/twelvetone",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "morceau-de-concert-2-fc710c0",
+  "sha": "fc710c01d2d2dab339bb0215ddb60d6e7f6a1d8a",
+  "piece": "Saint-SaensC/O94/morceau-de-concert",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "Sonataduodecima-5-ca7bc0c",
+  "sha": "ca7bc0ca41f849d1e3b96aa9793eaff78705c3fc",
+  "piece": "SchmelzerJH/Sonataduodecima",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "Ungarische-3-3a6fe31",
+  "sha": "3a6fe316055f3a1331f7f0de6e5e62d99adc5ca2",
+  "piece": "SchubertF/D817/Ungarische",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "SchubertAufDemStrom-3-16938e6",
+  "sha": "16938e687af195d0c49de8625f99c45e81e950c7",
+  "piece": "SchubertF/D943/SchubertAufDemStrom",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "recuerdos-4-68661be",
+  "sha": "68661be404b214f7da77ef4d69812a4e81eb7fc1",
+  "piece": "TarregaF/recuerdos",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "Tschaikowsky-op37.1-4-8a2b574",
+  "sha": "8a2b574976424708b9f1fbdbb5eee74f4758d112",
+  "piece": "TchaikovskyPI/O37/Tschaikowsky-op37.1",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "Traviata_01-2-d0f5be2",
+  "sha": "d0f5be25f28b8fb0cacf1b4ed0e7e4a4720d63e6",
+  "piece": "VerdiG/Traviata_01",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "cp17-v0",
+  "sha": "66dac4c460ae92b1f7bdbe4466381e0b9b5566f1",
+  "piece": "BachJS/BWV1080/contrapunctusXVII",
   "kind": "variant",
   "parent": "",
   "patch": "",
   "head": false
  },
  {
-  "state": "chp1-v5",
-  "sha": "8b5cad30800a3432ffbde93eb4c7b971b68fe4f3",
-  "piece": "ChopinFF/O10/chp-10-01",
+  "state": "cp17-v1",
+  "sha": "48297115373172416ff3df74af044ef545e97e81",
+  "piece": "BachJS/BWV1080/contrapunctusXVII",
   "kind": "variant",
-  "parent": "chp1-v4",
+  "parent": "cp17-v0",
   "patch": "",
   "head": false
  },
  {
-  "state": "chp-10-01-13-ca8a6fd",
-  "sha": "ca8a6fd369e72c065e116752a32fea86feaf7d64",
+  "state": "acc-5.Inquietude",
+  "sha": "6bae6b626ffad1120bfba74e0deaf04e4b182ed0",
+  "piece": "Mendelssohn-BartholdyF/O19/5.Inquietude",
+  "kind": "variant",
+  "parent": "5.Inquietude-8-6bae6b6",
+  "patch": "patches/acc-5.Inquietude.patch",
+  "head": false
+ },
+ {
+  "state": "acc-bwv544",
+  "sha": "cf6a08d0aa6bd5abe2a3304c776d46155825bbbd",
+  "piece": "BachJS/BWV544/bwv544",
+  "kind": "variant",
+  "parent": "bwv544-4-cf6a08d",
+  "patch": "patches/acc-bwv544.patch",
+  "head": false
+ },
+ {
+  "state": "acc-bwv616",
+  "sha": "2c12e0588c09566a9cab9c14c5316809c7b07da9",
+  "piece": "BachJS/BWV616/bwv616",
+  "kind": "variant",
+  "parent": "bwv616-2-2c12e05",
+  "patch": "patches/acc-bwv616.patch",
+  "head": false
+ },
+ {
+  "state": "acc-bwv618",
+  "sha": "6aa6222d485caa0ad528ab2f00391cb676806d32",
+  "piece": "BachJS/BWV618/bwv618",
+  "kind": "variant",
+  "parent": "bwv618-2-6aa6222",
+  "patch": "patches/acc-bwv618.patch",
+  "head": false
+ },
+ {
+  "state": "acc-bwv659",
+  "sha": "ee0fcb4ce4f9761e637ca340b36afc52f2fb6b30",
+  "piece": "BachJS/BWV659/bwv659",
+  "kind": "variant",
+  "parent": "bwv659-2-ee0fcb4",
+  "patch": "patches/acc-bwv659.patch",
+  "head": false
+ },
+ {
+  "state": "acc-bwv662",
+  "sha": "3ae480862d6ebfa320a33df65c3143b95fa3fdcb",
+  "piece": "BachJS/BWV662/bwv662",
+  "kind": "variant",
+  "parent": "bwv662-4-3ae4808",
+  "patch": "patches/acc-bwv662.patch",
+  "head": false
+ },
+ {
+  "state": "acc-bwv687",
+  "sha": "359a1342f58e7e0cbf4abdcb0d9c8416631e9c1f",
+  "piece": "BachJS/BWV687/bwv687",
+  "kind": "variant",
+  "parent": "bwv687-2-359a134",
+  "patch": "patches/acc-bwv687.patch",
+  "head": false
+ },
+ {
+  "state": "acc-CavalliniNo1",
+  "sha": "7abd83225e3a7caf043802e9690a9687adb82f3f",
+  "piece": "CavalliniE/CavalliniNo1",
+  "kind": "variant",
+  "parent": "CavalliniNo1-2-7abd832",
+  "patch": "patches/acc-CavalliniNo1.patch",
+  "head": false
+ },
+ {
+  "state": "acc-chp-10-01",
+  "sha": "30d49fe414d8a9f6157ddfe28750b750c71dd1db",
   "piece": "ChopinFF/O10/chp-10-01",
-  "kind": "commit",
-  "parent": "chp1-v5",
-  "patch": "",
-  "head": true
+  "kind": "variant",
+  "parent": "chp-10-01-13-30d49fe",
+  "patch": "patches/acc-chp-10-01.patch",
+  "head": false
+ },
+ {
+  "state": "acc-k379",
+  "sha": "ab7f81a7a308f90075546f1fe5ffb601f0729829",
+  "piece": "MozartWA/KV379/k379",
+  "kind": "variant",
+  "parent": "k379-5-ab7f81a",
+  "patch": "patches/acc-k379.patch",
+  "head": false
+ },
+ {
+  "state": "acc-k478",
+  "sha": "282f4a40910aa5ab031017b3d2094d40fb3602da",
+  "piece": "MozartWA/KV478/k478",
+  "kind": "variant",
+  "parent": "k478-4-282f4a4",
+  "patch": "patches/acc-k478.patch",
+  "head": false
+ },
+ {
+  "state": "acc-morceau-de-concert",
+  "sha": "fc710c01d2d2dab339bb0215ddb60d6e7f6a1d8a",
+  "piece": "Saint-SaensC/O94/morceau-de-concert",
+  "kind": "variant",
+  "parent": "morceau-de-concert-2-fc710c0",
+  "patch": "patches/acc-morceau-de-concert.patch",
+  "head": false
+ },
+ {
+  "state": "acc-nocturne_in_b-flat_minor",
+  "sha": "4bf952c448f7df878f01dad8b3a5077c87e97e03",
+  "piece": "ChopinFF/O9/nocturne_in_b-flat_minor",
+  "kind": "variant",
+  "parent": "nocturne_in_b-flat_minor-3-4bf952c",
+  "patch": "patches/acc-nocturne_in_b-flat_minor.patch",
+  "head": false
+ },
+ {
+  "state": "acc-nr3",
+  "sha": "9dafb4065c13b129627250c10ba05fd9cbd0f0a8",
+  "piece": "Mendelssohn-BartholdyF/O37/nr3",
+  "kind": "variant",
+  "parent": "nr3-2-9dafb40",
+  "patch": "patches/acc-nr3.patch",
+  "head": false
+ },
+ {
+  "state": "acc-Traviata_01",
+  "sha": "d0f5be25f28b8fb0cacf1b4ed0e7e4a4720d63e6",
+  "piece": "VerdiG/Traviata_01",
+  "kind": "variant",
+  "parent": "Traviata_01-2-d0f5be2",
+  "patch": "patches/acc-Traviata_01.patch",
+  "head": false
+ },
+ {
+  "state": "beam-BeethovenSymphony3",
+  "sha": "2444962032e528a346285d705fee04ef08be65f9",
+  "piece": "BeethovenLv/O55/BeethovenSymphony3",
+  "kind": "variant",
+  "parent": "BeethovenSymphony3-5-2444962",
+  "patch": "patches/beam-BeethovenSymphony3.patch",
+  "head": false
+ },
+ {
+  "state": "beam-BuxWV69",
+  "sha": "19c318990465368f367e37babd0e02bfe0d735a9",
+  "piece": "BuxtehudeD/Wv69/BuxWV69",
+  "kind": "variant",
+  "parent": "BuxWV69-5-19c3189",
+  "patch": "patches/beam-BuxWV69.patch",
+  "head": false
+ },
+ {
+  "state": "beam-bwv687",
+  "sha": "359a1342f58e7e0cbf4abdcb0d9c8416631e9c1f",
+  "piece": "BachJS/BWV687/bwv687",
+  "kind": "variant",
+  "parent": "bwv687-2-359a134",
+  "patch": "patches/beam-bwv687.patch",
+  "head": false
+ },
+ {
+  "state": "beam-french-suite-5",
+  "sha": "0314d1f759a7ab4604a02c496a0b9f6eaca422ca",
+  "piece": "BachJS/BWV816/french-suite-5",
+  "kind": "variant",
+  "parent": "french-suite-5-5-0314d1f",
+  "patch": "patches/beam-french-suite-5.patch",
+  "head": false
+ },
+ {
+  "state": "beam-k379",
+  "sha": "ab7f81a7a308f90075546f1fe5ffb601f0729829",
+  "piece": "MozartWA/KV379/k379",
+  "kind": "variant",
+  "parent": "k379-5-ab7f81a",
+  "patch": "patches/beam-k379.patch",
+  "head": false
+ },
+ {
+  "state": "beam-k478",
+  "sha": "282f4a40910aa5ab031017b3d2094d40fb3602da",
+  "piece": "MozartWA/KV478/k478",
+  "kind": "variant",
+  "parent": "k478-4-282f4a4",
+  "patch": "patches/beam-k478.patch",
+  "head": false
+ },
+ {
+  "state": "beam-O17",
+  "sha": "196612408470145207b9db68539f192fb54acc1d",
+  "piece": "BeethovenLv/O17",
+  "kind": "variant",
+  "parent": "O17-5-1966124",
+  "patch": "patches/beam-O17.patch",
+  "head": false
+ },
+ {
+  "state": "beam-Tschaikowsky-op37.1",
+  "sha": "8a2b574976424708b9f1fbdbb5eee74f4758d112",
+  "piece": "TchaikovskyPI/O37/Tschaikowsky-op37.1",
+  "kind": "variant",
+  "parent": "Tschaikowsky-op37.1-4-8a2b574",
+  "patch": "patches/beam-Tschaikowsky-op37.1.patch",
+  "head": false
+ },
+ {
+  "state": "beam-vanduyse2",
+  "sha": "716e54eb23fd2fc35e440da2e48ba4d0a7b827b1",
+  "piece": "DuyseFv/vanduyse2",
+  "kind": "variant",
+  "parent": "vanduyse2-2-716e54e",
+  "patch": "patches/beam-vanduyse2.patch",
+  "head": false
+ },
+ {
+  "state": "dir-BeethovenSymphony3",
+  "sha": "2444962032e528a346285d705fee04ef08be65f9",
+  "piece": "BeethovenLv/O55/BeethovenSymphony3",
+  "kind": "variant",
+  "parent": "BeethovenSymphony3-5-2444962",
+  "patch": "patches/dir-BeethovenSymphony3.patch",
+  "head": false
+ },
+ {
+  "state": "dir-benoit_magnificat",
+  "sha": "172886a3fe0fd189b6c132389b2679d9c48a4a81",
+  "piece": "BenoitP/benoit_magnificat",
+  "kind": "variant",
+  "parent": "benoit_magnificat-2-172886a",
+  "patch": "patches/dir-benoit_magnificat.patch",
+  "head": false
+ },
+ {
+  "state": "dir-bwv659",
+  "sha": "ee0fcb4ce4f9761e637ca340b36afc52f2fb6b30",
+  "piece": "BachJS/BWV659/bwv659",
+  "kind": "variant",
+  "parent": "bwv659-2-ee0fcb4",
+  "patch": "patches/dir-bwv659.patch",
+  "head": false
+ },
+ {
+  "state": "dir-bwv662",
+  "sha": "3ae480862d6ebfa320a33df65c3143b95fa3fdcb",
+  "piece": "BachJS/BWV662/bwv662",
+  "kind": "variant",
+  "parent": "bwv662-4-3ae4808",
+  "patch": "patches/dir-bwv662.patch",
+  "head": false
+ },
+ {
+  "state": "dir-chp-10-01",
+  "sha": "30d49fe414d8a9f6157ddfe28750b750c71dd1db",
+  "piece": "ChopinFF/O10/chp-10-01",
+  "kind": "variant",
+  "parent": "chp-10-01-13-30d49fe",
+  "patch": "patches/dir-chp-10-01.patch",
+  "head": false
+ },
+ {
+  "state": "dir-chp-10-05",
+  "sha": "17e588ffdf09b4e740116d3b995d87f157e4614b",
+  "piece": "ChopinFF/O10/chp-10-05",
+  "kind": "variant",
+  "parent": "chp-10-05-5-17e588f",
+  "patch": "patches/dir-chp-10-05.patch",
+  "head": false
+ },
+ {
+  "state": "dir-k379",
+  "sha": "ab7f81a7a308f90075546f1fe5ffb601f0729829",
+  "piece": "MozartWA/KV379/k379",
+  "kind": "variant",
+  "parent": "k379-5-ab7f81a",
+  "patch": "patches/dir-k379.patch",
+  "head": false
+ },
+ {
+  "state": "dir-kv191-bassoon-concerto",
+  "sha": "eac7683f15990119c3a5440f80e88bd8e1e3f4f5",
+  "piece": "MozartWA/KV191/kv191-bassoon-concerto",
+  "kind": "variant",
+  "parent": "kv191-bassoon-concerto-3-eac7683",
+  "patch": "patches/dir-kv191-bassoon-concerto.patch",
+  "head": false
+ },
+ {
+  "state": "dir-moonlight",
+  "sha": "66b04235abd0567dcb5c332e019f2f9d1cd438ac",
+  "piece": "BeethovenLv/O27/moonlight",
+  "kind": "variant",
+  "parent": "moonlight-10-66b0423",
+  "patch": "patches/dir-moonlight.patch",
+  "head": false
+ },
+ {
+  "state": "dir-nocturne_in_b-flat_minor",
+  "sha": "4bf952c448f7df878f01dad8b3a5077c87e97e03",
+  "piece": "ChopinFF/O9/nocturne_in_b-flat_minor",
+  "kind": "variant",
+  "parent": "nocturne_in_b-flat_minor-3-4bf952c",
+  "patch": "patches/dir-nocturne_in_b-flat_minor.patch",
+  "head": false
+ },
+ {
+  "state": "dir-Traviata_01",
+  "sha": "d0f5be25f28b8fb0cacf1b4ed0e7e4a4720d63e6",
+  "piece": "VerdiG/Traviata_01",
+  "kind": "variant",
+  "parent": "Traviata_01-2-d0f5be2",
+  "patch": "patches/dir-Traviata_01.patch",
+  "head": false
+ },
+ {
+  "state": "dir-Tschaikowsky-op37.1",
+  "sha": "8a2b574976424708b9f1fbdbb5eee74f4758d112",
+  "piece": "TchaikovskyPI/O37/Tschaikowsky-op37.1",
+  "kind": "variant",
+  "parent": "Tschaikowsky-op37.1-4-8a2b574",
+  "patch": "patches/dir-Tschaikowsky-op37.1.patch",
+  "head": false
+ },
+ {
+  "state": "font-BeethovenSymphony3",
+  "sha": "2444962032e528a346285d705fee04ef08be65f9",
+  "piece": "BeethovenLv/O55/BeethovenSymphony3",
+  "kind": "variant",
+  "parent": "BeethovenSymphony3-5-2444962",
+  "patch": "patches/font-BeethovenSymphony3.patch",
+  "head": false
+ },
+ {
+  "state": "font-benoit_magnificat",
+  "sha": "172886a3fe0fd189b6c132389b2679d9c48a4a81",
+  "piece": "BenoitP/benoit_magnificat",
+  "kind": "variant",
+  "parent": "benoit_magnificat-2-172886a",
+  "patch": "patches/font-benoit_magnificat.patch",
+  "head": false
+ },
+ {
+  "state": "font-chp-10-05",
+  "sha": "17e588ffdf09b4e740116d3b995d87f157e4614b",
+  "piece": "ChopinFF/O10/chp-10-05",
+  "kind": "variant",
+  "parent": "chp-10-05-5-17e588f",
+  "patch": "patches/font-chp-10-05.patch",
+  "head": false
+ },
+ {
+  "state": "font-k379",
+  "sha": "ab7f81a7a308f90075546f1fe5ffb601f0729829",
+  "piece": "MozartWA/KV379/k379",
+  "kind": "variant",
+  "parent": "k379-5-ab7f81a",
+  "patch": "patches/font-k379.patch",
+  "head": false
+ },
+ {
+  "state": "font-k478",
+  "sha": "282f4a40910aa5ab031017b3d2094d40fb3602da",
+  "piece": "MozartWA/KV478/k478",
+  "kind": "variant",
+  "parent": "k478-4-282f4a4",
+  "patch": "patches/font-k478.patch",
+  "head": false
+ },
+ {
+  "state": "font-moonlight",
+  "sha": "66b04235abd0567dcb5c332e019f2f9d1cd438ac",
+  "piece": "BeethovenLv/O27/moonlight",
+  "kind": "variant",
+  "parent": "moonlight-10-66b0423",
+  "patch": "patches/font-moonlight.patch",
+  "head": false
+ },
+ {
+  "state": "font-nocturne_in_b-flat_minor",
+  "sha": "4bf952c448f7df878f01dad8b3a5077c87e97e03",
+  "piece": "ChopinFF/O9/nocturne_in_b-flat_minor",
+  "kind": "variant",
+  "parent": "nocturne_in_b-flat_minor-3-4bf952c",
+  "patch": "patches/font-nocturne_in_b-flat_minor.patch",
+  "head": false
+ },
+ {
+  "state": "font-Tschaikowsky-op37.1",
+  "sha": "8a2b574976424708b9f1fbdbb5eee74f4758d112",
+  "piece": "TchaikovskyPI/O37/Tschaikowsky-op37.1",
+  "kind": "variant",
+  "parent": "Tschaikowsky-op37.1-4-8a2b574",
+  "patch": "patches/font-Tschaikowsky-op37.1.patch",
+  "head": false
  }
 ]

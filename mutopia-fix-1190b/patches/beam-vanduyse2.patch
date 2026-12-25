@@ -1,0 +1,13 @@
+diff --git a/ftp/DuyseFv/vanduyse2/vanduyse2.ly b/ftp/DuyseFv/vanduyse2/vanduyse2.ly
+index 27bd9357ce..4a7194dc36 100644
+--- a/ftp/DuyseFv/vanduyse2/vanduyse2.ly
++++ b/ftp/DuyseFv/vanduyse2/vanduyse2.ly
+@@ -584,7 +584,7 @@ organUp = \relative c'' {
+   \time 2/2
+   << {\tuplet 3/2 {d2 c4} \tuplet 3/2 { a2 b4 } } \\ e,1 >> |
+   % 22
+-  << {\tuplet 3/2 {d'4 ~d8[ c b a] } b2} \\ e,1 >> |
++  << {\tuplet 3/2 {d'4 ~d8 c b a } b2} \\ e,1 >> |
+   % 23..26-
+   r4 <<
+     {b'( c d | e2 d4 e \time 3/2 c2 b c4. b8 | \time 2/2 a2) }

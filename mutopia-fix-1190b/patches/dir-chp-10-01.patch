@@ -1,0 +1,26 @@
+diff --git a/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-a4.ly b/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-a4.ly
+index d119df62ff..1c48bdda63 100644
+--- a/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-a4.ly
++++ b/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-a4.ly
+@@ -2843,7 +2843,7 @@ rechts = \context Staff \relative c'{
+   #(Text .4 1.1 #t)
+   c%N
+   -1%F
+-  _\markup { \finger 1 }%F2
++  -\markup { \finger 1 }%F2
+   #(Text .6 2.3 #t)
+   f%N
+   -2%F
+diff --git a/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-let.ly b/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-let.ly
+index 0869202915..f02b7ee12d 100644
+--- a/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-let.ly
++++ b/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-let.ly
+@@ -2837,7 +2837,7 @@ rechts = \context Staff \relative c'{
+   #(Text .4 1.1 #t)
+   c%N
+   -1%F
+-  _\markup { \finger 1 }%F2
++  -\markup { \finger 1 }%F2
+   #(Text .6 2.3 #t)
+   f%N
+   -2%F

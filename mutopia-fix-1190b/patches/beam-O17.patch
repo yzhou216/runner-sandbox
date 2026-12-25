@@ -1,0 +1,13 @@
+diff --git a/ftp/BeethovenLv/O17/BeethovenHornSonata-lys/PianoMvtII.ily b/ftp/BeethovenLv/O17/BeethovenHornSonata-lys/PianoMvtII.ily
+index ffdf6c36bd..ca6a78d90f 100644
+--- a/ftp/BeethovenLv/O17/BeethovenHornSonata-lys/PianoMvtII.ily
++++ b/ftp/BeethovenLv/O17/BeethovenHornSonata-lys/PianoMvtII.ily
+@@ -43,7 +43,7 @@ pianoLeftMvtII = \relative c,
+   \clef treble
+   <<
+     {
+-      \repeat unfold 2 {f'8[( aes16) r32 aes]}
++      \repeat unfold 2 {f'8( aes16) r32 aes}
+     }
+     \\
+     {

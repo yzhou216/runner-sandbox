@@ -1,0 +1,13 @@
+diff --git a/ftp/VerdiG/Traviata_01/Traviata_01.ly b/ftp/VerdiG/Traviata_01/Traviata_01.ly
+index 4611b2c064..31df300a59 100644
+--- a/ftp/VerdiG/Traviata_01/Traviata_01.ly
++++ b/ftp/VerdiG/Traviata_01/Traviata_01.ly
+@@ -337,7 +337,7 @@ lower = \relative c {
+   \key c \major
+   << {f4 s2.} \\ {f8 <a c> <a c> <a c> <a c> <a c> <a c> <a c> } >> | % 6.1 - 109
+   << {f4 s2.} \\ {f8 <a c> <a c> <a c> <a c> <a c> <a c> <a c> } >> |
+-  << {d,2( \once\override Fingering.extra-offset = #'(0 . -2.5 ) des-5} \\ {d8 <f g b!> <f g b> <f g b> des <f g b> <f g b> <f g b>} >> |
++  << {d,2( \once\override Fingering.extra-offset = #'(0 . -2.5 ) des-5} \\ {d8 <f g b> <f g b> <f g b> des <f g b> <f g b> <f g b>} >> |
+   << {\once\override Fingering.extra-offset = #'(0 . -3 ) c2-5 bes} \\ {c8 <e g bes> <e g bes> <e g bes> bes <c e g> <c e g> <c e g>} >> | % 6.2 - 112
+   << {a2 d)} \\ {a8 <c f a> <c f a> <c f a> d <f a> <f a> <f a>} >> |
+   g,8 <f' g b!> <f g b> <f g b> g, <f' g b> <f g b> <f g b> |

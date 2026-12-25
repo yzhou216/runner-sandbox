@@ -1,0 +1,50 @@
+diff --git a/ftp/MozartWA/KV379/k379/k379-lys/k379-markings-3.ly b/ftp/MozartWA/KV379/k379/k379-lys/k379-markings-3.ly
+index 9353b5ab0f..ca4c7ca80f 100644
+--- a/ftp/MozartWA/KV379/k379/k379-lys/k379-markings-3.ly
++++ b/ftp/MozartWA/KV379/k379/k379-lys/k379-markings-3.ly
+@@ -11,16 +11,16 @@ markingsIII = {
+   s2^\markup { \large { \bold "Var. I." } }
+   s2*17
+ 
+-  s2^\markup { \large \bold "Var. II." }
++  s2^\markup { "Var. II." }
+   s2*15
+ 
+-  s2^\markup { \large \bold "Var. III." }
++  s2^\markup { "Var. III." }
+   s2*15
+ 
+   s2^\markup { \large \bold "Var. IV." }
+   s2*15
+ 
+-  s2^\markup { \large \bold "Var. V. Adagio" }
++  s2^\markup { "Var. V. Adagio" }
+   s2*15
+ 
+   s2^\markup { \large \bold "Allegretto" }
+diff --git a/ftp/MozartWA/KV379/k379/k379-lys/k379-piano-2.ly b/ftp/MozartWA/KV379/k379/k379-lys/k379-piano-2.ly
+index 188624b448..78f85db42b 100644
+--- a/ftp/MozartWA/KV379/k379/k379-lys/k379-piano-2.ly
++++ b/ftp/MozartWA/KV379/k379/k379-lys/k379-piano-2.ly
+@@ -378,7 +378,7 @@ pianoDynamicsII = {
+   s2.*4
+   s2 s4-\p
+   s2.
+-  s2.-\markup { \italic "cresc. e rall." } \noBreak
++  s2.-\markup { "cresc. e rall." } \noBreak
+   s2.*2
+   s2 s4-\f
+   s2.
+diff --git a/ftp/MozartWA/KV379/k379/k379-lys/k379-violin-3.ly b/ftp/MozartWA/KV379/k379/k379-lys/k379-violin-3.ly
+index 1053fb41b9..6e53a4101d 100644
+--- a/ftp/MozartWA/KV379/k379/k379-lys/k379-violin-3.ly
++++ b/ftp/MozartWA/KV379/k379/k379-lys/k379-violin-3.ly
+@@ -171,7 +171,7 @@ violinPartIII = \relative b' {
+   % Var. V
+ 
+   \repeat volta 2 {
+-    | r16 \raiseText d^\markup { \italic "pizzicato" } g-\p b r d, fis a
++    | r16 \raiseText d^\markup { "pizzicato" } g-\p b r d, fis a
+     | r b, e g r d g b
+     | r c, e a r cis, e a
+     | r a, d fis d a d fis

@@ -1,0 +1,107 @@
+diff --git a/ftp/ChopinFF/O10/chp-10-05/chp-10-05-lys/chp-10-05-a4.ly b/ftp/ChopinFF/O10/chp-10-05/chp-10-05-lys/chp-10-05-a4.ly
+index 8de4e72fb1..ab5f7f27da 100644
+--- a/ftp/ChopinFF/O10/chp-10-05/chp-10-05-lys/chp-10-05-a4.ly
++++ b/ftp/ChopinFF/O10/chp-10-05/chp-10-05-lys/chp-10-05-a4.ly
+@@ -1416,7 +1416,7 @@ rechtsHAUPT = \context Staff \relative c'{
+     -5%F
+     % ---- 3. Gruppe:
+     ges,%N
+-    _2%F
++    -2%F
+     )
+     [
+     \slurUp
+@@ -2655,7 +2655,7 @@ rechtsHAUPT = \context Staff \relative c'{
+   des4%N
+   %-X%F
+   ->
+-  ^\markup { \finger { 2 \hspace #-1 - \hspace #-1 1 } }
++  -\markup { \finger { 2 \hspace #-1 - \hspace #-1 1 } }
+   ~
+   % =============== % TAKT 73:
+   % ---- 1. Gruppe:
+@@ -3166,7 +3166,7 @@ linksHAUPT =  \context Staff \relative c{
+   <c-4 ges' b>8^>( <as ges' as>) <des-3 f>([ as])                         % Takt 22
+   % ----------------------------------------------------------------------- ==== =>
+   \clef bass c,-. #(Finger .2 0 #t)
+-  <as'-4 es' ges>-. r \artikelInnen c,,^5(                              % Takt 23
++  <as'-4 es' ges>-. r \artikelInnen c,,-5(                              % Takt 23
+   % ----------------------------------------------------------------------- ==== =>
+   c'-.) #(Finger .2 0 #t) <as'-4 es' ges>-. r \slurDown <c,, c'>(         % Takt 24
+   % ----------------------------------------------------------------------- ==== =>
+@@ -3219,7 +3219,7 @@ linksHAUPT =  \context Staff \relative c{
+   % ----------------------------------------------------------------------- ==== =>
+   des,8-.) \clef violin \fingerAussen <as' des f>_5[(
+   \Axvoice \fingerInnen <heses des ges!>_4
+-  <b des g>_\markup { \finger { 3 \hspace #-1 - \hspace #-1 4 } }]      % Takt 45
++  <b des g>-\markup { \finger { 3 \hspace #-1 - \hspace #-1 4 } }]      % Takt 45
+   % ----------------------------------------------------------------------- ==== =>
+   \Axmodern <ces des as'>4_3 <b des g>8_4[ <heses des ges>_5]             % Takt 46
+   % ----------------------------------------------------------------------- ==== =>
+@@ -3286,7 +3286,7 @@ linksHAUPT =  \context Staff \relative c{
+   % ----------------------------------------------------------------------- ==== =>
+   des4-4 \clef violin <as' des ges as>                                    % Takt 63
+   % ----------------------------------------------------------------------- ==== =>
+-  \stemUp <ges' as des>_3 r \clef bass \stemNeutral                       % Takt 64
++  \stemUp <ges' as des>-3 r \clef bass \stemNeutral                       % Takt 64
+   % ----------------------------------------------------------------------- ==== =>
+   \strichAn \grace des,,8 \strichAus <des' as'-3 des ges>2                % Takt 65
+   % ----------------------------------------------------------------------- ==== =>
+diff --git a/ftp/ChopinFF/O10/chp-10-05/chp-10-05-lys/chp-10-05-let.ly b/ftp/ChopinFF/O10/chp-10-05/chp-10-05-lys/chp-10-05-let.ly
+index 0e37ea8518..9211278d22 100644
+--- a/ftp/ChopinFF/O10/chp-10-05/chp-10-05-lys/chp-10-05-let.ly
++++ b/ftp/ChopinFF/O10/chp-10-05/chp-10-05-lys/chp-10-05-let.ly
+@@ -649,7 +649,7 @@ rechtsHAUPT = \context Staff \relative c'{
+     ges%N
+     %N
+     -3%F
+-    ^\atempo
++    -\atempo
+     b%N
+     -5%F
+     des,%N
+@@ -1416,7 +1416,7 @@ rechtsHAUPT = \context Staff \relative c'{
+     -5%F
+     % ---- 3. Gruppe:
+     ges,%N
+-    _2%F
++    -2%F
+     )
+     [
+     \slurUp
+@@ -2655,7 +2655,7 @@ rechtsHAUPT = \context Staff \relative c'{
+   des4%N
+   %-X%F
+   ->
+-  ^\markup { \finger { 2 \hspace #-1 - \hspace #-1 1 } }
++  -\markup { \finger { 2 \hspace #-1 - \hspace #-1 1 } }
+   ~
+   % =============== % TAKT 73:
+   % ---- 1. Gruppe:
+@@ -3166,7 +3166,7 @@ linksHAUPT =  \context Staff \relative c{
+   <c-4 ges' b>8^>( <as ges' as>) <des-3 f>([ as])                         % Takt 22
+   % ----------------------------------------------------------------------- ==== =>
+   \clef bass c,-. #(Finger .2 0 #t)
+-  <as'-4 es' ges>-. r \artikelInnen c,,^5(                              % Takt 23
++  <as'-4 es' ges>-. r \artikelInnen c,,-5(                              % Takt 23
+   % ----------------------------------------------------------------------- ==== =>
+   c'-.) #(Finger .2 0 #t) <as'-4 es' ges>-. r \slurDown <c,, c'>(         % Takt 24
+   % ----------------------------------------------------------------------- ==== =>
+@@ -3219,7 +3219,7 @@ linksHAUPT =  \context Staff \relative c{
+   % ----------------------------------------------------------------------- ==== =>
+   des,8-.) \clef violin \fingerAussen <as' des f>_5[(
+   \Axvoice \fingerInnen <heses des ges!>_4
+-  <b des g>_\markup { \finger { 3 \hspace #-1 - \hspace #-1 4 } }]      % Takt 45
++  <b des g>-\markup { \finger { 3 \hspace #-1 - \hspace #-1 4 } }]      % Takt 45
+   % ----------------------------------------------------------------------- ==== =>
+   \Axmodern <ces des as'>4_3 <b des g>8_4[ <heses des ges>_5]             % Takt 46
+   % ----------------------------------------------------------------------- ==== =>
+@@ -3286,7 +3286,7 @@ linksHAUPT =  \context Staff \relative c{
+   % ----------------------------------------------------------------------- ==== =>
+   des4-4 \clef violin <as' des ges as>                                    % Takt 63
+   % ----------------------------------------------------------------------- ==== =>
+-  \stemUp <ges' as des>_3 r \clef bass \stemNeutral                       % Takt 64
++  \stemUp <ges' as des>-3 r \clef bass \stemNeutral                       % Takt 64
+   % ----------------------------------------------------------------------- ==== =>
+   \strichAn \grace des,,8 \strichAus <des' as'-3 des ges>2                % Takt 65
+   % ----------------------------------------------------------------------- ==== =>

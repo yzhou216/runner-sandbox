@@ -87,7 +87,15 @@ locale.
   environment of the analysis failed to build at the newest nixpkgs
   (mupdf 1.28.5); the workflow now takes that environment from the
   nixpkgs that the flake of the project locks, 9166c1c574e3.
-- Round 9: the branch with a commit that removes the \tieDown at the
+- Round 9, <https://github.com/yzhou216/runner-sandbox/actions/runs/51761943315>:
+  the branch with a commit that removes the \tieDown at the
   start of the lower staff of chp-10-01, which sets the ties of bars 21,
   49 and 65 onto ledger lines: the update-applied chain chp1-v4 to
   chp1-v5, the head of chp-10-01, and the strict check.
+- Round 10: the branch rebuilt with the \tupletSpan of contrapunctusXVI
+  and contrapunctusXVII kept: the heads of all 70 pieces, the
+  update-applied chain cp17-v0 to cp17-v1 before the head of
+  contrapunctusXVII, and 44 patches on the heads, each of which removes,
+  in one piece, the forced accidentals (acc-), the explicit directions
+  (dir-), the font commands (font-) or the manual beams (beam-) of the
+  objects that touch at the head; and the strict check.

@@ -1,0 +1,26 @@
+diff --git a/ftp/BeethovenLv/O55/BeethovenSymphony3/BeethovenSymphony3-lys/Bassoon2MvtII.ily b/ftp/BeethovenLv/O55/BeethovenSymphony3/BeethovenSymphony3-lys/Bassoon2MvtII.ily
+index 568b03d2cf..02080f456d 100644
+--- a/ftp/BeethovenLv/O55/BeethovenSymphony3/BeethovenSymphony3-lys/Bassoon2MvtII.ily
++++ b/ftp/BeethovenLv/O55/BeethovenSymphony3/BeethovenSymphony3-lys/Bassoon2MvtII.ily
+@@ -94,7 +94,7 @@ bassoonTwoMvtII = \relative c
+   R2*9
+   f'2\f |
+   des\sf |
+-  e4. \afterGrace e8^\trill( { d32[ e32]) } |
++  e4. \afterGrace e8^\trill( { d32 e32]) } |
+   f8 r r4 |
+   R2*2 |
+   c4\f( d8 e) |
+diff --git a/ftp/BeethovenLv/O55/BeethovenSymphony3/BeethovenSymphony3-lys/Flute2MvtIV.ily b/ftp/BeethovenLv/O55/BeethovenSymphony3/BeethovenSymphony3-lys/Flute2MvtIV.ily
+index a2f2107d35..6cbc23ff6b 100644
+--- a/ftp/BeethovenLv/O55/BeethovenSymphony3/BeethovenSymphony3-lys/Flute2MvtIV.ily
++++ b/ftp/BeethovenLv/O55/BeethovenSymphony3/BeethovenSymphony3-lys/Flute2MvtIV.ily
+@@ -275,7 +275,7 @@ fluteTwoMvtIV = \relative c'''
+   ees8 r r4 |
+   R2*3 |
+   r8. bes16 bes8.\sf bes16 |
+-  bes8[ r16 bes] d8.(\sf bes16) |
++  bes8 r16 bes d8.(\sf bes16) |
+   \repeat tremolo 4 bes16 bes8.\sf bes16 |
+   bes16 bes bes bes bes8.\sf bes16 |
+   \repeat unfold 8 { \repeat tremolo 4 bes16 }

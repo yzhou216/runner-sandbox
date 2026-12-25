@@ -1,0 +1,31 @@
+diff --git a/ftp/Mendelssohn-BartholdyF/O19/5.Inquietude/5.Inquietude.ly b/ftp/Mendelssohn-BartholdyF/O19/5.Inquietude/5.Inquietude.ly
+index c976695c3c..a124e20acd 100644
+--- a/ftp/Mendelssohn-BartholdyF/O19/5.Inquietude/5.Inquietude.ly
++++ b/ftp/Mendelssohn-BartholdyF/O19/5.Inquietude/5.Inquietude.ly
+@@ -185,7 +185,7 @@ upper = \relative c' {
+   \stemNeutral cis4 r8 cis8( gis' b! ais4) r8 cis\( fis ais |
+   cis_\espressivo b\) r b,,( fis' a! gis4) r8 b( e gis |
+   b_\espressivo a) r8 a,,( e' gis fisis4) r8 ais( dis fisis |
+-  a!_\espressivo gis) r8 gis,,( dis' fis eis4) r8 gis\( cis eis |
++  a_\espressivo gis) r8 gis,,( dis' fis eis4) r8 gis\( cis eis |
+ 
+   %46-50
+   \once \override TextScript.font-size = #1
+@@ -220,7 +220,7 @@ upper = \relative c' {
+ 
+   %61-65
+   a( fis cis fis a cis a fis dis fis a bis) |
+-  cis( gis eis gis cis eis gis eis b'! gis fis eis |
++  cis( gis eis gis cis eis gis eis b' gis fis eis |
+ 
+   %Recapitulation
+ 
+@@ -369,7 +369,7 @@ lower = \relative c {
+   %46-50
+   r8 a( cis) r gis4 r8 fis( cis') r eis,4 | r8 a( cis) r gis4 r8 fis( cis') r eis,4 |
+   r8 d( fis) r <cis g'>4 r8 d( fis) r <cis g'>4\( | <d fis>8\) r <cis g'>4( <d fis>8) r <cis g'>4( <d fis>8) r <cis g'>4( |
+-  <d fis>2.)( <cis fis a!>4) r r |
++  <d fis>2.)( <cis fis a>4) r r |
+ 
+   %51-55
+   <d fis a>2.^~ <cis fis a>4 r r | d'2. ~ d | g,( e | a, fis) | b,( cis) |
