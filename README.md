@@ -8,8 +8,9 @@ SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 Fix of <https://github.com/MutopiaProject/MutopiaProject/pull/1191>.  The
 rebuilt series is in `mutopia-fix-1191/fix.bundle`, on top of
-treewide/auto-beam 2481ba23e (before run C, 8f4fa9363, and at first
-f88e9d534, all with the same piece directories).  `jobs.json` names each job (the head, its
+treewide/auto-beam b12cc798c (before run H, 2481ba23e; before run C,
+8f4fa9363; at first f88e9d534; all with the same piece directories).
+`jobs.json` names each job (the head, its
 pieces, files it drops, patches of `patches/` applied to the head, the
 locale, and the published MIDI archive to compare with); `engrave.sh`
 engraves a job with the build of the tree on A4 and letter, runs a colored
@@ -69,3 +70,48 @@ mutopia/2026-12-24-review-1191.
   (13.2 and 8.6 points on pages 30 and 31).  Same page counts, no
   compressed page.  Collisions: A4 211 in place of 206 through
   respacing, letter 212 as at the head.
+- <https://github.com/yzhou216/runner-sandbox/actions/runs/51728415856>
+  (run F, jobs f-*): engrave r2-h5 8d843b522 on 2481ba23e, without
+  ragged-bottom in LWV05 and LWV08, with the blank LWV22 markup lines
+  removed in two commits and the 13 \noBreak of BDApsycheRoi removed in
+  one, and its variants.  All 50 jobs succeed; the check job passes.
+  v0508-rb (ragged-bottom back) gives PDFs and a preview byte-identical
+  to the run D heads; without it, LWV08 has 40 A4 and 41 letter pages
+  in place of 41 and 42.  `overrun.py` lists the staves that end past
+  the most common right end of a PDF: with the 13 \noBreak back, three
+  systems of the A4 basse-continue part run past it, bars 25 to 28 by
+  13.25 points and 32 to 34 by 9.38 on page 30, 41 to 44 by 8.67 on
+  page 31.  Run E's "two, 13.2 and 8.6 points" merged two systems.
+- <https://github.com/yzhou216/runner-sandbox/actions/runs/51757463995>
+  (run F2): the basse-continue part in the states of the \noBreak along
+  the series.  Every job fails: the unpinned nixpkgs of the measurements
+  moved to a revision whose mupdf does not build.  engrave.sh and
+  rescan.sh now pin it to the project's 9166c1c57.
+- <https://github.com/yzhou216/runner-sandbox/actions/runs/51758612346>
+  (run F2 again, after the pin): with the 13 \noBreak and the autoBeaming
+  settings back, as before the removal of the \noBreak, the A4 part has
+  101 pages and two systems past the margin, bars 32 to 34 by 3.85
+  points and 41 to 44 by 2.73; without the \noBreak after bar 32, only
+  the second; without those after bars 32 and 41, none.  With the
+  max-stretch overrides back as well, the build fails ("Unbound
+  variable: ly:align-interface::calc-max-stretch").  Without the
+  \noBreak after bars 25, 32, and 41 and without the autoBeaming
+  settings, as at the head: no system past the margin, 103 A4 and 104
+  letter pages.
+- <https://github.com/yzhou216/runner-sandbox/actions/runs/51759702654>
+  (run G, jobs g-*): engrave r2-h6 11804ac6c on 2481ba23e, which removes
+  the \noBreak after bars 32 and 41 before the autoBeaming removal and
+  the one after bar 25 after it, and its variants.  All 51 jobs succeed.
+  MIDI notes match: 14/14, 52/52, 37/37, 91/91.  Collisions at the head:
+  LWV05 0, LWV08 0, LWV22 87, LWV56 score 469, LWV56 parts 931; no
+  system past the right margin in any PDF.  color.scm now writes the
+  offset of each staff after page breaking (`evidence/sys`), through the
+  page-post-process paper variable that a wrapper of ly:book-process
+  sets; staffgaps.py of this run reports no compressed page, because
+  staff-staff-spacing reads as unset there, and now takes the default
+  basic distance, 9 staff spaces.  With it, pages with two staves of one
+  system closer than 9 staff spaces: LWV05 A4 1 and letter 1, LWV08 16
+  and 18 (14 and 15 with ragged-bottom, the pages that LilyPond warns
+  about), LWV22 9 and 10, LWV56 score 7 and 6, parts none.  The check
+  job merges 11804ac6c into strict-ci 4c9734611: make --keep-going check
+  0.

@@ -10,6 +10,9 @@ writes after page breaking: per page and system, the offset of each staff
 in the system, its staff space, and the basic distance of its spacing to
 the next staff, in staff spaces.  Two staves of one system closer than the
 basic distance of the upper one mean that LilyPond compressed the page.
+The spacing reads as unset at that point, so a staff without a basic
+distance takes 9 staff spaces, the default basic distance of
+staff-staff-spacing, which none of the editions changes.
 
 The distances come from two sources.  "layout" takes the offsets of the
 table.  "pdf" takes the staves of the colored PDF of the run (five equally
@@ -28,6 +31,8 @@ import sys
 
 import pymupdf
 
+# Default basic distance of staff-staff-spacing, in staff spaces
+DEFAULT_BD = 9.0
 
 def pdf_staves(page):
     lines = collections.defaultdict(list)
@@ -74,17 +79,21 @@ for path in sorted(glob.glob(os.path.join(sys.argv[1], "*", "*", "*", "grobs.tsv
     label = os.path.relpath(os.path.dirname(path), sys.argv[1])
     systems = collections.defaultdict(list)
     errors = 0
+    npages = 0
     for row in open(path, encoding="utf-8"):
         f = row.rstrip("\n").split("\t")
-        if f[0] in ("error", "nosystem"):
+        if f[0] == "error":
             errors += 1
+            continue
+        if f[0] == "nosystem":
+            npages = max(npages, int(f[1]))
             continue
         try:
             bd = float(f[4])
         except ValueError:
-            bd = None
+            bd = DEFAULT_BD
         systems[(int(f[0]), int(f[1]))].append((float(f[2]), float(f[3]), bd))
-    npages = max((p for p, _ in systems), default=0)
+    npages = max([npages, *(p for p, _ in systems)])
     note = f"; {errors} errors" if errors else ""
     layout = {}
     for (page, _), st in systems.items():
