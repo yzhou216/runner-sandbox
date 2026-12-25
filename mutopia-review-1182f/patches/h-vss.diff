@@ -1,0 +1,40 @@
+diff --git i/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-score.ly w/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-score.ly
+index fac4c08f8f..2e36114b7e 100644
+--- i/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-score.ly
++++ w/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-score.ly
+@@ -32,8 +32,6 @@
+     \relative <<
+       \new Staff \with
+       {
+-        fontSize = #-2
+-        \override StaffSymbol #'staff-space = #(magstep -2)
+       } {
+         \set Score.skipBars = ##t
+         \set Staff.instrument = \markup { "Violin" }
+@@ -66,8 +64,6 @@
+     \relative <<
+       \new Staff \with
+       {
+-        fontSize = #-2
+-        \override StaffSymbol #'staff-space = #(magstep -2)
+       } {
+         \set Score.skipBars = ##t
+         \set Staff.midiInstrument = #"violin"
+@@ -95,8 +91,6 @@
+     \relative <<
+       \new Staff \with
+       {
+-        fontSize = #-2
+-        \override StaffSymbol #'staff-space = #(magstep -2)
+       } {
+         \set Score.skipBars = ##t
+         \set Staff.midiInstrument = #"violin"
+@@ -126,8 +120,6 @@
+     \relative <<
+       \new Staff \with
+       {
+-        fontSize = #-2
+-        \override StaffSymbol #'staff-space = #(magstep -2)
+       } {
+         \set Score.skipBars = ##t
+         \set Staff.midiInstrument = #"violin"

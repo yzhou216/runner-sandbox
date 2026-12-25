@@ -24,12 +24,24 @@ point-and-click on.
   the staff size and the margins of HWV361-score.ly lower the compressed
   A4 score pages from 2 to 0 (h-ss, h-sp); the other variants clear no
   contact and lower no count.
-- Run 3: 68 variants of 86aa1bb09 and 84940f177 with their parents and
-  the heads of Sym9 and lvb_sonate_111_1: narrower minuit_chretiens
-  variants, each page break of the quart18 parts and the -iii movements,
-  the page breaks and staff sizes around the compressed Sym9 part pages,
-  the `_` text directions of quart18 and Coriolan, fingering directions
-  of ArtDeToucherLeClavecin, and hwv361 at 84940f177.
+- Run 51719530737: 68 variants of 86aa1bb09 and 84940f177 with their
+  parents and the heads of Sym9 and lvb_sonate_111_1: narrower
+  minuit_chretiens variants, each page break of the quart18 parts and
+  the -iii movements, the page breaks and staff sizes around the
+  compressed Sym9 part pages, the `_` text directions of quart18 and
+  Coriolan, fingering directions of ArtDeToucherLeClavecin, and hwv361
+  at 84940f177.  Results: 8 single page breaks of the quart18 parts and
+  8 of the Sym9 parts, and the staff size of woods.ly, lower the count
+  of compressed pages of a part; the marcato directions of
+  brass.notesF.ily:695 and 780 (s-mc) cause 9 contacts in each size; in
+  the tree with `\stemUp` at prelude4.ly:64 (k-fix0), the `\tieUp` of
+  prelude4.ly:67 causes a contact (k-fix2) and the removed `\tieDown`
+  changes nothing (k-fix1); the other variants clear no contact.
+- Run 4: the hwv361 breaks of the fourth movement and the size of the
+  violin staff of the score, the remaining page settings of the Sym9
+  parts, the qualifying quart18 and Sym9 page breaks removed together,
+  and the heads of Czerny_Op_821_No_019 and vanduyse6 for their MIDI
+  duration ratios.
 
 <!--
 SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>

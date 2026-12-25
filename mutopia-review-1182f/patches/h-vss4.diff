@@ -1,0 +1,13 @@
+diff --git i/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-score.ly w/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-score.ly
+index fac4c08f8f..b646fe64d7 100644
+--- i/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-score.ly
++++ w/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-score.ly
+@@ -126,8 +126,6 @@
+     \relative <<
+       \new Staff \with
+       {
+-        fontSize = #-2
+-        \override StaffSymbol #'staff-space = #(magstep -2)
+       } {
+         \set Score.skipBars = ##t
+         \set Staff.midiInstrument = #"violin"

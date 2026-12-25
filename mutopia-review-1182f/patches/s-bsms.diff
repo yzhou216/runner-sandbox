@@ -1,0 +1,12 @@
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/brass.ly w/ftp/DvorakA/O95/Sym9/Sym9-lys/brass.ly
+index faa3facc3b..67d8d5c159 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/brass.ly
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/brass.ly
+@@ -65,7 +65,6 @@
+ \addQuote "bassoonmF" \keepWithTag#'quote << \bassoonImF \bassoonIImF >>
+ 
+ \paper {
+-  score-markup-spacing.basic-distance = #20
+ }
+ #(define output-suffix "Horn1")
+ #(define output-count 0)
