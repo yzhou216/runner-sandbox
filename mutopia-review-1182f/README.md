@@ -37,11 +37,23 @@ point-and-click on.
   the tree with `\stemUp` at prelude4.ly:64 (k-fix0), the `\tieUp` of
   prelude4.ly:67 causes a contact (k-fix2) and the removed `\tieDown`
   changes nothing (k-fix1); the other variants clear no contact.
-- Run 4: the hwv361 breaks of the fourth movement and the size of the
-  violin staff of the score, the remaining page settings of the Sym9
-  parts, the qualifying quart18 and Sym9 page breaks removed together,
-  and the heads of Czerny_Op_821_No_019 and vanduyse6 for their MIDI
-  duration ratios.
+- Run 51724205451: the hwv361 breaks of the fourth movement and the
+  size of the violin staff of the score, the remaining page settings of
+  the Sym9 parts, the qualifying quart18 and Sym9 page breaks removed
+  together, and the heads of Czerny_Op_821_No_019 and vanduyse6 for
+  their MIDI duration ratios.  Results: the reduced violin staff of
+  HWV361-score.ly (h-vss, h-vss4) lowers the compressed A4 score pages
+  from 2 to 0 with none in Letter; no break of the fourth movement
+  lowers a count.  `score-markup-spacing` of woods.ly, brass.ly, and
+  percussion.ly (s-wsms, s-bsms, s-psms) lowers the counts of the
+  oboe, tenor trombone, and timpani parts with no count rising;
+  `system-count` of percussion.ly and `ragged-last-bottom` of
+  Mvt4_conFuoco.ly change nothing.  The 8 quart18 breaks together
+  (q-allbrk) give A4 violin1 0 and Letter viola 4, violin2 1, cello 2,
+  with A4 viola and violin2 one higher; the 8 Sym9 breaks together
+  (s-allbrk) clear Oboe2, TenorTrombone, and Timpani.  Czerny has 102
+  of 165 notes halved, vanduyse6 99 of 1290 notes of other length.
+  The three parents match those of run 51719530737.
 
 <!--
 SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
