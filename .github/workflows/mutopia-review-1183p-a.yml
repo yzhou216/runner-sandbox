@@ -80,8 +80,8 @@ jobs:
           nix shell --impure --expr "$PYENV" --command bash -c '
             set -o errexit
             if [[ -s $0 ]]; then python3 -I "$SESSION/fine.py" "$1" "$0" out/fine.tsv; fi
-            if [[ ${MODE:-} == flaghead ]]; then
-              python3 -I "$SESSION/flaghead.py" "$1" out/flaghead.tsv
+            if [[ -n ${MODE:-} ]]; then
+              python3 -I "$SESSION/$MODE.py" "$1" "out/$MODE.tsv"
               exit 0
             fi
             python3 -I "$SESSION/overrun.py" "$1" out/overrun.tsv out/gaps6.tsv
@@ -89,7 +89,7 @@ jobs:
           ' "$jobs" "$dir" "$pub"
           cat out/fine.tsv || true
           cat out/midi/compare.tsv || true
-          awk -F'\t' 'NR>1 && $7+0>0.01' out/overrun.tsv | head -n 80
+          if [[ -f out/overrun.tsv ]]; then awk -F'\t' 'NR>1 && $7+0>0.01' out/overrun.tsv | head -n 80; fi
       - if: always()
         run: tar --create --file=out.tar out
       - if: always()
