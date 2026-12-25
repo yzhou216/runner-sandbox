@@ -32,3 +32,8 @@ nixpkgs revision of the flake.lock of the reviewed commit.
 - 51856933534: n3-b3 plus each other break group of op76-n3 II
   (states4.json); all ok.  None lowers the count further: b3b1 moves page 8
   to 9, b3b2 and b3b4 leave page 8.
+- 51858135470: joint removals (19:20Z) at the head (states5.json); all ok.
+  op76-n1 violin2.pdf, every pair and all three of the \noBreak, the
+  \pageBreak, and the staff size: 2/2 to 4/4 (A4/letter), never below
+  2/2.  op76-n3 score.pdf on top of n3-b3, every combination of b1, b2,
+  b4, and the staff size: letter 1 to 3, A4 0 to 15, never below 1/0.
