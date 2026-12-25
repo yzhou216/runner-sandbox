@@ -50,3 +50,7 @@ the head and variants on ubuntu-latest with LilyPond 2.26.0.
   "Samuel disparaît" removed before the update): heads; the page-turn
   code (xDpt, xDptr), the ritournelle offsets (xDxo), and the `^` of
   "Flûtes" (xDfl) restored; convert, check, commits, published.
+  Run 51786484704: all jobs succeed; heads byte-identical to wDsi and
+  wDmbp; check 0; each commit before an add-file commit fails like the
+  base.  The series was pushed as 9def3327937e32e3f4bc7c4734a98ccc1f6efae3
+  with the same trees and three messages updated from these jobs.
