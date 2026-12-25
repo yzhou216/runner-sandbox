@@ -120,3 +120,17 @@ mutopia/2026-12-24-review-1191.
   b12cc798c, r2-h7 6550f0e4b, whose ftp/LullyJB is that of r2-h6.  The
   check job merges it into strict-ci 4c9734611: make --keep-going check
   0.
+- <https://github.com/yzhou216/runner-sandbox/actions/runs/51793995167>
+  (run I) and
+  <https://github.com/yzhou216/runner-sandbox/actions/runs/51794499060>
+  (run J, which lists text of no grob span by span): `inkpast.py` on the
+  colored PDFs of the run G heads lists the ink that ends more than half
+  a point past the most common right end of the staves of each PDF
+  (`results/inkpast-run-g.txt`).  Lyric hyphens at the end of a system,
+  0.5 to 3.0 points past: LWV08 2 in A4 and 3 in letter, LWV22 4 and 4,
+  LWV56 score 44 and 35, basse-continue part 46 and 37, voix part 63 and
+  63.  Text of no grob: the justified paragraphs of the text pages of
+  LWV05 and LWV08, up to 1.9 points; the LWV22 title, 6.79 points in
+  A4; the heading of the first choir of the LWV56 prologue, 2.99 and
+  14.48 points in the score, and one heading of the prologue in each
+  part, 15.36 points in A4 and 16.36 in letter.  No other grob.
