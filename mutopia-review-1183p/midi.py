@@ -67,6 +67,9 @@ def pubname(n):
     """Published member name for a new member name."""
     n = n.replace("hallelujah.mid", "combined-score.mid")
     n = re.sub(r"^k130(-\d+)?\.mid$", lambda m: f"k130-score{m[1] or ''}.mid", n)
+    m0 = re.match(r"concerto-(\d)\.mid$", n)
+    if m0:
+        return f"{m0[1]}/score.mid"
     m = re.match(r"concerto-(\d)-(.+)$", n)
     if m:
         rest = m[2]
