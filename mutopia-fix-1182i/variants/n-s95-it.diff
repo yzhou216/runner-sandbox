@@ -1,0 +1,22 @@
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesA.ily w/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesA.ily
+index 6e257d753c..0ac6c9b130 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesA.ily
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesA.ily
+@@ -467,7 +467,7 @@ violinIImA = \relative c' {
+   cs8( e4 b8) | cs8( e4 b8) |
+   e,8(\pp cs16 e cs e cs e | cs\ub e b d a cs b d) |
+   \repeat tremolo 4 {cs( e} |
+-  \set crescendoText = \markup\whiteout\italic"cresc. poco a poco"
++  \set crescendoText = \markup\whiteout"cresc. poco a poco"
+   \set crescendoSpanner = #'text
+   cs\ub e b d a\< cs b d) | %\noBreak
+   \unset crescendoSpanner
+@@ -800,7 +800,7 @@ violamA = \relative c' {
+   e16(gs) gs(cs) cs(gs) gs(ds)|
+   e16(gs) gs(cs) cs(gs) gs(ds)|
+   cs8\(\pp e16 cs e cs e cs e\ub cs d b cs a d b\) |
+-  \set crescendoText = \markup\whiteout\italic"cresc. poco a poco"
++  \set crescendoText = \markup\whiteout"cresc. poco a poco"
+   \set crescendoSpanner = #'text
+   e16\( cs e cs e cs e cs | e\ub cs d b cs\< a d b\) |
+   \unset crescendoSpanner

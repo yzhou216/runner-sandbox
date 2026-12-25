@@ -1,0 +1,88 @@
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/brass.notesF.ily w/ftp/DvorakA/O95/Sym9/Sym9-lys/brass.notesF.ily
+index f5ffc9b37c..3e7b4389aa 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/brass.notesF.ily
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/brass.notesF.ily
+@@ -692,7 +692,7 @@ tromboneImF = \relative c' {
+   df1\fff~df2. d4 | ds r e r | e r4 ds r4 |
+   b-. cs-. e-. e-. | b-. cs-. e-. e-. |
+   e-. fs-. e-. d-. | d-. c-. b-. b-. |
+-  b1-^\ff | bf-^\fz | b-^\fz | cs-^\fz | c-^ | c-^ | e1-^\fff~e~e4 r r2 R1*13
++  b1^^\ff | bf^^\fz | b^^\fz | cs-^\fz | c-^ | c-^ | e1-^\fff~e~e4 r r2 R1*13
+   \cueWhile "horn1mF" "horn" #UP R1*2
+   fs,1\pp~fs g1~g4 r r2 R1*2
+   d'1->\ff | c2-> d-> | b1->\fff~b
+@@ -777,7 +777,7 @@ tromboneIImF = \relative c' {
+   af1\fff~af2. af4 | a r b r | c r4 a r4 |
+   gs-. a-. as-. b-. | gs-. a-. as-. b-. |
+   c-. d-. b-. b-. | a-. a-. g-. fs-. |
+-  g1-^\ff | f-^\fz | g-^\fz | gs-^\fz | e-^ | a-^ |
++  g1^^\ff | f^^\fz | g^^\fz | gs-^\fz | e-^ | a-^ |
+   b1-^\fff~b~b4 r r2 R1*13
+   \cueWhile "horn1mF" "horn" #UP R1*2
+   d,1\pp~d e1~e4 r r2 R1*2
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesA.ily w/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesA.ily
+index 6e257d753c..4f95283adf 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesA.ily
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesA.ily
+@@ -185,7 +185,7 @@ violinImA = \relative c' {
+   cf16\ff bf r8 af16 gf r8 | f16 ef r8 d16 cf r8 |
+   bf16 af r8 gf16 f r8 | ef16 d d cf cf bf bf ef |
+   s1*0\ff \repeat unfold 4 ef''2:16
+-  gf4(ff8 ef) ef4(df8 cf) b4(as8 a) a8\((g) fs(b)\)
++  gf4(ff8 ef) ef4(df8 cf) b4(as8 a) a8\((g) fs!(b)\)
+   \barNumberCheck#rehearsalEight
+   \acciaccatura b8
+   g'2:16\ff g2:16 g2:16 g2:16
+@@ -202,7 +202,7 @@ violinImA = \relative c' {
+   s1*0\< \repeat unfold 3 { ds8. ds16 cs b r8 } |
+   ds8. ds16 cs( b) b( b') |
+   \barNumberCheck#rehearsalNine
+-  b2:32\fp b2:32\pp c2:32
++  b2:32\fp b2:32\pp c!2:32
+   b8:32 g:32 e:32 b:32 | b2:32 b:32 b:32
+   b16(\< g e g b\> e g fs) |
+   e2->\pp ~e ~ e( b)
+@@ -274,7 +274,7 @@ violinImA = \relative c' {
+   \barNumberCheck#rehearsalThirteen \key e \minor
+   <<
+     s2\fff
+-    \repeat unfold 8 a2:32
++    \repeat unfold 8 a!2:32
+     \tag#'part {
+       \repeat percent 8 s2
+     }
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesL.ily w/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesL.ily
+index da914bc9aa..831b265f5f 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesL.ily
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesL.ily
+@@ -65,7 +65,7 @@ violinImL = \relative c' {
+   \tuplet3/2{ b8( gs b } cs4)\ub a16(\f\> cs b a b4)\ub |
+   gs4( \tuplet3/2{ b8 gs b) } cs2\pp\ub |
+   \tuplet3/2{ e8( ds cs) } cs4(~ cs8\< e ds cs) |
+-  \tuplet3/2{ e8( ds cs) } cs4(~ cs8 e d cs) |
++  \tuplet3/2{ e8( ds cs) } cs4(~ cs8 e d! cs) |
+   \tuplet3/2{ fs8( e d } d4)\ub a'8(\f fs e\ub d) |
+   d'(\ff cs bs b) as(\> a gs fss) |
+   a(\mf gs fs e ds\>\ub cs bs fs') |
+@@ -324,7 +324,7 @@ violamL = \relative c' {
+   e2:32 <cs e>:32\pp |
+   <cs e>2:32 e:32\< |
+   <cs e>2:32 e:32 |
+-  d2:32 fs:32\f |
++  d!2:32 fs:32\f |
+   gs2:32\ff gs:32\> | gs8\mf r8 r4 r2 |
+   a(\fp fs) |
+   g4(\> fs e2) |
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesS.ily w/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesS.ily
+index 8ceb95083e..38d264fb82 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesS.ily
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesS.ily
+@@ -450,7 +450,7 @@ oboeImS = \relative c'' {
+   R2.*8
+   g8(\p b g) r f r |
+   e2.*5/6\fp\startTrillSpan s8\stopTrillSpan |
+-  d8( fs d) r c r |
++  d8( fs! d) r c r |
+   b2.*5/6\startTrillSpan s8\stopTrillSpan |
+   e8( c' e,) r d r |
+   c2.*5/6\startTrillSpan s8\stopTrillSpan |
