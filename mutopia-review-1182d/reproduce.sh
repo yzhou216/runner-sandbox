@@ -21,7 +21,7 @@ for arg in "$@"; do
   c=${arg%%:*}
   dir=ftp/${arg#*:}
   git checkout --quiet --force "$c^"
-  grep --recursive --files-with-matches --include='*.ly' --include='*.ily' "ly:set-option 'old-relative" -- "$dir" |
+  { grep --recursive --files-with-matches --include='*.ly' --include='*.ily' "ly:set-option 'old-relative" -- "$dir" || true; } |
     xargs --no-run-if-empty sed --in-place "/ly:set-option 'old-relative/d"
   # shellcheck source=/dev/null
   source build-aux/piece-files.sh
