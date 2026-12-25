@@ -1,0 +1,106 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Fifth run of review 1183o.  The variant jobs engrave the head of op76-n3
+# without the third `\bar "||" \break` of movement II, the break whose
+# removal lowers the compressed pages of the letter score, and without one
+# more break or setting each, for the several-breaks procedure.
+name: mutopia review 1183o run 5
+on:
+  push:
+    paths:
+      - r1183o/run5.txt
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  HEAD_SHA: 2652f3f9087edfefc82b40881d9d9b02bb5ffd8f
+  PYENV: (builtins.getFlake "github:NixOS/nixpkgs/9166c1c574e359658c018c4a8a852ded7e553a18").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
+  SESSION: sandbox/r1183o
+defaults:
+  run:
+    shell: bash
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      variants: ${{ steps.m.outputs.variants }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: m
+        run: printf 'variants=%s\n' "$(jq --compact-output . r1183o/variants5.json)" >>"$GITHUB_OUTPUT"
+  variant:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.variants) }}
+    env:
+      STATE: ${{ matrix.state }}
+      SHA: ${{ matrix.sha }}
+      PIECE: ${{ matrix.piece }}
+      PATCH: ${{ matrix.patch }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.HEAD_SHA }}
+          path: mutopia
+      - name: Check out the head and apply the patch
+        working-directory: mutopia
+        run: |
+          [[ $(git rev-parse HEAD) == "$SHA" ]]
+          git apply --verbose "../sandbox/$PATCH"
+          git diff
+      - name: Turn on point-and-click
+        working-directory: mutopia
+        run: |
+          sed --in-place 's/ --define-default=no-point-and-click//' build-aux/engrave-piece.sh
+          [[ $(grep --count 'no-point-and-click' build-aux/engrave-piece.sh) == 0 ]]
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Engrave the piece
+        working-directory: mutopia
+        run: |
+          # shellcheck disable=SC2016
+          nix develop --command bash -c '
+            lilypond --version | head -n 1
+            make --keep-going --jobs="$(nproc)" PIECES_UNDER="$PIECE" pieces 2>&1 | tail -n 40 || true
+          ' 2>&1 | tail -n 60 || true
+          tar --create --file=../pdfs.tar "build/logs/$PIECE.log" "build/meta/$PIECE.scm" "dist/ftp/$PIECE"
+      - name: Measure
+        run: |
+          mkdir -p work report
+          tar --extract --file=pdfs.tar --directory=work
+          meta=work/build/meta/$PIECE.scm
+          sed --quiet 's/^ (status \. \([a-z]*\))$/\1/p' "$meta" >report/status.txt
+          cp "$meta" report/meta.scm
+          cp "work/build/logs/$PIECE.log" report/piece.log
+          cat report/status.txt
+          nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/measure.py" "work/dist/ftp/$PIECE" report
+          wc -l report/*.tsv
+      - if: always()
+        run: tar --create --file=report.tar report
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: report-${{ matrix.state }}
+          path: report.tar
+          retention-days: 30
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pdfs-${{ matrix.state }}
+          path: pdfs.tar
+          retention-days: 30
