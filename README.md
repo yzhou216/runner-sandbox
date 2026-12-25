@@ -4,44 +4,33 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# MutopiaProject devShell locale under a non-ASCII checkout path
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+Engraving of `AbtF/Vocalise1` with `make pieces` in the `nix develop` shell
+of MutopiaProject, from a checkout under `$HOME/Música/repo`, before
+(master 6cf8b654c6) and after (449d92d4b8) the shell sets `LC_ALL`, with
+every locale variable of the runner unset, with `LANG=en_US.UTF-8`, and with
+`LANGUAGE=fr` besides.
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
+## Outcome
 
-## Setup
+Run 51814306716 (ubuntu-latest, macos-15, macos-26):
 
-Fork this repository, then clone it into the agent's skills directory:
+- Master with no locale fails on all three: Guile in the C locale cannot
+  open `catalog/schema.scm` under `M??sica`.
+- The branch engraves in every case.  It sets `C.UTF-8` on GNU/Linux and
+  `en_US.UTF-8` on Darwin.
+- With `LANGUAGE=fr`, LilyPond writes French messages under `en_US.UTF-8` on
+  every runner, and English ones under `C.UTF-8` on GNU/Linux and Darwin
+  alike.
 
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
+Other findings:
 
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
-
-## Contributing
-
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
-
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+- Nix's glibc loads the host's `en_US.UTF-8` on Ubuntu, since its patch
+  falls back to `/usr/lib/locale/locale-archive` (run 51789991163).
+- `C.UTF-8` exists on macOS 15 and 26 (runs 51789991163, 51790645309).
+  macOS 14 could not be tested: GitHub answers "The configuration
+  'macos-14-arm64-us-default' is not supported".
+- `setlocale(LC_ALL, "")` in glibc fails as a whole when any category
+  cannot load, so `LC_CTYPE=C.UTF-8` alone does not help with an
+  unloadable `LANG`.
