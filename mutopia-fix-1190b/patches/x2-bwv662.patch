@@ -1,0 +1,15 @@
+diff --git a/ftp/BachJS/BWV662/bwv662/bwv662.ly b/ftp/BachJS/BWV662/bwv662/bwv662.ly
+index 4d7b03ac0e..0aa45cf1d6 100644
+--- a/ftp/BachJS/BWV662/bwv662/bwv662.ly
++++ b/ftp/BachJS/BWV662/bwv662/bwv662.ly
+@@ -209,8 +209,8 @@ tenor = {
+       cis4 h cis8. h16 cis dis dis cis32 dis
+       e4 cis~ cis8 h cis \slx gis' dis
+       e16 h e4 dis8_\turn e8 h16 a h cis
+-      \once \override Script.extra-offset = #'(0 . -1.8 )
+-      \once \override TextScript.extra-offset = #'( 0.4 . 1.6 ) cis_\markup { \teeny \natural }_\prall h32 cis
++      
++      cis_\markup { \teeny \natural }_\prall h32 cis
+       %% Takt  5 ==================================================
+       d!16 cis d e fis gis gis_\prall fis32 gis a!8 h4 a8
+       gis4 fis~ fis8 e fis gis

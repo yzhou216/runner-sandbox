@@ -1,0 +1,13 @@
+diff --git a/ftp/BachJS/BWV659/bwv659/bwv659.ly b/ftp/BachJS/BWV659/bwv659/bwv659.ly
+index 6a8b28aa60..008b1daa15 100644
+--- a/ftp/BachJS/BWV659/bwv659/bwv659.ly
++++ b/ftp/BachJS/BWV659/bwv659/bwv659.ly
+@@ -76,7 +76,7 @@ sopran = {
+     R1
+     R1
+     R1
+-    r4 g \once \override TextScript.extra-offset = #'(0 . -0.8) g^\markup { \hspace #0.3 \musicglyph "scripts.mordent" \hspace #1 \musicglyph "scripts.turn" } fis8 g16 a
++    r4 g g^\markup { \hspace #0.3 \musicglyph "scripts.mordent" \hspace #1 \musicglyph "scripts.turn" } fis8 g16 a
+     b4~ b16 g g32\prall fis g16 c4~ c16 a a32\prall g a16
+     %% Takt 30 ==================================================
+     d4~ d16 g,32 a b c d16 es8. d16 c b32 a a16 b32 c

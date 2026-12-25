@@ -1,0 +1,26 @@
+diff --git a/ftp/MozartWA/KV379/k379/k379-lys/k379-markings-3.ly b/ftp/MozartWA/KV379/k379/k379-lys/k379-markings-3.ly
+index ab10ecb652..6d362e23c1 100644
+--- a/ftp/MozartWA/KV379/k379/k379-lys/k379-markings-3.ly
++++ b/ftp/MozartWA/KV379/k379/k379-lys/k379-markings-3.ly
+@@ -20,7 +20,7 @@ markingsIII = {
+   s2^\markup { \large \bold "Var. IV." }
+   s2*15
+ 
+-  s2^\markup { \large \bold "Var. V. Adagio" }
++  s2-\markup { \large \bold "Var. V. Adagio" }
+   s2*15
+ 
+   s2^\markup { \large \bold "Allegretto" }
+diff --git a/ftp/MozartWA/KV379/k379/k379-lys/k379-violin-3.ly b/ftp/MozartWA/KV379/k379/k379-lys/k379-violin-3.ly
+index 1053fb41b9..56e336e8fd 100644
+--- a/ftp/MozartWA/KV379/k379/k379-lys/k379-violin-3.ly
++++ b/ftp/MozartWA/KV379/k379/k379-lys/k379-violin-3.ly
+@@ -171,7 +171,7 @@ violinPartIII = \relative b' {
+   % Var. V
+ 
+   \repeat volta 2 {
+-    | r16 \raiseText d^\markup { \italic "pizzicato" } g-\p b r d, fis a
++    | r16 d^\markup { \italic "pizzicato" } g-\p b r d, fis a
+     | r b, e g r d g b
+     | r c, e a r cis, e a
+     | r a, d fis d a d fis

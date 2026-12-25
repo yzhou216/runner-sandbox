@@ -1,0 +1,50 @@
+diff --git a/ftp/ChopinFF/O10/chp-10-05/chp-10-05-lys/chp-10-05-a4.ly b/ftp/ChopinFF/O10/chp-10-05/chp-10-05-lys/chp-10-05-a4.ly
+index 4f1f8392ad..956712f42a 100644
+--- a/ftp/ChopinFF/O10/chp-10-05/chp-10-05-lys/chp-10-05-a4.ly
++++ b/ftp/ChopinFF/O10/chp-10-05/chp-10-05-lys/chp-10-05-a4.ly
+@@ -2651,11 +2651,11 @@ rechtsHAUPT = \context Staff \relative c'{
+     %-X%F
+   }
+   % ---- 3. Gruppe:
+-  #(Text -.3 -1 #t)
++  
+   des4%N
+   %-X%F
+   ->
+-  ^\markup { \finger { 2 \hspace #-1 - \hspace #-1 1 } }
++  -\markup { \finger { 2 \hspace #-1 - \hspace #-1 1 } }
+   ~
+   % =============== % TAKT 73:
+   % ---- 1. Gruppe:
+diff --git a/ftp/ChopinFF/O10/chp-10-05/chp-10-05-lys/chp-10-05-let.ly b/ftp/ChopinFF/O10/chp-10-05/chp-10-05-lys/chp-10-05-let.ly
+index 51ac35c4f2..602a39ead7 100644
+--- a/ftp/ChopinFF/O10/chp-10-05/chp-10-05-lys/chp-10-05-let.ly
++++ b/ftp/ChopinFF/O10/chp-10-05/chp-10-05-lys/chp-10-05-let.ly
+@@ -645,11 +645,11 @@ rechtsHAUPT = \context Staff \relative c'{
+     %-X%F
+     % =============== % TAKT  9:
+     % ---- 1. Gruppe:
+-    #(Text 0 1.8 #t)
++    
+     ges%N
+     %N
+     -3%F
+-    ^\atempo
++    -\atempo
+     b%N
+     -5%F
+     des,%N
+@@ -2651,11 +2651,11 @@ rechtsHAUPT = \context Staff \relative c'{
+     %-X%F
+   }
+   % ---- 3. Gruppe:
+-  #(Text -.3 -1 #t)
++  
+   des4%N
+   %-X%F
+   ->
+-  ^\markup { \finger { 2 \hspace #-1 - \hspace #-1 1 } }
++  -\markup { \finger { 2 \hspace #-1 - \hspace #-1 1 } }
+   ~
+   % =============== % TAKT 73:
+   % ---- 1. Gruppe:

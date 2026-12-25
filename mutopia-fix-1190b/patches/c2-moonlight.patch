@@ -1,0 +1,138 @@
+diff --git a/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight1-a4.ly b/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight1-a4.ly
+index 3aea4b53ad..0b48068f59 100644
+--- a/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight1-a4.ly
++++ b/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight1-a4.ly
+@@ -310,7 +310,7 @@ bottom = \relative c
+   \clef bass
+ 
+   \stemUp
+-  \moveText #'(0 . -2) <cis cis,-"5-4">1^\markup {\italic "sempre pianissimo e senza sordini"} |			%1
++  <cis cis,-"5-4">1^\markup {\italic "sempre pianissimo e senza sordini"} |			%1
+   <b b,-"5-4"> |
+   <a a,-"5-4">2 <fis fis,-5> |
+   <gis gis,-4> <gis gis,-5> |
+diff --git a/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight1-let.ly b/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight1-let.ly
+index 4a770727aa..0d8d52367e 100644
+--- a/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight1-let.ly
++++ b/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight1-let.ly
+@@ -310,7 +310,7 @@ bottom = \relative c
+   \clef bass
+ 
+   \stemUp
+-  \moveText #'(0 . -2) <cis cis,-"5-4">1^\markup {\italic "sempre pianissimo e senza sordini"} |			%1
++  <cis cis,-"5-4">1^\markup {\italic "sempre pianissimo e senza sordini"} |			%1
+   <b b,-"5-4"> |
+   <a a,-"5-4">2 <fis fis,-5> |
+   <gis gis,-4> <gis gis,-5> |
+diff --git a/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight2-a4.ly b/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight2-a4.ly
+index 4df4a6c7f4..ac1f0c8518 100644
+--- a/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight2-a4.ly
++++ b/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight2-a4.ly
+@@ -52,7 +52,7 @@ top =  \relative c' {
+   <es-\tweak extra-offset #'(0 . 0.5)-5 as,-\tweak extra-offset #'(0.25 . 1)-2>-.-) r <des f,>^5-. |
+   \moveMarkup #'(0 . -1.5)<c as>^\markup { \override #'(baseline-skip . 1.4) \finger \column { "4" "2" } }-. r <bes g>-3-. |
+   as-2-. r <ges'! des>^\markup { \override #'(baseline-skip . 1.4) \finger \column { "5" "2" } }-( |
+-  <f des>2-4 \moveMarkup #'(0 . -4.2) <es c>4^\markup { \override #'(baseline-skip . 1.4) \finger \column { "3" "1" } } |		%5
++  <f des>2-4 <es c>4^\markup { \override #'(baseline-skip . 1.4) \finger \column { "3" "1" } } |		%5
+   <as des,>^\markup { \override #'(baseline-skip . 1.4) \finger \column { "5" "2" } }-.-) r <ges bes,>-. |
+   \moveMarkup #'(0 . -1) <f des>^\markup { \override #'(baseline-skip . 1.4) \finger \column { "4" "2" } }-. r <es c>-. |
+   des-2-. r <des des,> ~ |
+diff --git a/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight2-let.ly b/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight2-let.ly
+index 5e7c5d1927..7963fd0c8e 100644
+--- a/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight2-let.ly
++++ b/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight2-let.ly
+@@ -54,7 +54,7 @@ top =  \relative c' {
+   <es-\tweak extra-offset #'(0 . 0.5)-5 as,-\tweak extra-offset #'(0.25 . 1)-2>-.-) r <des f,>^5-. |
+   \moveMarkup #'(0 . -1.5)<c as>^\markup { \override #'(baseline-skip . 1.4) \finger \column { "4" "2" } }-. r <bes g>-3-. |
+   as-2-. r <ges'! des>^\markup { \override #'(baseline-skip . 1.4) \finger \column { "5" "2" } }-( |
+-  <f des>2-4 \moveMarkup #'(0 . -4.2) <es c>4^\markup { \override #'(baseline-skip . 1.4) \finger \column { "3" "1" } } |		%5
++  <f des>2-4 <es c>4^\markup { \override #'(baseline-skip . 1.4) \finger \column { "3" "1" } } |		%5
+   <as des,>^\markup { \override #'(baseline-skip . 1.4) \finger \column { "5" "2" } }-.-) r <ges bes,>-. |
+   \moveMarkup #'(0 . -1) <f des>^\markup { \override #'(baseline-skip . 1.4) \finger \column { "4" "2" } }-. r <es c>-. |
+   des-2-. r <des des,> ~ |
+diff --git a/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight3-a4.ly b/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight3-a4.ly
+index 3fa18db569..0a043fc7bc 100644
+--- a/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight3-a4.ly
++++ b/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight3-a4.ly
+@@ -417,9 +417,9 @@ topmain =  \relative c'
+     a'-( fis cis
+     \stemUp
+     \change Staff = "down"
+-    a \moveFingering #'(0 . 2) fis_4 cis-)
++    a fis_4 cis-)
+   } | %3/5
+-  \once \override Slur.control-points = #'((1.5 . 5.5) (15 . 22) (40 . 20) (48.5 . 12.5))   a'16-( fis-4 cis a cis fis-4 a-1 cis
++  a'16-( fis-4 cis a cis fis-4 a-1 cis
+   \stemNeutral
+   \change Staff = "up"
+   \moveFingering #'(0 . -3) fis-4 \moveFingering #'(0 . -2) a-1 cis fis a fis cis a-) |
+@@ -431,7 +431,7 @@ topmain =  \relative c'
+     \change Staff = "down"
+     a fis-4 d-)
+   } |
+-  \once \override Slur.control-points = #'((1.5 . 5.5) (15 . 22) (43 . 20) (48.2 . 12.3)) a'16-( fis-4 d a d fis-4 a-1 d
++  a'16-( fis-4 d a d fis-4 a-1 d
+   \stemNeutral
+   \change Staff = "up"
+   \moveFingering #'(0 . -3) fis-4 \moveFingering #'(0 . -2) a-1 d fis a fis d a-) |							%181
+@@ -454,7 +454,7 @@ topmain =  \relative c'
+     \change Staff = "up"
+     cis \moveFingering #'(0 . -3.5) e-1 fisis ais cis-] e-1-[ fisis ais cis ais e-]-)
+   } |
+-  \clearTuplet \tuplet 3/2 { \once \override Slur.control-points = #'((2 . 5.5) (30 . 11) (80 . 4) (94.5 . -7.5)) e'8-( \moveFingering #'(0 . 1.5) cis-4 gis } \tuplet 3/2 { e \moveFingering #'(0 . -1) cis-4 gis e' cis gis } \stemUp e16 \moveFingering #'(0 . 2) cis'_4 gis e | \revertTuplet
++  \clearTuplet \tuplet 3/2 { e'8-( \moveFingering #'(0 . 1.5) cis-4 gis } \tuplet 3/2 { e \moveFingering #'(0 . -1) cis-4 gis e' cis gis } \stemUp e16 \moveFingering #'(0 . 2) cis'_4 gis e | \revertTuplet
+   cis_2 gis'_5 e cis
+   \stemUp
+   \change Staff = "down"
+@@ -463,7 +463,7 @@ topmain =  \relative c'
+   \phrasingSlurUp
+   \slurDown
+ 
+-  \once \override PhrasingSlur.control-points = #'((1.5 . 2.5) (28 . 12) (64 . 21) (95.5 . 18.75)) gis_2-\( a_1 ais b bis cis cisis dis e eis fis fisis gis a! ais b |
++  gis_2-\( a_1 ais b bis cis cisis dis e eis fis fisis gis a! ais b |
+ 
+   \change Staff = "up"
+   bis cis cisis dis \tuplet 5/4 { e16-( eis fis fisis gis-) }
+diff --git a/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight3-let.ly b/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight3-let.ly
+index cf6bfc1cbd..9c19114cb0 100644
+--- a/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight3-let.ly
++++ b/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight3-let.ly
+@@ -417,9 +417,9 @@ topmain =  \relative c'
+     a'-( fis cis
+     \stemUp
+     \change Staff = "down"
+-    a \moveFingering #'(0 . 2) fis_4 cis-)
++    a fis_4 cis-)
+   } | %3/5
+-  \once \override Slur.control-points = #'((1.5 . 5.5) (15 . 22) (40 . 20) (50.2 . 12.5))   a'16-( fis-4 cis a cis fis-4 a-1 cis
++  a'16-( fis-4 cis a cis fis-4 a-1 cis
+   \stemNeutral
+   \change Staff = "up"
+   \moveFingering #'(0 . -3) fis-4 \moveFingering #'(0 . -2) a-1 cis fis a fis cis a-) |
+@@ -431,7 +431,7 @@ topmain =  \relative c'
+     \change Staff = "down"
+     a fis-4 d-)
+   } |
+-  \once \override Slur.control-points = #'((1.5 . 5.5) (15 . 22) (43 . 20) (49.8 . 12.3)) a'16-( fis-4 d a d fis-4 a-1 d
++  a'16-( fis-4 d a d fis-4 a-1 d
+   \stemNeutral
+   \change Staff = "up"
+   \moveFingering #'(0 . -3) fis-4 \moveFingering #'(0 . -2) a-1 d fis a fis d a-) |							%181
+@@ -454,7 +454,7 @@ topmain =  \relative c'
+     \change Staff = "up"
+     cis \moveFingering #'(0 . -3.5) e-1 fisis ais cis-] e-1-[ fisis ais cis ais e-]-)
+   } |
+-  \clearTuplet \tuplet 3/2 { \once \override Slur.control-points = #'((2 . 5.5) (30 . 11) (80 . 4) (97.5 . -7.5)) e'8-( \moveFingering #'(0 . 1.5) cis-4 gis } \tuplet 3/2 { e \moveFingering #'(0 . -1) cis-4 gis e' cis gis } \stemUp e16 \moveFingering #'(0 . 2) cis'_4 gis e | \revertTuplet
++  \clearTuplet \tuplet 3/2 { e'8-( \moveFingering #'(0 . 1.5) cis-4 gis } \tuplet 3/2 { e \moveFingering #'(0 . -1) cis-4 gis e' cis gis } \stemUp e16 \moveFingering #'(0 . 2) cis'_4 gis e | \revertTuplet
+   cis_2 gis'_5 e cis
+   \stemUp
+   \change Staff = "down"
+@@ -463,7 +463,7 @@ topmain =  \relative c'
+   \phrasingSlurUp
+   \slurDown
+ 
+-  \once \override PhrasingSlur.control-points = #'((1.5 . 2.5) (28 . 12) (64 . 21) (98.6 . 18.75)) gis_2-\( a_1 ais b bis cis cisis dis e eis fis fisis gis a! ais b |
++  gis_2-\( a_1 ais b bis cis cisis dis e eis fis fisis gis a! ais b |
+ 
+   %187
+   \change Staff = "up"

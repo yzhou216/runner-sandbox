@@ -92,10 +92,23 @@ locale.
   start of the lower staff of chp-10-01, which sets the ties of bars 21,
   49 and 65 onto ledger lines: the update-applied chain chp1-v4 to
   chp1-v5, the head of chp-10-01, and the strict check.
-- Round 10: the branch rebuilt with the \tupletSpan of contrapunctusXVI
+- Round 10, <https://github.com/yzhou216/runner-sandbox/actions/runs/51794621679>:
+  the branch rebuilt with the \tupletSpan of contrapunctusXVI
   and contrapunctusXVII kept: the heads of all 70 pieces, the
   update-applied chain cp17-v0 to cp17-v1 before the head of
   contrapunctusXVII, and 44 patches on the heads, each of which removes,
   in one piece, the forced accidentals (acc-), the explicit directions
   (dir-), the font commands (font-) or the manual beams (beam-) of the
   objects that touch at the head; and the strict check.
+- Round 11: the branch rebuilt with 19 commits that remove forced
+  accidentals, explicit directions and manual beams found in round 10:
+  for each of the 16 pieces they change, the chain from the head of
+  round 10 (old-) through the update-applied states after each new
+  commit (new-); then, on the new heads, the chains that remove the
+  offsets or padding acting on a touching text or script and then its
+  direction (x1- to x3- of bwv659, bwv662, Traviata_01, chp-10-05 and
+  k379), the font commands of the heading Var. II of k379 (f1- to
+  f3-), the forced sharp of bar 123 of bwv616 (acc2-), and for
+  moonlight the slur shapes that run past the right margin of page 15
+  of moonlight3 (c1-), then the offsets of three markups (c2-), then
+  their directions (c3-); and the strict check.
