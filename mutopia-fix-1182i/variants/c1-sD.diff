@@ -1,0 +1,31 @@
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesL.ily w/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesL.ily
+index 831b265f5f..ac08b358e2 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesL.ily
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesL.ily
+@@ -113,7 +113,7 @@ violinImL = \relative c' {
+   af1 |
+   af2( a) |
+   bf4( c df2) |
+-  s1*0^\markup{"2 violins" \italic"con sordini"}
++  s1*0-\markup{"2 violins" \italic"con sordini"}
+   bf8.(\> df16 df4\ub c8 af bf4) |
+   bf8( df c af bf2)\ub\! |
+   bf8( df df4\ub c8 af) r4\fermata |
+@@ -239,7 +239,7 @@ violinIImL = \relative c' {
+   af |
+   af2( a) |
+   bf4( c df2) |
+-  s1*0^\markup{"2 violins" \italic"con sordini"}
++  s1*0-\markup{"2 violins" \italic"con sordini"}
+   df8 df4 df df df8~ |
+   df df4 df df df8~ |
+   df df4 df df8 r4\fermata |
+@@ -373,7 +373,7 @@ violamL = \relative c' {
+       ef4( af) af2
+     }
+   >>
+-  gf8(^\markup{"2 violas" \italic"con sordini"}\> bf bf4 af8 f gf4) |
++  gf8(-\markup{"2 violas" \italic"con sordini"}\> bf bf4 af8 f gf4) |
+   gf8( bf af f gf2)\! |
+   gf8( bf bf4 af8 f) r4\fermata |
+   gf2\ub r4\fermata gf8(\db bf |

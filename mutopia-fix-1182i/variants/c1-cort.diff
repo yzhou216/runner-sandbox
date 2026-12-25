@@ -1,0 +1,15 @@
+diff --git i/ftp/BeethovenLv/O62/Coriolan/Coriolan-lys/violoncello.ly w/ftp/BeethovenLv/O62/Coriolan/Coriolan-lys/violoncello.ly
+index ef5eb7e483..2a96b9a028 100644
+--- i/ftp/BeethovenLv/O62/Coriolan/Coriolan-lys/violoncello.ly
++++ w/ftp/BeethovenLv/O62/Coriolan/Coriolan-lys/violoncello.ly
+@@ -25,8 +25,8 @@ violoncello =   \relative c {
+   as4. as8  g4\!\f r4|
+   R1|
+   % 4 bars same as violino-1...
+-  bes,8[\p-. des-.] des[( c)] c[-. f-.]f4_"ten."|
+-  bes,8[\p-. des-.] des[( c)] c[-. f-.]f4_"ten."|
++  bes,8[\p-. des-.] des[( c)] c[-. f-.]f4-"ten."|
++  bes,8[\p-. des-.] des[( c)] c[-. f-.]f4-"ten."|
+   bes,8[\p-. des-.] des[( c)] c[-. ges'-.] ges[( f)]|
+ 
+   %25

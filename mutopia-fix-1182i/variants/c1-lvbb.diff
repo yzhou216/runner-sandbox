@@ -1,0 +1,13 @@
+diff --git i/ftp/BeethovenLv/O111/lvb_sonate_111_1/lvb_sonate_111_1-lys/lvb_sonate_111_1_2.ly w/ftp/BeethovenLv/O111/lvb_sonate_111_1/lvb_sonate_111_1-lys/lvb_sonate_111_1_2.ly
+index 5d5ee199d4..baeedec03d 100644
+--- i/ftp/BeethovenLv/O111/lvb_sonate_111_1/lvb_sonate_111_1-lys/lvb_sonate_111_1_2.ly
++++ w/ftp/BeethovenLv/O111/lvb_sonate_111_1/lvb_sonate_111_1-lys/lvb_sonate_111_1_2.ly
+@@ -13,7 +13,7 @@ pianotwo = {
+   \clef bass \cadenzaOn <bes! des'>8\p r8 <aes c'>8 r
+   \override NoteHead #'font-size = #-2 e,64_\sustainDown[ g, c e g c'] s32 s32
+   \override NoteHead #'font-size = #0 <e, e>8\f r8 r8 r16. <des des'!>32\sustainUp \cadenzaOff \bar "|"
+-  <e, e>8..[ <f, f>32\f] <f, f>4\sf~ <f, f>8..[ <f bes des'!>32] <f bes des'>4
++  <e, e>8..[ <f, f>32\f] <f, f>4\sf~ <f, f>8.. <f bes des'!>32 <f bes des'>4
+   <ges bes des'>8..\p[ <g bes des'>32] <g bes des'>4~ <g bes des'>8..[ <aes c'>32] <aes c'>8..[ <a ees' ges'>32]
+   <a ees' ges'>8..\pp[ <bes ees' ges'>32] <bes ees' ges'>4~ <bes ees' ges'>8..[ <ces' ees' ges'>32]
+   <ces' ees' ges'>8..[<c' ees' ges'>32]

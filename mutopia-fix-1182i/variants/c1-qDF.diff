@@ -1,0 +1,33 @@
+diff --git i/ftp/DonizettiG/quart18/quart18-lys/edited.ily w/ftp/DonizettiG/quart18/quart18-lys/edited.ily
+index 23c8e6bdc2..258aee6fab 100644
+--- i/ftp/DonizettiG/quart18/quart18-lys/edited.ily
++++ w/ftp/DonizettiG/quart18/quart18-lys/edited.ily
+@@ -23,13 +23,13 @@ markingsIII =  {
+   s2.*93
+ 
+   s2
+-  s4_ \markup{\large "Fine"}
++  s4- \markup{"Fine"}
+ 
+   s4^ \markup{\large "Trio."} s2
+ 
+   s2.*66
+ 
+-  s4_\markup { \large { \italic "D.C. il Minuetto al Fine" } }
++  s4-\markup { "D.C. il Minuetto al Fine" }
+ }
+ 
+ markingsIV =  {
+diff --git i/ftp/DonizettiG/quart18/quart18-lys/violin1-i.ily w/ftp/DonizettiG/quart18/quart18-lys/violin1-i.ily
+index 733f7d34e6..3201671984 100644
+--- i/ftp/DonizettiG/quart18/quart18-lys/violin1-i.ily
++++ w/ftp/DonizettiG/quart18/quart18-lys/violin1-i.ily
+@@ -455,7 +455,7 @@ violinIFirstMov =  \relative e' {
+   % 230
+   | fis\trill
+   | fis\trill
+-  | fis\trill- \markup{\italic "cresc. e rinf."}
++  | fis\trill- \markup{"cresc. e rinf."}
+   | fis\trill
+   | fis\trill
+   | fis\trill

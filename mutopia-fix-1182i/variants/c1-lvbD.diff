@@ -1,0 +1,67 @@
+diff --git i/ftp/BeethovenLv/O111/lvb_sonate_111_1/lvb_sonate_111_1-lys/lvb_sonate_111_1_1.ly w/ftp/BeethovenLv/O111/lvb_sonate_111_1/lvb_sonate_111_1-lys/lvb_sonate_111_1_1.ly
+index 36be702a74..72a9c85974 100644
+--- i/ftp/BeethovenLv/O111/lvb_sonate_111_1/lvb_sonate_111_1-lys/lvb_sonate_111_1_1.ly
++++ w/ftp/BeethovenLv/O111/lvb_sonate_111_1/lvb_sonate_111_1-lys/lvb_sonate_111_1_1.ly
+@@ -43,7 +43,7 @@ pianoone = {
+     c4\staccato ees\staccato b,4.\sf\staccato^\fermata \times 2/3 { g,16[ a, b,] }
+     c4\staccato ees\staccato b,4.\sf\staccato aes!8\staccato \break
+     g8\staccato[ f\staccato ees\staccato d\staccato] ees16 f ees d
+-    c8 aes\staccato_\markup { \italic "mezzo piano" }( g8\staccato f\staccato ees\staccato d\staccato) ees16 f ees d
++    c8 aes\staccato-\markup { \italic "mezzo piano" }( g8\staccato f\staccato ees\staccato d\staccato) ees16 f ees d
+     \setTextCresc c16\< aes bes^\markup { "a tempo." } aes g aes g f ees f ees d ees f ees d c g f ees
+     f16 g f ees d aes g f g aes g f e bes aes g aes c' g c' f c' fis c' b a g d' \clef treble c'\!\sf b f'! ees'!
+     d'16\sf aes'! g' f' d''\sf c'' b' f'' ees''\sf d'' aes'' g'' f''\sf d''' c''' b''
+@@ -57,8 +57,8 @@ pianoone = {
+         c'''8([ bes''! aes'' g'']) aes''([ f'' ees''! d''])
+       } \\
+       {
+-        <f' g'>[ <f' g'> <f' g'> <f' g'>] d'4\rest g'8_\markup { \italic "poco ritente" }[ g']
+-        g'8[ <g' b'> <g' c''> g'] g'8\rest g'8~ g'8 f'''16_\markup { \italic "cresc." }[ aes'']
++        <f' g'>[ <f' g'> <f' g'> <f' g'>] d'4\rest g'8-\markup { \italic "poco ritente" }[ g']
++        g'8[ <g' b'> <g' c''> g'] g'8\rest g'8~ g'8 f'''16-\markup { \italic "cresc." }[ aes'']
+         ees'''16 g'' d''' g'' c''' g'' d''' <f'' g''> ees''' g'' d''' g'' c''' g'' b'' g''
+         g'' c'' g'' c'' aes'' c'' g'' c'' aes'' c'' f'' c'' ees'' c'' d'' c''
+       }
+@@ -92,7 +92,7 @@ pianoone = {
+     <des'' g'' des'''>4 <c'' aes'' c'''>4 r4 r8. <g'' bes'' f'''>16^\markup { "Adagio." }
+     <g'' bes'' f'''>4 <ees'' aes'' ees'''>4 r4 r8 aes'''16\ff^\markup { "Tempo I." } ces''''16
+     aes'''16( ces'''') f'''( aes''') d'''( f''') ces'''( d''') aes''( ces''') f''( aes'') d''( f'') ces''( d'')
+-    aes'( ces'') f'( aes') d'\p_\markup { "    cresc." }^\markup { "non legato" } ees' f' g' aes' bes' c''! des''! ees'' e'' f'' ees''
++    aes'( ces'') f'( aes') d'\p-\markup { "    cresc." }^\markup { "non legato" } ees' f' g' aes' bes' c''! des''! ees'' e'' f'' ees''
+     f''16\ff ees'' c'' aes' f'' ees'' c'' aes' f''\sf ees'' des'' bes' f'' ees'' des'' bes'
+     bes''16 aes'' ees'' c'' bes'' aes'' ees'' c'' bes''\sf aes'' f'' des'' ees''' des''' aes'' des''
+     ees''' des''' aes'' des'' ees''' des''' aes'' des'' des'''\sf c''' aes'' ees'' des''' c''' aes'' ees''
+@@ -114,9 +114,9 @@ pianoone = {
+     { <aes'' aes'''>4\ff\staccato <aes aes'>\staccato r4 r8 \clef bass \times 2/3 { g,16[ a, b,] } }
+     { \clef treble <aes'' aes'''>4\staccato <aes aes'>\staccato r2 }
+   }
+-  r4 <g g'>4\p r2 r8 \times 2/3 { a'16_\markup { \italic "cresc." }[ b' cis''] } <des' a' des''>4\sf\staccato r2 \bar "||"
++  r4 <g g'>4\p r2 r8 \times 2/3 { a'16-\markup { \italic "cresc." }[ b' cis''] } <des' a' des''>4\sf\staccato r2 \bar "||"
+   \key g \minor r4 r8 \times 2/3 { d'16\p([ e'! fis']) }
+-  <g g'>4\staccato <bes! bes'!>\staccato <fis fis'>2_\markup { \italic "sempre piano" } <f f'>4\staccato <aes aes'>\staccato
++  <g g'>4\staccato <bes! bes'!>\staccato <fis fis'>2-\markup { \italic "sempre piano" } <f f'>4\staccato <aes aes'>\staccato
+   <e e'>2 <ees ees'>4\staccato <g g'>\staccato <d d'>4 <g g'>8. <bes bes'>16 <d' d''>4\staccato <fis a d'>\staccato
+   d'2( ees' a!2 \afterGrace fis'2) \startTrillSpan { e'16[ \stopTrillSpan fis'] } g'16 d' ees'! f'! g' f' ees' d' c'4\staccato ees'\staccato
+   b4. aes'8 g'8[ f' ees' d'] <<
+diff --git i/ftp/BeethovenLv/O111/lvb_sonate_111_1/lvb_sonate_111_1-lys/lvb_sonate_111_1_2.ly w/ftp/BeethovenLv/O111/lvb_sonate_111_1/lvb_sonate_111_1-lys/lvb_sonate_111_1_2.ly
+index 5d5ee199d4..cb61c7a986 100644
+--- i/ftp/BeethovenLv/O111/lvb_sonate_111_1/lvb_sonate_111_1-lys/lvb_sonate_111_1_2.ly
++++ w/ftp/BeethovenLv/O111/lvb_sonate_111_1/lvb_sonate_111_1-lys/lvb_sonate_111_1_2.ly
+@@ -40,7 +40,7 @@ pianotwo = {
+     c,4\staccato ees,\staccato b,,4.\sf\staccato^\fermata \times 2/3 { g,,16[ a,, b,,] }
+     c,4\staccato ees,\staccato b,,4.\sf\staccato aes,!8\staccato
+     g,8\staccato[ f,\staccato ees,\staccato d,\staccato] ees,16 f, ees, d,
+-    c,8 aes,\staccato^\markup { \italic "poco ritenente" }( g,8\staccato f,\staccato ees,\staccato d,\staccato) ees,16 f, ees, d,
++    c,8 aes,\staccato-\markup { \italic "poco ritenente" }( g,8\staccato f,\staccato ees,\staccato d,\staccato) ees,16 f, ees, d,
+     \setTextCresc c,16\< aes, bes, aes, g, aes, g, f, ees, f, ees, d, ees, f, ees, d, c, g, f, ees,
+     f,16 g, f, ees, d, aes, g, f, g, aes, g, f, e, bes, aes, g, aes, c g, c f, c fis, c b, a, g, d c\!\sf b, f! ees
+     d16\sf aes! g f \clef treble d'\sf c' b f' ees'\sf d' aes' g' f'\sf d'' c'' b'
+@@ -68,7 +68,7 @@ pianotwo = {
+     <ees g bes>4 <ees aes c'> r2 <ees bes des'>4. r16 <ees aes c'>16 <ees g bes>4. r16 <e g bes>16
+     <e g bes>4 <f aes> r4 r8. \clef treble <des' g' bes'>16 <des' g' bes'>4 <c' aes' c''>4 r4 r8 <d' f' aes' ces''>8\ff
+     <d' f' aes' ces''>8 f''16( aes'') d''( f'') ces''( d'') aes'( ces'') f'( aes') \clef bass d'( f') ces'( d')
+-    aes( ces') f( aes) d\p_\markup { "    cresc." } ees f g aes bes c'! des'! ees' e' f' ees'
++    aes( ces') f( aes) d\p-\markup { "    cresc." } ees f g aes bes c'! des'! ees' e' f' ees'
+     <aes,, aes,>4\ff\staccato <c, c>\staccato <g,, g,>2\sf\staccato
+     <ges,, ges,>4\staccato <aes,, aes,>\staccato <f,, f,>2\sf\staccato
+     <fes,, fes,>4\staccato <aes,, aes,>\staccato <ees,, ees,>\sf\staccato <aes,, aes,>8. <c, c>16

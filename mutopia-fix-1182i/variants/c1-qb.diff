@@ -1,0 +1,51 @@
+diff --git i/ftp/DonizettiG/quart18/quart18-lys/violin1-i.ily w/ftp/DonizettiG/quart18/quart18-lys/violin1-i.ily
+index 733f7d34e6..1e3b1885d0 100644
+--- i/ftp/DonizettiG/quart18/quart18-lys/violin1-i.ily
++++ w/ftp/DonizettiG/quart18/quart18-lys/violin1-i.ily
+@@ -48,11 +48,11 @@ violinIFirstMov =  \relative e' {
+       \tupletNum
+     }
+     | <e e' >2->\f <e e' >->
+-    | e'2. \acciaccatura e8 b'8.[(  a16)]
++    | e'2. \acciaccatura e8 b'8.(  a16)
+ 
+     % 20
+     | a4(   g8)[ r16 fis] fis4(   e8)[ r16 d]
+-    | d2(  c8) r \acciaccatura c c'8.[(  b16)]
++    | d2(  c8) r \acciaccatura c c'8.(  b16)
+     | b4(   a8)[ r16 g16] g4(   fis8)[ r16 e]
+     | e2(  dis8) r \acciaccatura b fis'8.[(  e16)]
+     | e4(   dis8.)[ fis16] c4(   b8.)[ a16]
+@@ -375,16 +375,16 @@ violinIFirstMov =  \relative e' {
+     | e'2. \acciaccatura e8 b'8.[(\p  a16)]
+   }
+   \tag #'edited {
+-    | e2. \acciaccatura e8 b'8.[(  a16)]
++    | e2. \acciaccatura e8 b'8.(  a16)
+   }
+   | a4(   g8)[ r16 fis] fis4(   e8)[ r16 d]
+-  | d2(  c4) \acciaccatura c8 c'8.[(  b16)]
++  | d2(  c4) \acciaccatura c8 c'8.(  b16)
+   | b4(   a8)[ r16 g] g4(   fis8)[ r16 e]
+   | e2(  dis8) r \acciaccatura b fis'8.[(  e16)]
+   | e4(   dis8.)[ fis16] c4(   b8.)[ a16]
+ 
+   % 180
+-  | a2(  gis8) r \acciaccatura b8 b'8.[(  a16)]
++  | a2(  gis8) r \acciaccatura b8 b'8.(  a16)
+   | a4(   gis8)[ r16 b] f4(   e8)[ r16 d]
+   | c4 r r  e8.[(  e'16)]
+   | e4(   d8.)[ e16] % [R] Maybe   d8.)[ fis16]
+diff --git i/ftp/DonizettiG/quart18/quart18-lys/violin1-ii.ily w/ftp/DonizettiG/quart18/quart18-lys/violin1-ii.ily
+index cfa74902d5..e0ecaedc64 100644
+--- i/ftp/DonizettiG/quart18/quart18-lys/violin1-ii.ily
++++ w/ftp/DonizettiG/quart18/quart18-lys/violin1-ii.ily
+@@ -78,7 +78,7 @@ violinISecondMov =  \relative e' {
+ 
+   % 50
+   |  gis[( a d cis]  b[ a g   fis)]
+-  e[( d \acciaccatura d8 cis32 b]
++  e( d \acciaccatura d8 cis32 b
+   a[ g' \acciaccatura g8 fis32 e)]
+   |  d[(  d') d,(  d')]  d,[(  d') d,(  d')]
+   d,[(  d') d,(  d')]  d,[(  d') d,(  d')]

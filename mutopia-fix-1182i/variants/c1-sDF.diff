@@ -1,0 +1,115 @@
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/brass.notesF.ily w/ftp/DvorakA/O95/Sym9/Sym9-lys/brass.notesF.ily
+index 3e7b4389aa..dfd4ec1919 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/brass.notesF.ily
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/brass.notesF.ily
+@@ -588,7 +588,7 @@ trumpetIImF = \relative c' {
+   \tag #'score \set Staff.shortInstrumentName="T(C)"
+   \transposition c'
+   R1*2 \inC
+-  g2->\ff a4-.-\markup\italic"marcato" bf-. a4.-> g8 g2 |
++  g2->\ff a4-.-"marcato" bf-. a4.-> g8 g2 |
+   g2-> f4-> d8-. f-. g2.-> r4 |
+   g2-> f4-> d8-. f-. g2.-> r4 |
+   g2.->\ff r4 bf2.->\fz r4
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesF.ily w/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesF.ily
+index 68d5e1b1f0..61a16db988 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesF.ily
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesF.ily
+@@ -95,7 +95,7 @@ violinImF = \relative c' {
+   b-.\fz b-. \acciaccatura as8 b\fz b-. |
+   <b d, d,>8 r <a c, d,>8\db r \acciaccatura d,, <g' b,>2 |
+   <<
+-    {s8\f s8-\markup\italic"marcato"}
++    {s8\f s8-"marcato"}
+     \repeat unfold 4 { d8-> g-. fs-> ds-. b16-> b' g-. fs-. e8 b }
+   >>
+   R1*4
+@@ -155,7 +155,7 @@ violinImF = \relative c' {
+   \repeat unfold 4 { r4 ds,16(\< e) e8-. ds'16( e) e8-. r4\! }
+   \barNumberCheck#EightmF
+   R1
+-  a,4\f-> b8(-.-\markup\italic"marcato" c)-. b8.( a16)-. a4 R1
++  a,4\f-> b8(-.-"marcato" c)-. b8.( a16)-. a4 R1
+   a4\f-> b8(-. c)-. b8.( a16)-. a4 |
+   as4\f-> b8(-. cs)-. b8.( as16)-. as4 |
+   b4\f-> cs8(-. d)-. cs8.( b16)-. b4 |
+@@ -351,7 +351,7 @@ violinIImF = \relative c' {
+   \tuplet3/2{ g8( g' d') ef8( g, g,) g8( g' e') cs8( e, g,) }
+   g16(\ff d' c' fs) fs( c d, g,) g( d' b' g') g( b, d, g,) |
+   <<
+-    { s8\f s8-\markup\italic"marcato" s4 s2 }
++    { s8\f s8-"marcato" s4 s2 }
+     \repeat unfold 4 { <d'' d,>8-> b-. ds-> b-. e-> b-. b-. r }
+   >> R1*4
+   <<
+@@ -580,7 +580,7 @@ violamF = \relative c' {
+     g( fs' d') d( fs, g,) g( d' b') b8( d, g,) |
+   } \partPageBreak
+   <<
+-    { s8\f s8-\markup\italic"marcato" s4 s2 }
++    { s8\f s8-"marcato" s4 s2 }
+     \repeat unfold 4 { g'8[-> d'] b[-> b,] b16 fs e' b b8 r }
+   >> R1*2
+   d,8\mf r d r d2 | d8 r d r d2 |
+@@ -788,7 +788,7 @@ cellomF = \relative c {
+   g'4.->\ff g,8->~g4. g'8->~g8 g,4.-> g'-> g,8->~g4 g'4.-> g,8->~g4 |
+   g'4. g,8~g4 g' |
+   g,-- g'-- g,-- g'-- | g,-- g'-- g,-- g'-- |
+-  b8\f r8-\markup\italic"marcato" a r8 g2 | b8 r8 a r8 g2 |
++  b8\f r8-"marcato" a r8 g2 | b8 r8 a r8 g2 |
+   b8 r8 a r8 g2 |  b8 r8 a r8 g2-> R1*2 \partPageBreak
+   <<
+     { fs'8^\pizz^\div\mf d, e' d, d' d, d' d, fs'\> d, e' d, d' d, d' r\! }
+@@ -980,7 +980,7 @@ bassmF = \relative c, {
+   g'4.->\ff g,8->~g4. g'8->~g8 g,4.-> g'-> g,8->~g4 g'4.-> g,8->~g4 |
+   g'4. g,8~g4 g' |
+   g,-- g'-- g,-- g'-- | g,-- g'-- g,-- g'-- |
+-  b8\f r8-\markup\italic"marcato" a r8 g2 | b8 r8 a r8 g2 |
++  b8\f r8-"marcato" a r8 g2 | b8 r8 a r8 g2 |
+   b8 r8 a r8 g2 |  b8 r8 a r8 g2-> R1*4
+   b,4(\mp a g2) b4(\> a g2) |
+   b4(\p a g2) b4(\> a g2) |
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesL.ily w/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesL.ily
+index 831b265f5f..e028a47af1 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesL.ily
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesL.ily
+@@ -113,7 +113,7 @@ violinImL = \relative c' {
+   af1 |
+   af2( a) |
+   bf4( c df2) |
+-  s1*0^\markup{"2 violins" \italic"con sordini"}
++  s1*0-\markup{"2 violins" "con sordini"}
+   bf8.(\> df16 df4\ub c8 af bf4) |
+   bf8( df c af bf2)\ub\! |
+   bf8( df df4\ub c8 af) r4\fermata |
+@@ -239,7 +239,7 @@ violinIImL = \relative c' {
+   af |
+   af2( a) |
+   bf4( c df2) |
+-  s1*0^\markup{"2 violins" \italic"con sordini"}
++  s1*0-\markup{"2 violins" "con sordini"}
+   df8 df4 df df df8~ |
+   df df4 df df df8~ |
+   df df4 df df8 r4\fermata |
+@@ -373,7 +373,7 @@ violamL = \relative c' {
+       ef4( af) af2
+     }
+   >>
+-  gf8(^\markup{"2 violas" \italic"con sordini"}\> bf bf4 af8 f gf4) |
++  gf8(-\markup{"2 violas" "con sordini"}\> bf bf4 af8 f gf4) |
+   gf8( bf af f gf2)\! |
+   gf8( bf bf4 af8 f) r4\fermata |
+   gf2\ub r4\fermata gf8(\db bf |
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesF.ily w/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesF.ily
+index b8a1188fae..9a4e60434e 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesF.ily
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesF.ily
+@@ -851,7 +851,7 @@ bassoonImF = \relative c {
+     { e,1) ~ \repeat unfold 6 {e~} e }
+     \tag#'part \repeat percent 8 s1
+   >>
+-  e4 b'4(-.\mf gs8-.-\markup\italic"marcato" gs-. b4)->|
++  e4 b'4(-.\mf gs8-.-"marcato" gs-. b4)->|
+   a8.(-- gs16-. fs8-- fs-- gs-- gs-- a4--)|
+   gs8.-> b16-. b8-. b-. gs-. gs-. b4-> |
+   a8.-- gs16-. fs8-- fs-- gs-- gs-- a4-- |

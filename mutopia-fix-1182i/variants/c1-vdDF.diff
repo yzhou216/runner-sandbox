@@ -1,0 +1,184 @@
+diff --git i/ftp/DuyseFv/vanduyse6/vanduyse6.ly w/ftp/DuyseFv/vanduyse6/vanduyse6.ly
+index 2ef424c035..55fb4eedad 100644
+--- i/ftp/DuyseFv/vanduyse6/vanduyse6.ly
++++ w/ftp/DuyseFv/vanduyse6/vanduyse6.ly
+@@ -93,7 +93,7 @@ ten = \relative c {
+   \time 6/8
+   a4.-- g-- |
+   % 20
+-  f4 r8^\markup{tempo} f'4.\sfz^\markup {\italic {cresc:}} |
++  f4 r8^\markup{tempo} f'4.\sfz-\markup {cresc:} |
+   % 21
+   f,4\p f8 f g a |
+   % 22
+@@ -101,7 +101,7 @@ ten = \relative c {
+   % 23
+   f,4 f8 g[ a] g |
+   % 24
+-  f4\f r8 f'4.\sfz^\markup{\italic {cresc:}}
++  f4\f r8 f'4.\sfz-\markup{cresc:}
+   % 25
+   f,4\p f8 f g a |
+   % 26
+@@ -117,7 +117,7 @@ ten = \relative c {
+   % 31
+   c2. ~
+   % 32
+-  c4 r8^\markup{ \italic {cresc: e rall:}} c4 c8 |
++  c4 r8-\markup{ cresc: e rall:} c4 c8 |
+   % 33
+   d4. <c f> \breathe |
+   % 34
+@@ -203,7 +203,7 @@ ten = \relative c {
+   % 73
+   % "tempo"?
+   % combination of "fz" and "p" not digested by LP -- p delayed one beat to 74
+-  f4 r8 f'4.\fz^\markup {\italic {cresc:}} |
++  f4 r8 f'4.\fz-\markup {cresc:} |
+   % 74
+   f,4\p f8 f g a |
+   % 75
+@@ -212,7 +212,7 @@ ten = \relative c {
+   f,4 f8 g[ a] g |
+   % 77
+   % combination of "fz" and "p" not digested by LP -- p delayed one beat to 78
+-  f4\f r8 f'4.\fz^\markup{\italic {cresc:}}
++  f4\f r8 f'4.\fz-\markup{cresc:}
+   % 78
+   f,4\p f8 f g a |
+   % 79
+@@ -228,7 +228,7 @@ ten = \relative c {
+   % 84
+   c2. ~
+   % 85
+-  c4 r8^\markup{ \italic {cresc: e rall:}} c4 c8 |
++  c4 r8-\markup{ cresc: e rall:} c4 c8 |
+   % 86
+   d4.-> <c f>-> \breathe |
+   % 87
+@@ -272,7 +272,7 @@ bas = \relative c {
+   \time 6/8
+   <f c>4.-- <e c>-- |
+   % 20
+-  f4 r8^\markup{tempo} <f, a>4.\sfz^\markup {\italic {cresc:}} |
++  f4 r8^\markup{tempo} <f, a>4.\sfz-\markup {cresc:} |
+   % 21
+   <g bes>4\p <g bes>8 <a c> <a c> <a c> |
+   % 22
+@@ -280,7 +280,7 @@ bas = \relative c {
+   % 23
+   <d f>4 <d f>8 <c e>4 <c e>8 |
+   % 24
+-  f4 r8 <f, a>4.\sfz^\markup {\italic {cresc:}} |
++  f4 r8 <f, a>4.\sfz-\markup {cresc:} |
+   % 25 "p" below coincides in original score with sfz above, corrected
+   <g bes>4\p <g bes>8 <c a>  <c a>  <c a> |
+   % 26
+@@ -296,7 +296,7 @@ bas = \relative c {
+   % 31
+   r4 r8 <g c,>4 <g c,>8 |
+   % 32
+-  <f a>4 r8^\markup{ \italic {cresc: e rall:}} <f a>4 <f a>8 |
++  <f a>4 r8-\markup{ cresc: e rall:} <f a>4 <f a>8 |
+   % 33
+   bes4. a \breathe |
+   % 34
+@@ -380,7 +380,7 @@ bas = \relative c {
+   <f c>4.-- <e c>-- |
+   % 73
+   % see comment in tenor voice
+-  f4 r8 <f, a>4.\fz^\markup {\italic {cresc:}} |
++  f4 r8 <f, a>4.\fz-\markup {cresc:} |
+   % 74
+   <g bes>4\p <g bes>8 <a c> <a c> <a c> |
+   % 75
+@@ -388,7 +388,7 @@ bas = \relative c {
+   % 76
+   <d f>4 <d f>8 <c e>4 <c e>8 |
+   % 77 see remark in tenor voice
+-  f4 r8 <f, a>4.\fz^\markup {\italic {cresc:}} |
++  f4 r8 <f, a>4.\fz-\markup {cresc:} |
+   % 78
+   <g bes>4\p <g bes>8 <c a>  <c a>  <c a> |
+   % 79
+@@ -404,7 +404,7 @@ bas = \relative c {
+   % 84
+   r4 r8 <g c,>4 <g c,>8 |
+   % 85
+-  <f a>4 r8^\markup{ \italic {cresc: e rall:}} <f a>4 <f a>8 |
++  <f a>4 r8-\markup{ cresc: e rall:} <f a>4 <f a>8 |
+   % 86
+   bes4. a \breathe |
+   % 87
+@@ -531,7 +531,7 @@ organUp = \relative c' {
+   \time 6/8
+   <f a,>4.-- <g e bes>4.-- |
+   % 20
+-  <f c a>4 r8^\markup{tempo} f4.\sfz^\markup {\italic {cresc:}} |
++  <f c a>4 r8^\markup{tempo} f4.\sfz-\markup {cresc:} |
+   % 21
+   f,\p << {f'8[ g a]} \\ f4. >>
+   % 22
+@@ -638,7 +638,7 @@ organUp = \relative c' {
+   \time 6/8
+   <f a,>4.-- <g e bes>4.-- |
+   % 73
+-  <f c a>4 r8 f4.\fz^\markup {\italic {cresc:}} |
++  <f c a>4 r8 f4.\fz-\markup {cresc:} |
+   % 74
+   f,\p << {f'8[ g a]} \\ f4. >>
+   % 75
+@@ -711,7 +711,7 @@ organDown = \relative c {
+   \time 6/8
+   <c f>4.-- c-- |
+   % 20
+-  f,4 r8^\markup {tempo} <f a>4.\sfz^\markup {\italic {cresc:}} |
++  f,4 r8^\markup {tempo} <f a>4.\sfz-\markup {cresc:} |
+   % 21
+   <g bes>4.\p <a c> |
+   % 22
+@@ -719,7 +719,7 @@ organDown = \relative c {
+   % 23
+   d4. <c e> |
+   % 24
+-  <c f,>4 r8 <a f>4.^\markup{\italic {cresc:}} |
++  <c f,>4 r8 <a f>4.-\markup{cresc:} |
+   % 25 "p" in original score coincides with sfz above
+   <g bes>\p <a c> |
+   % 26
+@@ -735,7 +735,7 @@ organDown = \relative c {
+   % 31
+   r4 r8 <e c>4 <e c>8 |
+   % 32
+-  <f f,>4 r8^\markup{ \italic {cresc: e rall:}} <f a>4. |
++  <f f,>4 r8-\markup{ cresc: e rall:} <f a>4. |
+   % 33
+   bes4. a |
+   % 34
+@@ -800,7 +800,7 @@ organDown = \relative c {
+   \time 6/8
+   <c f>4.-- c-- |
+   % 73
+-  f,4 r8 <f a>4.\fz^\markup {\italic {cresc:}} |
++  f,4 r8 <f a>4.\fz-\markup {cresc:} |
+   % 74
+   <g bes>4.\p <a c> |
+   % 75
+@@ -808,7 +808,7 @@ organDown = \relative c {
+   % 76
+   d4. <c e> |
+   % 77
+-  <c f,>4 r8 <a f>4.^\markup{\italic {cresc:}} |
++  <c f,>4 r8 <a f>4.-\markup{cresc:} |
+   % 78
+   <g bes>\p <a c> |
+   % 79
+@@ -824,7 +824,7 @@ organDown = \relative c {
+   % 84
+   r4 r8 <e c>4 <e c>8 |
+   % 85
+-  <f f,>4 r8^\markup{ \italic {cresc: e rall:}} <f a>4. |
++  <f f,>4 r8-\markup{ cresc: e rall:} <f a>4. |
+   % 86
+   bes4. a |
+   % 87

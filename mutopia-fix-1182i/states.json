@@ -1690,5 +1690,203 @@
   "parent": "v-m9-F",
   "patch": "variants/m9-Fn.diff",
   "head": false
+ },
+ {
+  "state": "v-c1-min",
+  "sha": "90576ff195a621dc8be4c61d077e6d459f353e01",
+  "piece": "AdamA/minuit_chretiens",
+  "kind": "variant",
+  "parent": "m8-11",
+  "patch": "variants/c1-min.diff",
+  "head": false
+ },
+ {
+  "state": "v-c1-cou",
+  "sha": "7337b6b4365a26012982758a0a8fff2e26f1c066",
+  "piece": "CouperinF/ArtDeToucherLeClavecin",
+  "kind": "variant",
+  "parent": "k10-11",
+  "patch": "variants/c1-cou.diff",
+  "head": false
+ },
+ {
+  "state": "p-cor",
+  "sha": "ed057cc7e4e0f00b63194563a59e8ec65933400e",
+  "piece": "BeethovenLv/O62/Coriolan",
+  "kind": "commit",
+  "parent": "cor-h",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "v-c1-corb",
+  "sha": "ed057cc7e4e0f00b63194563a59e8ec65933400e",
+  "piece": "BeethovenLv/O62/Coriolan",
+  "kind": "variant",
+  "parent": "p-cor",
+  "patch": "variants/c1-corb.diff",
+  "head": false
+ },
+ {
+  "state": "v-c1-cort",
+  "sha": "ed057cc7e4e0f00b63194563a59e8ec65933400e",
+  "piece": "BeethovenLv/O62/Coriolan",
+  "kind": "variant",
+  "parent": "p-cor",
+  "patch": "variants/c1-cort.diff",
+  "head": false
+ },
+ {
+  "state": "p-lvb",
+  "sha": "ed057cc7e4e0f00b63194563a59e8ec65933400e",
+  "piece": "BeethovenLv/O111/lvb_sonate_111_1",
+  "kind": "commit",
+  "parent": "lvb-h",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "v-c1-lvbb",
+  "sha": "ed057cc7e4e0f00b63194563a59e8ec65933400e",
+  "piece": "BeethovenLv/O111/lvb_sonate_111_1",
+  "kind": "variant",
+  "parent": "p-lvb",
+  "patch": "variants/c1-lvbb.diff",
+  "head": false
+ },
+ {
+  "state": "v-c1-lvbD",
+  "sha": "ed057cc7e4e0f00b63194563a59e8ec65933400e",
+  "piece": "BeethovenLv/O111/lvb_sonate_111_1",
+  "kind": "variant",
+  "parent": "p-lvb",
+  "patch": "variants/c1-lvbD.diff",
+  "head": false
+ },
+ {
+  "state": "v-c1-lvbF",
+  "sha": "ed057cc7e4e0f00b63194563a59e8ec65933400e",
+  "piece": "BeethovenLv/O111/lvb_sonate_111_1",
+  "kind": "variant",
+  "parent": "p-lvb",
+  "patch": "variants/c1-lvbF.diff",
+  "head": false
+ },
+ {
+  "state": "v-c1-lvbDF",
+  "sha": "ed057cc7e4e0f00b63194563a59e8ec65933400e",
+  "piece": "BeethovenLv/O111/lvb_sonate_111_1",
+  "kind": "variant",
+  "parent": "p-lvb",
+  "patch": "variants/c1-lvbDF.diff",
+  "head": false
+ },
+ {
+  "state": "p-vd6",
+  "sha": "ed057cc7e4e0f00b63194563a59e8ec65933400e",
+  "piece": "DuyseFv/vanduyse6",
+  "kind": "commit",
+  "parent": "vd6-h",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "v-c1-vdD",
+  "sha": "ed057cc7e4e0f00b63194563a59e8ec65933400e",
+  "piece": "DuyseFv/vanduyse6",
+  "kind": "variant",
+  "parent": "p-vd6",
+  "patch": "variants/c1-vdD.diff",
+  "head": false
+ },
+ {
+  "state": "v-c1-vdF",
+  "sha": "ed057cc7e4e0f00b63194563a59e8ec65933400e",
+  "piece": "DuyseFv/vanduyse6",
+  "kind": "variant",
+  "parent": "p-vd6",
+  "patch": "variants/c1-vdF.diff",
+  "head": false
+ },
+ {
+  "state": "v-c1-vdDF",
+  "sha": "ed057cc7e4e0f00b63194563a59e8ec65933400e",
+  "piece": "DuyseFv/vanduyse6",
+  "kind": "variant",
+  "parent": "p-vd6",
+  "patch": "variants/c1-vdDF.diff",
+  "head": false
+ },
+ {
+  "state": "p-q",
+  "sha": "ab6a99238f603f413a015ee726ae07cd50f07579",
+  "piece": "DonizettiG/quart18",
+  "kind": "commit",
+  "parent": "q6-2",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "v-c1-qb",
+  "sha": "ab6a99238f603f413a015ee726ae07cd50f07579",
+  "piece": "DonizettiG/quart18",
+  "kind": "variant",
+  "parent": "p-q",
+  "patch": "variants/c1-qb.diff",
+  "head": false
+ },
+ {
+  "state": "v-c1-qD",
+  "sha": "ab6a99238f603f413a015ee726ae07cd50f07579",
+  "piece": "DonizettiG/quart18",
+  "kind": "variant",
+  "parent": "p-q",
+  "patch": "variants/c1-qD.diff",
+  "head": false
+ },
+ {
+  "state": "v-c1-qF",
+  "sha": "ab6a99238f603f413a015ee726ae07cd50f07579",
+  "piece": "DonizettiG/quart18",
+  "kind": "variant",
+  "parent": "p-q",
+  "patch": "variants/c1-qF.diff",
+  "head": false
+ },
+ {
+  "state": "v-c1-qDF",
+  "sha": "ab6a99238f603f413a015ee726ae07cd50f07579",
+  "piece": "DonizettiG/quart18",
+  "kind": "variant",
+  "parent": "p-q",
+  "patch": "variants/c1-qDF.diff",
+  "head": false
+ },
+ {
+  "state": "v-c1-sD",
+  "sha": "5125cecc35458e4977d701c04ae17edf0ddb5ade",
+  "piece": "DvorakA/O95/Sym9",
+  "kind": "variant",
+  "parent": "s8-D",
+  "patch": "variants/c1-sD.diff",
+  "head": false
+ },
+ {
+  "state": "v-c1-sF",
+  "sha": "5125cecc35458e4977d701c04ae17edf0ddb5ade",
+  "piece": "DvorakA/O95/Sym9",
+  "kind": "variant",
+  "parent": "s8-D",
+  "patch": "variants/c1-sF.diff",
+  "head": false
+ },
+ {
+  "state": "v-c1-sDF",
+  "sha": "5125cecc35458e4977d701c04ae17edf0ddb5ade",
+  "piece": "DvorakA/O95/Sym9",
+  "kind": "variant",
+  "parent": "s8-D",
+  "patch": "variants/c1-sDF.diff",
+  "head": false
  }
 ]

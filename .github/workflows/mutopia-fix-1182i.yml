@@ -57,6 +57,11 @@
 # flake registry had moved to a revision whose mupdf does not build.
 # PYENV now takes the nixpkgs of the project's flake.lock, which has
 # pymupdf 1.28.2 and mupdf 1.28.5, the versions of run 7c.
+# Run 8c, on branch mutopia/2026-12-25-fix-1182i-c so that it runs beside
+# run 8a: variants for the cases of 05:40Z, 08:55Z, and 09:20Z of the
+# rules, manual beams, directions, and font commands of markups that
+# touch, and the heads of Coriolan, lvb_sonate_111_1, vanduyse6, and
+# quart18 as their parents.
 name: mutopia fix 1182i
 on:
   push:
@@ -74,7 +79,7 @@ env:
   BASE_SHA: f33528d69107914819039c18d5586985cee05f07
   OLD_HEAD: 1cdb16c7dc6a472fa3b24dcc8f09023ba2aa145e
   STRICT_SHA: 4c973461104fb66b60759197b10afa16b0fdf340
-  ONLY: "v-q8-1 v-q8-2 v-q8-3 v-q8-4 v-q8-5 v-q8-6 v-q8-7 v-s9-1 v-s9-2 v-s9-3 v-s9-4 v-s9-5 v-s9-6 v-s9-7 v-s9-8 v-s9-mc h8-0 v-h8-sp v-h8-spss v-b10-tu v-b10-tupsd v-c8-178 v-c8-304 v-k11-F v-k11-Fsu v-m9-F v-m9-Foq v-m9-Fn"
+  ONLY: "v-c1-min v-c1-cou p-cor v-c1-corb v-c1-cort p-lvb v-c1-lvbb v-c1-lvbD v-c1-lvbF v-c1-lvbDF p-vd6 v-c1-vdD v-c1-vdF v-c1-vdDF p-q v-c1-qb v-c1-qD v-c1-qF v-c1-qDF v-c1-sD v-c1-sF v-c1-sDF"
   STRICT_PIECES: >-
     ftp/AdamA/minuit_chretiens ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo
     ftp/ChopinFF/O28/Chop-28-17 ftp/CouperinF/ArtDeToucherLeClavecin

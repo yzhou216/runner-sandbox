@@ -1,0 +1,26 @@
+diff --git i/ftp/BeethovenLv/O62/Coriolan/Coriolan-lys/fagotto-1.ly w/ftp/BeethovenLv/O62/Coriolan/Coriolan-lys/fagotto-1.ly
+index 411dbb7237..72dbee8cca 100644
+--- i/ftp/BeethovenLv/O62/Coriolan/Coriolan-lys/fagotto-1.ly
++++ w/ftp/BeethovenLv/O62/Coriolan/Coriolan-lys/fagotto-1.ly
+@@ -135,7 +135,7 @@ fagottoI =   \relative c {
+   c|
+ 
+   %%148 copied from cello (from viola)|
+-  f,8[\ff as c des] es,[ g b c]|
++  f,8\ff as c des es, g b c|
+   des,[ f a bes] c,[ es g as]|
+   %150|
+   % r des,16[ des] e[ e g g]r8 c,16[ c] e[ e f f]|
+diff --git i/ftp/BeethovenLv/O62/Coriolan/Coriolan-lys/fagotto-2.ly w/ftp/BeethovenLv/O62/Coriolan/Coriolan-lys/fagotto-2.ly
+index 35e817d7a7..42b6d88fa7 100644
+--- i/ftp/BeethovenLv/O62/Coriolan/Coriolan-lys/fagotto-2.ly
++++ w/ftp/BeethovenLv/O62/Coriolan/Coriolan-lys/fagotto-2.ly
+@@ -141,7 +141,7 @@ fagottoII =   \relative c {
+ 
+   % a deux|
+   %%148 copied from cello (from viola)|
+-  f8[\ff as c des] es,[ g b c]|
++  f8\ff as c des es, g b c|
+   des,[ f a bes] c,[ es g as]|
+   %150|
+   % r des,16[ des] e[ e g g]r8 c,16[ c] e[ e f f]|
