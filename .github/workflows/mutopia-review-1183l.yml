@@ -231,3 +231,50 @@ jobs:
           name: out
           path: out.tar
           retention-days: 30
+  refine:
+    if: contains(github.event.head_commit.message, 'refine')
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        piece:
+          - k130:MozartWA/KV130/k130
+          - op76-n1:HaydnFJ/O76/op76-n1
+          - op76-n2:HaydnFJ/O76/op76-n2
+          - op76-n3:HaydnFJ/O76/op76-n3
+          - op76-n4:HaydnFJ/O76/op76-n4
+          - op76-n5:HaydnFJ/O76/op76-n5
+          - op76-n6:HaydnFJ/O76/op76-n6
+          - vivaldi-o3:VivaldiA/O3/vivaldi-o3
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: pdfs-*
+          path: dl
+          run-id: 51783408611
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Measure the borderline contacts again with finer curves
+        env:
+          PIECE_SPEC: ${{ matrix.piece }}
+        run: |
+          name=${PIECE_SPEC%%:*}
+          piece=${PIECE_SPEC#*:}
+          mkdir -p pdfs refine
+          tar --extract --file="dl/pdfs-$name@a3b6bcd64/pdfs.tar" --directory=pdfs
+          # shellcheck disable=SC2016
+          nix shell --impure --expr "$PYENV" --command \
+            python3 -I "$SESSION/refine.py" "$SESSION/border.tsv" "$name" "pdfs/dist/ftp/$piece" "refine/$name.tsv" 128,384
+          cat "refine/$name.tsv"
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: refine-${{ strategy.job-index }}
+          path: refine
+          retention-days: 30
