@@ -1,0 +1,62 @@
+[
+ {
+  "state": "b36-8",
+  "idx": 8,
+  "sha": "5b2a61525e051b4ab6ee4431588824eeae74ba76",
+  "piece": "BachJS/BWV36b/bwv0036b",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "b36-9",
+  "idx": 9,
+  "sha": "5b2a61525e051b4ab6ee4431588824eeae74ba76",
+  "piece": "BachJS/BWV36b/bwv0036b",
+  "kind": "commit",
+  "parent": "b36-8",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "b36-10",
+  "idx": 10,
+  "sha": "5b2a61525e051b4ab6ee4431588824eeae74ba76",
+  "piece": "BachJS/BWV36b/bwv0036b",
+  "kind": "commit",
+  "parent": "b36-9",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "b36-11",
+  "idx": 11,
+  "sha": "5b2a61525e051b4ab6ee4431588824eeae74ba76",
+  "piece": "BachJS/BWV36b/bwv0036b",
+  "kind": "commit",
+  "parent": "b36-10",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "b36-hB",
+  "idx": 236,
+  "sha": "5b2a61525e051b4ab6ee4431588824eeae74ba76",
+  "piece": "BachJS/BWV36b/bwv0036b",
+  "kind": "head",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "b36-hA",
+  "idx": 236,
+  "sha": "5b2a61525e051b4ab6ee4431588824eeae74ba76",
+  "piece": "BachJS/BWV36b/bwv0036b",
+  "kind": "variant",
+  "parent": "b36-hB",
+  "patch": "variants/v-b36-hA.diff",
+  "head": false
+ }
+]
