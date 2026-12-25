@@ -1,0 +1,11 @@
+--- a/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/CGCthesee/score.ily
++++ b/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/CGCthesee/score.ily
+@@ -2,7 +2,7 @@
+   \new StaffGroupNoBar <<
+     \new StaffGroupNoBracket <<
+       \new Staff <<
+-        \repeat unfold 9 { s1 \noBreak s1 \break }
++        \repeat unfold 9 { s1 s1 \break }
+         \instrumentName \markup { Violons I }
+         \global \includeNotes "violon1"
+       >>

@@ -1,0 +1,11 @@
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FDBdavidChoeur/score.ily
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FDBdavidChoeur/score.ily
+@@ -4,7 +4,7 @@
+       \new GrandStaff <<
+         \newHaraKiriStaff <<
+           \global \clef "dessus"
+-          { s1.*7 \break }
++          { s1.*7 }
+           {
+             \includeNotes "dessus-af1"
+             \includeNotes "dessus-b"

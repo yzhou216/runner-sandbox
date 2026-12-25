@@ -1,0 +1,11 @@
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CBCjoadabChoeur/score.ily
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CBCjoadabChoeur/score.ily
+@@ -15,7 +15,7 @@
+       >> \includeLyrics "paroles4"
+     >>
+     \newHaraKiriStaff \withLyrics <<
+-      { s1*8 \break }
++      { s1*8 }
+       \characterName \markup Joadab
+       \global \clef "vtaille" \includeNotes "joadab"
+     >> \includeLyrics "paroles"

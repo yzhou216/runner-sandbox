@@ -1,0 +1,10 @@
+--- a/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily
++++ b/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily
+@@ -33,7 +33,6 @@
+   #(define line-width (- paper-width (* 24 mm)))
+ 
+   ragged-bottom = ##f
+-  ragged-last-bottom = ##f
+ 
+   obsolete-after-title-space = 5 \mm  markup-system-spacing.basic-distance = #(/ obsolete-after-title-space staff-space)
+   obsolete-before-title-space = 10 \mm  score-markup-spacing.basic-distance = #(/ obsolete-before-title-space staff-space)

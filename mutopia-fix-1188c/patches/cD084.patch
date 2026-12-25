@@ -1,0 +1,11 @@
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FFCchoeur/score-voix.ily
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FFCchoeur/score-voix.ily
+@@ -9,7 +9,7 @@
+       >> \includeLyrics "paroles12"
+       \new Staff \withLyrics <<
+         \global \clef "vbasse" \includeNotes "voix1-basse"
+-        { s1*92 \break }
++        { s1*92 }
+       >> \includeLyrics "paroles13"
+     >>
+     \new ChoirStaff <<

@@ -1,0 +1,11 @@
+--- a/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/CGHchoeur/score.ily
++++ b/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/CGHchoeur/score.ily
+@@ -28,7 +28,7 @@
+         \global \includeNotes "voix-dessus"
+       >> \includeLyrics "paroles-dessus"
+       \newHaraKiriStaffB \withLyrics <<
+-        { s1*79 \break s1*8 \break }
++        { s1*79 \break s1*8 }
+         \global \includeNotes "voix-dessus2"
+       >> \includeLyrics "paroles-dessus2"
+       \new Staff \withLyrics <<

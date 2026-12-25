@@ -1,0 +1,10 @@
+--- a/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily
++++ b/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily
+@@ -25,7 +25,6 @@
+ 
+ \paper {
+   %% Page breaking
+-  #(define page-breaking ly:minimal-breaking)
+ 
+   %% Margins, line width
+   left-margin = 12\mm

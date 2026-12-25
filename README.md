@@ -15,3 +15,9 @@ LilyPond 2.26.0.
   staff size (zs, zp, z), minimal page breaker (mb); plain.
 - vDclef*, vDcus*, vDvb: variants of the David head.
 - gaps3.py counts compressed pages by the definition of 2026-12-25 15:00Z.
+
+Round B (run.txt): the state before the forced-break removals with the
+system spacing (between-system-space) removed, zD1 and zH1, which lowers
+the count of compressed pages of every file in round A (pDss, pHss); one
+break command removed from it (cD*, cH*) and the other page settings (qD*,
+qH*).
