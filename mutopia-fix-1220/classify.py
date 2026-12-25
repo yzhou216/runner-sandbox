@@ -8,17 +8,19 @@
 # contacts that the notation draws on purpose.  A contact is a distance of
 # 0 or a shared area; a pair within the tolerance of geom.py but apart is
 # left out.  On purpose are the tips of a system bracket on its line
-# (brtip x stem), the bar of a multi-measure rest on its end lines and on
+# (brtip x stem); the bar of a multi-measure rest on its end lines and on
 # the staff line that it covers (diag x stem, diag x staff, for a diag
 # more than four times as wide as it is high, which a hook of a tuplet
-# bracket is not), and a digit
-# whose centre lies within the staff on a staff line.  A digit whose
-# centre lies outside the staff on its top or bottom line, such as a
-# tuplet number set on the staff from above or below, is a collision.
-# Everything else is a collision.  Writes the collisions to OUT.tsv, with
-# the paper, the file, the page, the class, the sources, and the source
-# text, and to OUT.raw.tsv with the columns of CONTACTS.tsv for crops.py,
-# and prints a count by class and source.
+# bracket is not); a hook of a tuplet bracket on its own arm, a short
+# horizontal line that geom.py may take for a ledger line (diag x ledger
+# or hline, with one source for both and an end of the hook on the arm);
+# and a digit whose centre lies within the staff on a staff line.  A
+# digit whose centre lies outside the staff on its top or bottom line,
+# such as a tuplet number set on the staff from above or below, is a
+# collision.  Everything else is a collision.  Writes the collisions to
+# OUT.tsv, with the paper, the file, the page, the class, the sources,
+# and the source text, and to OUT.raw.tsv with the columns of
+# CONTACTS.tsv for crops.py, and prints a count by class and source.
 import sys
 import os
 import io
@@ -66,6 +68,20 @@ def wide(b):
     return x1 - x0 > 4 * (y1 - y0)
 
 
+def joint(r):
+    """True for a hook of a tuplet bracket on its own arm."""
+    if r["srcA"] != r["srcB"] or r["srcA"] == "-":
+        return False
+    if r["clsA"] == "diag" and r["clsB"] in ("ledger", "hline"):
+        d, a = bbox(r["bboxA"]), bbox(r["bboxB"])
+    elif r["clsB"] == "diag" and r["clsA"] in ("ledger", "hline"):
+        d, a = bbox(r["bboxB"]), bbox(r["bboxA"])
+    else:
+        return False
+    at_end = d[0] - 1 <= a[0] <= d[2] + 1 or d[0] - 1 <= a[2] <= d[2] + 1
+    return at_end and a[1] >= d[1] - 0.5 and a[3] <= d[3] + 0.8
+
+
 def outer_digit(r, data):
     """Where the digit lies against the staff of the line it touches."""
     line, digit = (r["bboxA"], r["bboxB"]) if r["clsA"] == "staff" else (r["bboxB"], r["bboxA"])
@@ -101,6 +117,9 @@ def main():
         kind = f"{r['clsA']}x{r['clsB']}"
         if pair in PURPOSE and (pair[0] != "diag" or wide(r["bboxA"])):
             purpose[kind] += 1
+            continue
+        if joint(r):
+            purpose["bracket joint"] += 1
             continue
         if {"staff", "text"} == set(pair):
             where = outer_digit(r, data)
