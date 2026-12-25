@@ -1,0 +1,83 @@
+diff --git i/ftp/MozartWA/KV581/k581/k581-lys/cello-i.ly w/ftp/MozartWA/KV581/k581/k581-lys/cello-i.ly
+index 0e8bc3be95..4ecd9952ec 100644
+--- i/ftp/MozartWA/KV581/k581/k581-lys/cello-i.ly
++++ w/ftp/MozartWA/KV581/k581/k581-lys/cello-i.ly
+@@ -107,7 +107,7 @@ celloFirstMov =  \relative a, {
+ 
+   \repeat volta 2 {
+     R1*3
+-    | \lowerDynamics c2(\p e
++    | c2(\p e
+     | g  a)
+     | f4( e d  f)
+     | g2(  a)
+@@ -172,7 +172,7 @@ celloFirstMov =  \relative a, {
+     |  g[( e b  cis)] d!4 r
+     | cis r b r
+     | a r gis! r
+-    | \lowerDynamics fis1(\fp
++    | fis1(\fp
+ 
+ %%% 140
+     |  e4) r r2
+diff --git i/ftp/MozartWA/KV581/k581/k581-lys/viola-i.ly w/ftp/MozartWA/KV581/k581/k581-lys/viola-i.ly
+index 8aca532bcf..f0153cfa32 100644
+--- i/ftp/MozartWA/KV581/k581/k581-lys/viola-i.ly
++++ w/ftp/MozartWA/KV581/k581/k581-lys/viola-i.ly
+@@ -10,7 +10,7 @@ violaFirstMov =  \relative cis {
+   \tupletSpan 4
+ 
+   \repeat volta 2 {
+-    \lowerDynamics cis2(\p e
++    cis2(\p e
+     | gis  a)
+     | fis4( e d  fis)
+     | d'2(  cis)
+diff --git i/ftp/MozartWA/KV581/k581/k581-lys/violin1-ii.ly w/ftp/MozartWA/KV581/k581/k581-lys/violin1-ii.ly
+index 556a55ebfb..76c8ba2dbe 100644
+--- i/ftp/MozartWA/KV581/k581/k581-lys/violin1-ii.ly
++++ w/ftp/MozartWA/KV581/k581/k581-lys/violin1-ii.ly
+@@ -87,7 +87,7 @@ violinISecondMov =  \relative fis' {
+ 
+ %%% 50
+   | R2.
+-  | \lowerDynamics  fis8[(\p d fis d fis  d)]
++  |  fis8[(\p d fis d fis  d)]
+   | g[( d g d g  d)]
+   | g[(e  g) g( fis  e)]
+   | d4(   fis8)[ d'( cis  c)]
+diff --git i/ftp/MozartWA/KV581/k581/k581-lys/violin1-iv.ly w/ftp/MozartWA/KV581/k581/k581-lys/violin1-iv.ly
+index a8b812a07a..ba2058dc37 100644
+--- i/ftp/MozartWA/KV581/k581/k581-lys/violin1-iv.ly
++++ w/ftp/MozartWA/KV581/k581/k581-lys/violin1-iv.ly
+@@ -83,7 +83,7 @@ violinIFourthMov =  \relative e'' {
+     | e4..(  cis16) a'4-. r8. a16
+     | gis4.(  a16[  b)] d,4 r8. b16
+     |  cis8.[(  e16)] a4-.\f  b,8.[(\p  d16)] fis4-.\f
+-    | \lowerDynamics gis,4.(\p\trill  fis16[  gis)] a4 r
++    | gis,4.(\p\trill  fis16[  gis)] a4 r
+   }
+ 
+   % Var. III
+diff --git i/ftp/MozartWA/KV581/k581/k581-lys/violin2-iii.ly w/ftp/MozartWA/KV581/k581/k581-lys/violin2-iii.ly
+index dab97d6fed..b86c129b12 100644
+--- i/ftp/MozartWA/KV581/k581/k581-lys/violin2-iii.ly
++++ w/ftp/MozartWA/KV581/k581/k581-lys/violin2-iii.ly
+@@ -12,7 +12,7 @@ violinIIThirdMov =  \relative a' {
+   \repeat volta 2 {
+     a4\f-\markup { \italic { senza sordino } }
+     | a2(  gis4)
+-    | a r \lowerDynamics d,(\p
++    | a r d,(\p
+     |  cis) a(  fis')
+     | e2 gis4(\f
+     | a b  fis)
+@@ -41,7 +41,7 @@ violinIIThirdMov =  \relative a' {
+     |  a) a(  b)
+     | a(  gis) a
+     | a2(\f  gis4)
+-    | a r \lowerDynamics d,(\p
++    | a r d,(\p
+     |  cis) a(  fis')
+     | e2 gis4(\f
+     | a b  fis)

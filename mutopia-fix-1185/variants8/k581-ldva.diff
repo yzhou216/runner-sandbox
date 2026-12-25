@@ -1,0 +1,13 @@
+diff --git i/ftp/MozartWA/KV581/k581/k581-lys/viola-i.ly w/ftp/MozartWA/KV581/k581/k581-lys/viola-i.ly
+index 8aca532bcf..f0153cfa32 100644
+--- i/ftp/MozartWA/KV581/k581/k581-lys/viola-i.ly
++++ w/ftp/MozartWA/KV581/k581/k581-lys/viola-i.ly
+@@ -10,7 +10,7 @@ violaFirstMov =  \relative cis {
+   \tupletSpan 4
+ 
+   \repeat volta 2 {
+-    \lowerDynamics cis2(\p e
++    cis2(\p e
+     | gis  a)
+     | fis4( e d  fis)
+     | d'2(  cis)

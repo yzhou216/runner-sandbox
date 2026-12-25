@@ -1,0 +1,13 @@
+diff --git i/ftp/MozartWA/KV581/k581/k581-lys/cello-i.ly w/ftp/MozartWA/KV581/k581/k581-lys/cello-i.ly
+index 0e8bc3be95..66c9bd8f37 100644
+--- i/ftp/MozartWA/KV581/k581/k581-lys/cello-i.ly
++++ w/ftp/MozartWA/KV581/k581/k581-lys/cello-i.ly
+@@ -107,7 +107,7 @@ celloFirstMov =  \relative a, {
+ 
+   \repeat volta 2 {
+     R1*3
+-    | \lowerDynamics c2(\p e
++    | c2(\p e
+     | g  a)
+     | f4( e d  f)
+     | g2(  a)
