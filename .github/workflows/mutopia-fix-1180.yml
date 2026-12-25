@@ -19,7 +19,10 @@
 # the reproduce and strict jobs on fix-1180v.  Run 15 engraves the 12
 # pieces at each commit of fix-1180x, the round of the coordinator cases
 # of 14:40Z to 18:20Z, with a variant of horetzky56, and runs the reproduce
-# and strict jobs on it.  The
+# and strict jobs on it.  Run 16, on the branch mutopia/2026-12-25-fix-1180-hwv
+# so that it does not cancel run 15, engraves HWV370 from its third commit
+# of fix-1180y, which adds a commit that removes the \noPageBreak of the
+# violin part, and runs the reproduce and strict jobs on fix-1180y.  The
 # engrave jobs engrave, with the build of each state and LilyPond 2.26.0
 # of its flake, the states of mutopia-fix-1180/states.json: a commit of
 # the new head NEW_SHA, not yet pushed (head.bundle), with a patch of
@@ -54,12 +57,12 @@ env:
   PROJECT: MutopiaProject/MutopiaProject
   BASE_SHA: 515a2f7a355b4951dea602e654bccf82e32a3d27
   OLD_SHA: 1ab4e4663d3717ac64aa2ee6405f5f57e2c953f3
-  NEW_SHA: d3925b435129085132936c61e157c67730502412
-  NEW_REF: fix-1180x
+  NEW_SHA: ffb69322378db9d601fa876bbc0f8c6cf044a61b
+  NEW_REF: fix-1180y
   COUNT_LEDGER_CURVE: "1"
   STRICT_BASE: 4c973461104fb66b60759197b10afa16b0fdf340
-  STRICT_SHA: db2a0c58a9ae2a879c274902f3623736092b7032
-  STRICT_REF: strict-1180x
+  STRICT_SHA: 72d82509bc7c54f8ff886607cd6e0c3a0107d734
+  STRICT_REF: strict-1180y
   ONLY: ""
   PYENV: (builtins.getFlake "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-fix-1180
