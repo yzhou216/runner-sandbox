@@ -576,10 +576,30 @@ index aa74fae8cf..e0c60dc95f 100644
      \repeat volta 2 {
        r4 <c ees-3 g-5> <c ees g>
 diff --git a/ftp/DiabelliA/O149/op149-7/op149-7.ly b/ftp/DiabelliA/O149/op149-7/op149-7.ly
-index 01ad214cc0..e854e232eb 100644
+index 01ad214cc0..e13de20619 100644
 --- a/ftp/DiabelliA/O149/op149-7/op149-7.ly
 +++ b/ftp/DiabelliA/O149/op149-7/op149-7.ly
-@@ -88,7 +88,6 @@ primoMarciaDown =  {
+@@ -22,19 +22,6 @@
+   tagline = \markup { \override #'(box-padding . 1.0) \override #'(baseline-skip . 2.7) \box \center-column { \small \line { Sheet music from \with-url #"http://www.MutopiaProject.org" \line { \concat { \teeny www. \normalsize MutopiaProject \teeny .org } \hspace #0.5 } • \hspace #0.5 \italic Free to download, with the \italic freedom to distribute, modify and perform. } \line { \small \line { Typeset using \with-url #"http://www.LilyPond.org" \line { \concat { \teeny www. \normalsize LilyPond \teeny .org }} by \concat { \maintainer . } \hspace #0.5 Copyright © 2013. \hspace #0.5 Reference: \footer } } \line { \teeny \line { Licensed under the Creative Commons Attribution-ShareAlike 3.0 (Unported) License, for details \concat { see: \hspace #0.3 \with-url #"http://creativecommons.org/licenses/by-sa/3.0" http://creativecommons.org/licenses/by-sa/3.0 } } } } }
+ }
+ 
+-\paper {
+-  % add space between composer and the first staff
+-  markup-system-spacing #'padding = #4
+-}
+-\layout {
+-  \context {
+-    \Score
+-    % add space between staves in piano staff
+-    \override StaffGrouper #'staff-staff-spacing #'padding = #5
+-  }
+-}
+-
+-
+ primoMarciaDynamics =  {
+   s1\f s1 s1 s1 s16\p s16_\markup\bold\italic{dolce} s8 s2.
+   s1 s1\f s1
+@@ -88,7 +75,6 @@ primoMarciaDown =  {
    \clef treble
    \relative c'' {
      \set tupletSpannerDuration = #(ly:make-moment 1 4)
@@ -587,7 +607,7 @@ index 01ad214cc0..e854e232eb 100644
      \repeat volta 2 {
        <e-3 g-1>2 <e g>
        <f-2 g-1>4 <f g> <e-3 g-1> <e g>
-@@ -132,7 +131,6 @@ secondoMarciaUp =  {
+@@ -132,7 +118,6 @@ secondoMarciaUp =  {
    \time 4/4
    \clef bass
    \relative c' {
@@ -595,7 +615,7 @@ index 01ad214cc0..e854e232eb 100644
      \accidentalStyle "modern"
      \set tupletSpannerDuration = #(ly:make-moment 1 4)
      \repeat volta 2 {
-@@ -187,9 +185,9 @@ secondoMarciaDown =  {
+@@ -187,9 +172,9 @@ secondoMarciaDown =  {
      }
      \repeat volta 2 {
        g4-1 r g, r
