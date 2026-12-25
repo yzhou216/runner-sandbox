@@ -158,6 +158,7 @@ def main():
         # Raw segments of each object, matched by seqno (paths) or by the
         # glyph position (glyphs)
         raw = {}
+        rects = {}
         for d in pg.get_drawings():
             if not G._hit(tuple(d["rect"])):
                 continue
@@ -167,6 +168,7 @@ def main():
             if w:
                 lst += [(s, max(w, 0.1)) for s in segs]
             raw[("d", d["seqno"])] = lst
+            rects[d["seqno"]] = tuple(round(v, 3) for v in d["rect"])
         rf = {}
         for span in pg.get_texttrace():
             f = fonts.get(span["font"])
@@ -187,16 +189,22 @@ def main():
 
         def segs_of(o):
             if o.get("sid") is None:
-                return raw.get(("d", o["seqno"]), [])
+                s = o["seqno"]
+                out = list(raw.get(("d", s), []))
+                # A fill and a stroke of the same path, which geom.py
+                # takes as one object with the seqno of the second
+                if s - 1 in rects and rects.get(s - 1) == rects.get(s):
+                    out += raw.get(("d", s - 1), [])
+                return out
             cands = raw.get(("g", o["seqno"]), [])
             bx = o["geom"].bounds
             for gid, ox, oy, segs in cands:
                 if not segs:
                     continue
-                xs = np.concatenate([s[:, 0] for s, _ in segs])
-                ys = np.concatenate([s[:, 1] for s, _ in segs])
-                if abs(xs.min() - bx[0]) < 0.05 and abs(ys.min() - bx[1]) < 0.05 \
-                        and abs(xs.max() - bx[2]) < 0.05 and abs(ys.max() - bx[3]) < 0.05:
+                pts = np.concatenate([bez(s, np.linspace(0, 1, 65)) for s, _ in segs])
+                xs, ys = pts[:, 0], pts[:, 1]
+                if abs(xs.min() - bx[0]) < 0.02 and abs(ys.min() - bx[1]) < 0.02 \
+                        and abs(xs.max() - bx[2]) < 0.02 and abs(ys.max() - bx[3]) < 0.02:
                     return segs
             return []
         sel = [o for o in objs if G._hit(o["geom"].bounds)]

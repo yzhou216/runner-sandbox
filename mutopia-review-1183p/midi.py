@@ -21,9 +21,13 @@ import mido
 import mido.midifiles.meta as _meta
 
 
+ODD_KEYS = []
+
+
 class _Keys(dict):
     def __missing__(self, key):
-        return f"?{key}"
+        ODD_KEYS.append(key)
+        return "C"
 
 
 _meta._key_signature_decode = _Keys(_meta._key_signature_decode)
@@ -54,6 +58,8 @@ def read(data):
                 lyr.append((ti, Fraction(t, tpq), msg.text))
             elif msg.type == "key_signature":
                 keys.append((ti, Fraction(t, tpq), msg.key))
+    while ODD_KEYS:
+        keys.append(("raw", 0, ODD_KEYS.pop()))
     return notes, lyr, keys
 
 
