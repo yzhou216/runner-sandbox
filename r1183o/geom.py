@@ -631,9 +631,11 @@ def natural(a, b, contact, shared_stem=False, region=None, staves=None):
 
 
 # Natural pairs that measure.py lists in natural.tsv, to be checked by
-# hand: a flag on the note head of its own stem, and hairpins and dashed
-# lines crossing bar lines
-WATCH = {frozenset(p) for p in (("flag", "head"), ("bar", "dashed"), ("bar", "diag"))}
+# hand: a flag on the note head of its own stem, hairpins and dashed
+# lines crossing bar lines, and fingering digits and trill or arpeggio
+# glyphs on staff lines
+WATCH = {frozenset(p) for p in (("flag", "head"), ("bar", "dashed"), ("bar", "diag"), ("fing", "staff"),
+                                ("arp", "staff"))}
 
 
 def contacts(objs, tol, staves=None, keep=None):

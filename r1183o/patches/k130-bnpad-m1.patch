@@ -1,0 +1,143 @@
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/k130-basso.ly w/ftp/MozartWA/KV130/k130/k130-lys/k130-basso.ly
+index 34d432b44d..fece7d801e 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/k130-basso.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/k130-basso.ly
+@@ -8,7 +8,7 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
++
+     \set Score.skipBars = ##t
+     \set Staff.midiInstrument = #"string ensemble 1"
+     \set Staff.instrumentName = #"Basso"
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/k130-flute1.ly w/ftp/MozartWA/KV130/k130/k130-lys/k130-flute1.ly
+index 11574ac846..5dea41a8c2 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/k130-flute1.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/k130-flute1.ly
+@@ -8,7 +8,7 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
++
+     \set Score.skipBars = ##t
+     \set Staff.midiInstrument = #"flute"
+     \set Staff.instrumentName = #"Flauto I"
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/k130-flute2.ly w/ftp/MozartWA/KV130/k130/k130-lys/k130-flute2.ly
+index 81210d5579..75c64873ee 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/k130-flute2.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/k130-flute2.ly
+@@ -8,7 +8,7 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
++
+     \set Score.skipBars = ##t
+     \set Staff.midiInstrument = #"flute"
+     \set Staff.instrumentName = #"Flauto II"
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/k130-horn1.ly w/ftp/MozartWA/KV130/k130/k130-lys/k130-horn1.ly
+index ebe9e732c8..7fe9035950 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/k130-horn1.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/k130-horn1.ly
+@@ -8,7 +8,7 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
++
+     \set Score.skipBars = ##t
+     \set Staff.midiInstrument = #"french horn"
+     \set Staff.instrumentName = \markup {
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/k130-horn2.ly w/ftp/MozartWA/KV130/k130/k130-lys/k130-horn2.ly
+index 8d3fb49f9f..71141284dd 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/k130-horn2.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/k130-horn2.ly
+@@ -8,7 +8,7 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
++
+     \set Score.skipBars = ##t
+     \set Staff.midiInstrument = #"french horn"
+     \set Staff.instrumentName = \markup {
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/k130-horn3.ly w/ftp/MozartWA/KV130/k130/k130-lys/k130-horn3.ly
+index d3aa142d5c..20a381bfea 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/k130-horn3.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/k130-horn3.ly
+@@ -8,7 +8,7 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
++
+     \set Score.skipBars = ##t
+     \transposition f'
+     \set Staff.midiInstrument = #"french horn"
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/k130-horn4.ly w/ftp/MozartWA/KV130/k130/k130-lys/k130-horn4.ly
+index 80d39e20f6..249cae4a22 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/k130-horn4.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/k130-horn4.ly
+@@ -8,7 +8,7 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
++
+     \set Score.skipBars = ##t
+     \transposition f'
+     \set Staff.midiInstrument = #"french horn"
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/k130-viola.ly w/ftp/MozartWA/KV130/k130/k130-lys/k130-viola.ly
+index f936dc9a52..dfd078214f 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/k130-viola.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/k130-viola.ly
+@@ -8,7 +8,7 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
++
+     \set Score.skipBars = ##t
+     \set Staff.midiInstrument = #"string ensemble 1"
+     \set Staff.instrumentName = #"Viola"
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/k130-violin1.ly w/ftp/MozartWA/KV130/k130/k130-lys/k130-violin1.ly
+index 2046ed40a6..7d16bb813d 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/k130-violin1.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/k130-violin1.ly
+@@ -8,7 +8,7 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
++
+     \set Score.skipBars = ##t
+     \set Staff.midiInstrument = #"string ensemble 1"
+     \set Staff.instrumentName = #"Violino I"
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/k130-violin2.ly w/ftp/MozartWA/KV130/k130/k130-lys/k130-violin2.ly
+index d8b0b07e24..d25d3668dd 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/k130-violin2.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/k130-violin2.ly
+@@ -8,7 +8,7 @@
+ 
+ \score {
+   \context Staff <<
+-    \override Score.BarNumber.padding = #3
++
+     \set Score.skipBars = ##t
+     \set Staff.midiInstrument = #"string ensemble 1"
+     \set Staff.instrumentName = #"Violino II"
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/k130.ly w/ftp/MozartWA/KV130/k130/k130-lys/k130.ly
+index af4a1fb540..e9fa42f561 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/k130.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/k130.ly
+@@ -17,7 +17,7 @@
+ 
+ \score {
+   <<
+-    \override Score.BarNumber.padding = #3
++
+ 
+     \context StaffGroup = "winds" <<
+ 

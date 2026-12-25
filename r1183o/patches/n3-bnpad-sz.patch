@@ -1,0 +1,20 @@
+diff --git i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/score.ly w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/score.ly
+index f2eb9db3f9..960295b3eb 100644
+--- i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/score.ly
++++ w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/score.ly
+@@ -16,13 +16,13 @@ markingsIV = {}
+ \include "i-viola.ily"
+ \include "i-violoncello.ily"
+ 
+-#(set-global-staff-size 12)
++
+ 
+ \layout {
+   \context {
+     \Score
+     \override BarNumber.font-size = #1
+-    \override BarNumber.padding = #3
++
+   }
+ }
+ 

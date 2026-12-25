@@ -1,0 +1,65 @@
+diff --git i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/ii-viola.ily w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/ii-viola.ily
+index 8d51a5ea4d..8dab70305c 100644
+--- i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/ii-viola.ily
++++ w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/ii-viola.ily
+@@ -38,7 +38,7 @@ violaSecondMov =  \relative g {
+   % 40
+   | r2
+ 
+-  \bar "||" \break
++  \bar "||"
+   % Var. II
+ 
+   r2
+diff --git i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/ii-violin1.ily w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/ii-violin1.ily
+index 1ef3b9dd09..7f011be77e 100644
+--- i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/ii-violin1.ily
++++ w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/ii-violin1.ily
+@@ -60,7 +60,7 @@ violinISecondMov =  \relative g' {
+   % 40
+   | b g' d b g8 r
+ 
+-  \bar "||" \break
++  \bar "||"
+   % Var. II
+ 
+   r8 d'( b fis)
+diff --git i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/ii-violin2.ily w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/ii-violin2.ily
+index d588a59594..475c6715de 100644
+--- i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/ii-violin2.ily
++++ w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/ii-violin2.ily
+@@ -60,7 +60,7 @@ violinIISecondMov =  \relative b {
+   % 40
+   | g4 r
+ 
+-  \bar "||" \break
++  \bar "||"
+   % Var. II
+ 
+   b,4.( c8
+diff --git i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/ii-violoncello.ily w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/ii-violoncello.ily
+index 5655e627fd..a95d5a393f 100644
+--- i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/ii-violoncello.ily
++++ w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/ii-violoncello.ily
+@@ -38,7 +38,7 @@ celloSecondMov =  \relative g {
+   % 40
+   | r2
+ 
+-  \bar "||" \break
++  \bar "||"
+   % Var. II
+ 
+   g'4.(\p a8
+diff --git i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/score.ly w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/score.ly
+index f2eb9db3f9..28849a0e82 100644
+--- i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/score.ly
++++ w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/score.ly
+@@ -22,7 +22,7 @@ markingsIV = {}
+   \context {
+     \Score
+     \override BarNumber.font-size = #1
+-    \override BarNumber.padding = #3
++
+   }
+ }
+ 
