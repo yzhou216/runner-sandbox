@@ -1,0 +1,115 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Round 5 of the fixes of MutopiaProject/MutopiaProject#1189
+# (treewide/guile): the 232 commits of v5f/series.mbox on
+# treewide/sceaux-2.26 at 6731ebd57, which are not pushed yet.  Adapted
+# from the workflow of the review branch mutopia/2026-12-24-review-1189b.
+# The engrave jobs apply the series with git am, check out the commit of
+# each state of v5f/states.json by its index in the series, apply its
+# variant patch, and engrave the piece with the build of that tree and
+# LilyPond 2.26.0 of its flake, in the C locale, with point-and-click
+# links, so that links.py can classify the contacts.  The strict job runs
+# make check for the 35 pieces on strict-ci with their directories at the
+# head of the series.  The compare job compares each state with its parent.
+# Run f: the strict check of the final series of 232 commits only.
+name: mutopia fix 1189a v5f
+on:
+  push:
+    paths:
+      - mutopia-fix-1189a/v5f/run.txt
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  BASE_SHA: 6731ebd57b76745ee48affae8f846c5f5ca7892b
+  STRICT_SHA: 4c973461104fb66b60759197b10afa16b0fdf340
+  N: 232
+  ONLY: ""
+  PYENV: (builtins.getFlake "github:NixOS/nixpkgs/9166c1c574e359658c018c4a8a852ded7e553a18").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
+  SESSION: sandbox/mutopia-fix-1189a/v5f
+  PIECES: >-
+    ftp/BachJS/BWV36b/bwv0036b ftp/BachJS/BWV542/bwv542
+    ftp/BachJS/BWV582/bwv582 ftp/BachJS/BWV652/bwv652
+    ftp/BachJS/BWV654/bwv654 ftp/BachJS/BWV660/bwv660
+    ftp/BachJS/BWV682/bwv682 ftp/BachJS/BWV769/bwv769
+    ftp/BachJS/BWV847/bwv847a ftp/BachJS/BWV848/bwv848a
+    ftp/BachJS/BWV848/bwv848b ftp/BachJS/BWV849/bwv849b
+    ftp/BachJS/BWV853/bwv853b ftp/BachJS/BWV855/bwv855b
+    ftp/BachJS/BWV875/bwv875a ftp/BeethovenLv/O2/LVB_Sonate_02no1_2
+    ftp/ClementiM/O42/clementi-op42 ftp/CouperinF/AspiratioMentisAdDeum
+    ftp/CouperinF/DialogusInterJesumEtHominem
+    ftp/CouperinF/PrecatioAdDeum ftp/CouperinF/SalveRegina
+    ftp/CouperinF/SalvumMeFacDeus ftp/CouperinF/UsquequoDomine
+    ftp/DebussyC/L117/debussy-L117-prels ftp/HallRB/TenthRegimentMarch
+    ftp/LullyJB/LWV43/lwv43 ftp/LullyJB/LWV71/lwv71
+    ftp/PorporaN/Semiramide_riconosciuta
+    ftp/RachmaninoffS/O23/rach-prelude23-01
+    ftp/RachmaninoffS/O23/rach-prelude23-04
+    ftp/RachmaninoffS/O23/rach-prelude23-06 ftp/RameauJP/lesFetesDeRamire
+    ftp/RegerM/O42/sonate ftp/RegerM/O42/sonate2 ftp/RegerM/O42/sonate3
+defaults:
+  run:
+    shell: bash
+jobs:
+  strict:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.BASE_SHA }}
+          fetch-depth: 1
+          path: head
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.STRICT_SHA }}
+          fetch-depth: 1
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Put the piece directories of the head into strict-ci
+        run: |
+          git -C head config user.name sandbox
+          git -C head config user.email sandbox@example.org
+          git -C head am --quiet --keep-cr "../$SESSION/series.mbox"
+          cd mutopia
+          [[ $(git rev-parse HEAD) == "$STRICT_SHA" ]]
+          for p in $PIECES; do
+            git rm -r -q -- "$p"
+            mkdir -p "$(dirname "$p")"
+            cp --recursive --no-dereference -- "../head/$p" "$p"
+            git add --all -- "$p"
+          done
+          git -C ../head log -1 --format='head %H %s'
+          git status --short | head -n 40
+          find ftp -xtype l -print
+      - name: make check on strict-ci for the pieces
+        working-directory: mutopia
+        run: |
+          # shellcheck disable=SC2086
+          nix develop --command make --keep-going --jobs="$(nproc)" check PIECES_UNDER="$PIECES" LC_ALL=C 2>&1 | tee ../strict.log | tail -n 80
+      - if: always()
+        run: |
+          mkdir -p strict
+          cp strict.log strict/ || true
+          cp -r mutopia/build/logs strict/ || true
+          cp -r mutopia/build/meta strict/ || true
+          tar --create --file=strict.tar strict
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: strict
+          path: strict.tar
+          retention-days: 30
