@@ -1,0 +1,15 @@
+[
+ {
+  "piece": "MozartWA/KV447/MozartHornConcerto3",
+  "name": "h12-MozartHornConcerto3",
+  "at": "c0769119db81f77d0700835247a27e502456d81f",
+  "vars": {
+   "rlb": {"MozartHornConcerto3-lys/defs.ily": [["dl", "^\\s*ragged-last-bottom = ##f\\s*$"]]},
+   "rag": {"MozartHornConcerto3-lys/defs.ily": [["dl", "^\\s*ragged-(right|last|bottom|last-bottom) = ##f\\s*$"]]},
+   "si": {"MozartHornConcerto3-lys/score.ly": [["dl", "^\\s*short-indent = 5\\\\mm\\s*$"]]},
+   "gss": {"MozartHornConcerto3-lys/score.ly": [["dl", "^#\\(set-global-staff-size 16\\)\\s*$"]]},
+   "rlbsi": {"MozartHornConcerto3-lys/defs.ily": [["dl", "^\\s*ragged-last-bottom = ##f\\s*$"]],
+             "MozartHornConcerto3-lys/score.ly": [["dl", "^\\s*short-indent = 5\\\\mm\\s*$"]]}
+  }
+ }
+]
