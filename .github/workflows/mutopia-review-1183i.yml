@@ -22,7 +22,7 @@ env:
   HEAD_SHA: d5b5f64806786dff6b1a2ae71ac781d458cc8808
   BASE_SHA: 1b772e632c27a196da8d15676cf78046f2fb5286
   ONLY: ""
-  PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
+  PYENV: (builtins.getFlake "github:NixOS/nixpkgs/9166c1c574e359658c018c4a8a852ded7e553a18").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-review-1183i
 defaults:
   run:
