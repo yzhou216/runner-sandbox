@@ -1,0 +1,31 @@
+diff --git i/ftp/JoplinS/magnetic/magnetic.ly w/ftp/JoplinS/magnetic/magnetic.ly
+index 7e8e381e1b..aa7f560717 100644
+--- i/ftp/JoplinS/magnetic/magnetic.ly
++++ w/ftp/JoplinS/magnetic/magnetic.ly
+@@ -249,7 +249,7 @@ top =  \relative c' {
+     %\break
+     <<
+       {<c ges'>4. des8 ~ des4 des4 } \\
+-      {bes'8 aes ges f ~ f aes f4}
++      {\stemUp bes'8 aes ges f ~ f aes f4}
+     >> |		%78
+     <<
+       {c'1} \\
+@@ -272,7 +272,7 @@ top =  \relative c' {
+           <f a>2 s2
+         } \\
+         {
+-          d'8 f c4 e8 d e  f ~ \tieUp |
++          \stemUp d'8 f c4 e8 d e  f ~ \tieUp |
+           f ees c a f ees4 f8 |
+         }
+       >>
+@@ -564,7 +564,7 @@ bottom =  \relative c {
+   ees8 d4. f,4 <f f,>4 |
+   <<
+     {
+-      <bes bes,>1 ~ |			%108
++      <bes bes,>1 ~ \tieDown |			%108
+       <bes bes,>4 s2.
+     } |  			%109
+     \\{

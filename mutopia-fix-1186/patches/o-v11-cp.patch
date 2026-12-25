@@ -1,0 +1,12 @@
+diff --git i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/violin1_1.ly w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/violin1_1.ly
+index 25f8a57849..1c17738e28 100644
+--- i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/violin1_1.ly
++++ w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/violin1_1.ly
+@@ -160,6 +160,7 @@ FirstViolinFirstMovement =
+         ees4\accent
+         \ottava #0
+         r8
++        \once\override Slur.control-points = #'((1.6 . -0.2) (3 . 5) (10 . 8) (15 . 5))
+         g,,,,\p( bes8 ees g ees') |
+       }
+       {

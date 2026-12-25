@@ -1,0 +1,13 @@
+diff --git i/ftp/ChopinFF/O9/chopin_nocturne_op9_n2/chopin_nocturne_op9_n2.ly w/ftp/ChopinFF/O9/chopin_nocturne_op9_n2/chopin_nocturne_op9_n2.ly
+index 6a9ee76a20..bb218d6da7 100644
+--- i/ftp/ChopinFF/O9/chopin_nocturne_op9_n2/chopin_nocturne_op9_n2.ly
++++ w/ftp/ChopinFF/O9/chopin_nocturne_op9_n2/chopin_nocturne_op9_n2.ly
+@@ -290,7 +290,7 @@ lower = \relative c {
+ 
+   bf,-.\ped <f' bf ef> (<bf ef af!>)\pes b,-.\ped <g' f'> (<d' f g>)\pes c,-. <g' ef'> (<c g'>) a,-.\ped
+   <<
+-    { \oneVoice \stemUp <c' ef>8  <c ef f>\pes }
++    { \oneVoice <c' ef>8  <c ef f>\pes }
+     \\
+     { \voiceTwo  f,4}
+   >>	%31

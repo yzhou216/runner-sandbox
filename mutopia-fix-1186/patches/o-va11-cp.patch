@@ -1,0 +1,13 @@
+diff --git i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/viola1_1.ly w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/viola1_1.ly
+index 5c5fb78bb3..056cfc8e7f 100644
+--- i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/viola1_1.ly
++++ w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/viola1_1.ly
+@@ -145,7 +145,7 @@ FirstViolaFirstMovement =
+         r bes r aes! r g r cis |
+         r d r ees r f r g |
+         r4 <f, aes> r <bes d> |
+-        <bes ees>8 r r g4\p g g8( |
++        <bes ees>8 r r g4\p g \once\override Slur.control-points = #'((1 . -2.5) (2 . -3.5) (3 . -3.5) (4 . -2.5)) g8( |
+       }
+       {
+         <bes d>8\f) <bes d>4 <bes d> <bes d> <bes d>8~ |

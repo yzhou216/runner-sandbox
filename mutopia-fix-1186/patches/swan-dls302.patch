@@ -1,0 +1,13 @@
+diff --git i/ftp/GottschalkLM/O100/TheDyingSwan/TheDyingSwan.ly w/ftp/GottschalkLM/O100/TheDyingSwan/TheDyingSwan.ly
+index b1857f0b58..508145c746 100644
+--- i/ftp/GottschalkLM/O100/TheDyingSwan/TheDyingSwan.ly
++++ w/ftp/GottschalkLM/O100/TheDyingSwan/TheDyingSwan.ly
+@@ -299,7 +299,7 @@ ksf = { \override Staff.KeySignature #'transparent = ##f }
+         mi''2 re''4
+ 
+ 
+-        \times 2/3 {\override DynamicLineSpanner #'padding = #1 <do''' mib'''>8\f\> [ <la'' do'''> <fad'' la''>\!]} \times 2/3 {<mib'' fad''>[<do'' mib''><la' do''>]}
++        \times 2/3 {<do''' mib'''>8\f\> [ <la'' do'''> <fad'' la''>\!]} \times 2/3 {<mib'' fad''>[<do'' mib''><la' do''>]}
+         \stemDown
+ 
+ 

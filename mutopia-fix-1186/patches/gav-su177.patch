@@ -1,0 +1,13 @@
+diff --git i/ftp/MartiniGB/Gavotte/Gavotte.ly w/ftp/MartiniGB/Gavotte/Gavotte.ly
+index 077c214010..47ee789c5a 100644
+--- i/ftp/MartiniGB/Gavotte/Gavotte.ly
++++ w/ftp/MartiniGB/Gavotte/Gavotte.ly
+@@ -174,7 +174,7 @@ right = \relative do'' {
+   \change Staff = "right"
+   \stemNeutral r2
+   fad'4\f-3 mi8-1 red-2 si'4 la8 sol fad2 sol4\p-3 fad8 mi
+-  fad4-2 mi8-1 red-4 \change Staff = "left" \stemUp si4-2 la8 sol-3
++  fad4-2 mi8-1 red-4 \change Staff = "left" si4-2 la8 sol-3
+   fad2-2 r2
+   sol8-3\pp^(fad-2 sol-1 la si4 mi)
+   sol,8-1^(fad-2 sol-1 la si4. la8

@@ -1,0 +1,13 @@
+diff --git i/ftp/SousaJP/ElCapitanMarch/ElCapitanMarch.ly w/ftp/SousaJP/ElCapitanMarch/ElCapitanMarch.ly
+index 3311222553..b0c012fc08 100644
+--- i/ftp/SousaJP/ElCapitanMarch/ElCapitanMarch.ly
++++ w/ftp/SousaJP/ElCapitanMarch/ElCapitanMarch.ly
+@@ -247,7 +247,7 @@ upper = \relative c'' {
+   <d d,>8^^[ <a a,>^^] <a a,>4^^ |
+   r8 <a a,>^^[ <g g,>^^ <f f,>^^] |
+   <<
+-    \stemUp {df'2 ~ df8 s4.} \\
++    {df'2 ~ df8 s4.} \\
+     \stemDown {
+       df,8[ <df f>16 <df f>] <df f>8[ <df f>] |
+       df'8[ <c, e> <c g'>^. <c c'>^.]

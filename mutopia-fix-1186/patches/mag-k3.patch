@@ -1,0 +1,13 @@
+diff --git i/ftp/JoplinS/magnetic/magnetic.ly w/ftp/JoplinS/magnetic/magnetic.ly
+index 7e8e381e1b..808297f7aa 100644
+--- i/ftp/JoplinS/magnetic/magnetic.ly
++++ w/ftp/JoplinS/magnetic/magnetic.ly
+@@ -564,7 +564,7 @@ bottom =  \relative c {
+   ees8 d4. f,4 <f f,>4 |
+   <<
+     {
+-      <bes bes,>1 ~ |			%108
++      <bes bes,>1 ~ \tieDown |			%108
+       <bes bes,>4 s2.
+     } |  			%109
+     \\{

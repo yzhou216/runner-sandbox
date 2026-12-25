@@ -1,0 +1,13 @@
+diff --git i/ftp/GottschalkLM/O100/TheDyingSwan/TheDyingSwan.ly w/ftp/GottschalkLM/O100/TheDyingSwan/TheDyingSwan.ly
+index b1857f0b58..e0c7563c2b 100644
+--- i/ftp/GottschalkLM/O100/TheDyingSwan/TheDyingSwan.ly
++++ w/ftp/GottschalkLM/O100/TheDyingSwan/TheDyingSwan.ly
+@@ -101,7 +101,7 @@ ksf = { \override Staff.KeySignature #'transparent = ##f }
+           }  \\
+ 
+ 
+-          {\stemUp <sol sib mib' sol'>2 <fa sib re' fa'>2_" " <mib sol do' mib'>2_" "  <fad la re'>2_" "}
++          {<sol sib mib' sol'>2 <fa sib re' fa'>2_" " <mib sol do' mib'>2_" "  <fad la re'>2_" "}
+           \stopStaff
+         >>
+ 
