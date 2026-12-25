@@ -1,0 +1,12 @@
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ADAsaulOmbre/global.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ADAsaulOmbre/global.ily
+index ce4bda3f89..46a010bc0e 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ADAsaulOmbre/global.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ADAsaulOmbre/global.ily
+@@ -7,7 +7,6 @@
+   s1.*43
+   \tag #'didascalies {
+     s1
+-    \once \override Staff.TextScript.self-alignment-X = #RIGHT
+     s2^\markup \right-align \line \italic { Samuel disparaît }
+   }
+ >> \bar "|."

@@ -4,44 +4,22 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# MutopiaProject #1188: text directions and font commands that touch, LilyPond 2.26.0
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+Fix of MutopiaProject/MutopiaProject#1188 (`treewide/sceaux-2.26`),
+the series of `mutopia-fix-1188b/series.bundle` on 5bc90eb86, head
+1f3253193 (the trees of 7fbee0baa of
+`mutopia/2026-12-24-fix-1188`, reworded).  The workflow and scripts
+come from that branch; the jobs of `mutopia-fix-1188b/jobs.json` engrave
+the head and variants on ubuntu-latest with LilyPond 2.26.0.
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
-
-## Setup
-
-Fork this repository, then clone it into the agent's skills directory:
-
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
-
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
-
-## Contributing
-
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
-
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+- Round 1: the head (hDs, hDp, hH, colored), and each `^` or font
+  command on a text that touches a span bar or system start bar at head
+  removed alone (patches/v-*.patch): David `^"Hautbois"` of
+  BDFprelude/dessus2-B (vDhb), `^"Flûtes"` of EBAjonathasDavid/dessus2
+  (vDfl), and in ADAsaulOmbre/global.ily the `^` (vDsu), `\italic`
+  (vDsi), `\right-align` (vDsr), and the self-alignment-X override (vDso)
+  of "Samuel disparaît"; Hippolyte `^"Haute-contres"` of
+  BCAplutonChoeur (vHhc), `^"Bassons"` of CGIair (vHbs), and the two
+  `^"Hautbois"` of EFHgavotte/dessus2 (vHhb5, vHhb9, both vHhb); the
+  combinations vDc and vHc.  Jobs ending in p engrave the David parts.
