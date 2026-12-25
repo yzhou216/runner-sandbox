@@ -1,0 +1,11 @@
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/DABsaulAchis/score-basse-continue.ily
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/DABsaulAchis/score-basse-continue.ily
+@@ -6,7 +6,7 @@
+           s1*8 s1. \break
+           s1.*37 s1*2 \allowPageTurn
+           s1*3 s2.*15 \break
+-          s2.*47 \break \allowPageTurn
++          s2.*47 \allowPageTurn
+         }
+         \global \clef "vbasse" \includeNotes "reduction"
+       >> \includeLyrics "paroles-reduction"

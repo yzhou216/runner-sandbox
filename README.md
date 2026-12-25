@@ -26,3 +26,13 @@ Round C (run.txt): parents zD2 = zD1 with the break after bar 57 of
 AABsaul/score-basse-continue.ily removed (cD003) and zH2 = zH1 with the
 break of EFEmenuet/global.ily removed (cH054); one break command removed
 from them (dD*, dH*) and the other page settings (rD*, rH*).
+
+Round C was cancelled: by the rules of 2026-12-25 18:20Z the system
+spacing is tested after the break and page-breaker removals.
+
+Round E (run.txt): break procedure from the state before the forced-break
+removals (sD08/pD08, sH08).  Parents eD0s/eD0p (colored) = that state with
+BDCdavidAchis/score.ily:7 (bD018) and AABsaul/score-basse-continue.ily:5
+after bar 61 (bD004) removed; eH0 (colored) = that state with
+CGHchoeur/score.ily:31 after bar 79 (bH032) removed.  eD*, eH*: one more
+break command removed.

@@ -1,0 +1,11 @@
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ACApythonisse/global.ily
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ACApythonisse/global.ily
+@@ -45,7 +45,7 @@
+     s1.*8
+     \once \override Staff.TextScript.self-alignment-X = #RIGHT
+     s1 s2^\markup \right-align \line \italic { Les démons disparaissent }
+-    \break
++   
+   }
+ >>
+ \midiTempo #160 \time 3/2 s1.*8

@@ -1,0 +1,11 @@
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/BDDcaptifs/score-basse-continue.ily
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/BDDcaptifs/score-basse-continue.ily
+@@ -2,7 +2,7 @@
+   \new StaffGroupNoBar <<
+     \newTinyHaraKiriStaff \withLyrics <<
+       \global \clef "vtaille" \includeNotes "captifs"
+-      { s2.*19 s1*6 s2.*5 \break }
++      { s2.*19 s1*6 s2.*5 }
+     >> \includeLyrics "paroles-captifs"
+     \new Staff <<
+       \global \clef "basse" \includeNotes "basse-continue"

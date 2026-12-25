@@ -1,0 +1,11 @@
+--- a/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCCrondeau/score.ily
++++ b/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCCrondeau/score.ily
+@@ -4,7 +4,7 @@
+       \instrumentName \markup Hautbois
+       {
+         s2 s2.*7 s4 \break
+-        s2 s2.*7 s4 \break
++        s2 s2.*7 s4
+       }
+       \keepWithTag #'autres \global
+       \includeNotes "hautbois"
