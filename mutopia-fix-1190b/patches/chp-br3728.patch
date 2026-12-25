@@ -1,0 +1,13 @@
+diff --git a/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-let.ly b/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-let.ly
+index 0a06b34b8e..bf6462bb6e 100644
+--- a/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-let.ly
++++ b/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-let.ly
+@@ -3725,7 +3725,7 @@ links =  \context Staff \relative c{
+   <a a'>                                           % Takt 17
+   %\set Score.skipTypesetting = ##t
+   <h h'>2
+-  \break\bar ""
++  \bar ""
+   <a a'>                                           % Takt 18
+   <gis gis'>1                                      % Takt 19
+   <a a'>2 <g! g'!>                                 % Takt 20

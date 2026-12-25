@@ -51,3 +51,7 @@ locale.
   first attempt, <https://github.com/yzhou216/runner-sandbox/actions/runs/51685111166>,
   stopped at a log line of the strict job that named the branch of the
   bundle instead of its fetched name.
+- Round 5: the head of each of the 70 pieces, scanned for the slur and
+  tie contacts with ledger lines that the rule decisions of 2026-12-25
+  count, and chp-10-01 without its two break commits (chp1-nb) and with
+  one break of the letter file removed each (`chp-br*`).
