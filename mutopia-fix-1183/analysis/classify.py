@@ -41,6 +41,14 @@ def classify(r, ST):
         return "art:markup"
 
     ss = S[0][2] if S else 5.0
+    if pair == {"head"}:
+        # Heads of a chord, which a stem touches both of, and heads a third
+        # apart in one note column, whatever their stems, share ink by the
+        # design of the font; heads side by side that touch count
+        if r["nameB"].endswith("+stem") or r["nameA"].endswith("+stem"):
+            return "ok:chord"
+        if abs(A[0] - B[0]) < 0.3 or abs(A[2] - B[2]) < 0.3:
+            return "ok:column"
     if pair == {"brtip", "stem"}:
         t, s = (A, B) if a == "brtip" else (B, A)
         if abs(t[0] - s[0]) < 0.3:
