@@ -26,9 +26,9 @@ make the commits of the fixed branch.  `strict.json` and `strict/` hold
 the merge of the fixed branch into strict-ci for
 `.github/workflows/mutopia-fix-1178-strict.yml`.  `states5.json`,
 `commits5/`, and `variants5/` hold round 5, and `states6.json` and
-`commits6/` round 6.  `gen7.py` to `gen13.py` write the states of
-rounds 7 to 13 (`statesN.json`, `commitsN/`, and `variantsN/`), from
-`r8config.json` to `r13config.json` where a round has one; `extra10.py`
+`commits6/` round 6.  `gen7.py` to `gen17.py` write the states of
+rounds 7 to 17 (`statesN.json`, `commitsN/`, and `variantsN/`), from
+`r8config.json` to `r17config.json` where a round has one; `extra10.py`
 writes, from round 10 on, the ink past the end of the staff lines
 (`overrun.tsv`) and the contacts of clef digits (`clefdigit.tsv`) of each
 state.  `run.json` is the list of states of the last run.
@@ -128,3 +128,31 @@ state.  `run.json` is the list of states of the last run.
 20. <https://github.com/yzhou216/runner-sandbox/actions/runs/51798118436>:
     strict check of tree fc0e58598 merged into strict-ci at 4c9734611
     (merged tree 24fd25cc5), with the same result as run 14.
+21. <https://github.com/yzhou216/runner-sandbox/actions/runs/51800218706>:
+    round 14, op149-10, op149-14, and op149-21 with
+    `markup-system-spacing` removed first, at each of their commits.
+    Every job passed.
+22. <https://github.com/yzhou216/runner-sandbox/actions/runs/51800218683>:
+    strict check of tree 0437ed5d3 merged into strict-ci at 4c9734611
+    (merged tree 5fdea3acf): `make --keep-going check` exits 0, with an
+    empty `build/failed.txt` and `build/glyphs.txt`; besides the 4
+    cyclic-dependency programming errors of beethoven_rondo_op129, the
+    log of op149-14 holds the warnings of its compressed page 3, and that
+    of brahms-vals9 "Fontconfig error: No writable cache directories" of
+    the runner.
+23. <https://github.com/yzhou216/runner-sandbox/actions/runs/51802941983>:
+    round 15, op149-14 after `markup-system-spacing` without each
+    combination of its other spacing settings and `ragged-bottom`, with
+    and without its fingeringOrientations.  Every job passed.
+24. <https://github.com/yzhou216/runner-sandbox/actions/runs/51830897717>:
+    round 16, op149-14 at its basic-distance, staff padding, and
+    fingeringOrientations commits, and at the head.  Every job passed.
+25. <https://github.com/yzhou216/runner-sandbox/actions/runs/51830897722>:
+    strict check of tree 61d897a5f merged into strict-ci at 4c9734611
+    (merged tree 49c9a4c8f), with the same result as run 14.
+26. <https://github.com/yzhou216/runner-sandbox/actions/runs/51833231747>:
+    round 17, cancelled by the push of run 27.
+27. <https://github.com/yzhou216/runner-sandbox/actions/runs/51833605625>:
+    round 17, the head of op149-10 with `-^` for a `^^`, of op149-14
+    without the `_` of two markups, and of op149-21 without its staff
+    padding or its `DynamicTextSpanner` style.  Every job passed.
