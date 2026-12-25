@@ -49,6 +49,12 @@ def classify(r, ST):
             return "ok:chord"
         if abs(A[0] - B[0]) < 0.3 or abs(A[2] - B[2]) < 0.3:
             return "ok:column"
+        # Heads a second apart set side by side, on the two sides of a stem
+        # or, stemless, next to each other, overlap slightly by design
+        dy = abs((A[1] + A[3]) / 2 - (B[1] + B[3]) / 2)
+        ox = min(A[2], B[2]) - max(A[0], B[0])
+        if abs(dy - ss / 2) < 0.1 * ss and ox < 0.3 * min(A[2] - A[0], B[2] - B[0]):
+            return "ok:second"
     if pair == {"brtip", "stem"}:
         t, s = (A, B) if a == "brtip" else (B, A)
         if abs(t[0] - s[0]) < 0.3:
