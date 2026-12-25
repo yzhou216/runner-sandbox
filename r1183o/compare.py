@@ -116,8 +116,13 @@ def ckey(r, rename):
     return (norm(r["key"], rename), f"{r['clsA']}:{r['nameA']}", f"{r['clsB']}:{r['nameB']}", line_of(r["head"]))
 
 
+def normal(r):
+    """Bracket and brace tips at the junction with their vertical line."""
+    return "brtip" in (r["clsA"], r["clsB"])
+
+
 def contacts(d):
-    return [r for r in read_tsv(os.path.join(d, "contacts.tsv")) if r["contact"] == "1"]
+    return [r for r in read_tsv(os.path.join(d, "contacts.tsv")) if r["contact"] == "1" and not normal(r)]
 
 
 def near(d):

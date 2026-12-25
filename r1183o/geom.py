@@ -630,6 +630,12 @@ def natural(a, b, contact, shared_stem=False, region=None, staves=None):
     return False
 
 
+# Natural pairs that measure.py lists in natural.tsv, to be checked by
+# hand: a flag on the note head of its own stem, and hairpins and dashed
+# lines crossing bar lines
+WATCH = {frozenset(p) for p in (("flag", "head"), ("bar", "dashed"), ("bar", "diag"))}
+
+
 def contacts(objs, tol, staves=None, keep=None):
     """Contacts of OBJS within TOL that are not natural.  With KEEP, a
     list, the natural contacts of a curve with a staff line go to KEEP,
@@ -663,10 +669,11 @@ def contacts(objs, tol, staves=None, keep=None):
             reg = sl.bounds
         center = ((reg[0] + reg[2]) / 2, (reg[1] + reg[3]) / 2)
         if natural(a, b, center, bool(stems[i] & stems[j]), reg, staves):
-            if keep is not None and {a["cls"], b["cls"]} == {"curve", "staff"}:
-                if a["cls"] == "staff":
+            if keep is not None and frozenset((a["cls"], b["cls"])) in WATCH:
+                if (a["cls"], a["name"]) > (b["cls"], b["name"]):
                     a, b, ga, gb = b, a, gb, ga
-                keep.append(dict(a=a, b=b, area=area, dist=dist, reg=reg, center=center))
+                keep.append(dict(a=a, b=b, area=area, dist=dist, reg=reg, center=center,
+                                 shared=bool(stems[i] & stems[j])))
             continue
         if (a["cls"], a["name"]) > (b["cls"], b["name"]):
             a, b, ga, gb = b, a, gb, ga

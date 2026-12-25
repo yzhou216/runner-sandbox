@@ -33,6 +33,17 @@ import collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pymupdf
 import mido
+import mido.midifiles.meta as _meta
+
+
+class _Keys(dict):
+    def __missing__(self, key):
+        return "C"
+
+
+# Key signatures beyond 7 sharps or flats, which LilyPond writes for
+# \transposition ais, are read as C major.
+_meta._key_signature_decode = _Keys(_meta._key_signature_decode)
 import shapely
 import geom
 
@@ -135,10 +146,11 @@ def main():
     piecedir, out = sys.argv[1], sys.argv[2]
     os.makedirs(out, exist_ok=True)
     F = {n: open(os.path.join(out, n + ".tsv"), "w") for n in
-         ("files", "pages", "contacts", "hidden", "gaps", "systems", "outside", "midi", "midimeta")}
+         ("files", "pages", "contacts", "hidden", "natural", "gaps", "systems", "outside", "midi", "midimeta")}
     hdr = "key\tpage\tclsA\tnameA\tclsB\tnameB\tcontact\tarea\tdist\tfine\tx0\ty0\tx1\ty1\thead\tsrcA\tsrcB\tbboxA\tbboxB"
     print(hdr, file=F["contacts"])
     print(hdr, file=F["hidden"])
+    print(hdr, file=F["natural"])
     print("key\tsize\tsha256", file=F["files"])
     print("key\tpage\twidth\theight\trender_md5\tobjects\tstaves\tsystems\tink_x0\tink_y0\tink_x1\tink_y1", file=F["pages"])
     print("key\tpage\tsystem\tkind\tindex\tgap_ss\tss_upper\tss_lower\ty_upper\ty_lower\tedge_gap_ss", file=F["gaps"])
@@ -251,8 +263,10 @@ def main():
                     print(key, pno, a["cls"], a["name"], b["cls"], b["name"], contact, f"{area:.6f}", f"{dist:.6f}", fine,
                           *(f"{v:.3f}" for v in c["reg"]), head_of(c["center"]), obj_src(a, links), obj_src(b, links),
                           fb(a["geom"]), fb(b["geom"]), sep="\t", file=fh)
-            cs = geom.contacts(objs, TOL, staves)
+            keep = []
+            cs = geom.contacts(objs, TOL, staves, keep)
             emit(cs, F["contacts"])
+            emit(keep, F["natural"])
             if erasers:
                 seen = [(c["a"]["cls"], c["b"]["cls"], c["center"]) for c in cs]
                 emit(geom.contacts(unerased, TOL, staves), F["hidden"], seen)
