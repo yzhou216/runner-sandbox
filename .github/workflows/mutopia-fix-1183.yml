@@ -28,12 +28,12 @@ concurrency:
   cancel-in-progress: true
 env:
   PROJECT: MutopiaProject/MutopiaProject
-  HEAD_SHA: 6c0372d4a43377759ac8f0c10fdcfc0a4a5b5f90
+  HEAD_SHA: 1c1894606279f07bb74dd77d93f815127363731f
   BASE_SHA: 1b772e632c27a196da8d15676cf78046f2fb5286
   REUSE_RUN: ""
-  ONLY: "k130-7-6c0372d hallelujah-2-4fb096b op76-n1-3-1e3e0ad op76-n3-1-c9e8b25 op76-n6-1-c9e8b25 k130-nobreak k130-nosize hal-notimp n1-v2bb2 n1-v2nb3 n1-v2pb4 n1-vcbb2 n1-vcpb4 n1-size n1-breaks n3-breaks n3-size n6-v2brI n6-v2pbI n6-v2pbIII n6-breaks n6-size"
+  ONLY: ""
   PIECES: MozartWA/KV130/k130 HandelGF/hallelujah HaydnFJ/O76 VivaldiA/O3/vivaldi-o3
-  IDENTICAL: "ffd3815d63f1ac88841a0c514e799f444fac5b7a:MozartWA/KV130/k130"
+  IDENTICAL: "1b3f1c11e078552235cd7d4821847759c8df25a8:MozartWA/KV130/k130"
   PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-fix-1183
 defaults:
