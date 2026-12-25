@@ -41,3 +41,7 @@ Round F (run.txt): parents fD0s/fD0p/fH0 (colored) = those of round E with
 FFCchoeur/score.ily:19 after bar 23 (eD083), DBAsaul/score-basse-continue.ily:5
 after bar 84 (eD043) and CGHchoeur/score.ily:31 after bar 87 (eH031) removed;
 fD*, fH*: one more break command removed.
+
+Round G (run.txt): parents = round F's with DCBjonathasDavidSaulJoadab/score-basse-continue.ily:5
+after bar 34 (FD049) and EFEmenuet/global.ily:2 (FH052) removed; GD* (parts only;
+no break of the score qualifies at round F), GH*: one more break removed.

@@ -1,0 +1,11 @@
+--- a/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/ADAphedreAricieChoeurHippolyte/score.ily
++++ b/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/ADAphedreAricieChoeurHippolyte/score.ily
+@@ -22,7 +22,7 @@
+       >> \includeLyrics "paroles-choeur"
+     >>
+     \new Staff \withLyrics <<
+-      { s8 s2.*2 s1 s1*2 s1*6 \break \grace s8 }
++      { s8 s2.*2 s1 s1*2 s1*6 \grace s8 }
+       \global \includeNotes "phedre-aricie-hippolyte"
+     >> \includeLyrics "paroles"
+     \new Staff << \global \includeNotes "basse" >>

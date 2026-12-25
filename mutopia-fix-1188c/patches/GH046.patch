@@ -1,0 +1,11 @@
+--- a/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EBAchoeur/score.ily
++++ b/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EBAchoeur/score.ily
+@@ -3,7 +3,7 @@
+     \new StaffGroupNoBracket <<
+       \new Staff <<
+         \instrumentName \markup \center-column { Hautbois Violons }
+-        { s2.*17 \noBreak s2.*18 \noBreak }
++        { s2.*17 s2.*18 \noBreak }
+         \global \includeNotes "dessus"
+       >>
+       \new Staff <<

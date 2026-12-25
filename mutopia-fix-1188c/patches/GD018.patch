@@ -1,0 +1,11 @@
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/BDDcaptifs/score.ily
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/BDDcaptifs/score.ily
+@@ -2,7 +2,7 @@
+   \new StaffGroupNoBar <<
+     \new StaffGroup <<
+       \newHaraKiriStaffB <<
+-        {  s2.*19 s1*6 s2.*5 \break }
++        {  s2.*19 s1*6 s2.*5 }
+         \global \clef "dessus" \includeNotes "dessus"
+       >>
+       \newHaraKiriStaffB <<
