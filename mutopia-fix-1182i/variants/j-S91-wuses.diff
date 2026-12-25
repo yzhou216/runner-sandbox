@@ -1,0 +1,585 @@
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/brass.ly w/ftp/DvorakA/O95/Sym9/Sym9-lys/brass.ly
+index faa3facc3b..b78d0095e3 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/brass.ly
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/brass.ly
+@@ -65,7 +65,9 @@
+ \addQuote "bassoonmF" \keepWithTag#'quote << \bassoonImF \bassoonIImF >>
+ 
+ \paper {
++  system-system-spacing.basic-distance = #18
+   score-markup-spacing.basic-distance = #20
++  page-breaking-system-system-spacing.basic-distance = #12
+ }
+ #(define output-suffix "Horn1")
+ #(define output-count 0)
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/brass.notesF.ily w/ftp/DvorakA/O95/Sym9/Sym9-lys/brass.notesF.ily
+index f5ffc9b37c..3e7b4389aa 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/brass.notesF.ily
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/brass.notesF.ily
+@@ -692,7 +692,7 @@ tromboneImF = \relative c' {
+   df1\fff~df2. d4 | ds r e r | e r4 ds r4 |
+   b-. cs-. e-. e-. | b-. cs-. e-. e-. |
+   e-. fs-. e-. d-. | d-. c-. b-. b-. |
+-  b1-^\ff | bf-^\fz | b-^\fz | cs-^\fz | c-^ | c-^ | e1-^\fff~e~e4 r r2 R1*13
++  b1^^\ff | bf^^\fz | b^^\fz | cs-^\fz | c-^ | c-^ | e1-^\fff~e~e4 r r2 R1*13
+   \cueWhile "horn1mF" "horn" #UP R1*2
+   fs,1\pp~fs g1~g4 r r2 R1*2
+   d'1->\ff | c2-> d-> | b1->\fff~b
+@@ -777,7 +777,7 @@ tromboneIImF = \relative c' {
+   af1\fff~af2. af4 | a r b r | c r4 a r4 |
+   gs-. a-. as-. b-. | gs-. a-. as-. b-. |
+   c-. d-. b-. b-. | a-. a-. g-. fs-. |
+-  g1-^\ff | f-^\fz | g-^\fz | gs-^\fz | e-^ | a-^ |
++  g1^^\ff | f^^\fz | g^^\fz | gs-^\fz | e-^ | a-^ |
+   b1-^\fff~b~b4 r r2 R1*13
+   \cueWhile "horn1mF" "horn" #UP R1*2
+   d,1\pp~d e1~e4 r r2 R1*2
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/brass.notesL.ily w/ftp/DvorakA/O95/Sym9/Sym9-lys/brass.notesL.ily
+index 71a20daffc..ee3c07b7b4 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/brass.notesL.ily
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/brass.notesL.ily
+@@ -320,7 +320,7 @@ tromboneIImL = \relative c {
+   \key cs\minor
+   R1*8
+   R1*10
+-  R1*14
++  R1*14 \partPageBreak
+   R1*12
+   \barNumberCheck#FourmL
+   R1*5
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.ly w/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.ly
+index 5cb9f366da..09eae53bc2 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.ly
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.ly
+@@ -49,7 +49,9 @@
+ 
+ \paper {
+   #(layout-set-staff-size 20)
++  system-system-spacing.basic-distance = #18
+   score-markup-spacing.basic-distance = #20
++  page-breaking-system-system-spacing.basic-distance = #12
+ }
+ #(define output-suffix "Timpani")
+ #(define output-count 0)
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesF.ily w/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesF.ily
+index b119399cd1..cc6aaa3ded 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesF.ily
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesF.ily
+@@ -113,7 +113,7 @@ timpanimF = \relative c {
+   r4 d8\pp d r2
+   R1
+   \cueWhile "cellomF" "cello" #UP R1*2
+-  r4 d8\pp d r2 R1*14
++  r4 d8\pp d r2 R1*14 \partPageBreak
+   \trCueWhile "violin1mF" "violin 15ma" #UP c, R1*4
+   d1:16\p\< | <<
+     s1\ff
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.ly w/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.ly
+index a4c7624364..f7f99832d5 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.ly
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.ly
+@@ -48,7 +48,9 @@
+ \addQuote "violamF" \keepWithTag#'quote \violamF
+ 
+ \paper {
++  system-system-spacing.basic-distance = #18
+   score-markup-spacing.basic-distance = #20
++  page-breaking-system-system-spacing.basic-distance = #12
+ }
+ #(define output-suffix "Violin1")
+ #(define output-count 0)
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesA.ily w/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesA.ily
+index cc5e99aa4e..345a468b7c 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesA.ily
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesA.ily
+@@ -202,7 +202,7 @@ violinImA = \relative c' {
+   s1*0\< \repeat unfold 3 { ds8. ds16 cs b r8 } |
+   ds8. ds16 cs( b) b( b') |
+   \barNumberCheck#rehearsalNine
+-  b2:32\fp b2:32\pp c2:32
++  b2:32\fp b2:32\pp c!2:32
+   b8:32 g:32 e:32 b:32 | b2:32 b:32 b:32
+   b16(\< g e g b\> e g fs) |
+   e2->\pp ~e ~ e( b)
+@@ -274,7 +274,7 @@ violinImA = \relative c' {
+   \barNumberCheck#rehearsalThirteen \key e \minor
+   <<
+     s2\fff
+-    \repeat unfold 8 a2:32
++    \repeat unfold 8 a!2:32
+     \tag#'part {
+       \repeat percent 8 s2
+     }
+@@ -981,10 +981,10 @@ cellomA = \relative c {
+   b16\sf r8. b16 r8. r2
+   R1 %\partPageBreak
+   \barNumberCheck#allegroMolto
+-  e4\pp^\pizz r
++  e4\pp-\pizz r
+   R2
+   c4 r e4 r
+-  e8(\pp^\arco g b b,) e( g b b,) e( g b b,) e2 |
++  e8(\pp-\arco g b b,) e( g b b,) e( g b b,) e2 |
+   e2:16 e2:16 c:16 g':16
+   g8( b d d,) g8( b d d,) g8( b d d,)
+   b4.\ff ds8\< | fs b4.-> | c4.->\ffz a8 fs e4.-> |
+@@ -1006,16 +1006,16 @@ cellomA = \relative c {
+   d8)\ppp r r4
+   R2*7 %\partPageBreak
+   <<
+-    s1^\pizz \ppp
++    s1-\pizz \ppp
+     \repeat unfold 8 { <g, d'>4 <g d'> }
+     \tag#'part { \repeat percent 8 s2 }
+   >>
+-  g8-.^\arco  bf-.  bf16(\< a g8) |
++  g8-.-\arco  bf-.  bf16(\< a g8) |
+   a16( c) c( a) c4-> |
+   bf8-. d-.  d16( c bf8) | c16( ef) ef( c) ef4-> |
+   d2\f\> ~ d\p
+   ds2\f\> ~ ds\p
+-  e8^\pizz b' e r8
++  e8-\pizz b' e r8
+   e,8 b' e r8 |
+   a,,8 e' a r8 |
+   f,8 c' f r8 |
+@@ -1054,19 +1054,19 @@ cellomA = \relative c {
+   >>
+   ds2 ~ds\pp ~ds e4 r4 R2*3 %\partPageBreak
+   e2\ppp~e e~e |
+-  e4^\pizz r8 b8 e4 r8 b |
+-  cs4 r8 gs  cs4 r8 gs^\arco |
++  e4-\pizz r8 b8 e4 r8 b |
++  cs4 r8 gs  cs4 r8 gs-\arco |
+   \repeat unfold 2 { a8.->\fp a16 fs-.\> e-. r8 R2\! }
+   a8.->\puf a16 f-.\> e-. r8 R2\!
+   a8.->\f a16 f-.\> e-. r8 R2\!
+   \barNumberCheck#rehearsalSeven
+-  s2*0\f^\div
++  s2*0\f-\div
+   <<
+     \repeat unfold 4 {a8( d) c( a)} \\
+     \repeat unfold 4 {f8( bf) a( f)}
+   >>
+   c4.\ff ef8 fs a4.-> c-> a8 fs ds4.
+-  s2*0\f^\div
++  s2*0\f-\div
+   <<
+     \repeat unfold 4 {a'8( d) cs( a)} \\
+     \repeat unfold 4 {fs8( b) a( fs)}
+@@ -1113,7 +1113,7 @@ cellomA = \relative c {
+   gs,8-. b-. b16( as gs8) as16(cs) cs(\< as) cs4 |
+   b8-. ds-. ds16( cs b8) cs16( e) e(cs) e4 |
+   ds2\f\> ~ds\p e\f\>~e\p
+-  f,8\p^\pizz c' f r | f, c' f r|
++  f,8\p-\pizz c' f r | f, c' f r|
+   \barNumberCheck#rehearsalEleven
+   \set Staff.keyAlterations = #`()
+   bf,8\< f' bf r | gf, df' gf r | df af' df r | bf, f' bf r\! |
+@@ -1190,13 +1190,13 @@ bassmA = \relative c {
+   b16\sf r8. b16 r8. r2
+   R1
+   \barNumberCheck#allegroMolto
+-  e4\pp^\pizz r
++  e4\pp-\pizz r
+   R2
+   c4 r e4 r
+   e4 r8 b e4 r8 b e4 r8 b e4 r |
+   e4 r e r c r g' r |
+   g4 r8 d g4 r8 d g4 r8 d |
+-  b4.\ff^\arco ds8\< | fs b4.-> | c4.->\ffz a8 fs e4.-> |
++  b4.\ff-\arco ds8\< | fs b4.-> | c4.->\ffz a8 fs e4.-> |
+   ds4.-> fs8\< | b ds4.-> | e4.->\ffz c8 b a4.-> |
+   \barNumberCheck#47
+   a,2\f a'\fz a, a'\fz a,4 a'\< a, a' |
+@@ -1208,14 +1208,14 @@ bassmA = \relative c {
+   r4 r8 g\f |
+   cs2\ffz R2 c!\ffz R2
+   \barNumberCheck#rehearsalTwo
+-  cs'4^\pizz \mp r c r b\> r a\p r
++  cs'4-\pizz \mp r c r b\> r a\p r
+   gs\> r a r gs\pp r a r b r c r cs r R2*3 |
+   \barNumberCheck#rehearsalThree
+   d8\ppp r r4 R2*11
+   \tag#'part \clef treble
+   \cueWhile "violin2mA" "violin II" #UP R2*4
+   \tag#'part \clef "bass_8"
+-  g,,8-.^\arco -\ub  bf-.\db  bf16(\<\ub a g8) |
++  g,,8-.-\arco -\ub  bf-.\db  bf16(\<\ub a g8) |
+   a16(\db c) c(\ub a) c4->\db |
+   bf8-.\db d-.  d16( c bf8) | c16( ef) ef( c) ef4-> |
+   d2\f\> ~ d\p
+@@ -1238,8 +1238,8 @@ bassmA = \relative c {
+   \tag#'part \clef treble
+   \cueWhile "flute1mA" "flute" #UP R2*8
+   \tag#'part \clef "bass_8"
+-  g4^\pizz \pp r g r e r b r a d g,2 | c4 d |
+-  b'8(^\arco \< g d b) a(c) d(c') |
++  g4-\pizz \pp r g r e r b r a d g,2 | c4 d |
++  b'8(-\arco \< g d b) a(c) d(c') |
+   b8( g d b) g'\(( e) c(a)\) g'\((e) c(a)\) |
+   c'\((a) fs(d)\) c'\((a) fs(d)\) |
+   g4.\ff g8 e d4. | g8.\db b16\ub d8-. d-. | d4 r8 d, |
+@@ -1250,7 +1250,7 @@ bassmA = \relative c {
+   b8 r8 g4\fz~ | g8 g, g16(b) b(g') |
+   g8.\<\db b16 \tuplet3/2{ds8\ub ds ds\!} |
+   ds2\fz ~ds\> ~ds ~ds4\p r4 | R2*7
+-  e4\ppp^\pizz r R2*15
++  e4\ppp-\pizz r R2*15
+   \barNumberCheck#rehearsalSeven
+   c,4\db\f r8 c16\db c\ub |
+   \repeat unfold 3 {c4 r8 c16 c}
+@@ -1269,7 +1269,7 @@ bassmA = \relative c {
+   s2*0\db \repeat unfold 3 { e4-> g-> } e4-> g8\db c, |
+   f4\ff r8 c | f4 r8 c | f4 r8 c | fs4 r8 c |
+   \repeat unfold 6 {c r} cs r d r ds r r4 R2*8 \partPageBreak
+-  bf4\pp^\pizz r8 d f af4 r8 |
++  bf4\pp-\pizz r8 d f af4 r8 |
+   bf4 d8 f fs\< ds b r |
+   r8 ds8 b fs | b a fs ds | b a fs b |
+   \barNumberCheck#rehearsalNine
+@@ -1287,10 +1287,10 @@ bassmA = \relative c {
+   d8.\p e16 e8-. d-. | d8.\> e16 e8-. d-. |
+   d8.\pp e16 e8-. d-. | d8. e16 e8-. d-. |
+   d8-. r8 r4 R2*3
+-  ds8^\pizz r8 r4 |
++  ds8-\pizz r8 r4 |
+   r4 ds'8\ppp ds, \repeat unfold 3 { R2 r4 ds'8 ds, }
+   \repeat unfold 4 {gs8 r gs, r R2 }
+-  gs8-.\pp^\arco b-. b16( as gs8) as16(cs) cs(\< as) cs4 |
++  gs8-.\pp-\arco b-. b16( as gs8) as16(cs) cs(\< as) cs4 |
+   b8-. ds-. ds16( cs b8) cs16( e) e(cs) e4 |
+   ds2\f\> ~ds\p e\f\>~e\p f\p ~f
+   \barNumberCheck#rehearsalEleven
+@@ -1314,8 +1314,8 @@ bassmA = \relative c {
+   R2*3
+   \barNumberCheck#rehearsalTwelve
+   R2*8
+-  af4\pp^\pizz r af r f r c r bf ef af, r |
+-  df(\ub^\arco ef)
++  af4\pp-\pizz r af r f r c r bf ef af, r |
++  df(\ub-\arco ef)
+   c'8(af) ef(c) | bf-.\< df-. ef-. df'-. |
+   c8(af) ef(c) | af'( f ef bf) af'( f df bf) df'( bf g ef) df'( bf g ef) |
+   af,2\f ~af gf2\< ~gf
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesF.ily w/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesF.ily
+index 68d5e1b1f0..f7b2813560 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesF.ily
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesF.ily
+@@ -324,9 +324,9 @@ violinIImF = \relative c' {
+   \tuplet3/2{ g8(\< bf e } g8.)\fz e16-.
+   \tuplet3/2{ e,8(\< g bf } e8.)\fz cs16-. |
+   \tuplet3/2{ cs,8(\< e g } bf8.)\fz g16-. r4 <g bf>->\fz |
+-  r4 <cs, e>\mf^\pizz r <cs e>\> | r4 <cs e>\p\> r <cs e> |
++  r4 <cs, e>\mf-\pizz r <cs e>\> | r4 <cs e>\p\> r <cs e> |
+   R1*2\! \partPageBreak
+-  cs'1\ppp^\arco ~ cs
++  cs'1\ppp-\arco ~ cs
+   \barNumberCheck#ThreemF
+   a1:32 c!:32 b:32\< b:32\> c:32\pp c:32 b:32 b:32 gs:32
+   a4:32 f:32 g2:32 f1:32 | f4:32 e:32 g:32 f:32 f1:32 |
+@@ -437,7 +437,7 @@ violinIImF = \relative c' {
+   \barNumberCheck#TenmF
+   b4)\! r r2 R1*3
+   \cueWhile "flute1mF" "flute" #UP R1*4
+-  << {e,1(\pp_\div c) e( c) } \\ {gs1( a) gs( a) } >>
++  << {e,1(\pp-\div c) e( c) } \\ {gs1( a) gs( a) } >>
+   \repeat tremolo 4 {cs16(\< as } \repeat tremolo 4 {cs as) }
+   \repeat tremolo 4 {c(\> a } \repeat tremolo 4 {c a) }
+   \repeat tremolo 4 {cs(\< as } \repeat tremolo 4 {cs as) }
+@@ -492,7 +492,7 @@ violinIImF = \relative c' {
+   <b gs'>1:32 <d c'>1:32
+   <b gs'>1:32 <d c'>1:32
+   <<
+-    s1*0^\div
++    s1*0-\div
+     { \repeat unfold 6 { \tuplet3/2 gs4.:8 \tuplet3/2 c:8\fz } b4 } \\
+     { \repeat unfold 6 { \tuplet3/2 b,4.:8 \tuplet3/2 d:8 } gs4 }
+   >> \tuplet3/2 <gs b>4.:8
+@@ -551,9 +551,9 @@ violamF = \relative c' {
+   <g b>8 r <g b> r <g b> r <g b> r |
+   <g b>2:16\fz <g b>:16 <fs b>:16\fz <fs b>:16 |
+   <e bf'>8 r <bf' e>4\f r <cs, g'>\f | r <cs e>->\f r <cs e>->\f
+-  r4 g'\mf^\pizz r g\> | r4 g\p\> r g |
++  r4 g'\mf-\pizz r g\> | r4 g\p\> r g |
+   R1*2\!
+-  bf'1\ppp^\arco ~ bf
++  bf'1\ppp-\arco ~ bf
+   \barNumberCheck#ThreemF
+   fs1:32 <fs a>:32 g:32\< g:32\> <fs a>:32\pp <fs a>:32 g:32 g:32 d:32
+   c2:32 <c e>:32 c1:32 | c:32 c:32 c2:32 c4:32 <c e>4:32 |
+@@ -587,9 +587,9 @@ violamF = \relative c' {
+   b'2:16\mp b:16 b:16\> b:16 b:16\p b:16 b:16\> b:16 b1\pp |
+   d,1\> ~ d\ppp ~ d8 r8 r4 r2 |
+   \barNumberCheck#FivemF
+-  r2 b''4\pp^\pizz a | g r e d | b r r2
++  r2 b''4\pp-\pizz a | g r e d | b r r2
+   R1*3
+-  s1*0^\arco g'16(\pp b g b g b g b g8) r a16( fs a fs |
++  s1*0-\arco g'16(\pp b g b g b g b g8) r a16( fs a fs |
+   g e) r8 g16( e g e fs d) r8 e16( c e c |
+   d b) r8 d16( b d b c a) r8 b16( g b g) |
+   \repeat tremolo 4 { g16(\< b } \repeat tremolo 4 { g16 b) }
+@@ -791,7 +791,7 @@ cellomF = \relative c {
+   b8\f r8-\markup\italic"marcato" a r8 g2 | b8 r8 a r8 g2 |
+   b8 r8 a r8 g2 |  b8 r8 a r8 g2-> R1*2 \partPageBreak
+   <<
+-    { fs'8^\pizz^\div\mf d, e' d, d' d, d' d, fs'\> d, e' d, d' d, d' r\! }
++    { fs'8-\pizz-\div\mf d, e' d, d' d, d' d, fs'\> d, e' d, d' d, d' r\! }
+     \\ { d8 d, c' d, b' d, b' d, d' d, c' d, b' d, b' r }
+   >>
+   b-.\mp^"arco" b-. a-. a-. g-. g-. g-. a-. |
+@@ -801,8 +801,8 @@ cellomF = \relative c {
+   g,1\>~g1\ppp~g8 r8 r4 r2
+   \barNumberCheck#FivemF %\partPageBreak
+   R1*2
+-  r2 b'4^\pizz\pp a | g r4 e d | b r r2 R1
+-  b'16(^\arco\pp g b g b g b g b8) r8 fs16( a fs a |
++  r2 b'4-\pizz\pp a | g r4 e d | b r r2 R1
++  b'16(-\arco\pp g b g b g b g b8) r8 fs16( a fs a |
+   e g) r8 e16( g e g d fs r8) c16( e c e |
+   b d) r8 b16( d b d a c r8) g16( b g b) |
+   \repeat tremolo 4 {b(\< g} \repeat tremolo 4 {b g)}
+@@ -912,7 +912,7 @@ cellomF = \relative c {
+   \acciaccatura a,,8 <fs' d'>1 |
+   <a, fs' c'>2-> <a fs' c'>
+   <<
+-    s1^\div\fff
++    s1-\div\fff
+     \tag#'part <<
+       {<e' b'>2:16 <e b'>:16 <e b'>:16 <e b'>:16} \\
+       {<e, e'>2:16 <e e'>:16 <e e'>:16 <e e'>:16}
+@@ -988,7 +988,7 @@ bassmF = \relative c, {
+   g2:16\> g:16 g4\! r4 r2 R1
+   \barNumberCheck#FivemF
+   R1*4
+-  r4 e''^\pizz\pp d b g  e d b | g1_\arco~g~g~g\ub\<
++  r4 e''-\pizz\pp d b g  e d b | g1-\arco~g~g~g\ub\<
+   g1\fz\> g~g\p g\> g\pp g g g\< fs\f\> ~fs fs\p~fs\>
+   \barNumberCheck#SixmF
+   \tupletSpan 4
+@@ -1033,7 +1033,7 @@ bassmF = \relative c, {
+   >>
+   r4 a r a| r a r2 | r2 a4\< r | r4 a r a\! r a\> r a\! |
+   r4 a-. d-. fs-. a-. d-. r2 |
+-  r4 \tuplet3/2{ bs,8(\mf^\arco ds e } fs8. ds16 fs8. ds16) |
++  r4 \tuplet3/2{ bs,8(\mf-\arco ds e } fs8. ds16 fs8. ds16) |
+   r4 \tuplet3/2{ cs8-!\<\ub e-! gs-! } cs-!\fz r8 r4 |
+   r4 \tuplet3/2{ ds,8(\mf fs gs} a8.\< fs16 a8. fs16)\! |
+   r4 \tuplet3/2{ e8-!\< gs-! b-! } e-!\fz r8 r4 |
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesL.ily w/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesL.ily
+index 831b265f5f..a7f0ed70f1 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesL.ily
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesL.ily
+@@ -200,7 +200,7 @@ violinIImL = \relative c' {
+   << {a2.(e4)} \\ {fs2.(e4)} >> |
+   ds1\pp~ |
+   ds8 r r4 r2 |
+-  r4\pp r8 <gs, e'>8_\pizz r4 r8 <gs e'>8 |
++  r4\pp r8 <gs, e'>8-\pizz r4 r8 <gs e'>8 |
+   r4 r8 <a fs'>8 r4 r8 <a fs'>8 |
+   r4 r8 <gs gs'>8 r4 r8 <e' cs'>8 |
+   r4 r8 <cs a'>8 r4 r8 <gs gs'>8 |
+@@ -209,7 +209,7 @@ violinIImL = \relative c' {
+   r4 r8 <ds' fs>8\mf r4 r8 <b gs'>8 |
+   <a a'> r4 <d d'>8 <e cs'>\> r <gs, gs'> r |
+   <cs a'>\pp r4 <cs a'>8 r r4 <gs gs'>8 |
+-  gs2(\pp\db_\arco a) |
++  gs2(\pp\db-\arco a) |
+   gs( a) |
+   gs1\>~ |
+   gs8\! r r4 r2 R1
+@@ -287,7 +287,7 @@ violamL = \relative c' {
+   f4\< ef f2 |
+   <<
+     {s2\f\> s4. s8\p }
+-    << {gf2(^\div f) } \\ {df1} >>
++    << {gf2(-\div f) } \\ {df1} >>
+   >>
+   R1*7
+   r2 af'\ppp~ | af1 |
+@@ -383,7 +383,7 @@ violamL = \relative c' {
+   f8.(\<^\markup\italic"tutti" af16 af4) df8.( ef16 f4)\f |
+   <<
+     {
+-      ef2(^\div af)
++      ef2(-\div af)
+     } \\ {
+       df,2(\> af)\p
+     }
+@@ -482,7 +482,7 @@ cellomL = \relative c {
+     fs[ es ds] fs[ es ds] fs[ es ds] fs[ es ds] |
+   } s1*0\ff
+   <<
+-    { s1^\div s1 s4 s2.\> s2\mp s2\> s1\p\> }
++    { s1-\div s1 s4 s2.\> s2\mp s2\> s1\p\> }
+     {
+       \tuplet6/4{ e16 e e e e e } \repeat unfold 11 \tuplet6/4 e4.:16
+       e4 cs8.( e16 e4) cs8.( e16 | e4) cs8.( e16 e4) cs8.( e16|
+@@ -601,7 +601,7 @@ bassmL = \relative c {
+   \tag#'part \clef "bass_8"
+   \grace s8
+   <<
+-    { r2 s4^\div r4 | s2 s8 r8 r4 }
++    { r2 s4-\div r4 | s2 s8 r8 r4 }
+     <<
+       {
+         s2 <af' f'>4 s | <af_~ f'~>2 <af f'>8
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesS.ily w/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesS.ily
+index e37efdf21e..bf407d82fc 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesS.ily
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesS.ily
+@@ -187,7 +187,7 @@ violinImS = \relative c''' {
+   e, r r R2.*4
+   b'4\ppp^"pizz" r r |
+   e,4 r r R2.*3
+-  e''4\ff^\arco r r \partPageBreak
++  e''4\ff-\arco r r \partPageBreak
+ }
+ 
+ violinIImS = \relative c'' {
+@@ -197,10 +197,10 @@ violinIImS = \relative c'' {
+   R2.*4
+   <<
+     \repeat unfold 12 {b,4 r r}
+-    {s2.\p^\pizz s\> s\pp s\> s\ppp}
++    {s2.\p-\pizz s\> s\pp s\> s\ppp}
+     \repeat percent 12 s2.
+   >>
+-  e8(\pp^\arco fs g fs\< g a |
++  e8(\pp-\arco fs g fs\< g a |
+   b d\> c b a g)\! |
+   fs( g a b c d |
+   b a g fs e fs) |
+@@ -349,7 +349,7 @@ violinIImS = \relative c'' {
+     {
+       b'2\pp-\tag#'part ^"div" b8 b\rest | b2 b8 b\rest | b2 b8 b\rest | b2 b8 b\rest |
+     }\\{
+-      a2-\tag#'score ^\div a8 s | g2 g8 s | a2 a8 s | g2 g8 s |
++      a2-\tag#'score -\div a8 s | g2 g8 s | a2 a8 s | g2 g8 s |
+     }
+   >>
+   \tuplet3/2{ b8\((\pp g' b, } g') r fs\) r |
+@@ -419,8 +419,8 @@ violamS = \relative c' {
+     { \repeat unfold 12 g2.~ g2. }
+     \repeat percent 13 s2.
+   >>
+-  s2.*0\p^\pizz \repeat unfold 4 {e'4 e, r R2.}
+-  r4 e'-.\mf^\arco\db g-. |
++  s2.*0\p-\pizz \repeat unfold 4 {e'4 e, r R2.}
++  r4 e'-.\mf-\arco\db g-. |
+   e8 d b4-. d8 b |
+   g4-. g'8\< e d g | e d b e d b\! |
+   r4 b8-.\ff\db b-. b4-. |
+@@ -540,7 +540,7 @@ violamS = \relative c' {
+   ds'2\pp ds8 r | e2 e8 r | ds2 ds8 r | e2 e8 r |
+   <<
+     {
+-      a2^\div a8 s | gs2 gs8 s | a2 a8 s |
++      a2-\div a8 s | gs2 gs8 s | a2 a8 s |
+       gs2 ~ gs8 s
+     }\\{
+       ds2 ds8 c\rest | e2 e8 c\rest | ds2 ds8 c\rest |
+@@ -816,7 +816,7 @@ bassmS = \relative c {
+       e,4 | e e e
+       \repeat unfold 3 { e e' e, | e e e }
+     }\\{
+-      e,4_\div | e e e
++      e,4-\div | e e e
+       \repeat unfold 3 { e e' e, | e e e }
+     }
+   >>
+@@ -830,10 +830,10 @@ bassmS = \relative c {
+   \key e\major
+   R2.*20
+   \trCueWhile "flute1mS" "flute" #UP c,, R2.*4
+-  e4^\pizz\p r b | e r b\< | e r b | e r b |
++  e4-\pizz\p r b | e r b\< | e r b | e r b |
+   e4\mf r gs | e r gs\> | b b, e\!
+   \barNumberCheck#TwomS
+-  r4^\arco e,2\ppp ~
++  r4-\arco e,2\ppp ~
+   <<
+     {\repeat unfold 6 e2.~ e2. }
+     \repeat percent 7 s2.
+@@ -878,7 +878,7 @@ bassmS = \relative c {
+   c4 r c | f r r |
+   b,4 r b | e r r |
+   R2.*15 %\partPageBreak
+-  s2.*0\pp^\pizz
++  s2.*0\pp-\pizz
+   \repeat unfold 5 {c4 c' r }
+   g,4 g' r |
+   << {s2. s s\<} \repeat unfold 6 {c,4 c' r } >>
+@@ -917,7 +917,7 @@ bassmS = \relative c {
+   >>
+   R2.*2
+   r4 b''8\p b b4 | e,4 r r R2.*2
+-  b'4\ppp-\tag#'part ^"pizz." -\tag#'score ^\pizz r r |
++  b'4\ppp-\tag#'part ^"pizz." -\tag#'score -\pizz r r |
+   e, r r R2.
+-  e4\ff^\arco r r\partPageBreak
++  e4\ff-\arco r r\partPageBreak
+ }
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.ly w/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.ly
+index 7675be11e0..edecd941e9 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.ly
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.ly
+@@ -68,7 +68,9 @@
+ 
+ \paper {
+   #(layout-set-staff-size 19)
++  system-system-spacing.basic-distance = #18
+   score-markup-spacing.basic-distance = #20
++  page-breaking-system-system-spacing.basic-distance = #12
+ }
+ #(define output-suffix "Flute1")
+ #(define output-count 0)
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesA.ily w/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesA.ily
+index 99b7de8c1d..f68e44fd5f 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesA.ily
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesA.ily
+@@ -472,7 +472,7 @@ oboeImA = \relative c'' {
+   c4( ef~ef bf)
+   c4(\pp ef~ef bf)
+   ef2\pp\> ~ef
+-  R2*4\!
++  R2*4\! \partPageBreak
+   \barNumberCheck#rehearsalTwelve
+   \cueWhile "flute2mA" "flute" #UP R2*8
+   r8 c4\p c8 | r8 c4 c8 | r8 c4 c8 | r8 ef4 ef8 |
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesL.ily w/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesL.ily
+index 9afe3c715f..5647c72b0e 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesL.ily
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesL.ily
+@@ -246,7 +246,7 @@ oboeIImL = \relative c'' {
+   a,4.(\> d8 cs2) |
+   cs2.(\pp bs8 gs cs1)\>~ |
+   \barNumberCheck#ThreemL
+-  cs8\! r r4 r2 R1*25
++  cs8\! r r4 r2 R1*25 \partPageBreak
+   \cueWhile "oboe1mL" "oboe I" #UP R1
+   gs1\p
+   \override Script.script-priority = #0
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesS.ily w/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesS.ily
+index 8ceb95083e..98a6bcea3c 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesS.ily
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesS.ily
+@@ -389,7 +389,7 @@ oboeImS = \relative c'' {
+   gs'8\p gs gs gs a[ a] | gs gs gs gs a[ a] |
+   \scoreDynamicsOff gs8\< gs gs gs a[ a] | gs gs gs gs a[ a] |
+   gs2.:8\f <<gs2.:8 {s2 s4\>} >> |
+-  a8[ a] gs gs gs gs\!
++  a8[ a] gs gs gs gs\! \pageBreak
+   \barNumberCheck#TwomS
+   R2.*14
+   \cueWhile "horn1mS" "horn" #DOWN {
+@@ -450,7 +450,7 @@ oboeImS = \relative c'' {
+   R2.*8
+   g8(\p b g) r f r |
+   e2.*5/6\fp\startTrillSpan s8\stopTrillSpan |
+-  d8( fs d) r c r |
++  d8( fs! d) r c r |
+   b2.*5/6\startTrillSpan s8\stopTrillSpan |
+   e8( c' e,) r d r |
+   c2.*5/6\startTrillSpan s8\stopTrillSpan |
