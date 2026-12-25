@@ -1,0 +1,38 @@
+diff --git i/ftp/DonizettiG/quart18/quart18-lys/quart18-viola.ly w/ftp/DonizettiG/quart18/quart18-lys/quart18-viola.ly
+index 6eb5c62f9c..4965464a9b 100644
+--- i/ftp/DonizettiG/quart18/quart18-lys/quart18-viola.ly
++++ w/ftp/DonizettiG/quart18/quart18-lys/quart18-viola.ly
+@@ -23,7 +23,7 @@
+ 
+     \keepWithTag \edition \violaFirstMov
+     \new Voice = "markings" { \markingsI }
+-    \keepWithTag \edition \tag #'edited {s1*108 \pageBreak s1*92 \pageBreak}
++    \keepWithTag \edition \tag #'edited {s1*108 s1*92 \pageBreak}
+   >>
+   \layout { }
+ }
+diff --git i/ftp/DonizettiG/quart18/quart18-lys/quart18-violin1.ly w/ftp/DonizettiG/quart18/quart18-lys/quart18-violin1.ly
+index b2990841dc..c3c6b8fcb4 100644
+--- i/ftp/DonizettiG/quart18/quart18-lys/quart18-violin1.ly
++++ w/ftp/DonizettiG/quart18/quart18-lys/quart18-violin1.ly
+@@ -117,7 +117,7 @@
+     \keepWithTag \edition \violinIFourthMov
+     \new Voice = "markings" { \markingsIV }
+     \keepWithTag \edition \tag #'edited {
+-      s2.*21 \pageBreak s2.*70 \pageBreak
++      s2.*21 s2.*70 \pageBreak
+       s2.*40 \pageBreak s2.*33 \pageBreak
+       s2.*35 \pageBreak
+     }
+diff --git i/ftp/DonizettiG/quart18/quart18-lys/quart18-violin2.ly w/ftp/DonizettiG/quart18/quart18-lys/quart18-violin2.ly
+index 1bc968da3b..47cfd03801 100644
+--- i/ftp/DonizettiG/quart18/quart18-lys/quart18-violin2.ly
++++ w/ftp/DonizettiG/quart18/quart18-lys/quart18-violin2.ly
+@@ -23,7 +23,6 @@
+ 
+     \keepWithTag \edition \violinIIFirstMov
+     \new Voice = "markings" { \markingsI }
+-    \keepWithTag \edition \tag #'edited {s1*108 \pageBreak}
+   >>
+   \layout { }
+ }

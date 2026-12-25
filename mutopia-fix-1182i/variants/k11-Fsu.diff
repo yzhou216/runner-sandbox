@@ -1,0 +1,44 @@
+diff --git i/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/prelude1.ly w/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/prelude1.ly
+index 1f1c910c51..0c51d8a504 100644
+--- i/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/prelude1.ly
++++ w/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/prelude1.ly
+@@ -114,7 +114,7 @@ global = {
+         f,2 e,
+         f,1
+         g, ~
+-        \slurDown g,2 g,^\mordent \voiceTwo
++        \stemUp \slurDown g,2 g,^\mordent \voiceTwo
+         c,1_\markup { \finger "4-5"}
+       }
+     >>
+diff --git i/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/prelude3.ly w/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/prelude3.ly
+index 5c376ae8fc..b98606384f 100644
+--- i/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/prelude3.ly
++++ w/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/prelude3.ly
+@@ -78,7 +78,7 @@ global = {
+         g,2.^\mordent g,2.^\mordent
+       }
+       \new Voice {
+-        \voiceTwo g,2. \voiceOne g,,2. ~
++        \voiceTwo g,2. g,,2. ~
+         g,,2 s1 \voiceTwo
+         s1.
+         c'2 f'4 bes es2
+diff --git i/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/prelude4.ly w/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/prelude4.ly
+index 6e2d8514d9..7b05eb035c 100644
+--- i/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/prelude4.ly
++++ w/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/prelude4.ly
+@@ -63,10 +63,10 @@ shiftOnce = { \once \override NoteColumn.horizontal-shift = #1 }
+         s1
+         r8 c'4 s8 s2
+         s1
+-        s4 \stemUp c'8\rest
++        s4 c'8\rest
+         \override Voice.Stem.details.lengths = #'(3.0)
+-        \tieDown c'8 ~ \revert Voice.Stem.details.lengths
+-        \forceBeamedStemLength #1.5 \tieUp c'4 ~ \shiftOnce c'8 b ~ |
++        c'8 ~ \revert Voice.Stem.details.lengths
++        \forceBeamedStemLength #1.5 c'4 ~ \shiftOnce c'8 b ~ |
+         \shiftOnce b4 ~ \forceBeamedStemLength #1.0
+         \shiftOnce b8 a ~ \shiftOnce a4 ~ \shiftOnce a8 g ~ |
+         \shiftOnce g4.

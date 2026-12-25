@@ -1,0 +1,28 @@
+diff --git i/ftp/DonizettiG/quart18/quart18-lys/quart18-violin2.ly w/ftp/DonizettiG/quart18/quart18-lys/quart18-violin2.ly
+index 1bc968da3b..e4561c4b82 100644
+--- i/ftp/DonizettiG/quart18/quart18-lys/quart18-violin2.ly
++++ w/ftp/DonizettiG/quart18/quart18-lys/quart18-violin2.ly
+@@ -23,7 +23,6 @@
+ 
+     \keepWithTag \edition \violinIIFirstMov
+     \new Voice = "markings" { \markingsI }
+-    \keepWithTag \edition \tag #'edited {s1*108 \pageBreak}
+   >>
+   \layout { }
+ }
+@@ -41,7 +40,6 @@
+   }
+ }
+ 
+-\keepWithTag \edition \tag #'edited \pageBreak
+ 
+ \include "violin2-ii.ily"
+ 
+@@ -71,7 +69,6 @@
+   }
+ }
+ 
+-\keepWithTag \edition \tag #'edited \pageBreak
+ 
+ \include "violin2-iii.ily"
+ 
