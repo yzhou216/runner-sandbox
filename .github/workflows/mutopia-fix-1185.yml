@@ -38,7 +38,7 @@ env:
   STRICT_SHA: 4c973461104fb66b60759197b10afa16b0fdf340
   STRICT_MERGE: f4c33ad3a158bdd0731a45c179b3eea99a8d8227
   ONLY: ""
-  PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
+  PYENV: (builtins.getFlake "github:NixOS/nixpkgs/9166c1c574e359658c018c4a8a852ded7e553a18").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-fix-1185
   ORGAN: >-
     BachJS/BWV549/BWV549prelude BachJS/BWV599/bwv599 BachJS/BWV609/Lobt BachJS/BWV625/ChristlagMut BachJS/BWV639/Ich_ruf_zu_dir2 BachJS/BWV646/Womut BuxtehudeD/Wv185/BuxWv185 Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6
