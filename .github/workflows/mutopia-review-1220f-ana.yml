@@ -1,0 +1,54 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Review 1220f, analysis: note-head positions and digit contacts of the
+# PDFs that run 51851062459 engraved.
+name: mutopia review 1220f analysis
+on:
+  push:
+    paths:
+      - r1220f/ana.txt
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PYENV: (builtins.getFlake "github:NixOS/nixpkgs/9166c1c574e359658c018c4a8a852ded7e553a18").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
+defaults:
+  run:
+    shell: bash
+jobs:
+  ana:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        state: [rialto-0, rialto-1, rialto-u, autumn-0, autumn-1, autumn-2, autumn-3, autumn-4, autumn-5, autumn-6, autumn-u, autumn-nb]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: pdfs-${{ matrix.state }}
+          run-id: 51851062459
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: art
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Analyse
+        run: |
+          mkdir -p work out
+          tar --extract --file=art/pdfs.tar --directory=work
+          dir=$(dirname "$(find work/dist -name '*-a4-pdfs.zip' -o -name '*-a4.pdf' | head -n 1)")
+          nix shell --impure --expr "$PYENV" --command python3 -I r1220f/ana.py "$dir" out
+          wc -l out/*.tsv
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ana-${{ matrix.state }}
+          path: out
+          retention-days: 30
