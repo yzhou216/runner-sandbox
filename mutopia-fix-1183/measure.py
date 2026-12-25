@@ -109,7 +109,9 @@ def flag_source(b, name, links):
     up = ".u" in name
     best = None
     for r, s in links:
-        if r[2] - r[0] > 12:
+        # Skip the links into LilyPond's own files, such as the slash of an
+        # acciaccatura
+        if r[2] - r[0] > 12 or s.startswith("/"):
             continue
         edge = r[2] if up else r[0]
         dy = r[1] - b[3] if up else b[1] - r[3]
