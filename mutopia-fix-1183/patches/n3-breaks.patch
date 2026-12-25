@@ -1,0 +1,50 @@
+diff --git i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/viola_defs.ily w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/viola_defs.ily
+index fd2767aed4..7ca7fdc4c2 100644
+--- i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/viola_defs.ily
++++ w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/viola_defs.ily
+@@ -3,9 +3,9 @@
+ violaBreakII = {
+   s2
+   s1*39
+-  s2\pageBreak
++  s2
+ }
+ 
+ violaBreakIV = {
+-  s1*83\pageBreak
++  s1*83
+ }
+diff --git i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/violin1_defs.ily w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/violin1_defs.ily
+index 45762fd176..609148d886 100644
+--- i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/violin1_defs.ily
++++ w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/violin1_defs.ily
+@@ -1,4 +1,2 @@
+ \version "2.18.0"
+ 
+-violinIBreakBeforeII = ##t
+-violinIBreakBeforeIV = ##t
+diff --git i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/violin2_defs.ily w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/violin2_defs.ily
+index f7d4b0fe28..d4c1923b7c 100644
+--- i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/violin2_defs.ily
++++ w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/violin2_defs.ily
+@@ -1,6 +1,5 @@
+ \version "2.18.0"
+ 
+-violinIIBreakBeforeII = ##t
+ violinIIBreakIV = {
+-  s1*28\pageBreak
++  s1*28
+ }
+diff --git i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/violoncello_defs.ily w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/violoncello_defs.ily
+index b8dfb00ce3..dd56cb5fcf 100644
+--- i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/violoncello_defs.ily
++++ w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/violoncello_defs.ily
+@@ -2,7 +2,6 @@
+ 
+ celloBreakI = {
+   s8
+-  s1*78\pageBreak
++  s1*78
+ }
+ 
+-celloBreakBeforeIV = ##t

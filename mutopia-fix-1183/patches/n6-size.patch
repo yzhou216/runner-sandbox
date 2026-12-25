@@ -1,0 +1,24 @@
+diff --git i/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/score.ly w/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/score.ly
+index f2eb9db3f9..58c9ac0c07 100644
+--- i/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/score.ly
++++ w/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/score.ly
+@@ -16,7 +16,6 @@ markingsIV = {}
+ \include "i-viola.ily"
+ \include "i-violoncello.ily"
+ 
+-#(set-global-staff-size 12)
+ 
+ \layout {
+   \context {
+diff --git i/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/violin2.ly w/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/violin2.ly
+index bda9abca0c..44bc95cbfa 100644
+--- i/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/violin2.ly
++++ w/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/violin2.ly
+@@ -21,7 +21,6 @@ violinIIOverridesII = {}
+ violinIIOverridesIII = {}
+ violinIIOverridesIV = {}
+ 
+-#(set-global-staff-size 16.0)
+ 
+ \layout {
+   \compressFullBarRests
