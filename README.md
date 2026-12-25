@@ -20,6 +20,9 @@ Runs:
   kv594-1 and remix-1 fail as expected without #1180 and #1185.
 - 51852561195: note heads and digit contacts of the rialto and autumn states.
 - 51853768378: rialto-v1, the head without the beams of bar 1 of guitar 1.
+- 51854435707: autumn without the SonnetAutumnThree `\break`, without its
+  `\noBreak`, and without both (19:20Z joint causes); every file keeps its
+  compressed pages.
 
 Outcome: see the review report.  Main points: f80b201f5 adds three
 tuplet-number contacts at bar 90 that its message denies; the description
