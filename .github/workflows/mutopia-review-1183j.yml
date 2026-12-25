@@ -119,7 +119,14 @@ jobs:
           ' 2>&1 | tail -n 60 || true
           mkdir -p build/logs build/meta dist/ftp
           tar --create --file=../pdfs.tar "build/logs/$PIECE.log" "build/meta/$PIECE.scm" "dist/ftp/$PIECE" || tar --create --file=../pdfs.tar build/logs build/meta
+      - name: Reuse the report of the earlier run
+        if: matrix.from_run != '' && matrix.remeasure != true
+        run: |
+          mkdir -p report
+          cp --recursive earlier/report/. report/
+          ls report
       - name: Measure
+        if: matrix.from_run == '' || matrix.remeasure == true
         run: |
           mkdir -p work report
           tar --extract --file=pdfs.tar --directory=work
