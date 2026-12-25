@@ -1,11 +1,3 @@
-# Run 5: the texts with "^" on bar lines, at the head and without the "^"
-crop k130@head MozartWA/KV130/k130 k130-a4-pdfs.zip/k130.pdf 23 175.8 269.1 22
-crop k130@head MozartWA/KV130/k130 k130-a4-pdfs.zip/k130.pdf 30 221.5 427.0 22
-crop k130-sord MozartWA/KV130/k130 k130-a4-pdfs.zip/k130.pdf 23 175.8 269.1 22
-crop k130-sord MozartWA/KV130/k130 k130-a4-pdfs.zip/k130.pdf 30 221.5 427.0 22
-crop n1@head HaydnFJ/O76/op76-n1 op76-n1-let-pdfs.zip/score.pdf 15 122.7 700.0 45
-crop n1-arco HaydnFJ/O76/op76-n1 op76-n1-let-pdfs.zip/score.pdf 15 122.7 700.0 45
-crop n2@head HaydnFJ/O76/op76-n2 op76-n2-a4-pdfs.zip/score.pdf 10 288.0 563.0 22
-crop n2@head HaydnFJ/O76/op76-n2 op76-n2-a4-pdfs.zip/score.pdf 10 361.7 606.0 26
-crop n2-stacc HaydnFJ/O76/op76-n2 op76-n2-a4-pdfs.zip/score.pdf 10 288.0 563.0 22
-crop n2-stacc HaydnFJ/O76/op76-n2 op76-n2-a4-pdfs.zip/score.pdf 10 361.7 606.0 26
+# Run 6: the "sempre stacc." of iii-violoncello.ily:68 of op76-n2 with and without "^"
+crop n2@head HaydnFJ/O76/op76-n2 op76-n2-a4-pdfs.zip/score.pdf 10 361.7 615.0 30
+crop n2-vc HaydnFJ/O76/op76-n2 op76-n2-a4-pdfs.zip/score.pdf 10 361.7 615.0 30

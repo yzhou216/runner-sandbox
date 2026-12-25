@@ -1,27 +1,5 @@
 [
   {
-    "state": "k130@head",
-    "sha": "d5b5f64806786dff6b1a2ae71ac781d458cc8808",
-    "piece": "MozartWA/KV130/k130",
-    "kind": "head",
-    "parent": "",
-    "patch": "",
-    "head": false,
-    "from_run": "51751444419",
-    "from_state": "k130@head"
-  },
-  {
-    "state": "n1@head",
-    "sha": "d5b5f64806786dff6b1a2ae71ac781d458cc8808",
-    "piece": "HaydnFJ/O76/op76-n1",
-    "kind": "head",
-    "parent": "",
-    "patch": "",
-    "head": false,
-    "from_run": "51751444419",
-    "from_state": "n1@head"
-  },
-  {
     "state": "n2@head",
     "sha": "d5b5f64806786dff6b1a2ae71ac781d458cc8808",
     "piece": "HaydnFJ/O76/op76-n2",
@@ -33,34 +11,34 @@
     "from_state": "n2@head"
   },
   {
-    "state": "k130-sord",
-    "sha": "d5b5f64806786dff6b1a2ae71ac781d458cc8808",
-    "piece": "MozartWA/KV130/k130",
-    "kind": "variant",
-    "parent": "k130@head",
-    "patch": "patches/k130-sord.diff",
-    "head": false,
-    "from_run": "",
-    "from_state": ""
-  },
-  {
-    "state": "n1-arco",
-    "sha": "d5b5f64806786dff6b1a2ae71ac781d458cc8808",
-    "piece": "HaydnFJ/O76/op76-n1",
-    "kind": "variant",
-    "parent": "n1@head",
-    "patch": "patches/n1-arco.diff",
-    "head": false,
-    "from_run": "",
-    "from_state": ""
-  },
-  {
-    "state": "n2-stacc",
+    "state": "n2-vc",
     "sha": "d5b5f64806786dff6b1a2ae71ac781d458cc8808",
     "piece": "HaydnFJ/O76/op76-n2",
     "kind": "variant",
     "parent": "n2@head",
-    "patch": "patches/n2-stacc.diff",
+    "patch": "patches/n2-vc.diff",
+    "head": false,
+    "from_run": "",
+    "from_state": ""
+  },
+  {
+    "state": "n2@359954d20",
+    "sha": "359954d20a14ecae382b921f1dafe8929f2bc586",
+    "piece": "HaydnFJ/O76/op76-n2",
+    "kind": "state",
+    "parent": "",
+    "patch": "",
+    "head": false,
+    "from_run": "",
+    "from_state": ""
+  },
+  {
+    "state": "n2-vc@359954d20",
+    "sha": "359954d20a14ecae382b921f1dafe8929f2bc586",
+    "piece": "HaydnFJ/O76/op76-n2",
+    "kind": "variant",
+    "parent": "n2@359954d20",
+    "patch": "patches/n2-vc.diff",
     "head": false,
     "from_run": "",
     "from_state": ""
