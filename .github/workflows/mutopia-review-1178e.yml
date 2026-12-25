@@ -1,0 +1,184 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Fresh review of MutopiaProject/MutopiaProject#1178 (treewide/unfold-repeats)
+# at 1ab4e4663, commit by commit.  measure.py, geom.py, links.py, and
+# annot.py are taken from mutopia/2026-12-25-review-1182d.  Each engrave
+# job engraves, with the build of each state, LilyPond 2.26.0 of its
+# flake, and point-and-click turned on, the states of one piece from
+# mutopia-review-1178e/states.json, A4 and letter: the base f060ae2df,
+# every commit that changes the piece, and the variants that the commit
+# messages cite, as line deletions.  The repro job redoes the conversion
+# of 14dd8e385, and the fmt job runs nix fmt at each commit.
+name: mutopia review 1178e
+on:
+  push:
+    paths:
+      - mutopia-review-1178e/run.txt
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  HEAD_SHA: 1ab4e4663d3717ac64aa2ee6405f5f57e2c953f3
+  BASE_SHA: f060ae2dfdd6234f8e7baf5267b461eb405904e3
+  PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
+  SESSION: sandbox/mutopia-review-1178e
+defaults:
+  run:
+    shell: bash
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: m
+        run: |
+          only=$(cat mutopia-review-1178e/only.txt 2>/dev/null || true)
+          # shellcheck disable=SC2016
+          jq --compact-output --arg only "$only" \
+            'if $only == "" then . else map(select(.job as $s | $only | split(" ") | index($s))) end' \
+            mutopia-review-1178e/states.json >states.run.json
+          jq length states.run.json
+          printf 'matrix=%s\n' "$(cat states.run.json)" >>"$GITHUB_OUTPUT"
+  engrave:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      JOB: ${{ matrix.job }}
+      PIECE: ${{ matrix.piece }}
+      STATES: ${{ matrix.states }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.HEAD_SHA }}
+          fetch-depth: 120
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Engrave and measure the states
+        working-directory: mutopia
+        run: |
+          git merge-base --is-ancestor "$BASE_SHA" "$HEAD_SHA"
+          printf '%s\n' "$STATES" >../states.txt
+          cat ../states.txt
+          nix shell --impure --expr "$PYENV" --command true
+          nix develop --command bash -c 'lilypond --version | head -n 1; bash "../$SESSION/engrave-states.sh" "$(realpath "../$SESSION")" ../out "$PIECE" ../states.txt'
+      - name: Compare the MIDI files with the published ones
+        if: startsWith(matrix.piece, 'MozartWA')
+        run: |
+          name=${PIECE##*/}
+          mkdir -p pub out/pubmidi
+          for f in "$name.mid" "$name-mids.zip"; do
+            curl --fail --silent --show-error --location --output "pub/$f" "https://www.mutopiaproject.org/ftp/$PIECE/$f" || rm --force -- "pub/$f"
+          done
+          ls -l pub
+          if [[ -f out/14dd8e385/dist.tar ]]; then
+            mkdir -p new
+            tar --extract --file=out/14dd8e385/dist.tar --directory=new
+            ls -lR new | head -n 40
+            find new -name '*.zip' -exec unzip -o -q -d new/unz {} \; || true
+            find pub -name '*.zip' -exec unzip -o -q -d pub/unz {} \; || true
+            find new pub -name '*.mid' | tee out/pubmidi/list.txt
+            # shellcheck disable=SC2016
+            nix shell --impure --expr "$PYENV" --command bash -c '
+              for n in $(find new -name "*.mid"); do
+                b=$(basename "$n")
+                p=$(find pub -name "$b" | head -n 1)
+                [[ -n $p ]] || continue
+                echo "== $b"
+                python3 -I "$SESSION/pubmidi.py" "$n" "$p"
+              done' | tee out/pubmidi/compare.txt
+          fi
+      - if: always()
+        run: tar --create --file=report.tar --exclude=dist.tar out
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: report-${{ matrix.job }}
+          path: report.tar
+          retention-days: 30
+      - if: always()
+        run: tar --create --file=pdfs.tar out
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pdfs-${{ matrix.job }}
+          path: pdfs.tar
+          retention-days: 14
+  repro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.HEAD_SHA }}
+          fetch-depth: 120
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Redo the conversion of 14dd8e385
+        working-directory: mutopia
+        run: |
+          nix develop --command bash "../$SESSION/repro.sh" ../repro
+          cat ../repro/convert.log
+          cat ../repro/14dd8e385.diff
+      - if: always()
+        run: tar --create --file=repro.tar repro
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: repro
+          path: repro.tar
+          retention-days: 30
+  fmt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.HEAD_SHA }}
+          fetch-depth: 120
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Run nix fmt at each commit
+        working-directory: mutopia
+        run: |
+          mapfile -t commits < <(git rev-list --reverse "$BASE_SHA..$HEAD_SHA")
+          echo "${#commits[@]} commits"
+          bash "../$SESSION/fmtcheck.sh" ../fmt "${commits[@]}" | tee ../fmt.txt
+      - if: always()
+        run: tar --create --file=fmt.tar fmt fmt.txt
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: fmt
+          path: fmt.tar
+          retention-days: 30

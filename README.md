@@ -4,7 +4,7 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# Mutopia: review of #1178 (treewide/unfold-repeats) at 1ab4e4663, commit by commit
 
 Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
 (amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
