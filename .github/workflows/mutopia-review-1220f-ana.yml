@@ -27,7 +27,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        state: [rialto-0, rialto-1, rialto-u, autumn-0, autumn-1, autumn-2, autumn-3, autumn-4, autumn-5, autumn-6, autumn-u, autumn-nb]
+        state: [rialto-u, rialto-v1]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
