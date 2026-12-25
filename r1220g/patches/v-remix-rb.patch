@@ -1,0 +1,10 @@
+--- a/ftp/SzervacA/REMIX_AE_I/REMIX_AE_I.ly
++++ b/ftp/SzervacA/REMIX_AE_I/REMIX_AE_I.ly
+@@ -28,7 +28,6 @@
+     }
+   }
+   obsolete-between-system-padding = #1  system-system-spacing.padding = #(/ obsolete-between-system-padding staff-space)  score-system-spacing.padding = #(/ obsolete-between-system-padding staff-space)
+-  ragged-bottom=##f
+   ragged-last-bottom=##f
+ }
+ 

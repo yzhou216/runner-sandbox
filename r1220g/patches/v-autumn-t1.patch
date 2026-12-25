@@ -1,0 +1,29 @@
+--- a/ftp/VivaldiA/O8/autumn/autumn-lys/autumn1.ly
++++ b/ftp/VivaldiA/O8/autumn/autumn-lys/autumn1.ly
+@@ -93,9 +93,9 @@
+ %%%#(XXXOLD_override_auto_beam_setting '(end 1 24 * *)  1 8)
+     \tupletSpan 8
+     \tuplet 3/2 {
+-      c'16[ d c]  f[ g f]  g[ a g]  a[ bes a] |
++      c'16 d c  f g f  g a g  a bes a |
+       % 40
+-      bes[ c bes]  c[ d c]  d[ e d]  e[ f e]
++      bes c bes  c d c  d e d  e f e
+     }	f4 r |
+     a,8[ g32 ( f e d ]	 c[ bes a g f e d  c) ]	b4 r |
+     g''8[ f32 ( e d c ]  b[ a g f e d c  b) ] 	a4 r |
+@@ -105,11 +105,11 @@
+     f2	\tuplet 3/2 { d16[ f d]  b[ d b]  gis[ b! gis]  e[ gis! e] } |
+     cis4 r	r8 cis'' ( d  e) |
+     g,1 |
+-    \tuplet 3/2 { g16[ bes g]  e[ g e]  cis[ e cis]  g[ cis! g] }	fis4 r |
++    \tuplet 3/2 { g16 bes g  e g e  cis e cis  g cis! g }	fis4 r |
+     \tuplet 3/2 {
+-      c''16[ ees d] c[ d ees]  a,[ c bes] a[ bes c]	fis,[ a g] fis![ g a]  c,[ ees d] c[ d ees!] |
++      c''16 ees d c d ees  a, c bes a bes c	fis, a g fis! g a  c, ees d c d ees! |
+       % 50
+-      a,[ c bes] a[ bes c]  fis,[ a g] fis![ g a]
++      a, c bes a bes c  fis, a g fis! g a
+     }	bes4\trill c\trill |
+     d\trill ( e\trill fis\trill  g)\trill |
+     a\trill (  bes)\trill	c2 ~ |

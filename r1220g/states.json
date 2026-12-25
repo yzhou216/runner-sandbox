@@ -19,5 +19,19 @@
   {"state": "hrn3-h", "piece": "MozartWA/KV447/mozart-hrn-3", "sha": "7970bea09b9fcbadb571746b5c9e78a785264850", "parent": "hrn3-p"},
   {"state": "romanze-m", "piece": "SchumannR/O28/romanze-op28-2", "sha": "6cf8b654c687601ac4d1142184ace165f72d8cb8"},
   {"state": "romanze-p", "piece": "SchumannR/O28/romanze-op28-2", "sha": "f73fd8005a59a0554078a569ba2b3923f726e474", "parent": "romanze-m"},
-  {"state": "romanze-h", "piece": "SchumannR/O28/romanze-op28-2", "sha": "7970bea09b9fcbadb571746b5c9e78a785264850", "parent": "romanze-p"}
+  {"state": "romanze-h", "piece": "SchumannR/O28/romanze-op28-2", "sha": "7970bea09b9fcbadb571746b5c9e78a785264850", "parent": "romanze-p"},
+  {"state": "rialto-v43", "piece": "GershwinG/rialto_ripples", "sha": "7970bea09b9fcbadb571746b5c9e78a785264850", "patch": "r1220g/patches/v-rialto-43.patch", "parent": "rialto-h"},
+  {"state": "rialto-v43t", "piece": "GershwinG/rialto_ripples", "sha": "7970bea09b9fcbadb571746b5c9e78a785264850", "patch": "r1220g/patches/v-rialto-43t.patch", "parent": "rialto-h"},
+  {"state": "rialto-visl", "piece": "GershwinG/rialto_ripples", "sha": "7970bea09b9fcbadb571746b5c9e78a785264850", "patch": "r1220g/patches/v-rialto-isl.patch", "parent": "rialto-h"},
+  {"state": "autumn-vt1", "piece": "VivaldiA/O8/autumn", "sha": "7970bea09b9fcbadb571746b5c9e78a785264850", "patch": "r1220g/patches/v-autumn-t1.patch", "parent": "autumn-h"},
+  {"state": "autumn-vt3", "piece": "VivaldiA/O8/autumn", "sha": "7970bea09b9fcbadb571746b5c9e78a785264850", "patch": "r1220g/patches/v-autumn-t3.patch", "parent": "autumn-h"},
+  {"state": "autumn-vb", "piece": "VivaldiA/O8/autumn", "sha": "7970bea09b9fcbadb571746b5c9e78a785264850", "patch": "r1220g/patches/v-autumn-b.patch", "parent": "autumn-h"},
+  {"state": "remix-vpad", "piece": "SzervacA/REMIX_AE_I", "sha": "7970bea09b9fcbadb571746b5c9e78a785264850", "patch": "r1220g/patches/remix-1185.patch r1220g/patches/v-remix-pad.patch", "parent": "remix-h"},
+  {"state": "remix-vrb", "piece": "SzervacA/REMIX_AE_I", "sha": "7970bea09b9fcbadb571746b5c9e78a785264850", "patch": "r1220g/patches/remix-1185.patch r1220g/patches/v-remix-rb.patch", "parent": "remix-h"},
+  {"state": "remix-vrlb", "piece": "SzervacA/REMIX_AE_I", "sha": "7970bea09b9fcbadb571746b5c9e78a785264850", "patch": "r1220g/patches/remix-1185.patch r1220g/patches/v-remix-rlb.patch", "parent": "remix-h"},
+  {"state": "remix-vbb", "piece": "SzervacA/REMIX_AE_I", "sha": "7970bea09b9fcbadb571746b5c9e78a785264850", "patch": "r1220g/patches/remix-1185.patch r1220g/patches/v-remix-bb.patch", "parent": "remix-h"},
+  {"state": "remix-vbeam", "piece": "SzervacA/REMIX_AE_I", "sha": "7970bea09b9fcbadb571746b5c9e78a785264850", "patch": "r1220g/patches/remix-1185.patch r1220g/patches/v-remix-beam.patch", "parent": "remix-h"},
+  {"state": "kv594-vbr19", "piece": "MozartWA/KV594/Fantasia", "sha": "7970bea09b9fcbadb571746b5c9e78a785264850", "patch": "r1220g/patches/kv594-1180.patch r1220g/patches/v-kv594-br19.patch", "parent": "kv594-h"},
+  {"state": "kv594-vbr22", "piece": "MozartWA/KV594/Fantasia", "sha": "7970bea09b9fcbadb571746b5c9e78a785264850", "patch": "r1220g/patches/kv594-1180.patch r1220g/patches/v-kv594-br22.patch", "parent": "kv594-h"},
+  {"state": "kv594-vbr", "piece": "MozartWA/KV594/Fantasia", "sha": "7970bea09b9fcbadb571746b5c9e78a785264850", "patch": "r1220g/patches/kv594-1180.patch r1220g/patches/v-kv594-br.patch", "parent": "kv594-h"}
 ]

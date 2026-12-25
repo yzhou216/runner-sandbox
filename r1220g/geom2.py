@@ -485,6 +485,15 @@ def classify(dtype, items, closed_sub, dashed, curved, g, box, staves, ss):
         return "dashed"
     if (w <= 0.45 * ss and h > 0.9 * ss) or (vertical_items(items) and h > 2 * w and h > 0.9 * ss):
         return "bar" if bar_line(box, staves, ss) else "stem"
+    single = dtype == "s" and len(items) == 1 and items[0][0] == "l"
+    slope = abs(items[0][2].y - items[0][1].y) if single else 0.0
+    # A stroked line that is not level is a tuplet bracket half or a
+    # hook, never a ledger line; a thick level line is the bar of a
+    # multi-measure rest.
+    if single and slope > 0.05:
+        return "diag"
+    if single and h > 0.4 * ss and w > 2 * ss:
+        return "mmrest"
     if h <= 0.4 * ss and w > 0.6 * ss and not curved:
         cy, cx = (y0 + y1) / 2, (x0 + x1) / 2
         near = [s for s in staves if s["x0"] - 2 <= cx <= s["x1"] + 2
@@ -683,6 +692,7 @@ NATURAL = set()
 for a, bs in {
     "staff": ["head", "acc", "clef", "timesig", "rest", "flag", "stem", "bar", "beam", "curve", "arp", "brtip"],
     "ledger": ["head", "stem", "ledger", "rest"],
+    "mmrest": ["staff", "stem"],
     "stem": ["flag", "beam"],
     "bar": ["bar", "brtip", "curve", "dashed", "diag"],
     "timesig": ["timesig"],

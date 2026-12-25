@@ -5,8 +5,8 @@
 # Review of MutopiaProject/MutopiaProject#1220 (remaining-failures) at
 # 7970bea09, head in depth.  Workflow after
 # mutopia/2026-12-25-review-1182f.  The engrave jobs engrave each state of
-# r1220g/states.json (a commit of the project, a piece, and an optional
-# patch), A4 and letter, with point-and-click on; measure2.py measures
+# r1220g/states.json (a commit of the project, a piece, and optional
+# patches, applied in order), A4 and letter, with point-and-click on; measure2.py measures
 # contacts on the fine geometry, gaps, staves, pages, and MIDI notes.  The
 # compare job renders and compares the pages of each state with its
 # parent, compares the MIDI files of each head state with those that
@@ -77,9 +77,10 @@ jobs:
           git merge-base --is-ancestor "$SHA" "$HEAD_SHA"
           git checkout --quiet "$SHA"
           [[ $(git rev-parse HEAD) == "$SHA" ]]
-          if [[ -n $PATCH ]]; then
-            git apply --verbose "../sandbox/$PATCH"
-          fi
+          read -r -a patches <<<"$PATCH"
+          for p in "${patches[@]}"; do
+            git apply --verbose "../sandbox/$p"
+          done
           git log -1 --format='%H %s'
           git diff --stat
       - name: Turn on point-and-click
