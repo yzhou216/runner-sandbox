@@ -1,0 +1,25 @@
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ACApythonisse/global.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ACApythonisse/global.ily
+index 4e4a81c3e2..9013281940 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ACApythonisse/global.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ACApythonisse/global.ily
+@@ -28,7 +28,6 @@
+     }
+     \noBreak
+     s1.*4
+-    \break
+   }
+ >>
+ \midiTempo #80  \time 4/4 s1*4
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FFCchoeur/score.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FFCchoeur/score.ily
+index 7d8807db6b..06a2a862a0 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FFCchoeur/score.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FFCchoeur/score.ily
+@@ -16,7 +16,7 @@
+         \newHaraKiriStaffB <<
+           \global \clef "dessus"
+           {
+-            s1*23 \break
++            s1*23
+             \includeNotes "dessus-b2" \break
+             s1*27
+             \includeNotes "dessus-d2" \break

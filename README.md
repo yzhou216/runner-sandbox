@@ -67,3 +67,10 @@ series.bundle on base.txt.
   restored), forced breaks by page, the FFCchoeur breaks on the new
   compressed pages (patches/e-*.patch), convert, check, commits,
   published.
+- Round 14, run 51740091969: removing the forced break of FFCchoeur
+  line 19 or line 44 lowers the A4 and letter counts; both end or start
+  systems on compressed A4 page 119.
+- Round 15, on 5b1e2fb40 with the FFCchoeur line 19 break removed (state
+  G): the forced breaks on compressed pages removed one at a time on G
+  (patches/f-*.patch), forced breaks by page, and crops of the ink past
+  the right margin (overrun.py with OVERRUN_CROPS).

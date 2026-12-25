@@ -1,0 +1,22 @@
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FFCchoeur/score.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FFCchoeur/score.ily
+index 7d8807db6b..a22c148fb2 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FFCchoeur/score.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FFCchoeur/score.ily
+@@ -16,7 +16,7 @@
+         \newHaraKiriStaffB <<
+           \global \clef "dessus"
+           {
+-            s1*23 \break
++            s1*23
+             \includeNotes "dessus-b2" \break
+             s1*27
+             \includeNotes "dessus-d2" \break
+@@ -44,7 +44,7 @@
+           s1*10 \break
+           \includeNotes "basse-b2"
+           R1*80 \break
+-          \includeNotes "basse-e2" \break
++          \includeNotes "basse-e2"
+           s1*28 \break
+           \includeNotes "basse-g2" \break
+         }
