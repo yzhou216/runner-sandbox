@@ -1,0 +1,183 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Fresh review of MutopiaProject/MutopiaProject#1218 (catalog-keys) at
+# 0ae001df7 on master 6cf8b654c, commit by commit.  The engrave jobs
+# engrave the three pieces of the pull request and
+# ChopinFF/O18/chopin-waltz-op18 with the build of master and of each
+# commit, and the compare job compares the published files.  The scratch
+# jobs engrave scratch pieces for the test claims of the description at
+# the head and at master.  The awk job runs the program of the check with
+# the awk of macos-latest on the case files of mkcases.sh.
+name: mutopia review 1218m
+on:
+  push:
+    paths:
+      - mutopia-review-1218m/run.txt
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  HEAD_SHA: 0ae001df753bb117618fb66e2be0cf505b518b88
+  PIECES: MozartWA/KV299/Mozart-Concerto ElgarE/there-is-sweet-music WadeJF/adeste ChopinFF/O18/chopin-waltz-op18
+  SESSION: sandbox/mutopia-review-1218m
+defaults:
+  run:
+    shell: bash
+jobs:
+  engrave:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - state: s0-6cf8b654c
+            sha: 6cf8b654c687601ac4d1142184ace165f72d8cb8
+          - state: s1-451e1e811
+            sha: 451e1e811c88bf35bcf0663d98515b905117ff3b
+          - state: s2-77f2aaa16
+            sha: 77f2aaa1601eebb8de0714ea9d85c5f75d570c02
+          - state: s3-5bf3fafcc
+            sha: 5bf3fafcc6253597f265823561837985ed17f4db
+          - state: s4-0ae001df7
+            sha: 0ae001df753bb117618fb66e2be0cf505b518b88
+    env:
+      SHA: ${{ matrix.sha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.HEAD_SHA }}
+          fetch-depth: 20
+          path: mutopia
+      - name: Check out the state
+        working-directory: mutopia
+        run: |
+          git merge-base --is-ancestor "$SHA" "$HEAD_SHA"
+          git checkout --quiet "$SHA"
+          [[ $(git rev-parse HEAD) == "$SHA" ]]
+          git log -1 --format='%H %s'
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Engrave the pieces with the build of the state
+        working-directory: mutopia
+        run: |
+          # shellcheck disable=SC2016
+          nix develop --command bash -c '
+            lilypond --version | head -n 1
+            make --keep-going --jobs="$(nproc)" PIECES_UNDER="$PIECES" pieces 2>&1 | tail -n 40 || true
+            make --keep-going PIECES_UNDER="$PIECES" check-pieces 2>&1 | tail -n 30
+            printf "check-pieces exit %s\n" "${PIPESTATUS[0]}"
+          ' | tee ../engrave.txt
+          read -ra list <<<"$PIECES"
+          tar --create --file=../state.tar ../engrave.txt \
+            "${list[@]/#/dist/ftp/}" "${list[@]/#/build/logs/}" "${list[@]/#/build/meta/}" 2>/dev/null ||
+            tar --create --file=../state.tar dist/ftp build/logs build/meta
+        continue-on-error: false
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: state-${{ matrix.state }}
+          path: state.tar
+          retention-days: 30
+  compare:
+    needs: engrave
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: state-*
+          path: dl
+      - name: Compare
+        run: |
+          mkdir -p states
+          for d in dl/state-*; do
+            s=${d#dl/state-}
+            mkdir -p "states/$s"
+            tar --extract --file="$d/state.tar" --directory="states/$s"
+          done
+          bash "$SESSION/compare.sh" states out
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: compare
+          path: out
+          retention-days: 30
+  scratch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - mode: head
+            sha: 0ae001df753bb117618fb66e2be0cf505b518b88
+          - mode: master
+            sha: 6cf8b654c687601ac4d1142184ace165f72d8cb8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ matrix.sha }}
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Engrave the scratch pieces
+        working-directory: mutopia
+        env:
+          MODE: ${{ matrix.mode }}
+        run: |
+          git log -1 --format='%H %s'
+          # shellcheck disable=SC2016
+          nix develop --command bash -c 'bash -x "../$SESSION/scratch.sh" ../scratch "$MODE" 2>../scratch-trace.txt'
+      - if: always()
+        run: tar --create --file=scratch.tar scratch scratch-trace.txt mutopia/build/logs/ZReview mutopia/build/meta/ZReview || true
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: scratch-${{ matrix.mode }}
+          path: scratch.tar
+          retention-days: 30
+  awk:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - name: Run the program of the check with the awk of macOS
+        run: |
+          sw_vers
+          awk --version || true
+          command -v awk
+          bash "$SESSION/mkcases.sh" cases
+          cd cases
+          shasum -a 256 -c "../$SESSION/cases.sha256"
+          files=$(cut -d ' ' -f 3 "../$SESSION/cases.sha256")
+          # shellcheck disable=SC2086
+          KEYS=$'K01\nBachJS' awk -f "../$SESSION/check-all.awk" $files >../all.txt
+          # shellcheck disable=SC2086
+          KEYS=$'K01\nBachJS' awk -f "../$SESSION/check.awk" $files >../unknown.txt
+          for f in $files; do
+            KEYS=$'K01\nBachJS' awk -f "../$SESSION/check-all.awk" "$f"
+          done >../all-each.txt
+          cd ..
+          diff "$SESSION/expected-all.txt" all.txt
+          diff "$SESSION/expected-unknown.txt" unknown.txt
+          diff "$SESSION/expected-all.txt" all-each.txt
+          echo identical
