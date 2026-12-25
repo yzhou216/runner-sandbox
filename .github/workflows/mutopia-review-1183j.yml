@@ -55,6 +55,8 @@ jobs:
       SHA: ${{ matrix.sha }}
       PIECE: ${{ matrix.piece }}
       PATCH: ${{ matrix.patch }}
+      FROM_RUN: ${{ matrix.from_run }}
+      FROM_STATE: ${{ matrix.from_state }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -87,7 +89,24 @@ jobs:
       - uses: cachix/install-nix-action@v32
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Fetch the PDFs and sources of an earlier run
+        if: matrix.from_run != ''
+        uses: actions/download-artifact@v8
+        with:
+          pattern: '*-${{ matrix.from_state }}'
+          run-id: ${{ matrix.from_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: earlier
+      - name: Unpack the earlier run
+        if: matrix.from_run != ''
+        run: |
+          ls -R earlier | head -n 20
+          cp "earlier/pdfs-$FROM_STATE/pdfs.tar" pdfs.tar
+          mkdir -p earlier/report
+          tar --extract --file="earlier/report-$FROM_STATE/report.tar" --directory=earlier
+          cp --recursive earlier/report/converted converted
       - name: Engrave the piece with the build of the state
+        if: matrix.from_run == ''
         working-directory: mutopia
         run: |
           mkdir -p ../converted
@@ -196,6 +215,7 @@ jobs:
                 python3 -I "$SESSION/pubpages.py" "$piece" "$dir" >>out/pub/pages-new.tsv 2>&1 || true
               done
             [[ ! -f $SESSION/pages.txt ]] || python3 -I "$SESSION/render.py" pdfs "$SESSION/pages.txt" out/pages
+            [[ ! -f $SESSION/probe.txt ]] || python3 -I "$SESSION/probe.py" pdfs "$SESSION/probe.txt" out/probe >out/probe.txt 2>&1 || true
           '
           cat out/summary.txt
           cat out/pub/midi.tsv || true

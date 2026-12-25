@@ -90,7 +90,7 @@ def main():
     kcsv = open(os.path.join(out, "curvestaff.tsv"), "w")
     print("key\tpage\tclsA\tnameA\tclsB\tnameB\tarea\tdist\tx0\ty0\tx1\ty1\tbboxA\tbboxB", file=kcsv)
     print("key\tpage\tsystem\tstaff\ttop\tbottom\tss\tx0\tx1\tink_x1", file=scsv)
-    print("key\tpage\tclsA\tnameA\tclsB\tnameB\tarea\tdist\tx0\ty0\tx1\ty1\tbboxA\tbboxB", file=ccsv)
+    print("key\tpage\tclsA\tnameA\tclsB\tnameB\tarea\tdist\tx0\ty0\tx1\ty1\tbboxA\tbboxB\tshared", file=ccsv)
     print("key\tpage\tclsA\tnameA\tclsB\tnameB\tarea\tdist\tx0\ty0\tx1\ty1\tbboxA\tbboxB", file=hcsv)
     print("key\tpage\twidth\theight\trender_md5\tobjects\tstaves\tsystems\tink_x0\tink_y0\tink_x1\tink_y1\toutside", file=pcsv)
     print("key\tpage\tsystem\tkind\tindex\tgap_ss\tss\ty_upper\ty_lower\tobjects_between", file=gcsv)
@@ -152,8 +152,8 @@ def main():
                 for c in geom.contacts(objs, TOL, staves, keep):
                     a, b = c["a"], c["b"]
                     seen.append((a["cls"], b["cls"], c["center"]))
-                    print(key, pno, a["cls"], a["name"], b["cls"], b["name"], f"{c['area']:.4f}", f"{c['dist']:.4f}",
-                          *(f"{v:.2f}" for v in c["reg"]), fb(a["geom"]), fb(b["geom"]), sep="\t", file=ccsv)
+                    print(key, pno, a["cls"], a["name"], b["cls"], b["name"], f"{c['area']:.6f}", f"{c['dist']:.6f}",
+                          *(f"{v:.2f}" for v in c["reg"]), fb(a["geom"]), fb(b["geom"]), int(c.get("shared", False)), sep="\t", file=ccsv)
                 for c in keep:
                     a, b = c["a"], c["b"]
                     print(key, pno, a["cls"], a["name"], b["cls"], b["name"], f"{c['area']:.4f}", f"{c['dist']:.4f}",

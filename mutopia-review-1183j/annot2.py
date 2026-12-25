@@ -66,7 +66,7 @@ class Mapper:
 
 
 def parse_uri(uri, name):
-    m = re.match(r"textedit://(.*):(\d+):(\d+)(?::\d+)?$", uri)
+    m = re.match(r"textedit://(.*):(\d+):(\d+):(\d+)$", uri)
     if not m:
         return None
     path = m.group(1)

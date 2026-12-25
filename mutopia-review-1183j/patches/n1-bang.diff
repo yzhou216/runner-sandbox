@@ -1,0 +1,22 @@
+--- a/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/iv-viola.ily
++++ b/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/iv-viola.ily
+@@ -138,7 +138,7 @@
+   | a4 r r \tuplet 3/2 { e8( fis e) }
+   | a4-. e-. cis-. gis''-.
+   | a-. \tuplet 3/2 { gis8( a b) } c!4-. b-.
+-  | g-.\fz \tuplet 3/2 { gis8( a b) } e,4-. \tuplet 3/2 { e8( f! e) }
++  | g-.\fz \tuplet 3/2 { gis8( a b) } e,4-. \tuplet 3/2 { e8( f e) }
+ 
+   % 110
+   | \repeat unfold 4 { a4-.\fz \tuplet 3/2 { e8( f e) } }
+--- a/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/iv-violin1.ily
++++ b/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/iv-violin1.ily
+@@ -139,7 +139,7 @@
+   % 100
+   | as1\pp ~
+   | as
+-  | a!4( e cis a!)
++  | a4( e cis a)
+   | a'( e cis a)
+   | a'( fis d b)
+   | gis'(-\< e d b)-\!

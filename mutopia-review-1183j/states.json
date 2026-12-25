@@ -6,7 +6,9 @@
   "kind": "head",
   "parent": "",
   "patch": "",
-  "head": true
+  "head": false,
+  "from_run": "51748239486",
+  "from_state": "k130@head"
  },
  {
   "state": "hallelujah@head",
@@ -15,7 +17,9 @@
   "kind": "head",
   "parent": "",
   "patch": "",
-  "head": true
+  "head": false,
+  "from_run": "51748239486",
+  "from_state": "hallelujah@head"
  },
  {
   "state": "vivaldi@head",
@@ -24,7 +28,9 @@
   "kind": "head",
   "parent": "",
   "patch": "",
-  "head": true
+  "head": false,
+  "from_run": "51748239486",
+  "from_state": "vivaldi@head"
  },
  {
   "state": "n1@head",
@@ -33,7 +39,9 @@
   "kind": "head",
   "parent": "",
   "patch": "",
-  "head": true
+  "head": false,
+  "from_run": "51748239486",
+  "from_state": "n1@head"
  },
  {
   "state": "n2@head",
@@ -42,7 +50,9 @@
   "kind": "head",
   "parent": "",
   "patch": "",
-  "head": true
+  "head": false,
+  "from_run": "51748239486",
+  "from_state": "n2@head"
  },
  {
   "state": "n3@head",
@@ -51,7 +61,9 @@
   "kind": "head",
   "parent": "",
   "patch": "",
-  "head": true
+  "head": false,
+  "from_run": "51748239486",
+  "from_state": "n3@head"
  },
  {
   "state": "n4@head",
@@ -60,7 +72,9 @@
   "kind": "head",
   "parent": "",
   "patch": "",
-  "head": true
+  "head": false,
+  "from_run": "51748239486",
+  "from_state": "n4@head"
  },
  {
   "state": "n5@head",
@@ -69,7 +83,9 @@
   "kind": "head",
   "parent": "",
   "patch": "",
-  "head": true
+  "head": false,
+  "from_run": "51748239486",
+  "from_state": "n5@head"
  },
  {
   "state": "n6@head",
@@ -78,6 +94,85 @@
   "kind": "head",
   "parent": "",
   "patch": "",
-  "head": true
+  "head": false,
+  "from_run": "51748239486",
+  "from_state": "n6@head"
+ },
+ {
+  "state": "n2-pcresc",
+  "sha": "d5b5f64806786dff6b1a2ae71ac781d458cc8808",
+  "piece": "HaydnFJ/O76/op76-n2",
+  "kind": "variant",
+  "parent": "n2@head",
+  "patch": "patches/n2-pcresc.diff",
+  "head": false,
+  "from_run": "",
+  "from_state": ""
+ },
+ {
+  "state": "n3-es39",
+  "sha": "d5b5f64806786dff6b1a2ae71ac781d458cc8808",
+  "piece": "HaydnFJ/O76/op76-n3",
+  "kind": "variant",
+  "parent": "n3@head",
+  "patch": "patches/n3-es39.diff",
+  "head": false,
+  "from_run": "",
+  "from_state": ""
+ },
+ {
+  "state": "k130-v2beams",
+  "sha": "d5b5f64806786dff6b1a2ae71ac781d458cc8808",
+  "piece": "MozartWA/KV130/k130",
+  "kind": "variant",
+  "parent": "k130@head",
+  "patch": "patches/k130-v2beams.diff",
+  "head": false,
+  "from_run": "",
+  "from_state": ""
+ },
+ {
+  "state": "k130-f1b25",
+  "sha": "d5b5f64806786dff6b1a2ae71ac781d458cc8808",
+  "piece": "MozartWA/KV130/k130",
+  "kind": "variant",
+  "parent": "k130@head",
+  "patch": "patches/k130-f1b25.diff",
+  "head": false,
+  "from_run": "",
+  "from_state": ""
+ },
+ {
+  "state": "k130-f1b75",
+  "sha": "d5b5f64806786dff6b1a2ae71ac781d458cc8808",
+  "piece": "MozartWA/KV130/k130",
+  "kind": "variant",
+  "parent": "k130@head",
+  "patch": "patches/k130-f1b75.diff",
+  "head": false,
+  "from_run": "",
+  "from_state": ""
+ },
+ {
+  "state": "n1-bang",
+  "sha": "d5b5f64806786dff6b1a2ae71ac781d458cc8808",
+  "piece": "HaydnFJ/O76/op76-n1",
+  "kind": "variant",
+  "parent": "n1@head",
+  "patch": "patches/n1-bang.diff",
+  "head": false,
+  "from_run": "",
+  "from_state": ""
+ },
+ {
+  "state": "n6-bang",
+  "sha": "d5b5f64806786dff6b1a2ae71ac781d458cc8808",
+  "piece": "HaydnFJ/O76/op76-n6",
+  "kind": "variant",
+  "parent": "n6@head",
+  "patch": "patches/n6-bang.diff",
+  "head": false,
+  "from_run": "",
+  "from_state": ""
  }
 ]
