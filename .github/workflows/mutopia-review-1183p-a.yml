@@ -1,0 +1,91 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Measurements of the PDFs that an engrave run of mutopia review 1183p
+# made: fine.py on the regions of jobs/STATE.tsv, overrun.py on every PDF,
+# and the MIDI and lyric comparisons of midi.py.
+name: mutopia review 1183p analyze
+on:
+  push:
+    paths:
+      - mutopia-review-1183p/analyze.txt
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PYENV: (builtins.getFlake "github:NixOS/nixpkgs/9166c1c574e359658c018c4a8a852ded7e553a18").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy p.scipy])
+  SESSION: mutopia-review-1183p
+defaults:
+  run:
+    shell: bash
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+      run: ${{ steps.m.outputs.run }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: m
+        run: |
+          run=$(sed -n 1p "$SESSION/analyze.txt")
+          states=$(sed -n 2p "$SESSION/analyze.txt")
+          printf 'run=%s\n' "$run" >>"$GITHUB_OUTPUT"
+          printf 'matrix=%s\n' "$(jq --compact-output --raw-input 'split(" ")' <<<"$states")" >>"$GITHUB_OUTPUT"
+  measure:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        state: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: pdfs-${{ matrix.state }}
+          path: dl
+          run-id: ${{ needs.plan.outputs.run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Measure
+        env:
+          STATE: ${{ matrix.state }}
+        run: |
+          mkdir -p work out
+          tar --extract --file=dl/pdfs.tar --directory=work
+          dir=$(find work/dist/ftp -name '*.zip' -printf '%h\n' | sort -u | head -n 1)
+          echo "$dir"
+          base=${STATE%@*}
+          jobs=$SESSION/jobs/$base.tsv
+          piece=${dir#work/dist/ftp/}
+          pub=
+          if [[ $STATE == *@head ]]; then
+            curl --fail --silent --show-error --location --output pub.zip \
+              "https://www.mutopiaproject.org/ftp/$piece/${piece##*/}-mids.zip" && pub=pub.zip
+          fi
+          # shellcheck disable=SC2016
+          nix shell --impure --expr "$PYENV" --command bash -c '
+            set -o errexit
+            if [[ -s $0 ]]; then python3 -I "$SESSION/fine.py" "$1" "$0" out/fine.tsv; fi
+            python3 -I "$SESSION/overrun.py" "$1" out/overrun.tsv out/gaps6.tsv
+            if [[ -f $SESSION/midi.py ]]; then python3 -I "$SESSION/midi.py" "$1" out/midi $2; fi
+          ' "$jobs" "$dir" "$pub"
+          cat out/fine.tsv || true
+          cat out/midi/compare.tsv || true
+          awk -F'\t' 'NR>1 && $7+0>0.01' out/overrun.tsv | head -n 80
+      - if: always()
+        run: tar --create --file=out.tar out
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: analyze-${{ matrix.state }}
+          path: out.tar
+          retention-days: 30
