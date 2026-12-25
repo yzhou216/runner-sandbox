@@ -1,0 +1,23 @@
+[
+  {"state": "rialto-h", "piece": "GershwinG/rialto_ripples", "sha": "7970bea09b9fcbadb571746b5c9e78a785264850", "head": true},
+  {"state": "autumn-h", "piece": "VivaldiA/O8/autumn", "sha": "7970bea09b9fcbadb571746b5c9e78a785264850", "head": true},
+  {"state": "kv594-h", "piece": "MozartWA/KV594/Fantasia", "sha": "7970bea09b9fcbadb571746b5c9e78a785264850", "patch": "r1220g/patches/kv594-1180.patch", "head": true, "parent": "kv594-p"},
+  {"state": "kv594-p", "piece": "MozartWA/KV594/Fantasia", "sha": "91e83d579c6d29fce8aea69093cc0c9c80254f34", "patch": "r1220g/patches/kv594-1180.patch"},
+  {"state": "remix-h", "piece": "SzervacA/REMIX_AE_I", "sha": "7970bea09b9fcbadb571746b5c9e78a785264850", "patch": "r1220g/patches/remix-1185.patch", "head": true, "parent": "remix-p"},
+  {"state": "remix-p", "piece": "SzervacA/REMIX_AE_I", "sha": "e20ac43519b60872a740f09f3033f91f4a4c04df", "patch": "r1220g/patches/remix-p-1185.patch"},
+  {"state": "glad-m", "piece": "SousaJP/TheGladiator", "sha": "6cf8b654c687601ac4d1142184ace165f72d8cb8"},
+  {"state": "glad-p", "piece": "SousaJP/TheGladiator", "sha": "f73fd8005a59a0554078a569ba2b3923f726e474", "parent": "glad-m"},
+  {"state": "glad-h", "piece": "SousaJP/TheGladiator", "sha": "7970bea09b9fcbadb571746b5c9e78a785264850", "parent": "glad-p"},
+  {"state": "eagle-m", "piece": "SousaJP/TheInvincibleEagle", "sha": "6cf8b654c687601ac4d1142184ace165f72d8cb8"},
+  {"state": "eagle-p", "piece": "SousaJP/TheInvincibleEagle", "sha": "f73fd8005a59a0554078a569ba2b3923f726e474", "parent": "eagle-m"},
+  {"state": "eagle-h", "piece": "SousaJP/TheInvincibleEagle", "sha": "7970bea09b9fcbadb571746b5c9e78a785264850", "parent": "eagle-p"},
+  {"state": "bell-m", "piece": "SousaJP/TheLibertyBell", "sha": "6cf8b654c687601ac4d1142184ace165f72d8cb8"},
+  {"state": "bell-p", "piece": "SousaJP/TheLibertyBell", "sha": "f73fd8005a59a0554078a569ba2b3923f726e474", "parent": "bell-m"},
+  {"state": "bell-h", "piece": "SousaJP/TheLibertyBell", "sha": "7970bea09b9fcbadb571746b5c9e78a785264850", "parent": "bell-p"},
+  {"state": "hrn3-m", "piece": "MozartWA/KV447/mozart-hrn-3", "sha": "6cf8b654c687601ac4d1142184ace165f72d8cb8"},
+  {"state": "hrn3-p", "piece": "MozartWA/KV447/mozart-hrn-3", "sha": "f73fd8005a59a0554078a569ba2b3923f726e474", "parent": "hrn3-m"},
+  {"state": "hrn3-h", "piece": "MozartWA/KV447/mozart-hrn-3", "sha": "7970bea09b9fcbadb571746b5c9e78a785264850", "parent": "hrn3-p"},
+  {"state": "romanze-m", "piece": "SchumannR/O28/romanze-op28-2", "sha": "6cf8b654c687601ac4d1142184ace165f72d8cb8"},
+  {"state": "romanze-p", "piece": "SchumannR/O28/romanze-op28-2", "sha": "f73fd8005a59a0554078a569ba2b3923f726e474", "parent": "romanze-m"},
+  {"state": "romanze-h", "piece": "SchumannR/O28/romanze-op28-2", "sha": "7970bea09b9fcbadb571746b5c9e78a785264850", "parent": "romanze-p"}
+]
