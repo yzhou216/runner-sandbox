@@ -37,3 +37,8 @@ the head and variants on ubuntu-latest with LilyPond 2.26.0.
   merged exits 0; each commit builds as expected; MIDI 52 of 52 and 96
   of 105 published files have the same notes.  Pushed to #1188 as
   af75d4ae1.
+- Round 3, on af75d4ae1 (patches/w-*.patch): `\italic` of "Samuel
+  disparaît" (wDsi); each setting of `\markDownEnd` alone (direction
+  wMdir, self-alignment-X wMal, padding wMpad) and the `\italic` of its
+  one use in BAFguerrier (wMit); the `ly:minimal-breaking` of
+  common/layout.ily (wDmb).  Score and parts (p) jobs, colored.
