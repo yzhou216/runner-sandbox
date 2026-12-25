@@ -1,0 +1,24 @@
+diff --git i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCBentree/score.ily w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCBentree/score.ily
+index b316070287..911d95ebbf 100644
+--- i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCBentree/score.ily
++++ w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCBentree/score.ily
+@@ -2,6 +2,7 @@
+   \new StaffGroup <<
+     \new Staff <<
+       \instrumentName \markup Dessus
++      \once \override Staff.VerticalAxisGroup.minimum-Y-extent = #'(-5 . 4)
+       \keepWithTag #'autres \global
+       \includeNotes "dessus"
+     >>
+diff --git i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EFIariette/score.ily w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EFIariette/score.ily
+index 49c2579a40..1c4063e43c 100644
+--- i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EFIariette/score.ily
++++ w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EFIariette/score.ily
+@@ -22,6 +22,7 @@
+         }
+         \set Staff.shortInstrumentName = "Vl 2"
+         \global \includeNotes "violon2"
++        \once \override Staff.VerticalAxisGroup.minimum-Y-extent = #'(-5 . 4)
+       >>
+     >>
+     \new Staff \withLyrics <<
