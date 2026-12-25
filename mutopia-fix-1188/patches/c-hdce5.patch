@@ -1,0 +1,13 @@
+diff --git i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCEmenuet/score.ily w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCEmenuet/score.ily
+index 24500e1a67..61c600213d 100644
+--- i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCEmenuet/score.ily
++++ w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCEmenuet/score.ily
+@@ -2,7 +2,7 @@
+   \new StaffGroup <<
+     \new Staff <<
+       \instrumentName \markup \center-column { Hautbois Violons }
+-      { s2.*8 \break }
++      { s2.*8 }
+       \keepWithTag #'autres \global
+       \includeNotes "dessus"
+     >>

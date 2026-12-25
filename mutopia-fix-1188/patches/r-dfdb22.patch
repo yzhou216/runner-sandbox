@@ -1,0 +1,13 @@
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FDBdavidChoeur/score.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FDBdavidChoeur/score.ily
+index ff6fe7d324..26385c1228 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FDBdavidChoeur/score.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FDBdavidChoeur/score.ily
+@@ -19,7 +19,7 @@
+           {
+             \includeNotes "dessus-af2"
+             \break s1.*8
+-            \includeNotes "dessus-e2"
++            \includeNotes "dessus-e2" \break
+           }
+         >>
+       >>

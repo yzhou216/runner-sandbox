@@ -1,0 +1,13 @@
+diff --git i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCCrondeau/score.ily w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCCrondeau/score.ily
+index 24e5715d79..5a0ee393b9 100644
+--- i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCCrondeau/score.ily
++++ w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCCrondeau/score.ily
+@@ -4,7 +4,7 @@
+       \instrumentName \markup Hautbois
+       {
+         s2 s2.*7 s4 \break
+-        s2 s2.*7 s4 \break
++        s2 s2.*7 s4
+       }
+       \keepWithTag #'autres \global
+       \includeNotes "hautbois"

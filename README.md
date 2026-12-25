@@ -54,3 +54,8 @@ series.bundle on base.txt.
   they start or end a system on a compressed page): head jobs, the
   states after the first removal of each piece (vDfdb, vHefi), the
   forced breaks by page again, convert, check, commits, published.
+- Round 13, on dee29481c: head jobs with overrun.py (ink past the right
+  margin); vDq1 (only the second break of FDBdavidChoeur line 21
+  removed), vDq2 (that one and EAAprelude), vDq3 (both of
+  FDBdavidChoeur); the forced-break variants of round 11 that still
+  start or end a system on a compressed page (patches/c-*.patch).
