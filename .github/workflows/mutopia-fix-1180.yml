@@ -4,7 +4,9 @@
 
 # Fix round of MutopiaProject/MutopiaProject#1180 (treewide/other-2) after
 # the review mutopia/2026-12-24-review-1180d.  This run counts slurs and
-# ties on ledger lines as contacts (COUNT_LEDGER_CURVE).  The
+# ties on ledger lines as contacts (COUNT_LEDGER_CURVE).  From run 10 the
+# new head is rebuilt on treewide/unfold-repeats, and OLD_SHA, the commit
+# that the jobs check out before they fetch head.bundle, is its base.  The
 # engrave jobs engrave, with the build of each state and LilyPond 2.26.0
 # of its flake, the states of mutopia-fix-1180/states.json: a commit of
 # the new head NEW_SHA, not yet pushed (head.bundle), with a patch of
@@ -38,14 +40,14 @@ concurrency:
 env:
   PROJECT: MutopiaProject/MutopiaProject
   BASE_SHA: 515a2f7a355b4951dea602e654bccf82e32a3d27
-  OLD_SHA: fba7dfce3cac3a955a3fc3da60ee9f68e04f7dd2
-  NEW_SHA: fba7dfce3cac3a955a3fc3da60ee9f68e04f7dd2
-  NEW_REF: fix-1180q
+  OLD_SHA: 1ab4e4663d3717ac64aa2ee6405f5f57e2c953f3
+  NEW_SHA: 93c81446ccd15fef9f6b4ab84072b5c37915f75c
+  NEW_REF: fix-1180s
   COUNT_LEDGER_CURVE: "1"
   STRICT_BASE: 4c973461104fb66b60759197b10afa16b0fdf340
   STRICT_SHA: 6f2dad1d66023419704dc7a13628c3fa532e121a
   STRICT_REF: strict-1180p
-  ONLY: "r6p-18-00d5fe2 r6p-tdh r6v-baba-both r6v-gg-td-aot r9-hwv370-00-b5cbd8b r9-hwv370-01-7df1505 r9-hwv370-02-99917ca r9-hwv370-03-0bb4dd3 r9-hwv370-04-8163e85 r9-horetz-00-1d0c0e5 r9-horetz-00-c622e0c r9-horetz-01-b22e87a r9-fantas-00-72db155 r9-fantas-01-4d8924b r9-fantas-02-19059ba r9-fantas-03-69326b3 r9-titelo-00-44bd08c r9-titelo-01-1d56994 r9-titelo-02-3298937 r9-titelo-03-281e5a1 r9-veni_c-00-d5557d1 r9-veni_c-01-2f3a734 r9-veni_c-02-b75f9f1"
+  ONLY: ""
   PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-fix-1180
 defaults:
