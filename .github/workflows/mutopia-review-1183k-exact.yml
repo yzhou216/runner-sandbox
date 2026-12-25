@@ -9,12 +9,14 @@
 #   RUN STATE LINKSUBSTR GLYPH
 #
 # and runs exact.py on the score and violin1 PDFs, A4 and letter, of the
-# pdfs-STATE artifact of run RUN.
+# pdfs-STATE artifact of run RUN.  probe.txt lists pages on which probe.py
+# lists the objects right of a given x.
 name: mutopia review 1183k exact
 on:
   push:
     paths:
       - mutopia-review-1183k/exact.txt
+      - mutopia-review-1183k/probe.txt
 permissions:
   contents: read
   actions: read
@@ -48,6 +50,7 @@ jobs:
             dir="pdfs/$state"
             mkdir --parents "$dir"
             gh run download "$run" --repo "$REPO" --name "pdfs-$state" --dir "$dir" </dev/null
+            tar --extract --file "$dir/pdfs.tar" --directory "$dir"
             mkdir --parents "report/$state"
             find "$dir/dist" -name '*-pdfs.zip' | sort | while read -r z; do
               tag=$(basename "$z" -pdfs.zip)
@@ -61,6 +64,27 @@ jobs:
                   python3 -I "$SESSION/exact.py" "$f" "$sub" "$glyph" "$out" "report/$state" </dev/null
               done
             done
+          done
+          # Each line of probe.txt reads RUN STATE TAG PDF PAGE XMIN, as in
+          # 51785859871 n6-head op76-n6-let violoncello 2 569.0
+          grep --invert-match '^#' "$SESSION/probe.txt" | while read -r run state tag name pno xmin; do
+            [[ -n $run && -n $state ]] || continue
+            dir="pdfs/$state"
+            if [[ ! -d $dir/dist ]]; then
+              mkdir --parents "$dir"
+              gh run download "$run" --repo "$REPO" --name "pdfs-$state" --dir "$dir" </dev/null
+              tar --extract --file "$dir/pdfs.tar" --directory "$dir"
+            fi
+            unz="unz/$state/$tag"
+            if [[ ! -d $unz ]]; then
+              mkdir --parents "$unz"
+              unzip -q -o "$(find "$dir/dist" -name "$tag-pdfs.zip" | head -n 1)" -d "$unz"
+            fi
+            mkdir --parents "report/probe"
+            out="report/probe/$state-$tag-$name-p$pno.txt"
+            nix shell --impure --expr "$PYENV" --command \
+              python3 -I "$SESSION/probe.py" "$unz/$name.pdf" "$pno" "$xmin" "$out" </dev/null
+            cat "$out"
           done
           for f in report/*/*.txt; do
             if grep --quiet '^== page' "$f"; then
