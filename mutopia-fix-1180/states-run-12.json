@@ -1,0 +1,92 @@
+[
+ {
+  "state": "r12-pict-5d52772",
+  "sha": "5d52772bd5f1fc3fd87c39c24eeb1d6acb522964",
+  "piece": "MussorgskyM/pictures-at-an-exhibition",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "r12v-cat-pcdir",
+  "sha": "5d52772bd5f1fc3fd87c39c24eeb1d6acb522964",
+  "piece": "MussorgskyM/pictures-at-an-exhibition",
+  "kind": "variant",
+  "parent": "r12-pict-5d52772",
+  "patch": "variants/r12v-cat-pcdir.diff",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "r12v-cat-pcit",
+  "sha": "5d52772bd5f1fc3fd87c39c24eeb1d6acb522964",
+  "piece": "MussorgskyM/pictures-at-an-exhibition",
+  "kind": "variant",
+  "parent": "r12-pict-5d52772",
+  "patch": "variants/r12v-cat-pcit.diff",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "r12v-gno-forzait",
+  "sha": "5d52772bd5f1fc3fd87c39c24eeb1d6acb522964",
+  "piece": "MussorgskyM/pictures-at-an-exhibition",
+  "kind": "variant",
+  "parent": "r12-pict-5d52772",
+  "patch": "variants/r12v-gno-forzait.diff",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "r12v-byd-dimit",
+  "sha": "5d52772bd5f1fc3fd87c39c24eeb1d6acb522964",
+  "piece": "MussorgskyM/pictures-at-an-exhibition",
+  "kind": "variant",
+  "parent": "r12-pict-5d52772",
+  "patch": "variants/r12v-byd-dimit.diff",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "r12v-pro2-marc",
+  "sha": "5d52772bd5f1fc3fd87c39c24eeb1d6acb522964",
+  "piece": "MussorgskyM/pictures-at-an-exhibition",
+  "kind": "variant",
+  "parent": "r12-pict-5d52772",
+  "patch": "variants/r12v-pro2-marc.diff",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "r12-trav-f30b822",
+  "sha": "f30b822cd797a0adac85db05c91253a82f1dad6b",
+  "piece": "VerdiG/Traviata_13",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "r12v-trav-velo",
+  "sha": "f30b822cd797a0adac85db05c91253a82f1dad6b",
+  "piece": "VerdiG/Traviata_13",
+  "kind": "variant",
+  "parent": "r12-trav-f30b822",
+  "patch": "variants/r12v-trav-velo.diff",
+  "head": false,
+  "pnc": true
+ },
+ {
+  "state": "r12-trav-head",
+  "sha": "c7ae0bb5cc50bbcb2089e37d9381afe4eaabd56d",
+  "piece": "VerdiG/Traviata_13",
+  "kind": "base",
+  "parent": "",
+  "patch": "",
+  "head": false,
+  "pnc": true
+ }
+]
