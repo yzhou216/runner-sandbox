@@ -2599,5 +2599,32 @@
   "parent": "n-k58",
   "patch": "variants/n-k58-su66.diff",
   "head": false
+ },
+ {
+  "state": "n-s0",
+  "sha": "8f6345921229b517c08eeea20a75711f160da310",
+  "piece": "DvorakA/O95/Sym9",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "v-n-s0-it",
+  "sha": "8f6345921229b517c08eeea20a75711f160da310",
+  "piece": "DvorakA/O95/Sym9",
+  "kind": "variant",
+  "parent": "n-s0",
+  "patch": "variants/n-s81-it.diff",
+  "head": false
+ },
+ {
+  "state": "v-n-s95-it",
+  "sha": "3ee0d9149741cbe90f0d37501ae0d2118b92fd6c",
+  "piece": "DvorakA/O95/Sym9",
+  "kind": "variant",
+  "parent": "n-s95",
+  "patch": "variants/n-s95-it.diff",
+  "head": false
  }
 ]
