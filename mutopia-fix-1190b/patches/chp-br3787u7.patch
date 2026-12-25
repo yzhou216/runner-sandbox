@@ -1,0 +1,12 @@
+diff --git a/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-let.ly b/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-let.ly
+index a461054a1a..0cdd53f0c7 100644
+--- a/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-let.ly
++++ b/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-let.ly
+@@ -3785,7 +3785,6 @@ links =  \context Staff \relative c{
+   <c' c'>                                          % Takt 50
+   \set fingeringOrientations = #'(right)
+   <f, f'>                                          % Takt 51
+-  \break
+   \noPageBreak
+   \overrideProperty Score.NonMusicalPaperColumn.line-break-system-details
+   #'((fixed-alignment-extra-space . 0) (Y-offset . 60.5)) % mit Zeilen-Korrektur

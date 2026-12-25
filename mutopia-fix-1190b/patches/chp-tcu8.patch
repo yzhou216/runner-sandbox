@@ -1,0 +1,24 @@
+diff --git a/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-a4.ly b/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-a4.ly
+index a884b2ccd3..85edeebd61 100644
+--- a/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-a4.ly
++++ b/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-a4.ly
+@@ -3800,7 +3800,6 @@ links =  \context Staff \relative c{
+   <as as'>4-\markup { \finger 4 }                  % TAKT 60
+   <g g'>1 ~                                        % TAKT 61
+   <g g'>                                           % TAKT 62
+-  #(Text 2.9 1.4 #t)
+   <fis fis'>-\markup { \finger 4 }                 % TAKT 63
+   #(Text 3 1.7 #t)
+   <f! f'!>-\markup { \finger 5 - \finger 4 }       % TAKT 64
+diff --git a/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-let.ly b/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-let.ly
+index a461054a1a..c9f3d5e713 100644
+--- a/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-let.ly
++++ b/ftp/ChopinFF/O10/chp-10-01/chp-10-01-lys/chp-10-01-let.ly
+@@ -3816,7 +3816,6 @@ links =  \context Staff \relative c{
+   <as as'>4-\markup { \finger 4 }                  % Takt 60
+   <g g'>1 ~                                        % Takt 61
+   <g g'>                                           % Takt 62
+-  #(Text 2.9 1.4 #t)
+   <fis fis'>-\markup { \finger 4 }                 % Takt 63
+   #(Text 3 1.7 #t)
+   <f! f'!>-\markup { \finger 5 - \finger 4 }       % Takt 64

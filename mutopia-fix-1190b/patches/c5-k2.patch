@@ -1,0 +1,24 @@
+diff --git a/ftp/ChopinFF/O10/chp-10-05/chp-10-05-lys/chp-10-05-a4.ly b/ftp/ChopinFF/O10/chp-10-05/chp-10-05-lys/chp-10-05-a4.ly
+index 09343da155..1518ff0e87 100644
+--- a/ftp/ChopinFF/O10/chp-10-05/chp-10-05-lys/chp-10-05-a4.ly
++++ b/ftp/ChopinFF/O10/chp-10-05/chp-10-05-lys/chp-10-05-a4.ly
+@@ -423,7 +423,6 @@ rechtsHAUPT = \context Staff \relative c'{
+     -2%F
+     )
+     % ---- 4. Gruppe:
+-    #(BogenKurve 6 #t)
+     \ACHTaus
+     des%N
+     -3%F
+diff --git a/ftp/ChopinFF/O10/chp-10-05/chp-10-05-lys/chp-10-05-let.ly b/ftp/ChopinFF/O10/chp-10-05/chp-10-05-lys/chp-10-05-let.ly
+index f2ca42d01a..4479f8b59b 100644
+--- a/ftp/ChopinFF/O10/chp-10-05/chp-10-05-lys/chp-10-05-let.ly
++++ b/ftp/ChopinFF/O10/chp-10-05/chp-10-05-lys/chp-10-05-let.ly
+@@ -423,7 +423,6 @@ rechtsHAUPT = \context Staff \relative c'{
+     -2%F
+     )
+     % ---- 4. Gruppe:
+-    #(BogenKurve 6 #t)
+     \ACHTaus
+     des%N
+     -3%F
