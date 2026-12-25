@@ -1,0 +1,15 @@
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/clef-key.ily w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/clef-key.ily
+index 21d9cfbf6f..8093f31dd0 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/clef-key.ily
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/clef-key.ily
+@@ -51,6 +51,10 @@ staffStart =
+        (make-music 'Music)
+        #{
+          \set Staff.vocalName = ""
++         \once \override Staff.InstrumentName.self-alignment-X = #RIGHT
++         \once \override Staff.InstrumentName.self-alignment-Y = #UP
++         \once \override Staff.InstrumentName.Y-offset = #4
++         \once \override Staff.InstrumentName.padding = #0
+          \once \override Staff.InstrumentName.stencil =
+          #(lambda (grob)
+             (let ((clef (ly:grob-property grob 'clef))

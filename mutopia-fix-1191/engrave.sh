@@ -148,6 +148,7 @@ PY='(builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackag
 HERE=$here nix shell --impure --expr "$PY" --command bash -c '
   set -o errexit -o nounset -o pipefail
   xargs --no-run-if-empty --arg-file=evidence/pdfs.txt python3 -I "$HERE/gaps.py" >evidence/gaps.txt
+  xargs --no-run-if-empty --arg-file=evidence/pdfs.txt python3 -I "$HERE/textoverprint.py" >evidence/textoverprint.txt
   xargs --no-run-if-empty --arg-file=evidence/pdfs.txt python3 -I "$HERE/pagehash.py" >evidence/pages.txt
   mkdir -p scan
   if [[ -d colored ]]; then
@@ -158,6 +159,12 @@ HERE=$here nix shell --impure --expr "$PY" --command bash -c '
     done | xargs --null --no-run-if-empty --max-args=2 --max-procs="$(nproc)" python3 -I "$HERE/scan.py"
     printf "scan took %s s\n" "$((SECONDS - start))"
     python3 -I "$HERE/classify.py" evidence/classified scan/*.tsv
+    python3 -I "$HERE/staffgaps.py" colored >evidence/staffgaps.txt
+    mkdir -p evidence/sys
+    for f in colored/*/*/*/grobs.tsv.sys; do
+      [[ -e $f ]] || continue
+      cp -- "$f" "evidence/sys/$(basename -- "$(dirname -- "$(dirname -- "$f")")").$(basename -- "$(dirname -- "$f")").sys"
+    done
     for d in colored/*/*/*; do
       [[ -f $d/log.txt ]] || continue
       printf "== %s\n" "$d"; grep -E "warning|error|failed|collide:" "$d/log.txt" | sort | uniq -c || true

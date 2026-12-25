@@ -1,0 +1,28 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BDApsycheRoi/score-basse-continue.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BDApsycheRoi/score-basse-continue.ily
+index 5763c2cb4d..3059f6cef4 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BDApsycheRoi/score-basse-continue.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BDApsycheRoi/score-basse-continue.ily
+@@ -9,18 +9,18 @@
+       {
+         s1 s2.*2 s1 s2. s1 \pageBreak
+         s2.*3 s1
+-        s2. s2. s2. s1
++        s2.\noBreak s2.\noBreak s2.\noBreak s1
+         s1*3
+         s1*4
+         s1*3
+-        s2. s1 s1 s1
++        s2.\noBreak s1\noBreak s1\noBreak s1
+ 
+         s1 s2.*2
+-        s2. s2. s1
++        s2.\noBreak s2.\noBreak s1
+         s1 s2. s1
+         s1*3
+-        s2. s2. s1 s1
+-        s2. s1 s1
++        s2.\noBreak s2.\noBreak s1\noBreak s1
++        s2.\noBreak s1\noBreak s1
+ 
+         s1*2 s2.*3 s1*2 s2. s1 s2. s1*6 s2.*2 s1 s2. s1*2 s2. s1
+         s2.*2 s1 s2. s1*2
