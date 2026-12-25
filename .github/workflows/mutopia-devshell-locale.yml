@@ -76,10 +76,10 @@ jobs:
               else
                 echo "RESULT $v FAILED"
               fi
-            } 2>&1 | tee "out/$v.log"
+            } 2>&1 | tee "$GITHUB_WORKSPACE/out/$v.log"
           done
-          grep -h RESULT out/*.log | tee out/summary.log
-          if [ ${{ matrix.rev.name }} = branch ] && grep --quiet FAILED out/summary.log; then
+          grep -h RESULT "$GITHUB_WORKSPACE"/out/*.log | tee "$GITHUB_WORKSPACE/out/summary.log"
+          if [ ${{ matrix.rev.name }} = branch ] && grep --quiet FAILED "$GITHUB_WORKSPACE/out/summary.log"; then
             exit 1
           fi
       - if: always()
