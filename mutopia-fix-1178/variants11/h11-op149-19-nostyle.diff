@@ -1,0 +1,18 @@
+--- a/ftp/DiabelliA/O149/op149-19/op149-19.ly
++++ b/ftp/DiabelliA/O149/op149-19/op149-19.ly
+@@ -143,7 +143,6 @@
+ }
+ 
+ secondoDynamics =  {
+-  \override DynamicTextSpanner #'style = #'none
+   s8\p s2 s2\sf s2\sf s4\f s8 s8\p s2 s2\sf
+   s2 s2 s2\p s2 s2 s2 s2
+   s8\< s4 s8\! s2\f s8 s4 s2\p s2\sf s2\p
+@@ -156,7 +155,6 @@
+   \key f \major
+   \relative c'' {
+     \accidentalStyle "modern"
+-    \set fingeringOrientations = #'(left)
+     \repeat volta 2 {
+       \set Timing.measureLength = #(ly:make-moment 1 8)
+       a8-5-.

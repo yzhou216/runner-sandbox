@@ -1,0 +1,10 @@
+--- a/ftp/DiabelliA/O163/diabeli.op163.s2-1/diabeli.op163.s2-1.ly
++++ b/ftp/DiabelliA/O163/diabeli.op163.s2-1/diabeli.op163.s2-1.ly
+@@ -294,7 +294,6 @@
+ 
+       \override TextScript #'font-size = #2
+       \override TextScript #'font-shape = #'italic
+-      \override DynamicText #'extra-offset = #'(0 . 2.0)
+       \override Hairpin #'extra-offset = #'(0 . 2.0)
+ 
+       \consists "Skip_event_swallow_translator"

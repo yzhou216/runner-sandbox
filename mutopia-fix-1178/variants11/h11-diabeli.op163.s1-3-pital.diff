@@ -1,0 +1,42 @@
+--- a/ftp/DiabelliA/O163/diabeli.op163.s1-3/diabeli.op163.s1-3.ly
++++ b/ftp/DiabelliA/O163/diabeli.op163.s1-3/diabeli.op163.s1-3.ly
+@@ -26,7 +26,7 @@
+   % line 3
+   s1\sf s1 s1-\markup{\italic{cresc.}} s4. s8\< s4. s8\! s1\f s4\> s4 s4\! s4
+   % line 4
+-  s1\p s1 s1-\markup{\italic{cresc. poco a poco}} s1 s1
++  s1\p s1 s1-\markup{cresc. poco a poco} s1 s1
+   % line 5
+   s1 s1\f s1 s1\p s1 s1
+   % line 6
+@@ -41,12 +41,11 @@
+     \override Score.OttavaBracket   #'padding = #2
+     #(set-octavation 1)
+     #(set-accidental-style 'modern)
+-    \set fingeringOrientations = #'(left)
+ 
+     % line 1
+     e2(-5 a,4)-1 a
+     b4.(-2 c8 b4) r
+-    \grace{b16[( c]} d2-4 c8.[( d16 b8. c16])
++    \grace{b16[( c]} d2)-4 c8.[( d16 b8. c16])
+     a4.(-1 c16[ b]) a4 r
+     c2-3 c4 c
+ 
+@@ -104,7 +103,7 @@
+     % line 1
+     e2(-1 a,4)-5 a
+     b4.(-4 c8 b4) r
+-    \grace{b16[( c]} d2-2 c8.[( d16 b8. c16])
++    \grace{b16[( c]} d2)-2 c8.[( d16 b8. c16])
+     a4.(-5 c16[ b]) a4 r
+     c2-3 c4 c
+ 
+@@ -171,7 +170,6 @@
+   \key c \major
+   \relative c {
+     #(set-accidental-style 'modern)
+-    \set fingeringOrientations = #'(left)
+ 
+     % line 1
+     e8[(-1 a-3 c-5 a] e[ a c a])

@@ -1,0 +1,34 @@
+--- a/ftp/DiabelliA/O163/diabeli.op163.s1-4/diabeli.op163.s1-4.ly
++++ b/ftp/DiabelliA/O163/diabeli.op163.s1-4/diabeli.op163.s1-4.ly
+@@ -43,7 +43,6 @@
+     \override Score.OttavaBracket   #'padding = #2
+     #(set-octavation 1)
+     #(set-accidental-style 'modern)
+-    \set fingeringOrientations = #'(left)
+ 
+     % line 1
+     \repeat volta 2 {
+@@ -254,7 +253,6 @@
+   \key c \major
+   \relative c '{
+     #(set-accidental-style 'modern)
+-    \set fingeringOrientations = #'(left)
+ 
+     % line 1
+     \repeat volta 2 {
+@@ -312,7 +310,6 @@
+       <b,-1 f'-4>[-. g'-. <b, f'>-. g']-.
+       <c,-1 e-3>[-. g'-. <c, e>]-. r
+     }
+-    \set fingeringOrientations = #'(right)
+     r <bes-1 c-2 e-4> r <bes c e>
+     r <a-1 c-2 f-5> r <a c f>
+     r <aes-1 b-2 d-3 f-5> r <aes b d f>
+@@ -465,7 +462,6 @@
+ 
+       \override TextScript #'font-size = #2
+       \override TextScript #'font-shape = #'italic
+-      \override DynamicText #'extra-offset = #'(0 . 2.0)
+       \override Hairpin #'extra-offset = #'(0 . 2.0)
+ 
+       \consists "Skip_event_swallow_translator"

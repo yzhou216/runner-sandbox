@@ -1,0 +1,27 @@
+--- a/ftp/DiabelliA/O149/op149-16/op149-16.ly
++++ b/ftp/DiabelliA/O149/op149-16/op149-16.ly
+@@ -207,7 +207,6 @@
+   \key d \major
+   \relative c' {
+     \accidentalStyle "modern"
+-    \set fingeringOrientations = #'(left)
+     \repeat volta 2 {
+       <d fis a>16[-5-. <d fis a>]-.  <d fis a>8-. <d eis gis>-4-.
+       <d fis a>-.-5 <d g b>-.-5 <d fis a>-.-5
+@@ -523,7 +522,7 @@
+   s8 s4.\p s4. s4. s4. s4. s4. s4. s4. s4. s4.
+   s4. s8\< s8 s4\! s4.\f s4. s4. s4
+   s8 s4.\p s4. s4. s4. s4.
+-  s4. s4. s4. s4.-\markup\italic{cresc.} s4. s4. s4. s4\f
++  s4. s4. s4. s4.-\markup{cresc.} s4. s4. s4. s4\f
+   s1._\markup{Scherzo da Capo senza replica.}
+ }
+ 
+@@ -533,7 +532,6 @@
+   \key g \major
+   \relative c' {
+     \accidentalStyle "modern"
+-    \set fingeringOrientations = #'(left)
+     \repeat volta 2 {
+       \set Timing.measureLength = #(ly:make-moment 1 8)
+       r8

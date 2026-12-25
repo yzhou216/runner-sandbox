@@ -1,0 +1,41 @@
+--- a/ftp/DiabelliA/O163/diabeli.op163.s1-3/diabeli.op163.s1-3.ly
++++ b/ftp/DiabelliA/O163/diabeli.op163.s1-3/diabeli.op163.s1-3.ly
+@@ -41,12 +41,11 @@
+     \override Score.OttavaBracket   #'padding = #2
+     #(set-octavation 1)
+     #(set-accidental-style 'modern)
+-    \set fingeringOrientations = #'(left)
+ 
+     % line 1
+     e2(-5 a,4)-1 a
+     b4.(-2 c8 b4) r
+-    \grace{b16[( c]} d2-4 c8.[( d16 b8. c16])
++    \grace{b16[( c]} d2)-4 c8.[( d16 b8. c16])
+     a4.(-1 c16[ b]) a4 r
+     c2-3 c4 c
+ 
+@@ -104,7 +103,7 @@
+     % line 1
+     e2(-1 a,4)-5 a
+     b4.(-4 c8 b4) r
+-    \grace{b16[( c]} d2-2 c8.[( d16 b8. c16])
++    \grace{b16[( c]} d2)-2 c8.[( d16 b8. c16])
+     a4.(-5 c16[ b]) a4 r
+     c2-3 c4 c
+ 
+@@ -171,7 +170,6 @@
+   \key c \major
+   \relative c {
+     #(set-accidental-style 'modern)
+-    \set fingeringOrientations = #'(left)
+ 
+     % line 1
+     e8[(-1 a-3 c-5 a] e[ a c a])
+@@ -339,7 +337,6 @@
+       \consists "Text_engraver"
+ 
+       \override TextScript #'font-size = #2
+-      \override TextScript #'font-shape = #'italic
+       \override DynamicText #'extra-offset = #'(0 . 2.0)
+       \override Hairpin #'extra-offset = #'(0 . 2.0)
+ 

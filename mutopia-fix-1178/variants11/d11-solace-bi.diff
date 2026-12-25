@@ -1,0 +1,51 @@
+diff --git a/ftp/JoplinS/solace/solace-lys/partFour.ly b/ftp/JoplinS/solace/solace-lys/partFour.ly
+index 57eb376ae1..cec8a03f6b 100644
+--- a/ftp/JoplinS/solace/solace-lys/partFour.ly
++++ b/ftp/JoplinS/solace/solace-lys/partFour.ly
+@@ -31,7 +31,6 @@ partFourRHnotes =  \relative f' {
+     <<
+       { f4~ <f c>16( a <a d f>8) } \\
+       {
+-        \once\override DynamicText.extra-offset = #'(0 . -1)
+         a,16(\mp bf b c)~ \ohs c8 s8
+       }
+     >>  |
+@@ -56,8 +55,7 @@ partFourRHnotes =  \relative f' {
+     >> |
+     <<
+       { e'4~ e16 ds e8 } \\
+-      %% [mils] Want to shift this rest a little to the right.
+-      { b16\rest b( a gs)~ gs8 <gs e> } \\
++      { r16 b( a gs)~ gs8 <gs e> } \\
+       { \stemDown e4. s8 }
+     >> |
+     <e a e'>4~ <e a e'>8 <e bf>\mp\fermata |
+@@ -87,7 +85,6 @@ partFourRHnotes =  \relative f' {
+       { d'16 c8 bf16~ <bf e, d>8 <a e c> } \\
+       {
+         <a f>8. <e d>16~
+-        \once\override NoteColumn.force-hshift = #1
+         \ohs \tieNeutral<e d>8 s8
+       }
+     >> |
+--- a/ftp/JoplinS/solace/solace-lys/partFive.ly
++++ b/ftp/JoplinS/solace/solace-lys/partFive.ly
+@@ -66,7 +66,7 @@
+     { f4. d'16\fermata f | }
+ 
+     % 88
+-    { f,4 <f a c f>8-^ r^\markup{\bold\italic "Fine"}}
++    { f,4 <f a c f>8-^ r-\markup{"Fine"}}
+   }
+ }
+ 
+@@ -132,9 +132,7 @@
+     <<
+       {
+         s8.
+-        \once\override NoteColumn.force-hshift = #-1.5
+         \ohs\ohh
+-        \tieDown
+         ef16~
+         \once\override NoteColumn.force-hshift = #-0.6
+         ef f8.
