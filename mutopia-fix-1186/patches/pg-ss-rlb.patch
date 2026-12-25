@@ -1,0 +1,12 @@
+diff --git i/ftp/Saint-SaensC/O36/SaintSaensRomance/SaintSaensRomance-lys/Horn.ly w/ftp/Saint-SaensC/O36/SaintSaensRomance/SaintSaensRomance-lys/Horn.ly
+index 0a4d9ef8f1..947acd4be0 100644
+--- i/ftp/Saint-SaensC/O36/SaintSaensRomance/SaintSaensRomance-lys/Horn.ly
++++ w/ftp/Saint-SaensC/O36/SaintSaensRomance/SaintSaensRomance-lys/Horn.ly
+@@ -6,7 +6,6 @@
+ \paper
+ {
+   #(define page-breaking ly:page-turn-breaking)
+-  ragged-last-bottom = ##f
+ }
+ 
+ instrument = "Horn"

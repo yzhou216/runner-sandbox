@@ -1,0 +1,13 @@
+diff --git i/ftp/DandrieuJ/Dandrieu_Offertoire/Dandrieu_Offertoire.ly w/ftp/DandrieuJ/Dandrieu_Offertoire/Dandrieu_Offertoire.ly
+index e0f50c90d9..4b4001c929 100644
+--- i/ftp/DandrieuJ/Dandrieu_Offertoire/Dandrieu_Offertoire.ly
++++ w/ftp/DandrieuJ/Dandrieu_Offertoire/Dandrieu_Offertoire.ly
+@@ -39,7 +39,7 @@ soprano = \relative do'' {
+   %  1 :
+   \once\override Voice.TextScript #'extra-offset = #'( -4 . 2) la4^\markup{ \large "Gravement."} ~ la8. fa'16 fa8. mi16 mi8.^\prallprall re16
+   dod4.^\prallprall dod8 re8 la8 re8 do8
+-  do8 ^\prallprall si4 sib8 sib8 la8 la8 mi'8 \break
++  do8 ^\prallprall si4 sib8 sib8 la8 la8 mi'8
+   fa8 ^\mordent mi8 fa8 < dod mi>8 < re fa>8^\prallprall [ < dod mi>8 ] < re fa>8 < dod mi>8
+   %  5 :
+   < re fa >8 < dod mi >8  < re fa >8  < mi sol >8 la8 mi8 la8 sol8

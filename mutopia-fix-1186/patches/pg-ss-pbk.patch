@@ -1,0 +1,12 @@
+diff --git i/ftp/Saint-SaensC/O36/SaintSaensRomance/SaintSaensRomance-lys/Horn.ly w/ftp/Saint-SaensC/O36/SaintSaensRomance/SaintSaensRomance-lys/Horn.ly
+index 0a4d9ef8f1..b611751356 100644
+--- i/ftp/Saint-SaensC/O36/SaintSaensRomance/SaintSaensRomance-lys/Horn.ly
++++ w/ftp/Saint-SaensC/O36/SaintSaensRomance/SaintSaensRomance-lys/Horn.ly
+@@ -5,7 +5,6 @@
+ 
+ \paper
+ {
+-  #(define page-breaking ly:page-turn-breaking)
+   ragged-last-bottom = ##f
+ }
+ 

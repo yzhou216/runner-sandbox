@@ -1,0 +1,24 @@
+diff --git i/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/Horn.ly w/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/Horn.ly
+index 7e9fbe5e26..5062c3ff7f 100644
+--- i/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/Horn.ly
++++ w/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/Horn.ly
+@@ -4,7 +4,6 @@
+ 
+ \paper
+ {
+-  #(define page-breaking ly:page-turn-breaking)
+   ragged-last-bottom = ##f
+ }
+ 
+diff --git i/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/Piano.ly w/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/Piano.ly
+index 84b29fe755..4d67be46a0 100644
+--- i/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/Piano.ly
++++ w/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/Piano.ly
+@@ -6,7 +6,6 @@
+ 
+ \paper
+ {
+-  #(define page-breaking ly:page-turn-breaking)
+   ragged-last-bottom = ##f
+ }
+ 

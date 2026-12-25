@@ -1,0 +1,288 @@
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Alto.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Alto.ly
+index fdc8c948ca..2f49198511 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Alto.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Alto.ly
+@@ -21,7 +21,6 @@
+     " "
+   }
+   oddFooterMarkup = \markup \fill-line \teeny { \fromproperty #'header:copyright }
+-  ragged-last-bottom = ##f
+   first-page-number = 2
+ }	%% fin paper
+ \book {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Basson1.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Basson1.ly
+index b1ec5c7551..0b8ab6d769 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Basson1.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Basson1.ly
+@@ -21,7 +21,6 @@
+     " "
+   }
+   oddFooterMarkup = \markup \fill-line \teeny { \fromproperty #'header:copyright }
+-  ragged-last-bottom = ##f
+   first-page-number = 2
+ }	%% fin paper
+ \book {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Basson2.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Basson2.ly
+index 8d2386bdf6..76a5676e86 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Basson2.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Basson2.ly
+@@ -21,7 +21,6 @@
+     " "
+   }
+   oddFooterMarkup = \markup \fill-line \teeny { \fromproperty #'header:copyright }
+-  ragged-last-bottom = ##f
+   % first-page-number = 2
+ }	%% fin paper
+ \book {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Clarinette1.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Clarinette1.ly
+index b3af02356c..600b5eb8e1 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Clarinette1.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Clarinette1.ly
+@@ -21,7 +21,6 @@
+     " "
+   }
+   oddFooterMarkup = \markup \fill-line \teeny { \fromproperty #'header:copyright }
+-  ragged-last-bottom = ##f
+   first-page-number = 2
+ }	%% fin paper
+ \book {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Clarinette2.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Clarinette2.ly
+index 6a578111d1..5ccdc5e620 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Clarinette2.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Clarinette2.ly
+@@ -21,7 +21,6 @@
+     " "
+   }
+   oddFooterMarkup = \markup \fill-line \teeny { \fromproperty #'header:copyright }
+-  ragged-last-bottom = ##f
+   first-page-number = 2
+ }	%% fin paper
+ \book {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Contrebasse.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Contrebasse.ly
+index 66005a1eee..16b4dea290 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Contrebasse.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Contrebasse.ly
+@@ -21,7 +21,6 @@
+     " "
+   }
+   oddFooterMarkup = \markup \fill-line \teeny { \fromproperty #'header:copyright }
+-  ragged-last-bottom = ##f
+   first-page-number = 2
+ }	%% fin paper
+ \book {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Cor1.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Cor1.ly
+index 14e04eea33..dcc0e697b1 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Cor1.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Cor1.ly
+@@ -21,7 +21,6 @@
+     " "
+   }
+   oddFooterMarkup = \markup \fill-line \teeny { \fromproperty #'header:copyright }
+-  ragged-last-bottom = ##f
+   first-page-number = 2
+ }	%% fin paper
+ \book {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Cor2.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Cor2.ly
+index db865c4a48..49ad304fa8 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Cor2.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Cor2.ly
+@@ -21,7 +21,6 @@
+     " "
+   }
+   oddFooterMarkup = \markup \fill-line \teeny { \fromproperty #'header:copyright }
+-  ragged-last-bottom = ##f
+   first-page-number = 2
+ }	%% fin paper
+ \book {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Flute1.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Flute1.ly
+index 2449408676..6dc956638b 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Flute1.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Flute1.ly
+@@ -21,7 +21,6 @@
+     " "
+   }
+   oddFooterMarkup = \markup \fill-line \teeny { \fromproperty #'header:copyright }
+-  ragged-last-bottom = ##f
+   first-page-number = 2
+ }	%% fin paper
+ \book {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Flute2.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Flute2.ly
+index f97e385f52..522b0e71f0 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Flute2.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Flute2.ly
+@@ -21,7 +21,6 @@
+     " "
+   }
+   oddFooterMarkup = \markup \fill-line \teeny { \fromproperty #'header:copyright }
+-  ragged-last-bottom = ##f
+   first-page-number = 2
+ }	%% fin paper
+ \book {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/GrosseCaisse.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/GrosseCaisse.ly
+index 2ab7f9c0aa..90065e5221 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/GrosseCaisse.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/GrosseCaisse.ly
+@@ -21,7 +21,6 @@
+     " "
+   }
+   oddFooterMarkup = \markup \fill-line \teeny { \fromproperty #'header:copyright }
+-  ragged-last-bottom = ##f
+   first-page-number = 2
+ }	%% fin paper
+ \book {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Hautbois1.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Hautbois1.ly
+index d754bcaf28..21a2217786 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Hautbois1.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Hautbois1.ly
+@@ -21,7 +21,6 @@
+     " "
+   }
+   oddFooterMarkup = \markup \fill-line \teeny { \fromproperty #'header:copyright }
+-  ragged-last-bottom = ##f
+   first-page-number = 2
+ }	%% fin paper
+ \book {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Hautbois2.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Hautbois2.ly
+index 6945ce8762..b6d106a51d 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Hautbois2.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Hautbois2.ly
+@@ -21,7 +21,6 @@
+     " "
+   }
+   oddFooterMarkup = \markup \fill-line \teeny { \fromproperty #'header:copyright }
+-  ragged-last-bottom = ##f
+   first-page-number = 2
+ }	%% fin paper
+ \book {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Piccolo.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Piccolo.ly
+index 2085d1945d..6d50a5b61d 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Piccolo.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Piccolo.ly
+@@ -21,7 +21,6 @@
+     " "
+   }
+   oddFooterMarkup = \markup \fill-line \teeny { \fromproperty #'header:copyright }
+-  ragged-last-bottom = ##f
+   % first-page-number = 2
+ }	%% fin paper
+ \book {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Tambour.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Tambour.ly
+index c787762bf4..6e1fbc9254 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Tambour.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Tambour.ly
+@@ -21,7 +21,6 @@
+     " "
+   }
+   oddFooterMarkup = \markup \fill-line \teeny { \fromproperty #'header:copyright }
+-  ragged-last-bottom = ##f
+   first-page-number = 2
+ }	%% fin paper
+ \book {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Timbales.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Timbales.ly
+index 989d26cbf0..5b5b98915c 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Timbales.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Timbales.ly
+@@ -21,7 +21,6 @@
+     " "
+   }
+   oddFooterMarkup = \markup \fill-line \teeny { \fromproperty #'header:copyright }
+-  ragged-last-bottom = ##f
+   first-page-number = 2
+ }	%% fin paper
+ \book {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trombone1.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trombone1.ly
+index 87b20544fc..1ff76782a1 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trombone1.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trombone1.ly
+@@ -21,7 +21,6 @@
+     " "
+   }
+   oddFooterMarkup = \markup \fill-line \teeny { \fromproperty #'header:copyright }
+-  ragged-last-bottom = ##f
+   first-page-number = 2
+ }	%% fin paper
+ \book {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trombone2.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trombone2.ly
+index f531a0ae60..f984026dce 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trombone2.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trombone2.ly
+@@ -21,7 +21,6 @@
+     " "
+   }
+   oddFooterMarkup = \markup \fill-line \teeny { \fromproperty #'header:copyright }
+-  ragged-last-bottom = ##f
+   first-page-number = 2
+ }	%% fin paper
+ \book {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trombone3.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trombone3.ly
+index 496fcdefab..ef8c07c2dd 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trombone3.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trombone3.ly
+@@ -21,7 +21,6 @@
+     " "
+   }
+   oddFooterMarkup = \markup \fill-line \teeny { \fromproperty #'header:copyright }
+-  ragged-last-bottom = ##f
+   first-page-number = 2
+ }	%% fin paper
+ \book {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trompette1.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trompette1.ly
+index cf4ca71d2e..6f1d33ce3d 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trompette1.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trompette1.ly
+@@ -21,7 +21,6 @@
+     " "
+   }
+   oddFooterMarkup = \markup \fill-line \teeny { \fromproperty #'header:copyright }
+-  ragged-last-bottom = ##f
+   first-page-number = 2
+ }	%% fin paper
+ \book {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trompette2.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trompette2.ly
+index 289cc93149..f29f6a0da1 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trompette2.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trompette2.ly
+@@ -21,7 +21,6 @@
+     " "
+   }
+   oddFooterMarkup = \markup \fill-line \teeny { \fromproperty #'header:copyright }
+-  ragged-last-bottom = ##f
+   first-page-number = 2
+ }	%% fin paper
+ \book {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Violon1.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Violon1.ly
+index 97a8830870..43d2b38dcb 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Violon1.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Violon1.ly
+@@ -21,7 +21,6 @@
+     " "
+   }
+   oddFooterMarkup = \markup \fill-line \teeny { \fromproperty #'header:copyright }
+-  ragged-last-bottom = ##f
+   first-page-number = 2
+ }	%% fin paper
+ \book {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Violon2.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Violon2.ly
+index 0e640b0bfd..9e2420551c 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Violon2.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Violon2.ly
+@@ -21,7 +21,6 @@
+     " "
+   }
+   oddFooterMarkup = \markup \fill-line \teeny { \fromproperty #'header:copyright }
+-  ragged-last-bottom = ##f
+   first-page-number = 2
+ }	%% fin paper
+ \book {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Violoncelle.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Violoncelle.ly
+index f10828de13..cb76df647d 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Violoncelle.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Violoncelle.ly
+@@ -21,7 +21,6 @@
+     " "
+   }
+   oddFooterMarkup = \markup \fill-line \teeny { \fromproperty #'header:copyright }
+-  ragged-last-bottom = ##f
+   first-page-number = 2
+ }	%% fin paper
+ \book {

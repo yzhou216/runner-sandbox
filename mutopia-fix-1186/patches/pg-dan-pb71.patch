@@ -1,0 +1,13 @@
+diff --git i/ftp/DandrieuJ/Dandrieu_Offertoire/Dandrieu_Offertoire.ly w/ftp/DandrieuJ/Dandrieu_Offertoire/Dandrieu_Offertoire.ly
+index e0f50c90d9..d1875c92f4 100644
+--- i/ftp/DandrieuJ/Dandrieu_Offertoire/Dandrieu_Offertoire.ly
++++ w/ftp/DandrieuJ/Dandrieu_Offertoire/Dandrieu_Offertoire.ly
+@@ -68,7 +68,7 @@ soprano = \relative do'' {
+   \once \override Score.MetronomeMark #'transparent = ##t \tempo 2 = 92
+   \once\override Voice.TextScript #'extra-offset = #'( -4 . 2) s1^\markup{ "Marqué."}
+   s1*5
+-  fa'4\rest re4 do4 la4 \pageBreak
++  fa'4\rest re4 do4 la4
+   fa'4 ^\mordent fa4 fa4 sol8 fa8
+   mi4 mi4 mi4 fa8 mi8
+   %  25 :

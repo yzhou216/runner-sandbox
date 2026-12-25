@@ -1,0 +1,24 @@
+diff --git i/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Score-1.ly w/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Score-1.ly
+index f2dfca1d3b..f538b8d7b6 100644
+--- i/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Score-1.ly
++++ w/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Score-1.ly
+@@ -6,7 +6,6 @@
+ 
+ \paper{
+   #(define page-breaking ly:minimal-breaking)
+-  top-margin = 5\mm
+   bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+diff --git i/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Score-3.ly w/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Score-3.ly
+index c697a38d81..511805bdda 100644
+--- i/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Score-3.ly
++++ w/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Score-3.ly
+@@ -6,7 +6,6 @@
+ 
+ \paper{
+   #(define page-breaking ly:minimal-breaking)
+-  top-margin = 5\mm
+   bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm

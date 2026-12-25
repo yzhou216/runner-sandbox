@@ -1,0 +1,82 @@
+diff --git i/ftp/KoppraschG/O6/KoppraschEtudesOp6/KoppraschEtudesOp6-lys/kopp05.ily w/ftp/KoppraschG/O6/KoppraschEtudesOp6/KoppraschEtudesOp6-lys/kopp05.ily
+index ed31df40c4..339352ad23 100644
+--- i/ftp/KoppraschG/O6/KoppraschEtudesOp6/KoppraschEtudesOp6-lys/kopp05.ily
++++ w/ftp/KoppraschG/O6/KoppraschEtudesOp6/KoppraschEtudesOp6-lys/kopp05.ily
+@@ -5,45 +5,45 @@ koppFive = \relative c''
+   {
+     \tupletSpan 4
+     \tuplet 3/2 {
+-      c8( \repeat unfold 5 {d c} d) | \noBreak
+-      e8( \repeat unfold 5 {d e} d) | \noBreak
++      c8( \repeat unfold 5 {d c} d) | 
++      e8( \repeat unfold 5 {d e} d) | 
+       c8( \repeat unfold 5 {d c} d)
+-    } | \noBreak
+-    e2 r | \break
++    } | 
++    e2 r | 
+     \tuplet 3/2 {
+-      d8( \repeat unfold 5 {e d} e) | \noBreak
+-      f8( \repeat unfold 5 {e f} e) | \noBreak
++      d8( \repeat unfold 5 {e d} e) | 
++      f8( \repeat unfold 5 {e f} e) | 
+       d8( \repeat unfold 5 {e d} e)
+-    } | \noBreak
+-    c2 r | \break
++    } | 
++    c2 r | 
+     \tuplet 3/2 {
+-      e8( \repeat unfold 5 {f e} f | \noBreak
+-      g8 \repeat unfold 5 {f g} f | \noBreak
++      e8( \repeat unfold 5 {f e} f | 
++      g8 \repeat unfold 5 {f g} f | 
+       e8 \repeat unfold 5 {f e} f)
+-    } | \noBreak
+-    d2 r | \break
++    } | 
++    d2 r | 
+     \tuplet 3/2 {
+-      d8( \repeat unfold 5 {e d} e | \noBreak
+-      f8 \repeat unfold 5 {e f} e | \noBreak
++      d8( \repeat unfold 5 {e d} e | 
++      f8 \repeat unfold 5 {e f} e | 
+       d8 \repeat unfold 5 {e d} e)
+-    } | \noBreak
+-    c2 r | \break
++    } | 
++    c2 r | 
+ 
+-    c16( \repeat unfold 7 {d c} d) | \noBreak
+-    e16( \repeat unfold 7 {d e} d) | \noBreak
+-    c16( \repeat unfold 7 {d c} d) | \noBreak
+-    e2 r | \break
+-    d16( \repeat unfold 7 {e d} e | \noBreak
+-    f16 \repeat unfold 7 {e f} e | \noBreak
+-    d16 \repeat unfold 7 {e d} e) | \noBreak
+-    c2 r | \break
+-    e16( \repeat unfold 7 {f e} f | \noBreak
+-    g16 \repeat unfold 7 {f g} f | \noBreak
+-    e16 \repeat unfold 7 {f e} f) | \noBreak
+-    d2 r | \break
+-    d16( \repeat unfold 7 {e d} e | \noBreak
+-    f16 \repeat unfold 7 {e f} e | \noBreak
+-    d16 \repeat unfold 7 {e d} e) | \noBreak
+-    c2 r | \break
++    c16( \repeat unfold 7 {d c} d) | 
++    e16( \repeat unfold 7 {d e} d) | 
++    c16( \repeat unfold 7 {d c} d) | 
++    e2 r | 
++    d16( \repeat unfold 7 {e d} e | 
++    f16 \repeat unfold 7 {e f} e | 
++    d16 \repeat unfold 7 {e d} e) | 
++    c2 r | 
++    e16( \repeat unfold 7 {f e} f | 
++    g16 \repeat unfold 7 {f g} f | 
++    e16 \repeat unfold 7 {f e} f) | 
++    d2 r | 
++    d16( \repeat unfold 7 {e d} e | 
++    f16 \repeat unfold 7 {e f} e | 
++    d16 \repeat unfold 7 {e d} e) | 
++    c2 r | 
+   }
+ }

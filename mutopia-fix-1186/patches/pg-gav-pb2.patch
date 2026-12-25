@@ -1,0 +1,13 @@
+diff --git i/ftp/MartiniGB/Gavotte/Gavotte.ly w/ftp/MartiniGB/Gavotte/Gavotte.ly
+index 077c214010..6a0fade830 100644
+--- i/ftp/MartiniGB/Gavotte/Gavotte.ly
++++ w/ftp/MartiniGB/Gavotte/Gavotte.ly
+@@ -242,7 +242,7 @@ right = \relative do'' {
+   si,8\<(la)si-. do-. re4.\!\f^\markup {\italic "ritard."}(do8)
+   \change Staff = "left"
+   \stemUp si4-3^(la8 sol la4\trill sol8 fad
+-  sol2)\fermata \bar "|." \pageBreak
++  sol2)\fermata \bar "|."
+ }
+ 
+ left = \relative do' {

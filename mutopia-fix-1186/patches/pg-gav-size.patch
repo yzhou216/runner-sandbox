@@ -1,0 +1,12 @@
+diff --git i/ftp/MartiniGB/Gavotte/Gavotte.ly w/ftp/MartiniGB/Gavotte/Gavotte.ly
+index 077c214010..77cc7447e9 100644
+--- i/ftp/MartiniGB/Gavotte/Gavotte.ly
++++ w/ftp/MartiniGB/Gavotte/Gavotte.ly
+@@ -32,7 +32,6 @@ tempoMark = {
+ }
+ 
+ global = {
+-  #(set-global-staff-size 19)
+   \accidentalStyle modern
+   \tempoMark
+   \key sol \major

@@ -1,0 +1,49 @@
+diff --git i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/cello1_1.ly w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/cello1_1.ly
+index 3ac9533bda..ee19459f05 100644
+--- i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/cello1_1.ly
++++ w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/cello1_1.ly
+@@ -352,7 +352,7 @@ FirstCelloFirstMovement =
+ FirstCelloFirstMovementTiming =
+ {
+   s1^\markup {" " \raise #4.0 \bold\huge "Allegro moderato ma con fuoco"} |
+-  s1*176 \pageBreak
++  s1*176
+   s1*63
+   s1^\markup{" " \raise #2.0 \bold\huge "poco rit."} |
+   s1*3 |
+diff --git i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/cello1_2.ly w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/cello1_2.ly
+index 9dd0883e0e..dcbef44dcb 100644
+--- i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/cello1_2.ly
++++ w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/cello1_2.ly
+@@ -114,6 +114,6 @@ FirstCelloSecondMovement =
+ FirstCelloSecondMovementTiming =
+ {
+   s2.*1^\markup {" " \raise #4.0 \bold\huge "Andante"} |
+-  s2.*52 \pageBreak
++  s2.*52
+   s2.
+ }
+diff --git i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/cello1_3.ly w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/cello1_3.ly
+index d5d9eb6fde..ccf13f34c1 100644
+--- i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/cello1_3.ly
++++ w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/cello1_3.ly
+@@ -257,6 +257,6 @@ FirstCelloThirdMovement =
+ FirstCelloThirdMovementTiming =
+ {
+   s2^\markup {" " \raise #2.0 \bold\huge "Allegro leggierissimo"} |
+-  s2*74 \pageBreak
+-  s2*138 \pageBreak
++  s2*74
++  s2*138
+ }
+diff --git i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/cello1_4.ly w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/cello1_4.ly
+index d3ce666743..e375e3bca9 100644
+--- i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/cello1_4.ly
++++ w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/cello1_4.ly
+@@ -401,5 +401,5 @@ FirstCelloFourthMovement =
+ FirstCelloFourthMovementTiming =
+ {
+   s1*4^\markup {" " \raise #4.0 \bold\huge "Presto"} |
+-  s1*184 \pageBreak
++  s1*184
+ }

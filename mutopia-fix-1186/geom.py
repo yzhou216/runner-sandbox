@@ -5,7 +5,7 @@
 # Vector geometry of the ink of a LilyPond PDF page: each glyph as the
 # polygon of its outline from the embedded font, each path as the polygon
 # of its fill and of its stroke, with its width, caps, joins, and dashes,
-# less what a later white fill or white glyph covers.  Each object gets a
+# with what a later white fill or white glyph covers noted.  Each object gets a
 # class from its glyph name or from its shape and the staves of the page.
 import io
 import math
@@ -528,15 +528,18 @@ def page_objects(doc, page, fonts):
             h = o["geom"].bounds[3] - o["geom"].bounds[1]
             o["cls"] = "timesig" if st and h > 1.5 * st["ss"] else "fing"
     objs += glyphs
-    # Erase what a later white object covers
+    # Ink that a later white object covers, as under a whiteout, stays
+    # ink: keep each object whole and note the part that is covered, so
+    # that a contact there can be labelled
+    for o in objs:
+        o["covered"] = EMPTY
     if erasers:
         tree = shapely.STRtree([o["geom"] for o in objs])
         for seq, eg in erasers:
             for i in tree.query(eg):
                 o = objs[i]
                 if o["seqno"] < seq and o["geom"].intersects(eg):
-                    o["geom"] = valid(o["geom"].difference(eg))
-        objs = [o for o in objs if not o["geom"].is_empty]
+                    o["covered"] = valid(o["covered"].union(o["geom"].intersection(eg)))
     return objs, staves, ss, erasers
 
 
@@ -545,7 +548,6 @@ for a, bs in {
     "staff": ["head", "acc", "clef", "timesig", "rest", "flag", "stem", "bar", "beam", "curve", "arp", "brtip"],
     # A slur or tie on a ledger line counts as a contact
     "ledger": ["head", "stem", "ledger", "rest"],
-    "head": ["head"],
     "stem": ["flag", "beam"],
     "bar": ["bar", "brtip", "curve", "dashed", "diag"],
     "timesig": ["timesig"],

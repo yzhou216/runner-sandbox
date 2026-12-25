@@ -1,0 +1,4345 @@
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/Common/Paper-pocket.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/Common/Paper-pocket.ly
+index 37389547c5..5188f80e90 100644
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/Common/Paper-pocket.ly
++++ w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/Common/Paper-pocket.ly
+@@ -70,7 +70,6 @@
+   % 120 par défaut
+ 
+   % détermine l’espacement entre un titre ou un markup de premier niveau, et le système qui le suit.
+-  markup-system-spacing = #'((basic-distance . 0.5) (padding . 0.5) (stretchability . 15))  % 15 30 par défaut
+ 
+   % détermine l’espacement entre le dernier système et le titre ou markup de haut niveau qui le suit.
+   score-markup-spacing = #'((basic-distance . 0.5) (padding . 0.5) (stretchability . 25))   % 40 60 par défaut
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_conductor.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_conductor.ly
+deleted file mode 100644
+index 038e0fc0f0..0000000000
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_conductor.ly
++++ /dev/null
+@@ -1,535 +0,0 @@
+-%{
+-  ***********************************************************************
+-  * Dvořák - Symphony nr 7                                              *
+-  *                                                                     *
+-  * encodage par J.F. Lucarelli                                         *
+-  * 18/11/12 - 01/11/2013                                               *
+-  * Ver 0.0 : 04/09/2013                                                *
+-  * Ver 1.0 : 01/11/2013                                                *
+-  *                                                                     *
+-  * Symphonie n°7 : Conductrice                                         *
+-  *                                                                     *
+-  * *******************************                                     *
+-  * *   Fichier principal         *                                     *
+-  * *******************************                                     *
+-  *                                                                     *
+-  ***********************************************************************
+-%}
+-
+-\include "Common/Version.ly"
+-\include "Common/Fonctions.ly"
+-
+-% #(set-default-paper-size "a4")
+-
+-\include "Common/Paper-conductor.ly"
+-\include "Common/Variables.ly"
+-
+-aII = ^\markup {\bold a2}
+-aIIP = ^\markup {}
+-
+-\include "Common/Declarations.ly"
+-\include "Common/Dimension-conductor.ly"
+-
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_Tempi.ly"	% tempi
+-
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Flauto_G_I_II.ly"
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Oboe_G_I_II.ly"
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Clarinetto_G_I_II.ly"
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Fagotto_G_I_II.ly"
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_G_I_II.ly"
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_G_III_IV.ly"
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Tromba_G_I_II.ly"
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Trombone_G_I_II.ly"
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Trombone_III.ly"
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Timpani.ly"
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violino_I.ly"
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violino_II.ly"
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Viola.ly"
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violoncello.ly"
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Contrabasso.ly"
+-
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_Staves.ly"
+-
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_Tempi.ly"	% tempi
+-
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Flauto_G_I_II.ly"
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Oboe_G_I_II.ly"
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Clarinetto_G_I_II.ly"
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Fagotto_G_I_II.ly"
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_G_I_II.ly"
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_G_III_IV.ly"
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Tromba_G_I_II.ly"
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Trombone_G_I_II.ly"
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Trombone_III.ly"
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Timpani.ly"
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violino_I.ly"
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violino_II.ly"
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Viola.ly"
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violoncello.ly"
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Contrabasso.ly"
+-
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_Staves.ly"
+-
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_Tempi.ly"	% tempi
+-
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Flauto_G_I_II.ly"
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Piccolo.ly"
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Oboe_G_I_II.ly"
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Clarinetto_G_I_II.ly"
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Fagotto_G_I_II.ly"
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Corno_G_I_II.ly"
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Corno_G_III_IV.ly"
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Tromba_G_I_II.ly"
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Timpani.ly"
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Violino_I.ly"
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Violino_II.ly"
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Viola.ly"
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-VioloncelloI.ly"
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-VioloncelloII.ly"
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Contrabasso.ly"
+-
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_Staves.ly"
+-
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_Tempi.ly"	% tempi
+-
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Flauto_G_I_II.ly"
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Flauto_G_II.ly"
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Oboe_G_I_II.ly"
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Clarinetto_G_I_II.ly"
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Fagotto_G_I_II.ly"
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_G_I_II.ly"
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_G_III_IV.ly"
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Tromba_G_I_II.ly"
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Trombone_G_I_II.ly"
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Trombone_III.ly"
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Timpani.ly"
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violino_I.ly"
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violino_II.ly"
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Viola.ly"
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violoncello.ly"
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Contrabasso.ly"
+-
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_Staves.ly"
+-
+-\include "Common/Couverture-conductor.ly"
+-
+-Footer = \markup {\raise #3 \abs-fontsize #8 \hspace #70 {\thisCatalogIdentification " "  \thisRevision}}
+-
+-\book {
+-
+-  % Couverture
+-
+-  \bookpart {
+-    \CouvertureA
+-  }
+-
+-  % Page blanche
+-
+-  \bookpart {
+-    \paper {
+-      print-page-number = ##f
+-    }
+-    \markup {\null}
+-  }
+-
+-  % Table des matières
+-
+-  \bookpart {
+-    \paper {
+-      print-page-number = ##f
+-    }
+-    \PageToc
+-  }
+-
+-  % Orchestration
+-
+-  \bookpart {
+-    \paper {
+-      print-page-number = ##f
+-    }
+-    \PageOrch
+-  }
+-
+-  % Remarques éditoriales
+-
+-  \bookpart {
+-    \paper {
+-      print-page-number = ##t
+-    }
+-    \EditorialRemark
+-  }
+-
+-  % Page blanche
+-
+-  \bookpart {
+-    \paper {
+-      print-page-number = ##f
+-    }
+-    \markup {\null}
+-  }
+-
+-  % Mouvements
+-
+-  \bookpart {
+-    % autoriser les headers et footers
+-    \paper {
+-      print-page-number = ##t
+-      oddFooterMarkup = \Footer
+-      evenFooterMarkup = \Footer
+-    }
+-
+-    \include "DvorakSYMPH7M1/DvorakSYMPH7M1_Titre_Pri.ly"	% titres
+-
+-    \label #'MvmtI
+-    \score {
+-      \keepWithTag #'conductorScore
+-      <<
+-        \new StaffGroup
+-        <<
+-          \staffSgMaFlautoIAII
+-          \staffSgMaOboeIAII
+-          \staffSgMaClarinettoIAII
+-          \staffSgMaFagottoIAII
+-        >>
+-        \new StaffGroup
+-        <<
+-          \new GrandStaff
+-          <<
+-            \staffSgMaCornoIAII
+-            \staffSgMaCornoIIIAIV
+-          >>
+-          \staffSgMaTrombaIAII
+-          \new GrandStaff
+-          <<
+-            \staffSgMaTromboneIAII
+-            \staffSgMaTromboneIII
+-          >>
+-        >>
+-        \staffSgMaTimpani
+-        \new StaffGroup
+-        <<
+-          \new GrandStaff
+-          <<
+-            \staffSgMaViolinoI
+-            \staffSgMaViolinoII
+-          >>
+-          \staffSgMaViola
+-          \staffSgMaVioloncello
+-          \staffSgMaContrabasso
+-        >>
+-      >>
+-
+-      \layout {
+-        \context {
+-          \Score
+-          \override BarLine #'layer = #-4
+-        }
+-        \context {
+-          \Staff
+-          \override BarLine #'layer = #-4
+-        }
+-        \context {
+-          \Voice
+-          \override TextScript #'whiteout = ##t
+-          \override TextScript #'layer = #4
+-          \override DynamicText #'whiteout = ##t
+-          \override DynamicText #'layer = #4
+-          \override DynamicTextSpanner #'whiteout = ##t
+-          \override DynamicTextSpanner #'layer = #4
+-        }
+-      }
+-      \midi {}
+-    }
+-  }
+-
+-  \bookpart {
+-    \paper {
+-      print-page-number = ##t
+-      oddFooterMarkup = \Footer
+-      evenFooterMarkup = \Footer
+-    }
+-    \header {
+-      title = " "
+-      subtitle = " "
+-      composer = " "
+-      opus = " "
+-      subsubtitle = \markup {\center-column {\fontsize #6 \lower #10 "-- II --"}}
+-      copyright = " "
+-    }
+-    \label #'MvmtII
+-    \score {
+-      \keepWithTag #'conductorScore
+-      <<
+-        \new StaffGroup
+-        <<
+-          \staffSgMbFlautoIAII
+-          \staffSgMbOboeIAII
+-          \staffSgMbClarinettoIAII
+-          \staffSgMbFagottoIAII
+-        >>
+-        \new StaffGroup
+-        <<
+-          \new GrandStaff
+-          <<
+-            \staffSgMbCornoIAII
+-            \staffSgMbCornoIIIAIV
+-          >>
+-          \staffSgMbTrombaIAII
+-          \new GrandStaff
+-          <<
+-            \staffSgMbTromboneIAII
+-            \staffSgMbTromboneIII
+-          >>
+-        >>
+-        \staffSgMbTimpani
+-        \new StaffGroup
+-        <<
+-          \new GrandStaff
+-          <<
+-            \staffSgMbViolinoI
+-            \staffSgMbViolinoII
+-          >>
+-          \staffSgMbViola
+-          \staffSgMbVioloncello
+-          \staffSgMbContrabasso
+-        >>
+-      >>
+-
+-      \layout {
+-        \context {
+-          \Score
+-          \override BarLine #'layer = #-4
+-        }
+-        \context {
+-          \Staff
+-          \override BarLine #'layer = #-4
+-        }
+-        \context {
+-          \Voice
+-          \override TextScript #'whiteout = ##t
+-          \override TextScript #'layer = #4
+-          \override DynamicText #'whiteout = ##t
+-          \override DynamicText #'layer = #4
+-          \override DynamicTextSpanner #'whiteout = ##t
+-          \override DynamicTextSpanner #'layer = #4
+-        }
+-      }
+-      \midi {}
+-    }
+-  }
+-
+-  \bookpart {
+-    \paper {
+-      print-page-number = ##t
+-      oddFooterMarkup = \Footer
+-      evenFooterMarkup = \Footer
+-    }
+-    \header {
+-      title = " "
+-      subtitle = " "
+-      composer = " "
+-      opus = " "
+-      subsubtitle = \markup {\center-column {\fontsize #6 \lower #10 "-- III --"}}
+-      copyright = " "
+-    }
+-    \label #'MvmtIII
+-    \score {
+-      \keepWithTag #'conductorScore
+-      <<
+-        \new StaffGroup
+-        <<
+-          % Flûtes : dédoublée pendant 3 mesures pour remplacement par le piccolo
+-          \new GrandStaff
+-          <<
+-            \staffSgMcFlautoIAII
+-            \staffSgMcPiccolo
+-          >>
+-          \staffSgMcOboeIAII
+-          \staffSgMcClarinettoIAII
+-          \staffSgMcFagottoIAII
+-        >>
+-        \new StaffGroup
+-        <<
+-          \new GrandStaff
+-          <<
+-            \staffSgMcCornoIAII
+-            \staffSgMcCornoIIIAIV
+-          >>
+-          \staffSgMcTrombaIAII
+-        >>
+-        \staffSgMcTimpani
+-        \new StaffGroup
+-        <<
+-          \new GrandStaff
+-          <<
+-            \staffSgMcViolinoI
+-            \staffSgMcViolinoII
+-          >>
+-          \staffSgMcViola
+-          \new GrandStaff
+-          <<
+-            % Violoncelles : comprennent temporairement deux parties.
+-            \staffSgMcVioloncelloI
+-            \staffSgMcVioloncelloII
+-          >>
+-          \staffSgMcContrabasso
+-        >>
+-      >>
+-
+-      \layout {
+-        % Violoncelles : comprennent temporairement deux parties. Il faut masquer les portées vides ailleurs,
+-        % et restaurer la visibilité des autres portées vides (via le fichier staves.ly)
+-        % Flûtes : comprennent temporairement deux parties. Il faut masquer les portées vides ailleurs,
+-        % et restaurer la visibilité des autres portées vides (via le fichier staves.ly)
+-        \context {
+-          \RemoveEmptyStaffContext
+-          \override VerticalAxisGroup #'remove-first = ##t
+-        }
+-        \context {
+-          \Score
+-          \override BarLine #'layer = #-4
+-        }
+-        \context {
+-          \Staff
+-          \override BarLine #'layer = #-4
+-        }
+-        \context {
+-          \Voice
+-          \override TextScript #'whiteout = ##t
+-          \override TextScript #'layer = #4
+-          \override DynamicText #'whiteout = ##t
+-          \override DynamicText #'layer = #4
+-          \override DynamicTextSpanner #'whiteout = ##t
+-          \override DynamicTextSpanner #'layer = #4
+-        }
+-      }
+-      \midi {}
+-    }
+-  }
+-
+-  \bookpart {
+-    \paper {
+-      print-page-number = ##t
+-      oddFooterMarkup = \Footer
+-      evenFooterMarkup = \Footer
+-    }
+-    \header {
+-      title = " "
+-      subtitle = " "
+-      composer = " "
+-      opus = " "
+-      subsubtitle = \markup {\center-column {\fontsize #6 \lower #10 "-- IV --"}}
+-      copyright = " "
+-    }
+-    \label #'MvmtIV
+-    \score {
+-      \keepWithTag #'conductorScore
+-      <<
+-        \new StaffGroup
+-        <<
+-          \new GrandStaff
+-          <<
+-            \staffSgMdFlautoIAII
+-            \staffSgMdFlautoIIB
+-          >>
+-          \staffSgMdOboeIAII
+-          \staffSgMdClarinettoIAII
+-          \staffSgMdFagottoIAII
+-        >>
+-        \new StaffGroup
+-        <<
+-          \new GrandStaff
+-          <<
+-            \staffSgMdCornoIAII
+-            \staffSgMdCornoIIIAIV
+-          >>
+-          \staffSgMdTrombaIAII
+-          \new GrandStaff
+-          <<
+-            \staffSgMdTromboneIAII
+-            \staffSgMdTromboneIII
+-          >>
+-        >>
+-        \staffSgMdTimpani
+-        \new StaffGroup
+-        <<
+-          \new GrandStaff
+-          <<
+-            \staffSgMdViolinoI
+-            \staffSgMdViolinoII
+-          >>
+-          \staffSgMdViola
+-          \staffSgMdVioloncello
+-          \staffSgMdContrabasso
+-        >>
+-      >>
+-
+-      \layout {
+-        % Flûtes : comprennent temporairement deux parties. Il faut masquer les portées vides ailleurs,
+-        % et restaurer la visibilité des autres portées vides (via le fichier staves.ly)
+-        \context {
+-          \RemoveEmptyStaffContext
+-          \override VerticalAxisGroup #'remove-first = ##t
+-        }
+-        \context {
+-          \Score
+-          \override BarLine #'layer = #-4
+-        }
+-        \context {
+-          \Staff
+-          \override BarLine #'layer = #-4
+-        }
+-        \context {
+-          \Voice
+-          \override TextScript #'whiteout = ##t
+-          \override TextScript #'layer = #4
+-          \override DynamicText #'whiteout = ##t
+-          \override DynamicText #'layer = #4
+-          \override DynamicTextSpanner #'whiteout = ##t
+-          \override DynamicTextSpanner #'layer = #4
+-        }
+-      }
+-      \midi {}
+-    }
+-  }
+-
+-  % suppression de la \tagline, elle est comprise dans la couverture D
+-  \header {
+-    tagline = ##f
+-  }
+-
+-  % Pages blanches éventuelle - il faut arriver à un multiple de 2
+-  \bookpart {
+-    \paper {
+-      print-page-number = ##f
+-    }
+-    \markup {\null}
+-  }
+-
+-  % Couverture 3
+-
+-  \bookpart {
+-    \paper {
+-      % Pas d'encadrement, cadrage constitué par les marges
+-      print-page-number = ##f
+-    }
+-    \CouvertureC
+-  }
+-
+-  % Page blanche
+-  \bookpart {
+-    \paper {
+-      print-page-number = ##f
+-    }
+-    \markup {\null}
+-  }
+-
+-  % Couverture 4
+-
+-  \bookpart {
+-    \paper {
+-      print-page-number = ##f
+-    }
+-    \CouvertureD
+-  }
+-}
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Clarinetto_I.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Clarinetto_I.ly
+deleted file mode 100644
+index 66e8e906f4..0000000000
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Clarinetto_I.ly
++++ /dev/null
+@@ -1,168 +0,0 @@
+-%{
+-  ***********************************************************************
+-  * Dvořák - Symphony nr 7                                              *
+-  *                                                                     *
+-  * encodage par J.F. Lucarelli                                         *
+-  * 18/11/12 - 01/11/2013                                               *
+-  * Ver 0.0 : 04/09/2013                                                *
+-  * Ver 1.0 : 01/11/2013                                                *
+-  *                                                                     *
+-  * Symphonie n°7 : parties séparées : Clarinette I                     *
+-  *                                                                     *
+-  * *******************************                                     *
+-  * * Fichier principal           *                                     *
+-  * *******************************                                     *
+-  *                                                                     *
+-  ***********************************************************************
+-%}
+-
+-
+-\include "Common/Version.ly"
+-\include "Common/Fonctions.ly"
+-\include "Common/Variables.ly"
+-
+-\include "Common/Declarations.ly"
+-\include "Common/Dimension-parts.ly"
+-
+-Part = "Clarinetto I"
+-PartShort = "Cl1"
+-
+-\include "Common/Paper-parts.ly"
+-\include "Common/Header_parts.ly"	% titres
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Clarinetto_I_II.ly"
+-
+-% Citations
+-% Clarinette déjà inclus
+-\addQuote scoreSgMaClarinettoII { \keepWithTag #'quoteClarinettoI \quoteScoreSgMaClarinettoII }
+-
+-staffSgMaClarinettoI = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMaClarinettoI}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Clarinetto_I_II.ly"
+-
+-% Citations
+-
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Flauto_I_II.ly"
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violino_I.ly"
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violoncello.ly"
+-\addQuote scoreSgMbFlautoI { \keepWithTag #'quoteClarinettoI \quoteScoreSgMbFlautoI }
+-\addQuote scoreSgMbClarinettoII { \keepWithTag #'quoteClarinettoI \quoteScoreSgMbClarinettoII }
+-\addQuote scoreSgMbViolinoI { \keepWithTag #'quoteClarinettoI \quoteScoreSgMbViolinoI }
+-\addQuote scoreSgMbVioloncello { \keepWithTag #'quoteClarinettoI \quoteScoreSgMbVioloncello }
+-
+-
+-staffSgMbClarinettoI = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMbClarinettoI}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Clarinetto_I_II.ly"
+-
+-% Citations
+-% Clarinette déjà inclus
+-\addQuote scoreSgMcClarinettoII { \keepWithTag #'quoteClarinettoI \quoteScoreSgMcClarinettoII }
+-
+-
+-staffSgMcClarinettoI = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMcClarinettoI}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Clarinetto_I_II.ly"
+-
+-% Citations
+-% Clarinette déjà inclu
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_I_II.ly"
+-\addQuote scoreSgMdCornoI { \keepWithTag #'quoteClarinettoI \quoteScoreSgMdCornoI }
+-\addQuote scoreSgMdClarinettoII { \keepWithTag #'quoteClarinettoI \quoteScoreSgMdClarinettoII }
+-
+-staffSgMdClarinettoI = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMdClarinettoI}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-%{
+-  On peut forcer manuellement l'espacement horizontal en insérant dans les layouts le texte suivant :
+-  \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-  La valeur de 16 est correcte pour les mouvements 1 et 4, 32 pour le second mouvement, et 8 pour le 3ième mouvement
+-%}
+-
+-% Partition proprement dite
+-
+-\book {
+-  \label #'MvmtI
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "I"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMaClarinettoI
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtII
+-  \markup {\fill-line {\fontsize #3 \lower#10 \bold "II"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMbClarinettoI
+-    \layout {
+-      \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtIII
+-  \markup {\fill-line {\fontsize #3 \lower#10 \bold "III"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMcClarinettoI
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtIV
+-  \markup {\fill-line {\fontsize #3 \lower#10 \bold "IV "}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMdClarinettoI
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-}
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Clarinetto_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Clarinetto_II.ly
+deleted file mode 100644
+index 2205dea359..0000000000
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Clarinetto_II.ly
++++ /dev/null
+@@ -1,163 +0,0 @@
+-%{
+-  ***********************************************************************
+-  * Dvořák - Symphony nr 7                                              *
+-  *                                                                     *
+-  * encodage par J.F. Lucarelli                                         *
+-  * 18/11/12 - 01/11/2013                                               *
+-  * Ver 0.0 : 04/09/2013                                                *
+-  * Ver 1.0 : 01/11/2013                                                *
+-  *                                                                     *
+-  * Symphonie n°7 : parties séparées : Clarinette 2                     *
+-  *                                                                     *
+-  * ******************************                                      *
+-  * *   Fichier principal        *                                      *
+-  * ******************************                                      *
+-  *                                                                     *
+-  ***********************************************************************
+-%}
+-
+-\include "Common/Version.ly"
+-\include "Common/Fonctions.ly"
+-\include "Common/Variables.ly"
+-
+-\include "Common/Declarations.ly"
+-\include "Common/Dimension-parts.ly"
+-
+-Part = "Clarinetto II"
+-PartShort = "Cl2"
+-
+-\include "Common/Paper-parts.ly"
+-\include "Common/Header_parts.ly"	% titres
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Clarinetto_I_II.ly"
+-
+-% Citations
+-% Clarinette déjà inclus
+-\addQuote scoreSgMaClarinettoI { \keepWithTag #'quoteClarinettoII \quoteScoreSgMaClarinettoI }
+-
+-staffSgMaClarinettoII = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMaClarinettoII}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Clarinetto_I_II.ly"
+-
+-% Citations
+-
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violino_I.ly"
+-\addQuote scoreSgMbClarinettoI { \keepWithTag #'quoteClarinettoII \quoteScoreSgMbClarinettoI }
+-\addQuote scoreSgMbViolinoI { \keepWithTag #'quoteClarinettoII \quoteScoreSgMbViolinoI }
+-
+-staffSgMbClarinettoII = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMbClarinettoII}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Clarinetto_I_II.ly"
+-
+-% Citations
+-% Clarinette déjà inclus
+-\addQuote scoreSgMcClarinettoI { \keepWithTag #'quoteClarinettoII \quoteScoreSgMcClarinettoI }
+-
+-staffSgMcClarinettoII = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMcClarinettoII}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Clarinetto_I_II.ly"
+-% Citations
+-% Clarinette déjà inclu
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Oboe_I_II.ly"
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_I_II.ly"
+-\addQuote scoreSgMdOboeI { \keepWithTag #'quoteClarinettoII \quoteScoreSgMdOboeI }
+-\addQuote scoreSgMdCornoI { \keepWithTag #'quoteClarinettoII \quoteScoreSgMdCornoI }
+-\addQuote scoreSgMdClarinettoI { \keepWithTag #'quoteClarinettoII \quoteScoreSgMdClarinettoI }
+-
+-
+-staffSgMdClarinettoII = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMdClarinettoII}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-%{
+-  On peut forcer manuellement l'espacement horizontal en insérant dans les layouts le texte suivant :
+-  \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-  La valeur de 16 est correcte pour les mouvements 1 et 4, 32 pour le second mouvement, et 8 pour le 3ième mouvement
+-%}
+-
+-% Partition proprement dite
+-
+-\book {
+-  \label #'MvmtI
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "I"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMaClarinettoII
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtII
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "II"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMbClarinettoII
+-    \layout {
+-      \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtIII
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "III"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMcClarinettoII
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtIV
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "IV "}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMdClarinettoII
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-}
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Contrabasso.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Contrabasso.ly
+deleted file mode 100644
+index 1c110aad23..0000000000
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Contrabasso.ly
++++ /dev/null
+@@ -1,150 +0,0 @@
+-%{
+-  ***********************************************************************
+-  * Dvořák - Symphony nr 7                                              *
+-  *                                                                     *
+-  * encodage par J.F. Lucarelli                                         *
+-  * 18/11/12 - 01/11/2013                                               *
+-  * Ver 0.0 : 04/09/2013                                                *
+-  * Ver 1.0 : 01/11/2013                                                *
+-  *                                                                     *
+-  * Symphonie n°7 : parties séparées : Contrebasse                      *
+-  *                                                                     *
+-  * ******************************                                      *
+-  * *   Fichier principal        *                                      *
+-  * ******************************                                      *
+-  *                                                                     *
+-  ***********************************************************************
+-%}
+-
+-\include "Common/Version.ly"
+-\include "Common/Fonctions.ly"
+-\include "Common/Variables.ly"
+-
+-\include "Common/Declarations.ly"
+-\include "Common/Dimension-parts.ly"
+-
+-Part = "Contrabassi"
+-PartShort = "Cb"
+-
+-\include "Common/Paper-parts.ly"
+-\include "Common/Header_parts.ly"	% titres
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Contrabasso.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violoncello.ly"
+-\addQuote scoreSgMaVioloncello { \keepWithTag #'quoteContrabasso \quoteScoreSgMaVioloncello }
+-
+-staffSgMaContrabasso = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMaContrabasso	}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Contrabasso.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_I_II.ly"
+-\addQuote scoreSgMbCornoII { \keepWithTag #'quoteContrabasso \quoteScoreSgMbCornoII }
+-
+-
+-staffSgMbContrabasso = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMbContrabasso}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Contrabasso.ly"
+-
+-staffSgMcContrabasso = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMcContrabasso}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Contrabasso.ly"
+-
+-staffSgMdContrabasso = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMdContrabasso}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-%{
+-  On peut forcer manuellement l'espacement horizontal en insérant dans les layouts le texte suivant :
+-  \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-  La valeur de 16 est correcte pour les mouvements 1 et 4, 32 pour le second mouvement, et 8 pour le 3ième mouvement
+-%}
+-
+-% Partition proprement dite
+-
+-\book {
+-  \label #'MvmtI
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "I"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMaContrabasso
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtII
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "II"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMbContrabasso
+-    \layout {
+-      \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtIII
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "III"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMcContrabasso
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtIV
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "IV "}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMdContrabasso
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-}
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Corno_I.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Corno_I.ly
+deleted file mode 100644
+index 6316fc55d7..0000000000
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Corno_I.ly
++++ /dev/null
+@@ -1,165 +0,0 @@
+-%{
+-  ***********************************************************************
+-  * Dvořák - Symphony nr 7                                              *
+-  *                                                                     *
+-  * encodage par J.F. Lucarelli                                         *
+-  * 18/11/12 - 01/11/2013                                               *
+-  * Ver 0.0 : 04/09/2013                                                *
+-  * Ver 1.0 : 01/11/2013                                                *
+-  *                                                                     *
+-  * Symphonie n°7 : parties séparées : Cor 1                            *
+-  *                                                                     *
+-  * ******************************                                      *
+-  * *   Fichier principal        *                                      *
+-  * ******************************                                      *
+-  *                                                                     *
+-  ***********************************************************************
+-%}
+-
+-\include "Common/Version.ly"
+-\include "Common/Fonctions.ly"
+-\include "Common/Variables.ly"
+-
+-\include "Common/Declarations.ly"
+-\include "Common/Dimension-parts.ly"
+-
+-Part = "Corno I"
+-PartShort = "Co1"
+-
+-\include "Common/Paper-parts.ly"
+-\include "Common/Header_parts.ly"	% titres
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_I_II.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Flauto_I_II.ly"
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_III_IV.ly"
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violoncello.ly"
+-\addQuote scoreSgMaFlautoI { \keepWithTag #'quoteCornoI \quoteScoreSgMaFlautoI }
+-\addQuote scoreSgMaCornoIII { \keepWithTag #'quoteCornoI \quoteScoreSgMaCornoIII }
+-\addQuote scoreSgMaVioloncello { \keepWithTag #'quoteCornoI \quoteScoreSgMaVioloncello }
+-
+-staffSgMaCornoI = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMaCornoI}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_I_II.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_III_IV.ly"
+-\addQuote scoreSgMbCornoII { \keepWithTag #'quoteCornoI \quoteScoreSgMbCornoII }
+-\addQuote scoreSgMbCornoIII { \keepWithTag #'quoteCornoI \quoteScoreSgMbCornoIII }
+-
+-staffSgMbCornoI = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMbCornoI}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Corno_I_II.ly"
+-% Citations
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Clarinetto_I_II.ly"
+-\addQuote scoreSgMcClarinettoI { \keepWithTag #'quoteCornoI \quoteScoreSgMcClarinettoI }
+-
+-staffSgMcCornoI = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMcCornoI}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_I_II.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Flauto_I_II.ly"
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_III_IV.ly"
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Clarinetto_I_II.ly"
+-\addQuote scoreSgMdFlautoI { \keepWithTag #'quoteCornoI \quoteScoreSgMdFlautoI }
+-\addQuote scoreSgMdClarinettoI { \keepWithTag #'quoteCornoI \quoteScoreSgMdClarinettoI }
+-\addQuote scoreSgMdCornoIII { \keepWithTag #'quoteCornoI \quoteScoreSgMdCornoIII }
+-
+-staffSgMdCornoI = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMdCornoI}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-%{
+-  On peut forcer manuellement l'espacement horizontal en insérant dans les layouts le texte suivant :
+-  \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-  La valeur de 16 est correcte pour les mouvements 1 et 4, 32 pour le second mouvement, et 8 pour le 3ième mouvement
+-%}
+-
+-% Partition proprement dite
+-
+-\book {
+-  \label #'MvmtI
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "I"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMaCornoI
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtII
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "II"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMbCornoI
+-    \layout {
+-      \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtIII
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "III"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMcCornoI
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtIV
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "IV "}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMdCornoI
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-}
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Corno_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Corno_II.ly
+deleted file mode 100644
+index cd8c5da3f0..0000000000
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Corno_II.ly
++++ /dev/null
+@@ -1,173 +0,0 @@
+-%{
+-  ***********************************************************************
+-  * Dvořák - Symphony nr 7                                              *
+-  *                                                                     *
+-  * encodage par J.F. Lucarelli                                         *
+-  * 18/11/12 - 01/11/2013                                               *
+-  * Ver 0.0 : 04/09/2013                                                *
+-  * Ver 1.0 : 01/11/2013                                                *
+-  *                                                                     *
+-  * Symphonie n°7 : parties séparées : Cor 2                            *
+-  *                                                                     *
+-  * ******************************                                      *
+-  * *   Fichier principal        *                                      *
+-  * ******************************                                      *
+-  *                                                                     *
+-  ***********************************************************************
+-%}
+-
+-\include "Common/Version.ly"
+-\include "Common/Fonctions.ly"
+-\include "Common/Variables.ly"
+-
+-\include "Common/Declarations.ly"
+-\include "Common/Dimension-parts.ly"
+-
+-Part = "Corno II"
+-PartShort = "Co2"
+-
+-\include "Common/Paper-parts.ly"
+-\include "Common/Header_parts.ly"	% titres
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_I_II.ly"
+-
+-% Citations
+-% Cor I déjà inclu
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_III_IV.ly"
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violoncello.ly"
+-\addQuote scoreSgMaCornoI { \keepWithTag #'quoteCornoII \quoteScoreSgMaCornoI }
+-\addQuote scoreSgMaCornoIV { \keepWithTag #'quoteCornoII \quoteScoreSgMaCornoIV }
+-\addQuote scoreSgMaVioloncello { \keepWithTag #'quoteCornoII \quoteScoreSgMaVioloncello }
+-
+-staffSgMaCornoII = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMaCornoII}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_I_II.ly"
+-
+-% Citations
+-
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Flauto_I_II.ly"
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Fagotto_I_II.ly"
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violino_I.ly"
+-\addQuote scoreSgMbFlautoI { \keepWithTag #'quoteCornoII \quoteScoreSgMbFlautoI }
+-\addQuote scoreSgMbCornoI { \keepWithTag #'quoteCornoII \quoteScoreSgMbCornoI }
+-\addQuote scoreSgMbFagottoI { \keepWithTag #'quoteCornoII \quoteScoreSgMbFagottoI }
+-\addQuote scoreSgMbViolinoI { \keepWithTag #'quoteCornoII \quoteScoreSgMbViolinoI }
+-
+-staffSgMbCornoII = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMbCornoII}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Corno_I_II.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Clarinetto_I_II.ly"
+-% Cor II déjà inclu
+-\addQuote scoreSgMcClarinettoI { \keepWithTag #'quoteCornoII \quoteScoreSgMcClarinettoI }
+-\addQuote scoreSgMcCornoI { \keepWithTag #'quoteCornoII \quoteScoreSgMcCornoI }
+-
+-staffSgMcCornoII = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMcCornoII}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_I_II.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Flauto_I_II.ly"
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_I_II.ly"
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_III_IV.ly"
+-\addQuote scoreSgMdFlautoI { \keepWithTag #'quoteCornoII \quoteScoreSgMdFlautoI }
+-\addQuote scoreSgMdCornoI { \keepWithTag #'quoteCornoII \quoteScoreSgMdCornoI }
+-\addQuote scoreSgMdCornoIII { \keepWithTag #'quoteCornoII \quoteScoreSgMdCornoIII }
+-
+-staffSgMdCornoII = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMdCornoII}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-%{
+-  On peut forcer manuellement l'espacement horizontal en insérant dans les layouts le texte suivant :
+-  \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-  La valeur de 16 est correcte pour les mouvements 1 et 4, 32 pour le second mouvement, et 8 pour le 3ième mouvement
+-%}
+-
+-% Partition proprement dite
+-
+-\book {
+-  \label #'MvmtI
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "I"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMaCornoII
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtII
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "II"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMbCornoII
+-    \layout {
+-      \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtIII
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "III"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMcCornoII
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtIV
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "IV "}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMdCornoII
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-}
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Corno_III.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Corno_III.ly
+deleted file mode 100644
+index eec6700787..0000000000
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Corno_III.ly
++++ /dev/null
+@@ -1,169 +0,0 @@
+-%{
+-  ***********************************************************************
+-  * Dvořák - Symphony nr 7                                              *
+-  *                                                                     *
+-  * encodage par J.F. Lucarelli                                         *
+-  * 18/11/12 - 01/11/2013                                               *
+-  * Ver 0.0 : 04/09/2013                                                *
+-  * Ver 1.0 : 01/11/2013                                                *
+-  *                                                                     *
+-  * Symphonie n°7 : parties séparées : Cor 3                            *
+-  *                                                                     *
+-  * ******************************                                      *
+-  * *   Fichier principal        *                                      *
+-  * ******************************                                      *
+-  *                                                                     *
+-  ***********************************************************************
+-%}
+-
+-\include "Common/Version.ly"
+-\include "Common/Fonctions.ly"
+-\include "Common/Variables.ly"
+-
+-\include "Common/Declarations.ly"
+-\include "Common/Dimension-parts.ly"
+-
+-Part = "Corno III"
+-PartShort = "Co3"
+-
+-\include "Common/Paper-parts.ly"
+-\include "Common/Header_parts.ly"	% titres
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_III_IV.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_I_II.ly"
+-\addQuote scoreSgMaCornoI { \keepWithTag #'quoteCornoIII \quoteScoreSgMaCornoI }
+-
+-staffSgMaCornoIII = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMaCornoIII}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_III_IV.ly"
+-
+-% Citations
+-
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Flauto_I_II.ly"
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Oboe_I_II.ly"
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Fagotto_I_II.ly"
+-\addQuote scoreSgMbFlautoI { \keepWithTag #'quoteCornoIII \quoteScoreSgMbFlautoI }
+-\addQuote scoreSgMbOboeI { \keepWithTag #'quoteCornoIII \quoteScoreSgMbOboeI }
+-\addQuote scoreSgMbFagottoI { \keepWithTag #'quoteCornoIII \quoteScoreSgMbFagottoI }
+-\addQuote scoreSgMbCornoIV { \keepWithTag #'quoteCornoIII \quoteScoreSgMbCornoIV }
+-
+-staffSgMbCornoIII = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMbCornoIII}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Corno_III_IV.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Corno_I_II.ly"
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Tromba_I_II.ly"
+-\addQuote scoreSgMcTrombaI { \keepWithTag #'quoteCornoIV \quoteScoreSgMcTrombaI }
+-\addQuote scoreSgMcCornoI { \keepWithTag #'quoteCornoIII \quoteScoreSgMcCornoI }
+-
+-staffSgMcCornoIII = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMcCornoIII}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_III_IV.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Oboe_I_II.ly"
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violino_I.ly"
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violoncello.ly"
+-\addQuote scoreSgMdOboeI { \keepWithTag #'quoteCornoIII \quoteScoreSgMdOboeI }
+-\addQuote scoreSgMdViolinoI { \keepWithTag #'quoteCornoIII \quoteScoreSgMdViolinoI }
+-\addQuote scoreSgMdVioloncello { \keepWithTag #'quoteCornoIII \quoteScoreSgMdVioloncello }
+-
+-staffSgMdCornoIII = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMdCornoIII}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-%{
+-  On peut forcer manuellement l'espacement horizontal en insérant dans les layouts le texte suivant :
+-  \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-  La valeur de 16 est correcte pour les mouvements 1 et 4, 32 pour le second mouvement, et 8 pour le 3ième mouvement
+-%}
+-
+-% Partition proprement dite
+-
+-\book {
+-  \label #'MvmtI
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "I"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMaCornoIII
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtII
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "II"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMbCornoIII
+-    \layout {
+-      \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtIII
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "III"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMcCornoIII
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtIV
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "IV "}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMdCornoIII
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-}
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Corno_IV.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Corno_IV.ly
+deleted file mode 100644
+index 946e8a392c..0000000000
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Corno_IV.ly
++++ /dev/null
+@@ -1,169 +0,0 @@
+-%{
+-  ***********************************************************************
+-  * Dvořák - Symphony nr 7                                              *
+-  *                                                                     *
+-  * encodage par J.F. Lucarelli                                         *
+-  * 18/11/12 - 01/11/2013                                               *
+-  * Ver 0.0 : 04/09/2013                                                *
+-  * Ver 1.0 : 01/11/2013                                                *
+-  *                                                                     *
+-  * Symphonie n°7 : parties séparées : Cor 4                            *
+-  *                                                                     *
+-  * ******************************                                      *
+-  * *   Fichier principal        *                                      *
+-  * ******************************                                      *
+-  *                                                                     *
+-  ***********************************************************************
+-%}
+-
+-\include "Common/Version.ly"
+-\include "Common/Fonctions.ly"
+-\include "Common/Variables.ly"
+-
+-\include "Common/Declarations.ly"
+-\include "Common/Dimension-parts.ly"
+-
+-Part = "Corno IV"
+-PartShort = "Co4"
+-
+-\include "Common/Paper-parts.ly"
+-\include "Common/Header_parts.ly"	% titres
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_III_IV.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_I_II.ly"
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_III_IV.ly"
+-\addQuote scoreSgMaCornoI { \keepWithTag #'quoteCornoIV \quoteScoreSgMaCornoI }
+-\addQuote scoreSgMaCornoIII { \keepWithTag #'quoteCornoIV \quoteScoreSgMaCornoIII }
+-
+-staffSgMaCornoIV = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMaCornoIV}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_III_IV.ly"
+-
+-% Citations
+-
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Oboe_I_II.ly"
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violino_I.ly"
+-\addQuote scoreSgMbOboeI { \keepWithTag #'quoteCornoIII \quoteScoreSgMbOboeI }
+-\addQuote scoreSgMbCornoIII { \keepWithTag #'quoteCornoIV \quoteScoreSgMbCornoIII }
+-\addQuote scoreSgMbViolinoI { \keepWithTag #'quoteCornoIV \quoteScoreSgMbViolinoI }
+-
+-staffSgMbCornoIV = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMbCornoIV}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Corno_III_IV.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Corno_I_II.ly"
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Tromba_I_II.ly"
+-\addQuote scoreSgMcCornoI { \keepWithTag #'quoteCornoIV \quoteScoreSgMcCornoI }
+-\addQuote scoreSgMcTrombaI { \keepWithTag #'quoteCornoIV \quoteScoreSgMcTrombaI }
+-
+-staffSgMcCornoIV = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMcCornoIV}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_III_IV.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_III_IV.ly"
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violino_I.ly"
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violoncello.ly"
+-\addQuote scoreSgMdCornoIII { \keepWithTag #'quoteCornoIV \quoteScoreSgMdCornoIII }
+-\addQuote scoreSgMdViolinoI { \keepWithTag #'quoteCornoIV \quoteScoreSgMdViolinoI }
+-\addQuote scoreSgMdVioloncello { \keepWithTag #'quoteCornoIV \quoteScoreSgMdVioloncello }
+-
+-staffSgMdCornoIV = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMdCornoIV}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-%{
+-  On peut forcer manuellement l'espacement horizontal en insérant dans les layouts le texte suivant :
+-  \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-  La valeur de 16 est correcte pour les mouvements 1 et 4, 32 pour le second mouvement, et 8 pour le 3ième mouvement
+-%}
+-
+-% Partition proprement dite
+-
+-\book {
+-  \label #'MvmtI
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "I"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMaCornoIV
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtII
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "II"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMbCornoIV
+-    \layout {
+-      \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtIII
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "III"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMcCornoIV
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtIV
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "IV "}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMdCornoIV
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-}
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Fagotto_I.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Fagotto_I.ly
+deleted file mode 100644
+index 0cb6d20623..0000000000
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Fagotto_I.ly
++++ /dev/null
+@@ -1,150 +0,0 @@
+-%{
+-  ***********************************************************************
+-  * Dvořák - Symphony nr 7                                              *
+-  *                                                                     *
+-  * encodage par J.F. Lucarelli                                         *
+-  * 18/11/12 - 01/11/2013                                               *
+-  * Ver 0.0 : 04/09/2013                                                *
+-  * Ver 1.0 : 01/11/2013                                                *
+-  *                                                                     *
+-  * Symphonie n°7 : parties séparées : Basson 1                         *
+-  *                                                                     *
+-  * ******************************                                      *
+-  * *   Fichier principal        *                                      *
+-  * ******************************                                      *
+-  *                                                                     *
+-  ***********************************************************************
+-%}
+-
+-\include "Common/Version.ly"
+-\include "Common/Fonctions.ly"
+-\include "Common/Variables.ly"
+-
+-\include "Common/Declarations.ly"
+-\include "Common/Dimension-parts.ly"
+-
+-Part = "Fagotto I"
+-PartShort = "Fg1"
+-
+-\include "Common/Paper-parts.ly"
+-\include "Common/Header_parts.ly"	% titres
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Fagotto_I_II.ly"
+-
+-staffSgMaFagottoI = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMaFagottoI}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Fagotto_I_II.ly"
+-
+-% citations
+-
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violoncello.ly"
+-\addQuote scoreSgMbVioloncello { \keepWithTag #'quoteFagottoII \quoteScoreSgMbVioloncello }
+-
+-staffSgMbFagottoI = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMbFagottoI}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Fagotto_I_II.ly"
+-
+-staffSgMcFagottoI = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMcFagottoI}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Fagotto_I_II.ly"
+-
+-% Citations
+-% Basson déja inclus
+-\addQuote scoreSgMdFagottoII { \keepWithTag #'quoteFagottoI \quoteScoreSgMdFagottoII }
+-
+-staffSgMdFagottoI = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMdFagottoI}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-%{
+-  On peut forcer manuellement l'espacement horizontal en insérant dans les layouts le texte suivant :
+-  \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-  La valeur de 16 est correcte pour les mouvements 1 et 4, 32 pour le second mouvement, et 8 pour le 3ième mouvement
+-%}
+-
+-% Partition proprement dite
+-
+-\book {
+-  \label #'MvmtI
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "I"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMaFagottoI
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtII
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "II"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMbFagottoI
+-    \layout {
+-      \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtIII
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "III"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMcFagottoI
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtIV
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "IV "}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMdFagottoI
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-}
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Fagotto_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Fagotto_II.ly
+deleted file mode 100644
+index 76b255c570..0000000000
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Fagotto_II.ly
++++ /dev/null
+@@ -1,145 +0,0 @@
+-%{
+-  ***********************************************************************
+-  * Dvořák - Symphony nr 7                                              *
+-  *                                                                     *
+-  * encodage par J.F. Lucarelli                                         *
+-  * 18/11/12 - 01/11/2013                                               *
+-  * Ver 0.0 : 04/09/2013                                                *
+-  * Ver 1.0 : 01/11/2013                                                *
+-  *                                                                     *
+-  * Symphonie n°7 : parties séparées : Basson 2                         *
+-  *                                                                     *
+-  * ******************************                                      *
+-  * *   Fichier principal        *                                      *
+-  * ******************************                                      *
+-  *                                                                     *
+-  ***********************************************************************
+-%}
+-
+-\include "Common/Version.ly"
+-\include "Common/Fonctions.ly"
+-\include "Common/Variables.ly"
+-
+-\include "Common/Declarations.ly"
+-\include "Common/Dimension-parts.ly"
+-
+-Part = "Fagotto II"
+-PartShort = "Fg2"
+-
+-\include "Common/Paper-parts.ly"
+-\include "Common/Header_parts.ly"	% titres
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Fagotto_I_II.ly"
+-
+-staffSgMaFagottoII = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMaFagottoII}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Fagotto_I_II.ly"
+-
+-staffSgMbFagottoII = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMbFagottoII}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Fagotto_I_II.ly"
+-
+-staffSgMcFagottoII = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMcFagottoII}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Fagotto_I_II.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_I_II.ly"
+-\addQuote scoreSgMdCornoI { \keepWithTag #'quoteFagottoII \quoteScoreSgMdCornoI }
+-
+-staffSgMdFagottoII = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMdFagottoII}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-%{
+-  On peut forcer manuellement l'espacement horizontal en insérant dans les layouts le texte suivant :
+-  \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-  La valeur de 16 est correcte pour les mouvements 1 et 4, 32 pour le second mouvement, et 8 pour le 3ième mouvement
+-%}
+-
+-% Partition proprement dite
+-
+-\book {
+-  \label #'MvmtI
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "I"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMaFagottoII
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtII
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "II"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMbFagottoII
+-    \layout {
+-      \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtIII
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "III"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMcFagottoII
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtIV
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "IV "}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMdFagottoII
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-}
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Flauto_I.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Flauto_I.ly
+deleted file mode 100644
+index 081ab0622f..0000000000
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Flauto_I.ly
++++ /dev/null
+@@ -1,162 +0,0 @@
+-%{
+-  ***********************************************************************
+-  * Dvořák - Symphony nr 7                                              *
+-  *                                                                     *
+-  * encodage par J.F. Lucarelli                                         *
+-  * 18/11/12 - 01/11/2013                                               *
+-  * Ver 0.0 : 04/09/2013                                                *
+-  * Ver 1.0 : 01/11/2013                                                *
+-  *                                                                     *
+-  * Symphonie n°7 : parties séparées : Flûte 1                          *
+-  *                                                                     *
+-  * ******************************                                      *
+-  * *   Fichier principal        *                                      *
+-  * ******************************                                      *
+-  *                                                                     *
+-  ***********************************************************************
+-%}
+-
+-\include "Common/Version.ly"
+-\include "Common/Fonctions.ly"
+-\include "Common/Variables.ly"
+-
+-\include "Common/Declarations.ly"
+-\include "Common/Dimension-parts.ly"
+-
+-Part = "Flauto I"
+-PartShort = "Fl1"
+-
+-\include "Common/Paper-parts.ly"
+-\include "Common/Header_parts.ly"	% titres
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Flauto_I_II.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Clarinetto_I_II.ly"
+-\addQuote scoreSgMaClarinettoI { \keepWithTag #'quoteFlautoI \quoteScoreSgMaClarinettoI }
+-
+-staffSgMaFlautoI = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMaFlautoI}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Flauto_I_II.ly"
+-
+-% Citations
+-
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Oboe_I_II.ly"
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Clarinetto_I_II.ly"
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_I_II.ly"
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violino_I.ly"
+-\addQuote scoreSgMbOboeI { \keepWithTag #'quoteFlautoI \quoteScoreSgMbOboeI }
+-\addQuote scoreSgMbClarinettoI { \keepWithTag #'quoteFlautoI \quoteScoreSgMbClarinettoI }
+-\addQuote scoreSgMbCornoII { \keepWithTag #'quoteFlautoI \quoteScoreSgMbCornoII }
+-\addQuote scoreSgMbViolinoI { \keepWithTag #'quoteFlautoI \quoteScoreSgMbViolinoI }
+-
+-staffSgMbFlautoI = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMbFlautoI}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Flauto_I_II.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Oboe_I_II.ly"
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-VioloncelloI.ly"
+-\addQuote scoreSgMcOboeI { \keepWithTag #'quoteFlautoI \quoteScoreSgMcOboeI }
+-\addQuote scoreSgMcVioloncello { \keepWithTag #'quoteFlautoI \quoteScoreSgMcVioloncello }
+-
+-staffSgMcFlautoI = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMcFlautoI}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Flauto_I_II.ly"
+-
+-staffSgMdFlautoI = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMdFlautoI}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-%{
+-  On peut forcer manuellement l'espacement horizontal en insérant dans les layouts le texte suivant :
+-  \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-  La valeur de 16 est correcte pour les mouvements 1 et 4, 32 pour le second mouvement, et 8 pour le 3ième mouvement
+-%}
+-
+-% Partition proprement dite
+-
+-\book {
+-  \label #'MvmtI
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "I"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMaFlautoI
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtII
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "II"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMbFlautoI
+-    \layout {
+-      \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtIII
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "III"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMcFlautoI
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtIV
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "IV "}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMdFlautoI
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-}
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Flauto_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Flauto_II.ly
+deleted file mode 100644
+index fc0d316c4c..0000000000
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Flauto_II.ly
++++ /dev/null
+@@ -1,169 +0,0 @@
+-%{
+-  ***********************************************************************
+-  * Dvořák - Symphony nr 7                                              *
+-  *                                                                     *
+-  * encodage par J.F. Lucarelli                                         *
+-  * 18/11/12 - 01/11/2013                                               *
+-  * Ver 0.0 : 04/09/2013                                                *
+-  * Ver 1.0 : 01/11/2013                                                *
+-  *                                                                     *
+-  * Symphonie n°7 : parties séparées : Flûte 2                          *
+-  *                                                                     *
+-  * ******************************                                      *
+-  * *   Fichier principal        *                                      *
+-  * ******************************                                      *
+-  *                                                                     *
+-  ***********************************************************************
+-%}
+-
+-\include "Common/Version.ly"
+-\include "Common/Fonctions.ly"
+-\include "Common/Variables.ly"
+-
+-\include "Common/Declarations.ly"
+-\include "Common/Dimension-parts.ly"
+-
+-Part = "Flauto II"
+-PartShort = "Fl2"
+-
+-\include "Common/Paper-parts.ly"
+-\include "Common/Header_parts.ly"	% titres
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Flauto_I_II.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Oboe_I_II.ly"
+-\addQuote scoreSgMaOboeI { \keepWithTag #'quoteFlautoII \quoteScoreSgMaOboeI }
+-
+-staffSgMaFlautoII = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMaFlautoII}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Flauto_I_II.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_I_II.ly"
+-\addQuote scoreSgMbFlautoI { \keepWithTag #'quoteFlautoII \quoteScoreSgMbFlautoI }
+-\addQuote scoreSgMbCornoI { \keepWithTag #'quoteFlautoII \quoteScoreSgMbCornoI }
+-\addQuote scoreSgMbCornoII { \keepWithTag #'quoteFlautoII \quoteScoreSgMbCornoII }
+-
+-staffSgMbFlautoII = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMbFlautoII}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Flauto_I_II.ly"
+-
+-% Citations
+-% Flûte déja inclus
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Oboe_I_II.ly"
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Tromba_I_II.ly"
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-VioloncelloI.ly"
+-\addQuote scoreSgMcFlautoI { \keepWithTag #'quoteFlautoII \quoteScoreSgMcFlautoI }
+-\addQuote scoreSgMcOboeI { \keepWithTag #'quoteFlautoII \quoteScoreSgMcOboeI }
+-\addQuote scoreSgMcTrombaI { \keepWithTag #'quoteFlautoII \quoteScoreSgMcTrombaI }
+-\addQuote scoreSgMcVioloncello { \keepWithTag #'quoteFlautoII \quoteScoreSgMcVioloncello }
+-
+-
+-staffSgMcFlautoII = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMcFlautoII}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Flauto_I_II.ly"
+-
+-% Citations
+-% Flûte inclus
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Oboe_I_II.ly"
+-\addQuote scoreSgMdFlautoI { \keepWithTag #'quoteFlautoII \quoteScoreSgMdFlautoI }
+-\addQuote scoreSgMdOboeI { \keepWithTag #'quoteFlautoII \quoteScoreSgMdOboeI }
+-
+-
+-staffSgMdFlautoII = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMdFlautoII}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-%{
+-  On peut forcer manuellement l'espacement horizontal en insérant dans les layouts le texte suivant :
+-  \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-  La valeur de 16 est correcte pour les mouvements 1 et 4, 32 pour le second mouvement, et 8 pour le 3ième mouvement
+-%}
+-
+-% Partition proprement dite
+-
+-\book {
+-  \label #'MvmtI
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "I"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMaFlautoII
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtII
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "II"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMbFlautoII
+-    \layout {
+-      \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtIII
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "III"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMcFlautoII
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtIV
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "IV"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMdFlautoII
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-}
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Oboe_I.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Oboe_I.ly
+deleted file mode 100644
+index 0642a9ad58..0000000000
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Oboe_I.ly
++++ /dev/null
+@@ -1,158 +0,0 @@
+-%{
+-  ***********************************************************************
+-  * Dvořák - Symphony nr 7                                              *
+-  *                                                                     *
+-  * encodage par J.F. Lucarelli                                         *
+-  * 18/11/12 - 01/11/2013                                               *
+-  * Ver 0.0 : 04/09/2013                                                *
+-  * Ver 1.0 : 01/11/2013                                                *
+-  *                                                                     *
+-  * Symphonie n°7 : parties séparées : Hautbois 1                       *
+-  *                                                                     *
+-  * ******************************                                      *
+-  * *   Fichier principal        *                                      *
+-  * ******************************                                      *
+-  *                                                                     *
+-  ***********************************************************************
+-%}
+-
+-\include "Common/Version.ly"
+-\include "Common/Fonctions.ly"
+-\include "Common/Variables.ly"
+-
+-\include "Common/Declarations.ly"
+-\include "Common/Dimension-parts.ly"
+-
+-Part = "Oboe I"
+-PartShort = "Ob1"
+-
+-\include "Common/Paper-parts.ly"
+-\include "Common/Header_parts.ly"	% titres
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Oboe_I_II.ly"
+-
+-% Citations
+-% Hautbois déjà inclus
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Clarinetto_I_II.ly"
+-\addQuote scoreSgMaClarinettoI { \keepWithTag #'quoteOboeI \quoteScoreSgMaClarinettoI }
+-\addQuote scoreSgMaOboeII { \keepWithTag #'quoteOboeI \quoteScoreSgMaOboeII }
+-
+-staffSgMaOboeI = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMaOboeI}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Oboe_I_II.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Flauto_I_II.ly"
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_I_II.ly"
+-\addQuote scoreSgMbFlautoI { \keepWithTag #'quoteOboeI \quoteScoreSgMbFlautoI }
+-\addQuote scoreSgMbCornoII { \keepWithTag #'quoteOboeI \quoteScoreSgMbCornoII }
+-
+-staffSgMbOboeI = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMbOboeI}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Oboe_I_II.ly"
+-
+-staffSgMcOboeI = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMcOboeI}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Oboe_I_II.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Clarinetto_I_II.ly"
+-\addQuote scoreSgMdClarinettoII { \keepWithTag #'quoteOboeI \quoteScoreSgMdClarinettoII }
+-
+-
+-staffSgMdOboeI = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMdOboeI}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-%{
+-  On peut forcer manuellement l'espacement horizontal en insérant dans les layouts le texte suivant :
+-  \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-  La valeur de 16 est correcte pour les mouvements 1 et 4, 32 pour le second mouvement, et 8 pour le 3ième mouvement
+-%}
+-
+-% Partition proprement dite
+-
+-\book {
+-  \label #'MvmtI
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "I"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMaOboeI
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtII
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "II"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMbOboeI
+-    \layout {
+-      \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtIII
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "III"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMcOboeI
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtIV
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "IV "}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMdOboeI
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-}
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Oboe_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Oboe_II.ly
+deleted file mode 100644
+index daca908b12..0000000000
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Oboe_II.ly
++++ /dev/null
+@@ -1,168 +0,0 @@
+-%{
+-  ***********************************************************************
+-  * Dvořák - Symphony nr 7                                              *
+-  *                                                                     *
+-  * encodage par J.F. Lucarelli                                         *
+-  * 18/11/12 - 01/11/2013                                               *
+-  * Ver 0.0 : 04/09/2013                                                *
+-  * Ver 1.0 : 01/11/2013                                                *
+-  *                                                                     *
+-  * Symphonie n°7 : parties séparées : Hautois 2                        *
+-  *                                                                     *
+-  * ******************************                                      *
+-  * *   Fichier principal        *                                      *
+-  * ******************************                                      *
+-  *                                                                     *
+-  ***********************************************************************
+-%}
+-
+-\include "Common/Version.ly"
+-\include "Common/Fonctions.ly"
+-\include "Common/Variables.ly"
+-
+-\include "Common/Declarations.ly"
+-\include "Common/Dimension-parts.ly"
+-
+-Part = "Oboe II"
+-PartShort = "Ob2"
+-
+-\include "Common/Paper-parts.ly"
+-\include "Common/Header_parts.ly"	% titres
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Oboe_I_II.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Clarinetto_I_II.ly"
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Fagotto_I_II.ly"
+-\addQuote scoreSgMaClarinettoI { \keepWithTag #'quoteOboeII \quoteScoreSgMaClarinettoI }
+-\addQuote scoreSgMaFagottoI { \keepWithTag #'quoteOboeII \quoteScoreSgMaFagottoI }
+-
+-staffSgMaOboeII = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMaOboeII}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Oboe_I_II.ly"
+-
+-% Citations
+-
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Flauto_I_II.ly"
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_I_II.ly"
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violoncello.ly"
+-\addQuote scoreSgMbFlautoI { \keepWithTag #'quoteOboeII \quoteScoreSgMbFlautoI }
+-\addQuote scoreSgMbCornoI { \keepWithTag #'quoteOboeII \quoteScoreSgMbCornoI }
+-\addQuote scoreSgMbCornoII { \keepWithTag #'quoteOboeII \quoteScoreSgMbCornoII }
+-\addQuote scoreSgMbVioloncello { \keepWithTag #'quoteOboeII \quoteScoreSgMbVioloncello }
+-
+-staffSgMbOboeII = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMbOboeII}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Oboe_I_II.ly"
+-
+-% Citations
+-% Hautbois déjà inclus
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Clarinetto_I_II.ly"
+-\addQuote scoreSgMcOboeI { \keepWithTag #'quoteOboeII \quoteScoreSgMcOboeI }
+-\addQuote scoreSgMcClarinettoI { \keepWithTag #'quoteOboeII \quoteScoreSgMcClarinettoI }
+-
+-staffSgMcOboeII = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMcOboeII}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Oboe_I_II.ly"
+-
+-% Citations
+-% Hautbois déjà inclus
+-\addQuote scoreSgMdOboeI { \keepWithTag #'quoteOboeII \quoteScoreSgMdOboeI }
+-
+-
+-staffSgMdOboeII = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMdOboeII}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-%{
+-  On peut forcer manuellement l'espacement horizontal en insérant dans les layouts le texte suivant :
+-  \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-  La valeur de 16 est correcte pour les mouvements 1 et 4, 32 pour le second mouvement, et 8 pour le 3ième mouvement
+-%}
+-
+-% Partition proprement dite
+-
+-\book {
+-  \label #'MvmtI
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "I"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMaOboeII
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtII
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "II"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMbOboeII
+-    \layout {
+-      \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtIII
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "III"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMcOboeII
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtIV
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "IV"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMdOboeII
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-}
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Timpani.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Timpani.ly
+deleted file mode 100644
+index d304f00406..0000000000
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Timpani.ly
++++ /dev/null
+@@ -1,172 +0,0 @@
+-%{
+-  ***********************************************************************
+-  * Dvořák - Symphony nr 7                                              *
+-  *                                                                     *
+-  * encodage par J.F. Lucarelli                                         *
+-  * 18/11/12 - 01/11/2013                                               *
+-  * Ver 0.0 : 04/09/2013                                                *
+-  * Ver 1.0 : 01/11/2013                                                *
+-  *                                                                     *
+-  * Symphonie n°7 : parties séparées : Timbales                         *
+-  *                                                                     *
+-  * ******************************                                      *
+-  * *   Fichier principal        *                                      *
+-  * ******************************                                      *
+-  *                                                                     *
+-  ***********************************************************************
+-%}
+-
+-\include "Common/Version.ly"
+-\include "Common/Fonctions.ly"
+-\include "Common/Variables.ly"
+-
+-\include "Common/Declarations.ly"
+-\include "Common/Dimension-parts.ly"
+-
+-Part = "Timpani"
+-PartShort = "Tp"
+-
+-\include "Common/Paper-parts.ly"
+-\include "Common/Header_parts.ly"	% titres
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Timpani.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Flauto_I_II.ly"
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violino_I.ly"
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Trombone_III.ly"
+-\addQuote scoreSgMaFlautoI { \keepWithTag #'quoteTimpani \quoteScoreSgMaFlautoI }
+-\addQuote scoreSgMaViolinoI { \keepWithTag #'quoteTimpani \quoteScoreSgMaViolinoI }
+-\addQuote scoreSgMaTromboneIII { \keepWithTag #'quoteTimpani \quoteScoreSgMaTromboneIII }
+-
+-staffSgMaTimpani = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMaTimpani}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Timpani.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_I_II.ly"
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Trombone_III.ly"
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violoncello.ly"
+-\addQuote scoreSgMbCornoI { \keepWithTag #'quoteTimpani \quoteScoreSgMbCornoI }
+-\addQuote scoreSgMbCornoII { \keepWithTag #'quoteTimpani \quoteScoreSgMbCornoII }
+-\addQuote scoreSgMbTromboneIII { \keepWithTag #'quoteTimpani \quoteScoreSgMbTromboneIII }
+-\addQuote scoreSgMbVioloncello { \keepWithTag #'quoteTimpani \quoteScoreSgMbVioloncello }
+-
+-staffSgMbTimpani = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMbTimpani}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Timpani.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Flauto_I_II.ly"
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Corno_I_II.ly"
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Tromba_I_II.ly"
+-\addQuote scoreSgMcFlautoI { \keepWithTag #'quoteTimpani \quoteScoreSgMcFlautoI }
+-\addQuote scoreSgMcCornoI { \keepWithTag #'quoteTimpani \quoteScoreSgMcCornoI }
+-\addQuote scoreSgMcTrombaI { \keepWithTag #'quoteTimpani \quoteScoreSgMcTrombaI }
+-
+-staffSgMcTimpani = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMcTimpani}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Timpani.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violino_I.ly"
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Trombone_I_II.ly"
+-\addQuote scoreSgMdViolinoI { \keepWithTag #'quoteTimpani \quoteScoreSgMdViolinoI }
+-\addQuote scoreSgMdTromboneI { \keepWithTag #'quoteTimpani \quoteScoreSgMdTromboneI }
+-
+-staffSgMdTimpani = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMdTimpani}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-%{
+-  On peut forcer manuellement l'espacement horizontal en insérant dans les layouts le texte suivant :
+-  \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-  La valeur de 16 est correcte pour les mouvements 1 et 4, 32 pour le second mouvement, et 8 pour le 3ième mouvement
+-%}
+-
+-% Partition proprement dite
+-
+-\book {
+-  \label #'MvmtI
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "I"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMaTimpani
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtII
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "II"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMbTimpani
+-    \layout {
+-      \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtIII
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "III"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \new GrandStaff \staffSgMcTimpani
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtIV
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "IV "}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMdTimpani
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-}
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Tromba_I.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Tromba_I.ly
+deleted file mode 100644
+index 88d996bbdd..0000000000
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Tromba_I.ly
++++ /dev/null
+@@ -1,173 +0,0 @@
+-%{
+-  ***********************************************************************
+-  * Dvořák - Symphony nr 7                                              *
+-  *                                                                     *
+-  * encodage par J.F. Lucarelli                                         *
+-  * 18/11/12 - 01/11/2013                                               *
+-  * Ver 0.0 : 04/09/2013                                                *
+-  * Ver 1.0 : 01/11/2013                                                *
+-  *                                                                     *
+-  * Symphonie n°7 : parties séparées : Tompette 1                       *
+-  *                                                                     *
+-  * ******************************                                      *
+-  * *   Fichier principal        *                                      *
+-  * ******************************                                      *
+-  *                                                                     *
+-  ***********************************************************************
+-%}
+-
+-\include "Common/Version.ly"
+-\include "Common/Fonctions.ly"
+-\include "Common/Variables.ly"
+-
+-\include "Common/Declarations.ly"
+-\include "Common/Dimension-parts.ly"
+-
+-Part = "Tromba I"
+-PartShort = "Tr2"
+-
+-\include "Common/Paper-parts.ly"
+-\include "Common/Header_parts.ly"	% titres
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Tromba_I_II.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_III_IV.ly"
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Trombone_I_II.ly"
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violino_I.ly"
+-\addQuote scoreSgMaCornoIII { \keepWithTag #'quoteTrombaI \quoteScoreSgMaCornoIII }
+-\addQuote scoreSgMaTromboneI { \keepWithTag #'quoteTrombaI \quoteScoreSgMaTromboneI }
+-\addQuote scoreSgMaTrombaII { \keepWithTag #'quoteTrombaI \quoteScoreSgMaTrombaII }
+-\addQuote scoreSgMaViolinoI { \keepWithTag #'quoteTrombaI \quoteScoreSgMaViolinoI }
+-
+-staffSgMaTrombaI = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMaTrombaI}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Tromba_I_II.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_I_II.ly"
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violino_I.ly"
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Viola.ly"
+-\addQuote scoreSgMbCornoI { \keepWithTag #'quoteTrombaI \quoteScoreSgMbCornoI }
+-\addQuote scoreSgMbCornoII { \keepWithTag #'quoteTrombaI \quoteScoreSgMbCornoII }
+-\addQuote scoreSgMbViolinoI { \keepWithTag #'quoteTrombaI \quoteScoreSgMbViolinoI }
+-\addQuote scoreSgMbViola { \keepWithTag #'quoteTrombaI \quoteScoreSgMbViola }
+-
+-staffSgMbTrombaI = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMbTrombaI}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Tromba_I_II.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Corno_I_II.ly"
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-VioloncelloI.ly"
+-\addQuote scoreSgMcCornoI { \keepWithTag #'quoteTrombaI \quoteScoreSgMcCornoI }
+-\addQuote scoreSgMcVioloncelloI { \keepWithTag #'quoteTrombaI \quoteScoreSgMcVioloncello }
+-
+-staffSgMcTrombaI = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMcTrombaI}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Tromba_I_II.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_I_II.ly"
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_III_IV.ly"
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violino_I.ly"
+-\addQuote scoreSgMdCornoI { \keepWithTag #'quoteTrombaI \quoteScoreSgMdCornoI }
+-\addQuote scoreSgMdCornoIII { \keepWithTag #'quoteTrombaI \quoteScoreSgMdCornoIII }
+-\addQuote scoreSgMdViolinoI { \keepWithTag #'quoteTrombaI \quoteScoreSgMdViolinoI }
+-
+-staffSgMdTrombaI = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMdTrombaI}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-%{
+-  On peut forcer manuellement l'espacement horizontal en insérant dans les layouts le texte suivant :
+-  \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-  La valeur de 16 est correcte pour les mouvements 1 et 4, 32 pour le second mouvement, et 8 pour le 3ième mouvement
+-%}
+-
+-% Partition proprement dite
+-
+-\book {
+-  \label #'MvmtI
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "I"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMaTrombaI
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtII
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "II"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMbTrombaI
+-    \layout {
+-      \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtIII
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "III"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMcTrombaI
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtIV
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "IV "}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMdTrombaI
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-}
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Tromba_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Tromba_II.ly
+deleted file mode 100644
+index a53d6ffeb9..0000000000
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Tromba_II.ly
++++ /dev/null
+@@ -1,172 +0,0 @@
+-%{
+-  ***********************************************************************
+-  * Dvořák - Symphony nr 7                                              *
+-  *                                                                     *
+-  * encodage par J.F. Lucarelli                                         *
+-  * 18/11/12 - 01/11/2013                                               *
+-  * Ver 0.0 : 04/09/2013                                                *
+-  * Ver 1.0 : 01/11/2013                                                *
+-  *                                                                     *
+-  * Symphonie n°7 : parties séparées : Trompette 2                      *
+-  *                                                                     *
+-  * ******************************                                      *
+-  * *   Fichier principal        *                                      *
+-  * ******************************                                      *
+-  *                                                                     *
+-  ***********************************************************************
+-%}
+-
+-\include "Common/Version.ly"
+-\include "Common/Fonctions.ly"
+-\include "Common/Variables.ly"
+-
+-\include "Common/Declarations.ly"
+-\include "Common/Dimension-parts.ly"
+-
+-Part = "Tromba II"
+-PartShort = "Tr2"
+-
+-\include "Common/Paper-parts.ly"
+-\include "Common/Header_parts.ly"	% titres
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Tromba_I_II.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_III_IV.ly"
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Trombone_I_II.ly"
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violino_I.ly"
+-\addQuote scoreSgMaCornoIII { \keepWithTag #'quoteTrombaII \quoteScoreSgMaCornoIII }
+-\addQuote scoreSgMaTromboneI { \keepWithTag #'quoteTrombaI \quoteScoreSgMaTromboneI }
+-\addQuote scoreSgMaViolinoI { \keepWithTag #'quoteTrombaII \quoteScoreSgMaViolinoI }
+-
+-staffSgMaTrombaII = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMaTrombaII}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Tromba_I_II.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_I_II.ly"
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violino_I.ly"
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Viola.ly"
+-\addQuote scoreSgMbCornoI { \keepWithTag #'quoteTrombaII \quoteScoreSgMbCornoI }
+-\addQuote scoreSgMbCornoII { \keepWithTag #'quoteTrombaII \quoteScoreSgMbCornoII }
+-\addQuote scoreSgMbViolinoI { \keepWithTag #'quoteTrombaII \quoteScoreSgMbViolinoI }
+-\addQuote scoreSgMbViola { \keepWithTag #'quoteTrombaII \quoteScoreSgMbViola }
+-
+-staffSgMbTrombaII = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMbTrombaII}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Tromba_I_II.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Corno_I_II.ly"
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-VioloncelloI.ly"
+-\addQuote scoreSgMcCornoI { \keepWithTag #'quoteTrombaI \quoteScoreSgMcCornoI }
+-\addQuote scoreSgMcVioloncelloI { \keepWithTag #'quoteTrombaI \quoteScoreSgMcVioloncello }
+-
+-staffSgMcTrombaII = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMcTrombaII}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Tromba_I_II.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_I_II.ly"
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Corno_III_IV.ly"
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violino_I.ly"
+-\addQuote scoreSgMdCornoI { \keepWithTag #'quoteTrombaI \quoteScoreSgMdCornoI }
+-\addQuote scoreSgMdCornoIII { \keepWithTag #'quoteTrombaI \quoteScoreSgMdCornoIII }
+-\addQuote scoreSgMdViolinoI { \keepWithTag #'quoteTrombaI \quoteScoreSgMdViolinoI }
+-
+-staffSgMdTrombaII = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMdTrombaII}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-%{
+-  On peut forcer manuellement l'espacement horizontal en insérant dans les layouts le texte suivant :
+-  \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-  La valeur de 16 est correcte pour les mouvements 1 et 4, 32 pour le second mouvement, et 8 pour le 3ième mouvement
+-%}
+-
+-% Partition proprement dite
+-
+-\book {
+-  \label #'MvmtI
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "I"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMaTrombaII
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtII
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "II"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMbTrombaII
+-    \layout {
+-      \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtIII
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "III"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMcTrombaII
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtIV
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "IV "}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMdTrombaII
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-}
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Trombone_I.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Trombone_I.ly
+deleted file mode 100644
+index 25091ae877..0000000000
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Trombone_I.ly
++++ /dev/null
+@@ -1,146 +0,0 @@
+-%{
+-  ***********************************************************************
+-  * Dvořák - Symphony nr 7                                              *
+-  *                                                                     *
+-  * encodage par J.F. Lucarelli                                         *
+-  * 18/11/12 - 01/11/2013                                               *
+-  * Ver 0.0 : 04/09/2013                                                *
+-  * Ver 1.0 : 01/11/2013                                                *
+-  *                                                                     *
+-  * Symphonie n°7 : parties séparées : Trombone 1                       *
+-  *                                                                     *
+-  * ******************************                                      *
+-  * *   Fichier principal        *                                      *
+-  * ******************************                                      *
+-  *                                                                     *
+-  ***********************************************************************
+-%}
+-
+-\include "Common/Version.ly"
+-\include "Common/Fonctions.ly"
+-\include "Common/Variables.ly"
+-
+-\include "Common/Declarations.ly"
+-\include "Common/Dimension-parts.ly"
+-
+-Part = "Trombone I"
+-PartShort = "Tb1"
+-
+-\include "Common/Paper-parts.ly"
+-\include "Common/Header_parts.ly"	% titres
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Trombone_I_II.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violino_I.ly"
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violino_II.ly"
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Tromba_I_II.ly"
+-\addQuote scoreSgMaViolinoI { \keepWithTag #'quoteTromboneI \quoteScoreSgMaViolinoI }
+-\addQuote scoreSgMaViolinoII { \keepWithTag #'quoteTromboneI \quoteScoreSgMaViolinoII }
+-\addQuote scoreSgMaTrombaI { \keepWithTag #'quoteTromboneI \quoteScoreSgMaTrombaI }
+-
+-staffSgMaTromboneI = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMaTromboneI}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Trombone_I_II.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_I_II.ly"
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violino_I.ly"
+-\addQuote scoreSgMbCornoII { \keepWithTag #'quoteTromboneI \quoteScoreSgMbCornoII }
+-\addQuote scoreSgMbViolinoI { \keepWithTag #'quoteTromboneI \quoteScoreSgMbViolinoI }
+-
+-staffSgMbTromboneI = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMbTromboneI}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-% Scherzo Tacet
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Trombone_I_II.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violino_I.ly"
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Oboe_I_II.ly"
+-\addQuote scoreSgMdViolinoI { \keepWithTag #'quoteTromboneI \quoteScoreSgMdViolinoI }
+-\addQuote scoreSgMdOboeI { \keepWithTag #'quoteTromboneI \quoteScoreSgMdOboeI }
+-
+-staffSgMdTromboneI = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMdTromboneI}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-%{
+-  On peut forcer manuellement l'espacement horizontal en insérant dans les layouts le texte suivant :
+-  \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-  La valeur de 16 est correcte pour les mouvements 1 et 4, 32 pour le second mouvement, et 8 pour le 3ième mouvement
+-%}
+-
+-% Partition proprement dite
+-
+-\book {
+-  \label #'MvmtI
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "I"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMaTromboneI
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtII
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "II"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMbTromboneI
+-    \layout {
+-      \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtIII
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold \center-column {"III" \fontsize #2 "Tacet" " "}}}
+-  \noPageBreak
+-
+-  \label #'MvmtIV
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "IV "}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMdTromboneI
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-}
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Trombone_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Trombone_II.ly
+deleted file mode 100644
+index 9e48107370..0000000000
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Trombone_II.ly
++++ /dev/null
+@@ -1,150 +0,0 @@
+-%{
+-  ***********************************************************************
+-  * Dvořák - Symphony nr 7                                              *
+-  *                                                                     *
+-  * encodage par J.F. Lucarelli                                         *
+-  * 18/11/12 - 01/11/2013                                               *
+-  * Ver 0.0 : 04/09/2013                                                *
+-  * Ver 1.0 : 01/11/2013                                                *
+-  *                                                                     *
+-  * Symphonie n°7 : parties séparées : Trombone 2                       *
+-  *                                                                     *
+-  * ******************************                                      *
+-  * *   Fichier principal        *                                      *
+-  * ******************************                                      *
+-  *                                                                     *
+-  ***********************************************************************
+-%}
+-
+-\include "Common/Version.ly"
+-\include "Common/Fonctions.ly"
+-\include "Common/Variables.ly"
+-
+-\include "Common/Declarations.ly"
+-\include "Common/Dimension-parts.ly"
+-
+-Part = "Trombone II"
+-PartShort = "Tb2"
+-
+-\include "Common/Paper-parts.ly"
+-\include "Common/Header_parts.ly"	% titres
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Trombone_I_II.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violino_I.ly"
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violino_II.ly"
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_I_II.ly"
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Tromba_I_II.ly"
+-\addQuote scoreSgMaViolinoI { \keepWithTag #'quoteTromboneII \quoteScoreSgMaViolinoI }
+-\addQuote scoreSgMaViolinoII { \keepWithTag #'quoteTromboneII \quoteScoreSgMaViolinoII }
+-\addQuote scoreSgMaCornoI { \keepWithTag #'quoteTromboneII \quoteScoreSgMaCornoI }
+-\addQuote scoreSgMaTrombaI { \keepWithTag #'quoteTromboneII \quoteScoreSgMaTrombaI }
+-
+-staffSgMaTromboneII = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMaTromboneII}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Trombone_I_II.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_I_II.ly"
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violino_I.ly"
+-\addQuote scoreSgMbCornoII { \keepWithTag #'quoteTromboneII \quoteScoreSgMbCornoII }
+-\addQuote scoreSgMbViolinoI { \keepWithTag #'quoteTromboneII \quoteScoreSgMbViolinoI }
+-
+-staffSgMbTromboneII = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMbTromboneII}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-% Scherzo Tacet
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Trombone_I_II.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violino_I.ly"
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Oboe_I_II.ly"
+-% Trombone I déjà inclus
+-\addQuote scoreSgMdViolinoI { \keepWithTag #'quoteTromboneII \quoteScoreSgMdViolinoI }
+-\addQuote scoreSgMdOboeI { \keepWithTag #'quoteTromboneII \quoteScoreSgMdOboeI }
+-\addQuote scoreSgMdTromboneI { \keepWithTag #'quoteTromboneII \quoteScoreSgMdTromboneI }
+-
+-staffSgMdTromboneII = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMdTromboneII}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-%{
+-  On peut forcer manuellement l'espacement horizontal en insérant dans les layouts le texte suivant :
+-  \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-  La valeur de 16 est correcte pour les mouvements 1 et 4, 32 pour le second mouvement, et 8 pour le 3ième mouvement
+-%}
+-
+-% Partition proprement dite
+-
+-\book {
+-  \label #'MvmtI
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "I"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMaTromboneII
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtII
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "II"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMbTromboneII
+-    \layout {
+-      \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtIII
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold \center-column {"III" \fontsize #2 "Tacet" " "}}}
+-  \noPageBreak
+-
+-  \label #'MvmtIV
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "IV "}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMdTromboneII
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-}
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Trombone_III.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Trombone_III.ly
+deleted file mode 100644
+index 87e0e48e4b..0000000000
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Trombone_III.ly
++++ /dev/null
+@@ -1,147 +0,0 @@
+-%{
+-  ***********************************************************************
+-  * Dvořák - Symphony nr 7                                              *
+-  *                                                                     *
+-  * encodage par J.F. Lucarelli                                         *
+-  * 18/11/12 - 01/11/2013                                               *
+-  * Ver 0.0 : 04/09/2013                                                *
+-  * Ver 1.0 : 01/11/2013                                                *
+-  *                                                                     *
+-  * Symphonie n°7 : parties séparées : Trombone 3                       *
+-  *                                                                     *
+-  * ******************************                                      *
+-  * *   Fichier principal        *                                      *
+-  * ******************************                                      *
+-  *                                                                     *
+-  ***********************************************************************
+-%}
+-
+-\include "Common/Version.ly"
+-\include "Common/Fonctions.ly"
+-\include "Common/Variables.ly"
+-
+-\include "Common/Declarations.ly"
+-\include "Common/Dimension-parts.ly"
+-
+-Part = "Trombone III"
+-PartShort = "Tb3"
+-
+-\include "Common/Paper-parts.ly"
+-\include "Common/Header_parts.ly"	% titres
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Trombone_III.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Corno_I_II.ly"
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violino_I.ly"
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violino_II.ly"
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Tromba_I_II.ly"
+-\addQuote scoreSgMaCornoI { \keepWithTag #'quoteTromboneIII \quoteScoreSgMaCornoI }
+-\addQuote scoreSgMaViolinoI { \keepWithTag #'quoteTromboneIII \quoteScoreSgMaViolinoI }
+-\addQuote scoreSgMaViolinoII { \keepWithTag #'quoteTromboneIII \quoteScoreSgMaViolinoII }
+-\addQuote scoreSgMaTrombaI { \keepWithTag #'quoteTromboneIII \quoteScoreSgMaTrombaI }
+-
+-staffSgMaTromboneIII = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMaTromboneIII}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Trombone_III.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Corno_I_II.ly"
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violino_I.ly"
+-\addQuote scoreSgMbCornoII { \keepWithTag #'quoteTromboneIII \quoteScoreSgMbCornoII }
+-\addQuote scoreSgMbViolinoI { \keepWithTag #'quoteTromboneIII \quoteScoreSgMbViolinoI }
+-
+-staffSgMbTromboneIII = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMbTromboneIII}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-% Scherzo Tacet
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Trombone_III.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violino_I.ly"
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Oboe_I_II.ly"
+-\addQuote scoreSgMdViolinoI { \keepWithTag #'quoteTromboneIII \quoteScoreSgMdViolinoI }
+-\addQuote scoreSgMdOboeI { \keepWithTag #'quoteTromboneIII \quoteScoreSgMdOboeI }
+-
+-staffSgMdTromboneIII = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMdTromboneIII}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-%{
+-  On peut forcer manuellement l'espacement horizontal en insérant dans les layouts le texte suivant :
+-  \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-  La valeur de 16 est correcte pour les mouvements 1 et 4, 32 pour le second mouvement, et 8 pour le 3ième mouvement
+-%}
+-
+-% Partition proprement dite
+-
+-\book {
+-  \label #'MvmtI
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "I"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMaTromboneIII
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtII
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "II"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMbTromboneIII
+-    \layout {
+-      \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtIII
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold \center-column {"III" \fontsize #2 "Tacet" " " }}}
+-  \noPageBreak
+-  \label #'MvmtIV
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "IV "}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMdTromboneIII
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-}
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Viola.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Viola.ly
+deleted file mode 100644
+index 3d18289589..0000000000
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Viola.ly
++++ /dev/null
+@@ -1,141 +0,0 @@
+-%{
+-  ***********************************************************************
+-  * Dvořák - Symphony nr 7                                              *
+-  *                                                                     *
+-  * encodage par J.F. Lucarelli                                         *
+-  * 18/11/12 - 01/11/2013                                               *
+-  * Ver 0.0 : 04/09/2013                                                *
+-  * Ver 1.0 : 01/11/2013                                                *
+-  *                                                                     *
+-  * Symphonie n°7 : parties séparées : Alti                             *
+-  *                                                                     *
+-  * ******************************                                      *
+-  * *   Fichier principal        *                                      *
+-  * ******************************                                      *
+-  *                                                                     *
+-  ***********************************************************************
+-%}
+-
+-\include "Common/Version.ly"
+-\include "Common/Fonctions.ly"
+-\include "Common/Variables.ly"
+-
+-\include "Common/Declarations.ly"
+-\include "Common/Dimension-parts.ly"
+-
+-Part = "Viole"
+-PartShort = "Ve"
+-
+-\include "Common/Paper-parts.ly"
+-\include "Common/Header_parts.ly"	% titres
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Viola.ly"
+-
+-staffSgMaViola = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMaViola}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Viola.ly"
+-
+-staffSgMbViola = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMbViola}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Viola.ly"
+-
+-staffSgMcViola = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMcViola}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Viola.ly"
+-
+-staffSgMdViola = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMdViola}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-%{
+-  On peut forcer manuellement l'espacement horizontal en insérant dans les layouts le texte suivant :
+-  \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-  La valeur de 16 est correcte pour les mouvements 1 et 4, 32 pour le second mouvement, et 8 pour le 3ième mouvement
+-%}
+-
+-% Partition proprement dite
+-
+-\book {
+-  \label #'MvmtI
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "I"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMaViola
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-  \label #'MvmtII
+-
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "II"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMbViola
+-    \layout {
+-      \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtIII
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "III"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMcViola
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtIV
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "IV "}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMdViola
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-}
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Violino_I.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Violino_I.ly
+deleted file mode 100644
+index d1e8ee336d..0000000000
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Violino_I.ly
++++ /dev/null
+@@ -1,150 +0,0 @@
+-%{
+-  ***********************************************************************
+-  * Dvořák - Symphony nr 7                                              *
+-  *                                                                     *
+-  * encodage par J.F. Lucarelli                                         *
+-  * 18/11/12 - 01/11/2013                                               *
+-  * Ver 0.0 : 04/09/2013                                                *
+-  * Ver 1.0 : 01/11/2013                                                *
+-  *                                                                     *
+-  * Symphonie n°7 : parties séparées : Violons 1                        *
+-  *                                                                     *
+-  * ******************************                                      *
+-  * *   Fichier principal        *                                      *
+-  * ******************************                                      *
+-  *                                                                     *
+-  ***********************************************************************
+-%}
+-
+-\include "Common/Version.ly"
+-\include "Common/Fonctions.ly"
+-\include "Common/Variables.ly"
+-
+-\include "Common/Declarations.ly"
+-\include "Common/Dimension-parts.ly"
+-
+-Part = "Violini I"
+-PartShort = "Vl1"
+-
+-\include "Common/Paper-parts.ly"
+-\include "Common/Header_parts.ly"	% titres
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violino_I.ly"
+-
+-staffSgMaViolinoI = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMaViolinoI}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violino_I.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violino_II.ly"
+-\addQuote scoreSgMbViolinoII {\keepWithTag #'quoteViolinoI \quoteScoreSgMbViolinoII}
+-
+-
+-staffSgMbViolinoI = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMbViolinoI}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Violino_I.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Violino_II.ly"
+-\addQuote scoreSgMcViolinoII {\keepWithTag #'quoteViolinoI \quoteScoreSgMcViolinoII}
+-
+-staffSgMcViolinoI = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMcViolinoI}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violino_I.ly"
+-
+-staffSgMdViolinoI = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMdViolinoI}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-%{
+-  On peut forcer manuellement l'espacement horizontal en insérant dans les layouts le texte suivant :
+-  \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-  La valeur de 16 est correcte pour les mouvements 1 et 4, 32 pour le second mouvement, et 8 pour le 3ième mouvement
+-%}
+-
+-% Partition proprement dite
+-
+-\book {
+-  \label #'MvmtI
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "I"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMaViolinoI
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtII
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "II"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMbViolinoI
+-    \layout {
+-      \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtIII
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "III"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMcViolinoI
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtIV
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "IV "}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMdViolinoI
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-}
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Violino_II.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Violino_II.ly
+deleted file mode 100644
+index a261a69072..0000000000
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Violino_II.ly
++++ /dev/null
+@@ -1,145 +0,0 @@
+-%{
+-  ***********************************************************************
+-  * Dvořák - Symphony nr 7                                              *
+-  *                                                                     *
+-  * encodage par J.F. Lucarelli                                         *
+-  * 18/11/12 - 01/11/2013                                               *
+-  * Ver 0.0 : 04/09/2013                                                *
+-  * Ver 1.0 : 01/11/2013                                                *
+-  *                                                                     *
+-  * Symphonie n°7 : parties séparées : Violons 2                        *
+-  *                                                                     *
+-  * ******************************                                      *
+-  * *   Fichier principal        *                                      *
+-  * ******************************                                      *
+-  *                                                                     *
+-  ***********************************************************************
+-%}
+-
+-\include "Common/Version.ly"
+-\include "Common/Fonctions.ly"
+-\include "Common/Variables.ly"
+-
+-\include "Common/Declarations.ly"
+-\include "Common/Dimension-parts.ly"
+-
+-Part = "Violini II"
+-PartShort = "Vl2"
+-
+-\include "Common/Paper-parts.ly"
+-\include "Common/Header_parts.ly"	% titres
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violino_II.ly"
+-
+-staffSgMaViolinoII = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMaViolinoII}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violino_II.ly"
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-staffSgMbViolinoII = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMbViolinoII}
+-
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Violino_II.ly"
+-
+-% Citations
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-Viola.ly"
+-\addQuote scoreSgMcViola { \keepWithTag #'quoteViolinoII \quoteScoreSgMcViola }
+-
+-staffSgMcViolinoII = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMcViolinoII}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violino_II.ly"
+-
+-staffSgMdViolinoII = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMdViolinoII}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-%{
+-  On peut forcer manuellement l'espacement horizontal en insérant dans les layouts le texte suivant :
+-  \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-  La valeur de 16 est correcte pour les mouvements 1 et 4, 32 pour le second mouvement, et 8 pour le 3ième mouvement
+-%}
+-
+-% Partition proprement dite
+-
+-\book {
+-  \label #'MvmtI
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "I"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMaViolinoII
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtII
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "II"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMbViolinoII
+-    \layout {
+-      \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtIII
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "III"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMcViolinoII
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtIV
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "IV "}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMdViolinoII
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-}
+diff --git i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Violoncello.ly w/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Violoncello.ly
+deleted file mode 100644
+index 732008dcde..0000000000
+--- i/ftp/DvorakA/O70/DvorakSYMPH7/DvorakSYMPH7-lys/DvorakSYMPH7_part_Violoncello.ly
++++ /dev/null
+@@ -1,149 +0,0 @@
+-%{
+-  ***********************************************************************
+-  * Dvořák - Symphony nr 7                                              *
+-  *                                                                     *
+-  * encodage par J.F. Lucarelli                                         *
+-  * 18/11/12 - 01/11/2013                                               *
+-  * Ver 0.0 : 04/09/2013                                                *
+-  * Ver 1.0 : 01/11/2013                                                *
+-  *                                                                     *
+-  * Symphonie n°7 : parties séparées : Violoncelle                      *
+-  *                                                                     *
+-  * ******************************                                      *
+-  * *   Fichier principal        *                                      *
+-  * ******************************                                      *
+-  *                                                                     *
+-  ***********************************************************************
+-%}
+-
+-\include "Common/Version.ly"
+-\include "Common/Fonctions.ly"
+-\include "Common/Variables.ly"
+-
+-\include "Common/Declarations.ly"
+-\include "Common/Dimension-parts.ly"
+-
+-Part = "Violoncelli"
+-PartShort = "Vc"
+-
+-\include "Common/Paper-parts.ly"
+-\include "Common/Header_parts.ly"	% titres
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M1/DvorakSYMPH7M1_musique-Violoncello.ly"
+-
+-staffSgMaVioloncello = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMaVioloncello}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M2/DvorakSYMPH7M2_musique-Violoncello.ly"
+-
+-staffSgMbVioloncello = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMbVioloncello}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-VioloncelloI.ly"
+-\include "DvorakSYMPH7M3/DvorakSYMPH7M3_musique-VioloncelloII.ly"
+-
+-staffSgMcVioloncello = \new GrandStaff \with {\consists "Page_turn_engraver"} <<
+-  \new Staff {\voiceSgMcVioloncelloI}
+-  \new Staff {\voiceSgMcVioloncelloII}
+->>
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_Tempi_parts.ly"	% tempi
+-\include "DvorakSYMPH7M4/DvorakSYMPH7M4_musique-Violoncello.ly"
+-
+-staffSgMdVioloncello = \new Staff \with {\consists "Page_turn_engraver"}{\voiceSgMdVioloncello}
+-
+-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-
+-%{
+-  On peut forcer manuellement l'espacement horizontal en insérant dans les layouts le texte suivant :
+-  \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-  La valeur de 16 est correcte pour les mouvements 1 et 4, 32 pour le second mouvement, et 8 pour le 3ième mouvement
+-%}
+-
+-% Partition proprement dite
+-
+-\book {
+-  \label #'MvmtI
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "I"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMaVioloncello
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-  \label #'MvmtII
+-
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "II"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMbVioloncello
+-    \layout {
+-      \context {
+-        \Score
+-        \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+-      }
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtIII
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "III"}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \new GrandStaff \staffSgMcVioloncello
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-      \context {
+-        \RemoveEmptyStaffContext
+-        \override VerticalAxisGroup #'remove-first = ##t
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-
+-  \label #'MvmtIV
+-  \markup {\fill-line {\fontsize #3 \lower#7 \bold "IV "}}
+-  \noPageBreak
+-  \score {
+-    \keepWithTag #'partScore
+-    \staffSgMdVioloncello
+-    \layout {
+-      \context {
+-        \CueVoice
+-        \override TupletBracket #'bracket-visibility = ##f
+-      }
+-    }
+-    \midi {
+-    }
+-  }
+-}

@@ -1,0 +1,288 @@
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Alto.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Alto.ly
+index fdc8c948ca..7b02ca3f91 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Alto.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Alto.ly
+@@ -6,7 +6,6 @@
+ 
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+-  top-margin = 5\mm
+   bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Basson1.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Basson1.ly
+index b1ec5c7551..b58a78cf74 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Basson1.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Basson1.ly
+@@ -6,7 +6,6 @@
+ 
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+-  top-margin = 5\mm
+   bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Basson2.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Basson2.ly
+index 8d2386bdf6..aa72b6b177 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Basson2.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Basson2.ly
+@@ -6,7 +6,6 @@
+ 
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+-  top-margin = 5\mm
+   bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Clarinette1.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Clarinette1.ly
+index b3af02356c..2b20ee31d8 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Clarinette1.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Clarinette1.ly
+@@ -6,7 +6,6 @@
+ 
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+-  top-margin = 5\mm
+   bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Clarinette2.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Clarinette2.ly
+index 6a578111d1..a39a6832a3 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Clarinette2.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Clarinette2.ly
+@@ -6,7 +6,6 @@
+ 
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+-  top-margin = 5\mm
+   bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Contrebasse.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Contrebasse.ly
+index 66005a1eee..51b39f6e97 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Contrebasse.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Contrebasse.ly
+@@ -6,7 +6,6 @@
+ 
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+-  top-margin = 5\mm
+   bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Cor1.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Cor1.ly
+index 14e04eea33..daa0eedb3b 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Cor1.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Cor1.ly
+@@ -6,7 +6,6 @@
+ 
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+-  top-margin = 5\mm
+   bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Cor2.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Cor2.ly
+index db865c4a48..4ef4f01e41 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Cor2.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Cor2.ly
+@@ -6,7 +6,6 @@
+ 
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+-  top-margin = 5\mm
+   bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Flute1.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Flute1.ly
+index 2449408676..1c51bacee1 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Flute1.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Flute1.ly
+@@ -6,7 +6,6 @@
+ 
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+-  top-margin = 5\mm
+   bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Flute2.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Flute2.ly
+index f97e385f52..6480021733 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Flute2.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Flute2.ly
+@@ -6,7 +6,6 @@
+ 
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+-  top-margin = 5\mm
+   bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/GrosseCaisse.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/GrosseCaisse.ly
+index 2ab7f9c0aa..21453f9404 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/GrosseCaisse.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/GrosseCaisse.ly
+@@ -6,7 +6,6 @@
+ 
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+-  top-margin = 5\mm
+   bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Hautbois1.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Hautbois1.ly
+index d754bcaf28..3310aa5390 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Hautbois1.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Hautbois1.ly
+@@ -6,7 +6,6 @@
+ 
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+-  top-margin = 5\mm
+   bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Hautbois2.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Hautbois2.ly
+index 6945ce8762..daf8809a98 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Hautbois2.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Hautbois2.ly
+@@ -6,7 +6,6 @@
+ 
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+-  top-margin = 5\mm
+   bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Piccolo.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Piccolo.ly
+index 2085d1945d..284479a80b 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Piccolo.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Piccolo.ly
+@@ -6,7 +6,6 @@
+ 
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+-  top-margin = 5\mm
+   bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Tambour.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Tambour.ly
+index c787762bf4..7ba32d0241 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Tambour.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Tambour.ly
+@@ -6,7 +6,6 @@
+ 
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+-  top-margin = 5\mm
+   bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Timbales.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Timbales.ly
+index 989d26cbf0..4397bf0023 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Timbales.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Timbales.ly
+@@ -6,7 +6,6 @@
+ 
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+-  top-margin = 5\mm
+   bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trombone1.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trombone1.ly
+index 87b20544fc..d8463ff09e 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trombone1.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trombone1.ly
+@@ -6,7 +6,6 @@
+ 
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+-  top-margin = 5\mm
+   bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trombone2.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trombone2.ly
+index f531a0ae60..d7aaf81580 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trombone2.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trombone2.ly
+@@ -6,7 +6,6 @@
+ 
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+-  top-margin = 5\mm
+   bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trombone3.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trombone3.ly
+index 496fcdefab..38baadaba9 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trombone3.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trombone3.ly
+@@ -6,7 +6,6 @@
+ 
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+-  top-margin = 5\mm
+   bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trompette1.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trompette1.ly
+index cf4ca71d2e..5d2830c366 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trompette1.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trompette1.ly
+@@ -6,7 +6,6 @@
+ 
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+-  top-margin = 5\mm
+   bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trompette2.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trompette2.ly
+index 289cc93149..ed79a88403 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trompette2.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trompette2.ly
+@@ -6,7 +6,6 @@
+ 
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+-  top-margin = 5\mm
+   bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Violon1.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Violon1.ly
+index 97a8830870..598741d67b 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Violon1.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Violon1.ly
+@@ -6,7 +6,6 @@
+ 
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+-  top-margin = 5\mm
+   bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Violon2.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Violon2.ly
+index 0e640b0bfd..fd17c61859 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Violon2.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Violon2.ly
+@@ -6,7 +6,6 @@
+ 
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+-  top-margin = 5\mm
+   bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Violoncelle.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Violoncelle.ly
+index f10828de13..c66752e97c 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Violoncelle.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Violoncelle.ly
+@@ -6,7 +6,6 @@
+ 
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+-  top-margin = 5\mm
+   bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm

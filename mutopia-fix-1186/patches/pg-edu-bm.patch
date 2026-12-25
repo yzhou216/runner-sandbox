@@ -1,0 +1,288 @@
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Alto.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Alto.ly
+index fdc8c948ca..a78f7ded94 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Alto.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Alto.ly
+@@ -7,7 +7,6 @@
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+   top-margin = 5\mm
+-  bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+   oddHeaderMarkup = \markup \fill-line {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Basson1.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Basson1.ly
+index b1ec5c7551..1d9bdfaf2c 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Basson1.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Basson1.ly
+@@ -7,7 +7,6 @@
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+   top-margin = 5\mm
+-  bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+   oddHeaderMarkup = \markup \fill-line {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Basson2.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Basson2.ly
+index 8d2386bdf6..ff12a307ce 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Basson2.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Basson2.ly
+@@ -7,7 +7,6 @@
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+   top-margin = 5\mm
+-  bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+   oddHeaderMarkup = \markup \fill-line {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Clarinette1.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Clarinette1.ly
+index b3af02356c..2b949803ac 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Clarinette1.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Clarinette1.ly
+@@ -7,7 +7,6 @@
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+   top-margin = 5\mm
+-  bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+   oddHeaderMarkup = \markup \fill-line {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Clarinette2.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Clarinette2.ly
+index 6a578111d1..360bba1154 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Clarinette2.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Clarinette2.ly
+@@ -7,7 +7,6 @@
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+   top-margin = 5\mm
+-  bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+   oddHeaderMarkup = \markup \fill-line {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Contrebasse.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Contrebasse.ly
+index 66005a1eee..12673dcb51 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Contrebasse.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Contrebasse.ly
+@@ -7,7 +7,6 @@
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+   top-margin = 5\mm
+-  bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+   oddHeaderMarkup = \markup \fill-line {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Cor1.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Cor1.ly
+index 14e04eea33..bc4eae9a65 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Cor1.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Cor1.ly
+@@ -7,7 +7,6 @@
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+   top-margin = 5\mm
+-  bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+   oddHeaderMarkup = \markup \fill-line {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Cor2.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Cor2.ly
+index db865c4a48..d48159685f 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Cor2.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Cor2.ly
+@@ -7,7 +7,6 @@
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+   top-margin = 5\mm
+-  bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+   oddHeaderMarkup = \markup \fill-line {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Flute1.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Flute1.ly
+index 2449408676..85b53fec0d 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Flute1.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Flute1.ly
+@@ -7,7 +7,6 @@
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+   top-margin = 5\mm
+-  bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+   oddHeaderMarkup = \markup \fill-line {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Flute2.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Flute2.ly
+index f97e385f52..51b38a40ae 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Flute2.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Flute2.ly
+@@ -7,7 +7,6 @@
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+   top-margin = 5\mm
+-  bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+   oddHeaderMarkup = \markup \fill-line {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/GrosseCaisse.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/GrosseCaisse.ly
+index 2ab7f9c0aa..736482c7c1 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/GrosseCaisse.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/GrosseCaisse.ly
+@@ -7,7 +7,6 @@
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+   top-margin = 5\mm
+-  bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+   oddHeaderMarkup = \markup \fill-line {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Hautbois1.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Hautbois1.ly
+index d754bcaf28..b4cf3dbbbb 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Hautbois1.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Hautbois1.ly
+@@ -7,7 +7,6 @@
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+   top-margin = 5\mm
+-  bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+   oddHeaderMarkup = \markup \fill-line {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Hautbois2.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Hautbois2.ly
+index 6945ce8762..50a37f186d 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Hautbois2.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Hautbois2.ly
+@@ -7,7 +7,6 @@
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+   top-margin = 5\mm
+-  bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+   oddHeaderMarkup = \markup \fill-line {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Piccolo.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Piccolo.ly
+index 2085d1945d..07cf901191 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Piccolo.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Piccolo.ly
+@@ -7,7 +7,6 @@
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+   top-margin = 5\mm
+-  bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+   oddHeaderMarkup = \markup \fill-line {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Tambour.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Tambour.ly
+index c787762bf4..81c7a5f70a 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Tambour.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Tambour.ly
+@@ -7,7 +7,6 @@
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+   top-margin = 5\mm
+-  bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+   oddHeaderMarkup = \markup \fill-line {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Timbales.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Timbales.ly
+index 989d26cbf0..5cbd9ce3f8 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Timbales.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Timbales.ly
+@@ -7,7 +7,6 @@
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+   top-margin = 5\mm
+-  bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+   oddHeaderMarkup = \markup \fill-line {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trombone1.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trombone1.ly
+index 87b20544fc..7aef7e3471 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trombone1.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trombone1.ly
+@@ -7,7 +7,6 @@
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+   top-margin = 5\mm
+-  bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+   oddHeaderMarkup = \markup \fill-line {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trombone2.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trombone2.ly
+index f531a0ae60..c7d3263bbe 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trombone2.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trombone2.ly
+@@ -7,7 +7,6 @@
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+   top-margin = 5\mm
+-  bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+   oddHeaderMarkup = \markup \fill-line {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trombone3.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trombone3.ly
+index 496fcdefab..37273211d6 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trombone3.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trombone3.ly
+@@ -7,7 +7,6 @@
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+   top-margin = 5\mm
+-  bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+   oddHeaderMarkup = \markup \fill-line {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trompette1.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trompette1.ly
+index cf4ca71d2e..9badd9f41d 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trompette1.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trompette1.ly
+@@ -7,7 +7,6 @@
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+   top-margin = 5\mm
+-  bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+   oddHeaderMarkup = \markup \fill-line {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trompette2.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trompette2.ly
+index 289cc93149..958b6ccf2d 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trompette2.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Trompette2.ly
+@@ -7,7 +7,6 @@
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+   top-margin = 5\mm
+-  bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+   oddHeaderMarkup = \markup \fill-line {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Violon1.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Violon1.ly
+index 97a8830870..6df05a383e 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Violon1.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Violon1.ly
+@@ -7,7 +7,6 @@
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+   top-margin = 5\mm
+-  bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+   oddHeaderMarkup = \markup \fill-line {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Violon2.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Violon2.ly
+index 0e640b0bfd..875bd45fba 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Violon2.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Violon2.ly
+@@ -7,7 +7,6 @@
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+   top-margin = 5\mm
+-  bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+   oddHeaderMarkup = \markup \fill-line {
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Violoncelle.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Violoncelle.ly
+index f10828de13..91ceecc73f 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Violoncelle.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Violoncelle.ly
+@@ -7,7 +7,6 @@
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+   top-margin = 5\mm
+-  bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+   oddHeaderMarkup = \markup \fill-line {

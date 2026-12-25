@@ -1,0 +1,13 @@
+diff --git i/ftp/MartiniGB/Gavotte/Gavotte.ly w/ftp/MartiniGB/Gavotte/Gavotte.ly
+index 077c214010..6d7f133c42 100644
+--- i/ftp/MartiniGB/Gavotte/Gavotte.ly
++++ w/ftp/MartiniGB/Gavotte/Gavotte.ly
+@@ -138,7 +138,7 @@ violin = \relative do'' {
+   re(sol) si,8(la)si-. do-.
+   re2\< sol4\!\f^\markup {\italic "ritard."} fad8 mi
+   re4 do8 si do4\trill si8 la
+-  sol2\fermata \bar "|." \pageBreak
++  sol2\fermata \bar "|."
+ }
+ 
+ right = \relative do'' {

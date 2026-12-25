@@ -1,0 +1,12 @@
+diff --git i/ftp/BeethovenLv/O81b/beethoven_sextet/beethoven_sextet-lys/part.ly w/ftp/BeethovenLv/O81b/beethoven_sextet/beethoven_sextet-lys/part.ly
+index a85c5cc3c3..fbae2fb80e 100644
+--- i/ftp/BeethovenLv/O81b/beethoven_sextet/beethoven_sextet-lys/part.ly
++++ w/ftp/BeethovenLv/O81b/beethoven_sextet/beethoven_sextet-lys/part.ly
+@@ -19,7 +19,6 @@
+       \override Score.NonMusicalPaperColumn.keep-inside-line = ##t
+       \set Score.skipBars = ##t
+       << \notesI \tempoMark "Allegro con brio" >>
+-      \pageBreak
+     }
+   }
+ 

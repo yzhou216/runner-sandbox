@@ -1,0 +1,13 @@
+diff --git i/ftp/DandrieuJ/Dandrieu_Offertoire/Dandrieu_Offertoire.ly w/ftp/DandrieuJ/Dandrieu_Offertoire/Dandrieu_Offertoire.ly
+index e0f50c90d9..972d3fff25 100644
+--- i/ftp/DandrieuJ/Dandrieu_Offertoire/Dandrieu_Offertoire.ly
++++ w/ftp/DandrieuJ/Dandrieu_Offertoire/Dandrieu_Offertoire.ly
+@@ -62,7 +62,7 @@ soprano = \relative do'' {
+   >>
+   <sol sib>4 la4 la8. sol16 sol8.^\prallprall la16
+   %  15 :
+-  la1 \bar"||" \break
++  la1 \bar"||"
+   % --
+   \time 2/2
+   \once \override Score.MetronomeMark #'transparent = ##t \tempo 2 = 92

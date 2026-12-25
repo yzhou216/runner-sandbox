@@ -1,0 +1,12 @@
+diff --git i/ftp/BachJS/BWV814/french-suite-3/french-suite-3-lys/parts/bach-french-suite-3-sarabande.ily w/ftp/BachJS/BWV814/french-suite-3/french-suite-3-lys/parts/bach-french-suite-3-sarabande.ily
+index ce3118cfe4..939e2fb5f5 100644
+--- i/ftp/BachJS/BWV814/french-suite-3/french-suite-3-lys/parts/bach-french-suite-3-sarabande.ily
++++ w/ftp/BachJS/BWV814/french-suite-3/french-suite-3-lys/parts/bach-french-suite-3-sarabande.ily
+@@ -215,7 +215,6 @@ lower = {
+     \new PianoStaff \with {
+       % Added to prevent warning: "no viable initial configuration found: may
+       % not find good beam slope"
+-      \override StaffGrouper #'staff-staff-spacing #'basic-distance = #11
+     }
+     <<
+       \new Staff = "upper" \upper

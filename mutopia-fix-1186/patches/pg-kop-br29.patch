@@ -1,0 +1,22 @@
+diff --git i/ftp/KoppraschG/O6/KoppraschEtudesOp6/KoppraschEtudesOp6-lys/kopp29.ily w/ftp/KoppraschG/O6/KoppraschEtudesOp6/KoppraschEtudesOp6-lys/kopp29.ily
+index a82cbd7b3a..59d61a0ef0 100644
+--- i/ftp/KoppraschG/O6/KoppraschEtudesOp6/KoppraschEtudesOp6-lys/kopp29.ily
++++ w/ftp/KoppraschG/O6/KoppraschEtudesOp6/KoppraschEtudesOp6-lys/kopp29.ily
+@@ -22,7 +22,7 @@ koppTwentyNine = \relative c''
+   c \clef treble e''[\p c g] e \clef bass c,[\f d e] |
+   f \clef treble f''[\p c a] f f,[\f g a] |
+   b f''[\p d b] g g,[\f a b] |
+-  c c'[\p g e] c4 r\fermata | \bar ".|:-||" \break
++  c c'[\p g e] c4 r\fermata | \bar ".|:-||" 
+   \once \override Score.RehearsalMark.break-visibility = #begin-of-line-invisible
+   \once \override Score.RehearsalMark.direction = #DOWN
+   \once \override Score.RehearsalMark.font-size = 0
+@@ -36,7 +36,7 @@ koppTwentyNine = \relative c''
+     \tuplet 3/2 {c( e) a,-.} \tuplet 3/2 {c( e) a,-.} \tuplet 3/2 {b( e) e,-.} \tuplet 3/2 {b'( e) e,-.} |
+     \tuplet 3/2 {a( e) a} \tuplet 3/2 {c( b) a} \tuplet 3/2 {b( e,) b'} \tuplet 3/2 {d( c) b} |
+     \tuplet 3/2 {c( e) a,-.} \tuplet 3/2 {b( e) e,-.} a4
+-  } \break
++  } 
+   \repeat volta 2
+   {
+     \tuplet 3/2 {a8(_\markup{\italic "cresc."} b) cis} |

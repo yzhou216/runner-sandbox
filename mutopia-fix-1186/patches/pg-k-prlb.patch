@@ -1,0 +1,36 @@
+diff --git i/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Alto.ly w/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Alto.ly
+index 1c9811da5b..acc8d98ea5 100644
+--- i/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Alto.ly
++++ w/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Alto.ly
+@@ -23,7 +23,6 @@
+     " "
+   }
+   oddFooterMarkup = \markup \fill-line \teeny { \fromproperty #'header:copyright }
+-  ragged-last-bottom = ##f
+   %	first-page-number = 2
+ 
+ }	%% fin paper
+diff --git i/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Violon1.ly w/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Violon1.ly
+index c7c0bae517..6374788710 100644
+--- i/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Violon1.ly
++++ w/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Violon1.ly
+@@ -22,7 +22,6 @@
+     " "
+   }
+   oddFooterMarkup = \markup \fill-line \teeny { \fromproperty #'header:copyright }
+-  ragged-last-bottom = ##f
+   first-page-number = 2
+ 
+ }	%% fin paper
+diff --git i/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Violon2.ly w/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Violon2.ly
+index 21006e1268..8108e01501 100644
+--- i/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Violon2.ly
++++ w/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Violon2.ly
+@@ -22,7 +22,6 @@
+     " "
+   }
+   oddFooterMarkup = \markup \fill-line \teeny { \fromproperty #'header:copyright }
+-  ragged-last-bottom = ##f
+   %	first-page-number = 2
+ 
+ }	%% fin paper

@@ -1,0 +1,12 @@
+diff --git i/ftp/SchubertF/D899/SchubertF-D899-2-Impromptu/SchubertF-D899-2-Impromptu.ly w/ftp/SchubertF/D899/SchubertF-D899-2-Impromptu/SchubertF-D899-2-Impromptu.ly
+index 1c131e1da5..73975b94c0 100644
+--- i/ftp/SchubertF/D899/SchubertF-D899-2-Impromptu/SchubertF-D899-2-Impromptu.ly
++++ w/ftp/SchubertF/D899/SchubertF-D899-2-Impromptu/SchubertF-D899-2-Impromptu.ly
+@@ -16,7 +16,6 @@
+   %#(set-paper-size "a4")
+   %#(set-paper-size "letter")
+ 
+-  line-width = 186\mm
+   #(define left-margin (/ (- paper-width  (* 186 mm)) 2))
+   oddHeaderMarkup  = \markup \fill-line {
+     " " { \italic "♫  Franz Schubert: Impromptu in Es-dur (D.899-2)  ♫" }  \fromproperty #'page:page-number-string

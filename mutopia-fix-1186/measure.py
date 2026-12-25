@@ -161,6 +161,13 @@ def text(src):
     return re.sub(r"\s+", " ", t)[:300] or "-"
 
 
+def under_white(c):
+    """1 when the contact lies where a later white object covers one of
+    the two objects, as under a whiteout, else 0."""
+    reg = shapely.box(*c["reg"]).buffer(0.1)
+    return int(any(not o["covered"].is_empty and o["covered"].intersects(reg) for o in (c["a"], c["b"])))
+
+
 def main():
     piecedir, out = sys.argv[1], sys.argv[2]
     global LYDIR
@@ -171,7 +178,7 @@ def main():
     ccsv = open(os.path.join(out, "contacts.tsv"), "w")
     gcsv = open(os.path.join(out, "gaps.tsv"), "w")
     mcsv = open(os.path.join(out, "midi.tsv"), "w")
-    print("key\tpage\tclsA\tnameA\tclsB\tnameB\tarea\tdist\tx0\ty0\tx1\ty1\tbboxA\tbboxB\tsrcA\tsrcB\ttextA\ttextB\theadsrc", file=ccsv)
+    print("key\tpage\tclsA\tnameA\tclsB\tnameB\tarea\tdist\tx0\ty0\tx1\ty1\tbboxA\tbboxB\tsrcA\tsrcB\ttextA\ttextB\theadsrc\twhiteout", file=ccsv)
     print("key\tpage\twidth\theight\trender_md5\tobjects\tstaves\tsystems\tink_x0\tink_y0\tink_x1\tink_y1\toutside", file=pcsv)
     scsv = open(os.path.join(out, "systems.tsv"), "w")
     print("key\tpage\tsystem\tstaves\tx0\tx1\ttop\tbottom\tss\tink_x1", file=scsv)
@@ -259,7 +266,7 @@ def main():
                     fb = lambda g: ",".join(f"{v:.2f}" for v in g.bounds)
                     print(key, pno, ca, a["name"], cb, b["name"], f"{c['area']:.4f}", f"{c['dist']:.4f}",
                           *(f"{v:.2f}" for v in c["reg"]), fb(a["geom"]), fb(b["geom"]),
-                          sa, sb, text(sa), text(sb), hs, sep="\t", file=ccsv)
+                          sa, sb, text(sa), text(sb), hs, under_white(c), sep="\t", file=ccsv)
             doc.close()
     for f in (fcsv, pcsv, ccsv, gcsv, mcsv, scsv):
         f.close()

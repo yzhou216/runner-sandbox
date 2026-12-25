@@ -1,0 +1,36 @@
+diff --git i/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Alto.ly w/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Alto.ly
+index 1c9811da5b..5ebd8dd4d7 100644
+--- i/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Alto.ly
++++ w/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Alto.ly
+@@ -2,7 +2,6 @@
+ \include "Fonctions.ily"
+ \include "Global.ily"
+ 
+-#(set-global-staff-size 19)
+ 
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+diff --git i/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Violon1.ly w/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Violon1.ly
+index c7c0bae517..a9e6d83074 100644
+--- i/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Violon1.ly
++++ w/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Violon1.ly
+@@ -2,7 +2,6 @@
+ \include "Fonctions.ily"
+ \include "Global.ily"
+ 
+-#(set-global-staff-size 19)
+ 
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+diff --git i/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Violon2.ly w/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Violon2.ly
+index 21006e1268..33f9cfbc9a 100644
+--- i/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Violon2.ly
++++ w/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Violon2.ly
+@@ -2,7 +2,6 @@
+ \include "Fonctions.ily"
+ \include "Global.ily"
+ 
+-#(set-global-staff-size 19)
+ 
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)

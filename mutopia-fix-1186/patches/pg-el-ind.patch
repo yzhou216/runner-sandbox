@@ -1,0 +1,12 @@
+diff --git i/ftp/Mendelssohn-BartholdyF/O70/elias_32/elias_32.ly w/ftp/Mendelssohn-BartholdyF/O70/elias_32/elias_32.ly
+index 47b024b9d4..2576c3a681 100644
+--- i/ftp/Mendelssohn-BartholdyF/O70/elias_32/elias_32.ly
++++ w/ftp/Mendelssohn-BartholdyF/O70/elias_32/elias_32.ly
+@@ -176,7 +176,6 @@ bassTotal = <<
+ \paper  {
+   %#(set-global-staff-size (* 5.8 mm))
+   line-width = #(* mm 160)
+-  indent = 8\mm
+   interscoreline = 2.\mm
+   obsolete-between-system-space = 15\mm  system-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space)  score-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space)
+   ragged-bottom = ##t

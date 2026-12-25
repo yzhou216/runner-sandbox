@@ -1,0 +1,16 @@
+diff --git i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/MendelssohnOctet.ly w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/MendelssohnOctet.ly
+index f8579fb2d7..126ed1076e 100644
+--- i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/MendelssohnOctet.ly
++++ w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/MendelssohnOctet.ly
+@@ -21,11 +21,6 @@
+   #'((basic-distance . 2)
+      (padding . 1)) % defaults: 1, 0.5
+ 
+-  system-system-spacing =
+-  #'((basic-distance . 12)
+-     (minimum-distance . 8)
+-     (padding . 2)
+-     (stretchability . 60)) % defaults: 12, 8, 1, 60
+ 
+   % Variables not affected by scaling of paper size
+   top-margin = 12\mm % default 5

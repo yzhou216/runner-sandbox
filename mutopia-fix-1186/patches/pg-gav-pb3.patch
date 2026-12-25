@@ -1,0 +1,13 @@
+diff --git i/ftp/MartiniGB/Gavotte/Gavotte.ly w/ftp/MartiniGB/Gavotte/Gavotte.ly
+index 077c214010..3f3ae23e5a 100644
+--- i/ftp/MartiniGB/Gavotte/Gavotte.ly
++++ w/ftp/MartiniGB/Gavotte/Gavotte.ly
+@@ -334,7 +334,7 @@ left = \relative do' {
+   sol2 sol'
+   sol, si8_3(la)si-. do-.
+   \stemDown re4 re4 re, re'
+-  sol,2_\fermata \bar "|." \pageBreak
++  sol,2_\fermata \bar "|."
+ }
+ 
+ violinPart = \new Staff \with {

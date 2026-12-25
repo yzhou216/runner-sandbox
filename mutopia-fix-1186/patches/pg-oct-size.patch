@@ -1,0 +1,12 @@
+diff --git i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/MendelssohnOctet.ly w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/MendelssohnOctet.ly
+index f8579fb2d7..7bedd3befb 100644
+--- i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/MendelssohnOctet.ly
++++ w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/MendelssohnOctet.ly
+@@ -6,7 +6,6 @@
+ \version "2.26.0"
+ 
+ %#(set-default-paper-size "a4")
+-#(set-global-staff-size 15)
+ \header {
+   \include "header.ly"
+   % Want "Score" to appear in subtitle
