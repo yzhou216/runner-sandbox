@@ -1,0 +1,26 @@
+diff --git i/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Mvt3/Fl1-3.ily w/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Mvt3/Fl1-3.ily
+index fe919bbe28..66d656821e 100644
+--- i/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Mvt3/Fl1-3.ily
++++ w/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Mvt3/Fl1-3.ily
+@@ -104,7 +104,7 @@
+   %
+   %
+   %
+-  \mark #16 << \tag #'partie << {\set fontSize = #-4 \transpose c c \relative c' {r8 <e e'>^"Cor" <e e'> <e e'> <e e'> <e e'> \unset fontSize}} \\ {R2._"(21)"} >> \tag #'score {R2.} >> |									%%%% P
++  \mark #16 << \tag #'partie << {\transpose c c \relative c' {r8 <e e'>^"Cor" <e e'> <e e'> <e e'> <e e'>}} \\ {R2._"(21)"} >> \tag #'score {R2.} >> |									%%%% P
+   gis'2.(\sfp |
+   a4) r8 r4 r8 |
+   R2.*2
+diff --git i/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Mvt3/Fl2-3.ily w/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Mvt3/Fl2-3.ily
+index f62f5bdd05..409c20d66a 100644
+--- i/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Mvt3/Fl2-3.ily
++++ w/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Mvt3/Fl2-3.ily
+@@ -104,7 +104,7 @@
+   %
+   %
+   %
+-  \mark #16 << \tag #'partie << {\set fontSize = #-4 \transpose c c \relative c' {r8 <e e'>^"Cor" <e e'> <e e'> <e e'> <e e'> \unset fontSize}} \\ {R2._"(21)"} >> \tag #'score {R2.} >> |									%%%% P
++  \mark #16 << \tag #'partie << {\transpose c c \relative c' {r8 <e e'>^"Cor" <e e'> <e e'> <e e'> <e e'>}} \\ {R2._"(21)"} >> \tag #'score {R2.} >> |									%%%% P
+   f4.\sfp ~ f8( e d)|
+   c4 r8 r4 r8 |
+   R2.*2

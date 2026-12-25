@@ -12,7 +12,7 @@
 # the files of the pull request and that these are those of the series,
 # and runs make --keep-going check on the 49 pieces of the pull request
 # with LC_ALL=C, a locale without UTF-8.  The series is that of base.txt
-# and head.txt, run r10.
+# and head.txt, run r11.
 name: mutopia fix 1186 strict
 on:
   push:

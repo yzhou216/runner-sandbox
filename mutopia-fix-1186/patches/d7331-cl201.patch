@@ -1,0 +1,13 @@
+diff --git i/ftp/SchubertF/D733/SchubertF-D733-1-TroisMarches/SchubertF-D733-1-TroisMarches.ly w/ftp/SchubertF/D733/SchubertF-D733-1-TroisMarches/SchubertF-D733-1-TroisMarches.ly
+index bd0110ffb1..3cb23065dc 100644
+--- i/ftp/SchubertF/D733/SchubertF-D733-1-TroisMarches/SchubertF-D733-1-TroisMarches.ly
++++ w/ftp/SchubertF/D733/SchubertF-D733-1-TroisMarches/SchubertF-D733-1-TroisMarches.ly
+@@ -198,7 +198,7 @@ secHautAA = \relative do' {
+ %%%%%%%%%%%%%%%%%%%% 1 DE LA REPRISE DE A
+ secHautAB = \relative do' {
+   %--- 22
+-  \set Score.repeatCommands = #'((volta "1")) <dod mi>8[ la16 la] la8[ \TSCREXO #'(1 . 6.9) la_\CLEFBASS]
++  \set Score.repeatCommands = #'((volta "1")) <dod mi>8[ la16 la] la8[ la_\CLEFBASS]
+ }
+ 
+ %%%%%%%%%%%%%%%%%%%% 2 DE LA REPRISE DE A
