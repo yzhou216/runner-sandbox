@@ -11,7 +11,7 @@ name: mutopia review 1183g
 on:
   push:
     paths:
-      - review/run.txt
+      - review/states.json
 permissions:
   contents: read
 concurrency:
@@ -24,34 +24,32 @@ defaults:
   run:
     shell: bash
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: m
+        run: printf 'matrix=%s\n' "$(jq --compact-output . review/states.json)" >>"$GITHUB_OUTPUT"
   engrave:
+    needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 150
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { tag: k130, piece: MozartWA/KV130/k130 }
-          - { tag: hallelujah, piece: HandelGF/hallelujah }
-          - { tag: vivaldi-o3, piece: VivaldiA/O3/vivaldi-o3 }
-          - { tag: op76-n1, piece: HaydnFJ/O76/op76-n1 }
-          - { tag: op76-n2, piece: HaydnFJ/O76/op76-n2 }
-          - { tag: op76-n3, piece: HaydnFJ/O76/op76-n3 }
-          - { tag: op76-n4, piece: HaydnFJ/O76/op76-n4 }
-          - { tag: op76-n5, piece: HaydnFJ/O76/op76-n5 }
-          - { tag: op76-n6, piece: HaydnFJ/O76/op76-n6 }
+        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
     env:
-      TAG: ${{ matrix.tag }}
+      TAG: ${{ matrix.state }}
       PIECE: ${{ matrix.piece }}
+      SHA: ${{ matrix.sha }}
+      PATCH: ${{ matrix.patch }}
+      PUBTAG: ${{ matrix.tag }}
     steps:
       - uses: actions/checkout@v7
         with:
           path: sandbox
-      - name: Read the state
-        run: |
-          sha=$(sed --quiet 's/^sha=//p' sandbox/review/run.txt)
-          patch=$(sed --quiet 's/^patch=//p' sandbox/review/run.txt)
-          printf 'SHA=%s\nPATCH=%s\n' "$sha" "$patch" >>"$GITHUB_ENV"
       - uses: actions/checkout@v7
         with:
           repository: ${{ env.PROJECT }}
@@ -93,7 +91,12 @@ jobs:
           work=$RUNNER_TEMP/work/$TAG res=$GITHUB_WORKSPACE/results/$TAG
           bash sandbox/review/fetch-published.sh "$PIECE" "$work/pub"
           cp "$work/pub/files.txt" "$res/published-files.txt"
-          nix shell --impure --expr "$PYENV" --command python3 -I sandbox/review/compare.py "$TAG" "$work/new" "$work/pub" "$res"
+          nix shell --impure --expr "$PYENV" --command python3 -I sandbox/review/compare.py "$PUBTAG" "$work/new" "$work/pub" "$res"
+      - name: Crop the PDFs
+        if: hashFiles('sandbox/review/crops.txt') != ''
+        run: |
+          work=$RUNNER_TEMP/work/$TAG res=$GITHUB_WORKSPACE/results/$TAG
+          nix shell --impure --expr "$PYENV" --command python3 -I sandbox/review/crops.py "$TAG" sandbox/review/crops.txt "$work/new/pdf" "$res/crops"
       - name: Pack the results
         if: always()
         run: |
@@ -102,5 +105,5 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: results-${{ matrix.tag }}
-          path: results-${{ matrix.tag }}.tar.gz
+          name: results-${{ matrix.state }}
+          path: results-${{ matrix.state }}.tar.gz
