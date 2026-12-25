@@ -1,0 +1,10 @@
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/part.ly
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/part.ly
+@@ -61,7 +61,6 @@
+ }
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ \bookpart {
+-  \paper { #(define page-breaking ly:minimal-breaking) }
+   %% Title page
+   \markup \null
+   \pageBreak

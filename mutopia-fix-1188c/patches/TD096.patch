@@ -1,0 +1,10 @@
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/layout.ily
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/layout.ily
+@@ -53,7 +53,6 @@
+   smallindent = #(compute-indent 10)
+   noindent = #(compute-indent 0)
+   largeindent = #(compute-indent 25)
+-  indent = \smallindent
+ 
+   \context {
+     \Score

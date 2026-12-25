@@ -1,0 +1,11 @@
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CBDjoadab/parts.ily
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CBDjoadab/parts.ily
+@@ -16,7 +16,7 @@
+                                                \line { Ritournelle comme }
+                                                \line { ci-devant page \page-refII #'CBAjoadab . }
+                                  } #})
+-                   (taille #:ragged #t
++                   (taille
+                            #:music ,#{ s1*9
+                                        s4 -\markup \column {
+                                          \line { Ritournelle comme }

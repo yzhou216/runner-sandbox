@@ -1,0 +1,10 @@
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/layout.ily
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/layout.ily
+@@ -31,7 +31,6 @@
+   right-margin = 12\mm
+   #(define line-width (- paper-width (* 24 mm)))
+ 
+-  ragged-bottom = ##f
+   ragged-last-bottom = ##f
+ 
+   obsolete-after-title-space = 5 \mm  markup-system-spacing.basic-distance = #(/ obsolete-after-title-space staff-space)

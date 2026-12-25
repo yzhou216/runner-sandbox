@@ -1,0 +1,12 @@
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/templates/score-basse-continue.ily
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/templates/score-basse-continue.ily
+@@ -14,9 +14,6 @@
+     \includeFigures "chiffres"
+   >>
+   \layout {
+-    indent = #(if (*instrument-name*)
+-                  largeindent
+-                  (or (*score-indent*) smallindent))
+     ragged-last = #(*score-ragged*)
+   }
+ }

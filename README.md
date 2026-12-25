@@ -51,3 +51,13 @@ at round F), parent SD0s = round G's parent, colored: one page setting (20:10Z l
 setting removed (SD*, SD-index.tsv); SDm3 removes both margins and the line width.
 
 Rounds G and S run together (run.txt), since a push cancels the running build.
+
+Rounds I, P and T (run.txt):
+- I: Hippolyte, parent IH0 (colored) = round G's with EFIariette/score.ily:44 (GH053)
+  removed; IH*: one more break removed.
+- P: David parts after their break procedure (no break qualifies at round G), parent
+  GD0p of round G: PD* remove one page setting or page-breaking setting (SD-index.tsv
+  numbers), PDvb the page-breaking choice for voix in part.ly, PDm3 both margins and
+  the line width.
+- T: David score, parent TD0s (colored) = round G's with the system spacing
+  (common/layout.ily:37, SD092) removed; TD* (TD-index.tsv) one more setting removed.

@@ -1,0 +1,12 @@
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/templates/score.ily
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/templates/score.ily
+@@ -13,9 +13,6 @@
+     $(or (*score-extra-music*) (make-music 'Music))
+   >>
+   \layout {
+-    indent = #(if (*instrument-name*)
+-                  largeindent
+-                  (or (*score-indent*) smallindent))
+     ragged-last = #(*score-ragged*)
+   }
+ }
