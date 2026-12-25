@@ -1,0 +1,12 @@
+diff --git i/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-2/L117-prel-2-lys/debussy-L117-prel-2-mus.ily w/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-2/L117-prel-2-lys/debussy-L117-prel-2-mus.ily
+index 4ec31ac6a5..b341562526 100644
+--- i/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-2/L117-prel-2-lys/debussy-L117-prel-2-mus.ily
++++ w/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-2/L117-prel-2-lys/debussy-L117-prel-2-mus.ily
+@@ -636,7 +636,6 @@ lowerStaffBottom = \relative c, {
+       \voiceThree s4.
+       \autoBeamOff \crossStaff {
+         af''32 _( bf af gf ) |
+-        \break
+         af32 _( bf af gf ) s4. |
+       } \autoBeamOn
+     }

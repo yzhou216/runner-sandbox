@@ -1,0 +1,12 @@
+diff --git i/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-2/L117-prel-2-lys/debussy-L117-prel-2-mus.ily w/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-2/L117-prel-2-lys/debussy-L117-prel-2-mus.ily
+index 4ec31ac6a5..0f8df01710 100644
+--- i/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-2/L117-prel-2-lys/debussy-L117-prel-2-mus.ily
++++ w/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-2/L117-prel-2-lys/debussy-L117-prel-2-mus.ily
+@@ -73,7 +73,6 @@ upperStaffTop = \relative c''' {
+   <d fs>32 <c e> <bf d>8. ] ) ~ q8
+   \tweak TupletNumber.Y-offset #-2
+   \tuplet 3/2 { <af c>16 ( <bf d> <af c> } |
+-  \break
+   \acciaccatura { <fs bf>8 } <e af>4. )
+   \tuplet 3/2 { <fs bf>16^- ( q^- <e af>^- } |
+   \acciaccatura { <fs bf>8 } <e af>2 ) ~ |
