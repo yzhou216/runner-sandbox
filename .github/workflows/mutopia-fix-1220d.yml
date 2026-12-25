@@ -1,0 +1,255 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Fourth fix round of MutopiaProject/MutopiaProject#1220
+# (remaining-failures), variants.  mutopia-fix-1220/fix1220.bundle holds
+# the head of the third round, 554eebf6a, on master d3de81b29, on
+# 3e610b4e9, the head of #1218; every state is that head with a patch
+# that gives the code of master with the update to LilyPond 2.26 applied
+# and a set of the removals of the round.  The engrave jobs engrave, with the build
+# of each state and LilyPond 2.26.0 of its flake, with point-and-click
+# on, each state of mutopia-fix-1220/states.json: a commit of the bundle,
+# or an update commit of the bundle with a patch, which gives the parent
+# and the commit of each change made before that update with the update
+# applied.  They run the catalog checks for the piece and measure the
+# PDFs and MIDI files (measure.py, tagline.py).  The compare job compares each state
+# with its parent, compares the MIDI with that of the old site
+# (midicmp.py), sorts the contacts of every state into collisions and
+# contacts drawn on purpose (classify.py), compares the note heads of
+# each state with those of its parent (heads.py), and draws crops of the
+# head states.
+name: mutopia fix 1220d
+on:
+  push:
+    paths:
+      - mutopia-fix-1220/run.txt
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  PUSHED_SHA: f060ae2dfdd6234f8e7baf5267b461eb405904e3
+  MASTER_SHA: d3de81b29086be3399c10c38981746f092b582c2
+  NEW_BASE: 3e610b4e984ff7c49f73dc3d76639181239d349b
+  NEW_HEAD: 554eebf6a02e57b359b4d853aa3feeccf1200f8a
+  BUNDLE_REF: refs/heads/tmp-fix1220-bundle
+  PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
+  SESSION: sandbox/mutopia-fix-1220
+defaults:
+  run:
+    shell: bash
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: m
+        run: printf 'matrix=%s\n' "$(jq --compact-output . mutopia-fix-1220/states.json)" >>"$GITHUB_OUTPUT"
+  engrave:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 14
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      STATE: ${{ matrix.state }}
+      SRC: ${{ matrix.src }}
+      SHA: ${{ matrix.sha }}
+      PIECE: ${{ matrix.piece }}
+      PATCH: ${{ matrix.patch }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ matrix.src == 'bundle' && env.MASTER_SHA || env.PUSHED_SHA }}
+          fetch-depth: ${{ matrix.src == 'bundle' && 1 || 40 }}
+          path: mutopia
+      - name: Check out the state
+        working-directory: mutopia
+        run: |
+          if [[ $SRC == bundle ]]; then
+            git bundle verify "../$SESSION/fix1220.bundle"
+            git fetch --quiet "../$SESSION/fix1220.bundle" "$BUNDLE_REF:refs/heads/fix"
+            git merge-base --is-ancestor "$SHA" refs/heads/fix
+            [[ $(git rev-parse refs/heads/fix) == "$NEW_HEAD" ]]
+          else
+            git merge-base --is-ancestor "$SHA" "$PUSHED_SHA"
+          fi
+          git checkout --quiet "$SHA"
+          [[ $(git rev-parse HEAD) == "$SHA" ]]
+          if [[ -n $PATCH ]]; then
+            git apply --verbose "../$SESSION/$PATCH"
+          fi
+          sed --in-place 's/--define-default=no-point-and-click/--define-default=point-and-click/' build-aux/engrave-piece.sh
+          [[ $(grep --count -- '--define-default=point-and-click' build-aux/engrave-piece.sh) == 1 ]]
+          git log -1 --format='%H %s'
+          git diff --stat
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Engrave the piece with the build of the state
+        working-directory: mutopia
+        run: |
+          # shellcheck disable=SC2016
+          nix develop --command bash -c '
+            bash "../$SESSION/wrap.sh" ../wrap
+            export PATH=$PWD/../wrap:$PATH
+            lilypond --version | head -n 1
+            make --keep-going --jobs="$(nproc)" PIECES_UNDER="$PIECE" pieces 2>&1 | tail -n 40 || true
+            for t in check-pieces check-glyphs check-composers check-typesetters check-instruments check-styles; do
+              printf "### %s\n" "$t"
+              make --keep-going PIECES_UNDER="$PIECE" "$t" 2>&1 | tail -n 30
+              printf "### %s exit %s\n" "$t" "${PIPESTATUS[0]}"
+            done >../checks.txt
+            for f in unknown-typesetters unknown-instruments; do
+              printf "### build/%s.txt\n" "$f"; cat "build/$f.txt" 2>/dev/null || true
+            done >>../checks.txt
+          ' || true
+          cat ../checks.txt || true
+          mkdir -p build/logs build/meta build/ly dist/ftp
+          cp ../checks.txt build/checks.txt || true
+          tar --create --file=../pdfs.tar build/checks.txt "build/logs/$PIECE.log" "build/meta/$PIECE.scm" "dist/ftp/$PIECE" "build/ly/$PIECE" ||
+            tar --create --file=../pdfs.tar build/checks.txt build/logs build/meta
+      - name: Measure
+        run: |
+          mkdir -p work report
+          tar --extract --file=pdfs.tar --directory=work
+          meta=work/build/meta/$PIECE.scm
+          if [[ -f $meta ]]; then
+            sed --quiet 's/^ (status \. \([a-z]*\))$/\1/p' "$meta" >report/status.txt
+            cp "$meta" report/meta.scm
+          else
+            echo missing >report/status.txt
+          fi
+          cp "work/build/logs/$PIECE.log" report/piece.log || true
+          cp work/build/checks.txt report/ || true
+          cat report/status.txt
+          grep --extended-regexp --ignore-case 'warning|error|assertion|programming|compress|not smart' report/piece.log | head -n 60 || true
+          if [[ -d work/dist/ftp/$PIECE ]]; then
+            nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/measure.py" "work/dist/ftp/$PIECE" report "work/build/ly/$PIECE"
+            nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/tagline.py" "work/dist/ftp/$PIECE" >report/tagline.txt
+            cat report/tagline.txt
+            wc -l report/*.tsv
+          fi
+      - if: always()
+        run: tar --create --file=report.tar report
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: report-${{ matrix.state }}
+          path: report.tar
+          retention-days: 30
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pdfs-${{ matrix.state }}
+          path: pdfs.tar
+          retention-days: 30
+  compare:
+    needs: engrave
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: report-*
+          path: dl
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: pdfs-*
+          path: dlp
+      - name: Unpack
+        run: |
+          mkdir -p reports pdfs
+          for d in dl/report-*; do
+            s=${d#dl/report-}
+            mkdir -p "reports/$s"
+            tar --extract --file="$d/report.tar" --directory="reports/$s" --strip-components=1
+          done
+          for d in dlp/pdfs-*; do
+            s=${d#dlp/pdfs-}
+            mkdir -p "pdfs/$s"
+            tar --extract --file="$d/pdfs.tar" --directory="pdfs/$s"
+          done
+      - name: Compare
+        run: |
+          nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/compare.py" "$SESSION/states.json" reports out
+          cat out/summary.txt
+      - name: Compare the MIDI with the old site
+        run: |
+          mkdir -p old/rialto old/autumn
+          curl --silent --show-error --fail --location --retry 3 --output old/rialto/rialto_ripples-mids.zip https://www.mutopiaproject.org/ftp/GershwinG/rialto_ripples/rialto_ripples-mids.zip
+          curl --silent --show-error --fail --location --retry 3 --output old/autumn/autumn-mids.zip https://www.mutopiaproject.org/ftp/VivaldiA/O8/autumn/autumn-mids.zip
+          sha256sum old/*/*
+          for s in $(jq --raw-output '.[].state' "$SESSION/states.json"); do
+            case $s in rialto-*) o=old/rialto ;; autumn-*) o=old/autumn ;; *) continue ;; esac
+            [[ -s reports/$s/midi.tsv ]] || continue
+            printf '##### %s\n' "$s"
+            nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/midicmp.py" "$o" "reports/$s/midi.tsv"
+          done >out/midicmp.txt
+          cat out/midicmp.txt
+      - name: Program changes of the MIDI files
+        run: |
+          find pdfs -name '*.mid' -print0 | sort --zero-terminated |
+            xargs --null --no-run-if-empty nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/progs.py" >out/progs.txt
+          cat out/progs.txt
+      - name: Classify the contacts of every state
+        run: |
+          mkdir -p out/collisions
+          jq --raw-output '.[] | [.state, .piece, .head] | join(" ")' "$SESSION/states.json" |
+            while read -r state piece head; do
+              [[ -s reports/$state/contacts.tsv && -d pdfs/$state/dist/ftp/$piece ]] || continue
+              printf '##### %s\n' "$state"
+              nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/classify.py" \
+                "reports/$state/contacts.tsv" "pdfs/$state/dist/ftp/$piece" "out/collisions/$state.tsv"
+              if [[ $head == true ]]; then
+                nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/crops.py" \
+                  "pdfs/$state/dist/ftp/$piece" "out/collisions/$state.raw.tsv" "out/collisions/$state.crops"
+              fi
+            done | tee out/collisions/summary.txt
+      - name: Compare the note heads of each state with its parent
+        run: |
+          jq --raw-output '.[] | select(.parent != "") | [.state, .parent, .piece] | join(" ")' "$SESSION/states.json" |
+            while read -r state parent piece; do
+              [[ -s reports/$state/systems.tsv && -s reports/$parent/systems.tsv ]] || continue
+              printf '##### %s %s\n' "$parent" "$state"
+              nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/heads.py" \
+                "pdfs/$parent/dist/ftp/$piece" "reports/$parent" "pdfs/$state/dist/ftp/$piece" "reports/$state" |
+                grep --invert-match --extended-regexp '^[>. ]*[0-9]*$' || printf 'heads exit %s\n' "$?"
+            done | tee out/heads.txt
+      - name: Crops
+        run: |
+          # shellcheck disable=SC2016
+          pydir=$(nix shell --impure --expr "$PYENV" --command bash -c 'dirname "$(command -v python3)"')
+          PATH=$pydir:$PATH bash "$SESSION/crops-all.sh" "$SESSION/states.json" pdfs out
+          find out/sheets -maxdepth 1 -type f | head -n 50
+          mkdir -p out/reports
+          cp -r reports/. out/reports/
+          find out/reports -name 'meta.scm' -delete
+      - if: always()
+        run: tar --create --file=out.tar out
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: out
+          path: out.tar
+          retention-days: 30
