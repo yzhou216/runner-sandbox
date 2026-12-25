@@ -92,7 +92,7 @@ compare() {
     fi
   done
   diff <(grep -v '^ (seconds' "$out/$old/build/meta/$p.scm") <(grep -v '^ (seconds' "$out/$new/build/meta/$p.scm") || true
-  diff "$out/$old/build/logs/$p.log" "$out/$new/build/logs/$p.log" && echo "same log"
+  if diff <(sed --regexp-extended "s|/tmp[^/]*/|/T/|g; s|_temp/[^/]*/[^/]*/|T/|g" "$out/$old/build/logs/$p.log") <(sed --regexp-extended "s|/tmp[^/]*/|/T/|g; s|_temp/[^/]*/[^/]*/|T/|g" "$out/$new/build/logs/$p.log"); then echo "same log"; fi
 }
 
 {

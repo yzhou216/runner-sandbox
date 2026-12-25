@@ -51,6 +51,7 @@ jobs:
           path: out.tar
           retention-days: 14
   scratch:
+    if: contains(github.event.head_commit.message, '[scratch]')
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
