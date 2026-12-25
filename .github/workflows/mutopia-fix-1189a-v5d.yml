@@ -37,7 +37,7 @@ env:
   STRICT_SHA: 4c973461104fb66b60759197b10afa16b0fdf340
   N: 230
   ONLY: ""
-  PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
+  PYENV: (builtins.getFlake "github:NixOS/nixpkgs/9166c1c574e359658c018c4a8a852ded7e553a18").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-fix-1189a/v5d
   PIECES: >-
     ftp/BachJS/BWV36b/bwv0036b ftp/BachJS/BWV542/bwv542
