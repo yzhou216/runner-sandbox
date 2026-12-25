@@ -39,7 +39,7 @@ env:
   NEW_BASE: f73fd8005a59a0554078a569ba2b3923f726e474
   NEW_HEAD: 0e36a63b7eb0b9a90777aba49619b772cd3044f1
   BUNDLE_REF: refs/heads/tmp-fix1220-bundle
-  PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
+  PYENV: (builtins.getFlake "github:NixOS/nixpkgs/9166c1c574e359658c018c4a8a852ded7e553a18").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-fix-1220
 defaults:
   run:
