@@ -50,7 +50,7 @@ jobs:
         run: |
           set -o errexit -o nounset -o pipefail
           mkdir --parents report
-          grep --invert-match '^#' "$SESSION/exact.txt" | while read -r run state sub glyph; do
+          { grep --invert-match '^#' "$SESSION/exact.txt" || true; } | while read -r run state sub glyph; do
             [[ -n $run && -n $state ]] || continue
             dir="pdfs/$state"
             mkdir --parents "$dir"
@@ -72,7 +72,7 @@ jobs:
           done
           # Each line of probe.txt reads RUN STATE TAG PDF PAGE XMIN, as in
           # 51785859871 n6-head op76-n6-let violoncello 2 569.0
-          grep --invert-match '^#' "$SESSION/probe.txt" | while read -r run state tag name pno xmin; do
+          { grep --invert-match '^#' "$SESSION/probe.txt" || true; } | while read -r run state tag name pno xmin; do
             [[ -n $run && -n $state ]] || continue
             dir="pdfs/$state"
             if [[ ! -d $dir/dist ]]; then
@@ -93,7 +93,7 @@ jobs:
           done
           # Each line of owners.txt reads RUN STATE; owners.py lists the
           # accidentals of every PDF of the state with their note heads
-          grep --invert-match '^#' "$SESSION/owners.txt" | while read -r run state; do
+          { grep --invert-match '^#' "$SESSION/owners.txt" || true; } | while read -r run state; do
             [[ -n $run && -n $state ]] || continue
             dir="pdfs/$state"
             if [[ ! -d $dir/dist ]]; then
@@ -118,7 +118,7 @@ jobs:
           done
           # Each line of render.txt reads RUN STATE TAG PDF PAGE PGX PGY PCX
           # PCY HALF, the nearest points that exact.py gives
-          grep --invert-match '^#' "$SESSION/render.txt" | while read -r run state tag name pno pgx pgy pcx pcy half; do
+          { grep --invert-match '^#' "$SESSION/render.txt" || true; } | while read -r run state tag name pno pgx pgy pcx pcy half; do
             [[ -n $run && -n $state ]] || continue
             dir="pdfs/$state"
             if [[ ! -d $dir/dist ]]; then
