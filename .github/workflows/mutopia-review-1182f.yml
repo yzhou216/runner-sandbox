@@ -224,6 +224,7 @@ jobs:
                 done
               done
             bash "$SESSION/crops-all.sh" states.run.json pdfs out
+            [[ ! -f $SESSION/pages.txt ]] || python3 -I "$SESSION/render.py" pdfs "$SESSION/pages.txt" out/pages
           '
           cat out/summary.txt
           cat out/midiold/summary.tsv || true
@@ -236,6 +237,7 @@ jobs:
           path: out.tar
           retention-days: 30
   reproduce:
+    if: contains(github.event.head_commit.message, 'reproduce')
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

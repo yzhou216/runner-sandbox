@@ -1,0 +1,24 @@
+diff --git i/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-violin-3.ly w/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-violin-3.ly
+index a493535a1d..331f9fe7bd 100644
+--- i/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-violin-3.ly
++++ w/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-violin-3.ly
+@@ -6,7 +6,6 @@ violinPartIII = \relative g {
+   \key a \major
+   \time 4/4
+ 
+-  \set Staff.minimumVerticalExtent = #'(-7 . 7)
+   \once \override TextScript #'padding = #4
+ 
+   | cis4~^\markup { \hspace #-13 \large \bold "Adagio" } \set subdivideBeams = ##t cis16[ fis32 a cis d b32. a64] b4 r
+diff --git i/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-violin-4.ly w/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-violin-4.ly
+index 479cdbee90..1bbc1ee292 100644
+--- i/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-violin-4.ly
++++ w/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-violin-4.ly
+@@ -6,7 +6,6 @@ violinPartIV = \relative g' {
+   \key a \major
+   \time 12/8
+ 
+-  \set Staff.minimumVerticalExtent = #'(-7 . 7)
+   \once \override TextScript #'padding = #4
+ 
+   | e'4^\markup { \hspace #-14 \large \bold "Allegro" } (a,8) gis4 (fis'8) e4 (a,8) gis4 (fis'8)

@@ -15,6 +15,17 @@ import zipfile
 import collections
 from fractions import Fraction
 import mido
+import mido.midifiles.meta as _meta
+
+
+class _Keys(dict):
+    def __missing__(self, key):
+        return "C"
+
+
+# Key signatures with more than 7 sharps or flats, which LilyPond writes
+# for some transposing parts, are not needed here.
+_meta._key_signature_decode = _Keys(_meta._key_signature_decode)
 
 
 def notes(data):
@@ -56,7 +67,15 @@ def main():
         lb = collections.Counter(b)
         common = sum((pa & pb).values())
         same = sum((la & lb).values())
-        print(f"{name}\t{m}\told {len(a)}\tnew {len(b)}\tonly_old {sum((pa - pb).values())}\tonly_new {sum((pb - pa).values())}\tdur_differ {common - same}")
+        da = {}
+        for p, s, d in a:
+            da.setdefault((p, s), d)
+        ratios = collections.Counter()
+        for p, s, d in b:
+            if (p, s) in da and da[(p, s)] != d and da[(p, s)]:
+                ratios[(d / da[(p, s)], da[(p, s)])] += 1
+        top = ", ".join(f"{c}x new/old {r[0]} of {r[1]}" for r, c in ratios.most_common(4))
+        print(f"{name}\t{m}\told {len(a)}\tnew {len(b)}\tonly_old {sum((pa - pb).values())}\tonly_new {sum((pb - pa).values())}\tdur_differ {common - same}\t{top}")
 
 
 if __name__ == "__main__":

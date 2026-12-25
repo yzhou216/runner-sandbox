@@ -1,0 +1,43 @@
+diff --git i/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-piano-4.ly w/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-piano-4.ly
+index ef37dd2a42..8c4c27af9e 100644
+--- i/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-piano-4.ly
++++ w/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-piano-4.ly
+@@ -13,32 +13,32 @@ pianoRightPartIV = \relative c' {
+   \override Staff.Rest #'staff-position = #0
+ 
+   % 1st Voice
+-  \noPageBreak
++ 
+   \voiceOne
+   | <<
+     {
+       <cis a'>4. <d gis> <e a> <b gis'>
+       | <a a'> <b fis'> <b gis'>4 b'8 e d cis
+       | a4. a4 e'8 d4. e4 a,8
+-      | gis4. fis e e \break \noPageBreak
++      | gis4. fis e e
+       | e4 a8 b4. <cis, a'> <b e>
+       | <a cis>4 <a fis'>8 <a cis>4 <b d e>8 a cis e a, cis e
+       | r8 b e gis b, e r a, dis a' a, dis
+-      | <b gis'>4 r8 <cis fis>4 <cis fis>8 dis fis b e, gis b \break \pageBreak
++      | <b gis'>4 r8 <cis fis>4 <cis fis>8 dis fis b e, gis b
+       | fis a b e, gis b dis, fis b e, gis b
+       | fis a b e, gis b dis, fis b e, fis b
+       % 10
+       | <cis, e cis'>4 r8 r r  <b dis> <b e>4 r8 r r cis
+-      | dis4 e8 fis4 e8 dis4 e8 fis e dis \break
++      | dis4 e8 fis4 e8 dis4 e8 fis e dis
+       | <b gis'>4 <e b'>8 <fis a>4 dis'8 e dis cis b a gis
+       | e' dis cis b a gis cis4.~ cis4 b8
+       | a4. e' b~ b4 a8
+-      | <b, gis'>4 <b e>8 <cis fis>4 <b fis' a>8 <b gis'> <cis a'> <dis fis> <e gis>4 r8 \bar ":|:" \break
++      | <b, gis'>4 <b e>8 <cis fis>4 <b fis' a>8 <b gis'> <cis a'> <dis fis> <e gis>4 r8 \bar ":|:"
+       | \repeat volta 2 {
+         gis4. a b fis
+         | e fis fis4 <fis dis'>8~ <fis dis'> <e cis'> <dis b'>
+         | a'4. b cis gis
+-        | fis gis gis4 <gis eis'>8~ <gis eis'> <fis dis'> <eis cis'> \break
++        | fis gis gis4 <gis eis'>8~ <gis eis'> <fis dis'> <eis cis'>
+         % 20
+         | cis'4.~ cis4 b8 a4.~ a8 gis eis
+         | cis'4.~ cis4 b8 a4.~ a8 gis fis

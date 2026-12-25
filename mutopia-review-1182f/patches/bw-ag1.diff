@@ -1,0 +1,31 @@
+diff --git i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov1/mov1-violin-solo.ily w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov1/mov1-violin-solo.ily
+index 755dc74c94..da6085e5ff 100644
+--- i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov1/mov1-violin-solo.ily
++++ w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov1/mov1-violin-solo.ily
+@@ -28,8 +28,6 @@
+   \scriptPadHalf
+   g4--\upbow \afterGrace fis\trill ~(\( {
+     \once\override Flag.stroke-style = #"grace"
+-    \once\stemDown
+-    \once\override Stem.length = #4.5
+     e8
+   } | %% nested phrasing slurs are not allowed in LilyPond
+   fis16 g_- a)_- fis-.\)_- dis-2_(\( e) fis\)_- dis_- |
+@@ -106,8 +104,6 @@
+   dis8-.([ c'-.) b-. e-.-4] |
+   g4--\> \afterGrace fis\trill\( ~ {
+     \once\override Flag.stroke-style = #"grace"
+-    \once\stemDown
+-    \once\override Stem.length = #4.5
+     e8
+   } |
+   fis16\p g a\) g fis a e\open a^\scrFingerOnePar |
+@@ -233,8 +229,6 @@
+   % http://violinsheetmusic.org/classical/b/bach/bach-violin-concerto-bwv-1041-violin.pdf
+   %\grace { a16( b } c4) \afterGrace b4( { a16) } |
+   \grace { a16( b } c4--\f) \afterGrace b4\>\trill~ \( {
+-    \once \stemDown
+-    \once\override Stem.length = #4.5
+     \once \override Flag.stroke-style = #"grace"
+     a8
+   }

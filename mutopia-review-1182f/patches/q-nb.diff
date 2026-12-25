@@ -1,0 +1,145 @@
+diff --git i/ftp/DonizettiG/quart18/quart18-lys/cello-ii.ily w/ftp/DonizettiG/quart18/quart18-lys/cello-ii.ily
+index fa4abe11e3..d8c73ab6b7 100644
+--- i/ftp/DonizettiG/quart18/quart18-lys/cello-ii.ily
++++ w/ftp/DonizettiG/quart18/quart18-lys/cello-ii.ily
+@@ -67,7 +67,7 @@ celloSecondMov =  \relative f {
+   |  c,[( es  a)] r
+   | d, r d, r
+   \tag #'autograph {
+-    | g16 s r s b s r s \bar "" \noBreak % [R] There is a mistake here!
++    | g16 s r s b s r s \bar "" % [R] There is a mistake here!
+     | d s r s g s r s
+   }
+   \tag #'edited {
+@@ -79,7 +79,7 @@ celloSecondMov =  \relative f {
+   % 60
+   | r32  e[( f!  g)]  f[ f f f] r32  eis[( fis  g)]  fis[ fis fis fis]
+   \tag #'autograph {
+-    | g16 s r s b s r s \bar "" \noBreak % [R] Ditto
++    | g16 s r s b s r s \bar "" % [R] Ditto
+     | d s r s g s r s
+   }
+   \tag #'edited {
+@@ -167,10 +167,10 @@ celloSecondMov =  \relative f {
+ 
+   % 110
+   \tag #'autograph {
+-    | c s r s \bar "" \noBreak % [R] There is a mistake here!
++    | c s r s \bar "" % [R] There is a mistake here!
+     | r4 s
+     \set Score.currentBarNumber = #111
+-    | f,16 s r s f s r s \bar "" \noBreak % [R] Ditto
++    | f,16 s r s f s r s \bar "" % [R] Ditto
+     | f s r s f s r s
+     \set Score.currentBarNumber = #112
+   }
+diff --git i/ftp/DonizettiG/quart18/quart18-lys/viola-ii.ily w/ftp/DonizettiG/quart18/quart18-lys/viola-ii.ily
+index 3ef1b56329..c0dbf0503f 100644
+--- i/ftp/DonizettiG/quart18/quart18-lys/viola-ii.ily
++++ w/ftp/DonizettiG/quart18/quart18-lys/viola-ii.ily
+@@ -86,7 +86,7 @@ violaSecondMov =  \relative g {
+   }
+   | g8 r <a c> r
+   \tag #'autograph {
+-    | <g b>16 s r s g s r s \bar "" \noBreak % [R] There is a mistake here!
++    | <g b>16 s r s g s r s \bar "" % [R] There is a mistake here!
+     | g s r s g s r s
+     \set Score.currentBarNumber = #59
+   }
+@@ -99,7 +99,7 @@ violaSecondMov =  \relative g {
+   % 60
+   | r32  e32[( f  g)]  f[ f f f] r32  eis[( fis  g)]  fis[ fis fis fis]
+   \tag #'autograph {
+-    | g16 s r s g s r s \bar "" \noBreak % [R] Ditto
++    | g16 s r s g s r s \bar "" % [R] Ditto
+     | g s r s g s r s
+     \set Score.currentBarNumber = #62
+   }
+@@ -195,10 +195,10 @@ violaSecondMov =  \relative g {
+ 
+   % 110
+   \tag #'autograph {
+-    |  c16[( s b s a s  g) s] \bar "" \noBreak % [R] There is a mistake here!
++    |  c16[( s b s a s  g) s] \bar "" % [R] There is a mistake here!
+     |  f[( s e s d s  c) s]
+     \set Score.currentBarNumber = #111
+-    | f s r s d' s r s \bar "" \noBreak % [R] Ditto
++    | f s r s d' s r s \bar "" % [R] Ditto
+     | d s r s d s r s
+     \set Score.currentBarNumber = #112
+   }
+diff --git i/ftp/DonizettiG/quart18/quart18-lys/violin1-ii.ily w/ftp/DonizettiG/quart18/quart18-lys/violin1-ii.ily
+index cfa74902d5..9ad55d7f9f 100644
+--- i/ftp/DonizettiG/quart18/quart18-lys/violin1-ii.ily
++++ w/ftp/DonizettiG/quart18/quart18-lys/violin1-ii.ily
+@@ -100,7 +100,7 @@ violinISecondMov =  \relative e' {
+   \tag #'autograph {
+     % [R] There is a mistake here!
+     |  g16.[ b32 b16(->\trill a32  b)]
+-    g16.[ d'32 d16(->\trill cis32  d)] \bar "" \noBreak
++    g16.[ d'32 d16(->\trill cis32  d)] \bar ""
+   }
+   \tag #'edited {
+     |  g16.[ b32 b16(->\trill a32  b)] % [E]
+@@ -118,7 +118,7 @@ violinISecondMov =  \relative e' {
+   \tag #'autograph {
+     % [R] There is a mistake here!
+     |  g16.[ b,32 b16(->\trill a32  b)]
+-    g16.[ d'32 d16(->\trill cis32  d)] \bar "" \noBreak
++    g16.[ d'32 d16(->\trill cis32  d)] \bar ""
+   }
+   \tag #'edited {
+     |  g16.[ b,32 b16(->\trill a32  b)] % [E]
+@@ -223,7 +223,7 @@ violinISecondMov =  \relative e' {
+   e16[(\trill % [R] There could be a natural sign above the trill
+   dis32  e)]
+   \tag #'autograph {
+-    \bar "" \noBreak
++    \bar ""
+     |  a16.[ c,32] % [R] There should be a slur here
+     c16[(\trill b32  c)]  f16.[(  e32)]  e16[(\trill dis32  e)]
+     \set Score.currentBarNumber = #111
+@@ -234,7 +234,7 @@ violinISecondMov =  \relative e' {
+   }
+   |  d!16.[(  f32)]  f16[(\trill e32  f)]  d16.[(  a'32)]  a16[(\trill gis32  a)]
+   \tag #'autograph {
+-    \bar "" \noBreak
++    \bar ""
+   }
+   |  f16.[(  d'32)]  d16[(\trill cis32  d)]  a16.[(  f'32)]  f16[(\trill e32  f)]
+   \tag #'autograph {
+diff --git i/ftp/DonizettiG/quart18/quart18-lys/violin2-ii.ily w/ftp/DonizettiG/quart18/quart18-lys/violin2-ii.ily
+index a6b45ba40c..a6926017bb 100644
+--- i/ftp/DonizettiG/quart18/quart18-lys/violin2-ii.ily
++++ w/ftp/DonizettiG/quart18/quart18-lys/violin2-ii.ily
+@@ -89,7 +89,7 @@ violinIISecondMov =  \relative c' {
+   | b8 r fis' r
+   \tag #'autograph {
+     % [R] There is a mistake here !
+-    | <b, g'>16 s r s <b d> s r s \bar "" \noBreak
++    | <b, g'>16 s r s <b d> s r s \bar ""
+     | <b d> s r s <b d> s r s
+     \set Score.currentBarNumber = #59
+   }
+@@ -103,7 +103,7 @@ violinIISecondMov =  \relative c' {
+   | \repeat unfold 4 { <a, a'>16[ b'32(  c)] }
+   \tag #'autograph {
+     % [R] There is a mistake here !
+-    | b16 s r s <b, d> s r s \bar "" \noBreak
++    | b16 s r s <b, d> s r s \bar ""
+     | <b d> s r s <b d> s r s
+     \set Score.currentBarNumber = #62
+   }
+@@ -214,10 +214,10 @@ violinIISecondMov =  \relative c' {
+ 
+   % 110
+   \tag #'autograph {
+-    |  e16[( s d s c s  b) s] \bar "" \noBreak % [R] There is a mistake here !
++    |  e16[( s d s c s  b) s] \bar "" % [R] There is a mistake here !
+     |  a[( s g s b s  c) s] % [R] Ditto
+     \set Score.currentBarNumber = #111
+-    | \repeat unfold 2 { <d a'> s r s } \bar "" \noBreak
++    | \repeat unfold 2 { <d a'> s r s } \bar ""
+     | \repeat unfold 2 { <d a'> s r s }
+     \set Score.currentBarNumber = #112
+   }

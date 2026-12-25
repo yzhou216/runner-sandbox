@@ -1,0 +1,33 @@
+diff --git i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov3/mov3-violin-solo.ily w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov3/mov3-violin-solo.ily
+index 66ee5be4dc..bd9aadb49a 100644
+--- i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov3/mov3-violin-solo.ily
++++ w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov3/mov3-violin-solo.ily
+@@ -55,7 +55,6 @@
+   %40
+   | a,8-2( c gis) a( c) dis-. dis4( e8)
+   | b8-1( e-4 g) b( a g) fis( g e\open)
+-  \temporary \fingerUnderSlur
+   | dis8-.\upbow\< b16\( cis dis-1 e\)\! fis8-. dis16_\scrII\( e fis-1 g\) a8-. b16\( a g fis\)
+   | g8.--\( fis16-3( e dis\)) e4.~ e8 g16\upbow\( fis e dis
+   | e4\f\) r8 r4. r
+@@ -64,17 +63,17 @@
+   \mark \default
+   | e8-4\p\( b g e g b\) e\open( fis g)
+   | \acciaccatura a8 g4\trill( fis8) ais4.\( ~ ais4( b8\))
+-  | fis8\( dis b fis b dis\) \undo \fingerUnderSlur fis( g-1 a!)
++  | fis8\( dis b fis b dis\) fis( g-1 a!)
+   | \acciaccatura b8 a4\trill( g8) dis'4.-3\( ~ dis4( e8)\)
+   %50
+   | c8\(( e) b-.\) c( gis) a e( a c)
+   | b8\(( e) a,-.-1\) b( fis) g! e( g) b-.
+-  | c16\upbow\( b a g fis e\) \appoggiatura e8 dis4. ~ dis16 g\( fis e \temporary \fingerUnderSlur dis-3 cis\)
++  | c16\upbow\( b a g fis e\) \appoggiatura e8 dis4. ~ dis16 g\( fis e dis-3 cis\)
+   | \appoggiatura cis8 b4. ~ b16 cis!\( dis \scriptUnderSlur e\open \undo\scriptUnderSlur fis g a8\)\( b16\upbow( a g fis)\)
+   | g8\(( b) fis-.\) g( dis) e-4 b( e g)
+   %55
+   | a,\open( cis e\open)_\scrFingerOnePar g-3(_\scrII cis) e-. <g,-3>-.^\scrII\( a16( g f! e\))
+-  | \undo\fingerUnderSlur f8\(( a) e-.-2\) f( cis-1) d-1 a\open( d-1 f)
++  | f8\(( a) e-.-2\) f( cis-1) d-1 a\open( d-1 f)
+   | g,-1( b d) f( b) d-. f,-.-3\( g16( f e d\))
+   | e8( g d) e( g) b b4( c8)
+   | f,-2( a e) f( a) b-. b4( c8)

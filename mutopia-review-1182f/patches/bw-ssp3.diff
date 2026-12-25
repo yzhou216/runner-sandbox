@@ -1,0 +1,12 @@
+diff --git i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov3/mov3-violin-solo.ily w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov3/mov3-violin-solo.ily
+index 66ee5be4dc..d6b7a8f209 100644
+--- i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov3/mov3-violin-solo.ily
++++ w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov3/mov3-violin-solo.ily
+@@ -1,6 +1,6 @@
+ %Typeset by Javier Ruiz-Alma
+ \relative c'' {
+-  \partial 8 \scriptStaffPad
++  \partial 8
+   e8\open\f
+   | a( g f) e-4( d c) b( c d)
+   \setFingerSpannerTwo
