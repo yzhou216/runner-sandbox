@@ -64,7 +64,8 @@ locale.
   one Text call removed each from chp1-u7 (`chp-tcu*`), the break after
   bar 51 removed from chp1-u7, the Tie call of bar 47 removed, and one
   system detail of page 5 of the letter file removed each (`chp-sd*`).
-- Round 7: the rebuilt branch, with the new commits of french-suite-5,
+- Round 7, <https://github.com/yzhou216/runner-sandbox/actions/runs/51729164871>:
+  the rebuilt branch, with the new commits of french-suite-5,
   moonlight, Tschaikowsky-op37.1 and chp-10-05 and their parents, the
   heads of these pieces and of chp-10-01, the update-applied chains
   sym3-v0 to sym3-v1 and chp1-v0 to chp1-v3, moonlight with the earlier
@@ -75,3 +76,8 @@ locale.
   and <https://github.com/yzhou216/runner-sandbox/actions/runs/51728240695>,
   were cancelled before any job ran, to add commits of chp-10-05 and
   chp-10-01.
+- Round 8: the branch rebuilt after round 7, with the \tieDown of the
+  second voice of bar 166 of moonlight3 kept and the Tie call of bar 47
+  removed from both files of chp-10-01: the moonlight commit and its
+  parent, the update-applied chain chp1-v2 to chp1-v3, the heads of
+  moonlight and chp-10-01, and the strict check.

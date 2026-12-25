@@ -1,34 +1,7 @@
 [
  {
-  "state": "fs5-c0",
-  "sha": "384b59fb2ad3a903528563fc40da4970b5f4d69c",
-  "piece": "BachJS/BWV816/french-suite-5",
-  "kind": "variant",
-  "parent": "",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "fs5-c1",
-  "sha": "5985454be499325f629164d5e175b6081fe7fdb9",
-  "piece": "BachJS/BWV816/french-suite-5",
-  "kind": "variant",
-  "parent": "fs5-c0",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "french-suite-5-5-3cf5f33",
-  "sha": "3cf5f339146878fd18ee203af6ebdf2ef5cc427f",
-  "piece": "BachJS/BWV816/french-suite-5",
-  "kind": "commit",
-  "parent": "",
-  "patch": "",
-  "head": true
- },
- {
   "state": "moon-c0",
-  "sha": "a1c2f26d09c02268781244df23c8f7f529433817",
+  "sha": "237d723fa5ab9234b6e2bdeee814b73172c2e017",
   "piece": "BeethovenLv/O27/moonlight",
   "kind": "variant",
   "parent": "",
@@ -37,7 +10,7 @@
  },
  {
   "state": "moon-c1",
-  "sha": "b026637a4e163569b7318b90ddb35fbafe6fea97",
+  "sha": "f4c4ce2e0d74b43d3aee63ffff21d4188aea846f",
   "piece": "BeethovenLv/O27/moonlight",
   "kind": "variant",
   "parent": "moon-c0",
@@ -45,125 +18,26 @@
   "head": false
  },
  {
-  "state": "moon-t",
-  "sha": "e695353cf3c59f50facd95b4ccfa720648df2561",
-  "piece": "BeethovenLv/O27/moonlight",
-  "kind": "variant",
-  "parent": "",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "moonlight-10-c5a6d08",
-  "sha": "c5a6d088e5529ab0ffc9aced5d88d650d51eb7b8",
+  "state": "moonlight-10-a38afda",
+  "sha": "a38afda2d72992823fdeadd68d2c4b9e2dcf32c2",
   "piece": "BeethovenLv/O27/moonlight",
   "kind": "commit",
-  "parent": "moon-t",
-  "patch": "",
-  "head": true
- },
- {
-  "state": "ts-c0",
-  "sha": "cbf92c10bfe6457c1de713177a26725f3dfd8faa",
-  "piece": "TchaikovskyPI/O37/Tschaikowsky-op37.1",
-  "kind": "variant",
-  "parent": "",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "ts-c1",
-  "sha": "b48da3cd8725875fe5b31f178e825b3f32c409ba",
-  "piece": "TchaikovskyPI/O37/Tschaikowsky-op37.1",
-  "kind": "variant",
-  "parent": "ts-c0",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "Tschaikowsky-op37.1-4-279f667",
-  "sha": "279f667448b92ecd99515d1b79efbb17360668e0",
-  "piece": "TchaikovskyPI/O37/Tschaikowsky-op37.1",
-  "kind": "commit",
   "parent": "",
   "patch": "",
   "head": true
- },
- {
-  "state": "c5-c0",
-  "sha": "15f01219e86aa0e04dd53b36ac74b7fa81d1c6ef",
-  "piece": "ChopinFF/O10/chp-10-05",
-  "kind": "variant",
-  "parent": "",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "c5-c1",
-  "sha": "95be4640854f78ff1f3812a4a96d6943ac90378a",
-  "piece": "ChopinFF/O10/chp-10-05",
-  "kind": "variant",
-  "parent": "c5-c0",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "chp-10-05-5-9dbc655",
-  "sha": "9dbc6555e1e5c03dd63aa83f91aff41878267eb6",
-  "piece": "ChopinFF/O10/chp-10-05",
-  "kind": "commit",
-  "parent": "",
-  "patch": "",
-  "head": true
- },
- {
-  "state": "sym3-v0",
-  "sha": "f80fcff26c18d23faf6ad8610e1eaee9ecd59d11",
-  "piece": "BeethovenLv/O55/BeethovenSymphony3",
-  "kind": "variant",
-  "parent": "",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "sym3-v1",
-  "sha": "d8562c8b468083b1a39f1fd13b2925fb08efd706",
-  "piece": "BeethovenLv/O55/BeethovenSymphony3",
-  "kind": "variant",
-  "parent": "sym3-v0",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "chp1-v0",
-  "sha": "dc5499b386608608cbb4027f878912c1683ba96e",
-  "piece": "ChopinFF/O10/chp-10-01",
-  "kind": "variant",
-  "parent": "",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "chp1-v1",
-  "sha": "805e66508b5c8b6aad6c49bcd5c31f5a5320cd3d",
-  "piece": "ChopinFF/O10/chp-10-01",
-  "kind": "variant",
-  "parent": "chp1-v0",
-  "patch": "",
-  "head": false
  },
  {
   "state": "chp1-v2",
-  "sha": "2c87e6523e2af7bef0f5afbe90e9b103ff30e82a",
+  "sha": "ccbd96e684474c8dbf186ff218a56e2e836891cb",
   "piece": "ChopinFF/O10/chp-10-01",
   "kind": "variant",
-  "parent": "chp1-v1",
+  "parent": "",
   "patch": "",
   "head": false
  },
  {
   "state": "chp1-v3",
-  "sha": "74d6f0aa9ca57361ab8200556e6d598028b6e3fe",
+  "sha": "0144bdfb069e0db8441aa9aa2e09cf3d0e91d8ba",
   "piece": "ChopinFF/O10/chp-10-01",
   "kind": "variant",
   "parent": "chp1-v2",
@@ -171,21 +45,12 @@
   "head": false
  },
  {
-  "state": "chp-10-01-12-22ee2c9",
-  "sha": "22ee2c9874a81698f3d91317e38e2e6e1a7b5590",
+  "state": "chp-10-01-12-778798d",
+  "sha": "778798d3a0ad04641bb75c6069ad0351c6d6aa96",
   "piece": "ChopinFF/O10/chp-10-01",
   "kind": "commit",
   "parent": "chp1-v3",
   "patch": "",
   "head": true
- },
- {
-  "state": "chp-tie47l",
-  "sha": "22ee2c9874a81698f3d91317e38e2e6e1a7b5590",
-  "piece": "ChopinFF/O10/chp-10-01",
-  "kind": "variant",
-  "parent": "chp-10-01-12-22ee2c9",
-  "patch": "patches/chp-tie47l.patch",
-  "head": false
  }
 ]
