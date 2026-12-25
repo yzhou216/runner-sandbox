@@ -19,6 +19,8 @@ import sys
 import xml.etree.ElementTree as ET
 
 import shapely
+from fontTools.pens.basePen import BasePen
+from fontTools.ttLib import TTFont
 from shapely import affinity
 from shapely.geometry import (LineString, LinearRing, MultiPolygon, Point,
                               Polygon, box)
@@ -68,6 +70,69 @@ DIGITS = {"TupletNumber", "Fingering", "StringNumber"}
 SLURS = {"Slur", "PhrasingSlur"}
 
 
+_fonts = {}
+
+
+class RingPen(BasePen):
+    """Contours of a glyph as lists of points in font units."""
+
+    def __init__(self, glyphset):
+        super().__init__(glyphset)
+        self.rings = []
+        self.cur = []
+
+    def _moveTo(self, pt):
+        if len(self.cur) > 2:
+            self.rings.append(self.cur)
+        self.cur = [pt]
+
+    def _lineTo(self, pt):
+        self.cur.append(pt)
+
+    def _curveToOne(self, p1, p2, p3):
+        self.cur.extend(flat_cubic(self._getCurrentPoint(), p1, p2, p3, 4.0))
+
+    def _closePath(self):
+        if len(self.cur) > 2:
+            self.rings.append(self.cur)
+        self.cur = []
+
+    _endPath = _closePath
+
+
+def font_of(path, face):
+    key = (path, face)
+    f = _fonts.get(key)
+    if f is None:
+        tt = TTFont(path, fontNumber=int(face or 0), lazy=True)
+        f = {"tt": tt, "order": tt.getGlyphOrder(), "gs": tt.getGlyphSet(),
+             "hmtx": tt["hmtx"], "upem": tt["head"].unitsPerEm, "outline": {}}
+        _fonts[key] = f
+    return f
+
+
+def glyph_rings(path, face, gi, gn):
+    """Contours of a glyph in font units and its advance width."""
+    f = font_of(path, face)
+    name = None
+    if gi not in ("", None):
+        k = int(float(gi))
+        if 0 <= k < len(f["order"]):
+            name = f["order"][k]
+    if name is None and gn:
+        name = gn
+    if name is None or name not in f["gs"]:
+        return None, None
+    r = f["outline"].get(name)
+    if r is None:
+        pen = RingPen(f["gs"])
+        f["gs"][name].draw(pen)
+        pen._closePath()
+        r = pen.rings
+        f["outline"][name] = r
+    return r, f["hmtx"][name][0]
+
+
 def parse_transform(text):
     m = (1.0, 0.0, 0.0, 1.0, 0.0, 0.0)
     if not text:
@@ -106,6 +171,11 @@ def apply(m, x, y):
     return (a * x + c * y + e, b * x + d * y + f)
 
 
+def shp(m):
+    """Matrix M in the order of shapely's affine_transform."""
+    return (m[0], m[2], m[1], m[3], m[4], m[5])
+
+
 def scale_of(m):
     return math.sqrt(abs(m[0] * m[3] - m[1] * m[2]))
 
@@ -122,9 +192,9 @@ def tokens(d):
             yield float(m.group(0))
 
 
-def flat_cubic(p0, p1, p2, p3):
+def flat_cubic(p0, p1, p2, p3, step=0.01):
     ln = (math.dist(p0, p1) + math.dist(p1, p2) + math.dist(p2, p3))
-    n = max(4, min(256, int(math.ceil(ln / 0.01))))
+    n = max(4, min(256, int(math.ceil(ln / step))))
     pts = []
     for i in range(1, n + 1):
         t = i / n
@@ -408,7 +478,7 @@ def element_geom(el, tag, m, inh, color):
             poly = core.buffer(r, quad_segs=8)
         else:
             poly = box(x, y, x + w, y + h)
-        poly = affinity.affine_transform(poly, m)
+        poly = affinity.affine_transform(poly, shp(m))
         if filled:
             parts.append(poly)
         if sw_eff > 0:
@@ -464,7 +534,7 @@ def element_geom(el, tag, m, inh, color):
         else:
             rx, ry = float(el.get("rx", 0)), float(el.get("ry", 0))
         e = affinity.scale(Point(cx, cy).buffer(1, quad_segs=32), rx, ry)
-        e = affinity.affine_transform(e, m)
+        e = affinity.affine_transform(e, shp(m))
         if filled:
             parts.append(e)
         if sw_eff > 0:
@@ -475,6 +545,48 @@ def element_geom(el, tag, m, inh, color):
     if not parts:
         return None
     return unary_union(parts) if len(parts) > 1 else parts[0]
+
+
+SCALE = {}
+_glyph_cache = {}
+
+
+def text_glyph(el, m, unknown):
+    """Outline of a text glyph that attrs.ily wrote as <reviewglyph>."""
+    path, face = el.get("file"), el.get("face", "0")
+    gi, gn = el.get("gi", ""), el.get("gn", "")
+    x, y, w = float(el.get("x")), float(el.get("y")), float(el.get("w"))
+    size = el.get("size")
+    try:
+        rings, adv = glyph_rings(path, face, gi, gn)
+    except Exception as e:  # noqa: BLE001
+        unknown["fonterror"] = unknown.get("fonterror", 0) + 1
+        return None
+    if rings is None:
+        unknown["noglyph"] = unknown.get("noglyph", 0) + 1
+        return None
+    key = (path, size)
+    if w > 0 and adv:
+        sc = w / adv
+        SCALE.setdefault(key, []).append(sc)
+    if not rings:
+        return None
+    lst = SCALE.get(key)
+    if not lst:
+        unknown["noscale"] = unknown.get("noscale", 0) + 1
+        return None
+    sc = sorted(lst)[len(lst) // 2] if len(lst) > 2 else (w / adv if (w > 0 and adv) else lst[-1])
+    ck = (path, face, gi, gn, round(sc, 7))
+    local = _glyph_cache.get(ck)
+    if local is None:
+        local = evenodd([[(fx * sc, -fy * sc) for fx, fy in r] for r in rings])
+        if local is None:
+            local = shapely.Polygon()
+        _glyph_cache[ck] = local
+    if local.is_empty:
+        return None
+    mm = compose(m, (1, 0, 0, 1, x, y))
+    return affinity.affine_transform(local, shp(mm))
 
 
 def read_page(path):
@@ -507,7 +619,7 @@ def read_page(path):
                              "sys": el.get("data-sys", ""),
                              "staff": el.get("data-staff", ""),
                              "det": el.get("data-detail", ""),
-                             "elems": []}
+                             "elems": [], "text": []}
                 order.append(gid)
             grob = gid
         if tag in ("line", "rect", "polygon", "polyline", "path", "circle",
@@ -518,12 +630,28 @@ def read_page(path):
                     counter[0] += 1
                     gid = "markup%d" % counter[0]
                     objs[gid] = {"cls": "Markup", "loc": "", "sys": "",
-                                 "staff": "", "det": "", "elems": []}
+                                 "staff": "", "det": "", "elems": [],
+                                 "text": []}
                     order.append(gid)
                     objs[gid]["elems"].append(g)
                 else:
                     objs[grob]["elems"].append(g)
-        elif tag in ("text", "use", "image", "tspan"):
+        elif tag == "reviewglyph":
+            g = text_glyph(el, m, unknown)
+            if g is not None:
+                if grob is None:
+                    counter[0] += 1
+                    gid = "markup%d" % counter[0]
+                    objs[gid] = {"cls": "Markup", "loc": "", "sys": "",
+                                 "staff": "", "det": "", "elems": [],
+                                 "text": []}
+                    order.append(gid)
+                    grob_t = gid
+                else:
+                    grob_t = grob
+                objs[grob_t]["elems"].append(g)
+                objs[grob_t].setdefault("text", []).append(g)
+        elif tag in ("text", "use", "image", "tspan", "reviewglyphunknown"):
             unknown[tag] = unknown.get(tag, 0) + 1
         for ch in el:
             if ch.tag.replace(SVGNS, "") in ("style", "defs", "title", "desc"):
@@ -630,6 +758,12 @@ def analyse(job):
             if o["cls"] in SLURS:
                 x0, _, x1, _ = og.bounds
                 rec["slur_end"] = min(abs(cpt.x - x0), abs(cpt.x - x1)) < 0.75
+        # Whether the text of an object, as "cresc." of a text spanner,
+        # takes part in the contact, and not only its lines
+        for side, o, other in (("a", a, gb), ("b", b, ga)):
+            if o.get("text") and len(o["text"]) < len(o["elems"]):
+                rec["text_" + side] = any(g.distance(other) <= EPS
+                                          for g in o["text"])
         if head_tree is not None:
             k = head_tree.nearest(cpt)
             rec["head"] = objs[heads[k]]["loc"]

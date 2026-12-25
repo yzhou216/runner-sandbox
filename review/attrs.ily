@@ -79,3 +79,43 @@
     \grobdescriptions #review-grob-descriptions
   }
 }
+
+% Text that Pango sets comes out of the SVG backend as <text>, whose glyph
+% positions a renderer chooses.  After it, write each glyph of the
+% glyph-string that Pango gave, with its font file, glyph index, and
+% origin, so that the script can draw its outline with fontTools.
+#(define (review-glyph-elements orig)
+   (if (and (pair? orig) (eq? (car orig) 'glyph-string)
+            (>= (length orig) 8))
+       (let* ((args (cdr orig))
+              (size (list-ref args 2))
+              (glyphs (list-ref args 4))
+              (file (list-ref args 5))
+              (face (list-ref args 6)))
+         (let loop ((gs glyphs) (cur 0.0) (acc '()))
+           (if (null? gs)
+               (string-concatenate (reverse acc))
+               (let* ((g (car gs))
+                      (w (list-ref g 0))
+                      (x (list-ref g 2))
+                      (y (list-ref g 3))
+                      (gi (list-ref g 4))
+                      (gn (list-ref g 5))
+                      (s (ly:format "<reviewglyph x=\"~4f\" y=\"~4f\" w=\"~4f\" gi=\"~a\" gn=\"~a\" size=\"~4f\" face=\"~a\" file=\"~a\"/>\n"
+                                    (+ cur x) (- y) w gi
+                                    (if (string? gn) (review-clean gn) "")
+                                    size face file)))
+                 (loop (cdr gs) (+ cur w) (cons s acc))))))
+       (ly:format "<reviewglyphunknown head=\"~a\"/>\n"
+                  (if (pair? orig)
+                      (review-clean (format #f "~a" (car orig)))
+                      "none"))))
+
+#(let* ((mod (resolve-module '(lily output-svg)))
+        (alist (module-ref mod 'stencil-dispatch-alist))
+        (entry (assq 'utf-8-string alist))
+        (old (cdr entry)))
+   (set-cdr! entry
+             (lambda (desc string orig)
+               (string-append (old desc string orig)
+                              (review-glyph-elements orig)))))

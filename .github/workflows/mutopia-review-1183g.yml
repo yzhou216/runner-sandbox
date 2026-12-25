@@ -19,7 +19,7 @@ concurrency:
   cancel-in-progress: true
 env:
   PROJECT: MutopiaProject/MutopiaProject
-  PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.shapely])
+  PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.shapely p.fonttools])
 defaults:
   run:
     shell: bash
@@ -84,6 +84,8 @@ jobs:
           mapfile -t jobs <"$work/inkjobs.txt"
           nix shell --impure --expr "$PYENV" --command python3 -I sandbox/review/svgink.py "$res" "${jobs[@]}"
           printf 'ink seconds %d\n' $((SECONDS - start)) >>"$res/times.txt"
+          mkdir --parents "$res/samples"
+          head --lines=1 "$work/inkjobs.txt" | cut --delimiter=: --fields=4- | xargs --no-run-if-empty cp --target-directory="$res/samples"
           wc --lines "$res"/*.jsonl
       - name: Compare with the published files
         if: env.PATCH == ''
