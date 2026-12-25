@@ -1,0 +1,10 @@
+--- a/ftp/RachmaninoffS/O23/rach-prelude23-06/rach-prelude23-06.ly
++++ b/ftp/RachmaninoffS/O23/rach-prelude23-06/rach-prelude23-06.ly
+@@ -66,7 +66,6 @@
+ 
+ \paper {
+   top-margin = 8\mm                              %-minimum top-margin: 8mm
+-  top-markup-spacing.basic-distance = #6         %-dist. from bottom of top margin to the first markup/title
+   markup-system-spacing.basic-distance = #5      %-dist. from header/title to first system
+   top-system-spacing.basic-distance = #12        %-dist. from top margin to system in pages with no titles
+   last-bottom-spacing.basic-distance = #12       %-pads music from copyright block

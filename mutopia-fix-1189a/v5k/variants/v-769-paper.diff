@@ -1,0 +1,20 @@
+--- a/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly
++++ b/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly
+@@ -31,7 +31,6 @@
+ }
+ 
+ % Settings for A4 paper format
+-#(set-default-paper-size "a4" 'landscape)
+ 
+ % Settings for Letter paper format
+ %{
+--- a/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly
++++ b/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly
+@@ -32,7 +32,6 @@
+ 
+ % Settings for A4 paper format
+ %{
+-#(set-default-paper-size "a4" 'landscape)
+ %}
+ 
+ % Settings for Letter paper format

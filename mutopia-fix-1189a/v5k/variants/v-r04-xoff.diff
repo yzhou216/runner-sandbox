@@ -1,0 +1,11 @@
+--- a/ftp/RachmaninoffS/O23/rach-prelude23-04/rach-prelude23-04.ly
++++ b/ftp/RachmaninoffS/O23/rach-prelude23-04/rach-prelude23-04.ly
+@@ -108,7 +108,7 @@
+ % Beam slope can affect slur candidates too
+ flatterBeam = \once \override Beam.damping = 2
+ 
+-ppLeft = \tweak X-offset -4 \tweak whiteout ##t \pp
++ppLeft = \tweak whiteout ##t \pp
+ % for moving cresc and dim horizontally
+ moveDynSpan =
+ #(define-music-function

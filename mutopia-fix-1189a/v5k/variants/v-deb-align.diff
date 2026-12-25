@@ -1,0 +1,23 @@
+--- a/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-1/L117-prel-1-lys/debussy-L117-prel-1-mus.ily
++++ b/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-1/L117-prel-1-lys/debussy-L117-prel-1-mus.ily
+@@ -62,15 +62,15 @@
+   g8.)^\ten^( a16^.) g8.^\ten^( a16^.) g8.^\ten^( a16^.) | % 3
+   g8.^\ten a16 s2.                           | % 4
+   s2.                                        | % 5
+-  bes,4 \alignBeamTwo \preBrokenBeamOne
++  bes,4 \preBrokenBeamOne
+   b8.-\breakBeamOne c16 cis4            | % 6
+-  bes!4 \alignBeamTwo \preBrokenBeamOne
+-  b8.-\breakBeamTwo c16 \alignBeamTre
++  bes!4 \preBrokenBeamOne
++  b8.-\breakBeamTwo c16
+   \preBrokenBeamTwo cis8.-\breakBeamTre f16 | % 7
+-  \alignBeamCin \preBrokenBeamTre <d g>8.-\breakBeamQtr
++  \preBrokenBeamTre <d g>8.-\breakBeamQtr
+   a'16 \preBrokenBeamTre <d, g>8.-\breakBeamCin
+   a'16 \preBrokenBeamTre <ees g>8.-\breakBeamSix a16  | % 8
+-  \preBrokenBeamTre <e g>8.-\breakBeamSep bes'16 \alignBeamRev
++  \preBrokenBeamTre <e g>8.-\breakBeamSep bes'16
+   f8 s2 \tag #'played {s8} \tag #'printed { \spacerOne } | % 9
+   s1 \time 3/4 \stemDown                     | %10
+   g''8\rest <c g ees c>4_.-\hidePP <d a f d>_.<ees^~ bes^~ g~ees~>8_. | %11

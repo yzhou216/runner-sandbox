@@ -1,0 +1,29 @@
+--- a/ftp/BachJS/BWV542/bwv542/bwv542.ly
++++ b/ftp/BachJS/BWV542/bwv542/bwv542.ly
+@@ -89,7 +89,7 @@
+     s1*4
+     s4 r8 r32 a,,[ h cis! d e f g a b! a g] \shifttieupppp e'4~
+     %% Takt 15 ==================================================
+-    e8[ d] d32\rest h[ ais h h16.\prallprall ais64 h ] d32[ h ais h h16.\prallprall ais64 h ] \shifttieupp as'4~
++    e8[ d] r32 h[ ais h h16.\prallprall ais64 h ] d32[ h ais h h16.\prallprall ais64 h ] \shifttieupp as'4~
+     as8[ g]~ g32[ f es d es g h,16] c32[ d c h c es g,16] as32[ b as g as c es16]
+     c'8\rest es, \shifttieuppp d4~ d~  \override Stem #'details #'beamed-lengths = #'( 4.5 ) d8 c~ \revert Stem #'details #'beamed-lengths
+     c4~c16[ c' b32 a b c] fis,16[ es!8 d16] cis[ b' a32 g a b]
+@@ -121,7 +121,7 @@
+     fis8 a g b~ b16[ \tieDown es~ es32 d c h] c[ b as g as c b as]
+     g32[ fis es'8 d32 cis] \halsneutral b'[ as g fis g a fis g~] g[ a b16~ b32 a g fis ] \halsup g[ f e f es d cis! d~] \break
+     d16[ c!32 h c8~] c32[ b a16 b32 a g16~] g32[ fis! e! fis g c a16] g8 fis16. g32
+-    g4 d'32\rest e,![ dis e e16.\prallprall dis64 e ] b'!32[ e, dis e e16.\prallprall dis64 e ] des'4~
++    g4 r32 e![ dis e e16.\prallprall dis64 e ] b'!32[ e, dis e e16.\prallprall dis64 e ] des'4~
+     %% Takt 45 ==================================================
+     \override Stem #'details #'beamed-lengths = #'( 4.4 ) des8 c~ \revert Stem #'details #'beamed-lengths
+     c32[ b as! g as c e,16] f32[ g f e f as c,16] des32[ es des c des f as16] \break
+@@ -184,7 +184,7 @@
+     a4 e4\rest e2\rest
+     \halsdown e4\rest c32\rest a' g fis g8 r32 b a g r32 b a g g8\rest \halsup es!~
+     %% Takt 20 ==================================================
+-    es8 d c4\rest c\rest a''8\rest \halsdown es16 d
++    es8 d r4 c\rest a''8\rest \halsdown es16 d
+     es4~ \halsdown es8 d~ d es~ es[ d]
+     es4 f~ f8 es16 d es4~
+     es8 des16 c h4~ h16 h c8~ c des!~

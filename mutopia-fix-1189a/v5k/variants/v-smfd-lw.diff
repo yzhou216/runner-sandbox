@@ -1,0 +1,10 @@
+--- a/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/common/common.ily
++++ b/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/common/common.ily
+@@ -73,7 +73,6 @@
+   page-top-space = #(* 5 mm)
+   left-margin = 15\mm
+   right-margin = 15\mm
+-  #(define line-width (- paper-width (* 30 mm)))
+ 
+   #(define make-header (marked-up-headfoot 'oddHeaderMarkup 'evenHeaderMarkup))
+   #(define make-footer (marked-up-headfoot 'oddFooterMarkup 'evenFooterMarkup))

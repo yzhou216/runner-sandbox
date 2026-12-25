@@ -1,0 +1,11 @@
+--- a/ftp/BachJS/BWV875/bwv875a/bwv875a.ly
++++ b/ftp/BachJS/BWV875/bwv875a/bwv875a.ly
+@@ -187,7 +187,7 @@
+ }
+ 
+ \paper {
+-  between-system-padding = 2\mm between-system-space = 2\mm ragged-last-bottom = ##f after-title-space = 1\mm between-title-space = 0.2\mm  print-page-number = ##t
++  between-system-padding = 2\mm between-system-space = 2\mm ragged-last-bottom = ##f after-title-space = 1\mm  print-page-number = ##t
+ }
+ \score {
+   \new PianoStaff  <<

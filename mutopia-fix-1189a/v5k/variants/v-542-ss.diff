@@ -1,0 +1,10 @@
+--- a/ftp/BachJS/BWV542/bwv542/bwv542.ly
++++ b/ftp/BachJS/BWV542/bwv542/bwv542.ly
+@@ -33,7 +33,6 @@
+ }
+ 
+ #(set-default-paper-size "a4" 'landscape)
+-#(set-global-staff-size 18)
+ diffdot           = { \override Staff.NoteCollision #'merge-differently-dotted = ##t }
+ forceshift        = { \once \override NoteColumn #'force-hshift = #1 }
+ halsdown          = { \voiceTwo }

@@ -1,0 +1,10 @@
+--- a/ftp/BachJS/BWV660/bwv660/bwv660.ly
++++ b/ftp/BachJS/BWV660/bwv660/bwv660.ly
+@@ -39,7 +39,6 @@
+ }
+ 
+ #(set-default-paper-size "a4" 'landscape)
+-#(set-global-staff-size 18)
+ shifttiedown    = { \once \override Tie #'extra-offset = #'( 0 . -0.4 ) }
+ shifttieup      = { \once \override Tie #'extra-offset = #'( 0 . 0.4 ) }
+ shifttieup      = { \once \override Tie #'extra-offset = #'( 0 . 0.9 ) }

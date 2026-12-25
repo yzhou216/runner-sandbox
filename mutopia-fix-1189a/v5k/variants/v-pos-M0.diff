@@ -1,0 +1,125 @@
+diff --git c/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-7-Aria/ViolinoI.ly w/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-7-Aria/ViolinoI.ly
+index f441a9dde9..6d30934f37 100644
+--- c/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-7-Aria/ViolinoI.ly
++++ w/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/I-7-Aria/ViolinoI.ly
+@@ -51,7 +51,7 @@
+     h,8. cis32 d cis8 h cis16 a' gis a gis a gis a |
+     h,8. cis32 d cis8 h cis16 e a8 h,8. cis32 d |
+     cis16 e a8 h,8. cis32 d cis16 a' a, h h8.\prall a16 |
+-    \partial 2 a4 r
++    a4 r \cadenzaOn \cadenzaOff
+     \time 6/4
+     \key a \minor
+     \tempo 4 = 100
+diff --git c/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/II-13-Aria/ViolinoI.ly w/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/II-13-Aria/ViolinoI.ly
+index d03a3a9919..90ff83a5c2 100644
+--- c/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/II-13-Aria/ViolinoI.ly
++++ w/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/II-13-Aria/ViolinoI.ly
+@@ -90,7 +90,7 @@
+     r fis g8 g, r8 r32 g, as h |
+     c8 d es f g g, r8 r32 g as h |
+     c8 d es f g g, r4 |
+-    \partial 2 r2 |
++    r2 \cadenzaOn \cadenzaOff |
+     \time 3/8
+     \tempo 4=60
+     es''16.\prall d32 es8 fis |
+diff --git c/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/II-3-Rec/ViolinoI.ly w/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/II-3-Rec/ViolinoI.ly
+index 3478748eff..dccff33b3d 100644
+--- c/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/II-3-Rec/ViolinoI.ly
++++ w/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/II-3-Rec/ViolinoI.ly
+@@ -8,7 +8,7 @@
+   \clef treble
+   \relative c'' {
+     R1*21 |
+-    \partial 2 R2 \bar "|" |
++    \cadenzaOn R2 \cadenzaOff \bar "|" |
+     R1*21 |
+     r2 r8 r32 d a f d8 r32 a' f d |
+     b4 r a16 a a a a a a a |
+diff --git c/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/book-titling.ily w/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/book-titling.ily
+index ccd67a1ffb..b36cadb62f 100644
+--- c/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/book-titling.ily
++++ w/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/book-titling.ily
+@@ -74,7 +74,7 @@ Example:
+ %%% Utility markups
+ 
+ %% vertical space skip
+-#(define-markup-command (vskip layout props amount) (number?)
++#(define-markup-command (vspace layout props amount) (number?)
+    "This produces a invisible object taking vertical space."
+    (let ((amount (* amount 3.0)))
+      (if (> amount 0)
+@@ -172,21 +172,21 @@ Example:
+ %%%
+ \paper {
+   bookTitleMarkup = \markup \when-property #'header:title \column {
+-  \vskip #6
++  \combine \null \vspace #6
+   \fill-line { \fontsize #8 \italic \fromproperty #'header:composer
+ }
+-\vskip #1
++\combine \null \vspace #1
+ \fill-line { \fontsize #8 \italic \fromproperty #'header:poet }
+-\vskip #6
++\combine \null \vspace #6
+ \fill-line { \fontsize #10 \fromproperty #'header:title }
+-\vskip #6
++\combine \null \vspace #6
+ \fill-line { \postscript "-20 0 moveto 40 0 rlineto stroke" }
+-\vskip #6
++\combine \null \vspace #6
+ \fill-line { \fontsize #5 \fromproperty #'header:date }
+-\vskip #1
++\combine \null \vspace #1
+ \fill-line {
+   \when-property #'header:arrangement \column {
+-    \vskip #5
++    \combine \null \vspace #5
+     \fill-line { \fontsize #3 \fromproperty #'header:arrangement }
+   }
+ }
+@@ -206,9 +206,9 @@ scoreTitleMarkup = \markup \null
+                                         default))))
+ \paper {
+   tocTitleMarkup = \markup \column {
+-    \vskip #2
++    \combine \null \vspace #2
+     \fontsize #6 \fill-line { \paper-prop #'tocTitle "TABLE OF CONTENTS" }
+-    \vskip #2
++    \combine \null \vspace #2
+   }
+   tocPieceMarkup = \markup \fill-line {
+     \line-width-ratio #0.7 \fill-line {
+@@ -220,9 +220,9 @@ scoreTitleMarkup = \markup \null
+     \fill-line { \fromproperty #'toc:text }
+   }
+   tocChapterMarkup = \markup \large \italic \column {
+-    \vskip #1
++    \combine \null \vspace #1
+     \fontsize #2 \fill-line { \fromproperty #'toc:text }
+-    \vskip #1
++    \combine \null \vspace #1
+   }
+ }
+ 
+@@ -368,14 +368,14 @@ scoreTitleMarkup = \markup \null
+ 
+ #(define-markup-command (chapter-title layout props title) (markup?)
+    (interpret-markup layout props
+-                     (markup #:column (#:vskip 3
+-                                               #:pad-markup 3 #:fill-line (#:fontsize 5 title)))))
++                     (markup #:column (#:vspace 3
++                                                #:pad-markup 3 #:fill-line (#:fontsize 5 title)))))
+ 
+ #(define-markup-command (section-title layout props title) (markup?)
+    (interpret-markup layout props
+-                     (markup #:column (#:vskip 1
+-                                               #:fill-line (#:fontsize 3 title)
+-                                               #:vskip 1))))
++                     (markup #:column (#:vspace 1
++                                                #:fill-line (#:fontsize 3 title)
++                                                #:vspace 1))))
+ 
+ #(define-markup-command (piece-title layout props title) (markup?)
+    (interpret-markup layout props

@@ -1,0 +1,11 @@
+--- a/ftp/RachmaninoffS/O23/rach-prelude23-06/rach-prelude23-06.ly
++++ b/ftp/RachmaninoffS/O23/rach-prelude23-06/rach-prelude23-06.ly
+@@ -850,8 +850,6 @@
+       % extent estimators, DON'T BE NAUGHTY
+       \override DynamicText.Y-extent =
+       #(ly:make-unpure-pure-container ly:grob::stencil-height '(-0 . 0))
+-      \override Slur.Y-extent =
+-      #(ly:make-unpure-pure-container ly:slur::height '(-0 . 0))
+       \override PhrasingSlur.Y-extent =
+       #(ly:make-unpure-pure-container ly:slur::height '(-0 . 0))
+     }

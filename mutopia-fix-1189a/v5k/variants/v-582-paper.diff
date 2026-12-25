@@ -1,0 +1,10 @@
+--- a/ftp/BachJS/BWV582/bwv582/bwv582.ly
++++ b/ftp/BachJS/BWV582/bwv582/bwv582.ly
+@@ -20,7 +20,6 @@
+ 
+ \include "deutsch.ly"
+ 
+-#(set-default-paper-size "a4" 'landscape)
+ #(set-global-staff-size 18)
+ halsdown = { \voiceTwo }
+ halsneutral = { \oneVoice }

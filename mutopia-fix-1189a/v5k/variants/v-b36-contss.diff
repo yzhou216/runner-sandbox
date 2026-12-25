@@ -1,0 +1,11 @@
+--- a/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_continuo.ly
++++ b/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/bwv0036b_continuo.ly
+@@ -2,7 +2,7 @@
+ 
+ #(ly:set-option 'relative-includes #t)
+ 
+-layoutStaffSize = #16.5
++layoutStaffSize = #20
+ \include "common/bwv0036b.ily"
+ \include "common/singleInstScore.ily"
+ 

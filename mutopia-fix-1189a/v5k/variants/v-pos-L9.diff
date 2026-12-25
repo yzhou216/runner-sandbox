@@ -1,0 +1,27 @@
+diff --git c/ftp/LullyJB/LWV43/lwv43/lwv43-lys/common/common.ily w/ftp/LullyJB/LWV43/lwv43/lwv43-lys/common/common.ily
+index e3cd7e6b75..3953f4941a 100644
+--- c/ftp/LullyJB/LWV43/lwv43/lwv43-lys/common/common.ily
++++ w/ftp/LullyJB/LWV43/lwv43/lwv43-lys/common/common.ily
+@@ -40,22 +40,6 @@
+   }
+ }
+ 
+-\midi {
+-  \context {
+-    \Score
+-    \accepts "StaffGroupNoBar"
+-  }
+-  \context {
+-    \StaffGroup
+-    \name StaffGroupNoBar
+-    \accepts "StaffGroupNoBracket"
+-  }
+-  \context {
+-    \StaffGroup
+-    \name StaffGroupNoBracket
+-  }
+-}
+-
+ \includeTweaks
+ 
+ %% Paper size

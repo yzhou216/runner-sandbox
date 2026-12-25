@@ -1,0 +1,27 @@
+diff --git c/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/common/common.ily w/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/common/common.ily
+index 9b9da5aaf8..af2a25cc39 100644
+--- c/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/common/common.ily
++++ w/ftp/RameauJP/lesFetesDeRamire/lesFetesDeRamire-lys/common/common.ily
+@@ -120,22 +120,6 @@
+   }
+ }
+ 
+-\midi {
+-  \context {
+-    \Score
+-    \accepts "StaffGroupNoBar"
+-  }
+-  \context {
+-    \StaffGroup
+-    \name StaffGroupNoBar
+-    \accepts "StaffGroupNoBracket"
+-  }
+-  \context {
+-    \StaffGroup
+-    \name StaffGroupNoBracket
+-  }
+-}
+-
+ \header {
+   maintainer = "Nicolas Sceaux"
+   maintainerEmail = "nicolas.sceaux@free.fr"
