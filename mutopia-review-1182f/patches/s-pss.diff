@@ -1,0 +1,12 @@
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.ly w/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.ly
+index 5cb9f366da..ef02392990 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.ly
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.ly
+@@ -48,7 +48,6 @@
+ \addQuote "bassmF" \keepWithTag#'quote \bassmF
+ 
+ \paper {
+-  #(layout-set-staff-size 20)
+   score-markup-spacing.basic-distance = #20
+ }
+ #(define output-suffix "Timpani")

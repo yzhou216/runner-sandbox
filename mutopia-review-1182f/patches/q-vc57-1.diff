@@ -1,0 +1,13 @@
+diff --git i/ftp/DonizettiG/quart18/quart18-lys/quart18-cello.ly w/ftp/DonizettiG/quart18/quart18-lys/quart18-cello.ly
+index ec7f41bf77..9581bd5d50 100644
+--- i/ftp/DonizettiG/quart18/quart18-lys/quart18-cello.ly
++++ w/ftp/DonizettiG/quart18/quart18-lys/quart18-cello.ly
+@@ -54,7 +54,7 @@
+ 
+     \keepWithTag \edition \celloSecondMov
+     \new Voice = "markings" { \markingsII }
+-    \keepWithTag \edition \tag #'edited {s2*51 \pageBreak}
++    \keepWithTag \edition \tag #'edited {s2*51}
+   >>
+   \layout { }
+ }

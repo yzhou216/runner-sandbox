@@ -1,0 +1,12 @@
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesL.ily w/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesL.ily
+index 5647c72b0e..bb037e8818 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesL.ily
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesL.ily
+@@ -315,7 +315,6 @@ clarinetImL = \relative c'{
+   \cueWhile "flute1mL" "flute" #UP R1*2
+   \inA g,1\p\< g1*7/8\f\> s8\!
+   e'2(\pp fs4 g) b(\< a2 c4~ c4)\! b~b8 a8(~a g) |
+-  \tag#'score \once\override PhrasingSlur.direction = #UP
+   g4\(\> fs a g8\prall\pp fs | g16 e8.~ e2.~ e1\)\< a2\fz( d,) |
+   f4.(\> d8 g4 b,) c2.(\pp b4) | b1*7/8\> s8\!
+   e,16(\pp g b g e g b g c, e a e c e a e)|

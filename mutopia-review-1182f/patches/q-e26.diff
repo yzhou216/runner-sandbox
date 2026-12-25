@@ -1,0 +1,13 @@
+diff --git i/ftp/DonizettiG/quart18/quart18-lys/edited.ily w/ftp/DonizettiG/quart18/quart18-lys/edited.ily
+index 23c8e6bdc2..0ab568c423 100644
+--- i/ftp/DonizettiG/quart18/quart18-lys/edited.ily
++++ w/ftp/DonizettiG/quart18/quart18-lys/edited.ily
+@@ -23,7 +23,7 @@ markingsIII =  {
+   s2.*93
+ 
+   s2
+-  s4_ \markup{\large "Fine"}
++  s4- \markup{\large "Fine"}
+ 
+   s4^ \markup{\large "Trio."} s2
+ 

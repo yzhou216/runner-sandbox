@@ -1,0 +1,13 @@
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/brass.notesF.ily w/ftp/DvorakA/O95/Sym9/Sym9-lys/brass.notesF.ily
+index 3e7b4389aa..71e25fb892 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/brass.notesF.ily
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/brass.notesF.ily
+@@ -736,7 +736,7 @@ tromboneIImF = \relative c' {
+   c r8 c r8 b4 r R1*16
+   \barNumberCheck#FivemF
+   R1*22 R1*24
+-  \barNumberCheck#SevenmF \partPageBreak
++  \barNumberCheck#SevenmF
+   R1*4
+   \transposedCueDuring "violin1mF" #DOWN c, <<
+     R1*2

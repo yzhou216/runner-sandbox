@@ -1,0 +1,13 @@
+diff --git i/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/doigter.ily w/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/doigter.ily
+index da864507ea..ebbaa08ef9 100644
+--- i/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/doigter.ily
++++ w/ftp/CouperinF/ArtDeToucherLeClavecin/ArtDeToucherLeClavecin-lys/doigter.ily
+@@ -115,7 +115,7 @@
+           \time 4/4
+           \key d \minor
+           \clef tenor
+-          c'8^4( bes^3) a^3( g^2) bes^4( a^3) g^3( fis^2)
++          c'8-4( bes-3) a-3( g-2) bes-4( a-3) g-3( fis-2)
+         }
+         \new Staff {
+           \time 4/4

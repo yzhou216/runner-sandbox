@@ -1,0 +1,13 @@
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesA.ily w/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesA.ily
+index f68e44fd5f..99b7de8c1d 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesA.ily
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesA.ily
+@@ -472,7 +472,7 @@ oboeImA = \relative c'' {
+   c4( ef~ef bf)
+   c4(\pp ef~ef bf)
+   ef2\pp\> ~ef
+-  R2*4\! \partPageBreak
++  R2*4\!
+   \barNumberCheck#rehearsalTwelve
+   \cueWhile "flute2mA" "flute" #UP R2*8
+   r8 c4\p c8 | r8 c4 c8 | r8 c4 c8 | r8 ef4 ef8 |

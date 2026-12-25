@@ -13,12 +13,23 @@ point-and-click on.
   MIDI files compared with those of mutopiaproject.org, and the
   reproduce job for e104ad8ce and 46571bdd5.  All engrave; reproduce
   passes but for the hand edits the messages list.
-- Run 2: the heads of minuit_chretiens, BWV1041, Chop-28-17, Bach-Duet3,
-  hwv361, quart18, and Coriolan with 41 variants of 86aa1bb09 (patches/),
-  each removing one piece of appearance code to test whether it directly
-  causes a contact or a compressed page.  `render.py` renders the pages
-  of `pages.txt`; `midipub.py` now reads key signatures beyond 7 sharps
-  and prints the most common duration ratios.
+- Run 51713214206: the heads of minuit_chretiens, BWV1041, Chop-28-17,
+  Bach-Duet3, hwv361, quart18, and Coriolan with 41 variants of 86aa1bb09
+  (patches/), each removing one piece of appearance code to test whether
+  it directly causes a contact or a compressed page.  `render.py` renders
+  the pages of `pages.txt`; `midipub.py` now reads key signatures beyond
+  7 sharps and prints the most common duration ratios.  Results: the
+  `\posScriptD` and `\tupletUp` of BWV1041 mov2:53 (bw-psd, bw-tu) and
+  the `\stemDown` of Chop-28-17.ly:178 (c-178) act on touching objects;
+  the staff size and the margins of HWV361-score.ly lower the compressed
+  A4 score pages from 2 to 0 (h-ss, h-sp); the other variants clear no
+  contact and lower no count.
+- Run 3: 68 variants of 86aa1bb09 and 84940f177 with their parents and
+  the heads of Sym9 and lvb_sonate_111_1: narrower minuit_chretiens
+  variants, each page break of the quart18 parts and the -iii movements,
+  the page breaks and staff sizes around the compressed Sym9 part pages,
+  the `_` text directions of quart18 and Coriolan, fingering directions
+  of ArtDeToucherLeClavecin, and hwv361 at 84940f177.
 
 <!--
 SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>

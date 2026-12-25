@@ -1,0 +1,13 @@
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesL.ily w/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesL.ily
+index 5647c72b0e..9afe3c715f 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesL.ily
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesL.ily
+@@ -246,7 +246,7 @@ oboeIImL = \relative c'' {
+   a,4.(\> d8 cs2) |
+   cs2.(\pp bs8 gs cs1)\>~ |
+   \barNumberCheck#ThreemL
+-  cs8\! r r4 r2 R1*25 \partPageBreak
++  cs8\! r r4 r2 R1*25
+   \cueWhile "oboe1mL" "oboe I" #UP R1
+   gs1\p
+   \override Script.script-priority = #0

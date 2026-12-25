@@ -1,0 +1,13 @@
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesL.ily w/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesL.ily
+index 831b265f5f..8f6ae4939f 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesL.ily
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesL.ily
+@@ -604,7 +604,7 @@ bassmL = \relative c {
+     { r2 s4^\div r4 | s2 s8 r8 r4 }
+     <<
+       {
+-        s2 <af' f'>4 s | <af_~ f'~>2 <af f'>8
++        s2 <af' f'>4 s | <af~ f'~>2 <af f'>8
+       } \\ {
+         s2 <df, df'>4 s | <df~ df'~>2 <df df'>8
+       }

@@ -1,0 +1,12 @@
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesS.ily w/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesS.ily
+index 68ad330f74..b5a20097ed 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesS.ily
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesS.ily
+@@ -168,7 +168,6 @@ timpanimS = \relative c {
+       \thinSkip
+       \once\override Score.BarLine.break-visibility
+       = #end-of-line-invisible
+-      \pageBreak
+     }
+   >>
+   \barNumberCheck#FivemS

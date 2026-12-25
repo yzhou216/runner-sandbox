@@ -1,0 +1,12 @@
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesF.ily w/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesF.ily
+index 68d5e1b1f0..e3401ee68e 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesF.ily
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.notesF.ily
+@@ -203,7 +203,6 @@ violinImF = \relative c' {
+   R1*3
+   \cueWhile "flute1mF" "winds" #UP R1*3
+   r2 \tuplet3/2 {
+-    \once\override TupletBracket.staff-padding = #2.0
+     r8 e,,8(\pp\ub gs b e gs) |
+     gs8( b e, gs e b gs e gs b e gs) |
+     c,8( a' fs ds c fs c a ds a fs c') |

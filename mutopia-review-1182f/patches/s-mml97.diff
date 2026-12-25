@@ -1,0 +1,12 @@
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesS.ily w/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesS.ily
+index 68ad330f74..3fda7c88f7 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesS.ily
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesS.ily
+@@ -94,7 +94,6 @@ conductormS = \relative c {
+   s2.*28
+   \once\override Score.RehearsalMark.self-alignment-X = #-1.4
+   \mark \markup{\italic "G. P."}
+-  \once\override Staff.MultiMeasureRest.minimum-length = #7
+   R2.
+   s2. \bar "|."
+ }

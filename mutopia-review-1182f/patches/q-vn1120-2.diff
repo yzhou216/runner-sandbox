@@ -1,0 +1,13 @@
+diff --git i/ftp/DonizettiG/quart18/quart18-lys/quart18-violin1.ly w/ftp/DonizettiG/quart18/quart18-lys/quart18-violin1.ly
+index b2990841dc..7fff72b076 100644
+--- i/ftp/DonizettiG/quart18/quart18-lys/quart18-violin1.ly
++++ w/ftp/DonizettiG/quart18/quart18-lys/quart18-violin1.ly
+@@ -117,7 +117,7 @@
+     \keepWithTag \edition \violinIFourthMov
+     \new Voice = "markings" { \markingsIV }
+     \keepWithTag \edition \tag #'edited {
+-      s2.*21 \pageBreak s2.*70 \pageBreak
++      s2.*21 \pageBreak s2.*70
+       s2.*40 \pageBreak s2.*33 \pageBreak
+       s2.*35 \pageBreak
+     }

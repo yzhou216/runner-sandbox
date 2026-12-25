@@ -1,0 +1,12 @@
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.ly w/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.ly
+index 7675be11e0..edce176c06 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.ly
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.ly
+@@ -67,7 +67,6 @@
+ \addQuote "bassoon1mF" \keepWithTag#'quote \bassoonImF
+ 
+ \paper {
+-  #(layout-set-staff-size 19)
+   score-markup-spacing.basic-distance = #20
+ }
+ #(define output-suffix "Flute1")

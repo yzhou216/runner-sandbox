@@ -1,0 +1,13 @@
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesS.ily w/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesS.ily
+index 98a6bcea3c..38d264fb82 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesS.ily
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesS.ily
+@@ -389,7 +389,7 @@ oboeImS = \relative c'' {
+   gs'8\p gs gs gs a[ a] | gs gs gs gs a[ a] |
+   \scoreDynamicsOff gs8\< gs gs gs a[ a] | gs gs gs gs a[ a] |
+   gs2.:8\f <<gs2.:8 {s2 s4\>} >> |
+-  a8[ a] gs gs gs gs\! \pageBreak
++  a8[ a] gs gs gs gs\!
+   \barNumberCheck#TwomS
+   R2.*14
+   \cueWhile "horn1mS" "horn" #DOWN {
