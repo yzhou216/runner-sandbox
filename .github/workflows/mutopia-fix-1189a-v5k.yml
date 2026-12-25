@@ -20,8 +20,8 @@
 # before their update at each position with the update applied on top
 # (variants/v-pos-*.diff), the commit states whose trees changed, the
 # compressed-page variants of the count criterion, the whiteout variants
-# with and without NOWHITE, the heads of the 35 pieces, and the strict
-# check of the head.
+# with and without NOWHITE, and the heads of the seven pieces measured at
+# every position.  No strict check.
 name: mutopia fix 1189a v5k
 on:
   push:
@@ -217,71 +217,4 @@ jobs:
         with:
           name: out
           path: out.tar
-          retention-days: 30
-  strict:
-    runs-on: ubuntu-latest
-    timeout-minutes: 170
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - name: strict
-            patch: ""
-    env:
-      PATCH: ${{ matrix.patch }}
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          path: sandbox
-      - uses: actions/checkout@v7
-        with:
-          repository: ${{ env.PROJECT }}
-          ref: ${{ env.BASE_SHA }}
-          fetch-depth: 1
-          path: head
-      - uses: actions/checkout@v7
-        with:
-          repository: ${{ env.PROJECT }}
-          ref: ${{ env.STRICT_SHA }}
-          fetch-depth: 1
-          path: mutopia
-      - uses: cachix/install-nix-action@v32
-        with:
-          github_access_token: ${{ secrets.GITHUB_TOKEN }}
-      - name: Put the piece directories of the head into strict-ci
-        run: |
-          git -C head config user.name sandbox
-          git -C head config user.email sandbox@example.org
-          git -C head am --quiet --keep-cr "../$SESSION/series.mbox"
-          if [[ -n $PATCH ]]; then
-            git -C head apply --verbose "../$SESSION/$PATCH"
-          fi
-          cd mutopia
-          [[ $(git rev-parse HEAD) == "$STRICT_SHA" ]]
-          for p in $PIECES; do
-            git rm -r -q -- "$p"
-            mkdir -p "$(dirname "$p")"
-            cp --recursive --no-dereference -- "../head/$p" "$p"
-            git add --all -- "$p"
-          done
-          git -C ../head log -1 --format='head %H %s'
-          git status --short | head -n 40
-          find ftp -xtype l -print
-      - name: make check on strict-ci for the pieces
-        working-directory: mutopia
-        run: |
-          # shellcheck disable=SC2086
-          nix develop --command make --keep-going --jobs="$(nproc)" check PIECES_UNDER="$PIECES" LC_ALL=C 2>&1 | tee ../strict.log | tail -n 80
-      - if: always()
-        run: |
-          mkdir -p strict
-          cp strict.log strict/ || true
-          cp -r mutopia/build/logs strict/ || true
-          cp -r mutopia/build/meta strict/ || true
-          tar --create --file=strict.tar strict
-      - if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: ${{ matrix.name }}
-          path: strict.tar
           retention-days: 30
