@@ -1,0 +1,12 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDSsilene/score-voix.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDSsilene/score-voix.ily
+index b91deab13..042fc0ddd 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDSsilene/score-voix.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDSsilene/score-voix.ily
+@@ -1,6 +1,6 @@
+ \score {
+   \new Staff <<
+-    \context Voice = "silene" \with { autoBeaming = ##f } <<
++    \context Voice = "silene" <<
+       \characterName \markup Silene
+       \global \clef "vtaille" \includeNotes "silene"
+     >>

@@ -1,0 +1,12 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAEvertumnePalaemon/score.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAEvertumnePalaemon/score.ily
+index efff62f0a..0b09a8294 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAEvertumnePalaemon/score.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAEvertumnePalaemon/score.ily
+@@ -2,7 +2,6 @@
+   \new StaffGroupNoBar <<
+     <<
+       \context Voice = "vertumne" <<
+-        \set Voice . autoBeaming = ##f
+         \characterName \markup Vertumne
+         \global \clef "vhaute-contre" \includeNotes "vertumne"
+       >>

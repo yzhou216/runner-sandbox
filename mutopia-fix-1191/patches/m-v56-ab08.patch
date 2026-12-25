@@ -1,0 +1,12 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAGflore/score.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAGflore/score.ily
+index e6f16575b..b134af7e4 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAGflore/score.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAGflore/score.ily
+@@ -2,7 +2,6 @@
+   \new StaffGroupNoBar <<
+     <<
+       \context Voice = "flore" <<
+-        \set Voice . autoBeaming = ##f
+         \characterName \markup Flore
+         \global \clef "vbas-dessus" \includeNotes "flore"
+       >>

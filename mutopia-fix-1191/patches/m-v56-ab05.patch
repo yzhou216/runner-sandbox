@@ -1,0 +1,13 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAEvertumnePalaemon/vertumne-palaemon.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAEvertumnePalaemon/vertumne-palaemon.ily
+index f68307717..2da6e7c98 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAEvertumnePalaemon/vertumne-palaemon.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAEvertumnePalaemon/vertumne-palaemon.ily
+@@ -26,7 +26,7 @@ do'4 ( si8 ) do'8 do'2 |
+     do'2 |
+     do'1 |
+   }
+-  \new Voice \with { autoBeaming = ##f } {
++  \new Voice {
+     s8 \voiceTwo do'8 do'8. re'16 mi'4 dod'8. dod'16 |
+     re'4 re'8. do'16 si4 si4 |
+     s8 mi'8 mi'8 do'8 la4. la8 |

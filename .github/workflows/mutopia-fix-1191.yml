@@ -20,6 +20,8 @@
 # inkpast    lists with inkpast.sh the ink past the right end of the staves
 #            in the colored PDFs of each job of run.txt from the run of
 #            rescan-run.txt.
+# gaps       measures with gaps.sh the compressed pages of the colored PDFs
+#            of each entry RUN.NAME of gaps.txt: job NAME of run RUN.
 name: mutopia fix 1191
 on:
   push:
@@ -44,6 +46,7 @@ jobs:
     outputs:
       names: ${{ steps.names.outputs.names }}
       tasks: ${{ steps.names.outputs.tasks }}
+      gaps: ${{ steps.names.outputs.gaps }}
     steps:
       - uses: actions/checkout@v7
       - id: names
@@ -55,6 +58,8 @@ jobs:
             names=$(jq --compact-output 'map(.name)' "$d/jobs.json")
           fi
           tasks=$(if [[ -f $d/tasks.txt ]]; then cat "$d/tasks.txt"; else printf 'engrave check'; fi)
+          gaps=$(if [[ -f $d/gaps.txt ]]; then grep -v '^#' "$d/gaps.txt"; fi | jq --raw-input --slurp --compact-output 'split("\n") | map(select(length > 0))')
+          printf 'gaps=%s\n' "$gaps" | tee --append "$GITHUB_OUTPUT"
           printf 'names=%s\n' "$names" | tee --append "$GITHUB_OUTPUT"
           printf 'tasks=%s\n' "$tasks" | tee --append "$GITHUB_OUTPUT"
   engrave:
@@ -158,6 +163,36 @@ jobs:
         with:
           name: ip-${{ matrix.name }}
           path: inkpast.txt
+          retention-days: 14
+  gaps:
+    needs: setup
+    if: contains(needs.setup.outputs.tasks, 'gaps')
+    name: gaps ${{ matrix.entry }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      actions: read
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        entry: ${{ fromJSON(needs.setup.outputs.gaps) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Measure the compressed pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash sandbox/mutopia-fix-1191/gaps.sh "${{ matrix.entry }}"
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: gp-${{ matrix.entry }}
+          path: gaps.txt
           retention-days: 14
   check:
     needs: setup

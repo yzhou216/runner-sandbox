@@ -1,0 +1,13 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly
+index c00373a..06d2a18 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly
+@@ -68,7 +68,7 @@
+ \pieceToc \markup { Flore : \italic { Ce n'est plus le temps de la guerre }}
+ \includeScore "AABflore"
+ %{ ======== %} \partPageBreak #'(basse-continue)
+-\pieceTocAndTitle \markup \wordwrap {
++\pieceTocAndTitle \markup {
+   Chœur des divinités de la terre et des eaux, composé de Flore,
+   Nymphes, Palaemon, Vertumne, Sylvains, Faunes, Dryades et Naïades.
+ } \markup { Chœur : \italic { Nous goûtons une paix profonde } }

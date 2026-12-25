@@ -126,9 +126,10 @@
       (resolve-module '(lily)))
 
 ;; Staves of each page, once the pages are laid out: for each page (counted
-;; from 1 over the books of the run), each system, and each staff in it, the
-;; offset of the staff in the system, its staff space, and the basic and
-;; minimum distance of its spacing to the next staff, to COLLIDE_TABLE.sys.
+;; from 1 over the books of the run), the offset of each line on the page,
+;; and for each system and each staff in it, the offset of the staff in the
+;; system, its staff space, and the basic and minimum distance of its
+;; spacing to the next staff, to COLLIDE_TABLE.sys.
 ;; Nothing in Scheme calls ly:paper-book-pages during output, so the dump
 ;; runs as the page-post-process of the default paper, which LilyPond calls
 ;; after page breaking; ly:book-process sets it on the paper it gets.
@@ -140,6 +141,14 @@
 (define collide:pages (make-hash-table 1024))
 (define collide:page-count 0)
 (define (collide:dump-page page pno)
+  ;; Offset of each line on the page, downward from the top of the
+  ;; printable area, as the page breaker placed it
+  (let config-loop ((cs (ly:prob-property page 'configuration '())) (lno 1))
+    (if (pair? cs)
+        (begin
+          (if (number? (car cs))
+              (format collide:sys-port "config\t~a\t~a\t~a\n" pno lno (car cs)))
+          (config-loop (cdr cs) (1+ lno)))))
   (let line-loop ((ls (ly:prob-property page 'lines '())) (lno 1))
     (if (pair? ls)
         (let ((sys (ly:prob-property (car ls) 'system-grob #f)))

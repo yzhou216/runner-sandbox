@@ -1,0 +1,13 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FCAmercureVenus/score.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FCAmercureVenus/score.ily
+index a3e1500..cd896fa 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FCAmercureVenus/score.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FCAmercureVenus/score.ily
+@@ -1,7 +1,7 @@
+ \score {
+   \new StaffGroupNoBar <<
+     \newHaraKiriStaffB \withLyrics <<
+-      { s2.*8 \break }
++      { s2.*8 }
+       \global \includeNotes "mercure-venus"
+     >> \includeLyrics "paroles"
+     \new Staff << \global \clef "basse" \includeNotes "basse" >>

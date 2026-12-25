@@ -1,0 +1,13 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly
+index c00373a..3c75333 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly
+@@ -74,7 +74,7 @@
+ } \markup { Chœur : \italic { Nous goûtons une paix profonde } }
+ \includeScore "AACchoeur"
+ %{ ======== %} \partPageBreak #'(dessus1 dessus2)
+-\pieceTocAndTitle \markup \wordwrap {
++\pieceTocAndTitle \markup {
+   Entrée de ballet composée de deux Dryades, quatre Sylvains, deux
+   Fleuves et deux Naïades.
+ } \markup { Entrée de ballet }

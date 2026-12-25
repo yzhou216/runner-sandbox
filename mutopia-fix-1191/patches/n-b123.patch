@@ -1,0 +1,12 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly
+index c00373a..639adfb 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly
+@@ -95,7 +95,6 @@
+ %{ ======== %} \partPageBreak #'(basse-continue)
+ \pieceToc \markup { Vénus : \italic { Pourquoi du ciel m'obliger à descendre }}
+ \includeScore "AAHvenus"
+-%{ ======== %} \partPageBreak #'(basse-continue)
+ \pieceTocTitle "Ritournelle"
+ \includeScore "AAIritournelle"
+ \pieceToc \markup { Vénus : \italic { Mon fils, si tu plains mes malheurs }}

@@ -1,0 +1,12 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly
+index c00373a..3c0f4dd 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly
+@@ -114,7 +114,6 @@
+ \pieceToc \markup { Aglaure, Cidippe }
+ \includeScore "BABaglaureCidippe"
+ %%
+-%{ ======== %} \partPageBreak #'(basse-continue)
+ \scene "Scène II"
+ \sceneDescription \markup \column {
+   \fill-line { \line \smallCaps { Aglaure, Cidippe, Lycas, } }

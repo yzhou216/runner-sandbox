@@ -1,0 +1,12 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/titling.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/titling.ily
+index 823c7c9..f7553cc 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/titling.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/titling.ily
+@@ -295,7 +295,6 @@ pieceTocAndTitle =
+      (add-toplevel-markup (*parser*)
+                           (if (eqv? #t (ly:get-option 'use-rehearsal-numbers))
+                               (markup #:rehearsal-number rehearsal
+-                                      #:hspace 1
+                                       #:huge title)
+                               (markup #:title title)))
+      (add-no-page-break (*parser*))

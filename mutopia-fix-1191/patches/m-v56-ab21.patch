@@ -1,0 +1,13 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDOaDeux/score-basse-continue.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDOaDeux/score-basse-continue.ily
+index b8967669c5..664a7ce70c 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDOaDeux/score-basse-continue.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDOaDeux/score-basse-continue.ily
+@@ -1,7 +1,7 @@
+ \score {
+   \new StaffGroupNoBar <<
+     \newTinyStaff <<
+-      \context Voice = "dessus" \with { autoBeaming = ##f } <<
++      \context Voice = "dessus" <<
+         \global \clef "vdessus" \includeNotes "voix-dessus-bis"
+       >>
+       \new Voice <<

@@ -1,0 +1,13 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/titling.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/titling.ily
+index 823c7c9..9d5de2d 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/titling.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/titling.ily
+@@ -141,7 +141,7 @@
+ %%%
+ #(define-markup-command (rehearsal-number layout props text) (string?)
+    (interpret-markup layout props
+-                     (markup #:huge #:bold text)))
++                     (markup #:bold text)))
+ 
+ #(define-markup-command (rehearsal-number-toc layout props text) (string?)
+    (let* ((gauge-stencil (interpret-markup layout props "8-88"))

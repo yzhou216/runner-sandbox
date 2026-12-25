@@ -12,7 +12,8 @@
 # apply), and runs make pieces for its pieces with the build of that tree
 # and LilyPond 2.26.0 of its flake, in the locale of the job (C, as CI, by
 # default), on both papers.  wrap.sh labels each run and, unless the job
-# sets color to false, runs it again in color for scan.py and inkpast.py.
+# sets color to false, runs it again in color for scan.py (unless it sets
+# scan to false), staffgaps.py, and inkpast.py.
 # Writes evidence/ (small), raw.tgz (scan rows), and pdfs.tar.
 set -o errexit -o nounset -o pipefail
 name=$1
@@ -22,6 +23,7 @@ commit=$(jq --raw-output .commit <<<"$job")
 mapfile -t patches < <(jq --raw-output '.patches // [] | .[]' <<<"$job")
 mapfile -t pieces < <(jq --raw-output '.pieces[]' <<<"$job")
 color=$(jq --raw-output 'if .color == false then "false" else "true" end' <<<"$job")
+scan=$(jq --raw-output 'if .scan == false then "false" else "true" end' <<<"$job")
 mapfile -t drop < <(jq --raw-output '.drop // [] | .[]' <<<"$job")
 loc=$(jq --raw-output '.locale // "C"' <<<"$job")
 mkdir -p evidence
@@ -146,7 +148,7 @@ done >evidence/published.txt 2>&1 || true
 find allpdf mids "dist/ftp" -type f \( -name '*.pdf' -o -name '*.mid' -o -name '*.png' \) -exec md5sum {} + | sort -k 2 >evidence/md5.txt || true
 find allpdf -name '*.pdf' | sort >evidence/pdfs.txt
 PY='(builtins.getFlake "github:NixOS/nixpkgs/9166c1c574e359658c018c4a8a852ded7e553a18").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf p.shapely p.numpy p.fonttools])'
-HERE=$here nix shell --impure --expr "$PY" --command bash -c '
+HERE=$here SCAN=$scan nix shell --impure --expr "$PY" --command bash -c '
   set -o errexit -o nounset -o pipefail
   xargs --no-run-if-empty --arg-file=evidence/pdfs.txt python3 -I "$HERE/gaps.py" >evidence/gaps.txt
   xargs --no-run-if-empty --arg-file=evidence/pdfs.txt python3 -I "$HERE/textoverprint.py" >evidence/textoverprint.txt
@@ -160,13 +162,15 @@ HERE=$here nix shell --impure --expr "$PY" --command bash -c '
   xargs --no-run-if-empty --arg-file=evidence/pdfs.txt python3 -I "$HERE/pagehash.py" >evidence/pages.txt
   mkdir -p scan
   if [[ -d colored ]]; then
-    start=$SECONDS
-    i=0
-    find colored -mindepth 3 -maxdepth 3 -type d | sort | while IFS= read -r d; do
-      i=$((i + 1)); printf "%s\0%s\0" "scan/$i.tsv" "$d"
-    done | xargs --null --no-run-if-empty --max-args=2 --max-procs="$(nproc)" python3 -I "$HERE/scan.py"
-    printf "scan took %s s\n" "$((SECONDS - start))"
-    python3 -I "$HERE/classify.py" evidence/classified scan/*.tsv
+    if [[ $SCAN == true ]]; then
+      start=$SECONDS
+      i=0
+      find colored -mindepth 3 -maxdepth 3 -type d | sort | while IFS= read -r d; do
+        i=$((i + 1)); printf "%s\0%s\0" "scan/$i.tsv" "$d"
+      done | xargs --null --no-run-if-empty --max-args=2 --max-procs="$(nproc)" python3 -I "$HERE/scan.py"
+      printf "scan took %s s\n" "$((SECONDS - start))"
+      python3 -I "$HERE/classify.py" evidence/classified scan/*.tsv
+    fi
     python3 -I "$HERE/staffgaps.py" colored >evidence/staffgaps.txt
     find colored -mindepth 3 -maxdepth 3 -type d -print0 | sort --zero-terminated |
       xargs --null --no-run-if-empty python3 -I "$HERE/inkpast.py" >evidence/inkpast.txt

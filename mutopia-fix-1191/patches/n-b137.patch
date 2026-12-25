@@ -1,0 +1,12 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly
+index c00373a..2515f9c 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly
+@@ -234,7 +234,6 @@
+ \pieceToc \markup { Vénus : \italic { Pompe que ce palais de tous côtés étale }}
+ \includeScore "DABvenus"
+ %%
+-%{ ======== %} \partPageBreak #'(basse-continue)
+ \scene "Scène II"
+ \sceneDescription \markup \wordwrap-center \smallCaps { Vénus, Psyché. }
+ \pieceTocAndTitle \markup "Ritournelle" \markup { Psyché : \italic { Que fais-tu, montre-toi }}

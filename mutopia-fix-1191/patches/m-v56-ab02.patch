@@ -1,0 +1,12 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAEvertumnePalaemon/score-voix.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAEvertumnePalaemon/score-voix.ily
+index d7ceee07e..9e234d4b5 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAEvertumnePalaemon/score-voix.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAEvertumnePalaemon/score-voix.ily
+@@ -11,7 +11,6 @@
+     >>
+     <<
+       \context Voice = "palaemon" <<
+-        \set Voice . autoBeaming = ##f
+         \characterName \markup Palaemon
+         \global \clef "vtaille" \includeNotes "palaemon"
+       >>

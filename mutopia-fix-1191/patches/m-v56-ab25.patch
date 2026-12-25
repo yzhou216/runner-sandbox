@@ -1,0 +1,12 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDOaDeux/score.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDOaDeux/score.ily
+index f1628f61d..374464518 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDOaDeux/score.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDOaDeux/score.ily
+@@ -2,7 +2,6 @@
+   \new StaffGroupNoBar <<
+     <<
+       \context Voice = "dessus" <<
+-        \set Voice . autoBeaming = ##f
+         \global \clef "vdessus" \includeNotes "voix-dessus"
+       >>
+       \new Lyrics \lyricsto "dessus" { \includeLyrics "paroles1" }

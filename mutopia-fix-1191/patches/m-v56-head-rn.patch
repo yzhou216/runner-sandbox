@@ -1,0 +1,24 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/main.ly w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/main.ly
+index e9413e5..dd56dae 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/main.ly
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/main.ly
+@@ -23,7 +23,6 @@
+   }
+ }
+ 
+-#(ly:set-option 'use-rehearsal-numbers #t)
+ 
+ \include "italiano.ly"
+ \include "common/common14.ily"
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly
+index c00373a..71e67ee 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly
+@@ -24,7 +24,6 @@
+ }
+ 
+ #(ly:set-option 'non-incipit #t)
+-#(ly:set-option 'use-rehearsal-numbers #t)
+ 
+ \include "italiano.ly"
+ \include "common/common18.ily"

@@ -1,0 +1,13 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part-specs.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part-specs.ily
+index fbfb905..9188d58 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part-specs.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part-specs.ily
+@@ -204,7 +204,7 @@
+ 
+             (FDAprelude)
+             (FDDritournelle)
+-            (FDFchoeur #:music ,#{ s1*22 s2.*40 \pageBreak #})
++            (FDFchoeur #:music ,#{ s1*22 s2.*40 #})
+             (FDGritournelle)
+             (FDKchoeur)
+             (FDLritournelle)

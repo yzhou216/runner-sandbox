@@ -1,0 +1,247 @@
+diff --git i/ftp/LullyJB/LWV05/lwv05/lwv05-lys/LWV05/Efripiere/score.ily w/ftp/LullyJB/LWV05/lwv05/lwv05-lys/LWV05/Efripiere/score.ily
+index 4aae289..f75ca5c 100644
+--- i/ftp/LullyJB/LWV05/lwv05/lwv05-lys/LWV05/Efripiere/score.ily
++++ w/ftp/LullyJB/LWV05/lwv05/lwv05-lys/LWV05/Efripiere/score.ily
+@@ -5,7 +5,7 @@
+   >>
+   \header {
+     entree = "PREMIÈRE ENTRÉE."
+-    entreeTexte = \markup \justify {
++    entreeTexte = \markup {
+       Une fripière couverte d'habits de masques fait la première entrée
+       et commande à la servante de porter les habits derrière la toile
+       pour habiller les balladins.
+diff --git i/ftp/LullyJB/LWV05/lwv05/lwv05-lys/LWV05/Fvieillards/score.ily w/ftp/LullyJB/LWV05/lwv05/lwv05-lys/LWV05/Fvieillards/score.ily
+index 4b69d3f..f6809ff 100644
+--- i/ftp/LullyJB/LWV05/lwv05/lwv05-lys/LWV05/Fvieillards/score.ily
++++ w/ftp/LullyJB/LWV05/lwv05/lwv05-lys/LWV05/Fvieillards/score.ily
+@@ -7,7 +7,7 @@
+   \header {
+     entree = "II. ENTRÉE."
+     entreeTitre = "Entrée de vieillards."
+-    entreeTexte = \markup \justify {
++    entreeTexte = \markup {
+       Les quatre fils Emon sur leur cheval ne voulant pas
+       être reconnus s'habillent en vieux Gaulois, et quatre
+       de leurs enfants ne les connaissant plus viennent leur
+diff --git i/ftp/LullyJB/LWV05/lwv05/lwv05-lys/LWV05/Hamants/score.ily w/ftp/LullyJB/LWV05/lwv05/lwv05-lys/LWV05/Hamants/score.ily
+index c09bf6c..66413a3 100644
+--- i/ftp/LullyJB/LWV05/lwv05/lwv05-lys/LWV05/Hamants/score.ily
++++ w/ftp/LullyJB/LWV05/lwv05/lwv05-lys/LWV05/Hamants/score.ily
+@@ -7,7 +7,7 @@
+   \header {
+     entree = "IV. ENTRÉE."
+     entreeTitre = "Deux amants et deux servantes déguisées en demoiselles"
+-    entreeTexte = \markup \justify {
++    entreeTexte = \markup {
+       Deux courtaux de de boutiques n'ayant osé aller à la noce, se déguisent
+       en  gallants, et habillent les deux chambrières de leurs maîtres en
+       demoiselles pour aller danser une entrée à la première assemblée du
+diff --git i/ftp/LullyJB/LWV05/lwv05/lwv05-lys/LWV05/Isobres/score.ily w/ftp/LullyJB/LWV05/lwv05/lwv05-lys/LWV05/Isobres/score.ily
+index 7386763..115ec0c 100644
+--- i/ftp/LullyJB/LWV05/lwv05/lwv05-lys/LWV05/Isobres/score.ily
++++ w/ftp/LullyJB/LWV05/lwv05/lwv05-lys/LWV05/Isobres/score.ily
+@@ -7,7 +7,7 @@
+   \header {
+     entree = "V. ENTRÉE."
+     entreeTitre = "Trois sobres, six ivrognes"
+-    entreeTexte = \markup \justify {
++    entreeTexte = \markup {
+       Six crocheteurs à demi ivres louent des habits de masques pour se réjouir
+       au cabaret entre eux ; mais s'étant enivrés sortent et dansent ensembles,
+       chancellant souvent sans tomber ni sortir hors cadence, tant ils ont
+diff --git i/ftp/LullyJB/LWV05/lwv05/lwv05-lys/LWV05/Jpaysans/score.ily w/ftp/LullyJB/LWV05/lwv05/lwv05-lys/LWV05/Jpaysans/score.ily
+index 52f4ddc..15f4cfa 100644
+--- i/ftp/LullyJB/LWV05/lwv05/lwv05-lys/LWV05/Jpaysans/score.ily
++++ w/ftp/LullyJB/LWV05/lwv05/lwv05-lys/LWV05/Jpaysans/score.ily
+@@ -9,7 +9,7 @@
+     partieTitre = "Récit turquesque."
+     entree = "PREMIÈRE ENTRÉE."
+     entreeTitre = "Entrée des paysans et docteurs"
+-    entreeTexte = \markup \justify {
++    entreeTexte = \markup {
+       Trois rois païens prennent les habits de trois docteurs,
+       lesquels se voyant sans habits sont contraints de prendre ceux
+       des païens ; et pour ne pas être connus font les païens jouant
+diff --git i/ftp/LullyJB/LWV05/lwv05/lwv05-lys/LWV05/Kadroits/score.ily w/ftp/LullyJB/LWV05/lwv05/lwv05-lys/LWV05/Kadroits/score.ily
+index dccba18..9651bbc 100644
+--- i/ftp/LullyJB/LWV05/lwv05/lwv05-lys/LWV05/Kadroits/score.ily
++++ w/ftp/LullyJB/LWV05/lwv05/lwv05-lys/LWV05/Kadroits/score.ily
+@@ -7,7 +7,7 @@
+   \header {
+     entree = "II. ENTRÉE."
+     entreeTitre = "Les adroits et maladroits."
+-    entreeTexte = \markup \justify {
++    entreeTexte = \markup {
+       Un bourgeois révolté se piquant de sa belle danse, quoi que le plus
+       maladroit du monde est moqué par deux de ses amis qui l'accompagnent
+       à sa danse, par une adresse incroyable qu'il veut imiter, et dont il
+diff --git i/ftp/LullyJB/LWV05/lwv05/lwv05-lys/LWV05/Lsoldats/score.ily w/ftp/LullyJB/LWV05/lwv05/lwv05-lys/LWV05/Lsoldats/score.ily
+index 2c447a5..8685be1 100644
+--- i/ftp/LullyJB/LWV05/lwv05/lwv05-lys/LWV05/Lsoldats/score.ily
++++ w/ftp/LullyJB/LWV05/lwv05/lwv05-lys/LWV05/Lsoldats/score.ily
+@@ -7,7 +7,7 @@
+   \header {
+     entree = "III. ENTRÉE."
+     entreeTitre = "Soldats et notaires"
+-    entreeTexte = \markup \justify {
++    entreeTexte = \markup {
+       Deux goujas du régiment des gardes lassés de la servitude de leurs maîtres,
+       se déguisent en notaires pour leur faire prêter argent en s'obligeant par
+       corps, pour ensuite les faire mettre en prison pour se vanger d'eux.
+diff --git i/ftp/LullyJB/LWV05/lwv05/lwv05-lys/LWV05/Mpoltrons/score.ily w/ftp/LullyJB/LWV05/lwv05/lwv05-lys/LWV05/Mpoltrons/score.ily
+index 43d6ddb..0073ab2 100644
+--- i/ftp/LullyJB/LWV05/lwv05/lwv05-lys/LWV05/Mpoltrons/score.ily
++++ w/ftp/LullyJB/LWV05/lwv05/lwv05-lys/LWV05/Mpoltrons/score.ily
+@@ -7,7 +7,7 @@
+   \header {
+     entree = "IV. ENTRÉE."
+     entreeTitre = "Poltrons et braves"
+-    entreeTexte = \markup \justify {
++    entreeTexte = \markup {
+       Deux poltrons travestis en braves font les Rodomons, contre un Gascon
+       travesti en Polichinelle, qui faisait le poltron en fuyant devant eux,
+       à la fin les frotte d'importance.
+diff --git i/ftp/LullyJB/LWV05/lwv05/lwv05-lys/LWV05/Nvieillards/score.ily w/ftp/LullyJB/LWV05/lwv05/lwv05-lys/LWV05/Nvieillards/score.ily
+index f122617..c8ca4cc 100644
+--- i/ftp/LullyJB/LWV05/lwv05/lwv05-lys/LWV05/Nvieillards/score.ily
++++ w/ftp/LullyJB/LWV05/lwv05/lwv05-lys/LWV05/Nvieillards/score.ily
+@@ -6,7 +6,7 @@
+   >>
+   \header {
+     entree = "DERNIÈRE ENTRÉE."
+-    entreeTexte = \markup \justify {
++    entreeTexte = \markup {
+       Deux vieillards épousent deux jeunes filles qui leur apprennent à danser
+       la bourée, dont tout le quartier étant averti leur fait un charivari en
+       les troublant dans leur divertissement.
+diff --git i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/AGentree/score.ily w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/AGentree/score.ily
+index 13bbdc6..e4d871a 100644
+--- i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/AGentree/score.ily
++++ w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/AGentree/score.ily
+@@ -3,7 +3,7 @@
+   \dessusHauteContreTailleQuinteBasse
+   \header {
+     entree = "PREMIÈRE ENTRÉE"
+-    entreeTexte = \markup \justify {
++    entreeTexte = \markup {
+       Le divertissement fait la première entrée,
+       accompagné de quelques uns de ses suivants,
+       qui composent une musique d'instruments.
+diff --git i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/AKentree/score.ily w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/AKentree/score.ily
+index a6af8df..e6dcb08 100644
+--- i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/AKentree/score.ily
++++ w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/AKentree/score.ily
+@@ -3,7 +3,7 @@
+   \dessusHauteContreTailleQuinteBasse
+   \header {
+     entree = "II. ENTRÉE."
+-    entreeTexte = \markup \justify {
++    entreeTexte = \markup {
+       Deux astrologues poursuivis chacun par son propre malheur,
+       tâchent en vain par le moyen de leur art d'attraper le bonheur.
+     }
+diff --git i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/ANentree/score.ily w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/ANentree/score.ily
+index f9d5908..f72e2e4 100644
+--- i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/ANentree/score.ily
++++ w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/ANentree/score.ily
+@@ -3,7 +3,7 @@
+   \dessusHauteContreTailleQuinteBasse
+   \header {
+     entree = "III. ENTRÉE."
+-    entreeTexte = \markup \justify {
++    entreeTexte = \markup {
+       Deux chercheurs de trésors sont joués par deux esprits folets,
+       mais enfin rudement battus par quatre démons.
+     }
+diff --git i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/ARentree/score.ily w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/ARentree/score.ily
+index 757c40c..2d31f7c 100644
+--- i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/ARentree/score.ily
++++ w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/ARentree/score.ily
+@@ -3,7 +3,7 @@
+   \dessusHauteContreTailleQuinteBasse
+   \header {
+     entree = "IV. ENTRÉE."
+-    entreeTexte = \markup \justify {
++    entreeTexte = \markup {
+       Quatre braves gallants se battent pour une querelle arrivée
+       en la conversation qu'ils ont eu avec deux coquettes.
+     }
+diff --git i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/AYentree/score.ily w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/AYentree/score.ily
+index 921980f..cf0c863 100644
+--- i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/AYentree/score.ily
++++ w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/AYentree/score.ily
+@@ -3,7 +3,7 @@
+   \dessusHauteContreTailleQuinteBasse
+   \header {
+     entree = "V. ENTRÉE."
+-    entreeTexte = \markup \justify {
++    entreeTexte = \markup {
+       Onze docteurs reçoivent un docteur en âneries,
+       qui pour mériter cet honneur soutient des thèses
+       dédiées à Scaramouche.
+diff --git i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/BCentree/score.ily w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/BCentree/score.ily
+index 5c69b18..dfb415b 100644
+--- i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/BCentree/score.ily
++++ w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/BCentree/score.ily
+@@ -3,7 +3,7 @@
+   \dessusHauteContreTailleQuinteBasse
+   \header {
+     entree = "VI. ENTRÉE."
+-    entreeTexte = \markup \justify {
++    entreeTexte = \markup {
+       Huit chasseurs vont à la chasse avec des tambours.
+     }
+   }
+diff --git i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/BEentree/score.ily w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/BEentree/score.ily
+index 416a687..fbfd10b 100644
+--- i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/BEentree/score.ily
++++ w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/BEentree/score.ily
+@@ -3,7 +3,7 @@
+   \dessusHauteContreTailleQuinteBasse
+   \header {
+     entree = "VII. ENTRÉE."
+-    entreeTexte = \markup \justify {
++    entreeTexte = \markup {
+       Deux alchimistes veulent changer le mercure en argent,
+       et le succès imprévu de cette entreprise, donne occasion
+       à six Mercure qui paraissent de se moquer d'eux.
+diff --git i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/BIentree/score.ily w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/BIentree/score.ily
+index f6600e7..194a12b 100644
+--- i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/BIentree/score.ily
++++ w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/BIentree/score.ily
+@@ -3,7 +3,7 @@
+   \dessusHauteContreTailleQuinteBasse
+   \header {
+     entree = "VIII. ENTRÉE."
+-    entreeTexte = \markup \justify {
++    entreeTexte = \markup {
+       Six Indiens et six Indiennes basannés portent des parasols
+       pour se défendre du hâle.
+     }
+diff --git i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/BKentree/score.ily w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/BKentree/score.ily
+index 1ff8e8e..e2bd646 100644
+--- i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/BKentree/score.ily
++++ w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/BKentree/score.ily
+@@ -3,7 +3,7 @@
+   \dessusHauteContreTailleQuinteBasse
+   \header {
+     entree = "IX. ENTRÉE."
+-    entreeTexte = \markup \justify {
++    entreeTexte = \markup {
+       Jean Doucet et son frère veulent tromper quatre Bohémiennes.
+     }
+   }
+diff --git i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/BOentree/score.ily w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/BOentree/score.ily
+index 329ff7f..f5e0e23 100644
+--- i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/BOentree/score.ily
++++ w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/BOentree/score.ily
+@@ -3,7 +3,7 @@
+   \dessusHauteContreTailleQuinteBasse
+   \header {
+     entree = "DERNIÈRE ENTRÉE."
+-    entreeTexte = \markup \justify {
++    entreeTexte = \markup {
+       Une noce de village.
+     }
+     titre = "Un concert champêtre de l'époux."

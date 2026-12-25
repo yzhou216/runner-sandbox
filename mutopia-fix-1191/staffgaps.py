@@ -1,28 +1,37 @@
 # SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 #
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
-"""Compressed pages: staves of one system closer than their basic distance.
+"""Compressed pages, by the criterion of the stack.
 
 Usage: staffgaps.py COLORED
 
+A page is compressed if two staves of one system are less than 5 staff
+spaces apart edge to edge (from the bottom line of the upper staff to the
+top line of the lower one; 9 staff spaces between the middle lines of two
+staves of normal size), or if two consecutive systems are less than 8 staff
+spaces apart edge to edge (from the bottom line of the last staff of the
+upper system to the top line of the first staff of the lower one), with a
+tolerance of 0.02 staff spaces.  Staff spaces are those of the global staff
+size; the half height of a staff is twice its own staff space.
+
 For each colored run under COLORED, reads grobs.tsv.sys, which color.scm
-writes after page breaking: per page and system, the offset of each staff
-in the system, its staff space, and the basic distance of its spacing to
-the next staff, in staff spaces.  Two staves of one system closer than the
-basic distance of the upper one mean that LilyPond compressed the page.
-The spacing reads as unset at that point, so a staff without a basic
-distance takes 9 staff spaces, the default basic distance of
-staff-staff-spacing, which none of the editions changes.
+writes after page breaking: per page and line (system or markup), the
+offset of each staff in its system and its staff space, and, where
+color.scm wrote them, the offset of each line on the page ("config" rows,
+the configuration of the page).  Lines without staves are "nosystem" rows;
+two systems are consecutive if their line numbers on the page follow each
+other.
 
 The distances come from two sources.  "layout" takes the offsets of the
-table.  "pdf" takes the staves of the colored PDF of the run (five equally
-spaced horizontal lines longer than a third of the page width), assigns
-them in order from the top to the systems of the table, which lists the
-number of staves of each, and measures the distance of their middle lines
-in staff spaces of the layout; a page whose number of staves differs from
-the table is counted as unmatched.  Prints, per run and source, the number
-of pages and each compressed page with its smallest ratio of distance to
-basic distance and its number of such gaps.
+table; it measures system gaps only where the table has config rows.
+"pdf" takes the staves of the colored PDF of the run (five equally spaced
+horizontal lines longer than a third of the page width), assigns them in
+order from the top to the systems of the table, which lists the number of
+staves of each, and measures in staff spaces of the global staff size; a
+page whose number of staves differs from the table is counted as
+unmatched.  Prints, per run and source, the number of pages and each
+compressed page with its smallest staff gap ("s"), its smallest system gap
+("y"), and the number of gaps below the limits.
 """
 import collections
 import glob
@@ -31,8 +40,10 @@ import sys
 
 import pymupdf
 
-# Default basic distance of staff-staff-spacing, in staff spaces
-DEFAULT_BD = 9.0
+STAFF_LIMIT = 5.0
+SYSTEM_LIMIT = 8.0
+TOLERANCE = 0.02
+
 
 def pdf_staves(page):
     lines = collections.defaultdict(list)
@@ -61,23 +72,37 @@ def pdf_staves(page):
     return sorted(result)
 
 
-def report(label, pages, npages, extra=""):
-    out = [f"{n} ({w:.3f}, {c})" for n, (w, c) in sorted(pages.items())]
-    print(f"{label}: {npages} pages, {len(out)} compressed, "
-          f"{sum(c for _, c in pages.values())} gaps: {', '.join(out) or 'none'}{extra}")
+class Pages:
+    def __init__(self):
+        self.pages = {}
+
+    def add(self, page, kind, d):
+        limit = STAFF_LIMIT if kind == "s" else SYSTEM_LIMIT
+        if d < limit - TOLERANCE:
+            p = self.pages.setdefault(page, {"s": None, "y": None, "n": 0})
+            p[kind] = d if p[kind] is None or d < p[kind] else p[kind]
+            p["n"] += 1
+
+    def report(self, label, npages, extra=""):
+        def fmt(n, p):
+            parts = [f"{k} {p[k]:.3f}" for k in ("s", "y") if p[k] is not None]
+            return f"{n} ({', '.join(parts)}; {p['n']})"
+        out = [fmt(n, p) for n, p in sorted(self.pages.items())]
+        print(f"{label}: {npages} pages, {len(out)} compressed, "
+              f"{sum(p['n'] for p in self.pages.values())} gaps: "
+              f"{', '.join(out) or 'none'}{extra}")
 
 
-def add(pages, page, d, bd):
-    if d < bd - 0.01:
-        p = pages.setdefault(page, [None, 0])
-        r = d / bd
-        p[0] = r if p[0] is None or r < p[0] else p[0]
-        p[1] += 1
+def edge(ya, ssa, yb, ssb):
+    """Distance from the bottom line of the staff at YA to the top line of
+    the staff at YB, both downward positions of middle lines."""
+    return (yb - 2 * ssb) - (ya + 2 * ssa)
 
 
 for path in sorted(glob.glob(os.path.join(sys.argv[1], "*", "*", "*", "grobs.tsv.sys"))):
     label = os.path.relpath(os.path.dirname(path), sys.argv[1])
     systems = collections.defaultdict(list)
+    config = {}
     errors = 0
     npages = 0
     for row in open(path, encoding="utf-8"):
@@ -88,27 +113,35 @@ for path in sorted(glob.glob(os.path.join(sys.argv[1], "*", "*", "*", "grobs.tsv
         if f[0] == "nosystem":
             npages = max(npages, int(f[1]))
             continue
-        try:
-            bd = float(f[4])
-        except ValueError:
-            bd = DEFAULT_BD
-        systems[(int(f[0]), int(f[1]))].append((float(f[2]), float(f[3]), bd))
+        if f[0] == "config":
+            config[(int(f[1]), int(f[2]))] = float(f[3])
+            continue
+        # Downward offset of the middle line in the system, staff space
+        systems[(int(f[0]), int(f[1]))].append((-float(f[2]), float(f[3])))
     npages = max([npages, *(p for p, _ in systems)])
+    for st in systems.values():
+        st.sort()
     note = f"; {errors} errors" if errors else ""
-    layout = {}
-    for (page, _), st in systems.items():
-        st.sort(key=lambda t: -t[0])
-        for (ya, _, bd), (yb, _, _) in zip(st, st[1:]):
-            if bd is not None:
-                add(layout, page, ya - yb, bd)
-    report(f"{label} layout", layout, npages, note)
+    if not config:
+        note += "; no config rows, no system gaps"
+    layout = Pages()
+    for (page, lno), st in systems.items():
+        for (ya, ssa), (yb, ssb) in zip(st, st[1:]):
+            layout.add(page, "s", edge(ya, ssa, yb, ssb))
+        nxt = systems.get((page, lno + 1))
+        if nxt and (page, lno) in config and (page, lno + 1) in config:
+            ya, ssa = st[-1]
+            yb, ssb = nxt[0]
+            layout.add(page, "y", edge(config[(page, lno)] + ya, ssa,
+                                       config[(page, lno + 1)] + yb, ssb))
+    layout.report(f"{label} layout", npages, note)
     pdfs = sorted(p for p in glob.glob(os.path.join(os.path.dirname(path), "*.pdf"))
                   if not os.path.basename(p).startswith("real-"))
     if len(pdfs) != 1:
         print(f"{label} pdf: {len(pdfs)} PDFs, not measured")
         continue
     doc = pymupdf.open(pdfs[0])
-    pdf = {}
+    pdf = Pages()
     unmatched = []
     for n, page in enumerate(doc, 1):
         lines = sorted(k for k in systems if k[0] == n)
@@ -118,15 +151,23 @@ for path in sorted(glob.glob(os.path.join(sys.argv[1], "*", "*", "*", "grobs.tsv
             if counts or st:
                 unmatched.append(n)
             continue
+        if not lines:
+            continue
+        # Points per staff space of the global staff size, from the first
+        # staff of the page
+        unit = st[0][1] / systems[lines[0]][0][1]
+        drawn = {}
         i = 0
         for k, c in zip(lines, counts):
-            table = sorted(systems[k], key=lambda t: -t[0])
-            drawn = st[i:i + c]
+            drawn[k] = [(y / unit, sp / unit) for y, sp in st[i:i + c]]
             i += c
-            # Points per staff space of the layout, from the first staff
-            unit = drawn[0][1] / table[0][1]
-            for (ya, _), (yb, _), (_, _, bd) in zip(drawn, drawn[1:], table):
-                if bd is not None:
-                    add(pdf, n, (yb - ya) / unit, bd)
-    report(f"{label} pdf", pdf, doc.page_count,
-           f"; {len(unmatched)} unmatched pages: {', '.join(map(str, unmatched))}" if unmatched else "")
+        for k in lines:
+            for (ya, ssa), (yb, ssb) in zip(drawn[k], drawn[k][1:]):
+                pdf.add(n, "s", edge(ya, ssa, yb, ssb))
+            nk = (k[0], k[1] + 1)
+            if nk in drawn:
+                ya, ssa = drawn[k][-1]
+                yb, ssb = drawn[nk][0]
+                pdf.add(n, "y", edge(ya, ssa, yb, ssb))
+    pdf.report(f"{label} pdf", doc.page_count,
+               f"; {len(unmatched)} unmatched pages: {', '.join(map(str, unmatched))}" if unmatched else "")
