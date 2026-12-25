@@ -1,34 +1,11 @@
-# Run 4: the pages whose ink ends past the right end of the staves that run 3 did not probe
-right n1@head HaydnFJ/O76/op76-n1 op76-n1-a4-pdfs.zip/violoncello.pdf 4
-right n1@head HaydnFJ/O76/op76-n1 op76-n1-a4-pdfs.zip/violin2.pdf 3
-right n1@head HaydnFJ/O76/op76-n1 op76-n1-a4-pdfs.zip/violin2.pdf 4
-right n1@head HaydnFJ/O76/op76-n1 op76-n1-a4-pdfs.zip/violin1.pdf 7
-right n1@head HaydnFJ/O76/op76-n1 op76-n1-a4-pdfs.zip/viola.pdf 3
-right n1@head HaydnFJ/O76/op76-n1 op76-n1-a4-pdfs.zip/viola.pdf 5
-right n1@head HaydnFJ/O76/op76-n1 op76-n1-a4-pdfs.zip/score.pdf 10
-right n1@head HaydnFJ/O76/op76-n1 op76-n1-let-pdfs.zip/violoncello.pdf 4
-right n1@head HaydnFJ/O76/op76-n1 op76-n1-let-pdfs.zip/violin2.pdf 3
-right n1@head HaydnFJ/O76/op76-n1 op76-n1-let-pdfs.zip/violin2.pdf 4
-right n1@head HaydnFJ/O76/op76-n1 op76-n1-let-pdfs.zip/violin1.pdf 2
-right n1@head HaydnFJ/O76/op76-n1 op76-n1-let-pdfs.zip/violin1.pdf 5
-right n1@head HaydnFJ/O76/op76-n1 op76-n1-let-pdfs.zip/violin1.pdf 7
-right n1@head HaydnFJ/O76/op76-n1 op76-n1-let-pdfs.zip/viola.pdf 3
-right n1@head HaydnFJ/O76/op76-n1 op76-n1-let-pdfs.zip/score.pdf 7
-right n1@head HaydnFJ/O76/op76-n1 op76-n1-let-pdfs.zip/score.pdf 11
-right k130@head MozartWA/KV130/k130 k130-a4-pdfs.zip/k130.pdf 4
-right k130@head MozartWA/KV130/k130 k130-a4-pdfs.zip/k130.pdf 5
-right k130@head MozartWA/KV130/k130 k130-let-pdfs.zip/k130.pdf 4
-right k130@head MozartWA/KV130/k130 k130-let-pdfs.zip/k130.pdf 5
-right k130@head MozartWA/KV130/k130 k130-let-pdfs.zip/k130.pdf 6
-right n3@head HaydnFJ/O76/op76-n3 op76-n3-let-pdfs.zip/violin1.pdf 2
-right n4@head HaydnFJ/O76/op76-n4 op76-n4-let-pdfs.zip/viola.pdf 4
-right n6@head HaydnFJ/O76/op76-n6 op76-n6-a4-pdfs.zip/violoncello.pdf 5
-right n6@head HaydnFJ/O76/op76-n6 op76-n6-let-pdfs.zip/violoncello.pdf 5
-right n6@head HaydnFJ/O76/op76-n6 op76-n6-let-pdfs.zip/violin2.pdf 3
-# The naturals of iv-viola.ily:141 (f!) and iv-violin1.ily:142 (a!) of op76-n1, with and without "!"
-crop n1@head HaydnFJ/O76/op76-n1 op76-n1-a4-pdfs.zip/viola.pdf 5 210.0 515.0 16
-crop n1-bang HaydnFJ/O76/op76-n1 op76-n1-a4-pdfs.zip/viola.pdf 5 210.0 515.0 16
-crop n1-bang2 HaydnFJ/O76/op76-n1 op76-n1-a4-pdfs.zip/viola.pdf 5 210.0 515.0 16
-crop n1@head HaydnFJ/O76/op76-n1 op76-n1-a4-pdfs.zip/violin1.pdf 8 222.0 248.0 26
-crop n1-bang HaydnFJ/O76/op76-n1 op76-n1-a4-pdfs.zip/violin1.pdf 8 222.0 248.0 26
-crop n1-bang2 HaydnFJ/O76/op76-n1 op76-n1-a4-pdfs.zip/violin1.pdf 8 222.0 248.0 26
+# Run 5: the texts with "^" on bar lines, at the head and without the "^"
+crop k130@head MozartWA/KV130/k130 k130-a4-pdfs.zip/k130.pdf 23 175.8 269.1 22
+crop k130@head MozartWA/KV130/k130 k130-a4-pdfs.zip/k130.pdf 30 221.5 427.0 22
+crop k130-sord MozartWA/KV130/k130 k130-a4-pdfs.zip/k130.pdf 23 175.8 269.1 22
+crop k130-sord MozartWA/KV130/k130 k130-a4-pdfs.zip/k130.pdf 30 221.5 427.0 22
+crop n1@head HaydnFJ/O76/op76-n1 op76-n1-let-pdfs.zip/score.pdf 15 122.7 700.0 45
+crop n1-arco HaydnFJ/O76/op76-n1 op76-n1-let-pdfs.zip/score.pdf 15 122.7 700.0 45
+crop n2@head HaydnFJ/O76/op76-n2 op76-n2-a4-pdfs.zip/score.pdf 10 288.0 563.0 22
+crop n2@head HaydnFJ/O76/op76-n2 op76-n2-a4-pdfs.zip/score.pdf 10 361.7 606.0 26
+crop n2-stacc HaydnFJ/O76/op76-n2 op76-n2-a4-pdfs.zip/score.pdf 10 288.0 563.0 22
+crop n2-stacc HaydnFJ/O76/op76-n2 op76-n2-a4-pdfs.zip/score.pdf 10 361.7 606.0 26
