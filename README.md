@@ -22,3 +22,26 @@ series.bundle on base.txt.
   151 files) with only the listed hand edits; each commit before an
   add-file commit fails check-pieces as the base does, and the add-file
   commits build.
+- 51664355453, on b17132591 (round 2 intermediate): convert reproduces
+  both updates (27 and 151 files); bisect variants for the forced
+  breaks, the full-size clef changes, and the grace skips.
+- 51666571483 and 51668741642: bisection and combinations of the
+  forced-break removals.  None of them was kept: a forced break only
+  reflows the score.
+- 51670616752, on c2500c4f0: superseded.
+- 51701429868, on 6ee2da352 (with the removal of the David minimal
+  page breaker, which the final series drops, and without the Hippolyte
+  minimum-Y-extent commit):
+  head jobs and all variants, convert, check, commits, published MIDI.
+  Check 0; MIDI 52 of 52 and 96 of 105.
+- 51704014703, on 0dd551dba: cancelled by the next push.
+- 51704803226, on 660644bc7 (trees of 77412bdbf): hDs,
+  hDp1, hDp2, hH, vDpt1, vDpt2, vDptr, vDms2, vDmidi, vDup0, vDpsp,
+  vDxo1, vDxo2, vHmye, convert, check, commits.  Check 0; convert
+  reproduces both updates (27 and 151 files); vHmye and vDptr are
+  byte-identical to the head; MIDI 52 of 52 and
+  96 of 105; each commit before an add-file commit fails check-pieces as
+  the base does, and the add-file commits build.
+- Round 10, on 77412bdbf: vDbrk and vHbrk print, after page breaking,
+  each forced break that ends or starts a system and its page
+  (patches/v-dbrk.patch, v-hbrk.patch).

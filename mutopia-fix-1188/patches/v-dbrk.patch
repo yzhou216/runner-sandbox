@@ -1,0 +1,99 @@
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas.ly w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas.ly
+index 700873aa79..5f6ff400e7 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas.ly
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas.ly
+@@ -2,4 +2,5 @@
+ 
+ % Score of main.ly with the Mutopia header
+ \include "DavidEtJonathas-header.ly"
++\include "brkscan.ily"
+ \include "Charpentier/Opera/DavidEtJonathas/main.ly"
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/brkscan.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/brkscan.ily
+new file mode 100644
+index 0000000000..38fe63efe1
+--- /dev/null
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/brkscan.ily
+@@ -0,0 +1,83 @@
++%% Records the source of each forced break and, after page breaking, prints
++%% each forced break that ends or starts a system, with its page.  It
++%% changes no layout.
++#(define brkscan-origins (make-hash-table))
++
++#(define (brkscan-recorder context)
++   (let ((pending '()))
++     (make-engraver
++      (listeners
++       ((line-break-event engraver event)
++        (set! pending (cons (cons 'line event) pending)))
++       ((page-break-event engraver event)
++        (set! pending (cons (cons 'page event) pending))))
++      ((process-music engraver)
++       (if (pair? pending)
++           (let ((col (ly:context-property context 'currentCommandColumn)))
++             (for-each
++              (lambda (p)
++                (let* ((ev (cdr p))
++                       (loc (ly:event-property ev 'origin))
++                       (where (if (ly:input-location? loc)
++                                  (let ((l (ly:input-file-line-char-column loc)))
++                                    (format #f "~a:~a:~a" (car l) (cadr l) (cadddr l)))
++                                  "-")))
++                  (hashq-set! brkscan-origins col
++                              (cons (format #f "~a ~a ~a" (car p)
++                                            (ly:event-property ev 'break-permission) where)
++                                    (hashq-ref brkscan-origins col '())))))
++              pending)
++             (set! pending '())))))))
++
++#(define (brkscan-first-note sys)
++   (let loop ((gs (ly:grob-array->list (ly:grob-object sys 'all-elements))))
++     (cond
++      ((null? gs) "-")
++      ((and (grob::has-interface (car gs) 'note-head-interface)
++            (ly:stream-event? (ly:grob-property (car gs) 'cause)))
++       (let ((l (ly:input-file-line-char-column
++                 (ly:event-property (ly:grob-property (car gs) 'cause) 'origin))))
++         (format #f "~a:~a" (car l) (cadr l))))
++      (else (loop (cdr gs))))))
++
++#(define (brkscan-report pages)
++   (ly:message "BRKSCAN pages ~a" (length pages))
++   (for-each
++    (lambda (page)
++      (let ((n (ly:prob-property page 'page-number))
++            (i 0))
++        (for-each
++         (lambda (line)
++           (let ((sys (ly:prob-property line 'system-grob #f)))
++             (if (ly:grob? sys)
++                 (let* ((cols (ly:grob-array->list (ly:grob-object sys 'columns)))
++                        (note (brkscan-first-note sys)))
++                   (set! i (1+ i))
++                   (for-each
++                    (lambda (side col)
++                      (let* ((orig (or (ly:grob-original col) col))
++                             (recs (hashq-ref brkscan-origins orig '())))
++                        (for-each
++                         (lambda (r)
++                           (ly:message "BRKSCAN page ~a system ~a ~a ~a first-note ~a"
++                                       n i side r note))
++                         recs)))
++                    (list 'start 'end)
++                    (list (car cols) (car (last-pair cols))))))))
++         (ly:prob-property page 'lines))))
++    pages))
++
++\layout {
++  \context {
++    \Score
++    \consists #brkscan-recorder
++  }
++}
++
++\paper {
++  #(define page-post-process
++     (let ((old (and (defined? 'page-post-process) page-post-process)))
++       (lambda (layout pages)
++         (brkscan-report pages)
++         (if (procedure? old) (old layout pages)))))
++}
