@@ -61,11 +61,12 @@ def classify(r, ST):
             if top - 0.6 <= (A if a == "staff" else B)[1] + 0.25 <= bot + 0.6:
                 inside = top < cy < bot
                 if name in DIGITS:
-                    # A digit that crosses the top or bottom line of its staff
-                    # touches that outer line wherever its centre lies
+                    # A digit that touches the top or bottom line of its staff
+                    # counts wherever its centre lies; one that touches only
+                    # inner lines is inside the staff
                     ly = (A if a == "staff" else B)[1] + 0.25
-                    crosses = (t[1] < top - 0.01 and abs(ly - top) < 0.6) or (t[3] > bot + 0.01 and abs(ly - bot) < 0.6)
-                    return "ok:digit-inside" if inside and not crosses else "tuplet-on-staff"
+                    outer = abs(ly - top) < 0.6 or abs(ly - bot) < 0.6
+                    return "ok:digit-inside" if inside and not outer else "tuplet-on-staff"
                 return "text-in-staff" if inside else "text-on-staff"
         return "text-staff?"
     return "x:" + "x".join(sorted(pair))

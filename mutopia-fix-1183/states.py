@@ -23,6 +23,7 @@ for p, cs in by_piece.items():
     short = p.split("/")[-1]
     prev = f"{short}-0-{base[:7]}"
     states.append(dict(state=prev, sha=base, piece=p, kind="base", parent="", patch="", head=False))
+    sha_of[prev] = base
     for i, c in enumerate(cs, 1):
         st = f"{short}-{i}-{c[:7]}"
         states.append(dict(state=st, sha=c, piece=p, kind="commit", parent=prev, patch="",

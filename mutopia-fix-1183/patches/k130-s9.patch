@@ -1,0 +1,13 @@
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/flute2-ii.ly w/ftp/MozartWA/KV130/k130/k130-lys/flute2-ii.ly
+index 08071b5c4d..bfdd2133ec 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/flute2-ii.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/flute2-ii.ly
+@@ -116,7 +116,7 @@ fluteIISecondMov =  \relative bes'' {
+     \revert Flag.stroke-style
+   }
+   c8 bes r
+-  | bes'8 f f f4 d8 d[-. bes-.] r
++  | bes'8 f f f4 d8 d-. bes-. r
+   | a' bes r
+   | a bes r
+ 

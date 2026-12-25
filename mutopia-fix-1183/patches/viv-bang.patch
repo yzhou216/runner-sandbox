@@ -1,0 +1,252 @@
+diff --git i/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/2/notes1.ily w/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/2/notes1.ily
+index bcc8080f2f..994a08140d 100644
+--- i/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/2/notes1.ily
++++ w/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/2/notes1.ily
+@@ -12,7 +12,7 @@ violinI = \relative c'' {
+   f f f f r2 |
+   es'8 es es es d d d d |
+   es es es es cis cis d d |
+-  c! c c' c c c bes\p bes |
++  c c c' c c c bes\p bes |
+   a a a a bes4 r8 bes16._"Soli e Piano" a32 |
+   %11
+   bes4 ~ bes16.( a32) bes16.( a32) a16.( bes32) c16.( bes32) a16.( c32) bes16.( a32) |
+@@ -46,7 +46,7 @@ violinIII = \relative c'' {
+   f f f f r2 |
+   es'8\f es es es d d d d |
+   es es es es cis cis d d |
+-  c! c c' c c c bes\p bes |
++  c c c' c c c bes\p bes |
+   a a a a bes4 r |
+   %11
+   R1 |
+diff --git i/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/2/notes2.ily w/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/2/notes2.ily
+index d9d0a4d12e..f87cbfe445 100644
+--- i/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/2/notes2.ily
++++ w/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/2/notes2.ily
+@@ -85,7 +85,7 @@ violinI = \relative c'' {
+   d g4 f8 e a4 g8 |
+   fis d g4 ~ g8 bes, d, fis' |
+   %61
+-  g f!16_"Solo" es d c bes a g a bes c d es fis g |
++  g f16_"Solo" es d c bes a g a bes c d es fis g |
+   fis8 d r16 g16 f g es d c bes a8 f' |
+   d bes, r16 es'16 d es c bes a g fis8 d' |
+   bes g, d'''\p f, f\trill e c' es, |
+diff --git i/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/2/notes4.ily w/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/2/notes4.ily
+index fce311d109..94c1d23246 100644
+--- i/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/2/notes4.ily
++++ w/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/2/notes4.ily
+@@ -312,7 +312,7 @@ violaII = \relative c' {
+   d2. g |
+   a4. r8 b d g,2. |
+   c, d4 a'8 bes4 e,8 |
+-  a4. bes4 e,8 a4 d,8 e!4. |
++  a4. bes4 e,8 a4 d,8 e4. |
+   %11
+   a,4 d8 d c bes a4 d8 d c bes |
+   a4 d8 d c bes e4. ~ e4 cis8 |
+@@ -370,7 +370,7 @@ bassiI = \relative c' {
+   bes4 es8 f4 f,8 bes d' c bes fis a |
+   g4 g,8 r g' f es d c e4. |
+   fis8 d' c b g b c4 c,8 r c' b |
+-  a! g f a4. bes4 fis8 g4 a8 |
++  a g f a4. bes4 fis8 g4 a8 |
+   fis e d g4 a8 fis4 g8 cis,4. |
+   %11
+   d8 e fis g4. fis8 e d g4. |
+diff --git i/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/3/notes1.ily w/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/3/notes1.ily
+index 714be7a47d..bd9d9c4900 100644
+--- i/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/3/notes1.ily
++++ w/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/3/notes1.ily
+@@ -423,7 +423,7 @@ cello = \relative c' {
+   b r b fis |
+   b8 a g4 fis r |
+   d r d' a |
+-  d4. c!8 b4 r |
++  d4. c8 b4 r |
+   g' r g d |
+   %51
+   g g, r2 |
+diff --git i/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/3/notes2.ily w/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/3/notes2.ily
+index 4f0469330b..8c6084d202 100644
+--- i/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/3/notes2.ily
++++ w/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/3/notes2.ily
+@@ -59,7 +59,7 @@ tutti = \relative c''' {
+   cis? r r |
+   d d d |
+   dis dis dis |
+-  d! r r |
++  d r r |
+   c c c |
+   cis cis cis |
+   d r r |
+diff --git i/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/3/notes3.ily w/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/3/notes3.ily
+index b842a9b845..01912880b9 100644
+--- i/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/3/notes3.ily
++++ w/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/3/notes3.ily
+@@ -246,7 +246,7 @@ violinI = \relative c''' {
+     a, g' g g g g |
+     fis d d d d d |
+     d, d' d d d d |
+-    d, c'! c c c c |
++    d, c' c c c c |
+     %71
+     d, c' c c c c |
+     b g' g( f) f( e) |
+@@ -255,11 +255,11 @@ violinI = \relative c''' {
+     g c c( b) b( ais) |
+     ais?( b cis) b cis ais |
+     b( cis d) cis d b |
+-    c!( b c) d c b |
++    c( b c) d c b |
+     ais( d cis) b cis ais |
+     b( cis d) cis d b |
+     %81
+-    c!( b c) d c b |
++    c( b c) d c b |
+     ais gis fis8 b |
+     g16( fis e) g fis e |
+     d cis b8 b'\p |
+@@ -336,7 +336,7 @@ violinII = \relative c' {
+     g4 r8 |
+     fis4 r8 |
+     d4 r8 |
+-    c!4 r8 |
++    c4 r8 |
+     %71
+     c4 r8 |
+     b4 r8 |
+@@ -788,7 +788,7 @@ cello = \relative c' {
+     e fis g fis g e |
+     fis\f gis ais gis ais fis |
+     %51
+-    g! fis g a b cis |
++    g fis g a b cis |
+     fis, e fis g a b |
+     e, d e fis g a |
+     d, cis d e fis g |
+diff --git i/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/4/notes1.ily w/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/4/notes1.ily
+index 8a62ccd927..e7399cd1ba 100644
+--- i/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/4/notes1.ily
++++ w/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/4/notes1.ily
+@@ -89,7 +89,7 @@ violinI = \relative c'' {
+   fis ~|
+   fis2 r4 |
+   g,8. a16 b8. c16 d8. e16 |
+-  f!2. |
++  f2. |
+   e ~|
+   e2 r4 |
+   %21
+diff --git i/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/4/notes2.ily w/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/4/notes2.ily
+index 0a86e354a3..2e63f61b6a 100644
+--- i/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/4/notes2.ily
++++ w/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/4/notes2.ily
+@@ -98,7 +98,7 @@ tuttiAIII = \relative c'' {
+   fis b, b g'\f |
+   g fis e d |
+   %71
+-  c! ais b e |
++  c ais b e |
+   d4 cis |
+ }
+ 
+@@ -517,7 +517,7 @@ bassi = \relative c {
+   e4. a8 |
+   e4. a8\f |
+   dis,4 e |
+-  fis8 e d! b |
++  fis8 e d b |
+   %11
+   e b r b\p |
+   e b r b'\f |
+diff --git i/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/4/notes4.ily w/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/4/notes4.ily
+index d1591fa95a..f08ed7e4f2 100644
+--- i/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/4/notes4.ily
++++ w/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/4/notes4.ily
+@@ -494,7 +494,7 @@ cello = \relative c' {
+   b8 b'4 ~|
+   b8 ais4 |
+   b8 b, b' |
+-  a! a, a' |
++  a a, a' |
+   %79
+   g \repeat unfold 2 {
+     e'4 ~|
+diff --git i/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/5/notes1.ily w/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/5/notes1.ily
+index 0e7a923499..2fd08c1d31 100644
+--- i/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/5/notes1.ily
++++ w/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/5/notes1.ily
+@@ -80,7 +80,7 @@ violinI = \relative c''' {
+   %51
+   a a, cis e a, cis b a d a d fis a, d fis a, |
+   gis e gis b e b cis d cis a cis e a e fis g |
+-  fis d fis a b fis gis! a gis_"Tutti" e e gis gis e e gis |
++  fis d fis a b fis gis a gis_"Tutti" e e gis gis e e gis |
+   a a, a a a' a, a a gis' e e gis gis e e gis |
+   a a, a a a' a, a a gis'_"Solo" e gis b e, gis fis e |
+   \repeat unfold 2 {a e cis e a e cis a' gis e gis b e, gis fis e} |
+diff --git i/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/5/notes2.ily w/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/5/notes2.ily
+index ccdffd31ca..b30e52ec07 100644
+--- i/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/5/notes2.ily
++++ w/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/5/notes2.ily
+@@ -15,7 +15,7 @@ violinI = \relative c'' {
+   b'( d, cis d) b'( d, cis d) f( d cis d) e( d c b) c( a gis a) c( a gis a) d( a gis a) d( a gis a) |
+   d( cis d d) d( cis d f) d( cis d f) d( cis d e) \appoggiatura d8 cis b16 a dis8. e16 |
+   %11
+-  e4\fermata r8 d! cis b16 a gis8. a16 |
++  e4\fermata r8 d cis b16 a gis8. a16 |
+   a1\fermata |
+ }
+ 
+diff --git i/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/6/notes1.ily w/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/6/notes1.ily
+index 48ea5eda9d..5b5d44d22f 100644
+--- i/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/6/notes1.ily
++++ w/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/6/notes1.ily
+@@ -340,7 +340,7 @@ cello = \relative c' {
+   a8 c d b c d e e, |
+   %71
+   a, a' c a r cis cis, cis' |
+-  r d c! c, r b' b, b' |
++  r d c c, r b' b, b' |
+   r c b b, r a' a, a' |
+   r b a a, r gis' gis, gis' |
+   a, a' c a r a c a |
+diff --git i/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/6/notes2.ily w/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/6/notes2.ily
+index 7ad01f37a1..c6232c63a9 100644
+--- i/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/6/notes2.ily
++++ w/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/6/notes2.ily
+@@ -79,8 +79,8 @@ violaI = \relative c' {
+   d2 a' ~|
+   a d ~|
+   d cis |
+-  c! b |
+-  bes! a4 a, |
++  c b |
++  bes a4 a, |
+   d r8 a d2 |
+   gis,4. gis8 a d e e, |
+   a4. g8 f4 fis' |
+diff --git i/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/6/notes3.ily w/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/6/notes3.ily
+index 481e8fa864..4be370e5ba 100644
+--- i/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/6/notes3.ily
++++ w/ftp/VivaldiA/O3/vivaldi-o3/vivaldi-o3-lys/6/notes3.ily
+@@ -421,7 +421,7 @@ cello = \relative c {
+     d,4 r
+   } |
+   %83
+-  e'8 d! c b |
++  e'8 d c b |
+   e c b g |
+   c4 r |
+   c r |
+@@ -483,7 +483,7 @@ cello = \relative c {
+   d4 e |
+   a,8 a'16 b c8 a |
+   e' d cis a |
+-  d c! b g |
++  d c b g |
+   %141
+   c b a f |
+   b a gis e |

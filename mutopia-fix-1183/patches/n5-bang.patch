@@ -1,0 +1,679 @@
+diff --git i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/i-viola.ily w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/i-viola.ily
+index 8e9f835bd1..16d4f90fb3 100644
+--- i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/i-viola.ily
++++ w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/i-viola.ily
+@@ -22,7 +22,7 @@ violaFirstMov =  \relative d' {
+   | a,4( d8) d4.\fz ~
+   | d2. ~
+   | d8[ b] ais16[( cis)] b4 r8
+-  | a!4 a8 g r r
++  | a4 a8 g r r
+   | fis4 fis8 g g' g
+   | g( e d) d( e) e
+ 
+@@ -55,7 +55,7 @@ violaFirstMov =  \relative d' {
+ 
+   % 40
+   | r c'( fis,) g4 r8
+-  | r es'( a,) bes16\f f!-. f-. f-. f-. f-.
++  | r es'( a,) bes16\f f-. f-. f-. f-. f-.
+   | f f f f f f f <c es> <c es> <c es> <c es> <c es>
+   | \repeat unfold 6 <c es> \repeat unfold 6 <bes d>
+   | \repeat unfold 6 <bes d> <es, c'> \repeat unfold 5 <c' es>
+@@ -88,7 +88,7 @@ violaFirstMov =  \relative d' {
+   | a,16-. a a a( d) d d4.\fz ~
+   | d2. ~
+   | d8[ b] ais16[( cis)] b4 r8
+-  | a!4 a8 g r r
++  | a4 a8 g r r
+   | fis4 fis8 g( g') g
+   | g( e d) d( e) e
+   | e r b16( d) cis8( d e)
+@@ -117,19 +117,19 @@ violaFirstMov =  \relative d' {
+   | e4.( fis4 gis8)
+   | a r a, ~ a16( fis) b4 ~
+   | b16 e, fis gis a cis ~ cis( b) d4 ~
+-  | d16 cis e d cis b a b cis d e g!
++  | d16 cis e d cis b a b cis d e g
+   | fis4 r8 a,4.
+   | d,4 b'8 e,4.
+ 
+   % 90
+   | fis4 a8 b4 b8
+   | e8.( dis16 e8) fis( dis b)
+-  | g'8.( fis16 g8) a( fis d!)
++  | g'8.( fis16 g8) a( fis d)
+   | b'16 c b a b d c b a g fis a
+   | d e d c b a g fis a g fis e
+-  | d g b cis! d b b ais cis b ais gis
++  | d g b cis d b b ais cis b ais gis
+   | fis b d e fis d d cis e d cis b
+-  | a!4 r8 e8.( fis16 e8)
++  | a4 r8 e8.( fis16 e8)
+   | fis16-. a-. fis-. a-. fis-. a-.
+   g-. a-. g-. a-. g-. a-.
+   | fis4 r8 e8.( fis16 e8)
+@@ -140,8 +140,8 @@ violaFirstMov =  \relative d' {
+   | fis g fis e fis d ~ d( cis) e4 ~
+   | e16( d) fis4 ~ fis16( e) g4 ~
+   | g16 fis a g fis e dis8( e cis)
+-  | d!( b' cis) a( b gis)
+-  | g!4( fis8) e( d cis)
++  | d( b' cis) a( b gis)
++  | g4( fis8) e( d cis)
+   | d16-. a-. \repeat unfold 5 { d-. a-. }
+   | \repeat unfold 6 { cis a }
+   | \repeat unfold 6 { d a }
+diff --git i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/i-violin1.ily w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/i-violin1.ily
+index ea623ee103..3b0e260100 100644
+--- i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/i-violin1.ily
++++ w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/i-violin1.ily
+@@ -56,7 +56,7 @@ violinIFirstMov =  \relative a' {
+ 
+   % 40
+   | a(-\> fis-\! d) bes'8.( a16 bes8)
+-  | c(-\> a-\! f!) d'\f ~ d16 c32-. bes-. a-. g-. f-. es-.
++  | c(-\> a-\! f) d'\f ~ d16 c32-. bes-. a-. g-. f-. es-.
+   | d8[ r16 \lbcOne f-! bes-! d]-! es8 ~
+   es16 d32-. c-. bes-. a-. g-. f-.
+   | es8[ r16 \lbcOne f-! a-! c]-! d8 ~
+@@ -67,7 +67,7 @@ violinIFirstMov =  \relative a' {
+   f32 es-. d-. c-. bes-. as-. g-. f-.
+   | es8-! g'-! r r4 r8
+   | c,8.(\p b16 c8) es( d c)
+-  | bes! r r a r r
++  | bes r r a r r
+   | R2.
+ 
+   % 50
+@@ -92,7 +92,7 @@ violinIFirstMov =  \relative a' {
+   | e8.( g32 fis) e16( ais) cis( b a g fis e)
+   | d( cis e cis d b) a8( b cis)
+   | d32 d, cis d e fis g a b cis d dis e8\fz-! cis16( e cis a)
+-  | d!16 d( e) e( fis) fis( g4)\fz fis8
++  | d16 d( e) e( fis) fis( g4)\fz fis8
+   | e32( fis g fis) e( fis g fis) e( fis g a) b8( g) eis(\fz
+   | fis) d16( b) cis( ais) b4 d8
+   | d, ~ d32( e d e d e d e) d8( g) b-.
+@@ -105,7 +105,7 @@ violinIFirstMov =  \relative a' {
+   | r16 d-. r e-. r fis-. g4(\fz gis8)
+   | a16( fis) d'( a fis d) a8( b cis)
+   | d16( b) fis'( d b fis) d( b gis d' b gis)
+-  | a( cis e g! cis e) g[( fis a g)] \tuplet 3/2 { b[( g e)] }
++  | a( cis e g cis e) g[( fis a g)] \tuplet 3/2 { b[( g e)] }
+   | d4.\fermata cis4\fermata r8
+ 
+   \bar "||"
+@@ -141,7 +141,7 @@ violinIFirstMov =  \relative a' {
+ 
+   % 100
+   | d8.( cis16 d8) fis( d gis,)
+-  | a4.( ~ a8 g! e)-.
++  | a4.( ~ a8 g e)-.
+   | d4  r8 r r a
+   | fis'8.( e16 fis8) g( e cis)
+   | a'( fis dis) b'-. g16( e) a8-.
+diff --git i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/i-violin2.ily w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/i-violin2.ily
+index 5e13a0d7db..e76ae45eb5 100644
+--- i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/i-violin2.ily
++++ w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/i-violin2.ily
+@@ -15,7 +15,7 @@ violinIIFirstMov =  \relative a {
+   << { \slurUp <a g'>4.( ~ \slurNeutral } { s4-\> s8-\! } >>
+   | <a fis'>8) g'( a) g4\fz( a8)
+   | b4. eis,
+-  | fis8.( g16 e!8) fis-. r r
++  | fis8.( g16 e8) fis-. r r
+   | <a, fis'>-.\p r <a fis'>-. << { <a g'>4. } { s4-\> s8-\! } >>
+ 
+   % 10
+@@ -61,7 +61,7 @@ violinIIFirstMov =  \relative a {
+ 
+   % 40
+   | g16 fis( a bes c a) d,4 bes'8 ~
+-  | bes16( a c d es c) f,!8[\f r16 \lbcOne d-! f-! bes]-!
++  | bes16( a c d es c) f,8[\f r16 \lbcOne d-! f-! bes]-!
+   | d32( c) bes-. a-. g( f) es-. d-. c( bes) a-. bes-.
+   c8[ r16 \lbcOne f-! a-! c]-!
+   | es32( d)c-. bes-. a( g) f-. es-. d( c) bes-. a-.
+@@ -79,7 +79,7 @@ violinIIFirstMov =  \relative a {
+   | d'8.( cis16 d8) e8(\(-\> cis16)-\! a( c e)\)
+   | f8( a,) a bes4.
+   | c8 r r r16 g'32( a) bes-. a-. g-. f-. e-. d-. c-. bes-.
+-  | a8 r r r16 e'32( f) g-. f-. e-. d-. cis-. bes!-. a-. g-.
++  | a8 r r r16 e'32( f) g-. f-. e-. d-. cis-. bes-. a-. g-.
+   | f16-! f32( g) a g f e d c bes a gis8 d' d
+   | cis r e[( f)] r a[(
+   | g)] r cis[( d)] r f(
+@@ -110,7 +110,7 @@ violinIIFirstMov =  \relative a {
+   | <a fis'>8) g'( a) g4\fz( d8)
+   | fis4.( g)
+   | fis( gis,)
+-  | g!2.
++  | g2.
+   | g'4.\fermata ~ g4\fermata a8
+ 
+   \bar "||"
+@@ -127,7 +127,7 @@ violinIIFirstMov =  \relative a {
+   | r4 r8 r r e,
+   | a8.( gis16 a8) b( gis e)
+   | cis'8.( b16 cis8) d( b gis)
+-  | e'( cis a) g'!( e cis)
++  | e'( cis a) g'( e cis)
+   | d16 a fis a fis d ~ d( cis) e4 ~
+   | e16 a, b cis d fis ~ fis( e) g4 ~
+ 
+diff --git i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/i-violoncello.ily w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/i-violoncello.ily
+index 154ed1791d..2f24e8f740 100644
+--- i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/i-violoncello.ily
++++ w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/i-violoncello.ily
+@@ -45,7 +45,7 @@ celloFirstMov =  \relative d {
+   | d8.( cis16 d8) e( cis a)
+ 
+   % 30
+-  | f'!8.( e16 f8) g( e c!)
++  | f'8.( e16 f8) g( e c)
+   | a'8.( g16 a8) bes( g e)
+   | c'( a f) d'( bes g)
+   | e4. f4( d8)
+@@ -57,7 +57,7 @@ celloFirstMov =  \relative d {
+ 
+   % 40
+   | d) g(
+-  | f!) bes,32\f-. d-. \repeat unfold 11 { bes-. d-. }
++  | f) bes,32\f-. d-. \repeat unfold 11 { bes-. d-. }
+   \repeat unfold 6 { a-. f'-. }
+   | \repeat unfold 6 { a, f' } \repeat unfold 12 { bes, f' }
+   \repeat unfold 12 { a, f' }
+@@ -68,11 +68,11 @@ celloFirstMov =  \relative d {
+   | r r bes\f ~ bes16 a32( bes) c-. bes-. a-. g-. f-. es-. d-. c-.
+ 
+   % 50
+-  | bes8 r d' ~ d16 cis32( d) e-. d-. cis-. bes!-. a-. g-. f-. e-.
++  | bes8 r d' ~ d16 cis32( d) e-. d-. cis-. bes-. a-. g-. f-. e-.
+   | d8 r r r4 r8
+   | r4 f'8 e4. ~
+   | e8 d4 ~ d8 cis4
+-  | d16-! f,32( g) a-. g-. f-. e-. d-. c!-. bes-. a-. gis4.
++  | d16-! f,32( g) a-. g-. f-. e-. d-. c-. bes-. a-. gis4.
+   | a2. ~
+   | a ~
+   | a8 a-. a-. a-. r r
+@@ -99,7 +99,7 @@ celloFirstMov =  \relative d {
+   | d,-. r d'-. << { d4. ~ } { s4-\> s8-\! } >>
+   | d8 cis( c) b4(\fz bes8)
+   | a2.
+-  | b!
++  | b
+   | a ~
+   | a4.\fermata ~ a4\fermata r8
+ 
+diff --git i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/ii-viola.ily w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/ii-viola.ily
+index b45341dfc2..f8097fcb3a 100644
+--- i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/ii-viola.ily
++++ w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/ii-viola.ily
+@@ -67,9 +67,9 @@ violaSecondMov =  \relative ais {
+   % 50
+   | << a2.\fermata { s2\> s4\! } >> d,4\p
+   | g( b d) b8.( g16)
+-  | cis!2( dis!4) dis,
+-  | e!( g b) g8.( e16)
+-  | eis!2 eis'!
++  | cis2( dis4) dis,
++  | e( g b) g8.( e16)
++  | eis2 eis'
+   | \repeat unfold 2 { fis8(-. fis-. fis-. fis)-. }
+   | cis eis eis eis eis eis eis eis
+   | \repeat unfold 8 e
+diff --git i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/ii-violin1.ily w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/ii-violin1.ily
+index 602c889c33..22aa682e76 100644
+--- i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/ii-violin1.ily
++++ w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/ii-violin1.ily
+@@ -41,7 +41,7 @@ violinISecondMov =  \relative cis' {
+ 
+   % 30
+   | e8.[(\p ais16] cis8.[ ais16]) e4(-. e)-.
+-  | eis!8.[( gis16] cis8.[ gis16]) eis'4( dis16 cis bis ais)
++  | eis8.[( gis16] cis8.[ gis16]) eis'4( dis16 cis bis ais)
+   | gis2\pp ~ gis8 fis(-. eis-. dis)-.
+   | cis4 r r2
+   | r r4 r8. gis'16
+@@ -49,7 +49,7 @@ violinISecondMov =  \relative cis' {
+   | dis'8.[( gis,16)] fis'8.[( e16)] dis8-. r r8. gis,16
+   | e'8.[( gis,16)] gis'8.[( e16)] dis8.[( gis,16)] gis'8.[( dis16)]
+   | cis4(-\markup { \italic "cresc." } dis8. e16) fis4( fisis)
+-  | gis4. gis8 fis!( e dis cis)
++  | gis4. gis8 fis( e dis cis)
+ 
+   % 40
+   | bis2.\fermata b4\p
+@@ -109,7 +109,7 @@ violinISecondMov =  \relative cis' {
+   | fis8.[ fis16] cis8.[( ais16)] fis8.[( ais16)] cis8.[( ais16)]
+   | gis8.(-\>\fz b16 dis8. b16) gis4(-. gis)-.-\!
+   | a8.(\p dis16  fis8. dis16) a4(-. a)-.
+-  | ais!8.( cis16 fis8. cis16) ais'4( gis16 fis eis dis)
++  | ais8.( cis16 fis8. cis16) ais'4( gis16 fis eis dis)
+   | cis2 ~ cis8 b(-. ais-. gis)-.
+ 
+   % 90
+diff --git i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/ii-violin2.ily w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/ii-violin2.ily
+index d593d8264e..d553347bf9 100644
+--- i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/ii-violin2.ily
++++ w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/ii-violin2.ily
+@@ -54,7 +54,7 @@ violinIISecondMov =  \relative cis' {
+ 
+   % 40
+   | dis2.\fermata r4
+-  | b'!1\p\<
++  | b'1\p\<
+   | cis2(\!\f b)
+   | a4(-\> gis fis' e)-\!
+   | dis4.( e8 dis)-. r r4
+@@ -72,10 +72,10 @@ violinIISecondMov =  \relative cis' {
+   | a a g g g g g g
+   | \repeat unfold 8 b
+   | \repeat unfold 8 a
+-  | gis! \repeat unfold 7 gis
++  | gis \repeat unfold 7 gis
+   | \repeat unfold 8 gis
+   | fis-\< \repeat unfold 7 fis
+-  | eis! eis eis eis eis eis eis eis-\!
++  | eis eis eis eis eis eis eis eis-\!
+ 
+   % 60
+   | fis\f \repeat unfold 7 fis
+diff --git i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/ii-violoncello.ily w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/ii-violoncello.ily
+index 2608bd6c9a..49612bb283 100644
+--- i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/ii-violoncello.ily
++++ w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/ii-violoncello.ily
+@@ -52,7 +52,7 @@ celloSecondMov =  \relative fis {
+   | bis4( dis gis) dis8.( bis16)
+   | cis4 r cis( e)
+   | gis r bis,( bis')
+-  | cis2( b!)
++  | cis2( b)
+   | a1-\markup { \italic "cresc." }
+   | gis
+ 
+@@ -73,7 +73,7 @@ celloSecondMov =  \relative fis {
+   | R1*3
+   | r2 r4 cis\p
+   | fis( a cis) a8.( fis16)
+-  | eis!4( gis! cis) gis8.( eis16)
++  | eis4( gis cis) gis8.( eis16)
+   | e4( gis cis) gis8.( e16)
+   | d4(-\< fis a) fis8.( d16)
+   | cis4( eis gis) eis8.( cis16)-\!\f
+diff --git i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/iii-viola.ily w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/iii-viola.ily
+index 54abed2648..7c807b58ed 100644
+--- i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/iii-viola.ily
++++ w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/iii-viola.ily
+@@ -73,9 +73,9 @@ violaThirdMov =  \relative fis {
+ 
+   \repeat volta 2 {
+     e8( d)
+-    | cis( bes! a) g-. f-. e-.
++    | cis( bes a) g-. f-. e-.
+     | f( e d) f'-. e-. d-.
+-    | cis( bes! a) g-. f-. e-.
++    | cis( bes a) g-. f-. e-.
+     | f( e d4) r
+     | R2.*4
+     | r4 r e'(
+diff --git i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/iii-violin1.ily w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/iii-violin1.ily
+index 4b97d78a9d..674ff82fb8 100644
+--- i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/iii-violin1.ily
++++ w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/iii-violin1.ily
+@@ -10,7 +10,7 @@ violinIThirdMov =  \relative a {
+     | \acciaccatura fis8 e4( d e)
+     | e8( fis) d4-. d'-.
+     | \acciaccatura cis8 b4( ais b)
+-    | gis8( a!) d,4 fis'\fz
++    | gis8( a) d,4 fis'\fz
+     | \acciaccatura a,8 gis4( fis gis)
+     | gis8( a) a,4
+   }
+@@ -20,13 +20,13 @@ violinIThirdMov =  \relative a {
+     | gis8( a) b,4-. ais'8( b)
+ 
+     % 10
+-    | b,4-. fis'8( g!) a,!4-.
++    | b,4-. fis'8( g) a,4-.
+     | gis'8( a) a,4-. cis'8( d)
+-    | ais( b) fis( g!) ais( b)
++    | ais( b) fis( g) ais( b)
+     | fis( g) dis( e) ais,( b)
+     | fis( g) dis( e fis g)
+     | dis( e fis g a b)
+-    | d,!4( cis) a
++    | d,4( cis) a
+     | d( fis a)
+     | a( g fis)
+     | \acciaccatura fis8 e4( d e)
+@@ -34,14 +34,14 @@ violinIThirdMov =  \relative a {
+     % 20
+     | e8( fis) d4-. d'-.
+     | \acciaccatura cis8 b4( ais b)
+-    | gis8( a!) d,4-. a''-.\p
++    | gis8( a) d,4-. a''-.\p
+     | \acciaccatura a8 g4( fis g)
+     | eis8( fis) fis4-. r
+     | r d'-.\f r
+     | d-. r d-.
+     | r d-. b-.
+     | ais8( b) g,4-. b'-.
+-    | b8( a!) e'4-. g,-.
++    | b8( a) e'4-. g,-.
+ 
+     % 30
+     | g8( fis) a4-. fis-.
+@@ -75,7 +75,7 @@ violinIThirdMov =  \relative a {
+     | d( e f) d-. cis-. d-.
+     | e( f g) a-. bes-. cis,-.
+     | d( e f) fis-. g-. a-.
+-    | bes( c d) e,-. f!-. g-.
++    | bes( c d) e,-. f-. g-.
+     | a( bes c) d,-. e-. f-.
+     | g( a bes) g-. e-. d-.
+ 
+@@ -88,8 +88,8 @@ violinIThirdMov =  \relative a {
+     | d) r cis(
+     | d) r fis(
+     | g) r gis(
+-    | a) r8 bes[-. a-. g!]-.
+-    | f!( e d) bes'-. a-. g-.
++    | a) r8 bes[-. a-. g]-.
++    | f( e d) bes'-. a-. g-.
+ 
+     % 60
+     | f( e d) d'-. c-. bes-.
+diff --git i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/iii-violin2.ily w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/iii-violin2.ily
+index a92470fa72..18f67d19b0 100644
+--- i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/iii-violin2.ily
++++ w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/iii-violin2.ily
+@@ -26,7 +26,7 @@ violinIIThirdMov =  \relative d' {
+     | fis( g) dis( e) ais,( b)
+     | fis( g) dis( e fis g)
+     | dis( e fis g a b)
+-    | d,!4( cis) r
++    | d,4( cis) r
+     | d2( a4)
+     | b2.(
+     | cis)
+@@ -61,7 +61,7 @@ violinIIThirdMov =  \relative d' {
+     | d) r cis(
+     | d) r cis(
+     | d) d' d
+-    | d( c!) a
++    | d( c) a
+     | b2( c4)
+     | d2( c4)
+     | b2( a4)
+@@ -84,7 +84,7 @@ violinIIThirdMov =  \relative d' {
+     | d) r cis(
+     | d) r fis(
+     | g) r gis(
+-    | a) r8 e[-. f!-. g!]-.
++    | a) r8 e[-. f-. g]-.
+     | a( bes a) e-. f-. g-.
+     | a( bes a) f-. g-. a-.
+     | bes4 r r
+diff --git i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/iii-violoncello.ily w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/iii-violoncello.ily
+index 987c603562..fa3ba7aaa4 100644
+--- i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/iii-violoncello.ily
++++ w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/iii-violoncello.ily
+@@ -21,7 +21,7 @@ celloThirdMov =  \relative d, {
+ 
+     % 10
+     | e-. r cis-.
+-    | r d!-. fis,-.
++    | r d-. fis,-.
+     | g2 r4
+     | r r ais8( b)
+     | fis( g) dis( e fis g)
+@@ -53,7 +53,7 @@ celloThirdMov =  \relative d, {
+ 
+   \repeat volta 2 {
+     d8( e)
+-    | f!( g a) bes!-. a-. g-.
++    | f( g a) bes-. a-. g-.
+     | f( e d) e-. f-. g-.
+     | a( bes a) bes-. a-. g-.
+     | f( e d) bes'-. a-. g-.
+@@ -77,7 +77,7 @@ celloThirdMov =  \relative d, {
+     | f( e d) bes'-. a-. g-.
+     | f( e d) bes'-. a-. g-.
+     | f( e d) es'-. d-. c-.
+-    | bes( a g) f'-. e!-. d-.
++    | bes( a g) f'-. e-. d-.
+     | cis( b) a4 r
+     | R2.
+     | r4 r8 d[-. e-. f-.]
+diff --git i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/iv-viola.ily w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/iv-viola.ily
+index 26eb0ce4b0..a49faa5196 100644
+--- i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/iv-viola.ily
++++ w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/iv-viola.ily
+@@ -66,7 +66,7 @@ violaFourthMov =  \relative g' {
+   | <bes f'>4 r8 f'\p
+   | e4 r8 e
+   | d4 r8 d
+-  | cis!4 r
++  | cis4 r
+   | R2*10
+   | e8\fz e e e
+   | e\f r a r
+@@ -116,11 +116,11 @@ violaFourthMov =  \relative g' {
+   | \repeat unfold 2 { bes-. bes-. bes-. bes-. }
+   | \repeat unfold 24 bes
+   | bes-\markup { \italic "cresc." } bes bes bes
+-  | b!\f b b b
++  | b\f b b b
+   | b b b d
+   | c c\p-. c-. c-.
+   | \repeat unfold 12 c
+-  | cis!\f cis cis cis
++  | cis\f cis cis cis
+   | cis cis cis e
+ 
+   % 149
+@@ -131,7 +131,7 @@ violaFourthMov =  \relative g' {
+   | g-. g-. g-. g-.
+   | f4. a8-.
+   | a-. a-. a-. a-.
+-  | bes4 r8 fis!-.
++  | bes4 r8 fis-.
+   | fis-. fis-. fis-. fis-.
+   | g16( fis g a) bes8-. e,-.
+   | e-. e-. e-. e-.
+@@ -175,7 +175,7 @@ violaFourthMov =  \relative g' {
+   | <b g'>4-! r8 e16( fis)
+   | g4. gis8-.
+   | a8-. cis,16( d) e8-. r
+-  | g!4. e8-.
++  | g4. e8-.
+   | fis4 r
+   | b2
+   | a8-. cis,16[( b]) a8-. e'16( d)
+@@ -233,7 +233,7 @@ violaFourthMov =  \relative g' {
+   | \repeat unfold 8 a
+   | a-\markup { \italic "cresc." } a a a
+   | gis gis gis gis
+-  | g![ g g] a'
++  | g[ g g] a'
+   | a\f a a a
+   | \repeat unfold 20 a
+   | a-. r a-. r
+diff --git i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/iv-violin1.ily w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/iv-violin1.ily
+index 7aceb85318..f9a9e50972 100644
+--- i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/iv-violin1.ily
++++ w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/iv-violin1.ily
+@@ -28,7 +28,7 @@ violinIFourthMov =  \relative cis''' {
+   | d4-! r8 ais-!
+   | b4-! r8 ais-!
+   | b4-! r8 gis-!
+-  | a!-! gis-! a-! gis-!
++  | a-! gis-! a-! gis-!
+   | a4 r
+   | R2
+   | r4 r8 e16(\p d)
+@@ -42,7 +42,7 @@ violinIFourthMov =  \relative cis''' {
+   | r4 r8 gis'-!\f
+   | a-! gis-! a-! gis-!
+   | a4 r8 fis-!
+-  | g!-! fis-! g-! fis-!
++  | g-! fis-! g-! fis-!
+   | g4 r8 dis-!
+   | e-! dis-! e-! fis-!
+ 
+@@ -57,12 +57,12 @@ violinIFourthMov =  \relative cis''' {
+   | R2*3
+ 
+   % 50
+-  | g!8-.\p g-. g-. g-.
++  | g8-.\p g-. g-. g-.
+   | g g g g
+   | fis8-.\f fis16( gis) ais8-. ais16( b)
+   | cis8-. cis16( d) e8-. ais,-.
+   | b-. b16( cis) d8-. d16( e)
+-  | fis8-. fis16( e d cis b a!)
++  | fis8-. fis16( e d cis b a)
+   | gis8-. e16( fis) gis8-. gis16( a)
+   | b8-. b16( cis) d8-. gis,-.
+   | a-. a16( b) cis8-. cis16( d)
+@@ -137,7 +137,7 @@ violinIFourthMov =  \relative cis''' {
+   | a4-. r8 b-.\p
+   | cis4-. r8 d-.
+   | e4-. r8 fis-.
+-  | g!4-. r8 a-.
++  | g4-. r8 a-.
+   | b4-. r
+   | r r8 cis\f
+   | d2 ~
+@@ -157,11 +157,11 @@ violinIFourthMov =  \relative cis''' {
+   | R2*3
+ 
+   % 141
+-  | r8 b!16(\f c d8)-. d16( es
++  | r8 b16(\f c d8)-. d16( es
+   | f8)-. f16( g as8)-. b,-.
+   | c4 r
+   | R2*3
+-  | r8 cis!16( d e!8)-. e16( f
++  | r8 cis16( d e8)-. e16( f
+   | g8)-. g16( a bes8)-. cis,-.
+   | d4 r8 a'16( g)
+ 
+@@ -187,7 +187,7 @@ violinIFourthMov =  \relative cis''' {
+   | b-. b-. b-. r
+   | r4 r8 b-.
+   | b-. b-. b-. r
+-  | r4 r8 g!-.\pp
++  | r4 r8 g-.\pp
+ 
+   % 170
+   | g-. g-. g-. r
+@@ -228,7 +228,7 @@ violinIFourthMov =  \relative cis''' {
+   | g4-! r8 dis-!
+   | e-! dis-! e-! dis-!
+   | e-! e16( fis) g8-. g16( a)
+-  | b8-. g-. e-. d!-.
++  | b8-. g-. e-. d-.
+   | cis-. a16( b) cis8-. cis16( d)
+   | e8-. e16( fis) g8-. cis,-.
+   | d-. fis16( g) a8-. b16( cis)
+@@ -240,20 +240,20 @@ violinIFourthMov =  \relative cis''' {
+   | d( cis d) cis-!
+   | d( cis d) gis,-!
+   | a( gis a) fis-!
+-  | g!( fis g) eis-!
++  | g( fis g) eis-!
+   | fis( eis fis) dis-!
+-  | e!( dis e) cis-!
+-  | d!( cis d) e-!
++  | e( dis e) cis-!
++  | d( cis d) e-!
+   | fis( e fis) g-!
+   | a( gis a) ais-!
+ 
+   % 220
+-  | b( g! e) d-.
++  | b( g e) d-.
+   | cis4 r
+   | R2*3
+   | c8\p c c c
+   | c c c c
+-  | b-.\f b16( cis!) dis8-. dis16( e)
++  | b-.\f b16( cis) dis8-. dis16( e)
+   | fis8-. fis16( g) a8-. dis,-.
+   | e-. e16( fis) g8-. g16( a)
+ 
+diff --git i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/iv-violin2.ily w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/iv-violin2.ily
+index 5261b17877..8716bd9bb6 100644
+--- i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/iv-violin2.ily
++++ w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/iv-violin2.ily
+@@ -71,7 +71,7 @@ violinIIFourthMov =  \relative e'' {
+   | c4 r8 c
+   | b4 r8 b
+   | a4 r8 a16(\f b)
+-  | cis!8-. cis-. b-. a-.
++  | cis8-. cis-. b-. a-.
+   | gis4-. r8 b16( cis)
+   | d8-. d-. cis-. b-.
+ 
+@@ -81,7 +81,7 @@ violinIIFourthMov =  \relative e'' {
+   | e-. e-.\p e-. e-.
+   | \repeat unfold 12 e
+   | dis dis dis dis
+-  | d!\fz d d d
++  | d\fz d d d
+   | cis\f r a' r
+   | b r gis r
+ 
+@@ -124,7 +124,7 @@ violinIIFourthMov =  \relative e'' {
+   | a4-. r8 b-.
+   | cis4-. r8 d-.
+   | e4-. r8 fis-.
+-  | g!4-. r
++  | g4-. r
+   | r r8 g\f
+   | f2 ~
+   | f ~
+@@ -166,7 +166,7 @@ violinIIFourthMov =  \relative e'' {
+   | e[-. e-. e-.] r
+   | r4 r8 e-.
+   | e[-. e-. e-.] r
+-  | r4 r8 cis!-.\pp
++  | r4 r8 cis-.\pp
+ 
+   % 170
+   | cis[-. cis-. cis-.] r
+@@ -210,7 +210,7 @@ violinIIFourthMov =  \relative e'' {
+   | cis8-. cis16( d) e8-. g,-.
+   | fis-. d'16( e) fis( d b a)
+   | gis4. d'8-.
+-  | cis-. e16( d) cis8-. g'!16( fis)
++  | cis-. e16( d) cis8-. g'16( fis)
+ 
+   % 210
+   | e8-. e16( d) cis8-. e-.
+diff --git i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/iv-violoncello.ily w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/iv-violoncello.ily
+index 2827497535..9258a08a57 100644
+--- i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/iv-violoncello.ily
++++ w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/iv-violoncello.ily
+@@ -34,7 +34,7 @@ celloFourthMov =  \relative a {
+   | cis4( a8)-.\noBeam e'-!\f
+   | a,-! e'-! a,-! e'-!
+   | a,4 r8 d-!
+-  | g,!-! d'-! g,-! d'-!
++  | g,-! d'-! g,-! d'-!
+   | g,4 r
+   | R2*3
+   | r4 r8 e''-!
+@@ -96,7 +96,7 @@ celloFourthMov =  \relative a {
+ 
+   % 100
+   | dis dis dis dis
+-  | d! d d d
++  | d d d d
+   | cis\f cis cis cis
+   | \repeat unfold 2 { d d d d cis cis cis cis }
+   | d d d d cis-. r gis-. r

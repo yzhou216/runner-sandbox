@@ -1,0 +1,30 @@
+diff --git i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/i-viola.ily w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/i-viola.ily
+index 8e9f835bd1..6d5b54e5fb 100644
+--- i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/i-viola.ily
++++ w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/i-viola.ily
+@@ -71,8 +71,8 @@ violaFirstMov =  \relative d' {
+   | f8 r a' g4.
+   | f e
+   | d16-! f32( g) a-. g-. f-. e-. d-. c-. bes-. a-. gis4.
+-  | a8 r cis[( d)] r f[(
+-  | e)] r e[( f)] r d(
++  | a8 r cis[( d)] r f(
++  | e) r e[( f)] r d(
+   | a') a,-. a-. a-. r r
+ 
+   \bar "||"
+diff --git i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/i-violin2.ily w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/i-violin2.ily
+index 5e13a0d7db..d1f07d1873 100644
+--- i/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/i-violin2.ily
++++ w/ftp/HaydnFJ/O76/op76-n5/op76-n5-lys/i-violin2.ily
+@@ -81,8 +81,8 @@ violinIIFirstMov =  \relative a {
+   | c8 r r r16 g'32( a) bes-. a-. g-. f-. e-. d-. c-. bes-.
+   | a8 r r r16 e'32( f) g-. f-. e-. d-. cis-. bes!-. a-. g-.
+   | f16-! f32( g) a g f e d c bes a gis8 d' d
+-  | cis r e[( f)] r a[(
+-  | g)] r cis[( d)] r f(
++  | cis r e[( f)] r a(
++  | g) r cis[( d)] r f(
+   | e) a,-. a-. a-. r r
+ 
+   \bar "||"

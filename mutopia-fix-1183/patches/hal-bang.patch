@@ -1,0 +1,52 @@
+diff --git i/ftp/HandelGF/hallelujah/hallelujah-lys/Trombone2.ly w/ftp/HandelGF/hallelujah/hallelujah-lys/Trombone2.ly
+index 023bfa2351..3db3eb8c7e 100644
+--- i/ftp/HandelGF/hallelujah/hallelujah-lys/Trombone2.ly
++++ w/ftp/HandelGF/hallelujah/hallelujah-lys/Trombone2.ly
+@@ -94,7 +94,7 @@ CelloNotes = \relative c {
+   % 45
+   b gis a4 r8 e8 d e |
+   % 46
+-  cis a' g! a fis4 r8 fis8 |
++  cis a' g a fis4 r8 fis8 |
+   % 47
+   g d r8 b' e cis d g, |
+   % 48
+diff --git i/ftp/HandelGF/hallelujah/hallelujah-lys/bassoon.ly w/ftp/HandelGF/hallelujah/hallelujah-lys/bassoon.ly
+index 86562ff9d8..89472839a7 100644
+--- i/ftp/HandelGF/hallelujah/hallelujah-lys/bassoon.ly
++++ w/ftp/HandelGF/hallelujah/hallelujah-lys/bassoon.ly
+@@ -94,7 +94,7 @@ bassonoNotes =  \relative c {
+   % 45
+   b gis a4 r8 e8 d e |
+   % 46
+-  cis a' g! a fis4 r8 fis8 |
++  cis a' g a fis4 r8 fis8 |
+   % 47
+   g d r8 b' e cis d g, |
+   % 48
+diff --git i/ftp/HandelGF/hallelujah/hallelujah-lys/cello.ly w/ftp/HandelGF/hallelujah/hallelujah-lys/cello.ly
+index ee31743496..ba6d9b9df4 100644
+--- i/ftp/HandelGF/hallelujah/hallelujah-lys/cello.ly
++++ w/ftp/HandelGF/hallelujah/hallelujah-lys/cello.ly
+@@ -94,7 +94,7 @@ celloNotes = \relative c {
+   % 45
+   b gis a4 r8 e8 d e |
+   % 46
+-  cis a' g! a fis4 r8 fis8 |
++  cis a' g a fis4 r8 fis8 |
+   % 47
+   g d r8 b' e cis d g, |
+   % 48
+diff --git i/ftp/HandelGF/hallelujah/hallelujah-lys/trumpet.ly w/ftp/HandelGF/hallelujah/hallelujah-lys/trumpet.ly
+index fb8d83f62c..fc45bc7a61 100644
+--- i/ftp/HandelGF/hallelujah/hallelujah-lys/trumpet.ly
++++ w/ftp/HandelGF/hallelujah/hallelujah-lys/trumpet.ly
+@@ -42,7 +42,7 @@ trumpetI =
+   % 39
+   d4. e8 fis4 gis4 |
+   % 40
+-  a4. a8 d,4 g!4 |
++  a4. a8 d,4 g4 |
+   % 41
+   fis2 r2 |
+   R1*10|

@@ -1,0 +1,13 @@
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/flute2-ii.ly w/ftp/MozartWA/KV130/k130/k130-lys/flute2-ii.ly
+index 08071b5c4d..d76fee41da 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/flute2-ii.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/flute2-ii.ly
+@@ -24,7 +24,7 @@ fluteIISecondMov =  \relative bes'' {
+     | bes'8 c d
+     | f,( e) c'-.
+     | bes( a) r
+-    | f[ ~ f16( g32 a] bes[ a bes g)]
++    | f ~ f16( g32 a bes a bes g)
+     | a8 c a \tuplet 3/2 { g16[( bes d)] } f,8[ e] f4 r8
+ 
+     % 21

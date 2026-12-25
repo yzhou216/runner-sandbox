@@ -87,6 +87,20 @@ def source(b, links):
     return best[1] if best else "-"
 
 
+def acc_source(b, links):
+    """Link of the note head right of the accidental in box b: an
+    accidental has no link of its own."""
+    cy = (b[1] + b[3]) / 2
+    best = None
+    for r, s in links:
+        if r[2] - r[0] > 12 or not (b[2] - 0.5 <= r[0] <= b[2] + 10) or not (r[1] - 1 <= cy <= r[3] + 1):
+            continue
+        key = (r[0] - b[2], (r[2] - r[0]) * (r[3] - r[1]))
+        if best is None or key < best[0]:
+            best = (key, s)
+    return best[1] if best else None
+
+
 def turned(page):
     """True when the page has more long vertical lines than horizontal."""
     h = v = 0
@@ -208,6 +222,11 @@ def main():
                 for c in geom.contacts(objs, TOL, staves):
                     a, b = c["a"], c["b"]
                     sa, sb = source(a["geom"].bounds, links), source(b["geom"].bounds, links)
+                    # The note of an accidental, from the note head right of it
+                    if a["cls"] == "acc":
+                        sa = acc_source(a["geom"].bounds, links) or sa
+                    if b["cls"] == "acc":
+                        sb = acc_source(b["geom"].bounds, links) or sb
                     fb = lambda g: ",".join(f"{v:.2f}" for v in g.bounds)
                     print(key, pno, a["cls"], a["name"], b["cls"], b["name"], f"{c['area']:.4f}", f"{c['dist']:.4f}",
                           *(f"{v:.2f}" for v in c["reg"]), fb(a["geom"]), fb(b["geom"]),
