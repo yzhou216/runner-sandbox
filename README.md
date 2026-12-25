@@ -23,6 +23,10 @@ Runs:
 - 51854435707: autumn without the SonnetAutumnThree `\break`, without its
   `\noBreak`, and without both (19:20Z joint causes); every file keeps its
   compressed pages.
+- 51855056455: rialto at the head without the `\shiftOn`/`\shiftOff` of bar 4
+  of guitar 3 (sa), with `\voiceTwo` for the `\stemDown` of its bass (sb), and
+  both (sc).  sa clears the head overlap of bar 4 and adds four warnings; sb
+  changes nothing; sc clears it with no warning.
 
 Outcome: see the review report.  Main points: f80b201f5 adds three
 tuplet-number contacts at bar 90 that its message denies; the description
