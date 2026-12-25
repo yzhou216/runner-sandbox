@@ -1,0 +1,122 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BBAaglaureCidippeLycas/aglaure-cidippe.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BBAaglaureCidippeLycas/aglaure-cidippe.ily
+index 0ffd26fe36..80f4c2d4e7 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BBAaglaureCidippeLycas/aglaure-cidippe.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BBAaglaureCidippeLycas/aglaure-cidippe.ily
+@@ -39,7 +39,7 @@ R2. R1*5 R1*2 R1*3 R2. R1 R2.*3 R1*3 R2. R1*2 R2. R1 R2.*2 R1
+     la'4 sib'4 la'4. sol'8 |
+     sol'4 \oneVoice r4 r2 |
+   }
+-  \new Voice {
++  \new Voice \with { autoBeaming = ##f } {
+     \voiceTwo sib'2. sib'4 |
+     sol'2 do''4. sib'8 |
+     la'2 la'4 si'4 |
+@@ -98,7 +98,7 @@ r2 r4 <<
+     sib'2 ( la'4. ) sol'8 |
+     sol'1 |
+   }
+-  \new Voice {
++  \new Voice \with { autoBeaming = ##f } {
+     \voiceTwo sib'4 |
+     do''2. do''4 |
+     do''2. la'4 |
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BCAaglaureCidippePsyche/soeurs-bis.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BCAaglaureCidippePsyche/soeurs-bis.ily
+index dcb1d9f919..94c9630f9c 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BCAaglaureCidippePsyche/soeurs-bis.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BCAaglaureCidippePsyche/soeurs-bis.ily
+@@ -53,7 +53,7 @@
+     mib''8 mib''8 do''8 do''8 la'8. la'16 la'8 sib'8 |
+     sol'2 \oneVoice r2 |
+   }
+-  \new Voice {
++  \new Voice \with { autoBeaming = ##f } {
+     \voiceTwo sol'8 sol'16 sol'16 do''8. do''16 do''16 sib'16 la'16 sol'16 |
+     fad'4 s8 sib'8 sol'4 s8 do''8 |
+     do''8 do''8 la'8 la'8 fad'8. fad'16 fad'8 sol'8 |
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BDApsycheRoi/score-basse-continue.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BDApsycheRoi/score-basse-continue.ily
+index 5763c2cb4d..0ddf6f266d 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BDApsycheRoi/score-basse-continue.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BDApsycheRoi/score-basse-continue.ily
+@@ -9,18 +9,18 @@
+       {
+         s1 s2.*2 s1 s2. s1 \pageBreak
+         s2.*3 s1
+-        s2. s2. s2. s1
++        s2.\noBreak s2.\noBreak s2.\noBreak s1
+         s1*3
+         s1*4
+         s1*3
+-        s2. s1 s1 s1
++        s2. s1\noBreak s1\noBreak s1
+ 
+         s1 s2.*2
+-        s2. s2. s1
++        s2. s2.\noBreak s1
+         s1 s2. s1
+         s1*3
+-        s2. s2. s1 s1
+-        s2. s1 s1
++        s2. s2.\noBreak s1\noBreak s1
++        s2.\noBreak s1\noBreak s1
+ 
+         s1*2 s2.*3 s1*2 s2. s1 s2. s1*6 s2.*2 s1 s2. s1*2 s2. s1
+         s2.*2 s1 s2. s1*2
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFGnymphes/nymphes.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFGnymphes/nymphes.ily
+index f89c69495b..d8c528455e 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFGnymphes/nymphes.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFGnymphes/nymphes.ily
+@@ -11,7 +11,7 @@
+     do''8 si'8 si'4. la'8 |
+     la'2
+   }
+-  \new Voice {
++  \new Voice \with { autoBeaming = ##f } {
+     \voiceTwo do''4 |
+     la'4. si'8 do''4 |
+     re''4 si'4. si'8 |
+@@ -45,7 +45,7 @@ do''2 <<
+     do''8 si'8 si'4. la'8 |
+     la'2
+   }
+-  \new Voice {
++  \new Voice \with { autoBeaming = ##f } {
+     \voiceTwo do''4 |
+     la'4. si'8 do''4 |
+     re''4 si'4. si'8 |
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDOaDeux/score-basse-continue.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDOaDeux/score-basse-continue.ily
+index b8967669c5..d5ddf7d3df 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDOaDeux/score-basse-continue.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDOaDeux/score-basse-continue.ily
+@@ -4,7 +4,7 @@
+       \context Voice = "dessus" \with { autoBeaming = ##f } <<
+         \global \clef "vdessus" \includeNotes "voix-dessus-bis"
+       >>
+-      \new Voice <<
++      \new Voice \with { autoBeaming = ##f } <<
+         \global \includeNotes "voix-bas-dessus-bis"
+       >>
+       \new Lyrics \lyricsto "dessus" { \includeLyrics "paroles1" }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDSsilene/score.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDSsilene/score.ily
+index 58997db935..d0db5dd862 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDSsilene/score.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDSsilene/score.ily
+@@ -2,6 +2,7 @@
+   \new StaffGroupNoBar <<
+     <<
+       \context Voice = "silene" <<
++        \set Voice . autoBeaming = ##f
+         \characterName \markup Silene
+         \global \clef "vtaille" \includeNotes "silene"
+       >>
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/staff.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/staff.ily
+index 56ef62add4..0cd38c6dd5 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/staff.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/staff.ily
+@@ -19,6 +19,7 @@ withLyrics =
+    (let ((name (symbol->string (gen-unique-context))))
+      #{  <<
+        \context Voice = $name <<
++         \set Voice . autoBeaming = ##f
+          $music
+        >>
+        \new Lyrics \lyricsto $name { $lyrics }

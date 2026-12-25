@@ -149,6 +149,7 @@ HERE=$here nix shell --impure --expr "$PY" --command bash -c '
   set -o errexit -o nounset -o pipefail
   xargs --no-run-if-empty --arg-file=evidence/pdfs.txt python3 -I "$HERE/gaps.py" >evidence/gaps.txt
   xargs --no-run-if-empty --arg-file=evidence/pdfs.txt python3 -I "$HERE/textoverprint.py" >evidence/textoverprint.txt
+  xargs --no-run-if-empty --arg-file=evidence/pdfs.txt python3 -I "$HERE/overrun.py" >evidence/overrun.txt
   xargs --no-run-if-empty --arg-file=evidence/pdfs.txt python3 -I "$HERE/pagehash.py" >evidence/pages.txt
   mkdir -p scan
   if [[ -d colored ]]; then
