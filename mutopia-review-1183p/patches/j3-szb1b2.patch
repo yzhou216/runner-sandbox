@@ -1,0 +1,136 @@
+diff --git i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/ii-viola.ily w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/ii-viola.ily
+index 8d51a5ea4d..2815ec17ce 100644
+--- i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/ii-viola.ily
++++ w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/ii-viola.ily
+@@ -29,7 +29,7 @@ violaSecondMov =  \relative g {
+   % 20
+   | b2
+ 
+-  \bar "||" \break
++  \bar "||"
+   % Var. I
+ 
+   r2
+@@ -38,7 +38,7 @@ violaSecondMov =  \relative g {
+   % 40
+   | r2
+ 
+-  \bar "||" \break
++  \bar "||"
+   % Var. II
+ 
+   r2
+@@ -67,7 +67,7 @@ violaSecondMov =  \relative g {
+   % 60
+   | g4 r
+ 
+-  \bar "||" \break
++  \bar "||"
+   % Var. III
+ 
+   g'4.( a8)
+diff --git i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/ii-violin1.ily w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/ii-violin1.ily
+index 1ef3b9dd09..8d21f78358 100644
+--- i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/ii-violin1.ily
++++ w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/ii-violin1.ily
+@@ -31,7 +31,7 @@ violinISecondMov =  \relative g' {
+   % 20
+   | g2
+ 
+-  \bar "||" \break
++  \bar "||"
+   % Var. I
+ 
+   b,16-.-\markup { \italic { sempre piano } } d-. g-. b-. d-. g-. fis-. e-.
+@@ -60,7 +60,7 @@ violinISecondMov =  \relative g' {
+   % 40
+   | b g' d b g8 r
+ 
+-  \bar "||" \break
++  \bar "||"
+   % Var. II
+ 
+   r8 d'( b fis)
+@@ -88,7 +88,7 @@ violinISecondMov =  \relative g' {
+   % 60
+   | g4 r
+ 
+-  \bar "||" \break
++  \bar "||"
+   % Var. III
+ 
+   r8 e( b cis)
+diff --git i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/ii-violin2.ily w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/ii-violin2.ily
+index d588a59594..06a87ac588 100644
+--- i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/ii-violin2.ily
++++ w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/ii-violin2.ily
+@@ -31,7 +31,7 @@ violinIISecondMov =  \relative b {
+   % 20
+   | g2
+ 
+-  \bar "||" \break
++  \bar "||"
+   % Var. I
+ 
+   g4.( a8)
+@@ -60,7 +60,7 @@ violinIISecondMov =  \relative b {
+   % 40
+   | g4 r
+ 
+-  \bar "||" \break
++  \bar "||"
+   % Var. II
+ 
+   b,4.( c8
+@@ -89,7 +89,7 @@ violinIISecondMov =  \relative b {
+   % 60
+   | b r
+ 
+-  \bar "||" \break
++  \bar "||"
+   % Var. III
+ 
+   r2
+diff --git i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/ii-violoncello.ily w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/ii-violoncello.ily
+index 5655e627fd..88f8769b76 100644
+--- i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/ii-violoncello.ily
++++ w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/ii-violoncello.ily
+@@ -29,7 +29,7 @@ celloSecondMov =  \relative g {
+   % 20
+   | g,2
+ 
+-  \bar "||" \break
++  \bar "||"
+   % Var. I
+ 
+   r2
+@@ -38,7 +38,7 @@ celloSecondMov =  \relative g {
+   % 40
+   | r2
+ 
+-  \bar "||" \break
++  \bar "||"
+   % Var. II
+ 
+   g'4.(\p a8
+@@ -67,7 +67,7 @@ celloSecondMov =  \relative g {
+   % 60
+   | g4 g,
+ 
+-  \bar "||" \break
++  \bar "||"
+   % Var. III
+ 
+   r2
+diff --git i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/score.ly w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/score.ly
+index f2eb9db3f9..58c9ac0c07 100644
+--- i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/score.ly
++++ w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/score.ly
+@@ -16,7 +16,6 @@ markingsIV = {}
+ \include "i-viola.ily"
+ \include "i-violoncello.ily"
+ 
+-#(set-global-staff-size 12)
+ 
+ \layout {
+   \context {
