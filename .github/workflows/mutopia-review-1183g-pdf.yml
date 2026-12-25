@@ -1,0 +1,76 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Review of MutopiaProject/MutopiaProject#1183 at its head: engrave each
+# piece with its build, A4 and letter, and measure the gaps between staves
+# and systems on the pages of its PDFs (review/pdfgaps.py), to check the
+# compressed pages without the SVG backend.
+name: mutopia review 1183g pdf
+on:
+  push:
+    paths:
+      - review/pdf.txt
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  SHA: b11a5b681b05c4a9795985047f6c4955f178b89b
+  PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf])
+defaults:
+  run:
+    shell: bash
+jobs:
+  gaps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {tag: k130, piece: MozartWA/KV130/k130}
+          - {tag: hallelujah, piece: HandelGF/hallelujah}
+          - {tag: vivaldi-o3, piece: VivaldiA/O3/vivaldi-o3}
+          - {tag: op76-n1, piece: HaydnFJ/O76/op76-n1}
+          - {tag: op76-n2, piece: HaydnFJ/O76/op76-n2}
+          - {tag: op76-n3, piece: HaydnFJ/O76/op76-n3}
+          - {tag: op76-n4, piece: HaydnFJ/O76/op76-n4}
+          - {tag: op76-n5, piece: HaydnFJ/O76/op76-n5}
+          - {tag: op76-n6, piece: HaydnFJ/O76/op76-n6}
+    env:
+      TAG: ${{ matrix.tag }}
+      PIECE: ${{ matrix.piece }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.SHA }}
+          fetch-depth: 1
+          path: mp
+      - uses: cachix/install-nix-action@v32
+      - name: Engrave with the build
+        working-directory: mp
+        run: |
+          export WORK=$RUNNER_TEMP/work RESULTS=$GITHUB_WORKSPACE/results
+          nix develop --command bash ../sandbox/review/run.sh build "$PIECE" "$TAG"
+      - name: Measure the gaps in the PDFs
+        run: |
+          work=$RUNNER_TEMP/work/$TAG res=$GITHUB_WORKSPACE/results/$TAG
+          nix shell --impure --expr "$PYENV" --command python3 -I sandbox/review/pdfgaps.py "$work/new/pdf" "$res/pdfgaps.jsonl"
+          wc --lines "$res/pdfgaps.jsonl"
+      - name: Pack the results
+        if: always()
+        run: |
+          mkdir --parents results
+          tar --create --gzip --file "pdf-$TAG.tar.gz" results
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pdf-${{ matrix.tag }}
+          path: pdf-${{ matrix.tag }}.tar.gz
