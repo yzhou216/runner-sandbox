@@ -1,0 +1,194 @@
+[
+ {
+  "piece": "DiabelliA/O149/op149-21",
+  "at": "2b73ec0fcb",
+  "name": "r8-op149-21",
+  "file": "op149-21.ly",
+  "vars": {
+   "sgp": [
+    [
+     "blkb",
+     "^\\\\layout \\{",
+     "^\\}"
+    ]
+   ],
+   "sgp-fo": [
+    [
+     "blkb",
+     "^\\\\layout \\{",
+     "^\\}"
+    ],
+    [
+     "dlvar",
+     "secondoUp",
+     "^\\s*\\\\set fingeringOrientations"
+    ]
+   ],
+   "sgp-fo-msp": [
+    [
+     "blkb",
+     "^\\\\layout \\{",
+     "^\\}"
+    ],
+    [
+     "dlvar",
+     "secondoUp",
+     "^\\s*\\\\set fingeringOrientations"
+    ],
+    [
+     "blk",
+     "^\\\\paper \\{",
+     "^\\}"
+    ]
+   ]
+  }
+ },
+ {
+  "piece": "DiabelliA/O149/op149-13",
+  "at": "6ac382c66b^",
+  "name": "r8-op149-13",
+  "file": "op149-13.ly",
+  "vars": {
+   "fo": [
+    [
+     "dlvar",
+     "secondoUp",
+     "^\\s*\\\\set fingeringOrientations",
+     [
+      0,
+      1,
+      2
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "piece": "JoplinS/solace",
+  "at": "d6f9b0d3f1",
+  "name": "r8-solace",
+  "file": "solace-lys/partTwo.ly",
+  "vars": {
+   "up": [
+    [
+     "sub",
+     36,
+     "\\stemUp ",
+     ""
+    ]
+   ],
+   "neu": [
+    [
+     "sub",
+     36,
+     "\\stemNeutral ",
+     ""
+    ]
+   ],
+   "both": [
+    [
+     "sub",
+     36,
+     "\\stemUp ",
+     ""
+    ],
+    [
+     "sub",
+     36,
+     "\\stemNeutral ",
+     ""
+    ]
+   ]
+  }
+ },
+ {
+  "piece": "DiabelliA/O163/diabeli.op163.s1-1",
+  "at": "003703e671",
+  "name": "r8-s1-1",
+  "file": "diabeli.op163.s1-1.ly",
+  "vars": {
+   "bb": [
+    [
+     "dl",
+     "^\\s*breakbefore = ##t\\s*$"
+    ]
+   ]
+  }
+ },
+ {
+  "piece": "DiabelliA/O163/diabeli.op163.s1-2",
+  "at": "dbf0e9565d",
+  "name": "r8-s1-2",
+  "file": "diabeli.op163.s1-2.ly",
+  "vars": {
+   "bb": [
+    [
+     "dl",
+     "^\\s*breakbefore = ##t\\s*$"
+    ]
+   ]
+  }
+ },
+ {
+  "piece": "DiabelliA/O149/diabeli.op149.1",
+  "at": "06094cb1e8",
+  "name": "r8-op149.1",
+  "file": "diabeli.op149.1.ly",
+  "vars": {
+   "sp": [
+    [
+     "blk",
+     "^\\s*system-system-spacing =",
+     "^\\s*$"
+    ],
+    [
+     "blkb",
+     "^\\\\layout \\{",
+     "^\\}"
+    ]
+   ]
+  }
+ },
+ {
+  "piece": "DiabelliA/O149/diabeli.op149.2",
+  "at": "ffc219cd86",
+  "name": "r8-op149.2",
+  "file": "diabeli.op149.2.ly",
+  "vars": {
+   "sp": [
+    [
+     "blkb",
+     "^\\\\layout \\{",
+     "^\\}"
+    ]
+   ]
+  }
+ },
+ {
+  "piece": "DiabelliA/O149/op149-20",
+  "at": "5810888ef3",
+  "name": "r8-op149-20",
+  "file": "op149-20.ly",
+  "vars": {
+   "sp": [
+    [
+     "blk",
+     "^\\\\paper \\{",
+     "^\\}"
+    ],
+    [
+     "dl",
+     "^\\s*% add space between staves in piano staff\\s*$"
+    ],
+    [
+     "dl",
+     "^\\s*\\\\override StaffGrouper #'staff-staff-spacing #'padding"
+    ],
+    [
+     "dl",
+     "^\\s*\\\\override StaffGrouper #'staff-staff-spacing #'basic-distance"
+    ]
+   ]
+  }
+ }
+]
