@@ -21,7 +21,7 @@ gh run download "$run" --repo "$GITHUB_REPOSITORY" --name "pdf-$name" --dir dl
 tar --extract --file=dl/pdfs.tar
 mkdir scan evidence
 printf 'rescan of pdf-%s of run %s\n' "$name" "$run" >evidence/scan.log
-PY='(builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf p.shapely p.numpy p.fonttools])'
+PY='(builtins.getFlake "github:NixOS/nixpkgs/9166c1c574e359658c018c4a8a852ded7e553a18").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf p.shapely p.numpy p.fonttools])'
 # shellcheck disable=SC2016
 HERE=$here nix shell --impure --expr "$PY" --command bash -c '
   set -o errexit -o nounset -o pipefail

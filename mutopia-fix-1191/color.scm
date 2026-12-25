@@ -125,50 +125,63 @@
                            "white"))
       (resolve-module '(lily)))
 
-;; Staves of each page, once the pages are laid out: for each page of the
-;; book (counted from 1), each system, and each staff in it, the offset of
-;; the staff in the system, its staff space, and the basic and minimum
-;; distance of its spacing to the next staff, to COLLIDE_TABLE.sys
+;; Staves of each page, once the pages are laid out: for each page (counted
+;; from 1 over the books of the run), each system, and each staff in it, the
+;; offset of the staff in the system, its staff space, and the basic and
+;; minimum distance of its spacing to the next staff, to COLLIDE_TABLE.sys.
+;; Nothing in Scheme calls ly:paper-book-pages during output, so the dump
+;; runs as the page-post-process of the default paper, which LilyPond calls
+;; after page breaking; ly:book-process sets it on the paper it gets.
+;; Pages that a book part already gave are not written again.
 (define collide:sys-port
   (let ((port (open-output-file (string-append (getenv "COLLIDE_TABLE") ".sys") #:encoding "UTF-8")))
     (setvbuf port 'line)
     port))
-(define collide:books '())
-(define (collide:dump-pages pages)
-  (let page-loop ((ps pages) (pno 1))
-    (if (pair? ps)
-        (begin
-          (let line-loop ((ls (ly:prob-property (car ps) 'lines '())) (lno 1))
-            (if (pair? ls)
-                (let ((sys (ly:prob-property (car ls) 'system-grob #f)))
-                  (if (ly:grob? sys)
-                      (for-each
-                       (lambda (g)
-                         (catch #t
-                           (lambda ()
-                             (if (eq? (grob::name g) 'StaffSymbol)
-                                 (let* ((vag (collide:axis-group g))
-                                        (sp (and vag (ly:grob-property vag 'staff-staff-spacing #f)))
-                                        (get (lambda (k) (if (pair? sp) (or (assoc-get k sp) "-") "-"))))
-                                   (format collide:sys-port "~a\t~a\t~a\t~a\t~a\t~a\n"
-                                           pno lno
-                                           (ly:grob-relative-coordinate g sys Y)
-                                           (ly:staff-symbol-staff-space g)
-                                           (get 'basic-distance) (get 'minimum-distance)))))
-                           (lambda (key . args)
-                             (format collide:sys-port "error\t~a\t~a\t~s\n" pno lno key))))
-                       (ly:grob-array->list (ly:grob-object sys 'all-elements)))
-                      (format collide:sys-port "nosystem\t~a\t~a\n" pno lno))
-                  (line-loop (cdr ls) (1+ lno)))))
-          (page-loop (cdr ps) (1+ pno))))))
-(let* ((var (module-variable (resolve-module '(lily)) 'ly:paper-book-pages))
+(define collide:pages (make-hash-table 1024))
+(define collide:page-count 0)
+(define (collide:dump-page page pno)
+  (let line-loop ((ls (ly:prob-property page 'lines '())) (lno 1))
+    (if (pair? ls)
+        (let ((sys (ly:prob-property (car ls) 'system-grob #f)))
+          (if (ly:grob? sys)
+              (for-each
+               (lambda (g)
+                 (catch #t
+                   (lambda ()
+                     (if (eq? (grob::name g) 'StaffSymbol)
+                         (let* ((vag (collide:axis-group g))
+                                (sp (and vag (ly:grob-property vag 'staff-staff-spacing #f)))
+                                (get (lambda (k) (if (pair? sp) (or (assoc-get k sp) "-") "-"))))
+                           (format collide:sys-port "~a\t~a\t~a\t~a\t~a\t~a\n"
+                                   pno lno
+                                   (ly:grob-relative-coordinate g sys Y)
+                                   (ly:staff-symbol-staff-space g)
+                                   (get 'basic-distance) (get 'minimum-distance)))))
+                   (lambda (key . args)
+                     (format collide:sys-port "error\t~a\t~a\t~s\n" pno lno key))))
+               (ly:grob-array->list (ly:grob-object sys 'all-elements)))
+              (format collide:sys-port "nosystem\t~a\t~a\n" pno lno))
+          (line-loop (cdr ls) (1+ lno))))))
+(define (collide:post-process layout pages)
+  (catch #t
+    (lambda ()
+      (for-each
+       (lambda (page)
+         (if (not (hashq-ref collide:pages page))
+             (begin
+               (hashq-set! collide:pages page #t)
+               (set! collide:page-count (1+ collide:page-count))
+               (collide:dump-page page collide:page-count))))
+       pages))
+    (lambda (key . args)
+      (format collide:sys-port "error\t-\t-\t~s\n" key))))
+(let* ((var (module-variable (resolve-module '(lily)) 'ly:book-process))
        (orig (variable-ref var)))
   (variable-set! var
-                 (lambda (book)
-                   (let ((pages (orig book)))
-                     (if (not (memq book collide:books))
-                         (begin
-                           (set! collide:books (cons book collide:books))
-                           (format collide:sys-port "book\n")
-                           (collide:dump-pages pages)))
-                     pages))))
+                 (lambda (book paper layout . rest)
+                   (catch #t
+                     (lambda ()
+                       (ly:output-def-set-variable! paper 'page-post-process collide:post-process))
+                     (lambda (key . args)
+                       (format collide:sys-port "error\t-\t-\t~s\n" key)))
+                   (apply orig book paper layout rest))))

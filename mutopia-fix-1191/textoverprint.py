@@ -11,7 +11,9 @@
 # that are not of Emmentaler, with their origins and font sizes, and
 # reports two characters of different text lines whose boxes overlap
 # horizontally by more than a third of the smaller size and whose baselines
-# lie closer than half of it, with both lines.
+# lie closer than half of it, with both lines.  On pages without music
+# (no glyph of Emmentaler), it also reports two text lines whose baselines
+# lie that close without overlapping, as "same baseline".
 import sys
 
 import pymupdf
@@ -26,6 +28,7 @@ def chars(page):
             for span in line["spans"]:
                 size = span["size"]
                 if "emmentaler" in span["font"].lower():
+                    out.append(None)
                     continue
                 for c in span["chars"]:
                     if c["c"].isspace() or not c["c"].isprintable():
@@ -38,8 +41,11 @@ def chars(page):
 for path in sys.argv[1:]:
     doc = pymupdf.open(path)
     found = 0
+    same = 0
     for n, page in enumerate(doc, 1):
-        cs = sorted(chars(page), key=lambda c: c[1])
+        cs = chars(page)
+        music = None in cs
+        cs = sorted((c for c in cs if c is not None), key=lambda c: c[1])
         seen = set()
         for i, a in enumerate(cs):
             for b in cs[i + 1:]:
@@ -52,4 +58,16 @@ for path in sys.argv[1:]:
                     seen.add((a[0], b[0]))
                     found += 1
                     print(f"{path}\tpage {n}\ty {a[1]:.1f} {b[1]:.1f}\t{a[5][:60]!r}\t{b[5][:60]!r}")
-    print(f"{path}: {doc.page_count} pages, {found} overprinted line pairs")
+        if not music:
+            lines = {}
+            for c in cs:
+                lines.setdefault(c[0], c)
+            ls = sorted(lines.values(), key=lambda c: c[1])
+            for i, a in enumerate(ls):
+                for b in ls[i + 1:]:
+                    if b[1] - a[1] >= 0.5 * min(a[4], b[4]):
+                        break
+                    if (a[0], b[0]) not in seen and (b[0], a[0]) not in seen:
+                        same += 1
+                        print(f"{path}\tpage {n}\tsame baseline\ty {a[1]:.1f} {b[1]:.1f}\t{a[5][:60]!r}\t{b[5][:60]!r}")
+    print(f"{path}: {doc.page_count} pages, {found} overprinted line pairs, {same} line pairs on the same baseline")

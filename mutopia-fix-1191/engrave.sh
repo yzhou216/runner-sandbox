@@ -44,6 +44,7 @@ git checkout --quiet --detach "$commit"
 } | tee evidence/tree.txt
 for p in "${pieces[@]}"; do find "ftp/$p" -xtype l -print -delete; done
 printf '%s\n' "${pieces[@]}" >evidence/pieces.txt
+jq --raw-output '.textpages // [] | .[]' <<<"$job" >evidence/textpages.txt
 export COLLIDE_SCM=$here/color.scm
 if [[ $color == true ]]; then export COLLIDE_DIR=$PWD/colored; fi
 # shellcheck disable=SC2016
@@ -144,12 +145,18 @@ jq --compact-output '.published // [] | .[]' <<<"$job" | while IFS= read -r pub;
 done >evidence/published.txt 2>&1 || true
 find allpdf mids "dist/ftp" -type f \( -name '*.pdf' -o -name '*.mid' -o -name '*.png' \) -exec md5sum {} + | sort -k 2 >evidence/md5.txt || true
 find allpdf -name '*.pdf' | sort >evidence/pdfs.txt
-PY='(builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf p.shapely p.numpy p.fonttools])'
+PY='(builtins.getFlake "github:NixOS/nixpkgs/9166c1c574e359658c018c4a8a852ded7e553a18").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf p.shapely p.numpy p.fonttools])'
 HERE=$here nix shell --impure --expr "$PY" --command bash -c '
   set -o errexit -o nounset -o pipefail
   xargs --no-run-if-empty --arg-file=evidence/pdfs.txt python3 -I "$HERE/gaps.py" >evidence/gaps.txt
   xargs --no-run-if-empty --arg-file=evidence/pdfs.txt python3 -I "$HERE/textoverprint.py" >evidence/textoverprint.txt
   xargs --no-run-if-empty --arg-file=evidence/pdfs.txt python3 -I "$HERE/overrun.py" >evidence/overrun.txt
+  # Text lines of the pages the job names as PAPER:PAGE
+  while IFS=: read -r paper page; do
+    for pdf in allpdf/*/*/*/"$paper"/*.pdf; do
+      [[ -e $pdf ]] && python3 -I "$HERE/pagetext.py" "$pdf" "$page"
+    done
+  done <evidence/textpages.txt >evidence/pagetext.txt
   xargs --no-run-if-empty --arg-file=evidence/pdfs.txt python3 -I "$HERE/pagehash.py" >evidence/pages.txt
   mkdir -p scan
   if [[ -d colored ]]; then
