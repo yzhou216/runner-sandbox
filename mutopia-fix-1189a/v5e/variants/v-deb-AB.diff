@@ -1,0 +1,12 @@
+diff --git a/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-2/L117-prel-2-lys/debussy-L117-prel-2-mus.ily b/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-2/L117-prel-2-lys/debussy-L117-prel-2-mus.ily
+index 76993cff49..6a56f71e8a 100644
+--- a/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-2/L117-prel-2-lys/debussy-L117-prel-2-mus.ily
++++ b/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-lys/L117-prel-2/L117-prel-2-lys/debussy-L117-prel-2-mus.ily
+@@ -69,7 +69,6 @@ upperStaffTop = \relative c''' {
+   \barNumberCheck #24
+   af16 <e c'>16 <fs bf>8 ~ q16 ) r
+   \subGroupEighth gs32 ( [ c e gs \subGroupOff |
+-  \tupletDown
+   <d fs>32 <c e> <bf d>8. ] ) ~ q8
+   \tuplet 3/2 { <af c>16 ( <bf d> <af c> } |
+   \break

@@ -1,0 +1,82 @@
+[
+ {
+  "state": "bwv0036b-h",
+  "idx": 233,
+  "sha": "99993e7776bd764c0946324035353e59aaa334c1",
+  "piece": "BachJS/BWV36b/bwv0036b",
+  "kind": "head",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "bwv542-h",
+  "idx": 233,
+  "sha": "99993e7776bd764c0946324035353e59aaa334c1",
+  "piece": "BachJS/BWV542/bwv542",
+  "kind": "head",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "clem-h",
+  "idx": 233,
+  "sha": "99993e7776bd764c0946324035353e59aaa334c1",
+  "piece": "ClementiM/O42/clementi-op42",
+  "kind": "head",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "deb-h",
+  "idx": 233,
+  "sha": "99993e7776bd764c0946324035353e59aaa334c1",
+  "piece": "DebussyC/L117/debussy-L117-prels",
+  "kind": "head",
+  "parent": "",
+  "patch": "",
+  "head": true
+ },
+ {
+  "state": "bwv542-15",
+  "idx": 15,
+  "sha": "99993e7776bd764c0946324035353e59aaa334c1",
+  "piece": "BachJS/BWV542/bwv542",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "deb-163",
+  "idx": 163,
+  "sha": "99993e7776bd764c0946324035353e59aaa334c1",
+  "piece": "DebussyC/L117/debussy-L117-prels",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "v-deb-AB",
+  "idx": 163,
+  "sha": "99993e7776bd764c0946324035353e59aaa334c1",
+  "piece": "DebussyC/L117/debussy-L117-prels",
+  "kind": "variant",
+  "parent": "deb-163",
+  "patch": "variants/v-deb-AB.diff",
+  "head": false
+ },
+ {
+  "state": "v-deb-hAB",
+  "idx": 233,
+  "sha": "99993e7776bd764c0946324035353e59aaa334c1",
+  "piece": "DebussyC/L117/debussy-L117-prels",
+  "kind": "variant",
+  "parent": "deb-h",
+  "patch": "variants/v-deb-hAB.diff",
+  "head": false
+ }
+]
