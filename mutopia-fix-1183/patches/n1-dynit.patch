@@ -1,0 +1,39 @@
+diff --git i/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/i-viola.ily w/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/i-viola.ily
+index 5fe72608b1..fd50fcc169 100644
+--- i/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/i-viola.ily
++++ w/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/i-viola.ily
+@@ -53,7 +53,7 @@ violaFirstMov =  \relative d' {
+     % 40
+     | g2\fz d4-. d-.
+     | f2(\ff d)
+-    | e r4 dis4-.-\markup { \italic poco \dynamic f }
++    | e r4 dis4-.-\markup { poco f }
+     | e2( cis)
+     | d4( gis a) r
+     | g!( e fis2)
+diff --git i/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/i-violin1.ily w/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/i-violin1.ily
+index 43bccd449d..9edc720e92 100644
+--- i/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/i-violin1.ily
++++ w/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/i-violin1.ily
+@@ -48,7 +48,7 @@ violinIFirstMov =  \relative d' {
+     % 40
+     | d8-\fz-( bes-) g-. d-. d'4-. d-.
+     | d8-\ff-( cis d e-) f-( e f d-)
+-    | cis-( e-) cis-. a-. a,4-. b'-.-\markup { \italic poco \dynamic { f } }
++    | cis-( e-) cis-. a-. a,4-. b'-.-\markup { poco { f } }
+     | g-( e a-) g8-. e-.
+     | d4-( fis e-) cis8-. a-.
+     | e'4-( g fis-) d8-. a-.
+diff --git i/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/i-violin2.ily w/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/i-violin2.ily
+index 3080d31401..b1bf39f672 100644
+--- i/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/i-violin2.ily
++++ w/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/i-violin2.ily
+@@ -48,7 +48,7 @@ violinIIFirstMov =  \relative d' {
+     | g2\fz g,4-. g'-.
+     | g2\fz g,4-. g'-.
+     | gis1\ff(
+-    | a2) r4 fis,-.-\markup { \italic poco \dynamic f }
++    | a2) r4 fis,-.-\markup { poco f }
+     | g2( e)
+     | fis4( d' cis) r
+     | cis2( d)

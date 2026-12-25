@@ -1,0 +1,26 @@
+diff --git i/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/ii-violin2.ily w/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/ii-violin2.ily
+index 3d24cdc96c..286c07427a 100644
+--- i/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/ii-violin2.ily
++++ w/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/ii-violin2.ily
+@@ -89,7 +89,7 @@ violinIISecondMov =  \relative bes {
+     as'[-. f-. d!-. bes-. as-. f]-.
+     d[ f as c as f]
+     es[ g b c d es]
+-  } \tupletNum
++  }
+   | c4 r r
+   | es,2.
+   | <as, d>4. <as d>8[ <as d> <as d> ]
+diff --git i/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/ii-violoncello.ily w/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/ii-violoncello.ily
+index 6cd1ada9f9..692b5cad97 100644
+--- i/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/ii-violoncello.ily
++++ w/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/ii-violoncello.ily
+@@ -92,7 +92,7 @@ celloSecondMov =  \relative es {
+   | d4( cis d)
+   | es2.
+   | d4( cis d)
+-  | \tupletNum
++  |
+   \repeat unfold 3 {
+     \tuplet 3/2 { es16[( d es g bes g)] }
+     \noTupletNum

@@ -1,0 +1,79 @@
+diff --git i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-viola.ily w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-viola.ily
+index aa02f02560..74f59acdab 100644
+--- i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-viola.ily
++++ w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-viola.ily
+@@ -147,7 +147,7 @@ violaFourthMov =  \relative es' {
+   | f-. \tuplet 3/2 { g8( f e) } f4-. \tuplet 3/2 { bes,8( a bes) }
+   | c4-. \tuplet 3/2 { d8( c d) } es!4-. d-.
+   | es-. \tuplet 3/2 { f8( es d) } es4-. r
+-  | r2 r4 \tuplet 3/2 { es8( f es) } \tupletNum
++  | r2 r4 \tuplet 3/2 { es8( f es) }
+   | d4-. g,-. g'-. g-.
+ 
+   % 120
+diff --git i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-violin1.ily w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-violin1.ily
+index ca1d040981..519921da6d 100644
+--- i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-violin1.ily
++++ w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-violin1.ily
+@@ -61,7 +61,7 @@ violinIFourthMov =  \relative es' {
+     | as g2( f4)
+     | \tuplet 3/2 { bes'8\f g f es d c bes as g f es d } \noTupletNum
+     | \tuplet 3/2 { es( d es) g( fis g) bes( a bes) es( d es) }
+-    | \tuplet 3/2 { f b d c bes as g f e f g es } \tupletNum
++    | \tuplet 3/2 { f b d c bes as g f e f g es }
+     | d4-. \tuplet 3/2 { bes8( a bes) c( bes c) d( c d) } \noTupletNum
+ 
+     % 50
+@@ -112,7 +112,7 @@ violinIFourthMov =  \relative es' {
+   | a2( bes4) f'-.
+   | ges2( f4) r
+   | R1*4
+-  | r4 \tupletNum \tuplet 3/2 { as8\f bes as ges f es des c bes }
++  | r4 \tuplet 3/2 { as8\f bes as ges f es des c bes }
+ 
+   % 90
+   | as4( des c ges')
+diff --git i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-violin2.ily w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-violin2.ily
+index 3798accf19..e2830a3e31 100644
+--- i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-violin2.ily
++++ w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-violin2.ily
+@@ -75,7 +75,7 @@ violinIIFourthMov =  \relative es' {
+     | f4 r r2
+ 
+     % 60
+-    | \tuplet 3/2 { g'8 as bes as g f es d c bes as g } \tupletNum
++    | \tuplet 3/2 { g'8 as bes as g f es d c bes as g }
+     | f2( g4 as)
+     | bes r <es, es'> r
+     | <es es'> r <bes' f'> r
+@@ -148,7 +148,7 @@ violinIIFourthMov =  \relative es' {
+   | as-. bes-. as-. \tuplet 3/2 { d,8( c d) }
+   | es4-. \tuplet 3/2 { f8( es f) } g4-. as-.
+   | g-. as-. g-. \tuplet 3/2 { es'8( f es) }
+-  | d4-. \tuplet 3/2 { c8( d c) } \tupletNum b4-. fis-.
++  | d4-. \tuplet 3/2 { c8( d c) } b4-. fis-.
+   | g-. b-. c-. d-.
+ 
+   % 120
+@@ -187,7 +187,7 @@ violinIIFourthMov =  \relative es' {
+   | \tuplet 3/2 { e-. f-. g-. g as! bes bes c des des c bes }
+   | as4 r \tuplet 3/2 { f8( e f) as( g a) }
+   | c4 r \tuplet 3/2 { c,8( b c) g'( fis g) }
+-  | c4 r \tuplet 3/2 { c,8( b c) g'( fis g) } \tupletNum
++  | c4 r \tuplet 3/2 { c,8( b c) g'( fis g) }
+   | g,4 r fis'' r
+ 
+   % 150
+diff --git i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-violoncello.ily w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-violoncello.ily
+index 4acf7eea64..ccefd9af8c 100644
+--- i/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-violoncello.ily
++++ w/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-violoncello.ily
+@@ -79,7 +79,7 @@ celloFourthMov =  \relative c, {
+     | \tuplet 3/2 { des'8 es f es des c bes as g f es des } \noTupletNum
+     | \tuplet 3/2 { c es as c b c d, f bes d! d d }
+     | \tuplet 3/2 { es, g bes es es es as, c f as as as }
+-    | \tuplet 3/2 { bes, es g bes bes bes bes, d f bes bes bes } \tupletNum
++    | \tuplet 3/2 { bes, es g bes bes bes bes, d f bes bes bes }
+     | es,1 ~
+     | es
+     | es, ~

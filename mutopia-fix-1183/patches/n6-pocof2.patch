@@ -1,0 +1,13 @@
+diff --git i/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/ii-violoncello.ily w/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/ii-violoncello.ily
+index 9665b11f40..cd2d49e1d8 100644
+--- i/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/ii-violoncello.ily
++++ w/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/ii-violoncello.ily
+@@ -46,7 +46,7 @@ celloSecondMov =  \relative b {
+   | bes4(\pp c des)
+   | es2.(
+   | << { e)( } { s2-\< s4-\! } >>
+-  | fis2.-\markup { \italic "poco " \dynamic "f" }
++  | fis2.-\markup { "poco " \dynamic "f" }
+   | b,!4) r r
+ 
+   % 40

@@ -1,0 +1,13 @@
+diff --git i/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/iv-violin2.ily w/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/iv-violin2.ily
+index 2e87f685de..545bec9d9a 100644
+--- i/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/iv-violin2.ily
++++ w/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/iv-violin2.ily
+@@ -120,7 +120,7 @@ violinIIFourthMov =  \relative g' {
+   % 90
+   | as( bes c des)
+   | c r r2
+-  | r4 \tupletNum \tuplet 3/2 { es,8( f es) } \noTupletNum as4-. es-.
++  | r4 \tuplet 3/2 { es,8( f es) } \noTupletNum as4-. es-.
+   | ces-. bes-. ces-. bes'-.
+   | as1-\> ~
+   | << { as } { s4 s2.-\! } >>
