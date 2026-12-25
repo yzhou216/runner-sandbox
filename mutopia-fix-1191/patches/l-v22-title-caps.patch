@@ -1,0 +1,13 @@
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/common.ily w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/common.ily
+index 15edb27..572c72d 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/common.ily
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/common.ily
+@@ -74,7 +74,7 @@
+ \null \null \null \null \null \null
+ \fill-line {
+   \fontsize #12
+-  \apply-fromproperty #make-smallCaps-markup #'header:title
++  \fromproperty #'header:title
+ }
+ \null \null \null \null \null \null
+ \fill-line {

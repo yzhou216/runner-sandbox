@@ -1,0 +1,26 @@
+diff --git i/ftp/LullyJB/LWV05/lwv05/lwv05-lys/common/titling.ily w/ftp/LullyJB/LWV05/lwv05/lwv05-lys/common/titling.ily
+index c7b8e20..bb0cfaa 100644
+--- i/ftp/LullyJB/LWV05/lwv05/lwv05-lys/common/titling.ily
++++ w/ftp/LullyJB/LWV05/lwv05/lwv05-lys/common/titling.ily
+@@ -77,7 +77,7 @@ balletScoreTitleMarkup = \markup \override #'(baseline-skip . 3) \column {
+         \when-property #'header:entreeTexte
+         \column {
+           \override #'(linewidth . 70)
+-          \fontsize #2 \fromproperty #'header:entreeTexte
++          \fromproperty #'header:entreeTexte
+         }
+       }
+     }
+diff --git i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/common/titling.ily w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/common/titling.ily
+index c7b8e20..bb0cfaa 100644
+--- i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/common/titling.ily
++++ w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/common/titling.ily
+@@ -77,7 +77,7 @@ balletScoreTitleMarkup = \markup \override #'(baseline-skip . 3) \column {
+         \when-property #'header:entreeTexte
+         \column {
+           \override #'(linewidth . 70)
+-          \fontsize #2 \fromproperty #'header:entreeTexte
++          \fromproperty #'header:entreeTexte
+         }
+       }
+     }

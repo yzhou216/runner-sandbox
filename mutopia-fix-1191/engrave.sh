@@ -12,8 +12,8 @@
 # apply), and runs make pieces for its pieces with the build of that tree
 # and LilyPond 2.26.0 of its flake, in the locale of the job (C, as CI, by
 # default), on both papers.  wrap.sh labels each run and, unless the job
-# sets color to false, runs it again in color for scan.py.  Writes
-# evidence/ (small), raw.tgz (scan rows), and pdfs.tar.
+# sets color to false, runs it again in color for scan.py and inkpast.py.
+# Writes evidence/ (small), raw.tgz (scan rows), and pdfs.tar.
 set -o errexit -o nounset -o pipefail
 name=$1
 here=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
@@ -168,6 +168,8 @@ HERE=$here nix shell --impure --expr "$PY" --command bash -c '
     printf "scan took %s s\n" "$((SECONDS - start))"
     python3 -I "$HERE/classify.py" evidence/classified scan/*.tsv
     python3 -I "$HERE/staffgaps.py" colored >evidence/staffgaps.txt
+    find colored -mindepth 3 -maxdepth 3 -type d -print0 | sort --zero-terminated |
+      xargs --null --no-run-if-empty python3 -I "$HERE/inkpast.py" >evidence/inkpast.txt
     mkdir -p evidence/sys
     for f in colored/*/*/*/grobs.tsv.sys; do
       [[ -e $f ]] || continue

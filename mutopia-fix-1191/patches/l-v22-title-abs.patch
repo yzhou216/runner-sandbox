@@ -1,0 +1,13 @@
+diff --git i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/common.ily w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/common.ily
+index 15edb27..4e8a83e 100644
+--- i/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/common.ily
++++ w/ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/common/common.ily
+@@ -65,7 +65,7 @@
+ }
+ 
+ \paper {
+-  bookTitleMarkup = \markup \when-property #'header:title \abs-fontsize #12 \column {
++  bookTitleMarkup = \markup \when-property #'header:title \column {
+   \null \null \null \null \null \null
+   \fill-line { \fontsize #6 \italic \fromproperty #'header:composer
+ }

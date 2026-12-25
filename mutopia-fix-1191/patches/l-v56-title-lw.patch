@@ -1,0 +1,14 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/titling.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/titling.ily
+index 823c7c9..336aa98 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/titling.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/titling.ily
+@@ -178,8 +178,7 @@
+ 
+ #(define-markup-command (title layout props arg) (markup?)
+    (interpret-markup layout props
+-                     (markup #:fill-line (#:override '(line-width . 80)
+-                                                     #:fontsize 2 arg))))
++                     (markup #:fill-line (#:fontsize 2 arg))))
+ 
+ #(define-markup-command (small-title layout props arg) (markup?)
+    (interpret-markup layout props
