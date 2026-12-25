@@ -1,0 +1,10 @@
+--- a/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/common/parts-staff-single-instr.ily
++++ b/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/common/parts-staff-single-instr.ily
+@@ -29,7 +29,6 @@
+     \context {
+       \Score
+       \override NonMusicalPaperColumn.line-break-permission = ##f
+-      \override NonMusicalPaperColumn.page-break-permission = ##f
+     }
+   }
+ }

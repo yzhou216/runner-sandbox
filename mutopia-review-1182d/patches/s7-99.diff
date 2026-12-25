@@ -1,0 +1,10 @@
+--- a/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesS.ily
++++ b/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesS.ily
+@@ -22,7 +22,6 @@
+   \once\override Staff.MultiMeasureRest #'minimum-length = #14
+   \set Score.tempoWholesPerMinute = #(ly:make-moment 200 4)
+   s2.*31
+-  \scoreBreak
+   \mark \default \tempo "a tempo"
+   %\once\override Staff.MultiMeasureRest #'minimum-length = #12
+   \set Score.tempoWholesPerMinute = #(ly:make-moment 240 4)

@@ -1,0 +1,10 @@
+--- a/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesS.ily
++++ b/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesS.ily
+@@ -89,7 +89,6 @@
+   \mark \markup{"D.C. al " \raise #1.0 \musicglyph #"scripts.coda"}
+   % break before coda
+   \decrementBarNumber \thinSkip \bar""
+-  \break
+   \once\override Score.RehearsalMark #'break-align-symbols = #'(left-edge clef)
+   \mark \markup{\musicglyph #"scripts.coda" "Coda"}
+   s2.*22
