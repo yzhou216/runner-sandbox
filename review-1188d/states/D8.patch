@@ -1,0 +1,70 @@
+diff -ruN .head/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ADAsaulOmbre/global.ily D8/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ADAsaulOmbre/global.ily
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ADAsaulOmbre/global.ily	2026-12-25 04:38:34.000000000 -0800
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ADAsaulOmbre/global.ily	2026-12-25 05:35:17.669524947 -0800
+@@ -8,6 +8,6 @@
+   \tag #'didascalies {
+     s1
+     \once \override Staff.TextScript.self-alignment-X = #RIGHT
+-    s2^\markup \right-align \line { Samuel disparaît }
++    s2^\markup \right-align \line \italic { Samuel disparaît }
+   }
+ >> \bar "|."
+diff -ruN .head/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/EAAprelude/score.ily D8/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/EAAprelude/score.ily
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/EAAprelude/score.ily	2026-12-25 04:38:34.000000000 -0800
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/EAAprelude/score.ily	2026-12-25 05:35:17.991519275 -0800
+@@ -15,7 +15,7 @@
+         \global \clef "dessus"
+         {
+           s1*26 s1*4 s1*4 \break
+-          \includeNotes "dessus-d2"
++          \includeNotes "dessus-d2" \break
+         }
+       >>
+     >>
+diff -ruN .head/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/EBAjonathasDavid/dessus2.ily D8/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/EBAjonathasDavid/dessus2.ily
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/EBAjonathasDavid/dessus2.ily	2026-12-25 04:38:34.000000000 -0800
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/EBAjonathasDavid/dessus2.ily	2026-12-25 05:35:18.310513656 -0800
+@@ -1,5 +1,5 @@
+ R2.*3 |
+-r4 la'-"Flûtes" la' |
++r4 la'^"Flûtes" la' |
+ la'2. |
+ la'4 sol'2 |
+ la' r4 |
+diff -ruN .head/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FDBdavidChoeur/score.ily D8/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FDBdavidChoeur/score.ily
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FDBdavidChoeur/score.ily	2026-12-25 04:38:34.000000000 -0800
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FDBdavidChoeur/score.ily	2026-12-25 05:35:18.624508125 -0800
+@@ -18,7 +18,7 @@
+           \global \clef "dessus"
+           {
+             \includeNotes "dessus-af2"
+-            \break s1.*8
++            \break s1.*8 \break
+             \includeNotes "dessus-e2" \break
+           }
+         >>
+diff -ruN .head/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FFCchoeur/score.ily D8/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FFCchoeur/score.ily
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FFCchoeur/score.ily	2026-12-25 04:38:34.000000000 -0800
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FFCchoeur/score.ily	2026-12-25 05:35:18.949502401 -0800
+@@ -16,7 +16,7 @@
+         \newHaraKiriStaffB <<
+           \global \clef "dessus"
+           {
+-            s1*23
++            s1*23 \break
+             \includeNotes "dessus-b2" \break
+             s1*27
+             \includeNotes "dessus-d2" \break
+diff -ruN .head/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/layout.ily D8/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/layout.ily
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/layout.ily	2026-12-25 04:38:34.000000000 -0800
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/layout.ily	2026-12-25 05:35:19.293496341 -0800
+@@ -23,6 +23,9 @@
+ 
+ 
+ \paper {
++  %% Page breaking
++  #(define page-breaking ly:minimal-breaking)
++
+   %% Margins, line width
+   left-margin = 12\mm
+   right-margin = 12\mm

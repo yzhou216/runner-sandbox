@@ -1,0 +1,55 @@
+diff -ruN .head/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/ACFgavotte/score.ily H9/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/ACFgavotte/score.ily
+--- a/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/ACFgavotte/score.ily	2026-12-25 04:38:34.000000000 -0800
++++ b/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/ACFgavotte/score.ily	2026-12-25 05:36:05.819676402 -0800
+@@ -2,7 +2,7 @@
+   \new StaffGroup <<
+     \new Staff <<
+       \instrumentName \markup Dessus
+-      { s2 s1*3 s2 }
++      { s2 s1*3 s2 \break }
+       \global \includeNotes "dessus"
+     >>
+     \new Staff <<
+diff -ruN .head/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/CGIair/basse.ily H9/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/CGIair/basse.ily
+--- a/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/CGIair/basse.ily	2026-12-25 04:38:34.000000000 -0800
++++ b/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/CGIair/basse.ily	2026-12-25 05:36:06.103671395 -0800
+@@ -22,7 +22,7 @@
+ R1*3 |
+ 
+ 
+-r2 r4 sib8-"Bassons"_"doux" do' |
++r2 r4 sib8^"Bassons"_"doux" do' |
+ re'2 re |
+ sol4 mib'^"Tous"_"fort" re'8 do' sib la |
+ sol4 do re re, |
+diff -ruN .head/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCBentree/score.ily H9/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCBentree/score.ily
+--- a/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCBentree/score.ily	2026-12-25 04:38:34.000000000 -0800
++++ b/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCBentree/score.ily	2026-12-25 05:36:06.420665806 -0800
+@@ -2,6 +2,7 @@
+   \new StaffGroup <<
+     \new Staff <<
+       \instrumentName \markup Dessus
++      \once \override Staff.VerticalAxisGroup.minimum-Y-extent = #'(-5 . 4)
+       \keepWithTag #'autres \global
+       \includeNotes "dessus"
+     >>
+diff -ruN .head/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EFIariette/score.ily H9/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EFIariette/score.ily
+--- a/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EFIariette/score.ily	2026-12-25 04:38:34.000000000 -0800
++++ b/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EFIariette/score.ily	2026-12-25 05:36:06.734660270 -0800
+@@ -22,6 +22,7 @@
+         }
+         \set Staff.shortInstrumentName = "Vl 2"
+         \global \includeNotes "violon2"
++        \once \override Staff.VerticalAxisGroup.minimum-Y-extent = #'(-5 . 4)
+       >>
+     >>
+     \new Staff \withLyrics <<
+@@ -41,7 +42,7 @@
+     >>
+     \newHaraKiriStaffB <<
+       \set Staff.shortInstrumentName = "BC"
+-      { s4 s2.*55 }
++      { s4 s2.*55 \break }
+       \global \includeNotes "basse"
+     >>
+   >>

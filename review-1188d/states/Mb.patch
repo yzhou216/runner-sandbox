@@ -1,0 +1,37 @@
+diff -ruN .head/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily Mb/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily
+--- a/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily	2026-12-25 04:38:34.000000000 -0800
++++ b/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily	2026-12-25 05:36:12.015567154 -0800
+@@ -24,6 +24,9 @@
+ 
+ 
+ \paper {
++  %% Page breaking
++  #(define page-breaking ly:minimal-breaking)
++
+   %% Margins, line width
+   left-margin = 12\mm
+   right-margin = 12\mm
+diff -ruN .head/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/CGIair/basse.ily Mb/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/CGIair/basse.ily
+--- a/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/CGIair/basse.ily	2026-12-25 04:38:34.000000000 -0800
++++ b/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/CGIair/basse.ily	2026-12-25 05:36:12.298562164 -0800
+@@ -22,7 +22,7 @@
+ R1*3 |
+ 
+ 
+-r2 r4 sib8-"Bassons"_"doux" do' |
++r2 r4 sib8^"Bassons"_"doux" do' |
+ re'2 re |
+ sol4 mib'^"Tous"_"fort" re'8 do' sib la |
+ sol4 do re re, |
+diff -ruN .head/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EFIariette/score.ily Mb/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EFIariette/score.ily
+--- a/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EFIariette/score.ily	2026-12-25 04:38:34.000000000 -0800
++++ b/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EFIariette/score.ily	2026-12-25 05:36:12.629556328 -0800
+@@ -41,7 +41,7 @@
+     >>
+     \newHaraKiriStaffB <<
+       \set Staff.shortInstrumentName = "BC"
+-      { s4 s2.*55 }
++      { s4 s2.*55 \break }
+       \global \includeNotes "basse"
+     >>
+   >>

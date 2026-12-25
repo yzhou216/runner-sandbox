@@ -1,0 +1,122 @@
+diff -ruN .head/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily H5/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily
+--- a/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily	2026-12-25 04:38:34.000000000 -0800
++++ b/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily	2026-12-25 05:35:57.384825108 -0800
+@@ -9,7 +9,7 @@
+ %%% Paper size options:
+ %%% letter: Letter book option
+ %%% relied-book: Relied 210x273 book option
+-%%% otherwise: the paper-size option, A4 by default
++%%% otherwise: A4
+ 
+ #(set! paper-alist
+        (cons '("relied-book" . (cons (* 209.55 mm) (* 273.1 mm)))
+@@ -17,8 +17,7 @@
+ 
+ #(cond ((ly:get-option 'letter) (*paper-size* 'letter))
+        ((ly:get-option 'relied-book) (*paper-size* 'relied-book))
+-       (else (*paper-size* (let ((size (ly:get-option 'paper-size)))
+-                             (if (symbol? size) size (string->symbol size))))))
++       (else (*paper-size* 'a4)))
+ 
+ #(set-default-paper-size (symbol->string (*paper-size*)))
+ 
+@@ -99,6 +98,7 @@
+     \Score
+     \override BarNumber.padding = #2
+     \override InstrumentName.space-alist = #'((left-edge extra-space . 2.0))
++    \override VerticalAlignment.max-stretch = #ly:align-interface::calc-max-stretch
+     \accepts "StaffGroupNoBar"
+   }
+   \context {
+@@ -144,25 +144,6 @@
+   }
+ }
+ 
+-%% Custom staff groups in MIDI output
+-\midi {
+-  \context {
+-    \Score
+-    \accepts "StaffGroupNoBar"
+-  }
+-  \context {
+-    \StaffGroup
+-    \name StaffGroupNoBar
+-    \accepts "StaffGroupNoBracket"
+-    \accepts "StaffGroup"
+-    \accepts "ChoirStaff"
+-  }
+-  \context {
+-    \StaffGroup
+-    \name StaffGroupNoBracket
+-  }
+-}
+-
+ \header {
+   maintainer = "Nicolas Sceaux"
+   maintainerEmail = "nicolas.sceaux@free.fr"
+diff -ruN .head/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/marks.ily H5/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/marks.ily
+--- a/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/marks.ily	2026-12-25 04:38:34.000000000 -0800
++++ b/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/marks.ily	2026-12-25 05:35:57.749818674 -0800
+@@ -15,6 +15,7 @@
+    #{ <<
+      {
+        \set Staff.forceClef = ##t \clef #clefs
++       \once \override Staff.Clef.full-size-change = ##t
+      }
+      s1*0 ^\markup \character $name
+    >> #})
+diff -ruN .head/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/ACFgavotte/score.ily H5/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/ACFgavotte/score.ily
+--- a/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/ACFgavotte/score.ily	2026-12-25 04:38:34.000000000 -0800
++++ b/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/ACFgavotte/score.ily	2026-12-25 05:35:58.098812521 -0800
+@@ -2,7 +2,7 @@
+   \new StaffGroup <<
+     \new Staff <<
+       \instrumentName \markup Dessus
+-      { s2 s1*3 s2 }
++      { s2 s1*3 s2 \break }
+       \global \includeNotes "dessus"
+     >>
+     \new Staff <<
+diff -ruN .head/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/CGIair/basse.ily H5/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/CGIair/basse.ily
+--- a/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/CGIair/basse.ily	2026-12-25 04:38:34.000000000 -0800
++++ b/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/CGIair/basse.ily	2026-12-25 05:35:58.409807039 -0800
+@@ -22,7 +22,7 @@
+ R1*3 |
+ 
+ 
+-r2 r4 sib8-"Bassons"_"doux" do' |
++r2 r4 sib8^"Bassons"_"doux" do' |
+ re'2 re |
+ sol4 mib'^"Tous"_"fort" re'8 do' sib la |
+ sol4 do re re, |
+diff -ruN .head/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCBentree/score.ily H5/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCBentree/score.ily
+--- a/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCBentree/score.ily	2026-12-25 04:38:34.000000000 -0800
++++ b/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCBentree/score.ily	2026-12-25 05:35:58.749801045 -0800
+@@ -2,6 +2,7 @@
+   \new StaffGroup <<
+     \new Staff <<
+       \instrumentName \markup Dessus
++      \once \override Staff.VerticalAxisGroup.minimum-Y-extent = #'(-5 . 4)
+       \keepWithTag #'autres \global
+       \includeNotes "dessus"
+     >>
+diff -ruN .head/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EFIariette/score.ily H5/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EFIariette/score.ily
+--- a/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EFIariette/score.ily	2026-12-25 04:38:34.000000000 -0800
++++ b/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EFIariette/score.ily	2026-12-25 05:35:59.073795334 -0800
+@@ -22,6 +22,7 @@
+         }
+         \set Staff.shortInstrumentName = "Vl 2"
+         \global \includeNotes "violon2"
++        \once \override Staff.VerticalAxisGroup.minimum-Y-extent = #'(-5 . 4)
+       >>
+     >>
+     \new Staff \withLyrics <<
+@@ -41,7 +42,7 @@
+     >>
+     \newHaraKiriStaffB <<
+       \set Staff.shortInstrumentName = "BC"
+-      { s4 s2.*55 }
++      { s4 s2.*55 \break }
+       \global \includeNotes "basse"
+     >>
+   >>

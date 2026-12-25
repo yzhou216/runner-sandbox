@@ -1,0 +1,178 @@
+diff -ruN .head/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ADAsaulOmbre/global.ily D4/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ADAsaulOmbre/global.ily
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ADAsaulOmbre/global.ily	2026-12-25 04:38:34.000000000 -0800
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ADAsaulOmbre/global.ily	2026-12-25 05:35:05.698735775 -0800
+@@ -8,6 +8,6 @@
+   \tag #'didascalies {
+     s1
+     \once \override Staff.TextScript.self-alignment-X = #RIGHT
+-    s2^\markup \right-align \line { Samuel disparaît }
++    s2^\markup \right-align \line \italic { Samuel disparaît }
+   }
+ >> \bar "|."
+diff -ruN .head/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CBDjoadab/parts.ily D4/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CBDjoadab/parts.ily
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CBDjoadab/parts.ily	2026-12-25 04:38:34.000000000 -0800
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CBDjoadab/parts.ily	2026-12-25 05:35:06.042729717 -0800
+@@ -1,29 +1,34 @@
+ \piecePartSpecs #`((dessus1 #:ragged #t
+                             #:music ,#{ s1*9
++                                        \once \override TextScript.extra-offset = #'(7 . 5)
+                                         s4 -\markup \column {
+                                           \line { Ritournelle comme }
+                                           \line { ci-devant page \page-refII #'CBAjoadab . }
+                             } #})
+                    (dessus2 #:ragged #t
+                             #:music ,#{ s1*9
++                                        \once \override TextScript.extra-offset = #'(7 . 5)
+                                         s4 -\markup \column {
+                                           \line { Ritournelle comme }
+                                           \line { ci-devant page \page-refII #'CBAjoadab . }
+                             } #})
+                    (haute-contre #:ragged #t
+                                  #:music ,#{ s1*9
++                                             \once \override TextScript.extra-offset = #'(7 . 5)
+                                              s4 -\markup \column {
+                                                \line { Ritournelle comme }
+                                                \line { ci-devant page \page-refII #'CBAjoadab . }
+                                  } #})
+                    (taille #:ragged #t
+                            #:music ,#{ s1*9
++                                       \once \override TextScript.extra-offset = #'(7 . 5)
+                                        s4 -\markup \column {
+                                          \line { Ritournelle comme }
+                                          \line { ci-devant page \page-refII #'CBAjoadab . }
+                            } #})
+                    (basse #:ragged #t
+                           #:music ,#{ s1*9
++                                      \once \override TextScript.extra-offset = #'(7 . 5)
+                                       s4 -\markup \column {
+                                         \line { Ritournelle comme }
+                                         \line { ci-devant page \page-refII #'CBAjoadab . }
+diff -ruN .head/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CBDjoadab/score-basse-continue.ily D4/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CBDjoadab/score-basse-continue.ily
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CBDjoadab/score-basse-continue.ily	2026-12-25 04:38:34.000000000 -0800
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CBDjoadab/score-basse-continue.ily	2026-12-25 05:35:06.371723924 -0800
+@@ -9,6 +9,7 @@
+       \global \clef "basse" \includeNotes "basse-continue"
+       {
+         s1*8 \break s1
++        \once \override TextScript.extra-offset = #'(7 . 5)
+         s4 -\markup \column {
+           \line { Ritournelle comme }
+           \line { ci-devant page \page-refII #'CBAjoadab . }
+diff -ruN .head/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CBDjoadab/score-voix.ily D4/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CBDjoadab/score-voix.ily
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CBDjoadab/score-voix.ily	2026-12-25 04:38:34.000000000 -0800
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CBDjoadab/score-voix.ily	2026-12-25 05:35:06.707718007 -0800
+@@ -4,6 +4,7 @@
+     \global \clef "vtaille"
+     {
+       \includeNotes "joadab"
++      \once \override TextScript.extra-offset = #'(4 . 5)
+       s4 -\markup \column {
+         \line { Ritournelle comme }
+         \line { ci-devant page \page-refII #'CBAjoadab . }
+diff -ruN .head/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/DAAsymphonie/silence.ily D4/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/DAAsymphonie/silence.ily
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/DAAsymphonie/silence.ily	2026-12-25 04:38:34.000000000 -0800
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/DAAsymphonie/silence.ily	1969-12-31 16:00:00.000000000 -0800
+@@ -1 +0,0 @@
+-R1*7 R1*8 R1*20
+diff -ruN .head/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/EAAprelude/score.ily D4/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/EAAprelude/score.ily
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/EAAprelude/score.ily	2026-12-25 04:38:34.000000000 -0800
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/EAAprelude/score.ily	2026-12-25 05:35:07.041712126 -0800
+@@ -15,7 +15,7 @@
+         \global \clef "dessus"
+         {
+           s1*26 s1*4 s1*4 \break
+-          \includeNotes "dessus-d2"
++          \includeNotes "dessus-d2" \break
+         }
+       >>
+     >>
+diff -ruN .head/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/EBAjonathasDavid/dessus2.ily D4/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/EBAjonathasDavid/dessus2.ily
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/EBAjonathasDavid/dessus2.ily	2026-12-25 04:38:34.000000000 -0800
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/EBAjonathasDavid/dessus2.ily	2026-12-25 05:35:07.350706684 -0800
+@@ -1,5 +1,5 @@
+ R2.*3 |
+-r4 la'-"Flûtes" la' |
++r4 la'^"Flûtes" la' |
+ la'2. |
+ la'4 sol'2 |
+ la' r4 |
+diff -ruN .head/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FDBdavidChoeur/score.ily D4/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FDBdavidChoeur/score.ily
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FDBdavidChoeur/score.ily	2026-12-25 04:38:34.000000000 -0800
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FDBdavidChoeur/score.ily	2026-12-25 05:35:07.694700626 -0800
+@@ -18,7 +18,7 @@
+           \global \clef "dessus"
+           {
+             \includeNotes "dessus-af2"
+-            \break s1.*8
++            \break s1.*8 \break
+             \includeNotes "dessus-e2" \break
+           }
+         >>
+diff -ruN .head/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FFCchoeur/score.ily D4/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FFCchoeur/score.ily
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FFCchoeur/score.ily	2026-12-25 04:38:34.000000000 -0800
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FFCchoeur/score.ily	2026-12-25 05:35:08.022694850 -0800
+@@ -16,7 +16,7 @@
+         \newHaraKiriStaffB <<
+           \global \clef "dessus"
+           {
+-            s1*23
++            s1*23 \break
+             \includeNotes "dessus-b2" \break
+             s1*27
+             \includeNotes "dessus-d2" \break
+diff -ruN .head/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/layout.ily D4/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/layout.ily
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/layout.ily	2026-12-25 04:38:34.000000000 -0800
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/layout.ily	2026-12-25 05:35:08.386688440 -0800
+@@ -8,7 +8,7 @@
+ %%% Paper size options:
+ %%% letter: Letter book option
+ %%% hardcover: Hardcover 210x273 book option
+-%%% otherwise: the paper-size option, A4 by default
++%%% otherwise: A4
+ 
+ #(set! paper-alist
+        (cons '("hardcover" . (cons (* 209.55 mm) (* 273.1 mm)))
+@@ -16,13 +16,15 @@
+ 
+ #(cond ((ly:get-option 'letter) (*paper-size* 'letter))
+        ((ly:get-option 'hardcover) (*paper-size* 'hardcover))
+-       (else (*paper-size* (let ((size (ly:get-option 'paper-size)))
+-                             (if (symbol? size) size (string->symbol size))))))
++       (else (*paper-size* 'a4)))
+ 
+ #(set-default-paper-size (symbol->string (*paper-size*)))
+ 
+ 
+ \paper {
++  %% Page breaking
++  #(define page-breaking ly:minimal-breaking)
++
+   %% Margins, line width
+   left-margin = 12\mm
+   right-margin = 12\mm
+@@ -104,25 +106,6 @@
+   }
+ }
+ 
+-%% Custom staff groups in MIDI output
+-\midi {
+-  \context {
+-    \Score
+-    \accepts "StaffGroupNoBar"
+-  }
+-  \context {
+-    \StaffGroup
+-    \name StaffGroupNoBar
+-    \accepts "StaffGroupNoBracket"
+-    \accepts "StaffGroup"
+-    \accepts "ChoirStaff"
+-  }
+-  \context {
+-    \StaffGroup
+-    \name StaffGroupNoBracket
+-  }
+-}
+-
+ pageBreakCond =
+ #(define-music-function (location parser paper-sizes) (list?)
+    (if (memq (*paper-size*) paper-sizes)
