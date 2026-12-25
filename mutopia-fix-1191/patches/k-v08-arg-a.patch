@@ -1,0 +1,12 @@
+diff --git i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/lwv08.ly w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/lwv08.ly
+index 80136fecac..5b1c8bead4 100644
+--- i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/lwv08.ly
++++ w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/lwv08.ly
+@@ -36,6 +36,7 @@
+ 
+ \markup \column {
+   \null
++  \combine \null \vspace #10
+   \fill-line { \null \fontsize #4 ARGUMENT. \null }
+   \justify {
+     Deux grands médecins, le Temps et le Dépit, après une petite consultation

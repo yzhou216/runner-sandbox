@@ -1,0 +1,12 @@
+diff --git i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/lwv08.ly w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/lwv08.ly
+index 80136fecac..6877d8f4e6 100644
+--- i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/lwv08.ly
++++ w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/lwv08.ly
+@@ -37,6 +37,7 @@
+ \markup \column {
+   \null
+   \fill-line { \null \fontsize #4 ARGUMENT. \null }
++  \combine \null \vspace #2
+   \justify {
+     Deux grands médecins, le Temps et le Dépit, après une petite consultation
+     qu'ils font sur la maladie dont Amour est affligé, en présence de la Raison
