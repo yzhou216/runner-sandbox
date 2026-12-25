@@ -1,0 +1,12 @@
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/clef-key.ily w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/clef-key.ily
+index 633389a111..2800272a41 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/clef-key.ily
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/clef-key.ily
+@@ -52,7 +52,6 @@ staffStart =
+        #{
+          \set Staff.vocalName = ""
+          \once \override Staff.InstrumentName.self-alignment-X = #RIGHT
+-         \once \override Staff.InstrumentName.padding = #0
+          \once \override Staff.InstrumentName.stencil =
+          #(lambda (grob)
+             (let ((clef (ly:grob-property grob 'clef))
