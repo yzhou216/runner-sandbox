@@ -1,0 +1,81 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+name: mutopia review 1183m
+on: push
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: m
+        run: printf 'matrix=%s\n' "$(jq --compact-output . review-1183m/matrix.json)" >>"$GITHUB_OUTPUT"
+  engrave:
+    needs: setup
+    name: ${{ matrix.id }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.setup.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v31
+      - name: MutopiaProject at the commit, with the variant patch
+        env:
+          COMMIT: ${{ matrix.commit }}
+          PIECE: ${{ matrix.piece }}
+          PATCH: ${{ matrix.patch }}
+        run: |
+          top=$(cut --delimiter=/ --fields=1-2 <<<"$PIECE")
+          git clone --quiet --filter=blob:none --no-checkout https://github.com/MutopiaProject/MutopiaProject.git mp
+          git -C mp sparse-checkout set --no-cone /build-aux/ /catalog/ "/ftp/$top/"
+          git -C mp checkout --quiet "$COMMIT"
+          git -C mp log -1 --format='%H %s'
+          if [[ -n $PATCH ]]; then
+            patch --directory=mp --strip=1 --forward <"review-1183m/variants/$PATCH.patch"
+          fi
+          git -C mp status --short | head -40
+      - name: Tools
+        run: |
+          nix build --impure --out-link tools --expr '(import ./review-1183m/tools.nix).env'
+          echo "$PWD/tools/bin" >>"$GITHUB_PATH"
+      - name: Engrave and measure
+        env:
+          ID: ${{ matrix.id }}
+          PIECE: ${{ matrix.piece }}
+        run: |
+          lilypond --version | head -1
+          review-1183m/run.sh "$ID" "$PIECE" 2>&1 | tail -150
+      - name: Pack reports
+        if: always()
+        env:
+          ID: ${{ matrix.id }}
+        run: |
+          o=out/$ID
+          tar --create --gzip --file=report.tar.gz --exclude='*.outlined.pdf' --exclude='*.tsv' --exclude=lydir --exclude=pub --exclude=plain --exclude=mid "$o"
+          tar --create --file=pdf.tar "$o/plain" "$o/pub" "$o/lydir" || true
+          ls -la report.tar.gz pdf.tar
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: report-${{ matrix.id }}
+          path: report.tar.gz
+          retention-days: 5
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pdf-${{ matrix.id }}
+          path: pdf.tar
+          retention-days: 5
