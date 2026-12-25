@@ -1,0 +1,26 @@
+--- a/ftp/DiabelliA/O149/diabeli.op149.2/diabeli.op149.2.ly
++++ b/ftp/DiabelliA/O149/diabeli.op149.2/diabeli.op149.2.ly
+@@ -37,7 +37,6 @@
+      (padding . 1)
+      (stretchability . 60))
+ 
+-  top-margin = #16
+ }
+ 
+ \layout {
+@@ -45,7 +44,6 @@
+     \Score
+     % add space between staves in piano staff
+     \override StaffGrouper #'staff-staff-spacing #'padding = #5
+-    \override StaffGrouper #'staff-staff-spacing #'basic-distance = #20
+   }
+ }
+ 
+@@ -166,7 +164,6 @@
+     }
+     \alternative{
+       {
+-        \set fingeringOrientations = #'(left)
+         <g-1 c-3 e-5>1
+       }
+       { <g c e>1 }

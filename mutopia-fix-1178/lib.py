@@ -64,6 +64,22 @@ def apply_ops(lines, ops, path):
                     i += 1
             if not hit:
                 raise SystemExit(f"{path}: no block {op[1]!r}")
+        elif kind == "dlvar":
+            # Delete the lines that match op[2] in the definition of the
+            # variable op[1], from its "name =" line to the next top-level
+            # definition; op[3], if given, lists which matches (0-based)
+            var, rx = op[1], op[2]
+            starts = [i for i, l in enumerate(out) if re.match(rf"^{var}\s*=", l)]
+            if len(starts) != 1:
+                raise SystemExit(f"{path}: {len(starts)} definitions of {var}")
+            s = starts[0]
+            e = next((i for i in range(s + 1, len(out)) if re.match(r"^[A-Za-z\\]", out[i])), len(out))
+            hits = [i for i in range(s, e) if re.search(rx, out[i])]
+            if len(op) > 3:
+                hits = [hits[k] for k in op[3]]
+            if not hits:
+                raise SystemExit(f"{path}: no line of {var} matches {rx!r}")
+            drop.update(hits)
         else:
             raise SystemExit(f"unknown op {kind}")
     return [l for i, l in enumerate(out) if i not in drop]

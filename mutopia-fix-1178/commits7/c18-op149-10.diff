@@ -1,0 +1,20 @@
+diff --git a/ftp/DiabelliA/O149/op149-10/op149-10.ly b/ftp/DiabelliA/O149/op149-10/op149-10.ly
+index 7de7debe56..9f88d81410 100644
+--- a/ftp/DiabelliA/O149/op149-10/op149-10.ly
++++ b/ftp/DiabelliA/O149/op149-10/op149-10.ly
+@@ -182,7 +182,6 @@ secondoUp =  {
+     \accidentalStyle "modern"
+     \repeat volta 2 {
+       g2-1^^ b-2^^
+-      \set fingeringOrientations = #'(left)
+       d-3^^ <g, d'-3 f-5>
+       <g c e-4>4 <g c e> <a c d-3 fis-5> <a c d fis>
+       <b d-2 g-5> <b d g> <b d g> <b d g>
+@@ -253,7 +252,6 @@ secondoDown =  {
+ 
+       fis4-3 r4 g-2 r
+       d-5 fis-3 a2-1
+-      \set fingeringOrientations = #'(left)
+       <d,-3 a'-1>8 r <a-5 a'-1> r <d a'>8 r <a a'> r
+       <d-3 a'-1>8 r <a-5 a'-1> r <d a'>8 r <a a'> r
+       d8(-5 d'-1 cis-2 d-1 a-2 d-1 fis,-4 a-2)

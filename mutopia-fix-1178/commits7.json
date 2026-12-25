@@ -1,0 +1,541 @@
+[
+ {
+  "n": 1,
+  "sha": "d844299837dcfe86cd41f8a0cab6640ec5f0518e",
+  "subject": "treewide: replace \\applyMusic #unfold-repeats with \\unfoldRepeats",
+  "files": [
+   "ftp/BeethovenLv/O129/beethoven_rondo_op129/beethoven_rondo_op129-lys/beethoven_rondo_op129.ly",
+   "ftp/BrahmsJ/O39/brahms-vals3/brahms-vals3.ly",
+   "ftp/BrahmsJ/O39/brahms-vals9/brahms-vals9.ly",
+   "ftp/ChopinFF/O64/chopin_valse_op64_no1/chopin_valse_op64_no1-lys/chopin_valse_op64_no1.ly",
+   "ftp/DiabelliA/O149/diabeli.op149.1/diabeli.op149.1.ly",
+   "ftp/DiabelliA/O149/diabeli.op149.2/diabeli.op149.2.ly",
+   "ftp/DiabelliA/O149/op149-10/op149-10.ly",
+   "ftp/DiabelliA/O149/op149-11/op149-11.ly",
+   "ftp/DiabelliA/O149/op149-12/op149-12.ly",
+   "ftp/DiabelliA/O149/op149-13/op149-13.ly",
+   "ftp/DiabelliA/O149/op149-14/op149-14.ly",
+   "ftp/DiabelliA/O149/op149-15/op149-15.ly",
+   "ftp/DiabelliA/O149/op149-16/op149-16.ly",
+   "ftp/DiabelliA/O149/op149-17/op149-17.ly",
+   "ftp/DiabelliA/O149/op149-18/op149-18.ly",
+   "ftp/DiabelliA/O149/op149-19/op149-19.ly",
+   "ftp/DiabelliA/O149/op149-20/op149-20.ly",
+   "ftp/DiabelliA/O149/op149-21/op149-21.ly",
+   "ftp/DiabelliA/O149/op149-22/op149-22.ly",
+   "ftp/DiabelliA/O149/op149-23/op149-23.ly",
+   "ftp/DiabelliA/O149/op149-24/op149-24.ly",
+   "ftp/DiabelliA/O149/op149-25/op149-25.ly",
+   "ftp/DiabelliA/O149/op149-26/op149-26.ly",
+   "ftp/DiabelliA/O149/op149-27/op149-27.ly",
+   "ftp/DiabelliA/O149/op149-28/op149-28.ly",
+   "ftp/DiabelliA/O149/op149-3/op149-3.ly",
+   "ftp/DiabelliA/O149/op149-4/op149-4.ly",
+   "ftp/DiabelliA/O149/op149-5/op149-5.ly",
+   "ftp/DiabelliA/O149/op149-6/op149-6.ly",
+   "ftp/DiabelliA/O149/op149-7/op149-7.ly",
+   "ftp/DiabelliA/O149/op149-8/op149-8.ly",
+   "ftp/DiabelliA/O149/op149-9/op149-9.ly",
+   "ftp/DiabelliA/O163/diabeli.op163.s1-1/diabeli.op163.s1-1.ly",
+   "ftp/DiabelliA/O163/diabeli.op163.s1-2/diabeli.op163.s1-2.ly",
+   "ftp/DiabelliA/O163/diabeli.op163.s1-3/diabeli.op163.s1-3.ly",
+   "ftp/DiabelliA/O163/diabeli.op163.s1-4/diabeli.op163.s1-4.ly",
+   "ftp/DiabelliA/O163/diabeli.op163.s2-1/diabeli.op163.s2-1.ly",
+   "ftp/DiabelliA/O163/diabeli.op163.s2-2/diabeli.op163.s2-2.ly",
+   "ftp/DiabelliA/O163/diabeli.op163.s2-3/diabeli.op163.s2-3.ly",
+   "ftp/DiabelliA/O163/diabeli.op163.s2-4/diabeli.op163.s2-4.ly",
+   "ftp/FischerJKF/Fischer_EratoAllemande/Fischer_EratoAllemande.ly",
+   "ftp/JoplinS/maple/maple.ly",
+   "ftp/JoplinS/solace/solace-lys/joplin_solace.ly",
+   "ftp/LullyJB/LWV71/Armide/Armide-lys/score.ly"
+  ]
+ },
+ {
+  "n": 2,
+  "sha": "74516be7fded714ec21116b951430fb187fac9b5",
+  "subject": "MozartWA: update the unfoldTremolos files to LilyPond 2.26",
+  "files": [
+   "ftp/MozartWA/KV447/MozartHornConcerto3/MozartHornConcerto3-lys/tremolo.ily",
+   "ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys/defs.ily"
+  ]
+ },
+ {
+  "n": 3,
+  "sha": "20559f395596f3b6985d5bd2beed759d993f61aa",
+  "subject": "DiabelliA/O149/op149-6: replace \\deprecatedcresc with \\cresc",
+  "files": [
+   "ftp/DiabelliA/O149/op149-6/op149-6.ly"
+  ]
+ },
+ {
+  "n": 4,
+  "sha": "5d4b01ca93ecad4d210c9504b6ed921c861cbff6",
+  "subject": "DiabelliA/O149/op149-10: remove the basic-distance override of the score",
+  "files": [
+   "ftp/DiabelliA/O149/op149-10/op149-10.ly"
+  ]
+ },
+ {
+  "n": 5,
+  "sha": "2b73ec0fcbbde741a43316736d7d70bb8a878853",
+  "subject": "DiabelliA/O149/op149-14: remove the basic-distance override of the score",
+  "files": [
+   "ftp/DiabelliA/O149/op149-14/op149-14.ly"
+  ]
+ },
+ {
+  "n": 6,
+  "sha": "53d8983b1e02a822c910fc94ee8457f580ee611e",
+  "subject": "DiabelliA/O149/op149-21: remove markup-system-spacing from the score",
+  "files": [
+   "ftp/DiabelliA/O149/op149-21/op149-21.ly"
+  ]
+ },
+ {
+  "n": 7,
+  "sha": "2822e0506e3a1a7323f6840ff4fee3861d9598ae",
+  "subject": "DiabelliA/O163: remove the forced-distance overrides",
+  "files": [
+   "ftp/DiabelliA/O163/diabeli.op163.s1-1/diabeli.op163.s1-1.ly",
+   "ftp/DiabelliA/O163/diabeli.op163.s1-2/diabeli.op163.s1-2.ly",
+   "ftp/DiabelliA/O163/diabeli.op163.s1-3/diabeli.op163.s1-3.ly",
+   "ftp/DiabelliA/O163/diabeli.op163.s1-4/diabeli.op163.s1-4.ly",
+   "ftp/DiabelliA/O163/diabeli.op163.s2-1/diabeli.op163.s2-1.ly",
+   "ftp/DiabelliA/O163/diabeli.op163.s2-2/diabeli.op163.s2-2.ly",
+   "ftp/DiabelliA/O163/diabeli.op163.s2-3/diabeli.op163.s2-3.ly",
+   "ftp/DiabelliA/O163/diabeli.op163.s2-4/diabeli.op163.s2-4.ly"
+  ]
+ },
+ {
+  "n": 8,
+  "sha": "217750b2bd5a9bcbceefad84449892b94f42e5cd",
+  "subject": "MozartWA/KV495/MozartHornConcerto4: remove short-indent from the score",
+  "files": [
+   "ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys/Score.ly"
+  ]
+ },
+ {
+  "n": 9,
+  "sha": "5296202598071209eb066969681f0ea1f1972c38",
+  "subject": "DiabelliA/O163/diabeli.op163.s1-2: end the slur before the first fermata",
+  "files": [
+   "ftp/DiabelliA/O163/diabeli.op163.s1-2/diabeli.op163.s1-2.ly"
+  ]
+ },
+ {
+  "n": 10,
+  "sha": "03482f6dabb2b351aad8ac6c06d7cd9b5b24d8f3",
+  "subject": "DiabelliA/O163/diabeli.op163.s1-3: end the grace-note slurs of bar 3",
+  "files": [
+   "ftp/DiabelliA/O163/diabeli.op163.s1-3/diabeli.op163.s1-3.ly"
+  ]
+ },
+ {
+  "n": 11,
+  "sha": "3909d9aca77c175fefbd4b98e42f06327e4f2dc7",
+  "subject": "MozartWA/KV447/MozartHornConcerto3: end the bassoon 1 slur of Romanze bar 70",
+  "files": [
+   "ftp/MozartWA/KV447/MozartHornConcerto3/MozartHornConcerto3-lys/bassoon1.ily"
+  ]
+ },
+ {
+  "n": 12,
+  "sha": "9d1847e0a562371121c6eedef4ddf7f18907b5b6",
+  "subject": "MozartWA/KV495/MozartHornConcerto4: correct the viola in bar 40 of movement I",
+  "files": [
+   "ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys/ViolaMvtI.ily"
+  ]
+ },
+ {
+  "n": 13,
+  "sha": "06094cb1e89f288b01b9f9714d0dc02ec64f3c19",
+  "subject": "DiabelliA/O149/diabeli.op149.1: remove fingeringOrientations",
+  "files": [
+   "ftp/DiabelliA/O149/diabeli.op149.1/diabeli.op149.1.ly"
+  ]
+ },
+ {
+  "n": 14,
+  "sha": "ffc219cd867cb3148691222cad971f915707e790",
+  "subject": "DiabelliA/O149/diabeli.op149.2: remove fingeringOrientations",
+  "files": [
+   "ftp/DiabelliA/O149/diabeli.op149.2/diabeli.op149.2.ly"
+  ]
+ },
+ {
+  "n": 15,
+  "sha": "b9c6ec7194f08c1b7fe95d888375f31281fdd756",
+  "subject": "DiabelliA/O149/op149-3: remove fingeringOrientations",
+  "files": [
+   "ftp/DiabelliA/O149/op149-3/op149-3.ly"
+  ]
+ },
+ {
+  "n": 16,
+  "sha": "742c1d9befe9dc3a507ecab2ad53f6c76f0147fc",
+  "subject": "DiabelliA/O149/op149-6: remove fingeringOrientations",
+  "files": [
+   "ftp/DiabelliA/O149/op149-6/op149-6.ly"
+  ]
+ },
+ {
+  "n": 17,
+  "sha": "3016e15d8f3fa02a7ccf761ad57846d454543ff8",
+  "subject": "DiabelliA/O149/op149-7: remove fingeringOrientations",
+  "files": [
+   "ftp/DiabelliA/O149/op149-7/op149-7.ly"
+  ]
+ },
+ {
+  "n": 18,
+  "sha": "fc1ae1e4952e3849f35c748a56d04c0a7f480e3b",
+  "subject": "DiabelliA/O149/op149-10: remove fingeringOrientations",
+  "files": [
+   "ftp/DiabelliA/O149/op149-10/op149-10.ly"
+  ]
+ },
+ {
+  "n": 19,
+  "sha": "84aa4e00d1ad9ee6ea68629d8e952bfd8f1c5101",
+  "subject": "DiabelliA/O149/op149-12: remove fingeringOrientations",
+  "files": [
+   "ftp/DiabelliA/O149/op149-12/op149-12.ly"
+  ]
+ },
+ {
+  "n": 20,
+  "sha": "6ac382c66b32a60449d74224bb64b23863d0f097",
+  "subject": "DiabelliA/O149/op149-13: remove fingeringOrientations",
+  "files": [
+   "ftp/DiabelliA/O149/op149-13/op149-13.ly"
+  ]
+ },
+ {
+  "n": 21,
+  "sha": "65ad2cf33313b48003216169179115374edd6513",
+  "subject": "DiabelliA/O149/op149-14: remove fingeringOrientations",
+  "files": [
+   "ftp/DiabelliA/O149/op149-14/op149-14.ly"
+  ]
+ },
+ {
+  "n": 22,
+  "sha": "cedaea6a0937f35fa80532f1e0eea78bb7143a3d",
+  "subject": "DiabelliA/O149/op149-15: remove fingeringOrientations",
+  "files": [
+   "ftp/DiabelliA/O149/op149-15/op149-15.ly"
+  ]
+ },
+ {
+  "n": 23,
+  "sha": "9d00b351a9c412b5b86a09e3e9110a0ab0ae1943",
+  "subject": "DiabelliA/O149/op149-16: remove fingeringOrientations",
+  "files": [
+   "ftp/DiabelliA/O149/op149-16/op149-16.ly"
+  ]
+ },
+ {
+  "n": 24,
+  "sha": "66ff31fee7827780ab320d60f81049ea7f18c065",
+  "subject": "DiabelliA/O149/op149-17: remove fingeringOrientations",
+  "files": [
+   "ftp/DiabelliA/O149/op149-17/op149-17.ly"
+  ]
+ },
+ {
+  "n": 25,
+  "sha": "2c9a5722e137ac2323df21e469254a9721734161",
+  "subject": "DiabelliA/O149/op149-19: remove fingeringOrientations",
+  "files": [
+   "ftp/DiabelliA/O149/op149-19/op149-19.ly"
+  ]
+ },
+ {
+  "n": 26,
+  "sha": "5810888ef38788cc22a16b9bb45eaee902942157",
+  "subject": "DiabelliA/O149/op149-20: remove fingeringOrientations",
+  "files": [
+   "ftp/DiabelliA/O149/op149-20/op149-20.ly"
+  ]
+ },
+ {
+  "n": 27,
+  "sha": "aac634d0575f28975b47e87e03ac72e517581441",
+  "subject": "DiabelliA/O149/op149-21: remove fingeringOrientations",
+  "files": [
+   "ftp/DiabelliA/O149/op149-21/op149-21.ly"
+  ]
+ },
+ {
+  "n": 28,
+  "sha": "e8b98abbb39bff65e0f4a123ff4e40ce1bd05a6a",
+  "subject": "DiabelliA/O149/op149-22: remove fingeringOrientations",
+  "files": [
+   "ftp/DiabelliA/O149/op149-22/op149-22.ly"
+  ]
+ },
+ {
+  "n": 29,
+  "sha": "cffa553fa870e98b8923f342ed8d1edaade8f270",
+  "subject": "DiabelliA/O149/op149-23: remove fingeringOrientations",
+  "files": [
+   "ftp/DiabelliA/O149/op149-23/op149-23.ly"
+  ]
+ },
+ {
+  "n": 30,
+  "sha": "c5928e8970a588789389b573c28340b489fe04d4",
+  "subject": "DiabelliA/O149/op149-24: remove fingeringOrientations",
+  "files": [
+   "ftp/DiabelliA/O149/op149-24/op149-24.ly"
+  ]
+ },
+ {
+  "n": 31,
+  "sha": "f2543bd35c9a26eb1a14f0e6460ba27b82e47ef8",
+  "subject": "DiabelliA/O149/op149-25: remove fingeringOrientations",
+  "files": [
+   "ftp/DiabelliA/O149/op149-25/op149-25.ly"
+  ]
+ },
+ {
+  "n": 32,
+  "sha": "0aa03f4aef949b7e9511cca02f950ff88e631e1f",
+  "subject": "DiabelliA/O149/op149-26: remove fingeringOrientations",
+  "files": [
+   "ftp/DiabelliA/O149/op149-26/op149-26.ly"
+  ]
+ },
+ {
+  "n": 33,
+  "sha": "97fe012700d365a7b939c988ebf9a037db863cc5",
+  "subject": "DiabelliA/O149/op149-27: remove fingeringOrientations",
+  "files": [
+   "ftp/DiabelliA/O149/op149-27/op149-27.ly"
+  ]
+ },
+ {
+  "n": 34,
+  "sha": "16da57eb2dbc1e3decf2fdd8058f99426adde2e1",
+  "subject": "DiabelliA/O149/op149-28: remove fingeringOrientations",
+  "files": [
+   "ftp/DiabelliA/O149/op149-28/op149-28.ly"
+  ]
+ },
+ {
+  "n": 35,
+  "sha": "003703e671b211a2eb499acfdd2c01373458c14e",
+  "subject": "DiabelliA/O163/diabeli.op163.s1-1: remove fingeringOrientations",
+  "files": [
+   "ftp/DiabelliA/O163/diabeli.op163.s1-1/diabeli.op163.s1-1.ly"
+  ]
+ },
+ {
+  "n": 36,
+  "sha": "dbf0e9565dbb434eb190e521fb1a5cf9aab5dfbb",
+  "subject": "DiabelliA/O163/diabeli.op163.s1-2: remove fingeringOrientations",
+  "files": [
+   "ftp/DiabelliA/O163/diabeli.op163.s1-2/diabeli.op163.s1-2.ly"
+  ]
+ },
+ {
+  "n": 37,
+  "sha": "2cb4511a5918fc4707c33491404517a1c32e487b",
+  "subject": "DiabelliA/O163/diabeli.op163.s1-3: remove fingeringOrientations",
+  "files": [
+   "ftp/DiabelliA/O163/diabeli.op163.s1-3/diabeli.op163.s1-3.ly"
+  ]
+ },
+ {
+  "n": 38,
+  "sha": "3255c858b972d4673314bacf93cd52a2a51b90b1",
+  "subject": "DiabelliA/O163/diabeli.op163.s1-4: remove fingeringOrientations",
+  "files": [
+   "ftp/DiabelliA/O163/diabeli.op163.s1-4/diabeli.op163.s1-4.ly"
+  ]
+ },
+ {
+  "n": 39,
+  "sha": "94cc97fe94cde51d7a6310b64ac1a9b9977e9d9a",
+  "subject": "DiabelliA/O163/diabeli.op163.s2-2: remove fingeringOrientations",
+  "files": [
+   "ftp/DiabelliA/O163/diabeli.op163.s2-2/diabeli.op163.s2-2.ly"
+  ]
+ },
+ {
+  "n": 40,
+  "sha": "bf3378cf946b1d22d3f155b7194a1e1b51c93e77",
+  "subject": "DiabelliA/O149/op149-7: remove the direction marks of four marcatos",
+  "files": [
+   "ftp/DiabelliA/O149/op149-7/op149-7.ly"
+  ]
+ },
+ {
+  "n": 41,
+  "sha": "d6c75ff3a98a9158659c6d1b62a6acfb2f683841",
+  "subject": "DiabelliA/O149/op149-8: remove the direction marks of three marcatos",
+  "files": [
+   "ftp/DiabelliA/O149/op149-8/op149-8.ly"
+  ]
+ },
+ {
+  "n": 42,
+  "sha": "0c37ad30ce9d6acdd8afc6dbda7cd1d7125e6fc6",
+  "subject": "DiabelliA/O149/op149-10: remove the direction marks of three marcatos",
+  "files": [
+   "ftp/DiabelliA/O149/op149-10/op149-10.ly"
+  ]
+ },
+ {
+  "n": 43,
+  "sha": "99b678cb62f88aafa75f37cc5dc6a5467969bfde",
+  "subject": "JoplinS/solace: remove the extra-offset of a dynamic in partFour.ly",
+  "files": [
+   "ftp/JoplinS/solace/solace-lys/partFour.ly"
+  ]
+ },
+ {
+  "n": 44,
+  "sha": "644416ec307d39875a4024d4e5f2af6581033999",
+  "subject": "JoplinS/solace: write a plain rest in place of a positioned one in partFour.ly",
+  "files": [
+   "ftp/JoplinS/solace/solace-lys/partFour.ly"
+  ]
+ },
+ {
+  "n": 45,
+  "sha": "59a9487d39773273657930ad5d1aa12fb2524f7e",
+  "subject": "JoplinS/solace: remove a force-hshift override from partFour.ly",
+  "files": [
+   "ftp/JoplinS/solace/solace-lys/partFour.ly"
+  ]
+ },
+ {
+  "n": 46,
+  "sha": "d7c27cb63522c890bf3cc5867d34ae883aa13031",
+  "subject": "JoplinS/solace: remove a force-hshift override from partFive.ly",
+  "files": [
+   "ftp/JoplinS/solace/solace-lys/partFive.ly"
+  ]
+ },
+ {
+  "n": 47,
+  "sha": "d6f9b0d3f17ff5dfbd0795d38902aca2d62abed0",
+  "subject": "JoplinS/solace: remove a \\tieDown from partFive.ly",
+  "files": [
+   "ftp/JoplinS/solace/solace-lys/partFive.ly"
+  ]
+ },
+ {
+  "n": 48,
+  "sha": "ad0505a5328f210c6f79f0009892719bd02b4838",
+  "subject": "JoplinS/maple: write the right hand on the lower staff as \\voiceOne",
+  "files": [
+   "ftp/JoplinS/maple/maple.ly"
+  ]
+ },
+ {
+  "n": 49,
+  "sha": "9b39e9fdd54cac2651bf0d379aa3a355bfd51efb",
+  "subject": "ChopinFF/O64/chopin_valse_op64_no1: remove the manual beam of bars 122 to 124",
+  "files": [
+   "ftp/ChopinFF/O64/chopin_valse_op64_no1/chopin_valse_op64_no1-lys/sec4.ly"
+  ]
+ },
+ {
+  "n": 50,
+  "sha": "d0f58a311d6a58e41f925c8879a55bb96ca59677",
+  "subject": "MozartWA/KV495/MozartHornConcerto4: remove the direction of Solo in movement III",
+  "files": [
+   "ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys/HornMvtIII.ily"
+  ]
+ },
+ {
+  "n": 51,
+  "sha": "b7435513137a748f7e9c6a95737a6cf900af975f",
+  "subject": "DiabelliA/O149/diabeli.op149.1: remove three spacing settings",
+  "files": [
+   "ftp/DiabelliA/O149/diabeli.op149.1/diabeli.op149.1.ly"
+  ]
+ },
+ {
+  "n": 52,
+  "sha": "789942d51adf7e1de1e6d884420863701a377746",
+  "subject": "DiabelliA/O149/diabeli.op149.2: remove two spacing settings",
+  "files": [
+   "ftp/DiabelliA/O149/diabeli.op149.2/diabeli.op149.2.ly"
+  ]
+ },
+ {
+  "n": 53,
+  "sha": "c6420f4b39658fc3b2baf6c4ee8680c4411fae0e",
+  "subject": "DiabelliA/O149/op149-3: remove three spacing settings",
+  "files": [
+   "ftp/DiabelliA/O149/op149-3/op149-3.ly"
+  ]
+ },
+ {
+  "n": 54,
+  "sha": "74e165d175ea685602d00f56f797374b43db9c06",
+  "subject": "DiabelliA/O149/op149-4: remove two spacing settings",
+  "files": [
+   "ftp/DiabelliA/O149/op149-4/op149-4.ly"
+  ]
+ },
+ {
+  "n": 55,
+  "sha": "67fa2ab7ff61497436943c8e4c869355e43580c1",
+  "subject": "DiabelliA/O149/op149-7: remove the staff padding override",
+  "files": [
+   "ftp/DiabelliA/O149/op149-7/op149-7.ly"
+  ]
+ },
+ {
+  "n": 56,
+  "sha": "f0f9f0421cf90b3afa5cabf1b6a81fdce4a26586",
+  "subject": "DiabelliA/O149/op149-17: remove the staff padding override",
+  "files": [
+   "ftp/DiabelliA/O149/op149-17/op149-17.ly"
+  ]
+ },
+ {
+  "n": 57,
+  "sha": "4cdd9c0999ec5406a1a7f5eb55905a1cf868b45f",
+  "subject": "DiabelliA/O149/op149-20: remove base-shortest-duration",
+  "files": [
+   "ftp/DiabelliA/O149/op149-20/op149-20.ly"
+  ]
+ },
+ {
+  "n": 58,
+  "sha": "a4359bb71c8a93b15d9c38873fb2f13b11f7a3c6",
+  "subject": "DiabelliA/O149/op149-21: remove the staff padding override",
+  "files": [
+   "ftp/DiabelliA/O149/op149-21/op149-21.ly"
+  ]
+ },
+ {
+  "n": 59,
+  "sha": "aa44ab88efcef9bdf80503368c2ce3d829611f20",
+  "subject": "DiabelliA/O149/op149-25: remove markup-system-spacing and the staff padding override",
+  "files": [
+   "ftp/DiabelliA/O149/op149-25/op149-25.ly"
+  ]
+ },
+ {
+  "n": 60,
+  "sha": "2af4987cdabb87fdb1b2aed41b2dffb3aeb058d9",
+  "subject": "BeethovenLv/O129/beethoven_rondo_op129: remove two spacing settings",
+  "files": [
+   "ftp/BeethovenLv/O129/beethoven_rondo_op129/beethoven_rondo_op129-lys/beethoven_rondo_op129.ly"
+  ]
+ },
+ {
+  "n": 61,
+  "sha": "9be95bf31cce22bb00417d4ce39c3a4e8a28487b",
+  "subject": "JoplinS/maple: remove the system padding of the score",
+  "files": [
+   "ftp/JoplinS/maple/maple.ly"
+  ]
+ }
+]

@@ -1,0 +1,12 @@
+diff --git a/ftp/DiabelliA/O149/op149-20/op149-20.ly b/ftp/DiabelliA/O149/op149-20/op149-20.ly
+index 6c168e7142..d283ef1107 100644
+--- a/ftp/DiabelliA/O149/op149-20/op149-20.ly
++++ b/ftp/DiabelliA/O149/op149-20/op149-20.ly
+@@ -118,7 +118,6 @@ secondoUp =  {
+   \key f \major
+   \relative c' {
+     \accidentalStyle "modern"
+-    \set fingeringOrientations = #'(left)
+     \repeat volta 2 {
+       r8 <a d-2 f-4>4 <a d f>8
+       r8 <a d f>4 <a d f>8

@@ -1,0 +1,30 @@
+--- a/ftp/DiabelliA/O149/op149-3/op149-3.ly
++++ b/ftp/DiabelliA/O149/op149-3/op149-3.ly
+@@ -30,11 +30,6 @@
+      (padding . 1)
+      (stretchability . 30))
+ 
+-  system-system-spacing =
+-  #'((basic-distance . 22)
+-     (minimum-distance . 16)
+-     (padding . 1)
+-     (stretchability . 60))
+ 
+   top-margin = #16
+ }
+@@ -43,7 +38,6 @@
+     \Score
+     % add space between staves in piano staff
+     \override StaffGrouper #'staff-staff-spacing #'padding = #4
+-    \override StaffGrouper #'staff-staff-spacing #'basic-distance = #20
+   }
+ }
+ 
+@@ -262,7 +256,6 @@
+     r g-1([ <c-3 e-5> g)]
+     r a-1([ <c-3 e-5> a)]
+ 
+-    \set fingeringOrientations = #'(left)
+     r <a-1 c-2 d-4> r <a c d>
+     r <g-1 c-3 e-5> r <g c e>
+     r <g-1 b-2 f'-5> r <g b f'>

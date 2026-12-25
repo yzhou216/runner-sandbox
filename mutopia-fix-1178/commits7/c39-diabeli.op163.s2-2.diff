@@ -1,0 +1,12 @@
+diff --git a/ftp/DiabelliA/O163/diabeli.op163.s2-2/diabeli.op163.s2-2.ly b/ftp/DiabelliA/O163/diabeli.op163.s2-2/diabeli.op163.s2-2.ly
+index f59593d7e5..f0ad63ae69 100644
+--- a/ftp/DiabelliA/O163/diabeli.op163.s2-2/diabeli.op163.s2-2.ly
++++ b/ftp/DiabelliA/O163/diabeli.op163.s2-2/diabeli.op163.s2-2.ly
+@@ -186,7 +186,6 @@ secondoUp =  {
+   \key g \major
+   \relative c' {
+     #(set-accidental-style 'modern)
+-    \set fingeringOrientations = #'(left)
+ 
+     \repeat "volta" 2 {
+       % line 1

@@ -1,0 +1,29 @@
+--- a/ftp/DiabelliA/O149/diabeli.op149.2/diabeli.op149.2.ly
++++ b/ftp/DiabelliA/O149/diabeli.op149.2/diabeli.op149.2.ly
+@@ -25,17 +25,7 @@
+ \paper {
+   %  annotate-spacing = ##t
+   % add space between composer and the first staff
+-  markup-system-spacing =
+-  #'((basic-distance . 24)
+-     (minimum-distance . 12)
+-     (padding . 1)
+-     (stretchability . 30))
+-
+-  system-system-spacing =
+-  #'((basic-distance . 22)
+-     (minimum-distance . 16)
+-     (padding . 1)
+-     (stretchability . 60))
++
+ 
+   top-margin = #16
+ }
+@@ -166,7 +156,6 @@
+     }
+     \alternative{
+       {
+-        \set fingeringOrientations = #'(left)
+         <g-1 c-3 e-5>1
+       }
+       { <g c e>1 }

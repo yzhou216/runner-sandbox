@@ -1,0 +1,32 @@
+--- a/ftp/DiabelliA/O149/diabeli.op149.1/diabeli.op149.1.ly
++++ b/ftp/DiabelliA/O149/diabeli.op149.1/diabeli.op149.1.ly
+@@ -36,13 +36,11 @@
+      (padding . 1)
+      (stretchability . 60))
+ 
+-  top-margin = #16
+ }
+ \layout {
+   \context {
+     \Score
+     % add space between staves in piano staff
+-    \override StaffGrouper #'staff-staff-spacing #'padding = #5
+     \override StaffGrouper #'staff-staff-spacing #'basic-distance = #20
+   }
+ }
+@@ -99,7 +97,6 @@
+   \clef bass
+   \relative c' {
+     \accidentalStyle "modern"
+-    \set fingeringOrientations = #'(left)
+     \repeat volta 2 {
+       <g e'-4 g>2   <g b-2 g'>
+       <g c-2 g'>    <g e'-4 g>
+@@ -178,7 +175,6 @@
+     \alternative {
+       { c-.-3 g'-.-1 e-.-2 c-.-3 }
+       {
+-        \set fingeringOrientations = #'(left)
+         <c-5 c'-1>1
+       }
+     }
