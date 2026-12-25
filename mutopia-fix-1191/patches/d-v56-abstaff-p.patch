@@ -1,0 +1,12 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/staff.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/staff.ily
+index 56ef62add4..0cd38c6dd5 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/staff.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/staff.ily
+@@ -19,6 +19,7 @@ withLyrics =
+    (let ((name (symbol->string (gen-unique-context))))
+      #{  <<
+        \context Voice = $name <<
++         \set Voice . autoBeaming = ##f
+          $music
+        >>
+        \new Lyrics \lyricsto $name { $lyrics }
