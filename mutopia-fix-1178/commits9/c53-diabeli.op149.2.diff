@@ -1,0 +1,36 @@
+diff --git a/ftp/DiabelliA/O149/diabeli.op149.2/diabeli.op149.2.ly b/ftp/DiabelliA/O149/diabeli.op149.2/diabeli.op149.2.ly
+index 12170951cb..f1c127d222 100644
+--- a/ftp/DiabelliA/O149/diabeli.op149.2/diabeli.op149.2.ly
++++ b/ftp/DiabelliA/O149/diabeli.op149.2/diabeli.op149.2.ly
+@@ -40,15 +40,6 @@
+   top-margin = #16
+ }
+ 
+-\layout {
+-  \context {
+-    \Score
+-    % add space between staves in piano staff
+-    \override StaffGrouper #'staff-staff-spacing #'padding = #5
+-    \override StaffGrouper #'staff-staff-spacing #'basic-distance = #20
+-  }
+-}
+-
+ primoDynamics =  {
+   s1\p s4\< s2 s4\!
+   s1\p s1
+@@ -166,7 +157,6 @@ secondoUp =  {
+     }
+     \alternative{
+       {
+-        \set fingeringOrientations = #'(left)
+         <g-1 c-3 e-5>1
+       }
+       { <g c e>1 }
+@@ -180,7 +170,6 @@ secondoDown =  {
+   \time 4/4
+   \clef bass
+   \relative c, {
+-    \set fingeringOrientations = #'(down)
+     \repeat volta 2 {
+       c2-4( f-1
+       e-2 d4 c)
