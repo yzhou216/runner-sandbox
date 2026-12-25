@@ -1,0 +1,24 @@
+diff --git i/ftp/BeethovenLv/O111/lvb_sonate_111_1/lvb_sonate_111_1-lys/lvb_sonate_111_1_1.ly w/ftp/BeethovenLv/O111/lvb_sonate_111_1/lvb_sonate_111_1-lys/lvb_sonate_111_1_1.ly
+--- i/ftp/BeethovenLv/O111/lvb_sonate_111_1/lvb_sonate_111_1-lys/lvb_sonate_111_1_1.ly
++++ w/ftp/BeethovenLv/O111/lvb_sonate_111_1/lvb_sonate_111_1-lys/lvb_sonate_111_1_1.ly
+@@ -32,7 +32,7 @@
+   <d'! g'! b'>8\sf\staccato r8 r4 r4 << { g'4^\p( a' b' c'') } \\ { b8\rest c'8 <c' fis'>4 <d' f'> <ees' g'> } >>
+   <ees' a' c''>8..([ <d' g' b'>32]) <d' g' b'>4. r8 r4
+   \clef bass << { g4^\p } \\ { a,8\rest c8 } >> <c fis a>4( <d f b> <ees g c'>) <ees aes c'>8..( <d g b>32)
+-  <d g b>2\sustainDown <d g b>4.. <d g b>16\sustainUp <d g b>1\pp \break
++  <d g b>2\sustainDown <d g b>4.. <d g b>16\sustainUp <d g b>1\pp
+ 
+   \tempo 4 = 128
+   \setTextCresc <d g b d'>1\<^\markup { \large "Allegro con brio ed appassionato." }
+diff --git i/ftp/BeethovenLv/O111/lvb_sonate_111_1/lvb_sonate_111_1-lys/lvb_sonate_111_1_2.ly w/ftp/BeethovenLv/O111/lvb_sonate_111_1/lvb_sonate_111_1-lys/lvb_sonate_111_1_2.ly
+--- i/ftp/BeethovenLv/O111/lvb_sonate_111_1/lvb_sonate_111_1-lys/lvb_sonate_111_1_2.ly
++++ w/ftp/BeethovenLv/O111/lvb_sonate_111_1/lvb_sonate_111_1-lys/lvb_sonate_111_1_2.ly
+@@ -30,7 +30,7 @@
+     { ees4( d c) fis,8..( g,32) s1 ees,4( d, c,) fis,,8..( g,,32) g,,2 g,,2 }
+   >>
+   g,,32\pp[ aes,, g,, aes,, g,, aes,, g,, aes,,] g,,[ aes,, g,, aes,, g,, aes,, g,, aes,,]
+-  g,,[ aes,, g,, aes,, g,, aes,, g,, aes,,] g,,[ aes,, g,, aes,, g,, aes,, g,, aes,,] \break
++  g,,[ aes,, g,, aes,, g,, aes,, g,, aes,,] g,,[ aes,, g,, aes,, g,, aes,, g,, aes,,]
+ 
+   \setTextCresc g,,16\< aes,, g,, aes,, g,, aes,, g,, aes,, g,, aes,, g,, aes,, g,, aes,, g,, aes,,
+   g,, aes,, g,, aes,, g,, aes,, g,, aes,, g,, aes,, g,, aes,, g,, aes,, g,, aes,,32 b,,\!

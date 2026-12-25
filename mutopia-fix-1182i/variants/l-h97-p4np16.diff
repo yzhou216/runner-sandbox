@@ -1,0 +1,12 @@
+diff --git i/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-piano-4.ly w/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-piano-4.ly
+--- i/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-piano-4.ly
++++ w/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-piano-4.ly
+@@ -14,7 +14,7 @@
+   \override PianoStaff.VerticalAlignment #'forced-distance = #11
+ 
+   % 1st Voice
+-  \noPageBreak
++
+   \voiceOne
+   | <<
+     {

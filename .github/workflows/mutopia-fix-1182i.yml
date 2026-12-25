@@ -96,6 +96,12 @@
 # from that commit on with "Not a markup command: vskip"); every
 # Couperin state from that commit to the update, and the hwv361 staff
 # size removed at the first commit of the piece.
+# Run 8l, on branch mutopia/2026-12-25-fix-1182i-l: the breaks that bound
+# or end systems on pages that a removal commit makes compressed, removed
+# one at a time at that commit (Bach-Duet3 after the \noBreak, quart18
+# after the forced accidentals, hwv361 after the margins), and the breaks
+# of page 2 of the Letter lvb_sonate_111_1 at the base, where it is
+# compressed until the poco ritenente commit.
 name: mutopia fix 1182i
 on:
   push:
@@ -113,9 +119,8 @@ env:
   BASE_SHA: f33528d69107914819039c18d5586985cee05f07
   OLD_HEAD: 1cdb16c7dc6a472fa3b24dcc8f09023ba2aa145e
   STRICT_SHA: 4c973461104fb66b60759197b10afa16b0fdf340
-  ONLY: "r-k55 r-k56 r-k57 r-k58 r-k59 r-k60 r-k61 r-k62 r-k63 r-k64 r-k65 r-k66 r-k67 r-k68 r-k69 v-r-h96-ss"
-  STRICT_PIECES: >-
-    ftp/CouperinF/ArtDeToucherLeClavecin
+  ONLY: "v-l-h97-p4pb27 v-l-h97-p4np23 v-l-h97-p4br23 v-l-h97-p4np16 v-l-h97-p3np20 v-l-h97-p3br20 v-l-q73-v226 v-l-q73-v2115 v-l-q73-v2iii170 v-l-lvb-35 v-l-lvb-44 v-l-lvb-51 v-l-d29-35 v-l-d29-36 v-l-d29-38 v-l-d29-39 v-l-d29-40 v-l-d29-42 v-l-d29-43"
+  STRICT_PIECES: ""
   PYENV: (builtins.getFlake "github:NixOS/nixpkgs/9166c1c574e359658c018c4a8a852ded7e553a18").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-fix-1182i
   PIECES: >-
