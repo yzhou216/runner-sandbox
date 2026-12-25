@@ -100,7 +100,8 @@ locale.
   in one piece, the forced accidentals (acc-), the explicit directions
   (dir-), the font commands (font-) or the manual beams (beam-) of the
   objects that touch at the head; and the strict check.
-- Round 11: the branch rebuilt with 19 commits that remove forced
+- Round 11, <https://github.com/yzhou216/runner-sandbox/actions/runs/51801969059>:
+  the branch rebuilt with 19 commits that remove forced
   accidentals, explicit directions and manual beams found in round 10:
   for each of the 16 pieces they change, the chain from the head of
   round 10 (old-) through the update-applied states after each new
@@ -112,3 +113,17 @@ locale.
   moonlight the slur shapes that run past the right margin of page 15
   of moonlight3 (c1-), then the offsets of three markups (c2-), then
   their directions (c3-); and the strict check.
+- Round 12: variants of the update-applied state before the commits of
+  round 11 that remove forced accidentals, directions and beams, with no
+  strict check.  For each candidate removal, the state with it is
+  compared with the state without it: the offsets, padding, tie
+  positions, stem lengths, shapes and slur or tie directions that act on
+  an object that touches another (r12-o-), the forced accidentals,
+  directions, font commands and the beam of round 11 again, after the
+  offsets and padding they share a contact with (r12-544- to r12-ml-),
+  the rename of the markup command vspace in BuxWV69, NineGermanArias,
+  GloriaInExcelsisDeo and Sonataduodecima (r12-bux-, r12-nga-, r12-glo-,
+  r12-son-) and the TupletNumber stencil in place of an empty
+  tupletNumberFormatFunction in bwv1030 and bwv851a (r12-1030-,
+  r12-851-).  The scan no longer counts the tip of a bracket at the end
+  of its thin line, nor custodes on staff lines.

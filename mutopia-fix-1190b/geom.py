@@ -146,7 +146,7 @@ def glyph_class(font, name):
     n = name
     for pre, cls in (("noteheads.", "head"), ("flags.", "flag"), ("accidentals.", "acc"), ("rests.", "rest"),
                      ("dots.", "dot"), ("clefs.", "clef"), ("timesig.", "timesig"), ("brackettips.", "brtip"),
-                     ("pedal.", "pedal"), ("ties.lyric", "lyrictie")):
+                     ("pedal.", "pedal"), ("ties.lyric", "lyrictie"), ("custodes.", "custos")):
         if n.startswith(pre):
             return cls
     if n.startswith("scripts.arpeggio") or n == "scripts.trill_element" or n.startswith("scripts.trilelement"):
@@ -541,7 +541,8 @@ def page_objects(doc, page, fonts):
 
 NATURAL = set()
 for a, bs in {
-    "staff": ["head", "acc", "clef", "timesig", "rest", "flag", "stem", "bar", "beam", "curve", "arp", "brtip"],
+    "staff": ["head", "acc", "clef", "timesig", "rest", "flag", "stem", "bar", "beam", "curve", "arp", "brtip",
+              "custos"],
     # A slur or tie on a ledger line counts as a contact
     "ledger": ["head", "stem", "ledger", "rest"],
     "head": ["head"],
@@ -569,6 +570,13 @@ def natural(a, b, contact, shared_stem=False, region=None, staves=None):
         return True
     if (ca, cb) in NATURAL:
         return True
+    if {ca, cb} == {"brtip", "stem"}:
+        # The tip of a bracket at the end of its thin line, which the
+        # scan reads as a stem
+        t, s = (a, b) if ca == "brtip" else (b, a)
+        tb, sb = t["geom"].bounds, s["geom"].bounds
+        if abs(tb[0] - sb[0]) < 0.6 and min(abs(contact[1] - sb[1]), abs(contact[1] - sb[3])) < 1.0:
+            return True
     if a["sid"] is not None and a["sid"] == b["sid"] and ca == cb and ca in SPAN_WORDS:
         # Letters or digits of one word, such as "cresc.", "ppp", or "12".
         # LilyPond 2.26 also writes the glyphs of different grobs in one

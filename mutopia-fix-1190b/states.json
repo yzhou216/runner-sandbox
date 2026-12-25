@@ -1,7 +1,7 @@
 [
  {
-  "state": "old-bwv544",
-  "sha": "cf6a08d0aa6bd5abe2a3304c776d46155825bbbd",
+  "state": "r12-544-0",
+  "sha": "2a161026d5e5fa2af2bb1aac9c79f7577d34f3fc",
   "piece": "BachJS/BWV544/bwv544",
   "kind": "variant",
   "parent": "",
@@ -9,17 +9,44 @@
   "head": false
  },
  {
-  "state": "new-bwv544",
-  "sha": "f5d444c9e041bec90c647e7afb4d98be0db33d79",
+  "state": "r12-544-s",
+  "sha": "3aea42f2c98615689fa74e91b82eb1266a68217b",
   "piece": "BachJS/BWV544/bwv544",
   "kind": "variant",
-  "parent": "old-bwv544",
+  "parent": "r12-544-0",
   "patch": "",
   "head": false
  },
  {
-  "state": "old-bwv616",
-  "sha": "2c12e0588c09566a9cab9c14c5316809c7b07da9",
+  "state": "r12-544-sa3",
+  "sha": "0f1a3079654063f107d48cdd3d218a4580132ab2",
+  "piece": "BachJS/BWV544/bwv544",
+  "kind": "variant",
+  "parent": "r12-544-s",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-544-sa5",
+  "sha": "aaa315ceedd03234dacecf11900cfce0819d2c96",
+  "piece": "BachJS/BWV544/bwv544",
+  "kind": "variant",
+  "parent": "r12-544-sa3",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-544-sa5d",
+  "sha": "9e1d5315e8b9c535ca6cae44068ae4f887c124a3",
+  "piece": "BachJS/BWV544/bwv544",
+  "kind": "variant",
+  "parent": "r12-544-sa5",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-616-0",
+  "sha": "05c65e4acb4a55e16166619b5c9d67c06faac2cf",
   "piece": "BachJS/BWV616/bwv616",
   "kind": "variant",
   "parent": "",
@@ -27,17 +54,62 @@
   "head": false
  },
  {
-  "state": "new-bwv616",
-  "sha": "ba7a54092425ffebfc3cbf619b9c79fa54a1f9c4",
+  "state": "r12-616-s",
+  "sha": "f4af672e0884d7cfd1d7b7442f9ecc8587a6de28",
   "piece": "BachJS/BWV616/bwv616",
   "kind": "variant",
-  "parent": "old-bwv616",
+  "parent": "r12-616-0",
   "patch": "",
   "head": false
  },
  {
-  "state": "old-bwv618",
-  "sha": "6aa6222d485caa0ad528ab2f00391cb676806d32",
+  "state": "r12-616-sh",
+  "sha": "15a17f13eaf88967bbc3f100977093ff40594ca4",
+  "piece": "BachJS/BWV616/bwv616",
+  "kind": "variant",
+  "parent": "r12-616-s",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-616-shc",
+  "sha": "4574dc9dc136f3ebd7d89ae49f784a4ca7e1bada",
+  "piece": "BachJS/BWV616/bwv616",
+  "kind": "variant",
+  "parent": "r12-616-sh",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-616-sc",
+  "sha": "594afbe0bc60cf63d97b49cc3d0f323b8e5a378d",
+  "piece": "BachJS/BWV616/bwv616",
+  "kind": "variant",
+  "parent": "r12-616-s",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-616-shcd",
+  "sha": "f1537dbba117d8391398bd077b17b757a0158e3f",
+  "piece": "BachJS/BWV616/bwv616",
+  "kind": "variant",
+  "parent": "r12-616-shc",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-616-sd",
+  "sha": "1c592b39d75e5cdd2e92d6093f5a33d301d2ee58",
+  "piece": "BachJS/BWV616/bwv616",
+  "kind": "variant",
+  "parent": "r12-616-s",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-618-0",
+  "sha": "cf65bb46466224f6e64aa72065c424d02cb92e0d",
   "piece": "BachJS/BWV618/bwv618",
   "kind": "variant",
   "parent": "",
@@ -45,35 +117,26 @@
   "head": false
  },
  {
-  "state": "new-bwv618",
-  "sha": "13953df02d6d0e71ab1963ffdfafb286eed3aad9",
+  "state": "r12-618-x",
+  "sha": "482afd7d3ec78bb8c019eda3dfa735fa39c0fc99",
   "piece": "BachJS/BWV618/bwv618",
   "kind": "variant",
-  "parent": "old-bwv618",
+  "parent": "r12-618-0",
   "patch": "",
   "head": false
  },
  {
-  "state": "old-bwv659",
-  "sha": "ee0fcb4ce4f9761e637ca340b36afc52f2fb6b30",
-  "piece": "BachJS/BWV659/bwv659",
+  "state": "r12-618-xa",
+  "sha": "0b73f705fd844f2c78ce49d467cfa2d160b2f33e",
+  "piece": "BachJS/BWV618/bwv618",
   "kind": "variant",
-  "parent": "",
+  "parent": "r12-618-x",
   "patch": "",
   "head": false
  },
  {
-  "state": "new-bwv659",
-  "sha": "e302de5ab435c3434dc19e6014b7ad4c541e2584",
-  "piece": "BachJS/BWV659/bwv659",
-  "kind": "variant",
-  "parent": "old-bwv659",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "old-bwv662",
-  "sha": "3ae480862d6ebfa320a33df65c3143b95fa3fdcb",
+  "state": "r12-662-0",
+  "sha": "9611c30096bf694189f3ce99866dda695e3ad5b1",
   "piece": "BachJS/BWV662/bwv662",
   "kind": "variant",
   "parent": "",
@@ -81,53 +144,179 @@
   "head": false
  },
  {
-  "state": "new-bwv662",
-  "sha": "c4f267ac8274386f18b55c48699ec8a88407f5ed",
+  "state": "r12-662-t",
+  "sha": "ec2c38044f8b4e975254dcee82b10939126d516b",
   "piece": "BachJS/BWV662/bwv662",
   "kind": "variant",
-  "parent": "old-bwv662",
+  "parent": "r12-662-0",
   "patch": "",
   "head": false
  },
  {
-  "state": "old-bwv687",
-  "sha": "359a1342f58e7e0cbf4abdcb0d9c8416631e9c1f",
-  "piece": "BachJS/BWV687/bwv687",
+  "state": "r12-662-s",
+  "sha": "f98749764df8fc57c39775e1241f863e6945d7fe",
+  "piece": "BachJS/BWV662/bwv662",
+  "kind": "variant",
+  "parent": "r12-662-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-662-st",
+  "sha": "60b170b16e87fb794c9501d14cf61b5d346e0607",
+  "piece": "BachJS/BWV662/bwv662",
+  "kind": "variant",
+  "parent": "r12-662-t",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-662-o",
+  "sha": "0e135c9890bba7dcc4a273d90c32157b0852cc14",
+  "piece": "BachJS/BWV662/bwv662",
+  "kind": "variant",
+  "parent": "r12-662-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-662-r",
+  "sha": "78f01e52f2fa3ec768a7e34bed194cdd5dba9cf1",
+  "piece": "BachJS/BWV662/bwv662",
+  "kind": "variant",
+  "parent": "r12-662-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-662-or",
+  "sha": "fc7e99f16a51180a8493e6ab9823b37c25ff4c77",
+  "piece": "BachJS/BWV662/bwv662",
+  "kind": "variant",
+  "parent": "r12-662-o",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-662-a",
+  "sha": "cca3fa226be3e14fe57a394aeebc774fe3aaa9cc",
+  "piece": "BachJS/BWV662/bwv662",
+  "kind": "variant",
+  "parent": "r12-662-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-662-oa",
+  "sha": "0abe4f0bfa26161a63aa7cab21667aaa1522b69d",
+  "piece": "BachJS/BWV662/bwv662",
+  "kind": "variant",
+  "parent": "r12-662-o",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-662-ra",
+  "sha": "09567fbbf3f65c80a573869fc6dda58ff32c8ae3",
+  "piece": "BachJS/BWV662/bwv662",
+  "kind": "variant",
+  "parent": "r12-662-r",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-662-ora",
+  "sha": "012dea207a6a2477c1fe0f9e5ab8fa6c54b3e4a2",
+  "piece": "BachJS/BWV662/bwv662",
+  "kind": "variant",
+  "parent": "r12-662-or",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-659-0",
+  "sha": "ecac92184846387c016f7701b4d145bac21305a1",
+  "piece": "BachJS/BWV659/bwv659",
   "kind": "variant",
   "parent": "",
   "patch": "",
   "head": false
  },
  {
-  "state": "new-bwv687",
-  "sha": "c8b62e13bd022e34cd14b4114c4fb4eaebbe97c4",
-  "piece": "BachJS/BWV687/bwv687",
+  "state": "r12-659-x",
+  "sha": "dd7f2f3c5a1e02996b229de569dc44d286efd3a8",
+  "piece": "BachJS/BWV659/bwv659",
   "kind": "variant",
-  "parent": "old-bwv687",
+  "parent": "r12-659-0",
   "patch": "",
   "head": false
  },
  {
-  "state": "old-O17",
-  "sha": "196612408470145207b9db68539f192fb54acc1d",
-  "piece": "BeethovenLv/O17",
+  "state": "r12-659-xa",
+  "sha": "91e13958f908d371cd0582bc65fc54dce44dff53",
+  "piece": "BachJS/BWV659/bwv659",
+  "kind": "variant",
+  "parent": "r12-659-x",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-tra-0",
+  "sha": "90e4249b3de1c16acdf38b02de1febfff10bfcd7",
+  "piece": "VerdiG/Traviata_01",
   "kind": "variant",
   "parent": "",
   "patch": "",
   "head": false
  },
  {
-  "state": "new-O17",
-  "sha": "b50d5ca7f7bd9c8d0ad1b605fd99c37cc728302c",
-  "piece": "BeethovenLv/O17",
+  "state": "r12-tra-p",
+  "sha": "e7d25729f159591531bdf65168201c3c5c9d1d86",
+  "piece": "VerdiG/Traviata_01",
   "kind": "variant",
-  "parent": "old-O17",
+  "parent": "r12-tra-0",
   "patch": "",
   "head": false
  },
  {
-  "state": "old-benoit_magnificat",
-  "sha": "172886a3fe0fd189b6c132389b2679d9c48a4a81",
+  "state": "r12-tra-d",
+  "sha": "419ee682b6d90af60ec09b4955ac4f04b0885714",
+  "piece": "VerdiG/Traviata_01",
+  "kind": "variant",
+  "parent": "r12-tra-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-tra-pd",
+  "sha": "c724ef80d9f6c4b7bab63cc79185924be477ef21",
+  "piece": "VerdiG/Traviata_01",
+  "kind": "variant",
+  "parent": "r12-tra-p",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-tra-da",
+  "sha": "5f624039412976035dc45321ff13cfb016727ea3",
+  "piece": "VerdiG/Traviata_01",
+  "kind": "variant",
+  "parent": "r12-tra-d",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-tra-pda",
+  "sha": "4a715f2ad976d6186df4b52b73e7cf6a61c43e3a",
+  "piece": "VerdiG/Traviata_01",
+  "kind": "variant",
+  "parent": "r12-tra-pd",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-ben-0",
+  "sha": "fb04523b48a16753d91597c7e6dd0ce9b041e54a",
   "piece": "BenoitP/benoit_magnificat",
   "kind": "variant",
   "parent": "",
@@ -135,53 +324,107 @@
   "head": false
  },
  {
-  "state": "new-benoit_magnificat",
-  "sha": "d802441fd483298bd6da094cb8566ab9b2c3505f",
+  "state": "r12-ben-x",
+  "sha": "37bffd0dd9304efc104b9ee2240c750e03a8018a",
   "piece": "BenoitP/benoit_magnificat",
   "kind": "variant",
-  "parent": "old-benoit_magnificat",
+  "parent": "r12-ben-0",
   "patch": "",
   "head": false
  },
  {
-  "state": "old-CavalliniNo1",
-  "sha": "7abd83225e3a7caf043802e9690a9687adb82f3f",
-  "piece": "CavalliniE/CavalliniNo1",
+  "state": "r12-ben-xd",
+  "sha": "180cc40a140c53fa514b2d42c42aa5fc7d14c9bd",
+  "piece": "BenoitP/benoit_magnificat",
+  "kind": "variant",
+  "parent": "r12-ben-x",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-k379-0",
+  "sha": "a33242c6fe4b4d67a9660ce460b0d1c2d91069cb",
+  "piece": "MozartWA/KV379/k379",
   "kind": "variant",
   "parent": "",
   "patch": "",
   "head": false
  },
  {
-  "state": "new-CavalliniNo1",
-  "sha": "6a5d138932f8dce5fa8e37bf0e855ccdefa8d671",
-  "piece": "CavalliniE/CavalliniNo1",
+  "state": "r12-k379-x",
+  "sha": "2552112dc700a4f3fac63e01322d25389f96bcf7",
+  "piece": "MozartWA/KV379/k379",
   "kind": "variant",
-  "parent": "old-CavalliniNo1",
+  "parent": "r12-k379-0",
   "patch": "",
   "head": false
  },
  {
-  "state": "old-chp-10-01",
-  "sha": "30d49fe414d8a9f6157ddfe28750b750c71dd1db",
-  "piece": "ChopinFF/O10/chp-10-01",
+  "state": "r12-k379-xa",
+  "sha": "21eab52872c60fa584ae30272c648f711ec008b0",
+  "piece": "MozartWA/KV379/k379",
   "kind": "variant",
-  "parent": "",
+  "parent": "r12-k379-x",
   "patch": "",
   "head": false
  },
  {
-  "state": "new-chp-10-01",
-  "sha": "44b4bb3426aa6c979f3dad83483a9017f409d5cf",
-  "piece": "ChopinFF/O10/chp-10-01",
+  "state": "r12-k379-xa16",
+  "sha": "fd11a0c7174579aa315d9032b6fbd54dff8f691d",
+  "piece": "MozartWA/KV379/k379",
   "kind": "variant",
-  "parent": "old-chp-10-01",
+  "parent": "r12-k379-xa",
   "patch": "",
   "head": false
  },
  {
-  "state": "old-chp-10-05",
-  "sha": "17e588ffdf09b4e740116d3b995d87f157e4614b",
+  "state": "r12-k379-xar",
+  "sha": "cb49fb5dbd4833aefaddc8aaa3e2c9d76176fddf",
+  "piece": "MozartWA/KV379/k379",
+  "kind": "variant",
+  "parent": "r12-k379-xa",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-k379-xa23",
+  "sha": "0408b841324461bd3d05d9c02df2f075e18fc38e",
+  "piece": "MozartWA/KV379/k379",
+  "kind": "variant",
+  "parent": "r12-k379-xa",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-k379-xal",
+  "sha": "257f24c91eb75c930230f6b1f856aa7b86900870",
+  "piece": "MozartWA/KV379/k379",
+  "kind": "variant",
+  "parent": "r12-k379-xa",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-k379-xab",
+  "sha": "683ade9941e3f86cda2b72d6d29b3b34bec36a43",
+  "piece": "MozartWA/KV379/k379",
+  "kind": "variant",
+  "parent": "r12-k379-xa",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-k379-xa17",
+  "sha": "64e1157db1dee583ae058b18c850f54e48ca189a",
+  "piece": "MozartWA/KV379/k379",
+  "kind": "variant",
+  "parent": "r12-k379-xa",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-c5-0",
+  "sha": "5c024662807690033550cd4044adbcb9f214dd1b",
   "piece": "ChopinFF/O10/chp-10-05",
   "kind": "variant",
   "parent": "",
@@ -189,17 +432,80 @@
   "head": false
  },
  {
-  "state": "new-chp-10-05",
-  "sha": "d5e469b7cbf2fef2c6935b463eb166b497d8b335",
+  "state": "r12-c5-t",
+  "sha": "b16e985cae81cc7ff6409f5026cc4161f196e0e1",
   "piece": "ChopinFF/O10/chp-10-05",
   "kind": "variant",
-  "parent": "old-chp-10-05",
+  "parent": "r12-c5-0",
   "patch": "",
   "head": false
  },
  {
-  "state": "old-nocturne_in_b-flat_minor",
-  "sha": "4bf952c448f7df878f01dad8b3a5077c87e97e03",
+  "state": "r12-c5-ts",
+  "sha": "605ab8c8303bdf248db44bed75ca0348a572271a",
+  "piece": "ChopinFF/O10/chp-10-05",
+  "kind": "variant",
+  "parent": "r12-c5-t",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-c5-tsa",
+  "sha": "e3c081f9201366a41520e6334af4b71879214437",
+  "piece": "ChopinFF/O10/chp-10-05",
+  "kind": "variant",
+  "parent": "r12-c5-ts",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-c5-ta",
+  "sha": "9d73d28d8258e8022dfa5469311894dd0f00b90d",
+  "piece": "ChopinFF/O10/chp-10-05",
+  "kind": "variant",
+  "parent": "r12-c5-t",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-c5-tsa19",
+  "sha": "1e18b3658931c35768d1f6918eac4abb4872eeab",
+  "piece": "ChopinFF/O10/chp-10-05",
+  "kind": "variant",
+  "parent": "r12-c5-tsa",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-c5-tsa32",
+  "sha": "ea67182ec228af7489443113da141efd0f04794e",
+  "piece": "ChopinFF/O10/chp-10-05",
+  "kind": "variant",
+  "parent": "r12-c5-tsa",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-c5-tsafi",
+  "sha": "2f1a3b1b29472b436a6706b542a5550ea217d9cc",
+  "piece": "ChopinFF/O10/chp-10-05",
+  "kind": "variant",
+  "parent": "r12-c5-tsa",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-c5-tsa11",
+  "sha": "7d9c79961fc9b1a7b53a9631d40fcd2daa482e7a",
+  "piece": "ChopinFF/O10/chp-10-05",
+  "kind": "variant",
+  "parent": "r12-c5-tsa",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-noc-0",
+  "sha": "6cbe47e6fc7a4a143e7047503664450cdb5eb292",
   "piece": "ChopinFF/O9/nocturne_in_b-flat_minor",
   "kind": "variant",
   "parent": "",
@@ -207,80 +513,260 @@
   "head": false
  },
  {
-  "state": "new-noc-a",
-  "sha": "4a80a397ea316699ca0271fed7df5f4a20f41763",
+  "state": "r12-noc-x",
+  "sha": "aa965c8cd35916a8b4e1919071295263e7c82ce1",
   "piece": "ChopinFF/O9/nocturne_in_b-flat_minor",
   "kind": "variant",
-  "parent": "old-nocturne_in_b-flat_minor",
+  "parent": "r12-noc-0",
   "patch": "",
   "head": false
  },
  {
-  "state": "new-nocturne_in_b-flat_minor",
-  "sha": "e5fcd373a72db0e0acb81ca21499789fc1fcd3c3",
+  "state": "r12-noc-xq",
+  "sha": "b7240168291380d3afee5c5d6049136060fbd6eb",
   "piece": "ChopinFF/O9/nocturne_in_b-flat_minor",
   "kind": "variant",
-  "parent": "new-noc-a",
+  "parent": "r12-noc-x",
   "patch": "",
   "head": false
  },
  {
-  "state": "old-5.Inquietude",
-  "sha": "6bae6b626ffad1120bfba74e0deaf04e4b182ed0",
-  "piece": "Mendelssohn-BartholdyF/O19/5.Inquietude",
+  "state": "r12-noc-xqa",
+  "sha": "49ec8990e01f780e740488ca25f9f90633dba496",
+  "piece": "ChopinFF/O9/nocturne_in_b-flat_minor",
+  "kind": "variant",
+  "parent": "r12-noc-xq",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-noc-xqb",
+  "sha": "38a5129c5ed63ed452460dba368af509745e176d",
+  "piece": "ChopinFF/O9/nocturne_in_b-flat_minor",
+  "kind": "variant",
+  "parent": "r12-noc-xq",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-noc-xqab",
+  "sha": "af250276b6b65d182b8a3930ec26037113756cec",
+  "piece": "ChopinFF/O9/nocturne_in_b-flat_minor",
+  "kind": "variant",
+  "parent": "r12-noc-xqa",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-ml-0",
+  "sha": "d11a725074e687a662a495879c417477ce65865d",
+  "piece": "BeethovenLv/O27/moonlight",
   "kind": "variant",
   "parent": "",
   "patch": "",
   "head": false
  },
  {
-  "state": "new-5.Inquietude",
-  "sha": "17a0fba563be3236898e6fe223498554a4d327bd",
-  "piece": "Mendelssohn-BartholdyF/O19/5.Inquietude",
+  "state": "r12-ml-cp",
+  "sha": "5e707685eba654709799d434ebd52bcdb548cce9",
+  "piece": "BeethovenLv/O27/moonlight",
   "kind": "variant",
-  "parent": "old-5.Inquietude",
+  "parent": "r12-ml-0",
   "patch": "",
   "head": false
  },
  {
-  "state": "old-k379",
-  "sha": "ab7f81a7a308f90075546f1fe5ffb601f0729829",
-  "piece": "MozartWA/KV379/k379",
+  "state": "r12-ml-mt",
+  "sha": "bf5549c125355ecacc8268da15d61713ba7ae01a",
+  "piece": "BeethovenLv/O27/moonlight",
+  "kind": "variant",
+  "parent": "r12-ml-cp",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-ml-mm",
+  "sha": "1324d49cd3e1c2a370a88045970ceec2f80a6656",
+  "piece": "BeethovenLv/O27/moonlight",
+  "kind": "variant",
+  "parent": "r12-ml-mt",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-ml-mf",
+  "sha": "4529180a88302d9029c0036764ca6cae6729f843",
+  "piece": "BeethovenLv/O27/moonlight",
+  "kind": "variant",
+  "parent": "r12-ml-mm",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-ml-d",
+  "sha": "4df8b26737894c00a4ef1feb47ccb3af881dfaa9",
+  "piece": "BeethovenLv/O27/moonlight",
+  "kind": "variant",
+  "parent": "r12-ml-mf",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-s3-0",
+  "sha": "88740f67ea53cae62c1dfabe34bd4d7f6daaa41c",
+  "piece": "BeethovenLv/O55/BeethovenSymphony3",
   "kind": "variant",
   "parent": "",
   "patch": "",
   "head": false
  },
  {
-  "state": "new-k379-a",
-  "sha": "084aefa6af96d46a159d729cd3c06f8f1d21fdf2",
-  "piece": "MozartWA/KV379/k379",
+  "state": "r12-s3-dir",
+  "sha": "2f65f583ba6a825b821713ec98150b9bb134b7b5",
+  "piece": "BeethovenLv/O55/BeethovenSymphony3",
   "kind": "variant",
-  "parent": "old-k379",
+  "parent": "r12-s3-0",
   "patch": "",
   "head": false
  },
  {
-  "state": "new-k379-b",
-  "sha": "78bc82b9ba1ce185017e02c0a27b728308cf91ef",
-  "piece": "MozartWA/KV379/k379",
+  "state": "r12-s3-dirb",
+  "sha": "b59ce664a31d1658ba791f990fa5e8213d2112c2",
+  "piece": "BeethovenLv/O55/BeethovenSymphony3",
   "kind": "variant",
-  "parent": "new-k379-a",
+  "parent": "r12-s3-dir",
   "patch": "",
   "head": false
  },
  {
-  "state": "new-k379",
-  "sha": "b02fadf7b11ce5093f1c2b44dd304e4a044bad6c",
-  "piece": "MozartWA/KV379/k379",
+  "state": "r12-bux-p",
+  "sha": "d46d8024b279c342a1020c5be25692e8c378f669",
+  "piece": "BuxtehudeD/Wv69/BuxWV69",
   "kind": "variant",
-  "parent": "new-k379-b",
+  "parent": "",
   "patch": "",
   "head": false
  },
  {
-  "state": "old-k478",
-  "sha": "282f4a40910aa5ab031017b3d2094d40fb3602da",
+  "state": "r12-bux-c",
+  "sha": "5169f07e7084d86e8717dfdd83478780c52d7537",
+  "piece": "BuxtehudeD/Wv69/BuxWV69",
+  "kind": "variant",
+  "parent": "r12-bux-p",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-nga-p",
+  "sha": "696f585cb0847352a66363ac40bcad4bb3a7fc51",
+  "piece": "HandelGF/HWV202/NineGermanArias",
+  "kind": "variant",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-nga-c",
+  "sha": "52e77d41134c751f6d94eee645edca27771209e5",
+  "piece": "HandelGF/HWV202/NineGermanArias",
+  "kind": "variant",
+  "parent": "r12-nga-p",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-glo-p",
+  "sha": "449fb21fa6a364531e064d37d1cb7511420d38d5",
+  "piece": "HandelGF/HWVdeest/GloriaInExcelsisDeo",
+  "kind": "variant",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-glo-c",
+  "sha": "f3ab5391e02ebe7fae9a0f40000557e3f9287828",
+  "piece": "HandelGF/HWVdeest/GloriaInExcelsisDeo",
+  "kind": "variant",
+  "parent": "r12-glo-p",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-son-p",
+  "sha": "d0966fcec83611767dd3644457dd1173cfbf0c9c",
+  "piece": "SchmelzerJH/Sonataduodecima",
+  "kind": "variant",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-son-c",
+  "sha": "503560c6a9e0cd39f58c477d271cbfc2af119cf7",
+  "piece": "SchmelzerJH/Sonataduodecima",
+  "kind": "variant",
+  "parent": "r12-son-p",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-1030-p",
+  "sha": "d34ec53e5996de17c15102ad7ab9cb4762ef9be9",
+  "piece": "BachJS/BWV1030/bwv1030",
+  "kind": "variant",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-1030-c",
+  "sha": "4dcddb9fd8faf30e0e41cc2ea34a6a0680beecdf",
+  "piece": "BachJS/BWV1030/bwv1030",
+  "kind": "variant",
+  "parent": "r12-1030-p",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-851-p",
+  "sha": "e06e0af47180f02b973ea17deb710a6237453dc4",
+  "piece": "BachJS/BWV851/bwv851a",
+  "kind": "variant",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-851-c",
+  "sha": "e6d12505f70339ff7a95e9a365e6a60fe897d669",
+  "piece": "BachJS/BWV851/bwv851a",
+  "kind": "variant",
+  "parent": "r12-851-p",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-1030-0",
+  "sha": "c3bab2318ed658334a4223ea3166d6658305edfd",
+  "piece": "BachJS/BWV1030/bwv1030",
+  "kind": "variant",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-191-0",
+  "sha": "9a8311b41d4874b38277995d81f91278104a5739",
+  "piece": "MozartWA/KV191/kv191-bassoon-concerto",
+  "kind": "variant",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-478-0",
+  "sha": "50520aa7a2eaf95ffdf147b7b9d770ab9b4c0786",
   "piece": "MozartWA/KV478/k478",
   "kind": "variant",
   "parent": "",
@@ -288,210 +774,948 @@
   "head": false
  },
  {
-  "state": "new-k478",
-  "sha": "fc10c52bdb5aa1443eede41042a36f24641e12ec",
+  "state": "r12-617-0",
+  "sha": "713b21699293ae49621301917e5324ddcee72bfe",
+  "piece": "BachJS/BWV617/bwv617",
+  "kind": "variant",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-624-0",
+  "sha": "be99914e42c3514ae1b69ac30b63e938ee561ab4",
+  "piece": "BachJS/BWV624/bwv624",
+  "kind": "variant",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-675-0",
+  "sha": "e2f6bef2fe162857c0a6e9baf7192abc6e27c584",
+  "piece": "BachJS/BWV675/bwv675",
+  "kind": "variant",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-678-0",
+  "sha": "d988c1a6623da234961ddec55e5922aefd531d66",
+  "piece": "BachJS/BWV678/bwv678",
+  "kind": "variant",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-681-0",
+  "sha": "9368445db6be89a77e6138f6c12ba00ce48bf5fd",
+  "piece": "BachJS/BWV681/bwv681",
+  "kind": "variant",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-687-0",
+  "sha": "96614da96598a94bd584be2bcc45214c373f8c73",
+  "piece": "BachJS/BWV687/bwv687",
+  "kind": "variant",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-849-0",
+  "sha": "9c261ba65f76287285a983243ac549d6aee1de55",
+  "piece": "BachJS/BWV849/bwv849a",
+  "kind": "variant",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-851-0",
+  "sha": "fcadf0507aaf31b8489b1f13fd3f192b215d74fa",
+  "piece": "BachJS/BWV851/bwv851a",
+  "kind": "variant",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-c28-0",
+  "sha": "de9f49fd5312713aa418dd40d0ac3d53561ff32d",
+  "piece": "ChopinFF/O28/Chop-28-4a",
+  "kind": "variant",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-fs5-0",
+  "sha": "30187d5a649ea4ce8852014cb6c1fe77a5d5c584",
+  "piece": "BachJS/BWV816/french-suite-5",
+  "kind": "variant",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-hub-0",
+  "sha": "8e75ef5487d27d2527d0c72e3f332af67771140a",
+  "piece": "BachJS/BWV825/1-Partita",
+  "kind": "variant",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-inq-0",
+  "sha": "25a614e8594b4aca38cc79c6402083650e1181d3",
+  "piece": "Mendelssohn-BartholdyF/O19/5.Inquietude",
+  "kind": "variant",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-nr3-0",
+  "sha": "36e438120874ab31e914dc7b79f1297a6a7f3a37",
+  "piece": "Mendelssohn-BartholdyF/O37/nr3",
+  "kind": "variant",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-rec-0",
+  "sha": "e1982aa91cdacfcc47e3feefba46ca1be20b0c87",
+  "piece": "TarregaF/recuerdos",
+  "kind": "variant",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-tsc-0",
+  "sha": "14f4374137c69f8f0a2c1bd5fcacfed1f2c9110d",
+  "piece": "TchaikovskyPI/O37/Tschaikowsky-op37.1",
+  "kind": "variant",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-vd3-0",
+  "sha": "6288ae88fa2874494e635ce94df194f156e72181",
+  "piece": "DuyseFv/vanduyse3",
+  "kind": "variant",
+  "parent": "",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-tra-f",
+  "sha": "2e0e643379d9bdf6fd382a33818e9b20f5a7f985",
+  "piece": "VerdiG/Traviata_01",
+  "kind": "variant",
+  "parent": "r12-tra-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-1030-sd",
+  "sha": "57d26c09ff581d5d3f529e3935c09b928505a1a9",
+  "piece": "BachJS/BWV1030/bwv1030",
+  "kind": "variant",
+  "parent": "r12-1030-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-1030-tu",
+  "sha": "5066aa2cff528ee58a5c126b81bcc2a2db55aee8",
+  "piece": "BachJS/BWV1030/bwv1030",
+  "kind": "variant",
+  "parent": "r12-1030-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-191-tr",
+  "sha": "556f034a98b74555db5b7c31713ab56f118cf76f",
+  "piece": "MozartWA/KV191/kv191-bassoon-concerto",
+  "kind": "variant",
+  "parent": "r12-191-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-191-tx",
+  "sha": "b70254a5f3437cdc0794548d2d59b6ae681a440b",
+  "piece": "MozartWA/KV191/kv191-bassoon-concerto",
+  "kind": "variant",
+  "parent": "r12-191-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-478-rs15",
+  "sha": "8e9891fe52666ad49010919b722ab4f5d173d418",
   "piece": "MozartWA/KV478/k478",
   "kind": "variant",
-  "parent": "old-k478",
+  "parent": "r12-478-0",
   "patch": "",
   "head": false
  },
  {
-  "state": "old-Traviata_01",
-  "sha": "d0f5be25f28b8fb0cacf1b4ed0e7e4a4720d63e6",
-  "piece": "VerdiG/Traviata_01",
+  "state": "r12-o-478-rd",
+  "sha": "c56903590c0bf4a15a49d3399e2c10dfad6864f0",
+  "piece": "MozartWA/KV478/k478",
   "kind": "variant",
-  "parent": "",
+  "parent": "r12-478-0",
   "patch": "",
   "head": false
  },
  {
-  "state": "new-Traviata_01",
-  "sha": "5fed6f8b31bdc79fdde13919d1fcfba08159a4dd",
-  "piece": "VerdiG/Traviata_01",
+  "state": "r12-o-478-rs",
+  "sha": "aad8bbe25fbbf41cbe4f1ea1ff5dfb6828779ad8",
+  "piece": "MozartWA/KV478/k478",
   "kind": "variant",
-  "parent": "old-Traviata_01",
+  "parent": "r12-478-0",
   "patch": "",
   "head": false
  },
  {
-  "state": "acc2-bwv616",
-  "sha": "ba7a54092425ffebfc3cbf619b9c79fa54a1f9c4",
-  "piece": "BachJS/BWV616/bwv616",
+  "state": "r12-o-478-su",
+  "sha": "3e77e79944c814c47b81101d4f498548efa6975b",
+  "piece": "MozartWA/KV478/k478",
   "kind": "variant",
-  "parent": "new-bwv616",
-  "patch": "patches/acc2-bwv616.patch",
+  "parent": "r12-478-0",
+  "patch": "",
   "head": false
  },
  {
-  "state": "x1-bwv659",
-  "sha": "e302de5ab435c3434dc19e6014b7ad4c541e2584",
+  "state": "r12-o-544-bp",
+  "sha": "41db20f4cbee96ead0229e73d16512b34ff15c1e",
+  "piece": "BachJS/BWV544/bwv544",
+  "kind": "variant",
+  "parent": "r12-544-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-544-mmr",
+  "sha": "b9dad8713bfee9696f659fc540cd78f287629d67",
+  "piece": "BachJS/BWV544/bwv544",
+  "kind": "variant",
+  "parent": "r12-544-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-544-sl",
+  "sha": "385a7693a182dd87c6cda7997f73ad0d9019556f",
+  "piece": "BachJS/BWV544/bwv544",
+  "kind": "variant",
+  "parent": "r12-544-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-544-td",
+  "sha": "1287c550d8d09720f2b1e77e615da11c220a3a93",
+  "piece": "BachJS/BWV544/bwv544",
+  "kind": "variant",
+  "parent": "r12-544-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-544-ts",
+  "sha": "57e372d05b9ffe506ba91c223216b753b0b8206e",
+  "piece": "BachJS/BWV544/bwv544",
+  "kind": "variant",
+  "parent": "r12-544-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-617-std",
+  "sha": "953b126decf9059f42721777b8b36bc9ab792f89",
+  "piece": "BachJS/BWV617/bwv617",
+  "kind": "variant",
+  "parent": "r12-617-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-617-su",
+  "sha": "c15e1ac350fe3b8d5305111eef0acf55bbc5f97c",
+  "piece": "BachJS/BWV617/bwv617",
+  "kind": "variant",
+  "parent": "r12-617-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-624-x",
+  "sha": "6a8756a34e7128ba3ea3df536a57082eb1b9ce62",
+  "piece": "BachJS/BWV624/bwv624",
+  "kind": "variant",
+  "parent": "r12-624-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-659-td",
+  "sha": "0d634ad836fd813dda8fb0df1fdf80c7d7e113e3",
   "piece": "BachJS/BWV659/bwv659",
   "kind": "variant",
-  "parent": "new-bwv659",
-  "patch": "patches/x1-bwv659.patch",
-  "head": false
- },
- {
-  "state": "x2-bwv659",
-  "sha": "e302de5ab435c3434dc19e6014b7ad4c541e2584",
-  "piece": "BachJS/BWV659/bwv659",
-  "kind": "variant",
-  "parent": "x1-bwv659",
-  "patch": "patches/x2-bwv659.patch",
-  "head": false
- },
- {
-  "state": "x1-bwv662",
-  "sha": "c4f267ac8274386f18b55c48699ec8a88407f5ed",
-  "piece": "BachJS/BWV662/bwv662",
-  "kind": "variant",
-  "parent": "new-bwv662",
-  "patch": "patches/x1-bwv662.patch",
-  "head": false
- },
- {
-  "state": "x2-bwv662",
-  "sha": "c4f267ac8274386f18b55c48699ec8a88407f5ed",
-  "piece": "BachJS/BWV662/bwv662",
-  "kind": "variant",
-  "parent": "x1-bwv662",
-  "patch": "patches/x2-bwv662.patch",
-  "head": false
- },
- {
-  "state": "x3-bwv662",
-  "sha": "c4f267ac8274386f18b55c48699ec8a88407f5ed",
-  "piece": "BachJS/BWV662/bwv662",
-  "kind": "variant",
-  "parent": "x2-bwv662",
-  "patch": "patches/x3-bwv662.patch",
-  "head": false
- },
- {
-  "state": "x1-Traviata_01",
-  "sha": "5fed6f8b31bdc79fdde13919d1fcfba08159a4dd",
-  "piece": "VerdiG/Traviata_01",
-  "kind": "variant",
-  "parent": "new-Traviata_01",
-  "patch": "patches/x1-Traviata_01.patch",
-  "head": false
- },
- {
-  "state": "x2-Traviata_01",
-  "sha": "5fed6f8b31bdc79fdde13919d1fcfba08159a4dd",
-  "piece": "VerdiG/Traviata_01",
-  "kind": "variant",
-  "parent": "x1-Traviata_01",
-  "patch": "patches/x2-Traviata_01.patch",
-  "head": false
- },
- {
-  "state": "x1-chp-10-05",
-  "sha": "d5e469b7cbf2fef2c6935b463eb166b497d8b335",
-  "piece": "ChopinFF/O10/chp-10-05",
-  "kind": "variant",
-  "parent": "new-chp-10-05",
-  "patch": "patches/x1-chp-10-05.patch",
-  "head": false
- },
- {
-  "state": "x2-chp-10-05",
-  "sha": "d5e469b7cbf2fef2c6935b463eb166b497d8b335",
-  "piece": "ChopinFF/O10/chp-10-05",
-  "kind": "variant",
-  "parent": "x1-chp-10-05",
-  "patch": "patches/x2-chp-10-05.patch",
-  "head": false
- },
- {
-  "state": "x1-k379",
-  "sha": "b02fadf7b11ce5093f1c2b44dd304e4a044bad6c",
-  "piece": "MozartWA/KV379/k379",
-  "kind": "variant",
-  "parent": "new-k379",
-  "patch": "patches/x1-k379.patch",
-  "head": false
- },
- {
-  "state": "x2-k379",
-  "sha": "b02fadf7b11ce5093f1c2b44dd304e4a044bad6c",
-  "piece": "MozartWA/KV379/k379",
-  "kind": "variant",
-  "parent": "x1-k379",
-  "patch": "patches/x2-k379.patch",
-  "head": false
- },
- {
-  "state": "x3-k379",
-  "sha": "b02fadf7b11ce5093f1c2b44dd304e4a044bad6c",
-  "piece": "MozartWA/KV379/k379",
-  "kind": "variant",
-  "parent": "x2-k379",
-  "patch": "patches/x3-k379.patch",
-  "head": false
- },
- {
-  "state": "f1-k379",
-  "sha": "b02fadf7b11ce5093f1c2b44dd304e4a044bad6c",
-  "piece": "MozartWA/KV379/k379",
-  "kind": "variant",
-  "parent": "new-k379",
-  "patch": "patches/f1-k379.patch",
-  "head": false
- },
- {
-  "state": "f2-k379",
-  "sha": "b02fadf7b11ce5093f1c2b44dd304e4a044bad6c",
-  "piece": "MozartWA/KV379/k379",
-  "kind": "variant",
-  "parent": "new-k379",
-  "patch": "patches/f2-k379.patch",
-  "head": false
- },
- {
-  "state": "f3-k379",
-  "sha": "b02fadf7b11ce5093f1c2b44dd304e4a044bad6c",
-  "piece": "MozartWA/KV379/k379",
-  "kind": "variant",
-  "parent": "new-k379",
-  "patch": "patches/f3-k379.patch",
-  "head": false
- },
- {
-  "state": "moonlight-10-99dbace",
-  "sha": "99dbace5df6fa3e8703ce2d8a995980cf0ce7b0c",
-  "piece": "BeethovenLv/O27/moonlight",
-  "kind": "commit",
-  "parent": "",
+  "parent": "r12-659-0",
   "patch": "",
-  "head": true
- },
- {
-  "state": "c1-moonlight",
-  "sha": "99dbace5df6fa3e8703ce2d8a995980cf0ce7b0c",
-  "piece": "BeethovenLv/O27/moonlight",
-  "kind": "variant",
-  "parent": "moonlight-10-99dbace",
-  "patch": "patches/c1-moonlight.patch",
   "head": false
  },
  {
-  "state": "c2-moonlight",
-  "sha": "99dbace5df6fa3e8703ce2d8a995980cf0ce7b0c",
-  "piece": "BeethovenLv/O27/moonlight",
+  "state": "r12-o-662-bl",
+  "sha": "2bf31630e315c6cf97aae32c8fe1c49225d7a353",
+  "piece": "BachJS/BWV662/bwv662",
   "kind": "variant",
-  "parent": "c1-moonlight",
-  "patch": "patches/c2-moonlight.patch",
+  "parent": "r12-662-0",
+  "patch": "",
   "head": false
  },
  {
-  "state": "c3-moonlight",
-  "sha": "99dbace5df6fa3e8703ce2d8a995980cf0ce7b0c",
+  "state": "r12-o-662-rx",
+  "sha": "12f0a517aa0e6e23ef8c5456a9728f54ac832195",
+  "piece": "BachJS/BWV662/bwv662",
+  "kind": "variant",
+  "parent": "r12-662-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-662-sl",
+  "sha": "cd3ccde3e9d3eee29afb5158792e7ffbdd8ee0a1",
+  "piece": "BachJS/BWV662/bwv662",
+  "kind": "variant",
+  "parent": "r12-662-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-675-bp",
+  "sha": "52071ae8a961bd8c88b223c9a23d8d89e1477309",
+  "piece": "BachJS/BWV675/bwv675",
+  "kind": "variant",
+  "parent": "r12-675-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-675-mmr",
+  "sha": "a7692eeb57d5c3120e0df8e39fdad50e3a851523",
+  "piece": "BachJS/BWV675/bwv675",
+  "kind": "variant",
+  "parent": "r12-675-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-675-ts",
+  "sha": "36182978733bc030b8ee5bb8004ef16f03125446",
+  "piece": "BachJS/BWV675/bwv675",
+  "kind": "variant",
+  "parent": "r12-675-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-675-tu",
+  "sha": "255e731a12c25fb20c39a4ddf5842f473fdbe91e",
+  "piece": "BachJS/BWV675/bwv675",
+  "kind": "variant",
+  "parent": "r12-675-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-678-sl",
+  "sha": "08c1942f739b0bd9294387f0d56da320593adf16",
+  "piece": "BachJS/BWV678/bwv678",
+  "kind": "variant",
+  "parent": "r12-678-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-678-td",
+  "sha": "ba8c089b7dd16f047832a0bb6c6b6d038120d32b",
+  "piece": "BachJS/BWV678/bwv678",
+  "kind": "variant",
+  "parent": "r12-678-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-678-ts",
+  "sha": "78a3f4e0d5b08baedadd4c4b347e822ce9757d5f",
+  "piece": "BachJS/BWV678/bwv678",
+  "kind": "variant",
+  "parent": "r12-678-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-678-tu",
+  "sha": "e99497603fbdd09a91a77e53ace38de64cf8bfae",
+  "piece": "BachJS/BWV678/bwv678",
+  "kind": "variant",
+  "parent": "r12-678-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-681-ts",
+  "sha": "b2559030a907db67488546720d948b75f0ec0bc2",
+  "piece": "BachJS/BWV681/bwv681",
+  "kind": "variant",
+  "parent": "r12-681-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-681-x",
+  "sha": "ddb7f174ab02d2acf5885935177ad040ef5eb835",
+  "piece": "BachJS/BWV681/bwv681",
+  "kind": "variant",
+  "parent": "r12-681-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-687-hs",
+  "sha": "5f69907cf8e302f66316a20564eb6936f30c3448",
+  "piece": "BachJS/BWV687/bwv687",
+  "kind": "variant",
+  "parent": "r12-687-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-687-td",
+  "sha": "4b85c95b2d4ce4e3a6ddb625e8adf0e23337cf46",
+  "piece": "BachJS/BWV687/bwv687",
+  "kind": "variant",
+  "parent": "r12-687-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-849-th",
+  "sha": "839298ee2d651f9a697f23977a529929e25a8fe5",
+  "piece": "BachJS/BWV849/bwv849a",
+  "kind": "variant",
+  "parent": "r12-849-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-851-su",
+  "sha": "91cd2177f09f9b825f33a2c2c3ce2b9f741c1be2",
+  "piece": "BachJS/BWV851/bwv851a",
+  "kind": "variant",
+  "parent": "r12-851-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-c28-bp",
+  "sha": "0e5ff41ad64f72412fde1385d00ee7129030b105",
+  "piece": "ChopinFF/O28/Chop-28-4a",
+  "kind": "variant",
+  "parent": "r12-c28-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-c28-sl",
+  "sha": "2108d0811cd132f93db90f171db9301304248d7b",
+  "piece": "ChopinFF/O28/Chop-28-4a",
+  "kind": "variant",
+  "parent": "r12-c28-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-c28-su",
+  "sha": "4e5db69e1fef46eb8d8d89520bca9fd0d7990184",
+  "piece": "ChopinFF/O28/Chop-28-4a",
+  "kind": "variant",
+  "parent": "r12-c28-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-c28-ts",
+  "sha": "dee83e67a52a0dff315c771572cc3ec36092abb5",
+  "piece": "ChopinFF/O28/Chop-28-4a",
+  "kind": "variant",
+  "parent": "r12-c28-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-c5-fia",
+  "sha": "87c4e7dd55007cab24e77fa9f8c8c518a33f0461",
+  "piece": "ChopinFF/O10/chp-10-05",
+  "kind": "variant",
+  "parent": "r12-c5-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-c5-np",
+  "sha": "cfef087cef217b09dcde348df94c8f267e3ed051",
+  "piece": "ChopinFF/O10/chp-10-05",
+  "kind": "variant",
+  "parent": "r12-c5-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-c5-pe",
+  "sha": "a3b11cb7fe68ce4666e96c7f20441097cf8ecc02",
+  "piece": "ChopinFF/O10/chp-10-05",
+  "kind": "variant",
+  "parent": "r12-c5-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-c5-sd",
+  "sha": "17385ff93fc754771fcc701ad479b341c56979eb",
+  "piece": "ChopinFF/O10/chp-10-05",
+  "kind": "variant",
+  "parent": "r12-c5-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-fs5-rx",
+  "sha": "bb5c80b05747b68b5f7d78268e33872d030c272c",
+  "piece": "BachJS/BWV816/french-suite-5",
+  "kind": "variant",
+  "parent": "r12-fs5-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-hub-tu",
+  "sha": "2bcecb585e6d8ae1ba22ca131083f185700e2095",
+  "piece": "BachJS/BWV825/1-Partita",
+  "kind": "variant",
+  "parent": "r12-hub-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-inq-dot",
+  "sha": "eb271e83a2e42e9997ba1779c62abf425afeb8f5",
+  "piece": "Mendelssohn-BartholdyF/O19/5.Inquietude",
+  "kind": "variant",
+  "parent": "r12-inq-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-inq-sd",
+  "sha": "03adca5ed704f62897202aa7dc4d7f161b6bc9a4",
+  "piece": "Mendelssohn-BartholdyF/O19/5.Inquietude",
+  "kind": "variant",
+  "parent": "r12-inq-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-k-ld",
+  "sha": "1a5c513e6c7aa7b4f97e7ab60f2b8bbaffd86197",
+  "piece": "MozartWA/KV379/k379",
+  "kind": "variant",
+  "parent": "r12-k379-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-k-nh",
+  "sha": "d0addbc7c50ae07d2c0cd616f4db7f932a7e68d0",
+  "piece": "MozartWA/KV379/k379",
+  "kind": "variant",
+  "parent": "r12-k379-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-k-su129",
+  "sha": "60df4b80fcab487dd90205b79e5ce081531eb754",
+  "piece": "MozartWA/KV379/k379",
+  "kind": "variant",
+  "parent": "r12-k379-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-k-su23",
+  "sha": "bb05b9395815ed784e3b14964d640a38a640654a",
+  "piece": "MozartWA/KV379/k379",
+  "kind": "variant",
+  "parent": "r12-k379-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-ml1-mf",
+  "sha": "26532a8a5d28e750ba65c0db59fbdeb127a363a2",
   "piece": "BeethovenLv/O27/moonlight",
   "kind": "variant",
-  "parent": "c2-moonlight",
-  "patch": "patches/c3-moonlight.patch",
+  "parent": "r12-ml-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-ml1-psu",
+  "sha": "03949afc6f49da4b1be22b77c021c55282966201",
+  "piece": "BeethovenLv/O27/moonlight",
+  "kind": "variant",
+  "parent": "r12-ml-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-ml1-psx",
+  "sha": "617faa0a3bbe49e090aa06cdcb5c6fefaad427ea",
+  "piece": "BeethovenLv/O27/moonlight",
+  "kind": "variant",
+  "parent": "r12-ml-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-ml1-sd",
+  "sha": "9034dcc478ab5473e2595ec8a2584a0571805ac3",
+  "piece": "BeethovenLv/O27/moonlight",
+  "kind": "variant",
+  "parent": "r12-ml-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-ml2-md",
+  "sha": "70d60c4123228dc25ba88e4fe128db3a07577b5c",
+  "piece": "BeethovenLv/O27/moonlight",
+  "kind": "variant",
+  "parent": "r12-ml-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-ml2-mf",
+  "sha": "fc2fe0194d2b7883978e5eb30bbb648be53c9442",
+  "piece": "BeethovenLv/O27/moonlight",
+  "kind": "variant",
+  "parent": "r12-ml-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-ml3-bp1",
+  "sha": "d35c0faed1769e51c18a999061e18b331079eafc",
+  "piece": "BeethovenLv/O27/moonlight",
+  "kind": "variant",
+  "parent": "r12-ml-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-ml3-bp2",
+  "sha": "119cc53c48922d0f38eaf38fe74161aac2ebe476",
+  "piece": "BeethovenLv/O27/moonlight",
+  "kind": "variant",
+  "parent": "r12-ml-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-ml3-cp2",
+  "sha": "ec1d077ec03d2146e737f49bb955a1f4f7804569",
+  "piece": "BeethovenLv/O27/moonlight",
+  "kind": "variant",
+  "parent": "r12-ml-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-ml3-fx",
+  "sha": "15386e76c8765e83e1ab274b63fc6437020c1a4a",
+  "piece": "BeethovenLv/O27/moonlight",
+  "kind": "variant",
+  "parent": "r12-ml-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-ml3-gsd",
+  "sha": "1e45baa1ae68b59ffd20f84d1d089d20399bec14",
+  "piece": "BeethovenLv/O27/moonlight",
+  "kind": "variant",
+  "parent": "r12-ml-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-ml3-mf",
+  "sha": "988a8bcec6637b9442edb8b339e9a93c71a5fd90",
+  "piece": "BeethovenLv/O27/moonlight",
+  "kind": "variant",
+  "parent": "r12-ml-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-ml3-ms",
+  "sha": "3781a3f76ff0af288f599c4f377f1dcb38e9c87c",
+  "piece": "BeethovenLv/O27/moonlight",
+  "kind": "variant",
+  "parent": "r12-ml-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-ml3-mt",
+  "sha": "5586fbf02d2613c3f0a6cf8172dcc46ff2d0d5f7",
+  "piece": "BeethovenLv/O27/moonlight",
+  "kind": "variant",
+  "parent": "r12-ml-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-ml3-sd",
+  "sha": "8c5ee8af7c365d2993faf7b2fc04837999ec71de",
+  "piece": "BeethovenLv/O27/moonlight",
+  "kind": "variant",
+  "parent": "r12-ml-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-ml3-sdir",
+  "sha": "0cf32db2225c959eef40653b9568d3087d7e1a8c",
+  "piece": "BeethovenLv/O27/moonlight",
+  "kind": "variant",
+  "parent": "r12-ml-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-ml3-thg",
+  "sha": "0d65b632c424ae31b36ae3382659eab5c0b361ac",
+  "piece": "BeethovenLv/O27/moonlight",
+  "kind": "variant",
+  "parent": "r12-ml-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-ml3-tsu",
+  "sha": "bca3ea4f875503435431655a653651ae34eb2cf2",
+  "piece": "BeethovenLv/O27/moonlight",
+  "kind": "variant",
+  "parent": "r12-ml-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-ml3-ttd",
+  "sha": "ec5bf1f29491fa56e670b1397886e8a406d815bc",
+  "piece": "BeethovenLv/O27/moonlight",
+  "kind": "variant",
+  "parent": "r12-ml-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-noc-hp",
+  "sha": "f80496943f520bb0c3a2a837385b563be5f31d71",
+  "piece": "ChopinFF/O9/nocturne_in_b-flat_minor",
+  "kind": "variant",
+  "parent": "r12-noc-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-noc-sd",
+  "sha": "645efae9bf6233ad136dade88acf1389444d1b56",
+  "piece": "ChopinFF/O9/nocturne_in_b-flat_minor",
+  "kind": "variant",
+  "parent": "r12-noc-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-noc-tx89",
+  "sha": "d75dd4efec653571fafb06b8353b2cb4930fc0df",
+  "piece": "ChopinFF/O9/nocturne_in_b-flat_minor",
+  "kind": "variant",
+  "parent": "r12-noc-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-nr3-mmr",
+  "sha": "26d346db3408585fad912199b9c0b6b7c0c123d2",
+  "piece": "Mendelssohn-BartholdyF/O37/nr3",
+  "kind": "variant",
+  "parent": "r12-nr3-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-nr3-std",
+  "sha": "122de6479214d4ffa076eeb9b9e20d5cd258d588",
+  "piece": "Mendelssohn-BartholdyF/O37/nr3",
+  "kind": "variant",
+  "parent": "r12-nr3-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-nr3-su1055",
+  "sha": "b1175836068be131a9aca84a80908096442da5cf",
+  "piece": "Mendelssohn-BartholdyF/O37/nr3",
+  "kind": "variant",
+  "parent": "r12-nr3-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-nr3-su293",
+  "sha": "26fa0daaffd7c291b607fc8ec6ca17d68ca580bf",
+  "piece": "Mendelssohn-BartholdyF/O37/nr3",
+  "kind": "variant",
+  "parent": "r12-nr3-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-nr3-tu",
+  "sha": "a3faa9514a04b2e744c9675eb3fe8748ba7ed49b",
+  "piece": "Mendelssohn-BartholdyF/O37/nr3",
+  "kind": "variant",
+  "parent": "r12-nr3-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-rec-mf",
+  "sha": "4559d569a7062f64037c9e42a7baaa9348385ac9",
+  "piece": "TarregaF/recuerdos",
+  "kind": "variant",
+  "parent": "r12-rec-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-rec-ms",
+  "sha": "c73aef7607ca822dc8170545b7b55e833eaed31e",
+  "piece": "TarregaF/recuerdos",
+  "kind": "variant",
+  "parent": "r12-rec-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-rec-sd",
+  "sha": "decddb1f75ce72440b212a74dbb3a77af81433f6",
+  "piece": "TarregaF/recuerdos",
+  "kind": "variant",
+  "parent": "r12-rec-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-sym-sa",
+  "sha": "7da04cf46909efe992469ecb71d76349ccbefd71",
+  "piece": "BeethovenLv/O55/BeethovenSymphony3",
+  "kind": "variant",
+  "parent": "r12-s3-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-tra-as",
+  "sha": "f39a438195d632da1ea6d37e9c8b394acd39d0de",
+  "piece": "VerdiG/Traviata_01",
+  "kind": "variant",
+  "parent": "r12-tra-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-tra-f288",
+  "sha": "a1a8217e08aed9595bab32831ace5976c936b170",
+  "piece": "VerdiG/Traviata_01",
+  "kind": "variant",
+  "parent": "r12-tra-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-tra-ped",
+  "sha": "de7217f7a59fabc8f52f4d9e25edba3739c3d30c",
+  "piece": "VerdiG/Traviata_01",
+  "kind": "variant",
+  "parent": "r12-tra-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-tsc-hs",
+  "sha": "afe1855326b3d551fc897bfbfecb38f74850e37a",
+  "piece": "TchaikovskyPI/O37/Tschaikowsky-op37.1",
+  "kind": "variant",
+  "parent": "r12-tsc-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-tsc-s117",
+  "sha": "a85ba9ed3370313c120f8d4550b5d8a8635e82af",
+  "piece": "TchaikovskyPI/O37/Tschaikowsky-op37.1",
+  "kind": "variant",
+  "parent": "r12-tsc-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-tsc-sd",
+  "sha": "5c565cdb1e42c7f816123944df44123bc088eb51",
+  "piece": "TchaikovskyPI/O37/Tschaikowsky-op37.1",
+  "kind": "variant",
+  "parent": "r12-tsc-0",
+  "patch": "",
+  "head": false
+ },
+ {
+  "state": "r12-o-vd3-tx",
+  "sha": "63d8d17d59863be76708099dc745dea862c9b793",
+  "piece": "DuyseFv/vanduyse3",
+  "kind": "variant",
+  "parent": "r12-vd3-0",
+  "patch": "",
   "head": false
  }
 ]
