@@ -1,0 +1,764 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AABflore/score-basse-continue.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AABflore/score-basse-continue.ily
+index 0e4f8cc..50aa2a0 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AABflore/score-basse-continue.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AABflore/score-basse-continue.ily
+@@ -9,5 +9,5 @@
+       \includeFigures "chiffres"
+     >>
+   >>
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AABflore/score-voix.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AABflore/score-voix.ily
+index 5f60c0a..541a73b 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AABflore/score-voix.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AABflore/score-voix.ily
+@@ -3,5 +3,5 @@
+     \characterName \markup Flore
+     \global \clef "vbas-dessus" \includeNotes "flore"
+   >> \includeLyrics "paroles"
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAEvertumnePalaemon/score-voix.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAEvertumnePalaemon/score-voix.ily
+index d7ceee0..a2adc9a 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAEvertumnePalaemon/score-voix.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAEvertumnePalaemon/score-voix.ily
+@@ -19,5 +19,5 @@
+       \new Lyrics \lyricsto "palaemon" { \includeLyrics "paroles-palaemon2" }
+     >>
+   >>
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAGflore/score-basse-continue.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAGflore/score-basse-continue.ily
+index 2e82c3d..a165e02 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAGflore/score-basse-continue.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAGflore/score-basse-continue.ily
+@@ -13,5 +13,5 @@
+       \includeFigures "chiffres"
+     >>
+   >>
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAGflore/score-voix.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAGflore/score-voix.ily
+index 1fab11e..d2b4e29 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAGflore/score-voix.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAGflore/score-voix.ily
+@@ -7,5 +7,5 @@
+     \new Lyrics \lyricsto "flore" { \includeLyrics "paroles1" }
+     \new Lyrics \lyricsto "flore" { \includeLyrics "paroles2" }
+   >>
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAHvenus/score-basse-continue.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAHvenus/score-basse-continue.ily
+index 27555fb..1eeb8c3 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAHvenus/score-basse-continue.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAHvenus/score-basse-continue.ily
+@@ -9,5 +9,5 @@
+       \includeFigures "chiffres"
+     >>
+   >>
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAHvenus/score-voix.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAHvenus/score-voix.ily
+index 2aa88fb..bf22ab4 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAHvenus/score-voix.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAHvenus/score-voix.ily
+@@ -3,5 +3,5 @@
+     \characterName \markup Vénus
+     \global \clef "vbas-dessus" \includeNotes "venus"
+   >> \includeLyrics "paroles"
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAJvenus/score-basse-continue.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAJvenus/score-basse-continue.ily
+index 27555fb..1eeb8c3 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAJvenus/score-basse-continue.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAJvenus/score-basse-continue.ily
+@@ -9,5 +9,5 @@
+       \includeFigures "chiffres"
+     >>
+   >>
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAJvenus/score-voix.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAJvenus/score-voix.ily
+index 2aa88fb..bf22ab4 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAJvenus/score-voix.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/AAJvenus/score-voix.ily
+@@ -3,5 +3,5 @@
+     \characterName \markup Vénus
+     \global \clef "vbas-dessus" \includeNotes "venus"
+   >> \includeLyrics "paroles"
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BDApsycheRoi/score-basse-continue.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BDApsycheRoi/score-basse-continue.ily
+index 9c0feb6..1f5840b 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BDApsycheRoi/score-basse-continue.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BDApsycheRoi/score-basse-continue.ily
+@@ -13,7 +13,7 @@
+         s1*3
+         s1*4
+         s1*3
+-        s2.\noBreak s1\noBreak s1\noBreak s1
++        s2. s1 s1\noBreak s1
+ 
+         s1 s2.*2
+         s2. s2.\noBreak s1
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CABvulcain/score-basse-continue.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CABvulcain/score-basse-continue.ily
+index faa3f8d..42e3402 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CABvulcain/score-basse-continue.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CABvulcain/score-basse-continue.ily
+@@ -9,5 +9,5 @@
+       \includeFigures "chiffres"
+     >>
+   >>
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CABvulcain/score-voix.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CABvulcain/score-voix.ily
+index bef32fb..40d684a 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CABvulcain/score-voix.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CABvulcain/score-voix.ily
+@@ -3,5 +3,5 @@
+     \characterName \markup Vulcain
+     \global \clef "vhaute-contre" \includeNotes "vulcain"
+   >> \includeLyrics "paroles"
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CBAvulcainZephir/score-basse-continue.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CBAvulcainZephir/score-basse-continue.ily
+index b9238df..9ae6029 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CBAvulcainZephir/score-basse-continue.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CBAvulcainZephir/score-basse-continue.ily
+@@ -6,7 +6,7 @@
+     \new Staff <<
+       \global \clef "basse" \includeNotes "basse"
+       \includeFigures "chiffres"
+-      { s1*2 s2. s1 s1*2 s2.*34 \pageBreak }
++      { s1*2 s2. s1 s1*2 s2.*34 }
+     >>
+   >>
+   \layout { }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CBCvulcain/score-basse-continue.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CBCvulcain/score-basse-continue.ily
+index 79fc12c..98143df 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CBCvulcain/score-basse-continue.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CBCvulcain/score-basse-continue.ily
+@@ -6,5 +6,5 @@
+     >> \includeLyrics "paroles"
+     \new Staff << \global \clef "basse" \includeNotes "basse" >>
+   >>
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CBCvulcain/score-voix.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CBCvulcain/score-voix.ily
+index bef32fb..40d684a 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CBCvulcain/score-voix.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CBCvulcain/score-voix.ily
+@@ -3,5 +3,5 @@
+     \characterName \markup Vulcain
+     \global \clef "vhaute-contre" \includeNotes "vulcain"
+   >> \includeLyrics "paroles"
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CDApsyche/score-basse-continue.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CDApsyche/score-basse-continue.ily
+index 4c3276c..7041712 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CDApsyche/score-basse-continue.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CDApsyche/score-basse-continue.ily
+@@ -9,5 +9,5 @@
+       \includeFigures "chiffres"
+     >>
+   >>
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CDApsyche/score-voix.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CDApsyche/score-voix.ily
+index ed96b92..c057e6e 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CDApsyche/score-voix.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CDApsyche/score-voix.ily
+@@ -3,5 +3,5 @@
+     \characterName \markup Psyche
+     \global \clef "vbas-dessus" \includeNotes "psyche"
+   >> \includeLyrics "paroles"
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFDamour/score-basse-continue.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFDamour/score-basse-continue.ily
+index 50f0a6b..7a216ae 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFDamour/score-basse-continue.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFDamour/score-basse-continue.ily
+@@ -9,5 +9,5 @@
+       \includeFigures "chiffres"
+     >>
+   >>
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFDamour/score-voix.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFDamour/score-voix.ily
+index 61fef46..a4c443f 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFDamour/score-voix.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFDamour/score-voix.ily
+@@ -3,5 +3,5 @@
+     \characterName \markup "L'Amour"
+     \global \clef "vhaute-contre" \includeNotes "amour"
+   >> \includeLyrics "paroles"
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFFnymphe/score-basse-continue.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFFnymphe/score-basse-continue.ily
+index 1468757..c592d0b 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFFnymphe/score-basse-continue.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFFnymphe/score-basse-continue.ily
+@@ -9,5 +9,5 @@
+     >> \includeLyrics "paroles"
+     \new Staff << \global \clef "basse" \includeNotes "basse" >>
+   >>
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFFnymphe/score-voix.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFFnymphe/score-voix.ily
+index 1f8cc10..c02f38c 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFFnymphe/score-voix.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFFnymphe/score-voix.ily
+@@ -6,5 +6,5 @@
+     }
+     \global \clef "vbas-dessus" \includeNotes "nymphe"
+   >> \includeLyrics "paroles"
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFGnymphes/score-voix.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFGnymphes/score-voix.ily
+index 29590df..2f0bbb4 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFGnymphes/score-voix.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFGnymphes/score-voix.ily
+@@ -9,5 +9,5 @@
+       \global \clef "vbas-dessus" \includeNotes "nymphe2"
+     >> \includeLyrics "paroles2"
+   >>
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/DABvenus/score-basse-continue.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/DABvenus/score-basse-continue.ily
+index 020b28f..65c8469 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/DABvenus/score-basse-continue.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/DABvenus/score-basse-continue.ily
+@@ -9,5 +9,5 @@
+       \includeFigures "chiffres"
+     >>
+   >>
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/DABvenus/score-voix.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/DABvenus/score-voix.ily
+index 451b786..9d907f6 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/DABvenus/score-voix.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/DABvenus/score-voix.ily
+@@ -3,5 +3,5 @@
+     \characterName \markup Vénus
+     \global { \clef "vbas-dessus" \includeNotes "venus" s4 }
+   >> \includeLyrics "paroles"
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/DBApsyche/score-basse-continue.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/DBApsyche/score-basse-continue.ily
+index 87cc675..0d0a334 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/DBApsyche/score-basse-continue.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/DBApsyche/score-basse-continue.ily
+@@ -9,5 +9,5 @@
+       \includeFigures "chiffres"
+     >>
+   >>
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/DBApsyche/score-voix.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/DBApsyche/score-voix.ily
+index ae211b7..d861633 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/DBApsyche/score-voix.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/DBApsyche/score-voix.ily
+@@ -3,5 +3,5 @@
+     \characterName \markup Psyché
+     \global \clef "vbas-dessus" \includeNotes "psyche"
+   >> \includeLyrics "paroles"
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/DDApsyche/score-basse-continue.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/DDApsyche/score-basse-continue.ily
+index 2891b60..1df29cc 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/DDApsyche/score-basse-continue.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/DDApsyche/score-basse-continue.ily
+@@ -10,5 +10,5 @@
+       { s2. s1 s1*3 s1 s2. s1*2 s2.*3 s1 s1\pageBreak }
+     >>
+   >>
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/DDApsyche/score-voix.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/DDApsyche/score-voix.ily
+index ed96b92..c057e6e 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/DDApsyche/score-voix.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/DDApsyche/score-voix.ily
+@@ -3,5 +3,5 @@
+     \characterName \markup Psyche
+     \global \clef "vbas-dessus" \includeNotes "psyche"
+   >> \includeLyrics "paroles"
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/DECpsyche/score-basse-continue.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/DECpsyche/score-basse-continue.ily
+index 87cc675..0d0a334 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/DECpsyche/score-basse-continue.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/DECpsyche/score-basse-continue.ily
+@@ -9,5 +9,5 @@
+       \includeFigures "chiffres"
+     >>
+   >>
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/DECpsyche/score-voix.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/DECpsyche/score-voix.ily
+index ae211b7..d861633 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/DECpsyche/score-voix.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/DECpsyche/score-voix.ily
+@@ -3,5 +3,5 @@
+     \characterName \markup Psyché
+     \global \clef "vbas-dessus" \includeNotes "psyche"
+   >> \includeLyrics "paroles"
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EABpsyche/score-basse-continue.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EABpsyche/score-basse-continue.ily
+index 87cc675..0d0a334 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EABpsyche/score-basse-continue.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EABpsyche/score-basse-continue.ily
+@@ -9,5 +9,5 @@
+       \includeFigures "chiffres"
+     >>
+   >>
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EABpsyche/score-voix.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EABpsyche/score-voix.ily
+index ae211b7..d861633 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EABpsyche/score-voix.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EABpsyche/score-voix.ily
+@@ -3,5 +3,5 @@
+     \characterName \markup Psyché
+     \global \clef "vbas-dessus" \includeNotes "psyche"
+   >> \includeLyrics "paroles"
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EACpsyche/score-basse-continue.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EACpsyche/score-basse-continue.ily
+index 87cc675..0d0a334 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EACpsyche/score-basse-continue.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EACpsyche/score-basse-continue.ily
+@@ -9,5 +9,5 @@
+       \includeFigures "chiffres"
+     >>
+   >>
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EACpsyche/score-voix.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EACpsyche/score-voix.ily
+index ae211b7..d861633 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EACpsyche/score-voix.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EACpsyche/score-voix.ily
+@@ -3,5 +3,5 @@
+     \characterName \markup Psyché
+     \global \clef "vbas-dessus" \includeNotes "psyche"
+   >> \includeLyrics "paroles"
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAEfuries/score-voix.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAEfuries/score-voix.ily
+index 06ff0ca..fd2d402 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAEfuries/score-voix.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAEfuries/score-voix.ily
+@@ -13,5 +13,5 @@
+       \global \clef "vbasse" \includeNotes "furie3"
+     >> \includeLyrics "paroles3"
+   >>
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAHair/global.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAHair/global.ily
+index 1b7464e..13557d2 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAHair/global.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAHair/global.ily
+@@ -1,5 +1,4 @@
+ \oldKey re \minor
+ \newKey sol \minor
+ \time 2/2 s1*15 \alternatives s1 s1
+-\break
+ \time 2/2 s1*17 \bar ":|."
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAJfuries/score-voix.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAJfuries/score-voix.ily
+index e1ad429..34927fd 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAJfuries/score-voix.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAJfuries/score-voix.ily
+@@ -13,5 +13,5 @@
+       \global \clef "vbasse" \includeNotes "furie3"
+     >> \includeLyrics "paroles"
+   >>
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAKnymphesPsyche/score-basse-continue.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAKnymphesPsyche/score-basse-continue.ily
+index d3d3d34..c34e9d9 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAKnymphesPsyche/score-basse-continue.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAKnymphesPsyche/score-basse-continue.ily
+@@ -13,7 +13,7 @@
+       \global \clef "basse" \includeNotes "basse"
+       {
+         s2. s1*6 s1*2 s2. s1 s1*2 s2.*2 s1 \pageBreak
+-        s1*3 s2.*2 s1 s2.*41 s1*2 s1 s1 s1 s1*6 s1 s1 \pageBreak
++        s1*3 s2.*2 s1 s2.*41 s1*2 s1 s1 s1 s1*6 s1 s1
+         s1*27 s2.*2
+       }
+     >>
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAKnymphesPsyche/score-voix.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAKnymphesPsyche/score-voix.ily
+index 03ae847..b556d50 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAKnymphesPsyche/score-voix.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAKnymphesPsyche/score-voix.ily
+@@ -13,5 +13,5 @@
+       \global \clef "vbas-dessus" \includeNotes "psyche"
+     >> \includeLyrics "paroles"
+   >>
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FABpsyche/score-basse-continue.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FABpsyche/score-basse-continue.ily
+index 983e7c6..d1ef902 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FABpsyche/score-basse-continue.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FABpsyche/score-basse-continue.ily
+@@ -6,5 +6,5 @@
+     >> \includeLyrics "paroles"
+     \new Staff << \global \clef "basse" \includeNotes "basse" >>
+   >>
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FABpsyche/score-voix.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FABpsyche/score-voix.ily
+index ae211b7..d861633 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FABpsyche/score-voix.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FABpsyche/score-voix.ily
+@@ -3,5 +3,5 @@
+     \characterName \markup Psyché
+     \global \clef "vbas-dessus" \includeNotes "psyche"
+   >> \includeLyrics "paroles"
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDCjupiter/score-basse-continue.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDCjupiter/score-basse-continue.ily
+index 645c847..8ba8bd0 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDCjupiter/score-basse-continue.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDCjupiter/score-basse-continue.ily
+@@ -6,5 +6,5 @@
+     >> \includeLyrics "paroles"
+     \new Staff << \global \clef "basse" \includeNotes "basse" >>
+   >>
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDCjupiter/score-voix.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDCjupiter/score-voix.ily
+index 2d9ee27..1497f59 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDCjupiter/score-voix.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDCjupiter/score-voix.ily
+@@ -3,5 +3,5 @@
+     \characterName \markup Jupiter
+     \global \clef "vbasse" \includeNotes "jupiter"
+   >> \includeLyrics "paroles"
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDEapollon/score-basse-continue.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDEapollon/score-basse-continue.ily
+index 5ed2bd0..5f9cbdc 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDEapollon/score-basse-continue.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDEapollon/score-basse-continue.ily
+@@ -6,5 +6,5 @@
+     >> \includeLyrics "paroles"
+     \new Staff << \global \clef "basse" \includeNotes "basse" >>
+   >>
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDEapollon/score-voix.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDEapollon/score-voix.ily
+index c3dba11..ccdd85d 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDEapollon/score-voix.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDEapollon/score-voix.ily
+@@ -3,5 +3,5 @@
+     \characterName \markup Apollon
+     \global \clef "vhaute-contre" \includeNotes "apollon"
+   >> \includeLyrics "paroles"
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDHbacchus/score-basse-continue.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDHbacchus/score-basse-continue.ily
+index 30e8827..b4fa590 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDHbacchus/score-basse-continue.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDHbacchus/score-basse-continue.ily
+@@ -6,5 +6,5 @@
+     >> \includeLyrics "paroles"
+     \new Staff << \global \clef "basse" \includeNotes "basse" >>
+   >>
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDHbacchus/score-voix.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDHbacchus/score-voix.ily
+index 308376f..6fa5e85 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDHbacchus/score-voix.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDHbacchus/score-voix.ily
+@@ -3,5 +3,5 @@
+     \characterName \markup Bacchus
+     \global \clef "vbasse-taille" \includeNotes "bacchus"
+   >> \includeLyrics "paroles"
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDImome/score-basse-continue.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDImome/score-basse-continue.ily
+index ba5ae46..9265110 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDImome/score-basse-continue.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDImome/score-basse-continue.ily
+@@ -6,5 +6,5 @@
+     >> \includeLyrics "paroles"
+     \new Staff << \global \clef "basse" \includeNotes "basse" >>
+   >>
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDImome/score-voix.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDImome/score-voix.ily
+index b1f3f77..2254d1f 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDImome/score-voix.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDImome/score-voix.ily
+@@ -3,5 +3,5 @@
+     \characterName \markup Mome
+     \global \clef "vbasse" \includeNotes "mome"
+   >> \includeLyrics "paroles"
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDJmars/score-basse-continue.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDJmars/score-basse-continue.ily
+index 1aaaed0..e817287 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDJmars/score-basse-continue.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDJmars/score-basse-continue.ily
+@@ -6,5 +6,5 @@
+     >> \includeLyrics "paroles"
+     \new Staff << \global \clef "basse" \includeNotes "basse" >>
+   >>
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDJmars/score-voix.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDJmars/score-voix.ily
+index 2b6df07..7db3ba4 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDJmars/score-voix.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDJmars/score-voix.ily
+@@ -3,5 +3,5 @@
+     \characterName \markup Mars
+     \global \clef "basse" \includeNotes "mars"
+   >> \includeLyrics "paroles"
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDMapollon/score-basse-continue.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDMapollon/score-basse-continue.ily
+index 1a781fe..c34b9cc 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDMapollon/score-basse-continue.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDMapollon/score-basse-continue.ily
+@@ -10,5 +10,5 @@
+     >>
+     \new Staff << \global \clef "basse" \includeNotes "basse" >>
+   >>
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDMapollon/score-voix.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDMapollon/score-voix.ily
+index c4ff34d..7ff29ce 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDMapollon/score-voix.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDMapollon/score-voix.ily
+@@ -7,5 +7,5 @@
+     \new Lyrics \lyricsto "apollon" { \includeLyrics "paroles1" }
+     \new Lyrics \lyricsto "apollon" { \includeLyrics "paroles2" }
+   >>
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDQbacchus/score-basse-continue.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDQbacchus/score-basse-continue.ily
+index 6069565..e7f6192 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDQbacchus/score-basse-continue.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDQbacchus/score-basse-continue.ily
+@@ -6,5 +6,5 @@
+     >> \includeLyrics "paroles"
+     \new Staff << \global \clef "basse" \includeNotes "basse" >>
+   >>
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDQbacchus/score-voix.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDQbacchus/score-voix.ily
+index 7ef7d19..2e8752a 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDQbacchus/score-voix.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDQbacchus/score-voix.ily
+@@ -3,5 +3,5 @@
+     \characterName \markup Bacchus
+     \global \clef "vtaille" \includeNotes "bacchus"
+   >> \includeLyrics "paroles"
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDSsilene/score-basse-continue.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDSsilene/score-basse-continue.ily
+index 8b96abf..0a26af8 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDSsilene/score-basse-continue.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDSsilene/score-basse-continue.ily
+@@ -11,5 +11,5 @@
+     >>
+     \new Staff << \global \clef "basse" \includeNotes "basse" >>
+   >>
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDSsilene/score-voix.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDSsilene/score-voix.ily
+index b91deab..8439bc3 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDSsilene/score-voix.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDSsilene/score-voix.ily
+@@ -7,5 +7,5 @@
+     \new Lyrics \lyricsto "silene" { \includeLyrics "paroles1" }
+     \new Lyrics \lyricsto "silene" { \includeLyrics "paroles2" }
+   >>
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDVmome/score-basse-continue.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDVmome/score-basse-continue.ily
+index ba5ae46..9265110 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDVmome/score-basse-continue.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDVmome/score-basse-continue.ily
+@@ -6,5 +6,5 @@
+     >> \includeLyrics "paroles"
+     \new Staff << \global \clef "basse" \includeNotes "basse" >>
+   >>
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDVmome/score-voix.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDVmome/score-voix.ily
+index b1f3f77..2254d1f 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDVmome/score-voix.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/FDVmome/score-voix.ily
+@@ -3,5 +3,5 @@
+     \characterName \markup Mome
+     \global \clef "vbasse" \includeNotes "mome"
+   >> \includeLyrics "paroles"
+-  \layout { indent = \largeindent }
++  \layout { }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly
+index c00373a..eccd72f 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/part.ly
+@@ -92,7 +92,6 @@
+     page \page-refII #'AACchoeur .
+   }
+ }
+-%{ ======== %} \partPageBreak #'(basse-continue)
+ \pieceToc \markup { Vénus : \italic { Pourquoi du ciel m'obliger à descendre }}
+ \includeScore "AAHvenus"
+ %{ ======== %} \partPageBreak #'(basse-continue)
+@@ -380,7 +379,6 @@
+ \includeScore "FDWmars"
+ \pieceTocTitle "Prélude"
+ \includeScore "FDXprelude"
+-%{ ======== %} \partPageBreak #'(dessus1 haute-contre taille)
+ \pieceTocTitle "Rondeau des enseignes"
+ \includeScore "FDYrondeau"
+ \pieceTocTitle "Deuxième Air"
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/layout.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/layout.ily
+index 365b247..e5a4bad 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/layout.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/layout.ily
+@@ -32,7 +32,6 @@
+   ragged-bottom = ##f
+   ragged-last-bottom = ##f
+ 
+-  obsolete-between-system-space = 10 \mm  system-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space)  score-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space)
+   obsolete-after-title-space = 5 \mm  markup-system-spacing.basic-distance = #(/ obsolete-after-title-space staff-space)
+   obsolete-before-title-space = 10 \mm  score-markup-spacing.basic-distance = #(/ obsolete-before-title-space staff-space)
+   obsolete-between-title-space = 2 \mm  markup-markup-spacing.basic-distance = #(/ obsolete-between-title-space staff-space)
+@@ -93,7 +92,6 @@
+   smallindent = #(compute-indent 10)
+   noindent = #(compute-indent 0)
+   largeindent = #(compute-indent 25)
+-  indent = \smallindent
+ 
+   \context {
+     \Score
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/templates/score-alto.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/templates/score-alto.ily
+index b8a9c64..12ac438 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/templates/score-alto.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/templates/score-alto.ily
+@@ -13,9 +13,6 @@
+     $(or (*score-extra-music*) (make-music 'Music))
+   >>
+   \layout {
+-    indent = #(if (*instrument-name*)
+-                  largeindent
+-                  (or (*score-indent*) smallindent))
+     ragged-last = #(*score-ragged*)
+   }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/templates/score-basse-continue.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/templates/score-basse-continue.ily
+index d8cb011..0d00cb4 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/templates/score-basse-continue.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/templates/score-basse-continue.ily
+@@ -14,9 +14,6 @@
+     \includeFigures "chiffres"
+   >>
+   \layout {
+-    indent = #(if (*instrument-name*)
+-                  largeindent
+-                  (or (*score-indent*) smallindent))
+     ragged-last = #(*score-ragged*)
+   }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/templates/score-basse.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/templates/score-basse.ily
+index 9e41a36..4f430e5 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/templates/score-basse.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/templates/score-basse.ily
+@@ -13,9 +13,6 @@
+     $(or (*score-extra-music*) (make-music 'Music))
+   >>
+   \layout {
+-    indent = #(if (*instrument-name*)
+-                  largeindent
+-                  (or (*score-indent*) smallindent))
+     ragged-last = #(*score-ragged*)
+   }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/templates/score-silence.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/templates/score-silence.ily
+index 0062c38..6afa5b2 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/templates/score-silence.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/templates/score-silence.ily
+@@ -12,9 +12,6 @@
+     $(or (*score-extra-music*) (make-music 'Music))
+   >>
+   \layout {
+-    indent = #(if (*instrument-name*)
+-                  largeindent
+-                  (or (*score-indent*) smallindent))
+     ragged-last = #(*score-ragged*)
+     \context { \Score \override RehearsalMark.font-size = #0 }
+   }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/templates/score.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/templates/score.ily
+index efadb70..4b3558f 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/templates/score.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/templates/score.ily
+@@ -12,9 +12,6 @@
+     $(or (*score-extra-music*) (make-music 'Music))
+   >>
+   \layout {
+-    indent = #(if (*instrument-name*)
+-                  largeindent
+-                  (or (*score-indent*) smallindent))
+     ragged-last = #(*score-ragged*)
+   }
+ }

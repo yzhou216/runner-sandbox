@@ -1,0 +1,25 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BCAaglaureCidippePsyche/score.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BCAaglaureCidippePsyche/score.ily
+index 062cddb..ccb1967 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BCAaglaureCidippePsyche/score.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BCAaglaureCidippePsyche/score.ily
+@@ -10,7 +10,7 @@
+       \global \clef "basse" \includeNotes "basse"
+       \includeFigures "chiffres"
+       {
+-        s1 s2.*2 s1*4 \break
++        s1 s2.*2 s1*4
+         s1*4 \break
+         s1*6 \break
+       }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/layout.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/layout.ily
+index 365b247..eb992a5 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/layout.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/layout.ily
+@@ -29,7 +29,6 @@
+   right-margin = 12\mm
+   #(define line-width (- paper-width (* 24 mm)))
+ 
+-  ragged-bottom = ##f
+   ragged-last-bottom = ##f
+ 
+   obsolete-between-system-space = 10 \mm  system-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space)  score-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space)

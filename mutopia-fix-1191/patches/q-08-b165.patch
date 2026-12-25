@@ -1,0 +1,12 @@
+diff --git i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/BZritournelle/global.ily w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/BZritournelle/global.ily
+index ec70bc8..3f2d07f 100644
+--- i/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/BZritournelle/global.ily
++++ w/ftp/LullyJB/LWV08/lwv08/lwv08-lys/LWV08/BZritournelle/global.ily
+@@ -1,6 +1,6 @@
+ \key sol \minor
+ \time 3/4
+-s2.*6 \firstAndSecondTime s2. s2 \break
++s2.*6 \firstAndSecondTime s2. s2
+ \bar ".|:-|" s4 s2.*20
+ \firstAndSecondTime {
+   \set Score.measureLength = #2/4

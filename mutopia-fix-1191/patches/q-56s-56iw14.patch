@@ -1,0 +1,25 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BCAaglaureCidippePsyche/score.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BCAaglaureCidippePsyche/score.ily
+index 062cddb..ccb1967 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BCAaglaureCidippePsyche/score.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BCAaglaureCidippePsyche/score.ily
+@@ -10,7 +10,7 @@
+       \global \clef "basse" \includeNotes "basse"
+       \includeFigures "chiffres"
+       {
+-        s1 s2.*2 s1*4 \break
++        s1 s2.*2 s1*4
+         s1*4 \break
+         s1*6 \break
+       }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/common14.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/common14.ily
+index e087bef..e78c615 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/common14.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/common14.ily
+@@ -4,7 +4,6 @@
+ \include "common/music-commands.ily"
+ \include "common/marks.ily"
+ \include "common/staff.ily"
+-\layout { incipit-width = 10.5\mm }
+ \include "common/layout.ily"
+ 
+ #(set-global-staff-size 14)

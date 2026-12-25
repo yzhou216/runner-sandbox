@@ -154,10 +154,25 @@ mutopia/2026-12-24-review-1191.
   text of LWV05 and LWV08 removed alone.  288 of 291 jobs succeed, 3 are
   skipped.  Compressed pages at the head, A4 and letter: LWV05 7 and 6,
   LWV08 28 and 21, LWV22 23 and 18, LWV56 score 28 and 32.
-- run M (jobs o-*): r3-h2 b8b19aa8c, r2-h8 with the autoBeaming
+- <https://github.com/yzhou216/runner-sandbox/actions/runs/51834741364>
+  (run M, jobs o-*): r3-h2 b8b19aa8c, r2-h8 with the autoBeaming
   settings and the `\noBreak` after bar 25 of BDApsycheRoi back, the
   incipit padding back, and the LWV22 title without `\abs-fontsize #12`:
   the heads, the break screen again for the outputs with sung staves,
   chains of break removals, the spacing settings each removed alone, the
   Partie text of LWV05, the incipit Y-offset, the commands renamed for
-  the warnings, and the old auto-beam setting of LWV05 put back.
+  the warnings, and the old auto-beam setting of LWV05 put back.  199
+  jobs succeed.  Compressed pages at r3-h2, A4 and letter: LWV22 23 and
+  19, LWV56 score 30 and 32, basse-continue part 7 and 4.  The renamed
+  commands of LWV05, LWV08, and LWV22 leave every PDF and MIDI file
+  byte-identical and end the "imported from both" warnings; the LWV56
+  parts fail with the options registered, since `ly:add-option` with a
+  default of `#f` rejects the string that the part files set for `part`.
+- run N (jobs q-*): r3-h2, each remaining setting of the `\paper` and
+  `\layout` blocks (paper size, margins, line width, ragged settings,
+  indents, `minimum-Y-extent`, `incipit-width`), the staff sizes, and the
+  `\break` commands of LWV05 and LWV08 removed alone, each after the
+  removals before it in commit order; the chain of the basse-continue
+  removals; the incipit settings at r3-h2; LWV56 with the commands
+  renamed and the options registered, `part` with `#:type
+  'string-or-false`.

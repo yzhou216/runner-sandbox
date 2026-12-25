@@ -1,0 +1,153 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly
+index 347dd06c96..f92460a08a 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly
+@@ -2,4 +2,5 @@
+ 
+ % Score of main.ly with the Mutopia header
+ \include "lwv56-header.ly"
++#(ly:add-option 'use-rehearsal-numbers #f "Add rehearsal numbers to piece titles.")
+ \include "Lully/Opera/LWV56Psyche/main.ly"
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly
+index 2dee4b6773..8ac4262d56 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly
+@@ -2,5 +2,8 @@
+ 
+ % Part dessus1 of part.ly with the Mutopia header
+ \include "lwv56-header.ly"
++#(ly:add-option 'part #f "Name of the part to engrave." #:type 'string-or-false)
++#(ly:add-option 'non-incipit #f "Do not print the incipits.")
++#(ly:add-option 'use-rehearsal-numbers #f "Add rehearsal numbers to piece titles.")
+ #(ly:set-option 'part "dessus1")
+ \include "Lully/Opera/LWV56Psyche/part.ly"
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly
+index b46b0cbb4c..da51116a3f 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly
+@@ -2,5 +2,8 @@
+ 
+ % Part dessus2 of part.ly with the Mutopia header
+ \include "lwv56-header.ly"
++#(ly:add-option 'part #f "Name of the part to engrave." #:type 'string-or-false)
++#(ly:add-option 'non-incipit #f "Do not print the incipits.")
++#(ly:add-option 'use-rehearsal-numbers #f "Add rehearsal numbers to piece titles.")
+ #(ly:set-option 'part "dessus2")
+ \include "Lully/Opera/LWV56Psyche/part.ly"
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly
+index a27d604720..501e1d8de1 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly
+@@ -2,5 +2,8 @@
+ 
+ % Part haute-contre of part.ly with the Mutopia header
+ \include "lwv56-header.ly"
++#(ly:add-option 'part #f "Name of the part to engrave." #:type 'string-or-false)
++#(ly:add-option 'non-incipit #f "Do not print the incipits.")
++#(ly:add-option 'use-rehearsal-numbers #f "Add rehearsal numbers to piece titles.")
+ #(ly:set-option 'part "haute-contre")
+ \include "Lully/Opera/LWV56Psyche/part.ly"
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly
+index d04664acc8..d55123e6b2 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly
+@@ -2,5 +2,8 @@
+ 
+ % Part taille of part.ly with the Mutopia header
+ \include "lwv56-header.ly"
++#(ly:add-option 'part #f "Name of the part to engrave." #:type 'string-or-false)
++#(ly:add-option 'non-incipit #f "Do not print the incipits.")
++#(ly:add-option 'use-rehearsal-numbers #f "Add rehearsal numbers to piece titles.")
+ #(ly:set-option 'part "taille")
+ \include "Lully/Opera/LWV56Psyche/part.ly"
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly
+index f38f499487..4f35bd6cbf 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly
+@@ -2,5 +2,8 @@
+ 
+ % Part quinte of part.ly with the Mutopia header
+ \include "lwv56-header.ly"
++#(ly:add-option 'part #f "Name of the part to engrave." #:type 'string-or-false)
++#(ly:add-option 'non-incipit #f "Do not print the incipits.")
++#(ly:add-option 'use-rehearsal-numbers #f "Add rehearsal numbers to piece titles.")
+ #(ly:set-option 'part "quinte")
+ \include "Lully/Opera/LWV56Psyche/part.ly"
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly
+index 033a025e4b..9415b53f93 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly
+@@ -2,5 +2,8 @@
+ 
+ % Part basse of part.ly with the Mutopia header
+ \include "lwv56-header.ly"
++#(ly:add-option 'part #f "Name of the part to engrave." #:type 'string-or-false)
++#(ly:add-option 'non-incipit #f "Do not print the incipits.")
++#(ly:add-option 'use-rehearsal-numbers #f "Add rehearsal numbers to piece titles.")
+ #(ly:set-option 'part "basse")
+ \include "Lully/Opera/LWV56Psyche/part.ly"
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly
+index a75454660a..8186a7ea77 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly
+@@ -2,5 +2,8 @@
+ 
+ % Part trompette of part.ly with the Mutopia header
+ \include "lwv56-header.ly"
++#(ly:add-option 'part #f "Name of the part to engrave." #:type 'string-or-false)
++#(ly:add-option 'non-incipit #f "Do not print the incipits.")
++#(ly:add-option 'use-rehearsal-numbers #f "Add rehearsal numbers to piece titles.")
+ #(ly:set-option 'part "trompette")
+ \include "Lully/Opera/LWV56Psyche/part.ly"
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly
+index 5ade29e1d1..093b84feea 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly
+@@ -2,5 +2,8 @@
+ 
+ % Part tambour of part.ly with the Mutopia header
+ \include "lwv56-header.ly"
++#(ly:add-option 'part #f "Name of the part to engrave." #:type 'string-or-false)
++#(ly:add-option 'non-incipit #f "Do not print the incipits.")
++#(ly:add-option 'use-rehearsal-numbers #f "Add rehearsal numbers to piece titles.")
+ #(ly:set-option 'part "tambour")
+ \include "Lully/Opera/LWV56Psyche/part.ly"
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly
+index ab5e4c2fc3..5671bedf57 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly
+@@ -2,5 +2,8 @@
+ 
+ % Part timbales of part.ly with the Mutopia header
+ \include "lwv56-header.ly"
++#(ly:add-option 'part #f "Name of the part to engrave." #:type 'string-or-false)
++#(ly:add-option 'non-incipit #f "Do not print the incipits.")
++#(ly:add-option 'use-rehearsal-numbers #f "Add rehearsal numbers to piece titles.")
+ #(ly:set-option 'part "timbales")
+ \include "Lully/Opera/LWV56Psyche/part.ly"
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly
+index cae1bc4651..9299db97af 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly
+@@ -2,5 +2,8 @@
+ 
+ % Part basse-continue of part.ly with the Mutopia header
+ \include "lwv56-header.ly"
++#(ly:add-option 'part #f "Name of the part to engrave." #:type 'string-or-false)
++#(ly:add-option 'non-incipit #f "Do not print the incipits.")
++#(ly:add-option 'use-rehearsal-numbers #f "Add rehearsal numbers to piece titles.")
+ #(ly:set-option 'part "basse-continue")
+ \include "Lully/Opera/LWV56Psyche/part.ly"
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly
+index b410d9eb4a..0de361047c 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly
+@@ -2,5 +2,8 @@
+ 
+ % Part voix of part.ly with the Mutopia header
+ \include "lwv56-header.ly"
++#(ly:add-option 'part #f "Name of the part to engrave." #:type 'string-or-false)
++#(ly:add-option 'non-incipit #f "Do not print the incipits.")
++#(ly:add-option 'use-rehearsal-numbers #f "Add rehearsal numbers to piece titles.")
+ #(ly:set-option 'part "voix")
+ \include "Lully/Opera/LWV56Psyche/part.ly"
