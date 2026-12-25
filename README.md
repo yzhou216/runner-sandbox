@@ -35,7 +35,7 @@ notes).  `compare.py` compares each state with its parent.
   tuplet numbers keep every contact with staff lines; the brackets add
   contacts.
 
-`tuplets2.py`-style counts of tuplet numbers on outer staff lines at
+Counts by `mutopia-review-1183d/tuplets2.py` of tuplet numbers on outer staff lines at
 e59e763c6, either side: k130 66, op76-n1 16, op76-n2 8, op76-n3 104,
 op76-n4 76, op76-n5 4, op76-n6 0, vivaldi-o3 571; on inner lines only:
 k130 54, op76-n3 40, op76-n4 24, vivaldi-o3 136.
