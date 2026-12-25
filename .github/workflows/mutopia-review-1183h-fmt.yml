@@ -1,0 +1,70 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Review of MutopiaProject/MutopiaProject#1183 (treewide/entries) at
+# b11a5b681: lint-commits on the range and on each commit, and nix fmt at
+# each commit, with fmtcheck.sh from mutopia/2026-12-25-review-1178e.
+name: mutopia review 1183h fmt
+on:
+  push:
+    paths:
+      - mutopia-review-1183h/fmt-run.txt
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  HEAD_SHA: b11a5b681b05c4a9795985047f6c4955f178b89b
+  BASE_SHA: 1b772e632c27a196da8d15676cf78046f2fb5286
+  PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
+  SESSION: sandbox/mutopia-review-1183h
+defaults:
+  run:
+    shell: bash
+jobs:
+  fmt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.HEAD_SHA }}
+          fetch-depth: 60
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Run lint-commits on the range and on each commit
+        continue-on-error: true
+        working-directory: mutopia
+        run: |
+          mkdir -p ../fmt
+          {
+            echo "range $BASE_SHA..$HEAD_SHA"
+            nix run .#lint-commits -- "$BASE_SHA" "$HEAD_SHA" && echo "status 0" || echo "status $?"
+            for c in $(git rev-list --reverse "$BASE_SHA..$HEAD_SHA"); do
+              echo "commit $c"
+              nix run .#lint-commits -- "$c^" "$c" && echo "status 0" || echo "status $?"
+            done
+          } 2>&1 | tee ../fmt/lint.txt
+      - name: Run nix fmt at each commit
+        working-directory: mutopia
+        run: |
+          mapfile -t commits < <(git rev-list --reverse "$BASE_SHA..$HEAD_SHA")
+          echo "${#commits[@]} commits"
+          bash "../$SESSION/fmtcheck.sh" ../fmt "${commits[@]}" | tee ../fmt.txt
+      - if: always()
+        run: tar --create --file=fmt.tar fmt fmt.txt
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: fmt
+          path: fmt.tar
+          retention-days: 30
