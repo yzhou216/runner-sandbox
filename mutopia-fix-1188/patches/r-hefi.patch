@@ -1,0 +1,13 @@
+diff --git i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EFIariette/score.ily w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EFIariette/score.ily
+index bb0ecf8207..49c2579a40 100644
+--- i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EFIariette/score.ily
++++ w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EFIariette/score.ily
+@@ -41,7 +41,7 @@
+     >>
+     \newHaraKiriStaffB <<
+       \set Staff.shortInstrumentName = "BC"
+-      { s4 s2.*55 }
++      { s4 s2.*55 \break }
+       \global \includeNotes "basse"
+     >>
+   >>

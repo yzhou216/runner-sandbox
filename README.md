@@ -48,3 +48,9 @@ series.bundle on base.txt.
 - Round 11, on 77412bdbf: one job per forced break that starts or ends
   a system on a compressed page (round 10), with that break removed
   (patches/b-*.patch), for the count of compressed pages per PDF.
+- Round 12, on dee29481c (the series with the removals of the forced
+  breaks of EAAprelude, FDBdavidChoeur, ACFgavotte, and EFIariette,
+  whose removal lowers the count of compressed pages of a PDF in which
+  they start or end a system on a compressed page): head jobs, the
+  states after the first removal of each piece (vDfdb, vHefi), the
+  forced breaks by page again, convert, check, commits, published.
