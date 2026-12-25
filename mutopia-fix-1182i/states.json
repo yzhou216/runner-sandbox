@@ -1339,5 +1339,23 @@
   "parent": "v-s7-F33",
   "patch": "",
   "head": false
+ },
+ {
+  "state": "v-m7-zsu",
+  "sha": "82a690a86fb935102c1414e4fb353744658d6f07",
+  "piece": "AdamA/minuit_chretiens",
+  "kind": "variant",
+  "parent": "m7-2",
+  "patch": "variants/min7-zsu.diff",
+  "head": false
+ },
+ {
+  "state": "v-m7-zvo",
+  "sha": "82a690a86fb935102c1414e4fb353744658d6f07",
+  "piece": "AdamA/minuit_chretiens",
+  "kind": "variant",
+  "parent": "m7-2",
+  "patch": "variants/min7-zvo.diff",
+  "head": false
  }
 ]

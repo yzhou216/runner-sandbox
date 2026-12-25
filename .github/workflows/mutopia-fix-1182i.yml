@@ -38,6 +38,9 @@
 # It engraves the commits from the first one that changes in minuit_chretiens,
 # BWV1041, and ArtDeToucherLeClavecin, the Sym9 states after the narrowed
 # break removals, and variants, with the strict and reproduce jobs.
+# Run 7b: run 7a with two more minuit_chretiens variants, which remove
+# the \stemUp of the triplets zzb to zzf and of bar 11, and that and the
+# \voiceOne of zza.
 name: mutopia fix 1182i
 on:
   push:
@@ -55,7 +58,7 @@ env:
   BASE_SHA: f33528d69107914819039c18d5586985cee05f07
   OLD_HEAD: 1cdb16c7dc6a472fa3b24dcc8f09023ba2aa145e
   STRICT_SHA: 4c973461104fb66b60759197b10afa16b0fdf340
-  ONLY: "m7-0 m7-1 m7-2 v-m7-su b8-0 b8-1 b8-2 b8-3 b8-4 b8-5 b8-6 b8-7 b8-8 b8-9 b8-10 b8-11 k9-0 k9-1 k9-2 k9-3 k9-4 k9-5 k9-6 k9-7 k9-8 k9-9 k9-10 v-k9-td v-k9-p3vo v-k9-p1su v-s7-S60 v-s7-F33 s7-D"
+  ONLY: "m7-0 m7-1 m7-2 v-m7-su v-m7-zsu v-m7-zvo b8-0 b8-1 b8-2 b8-3 b8-4 b8-5 b8-6 b8-7 b8-8 b8-9 b8-10 b8-11 k9-0 k9-1 k9-2 k9-3 k9-4 k9-5 k9-6 k9-7 k9-8 k9-9 k9-10 v-k9-td v-k9-p3vo v-k9-p1su v-s7-S60 v-s7-F33 s7-D"
   STRICT_PIECES: >-
     ftp/AdamA/minuit_chretiens ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo
     ftp/ChopinFF/O28/Chop-28-17 ftp/CouperinF/ArtDeToucherLeClavecin
