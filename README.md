@@ -48,3 +48,27 @@ b11a5b681, A4 and letter, with LilyPond 2.26.0 of the project's flake.
   word boxes of the PDFs at the head.
 - <https://github.com/yzhou216/runner-sandbox/actions/runs/51724054838>:
   gaps between staves and systems in the PDFs of the head.
+- <https://github.com/yzhou216/runner-sandbox/actions/runs/51731178019>:
+  ink more than 0.5 pt right of the staves and ink past the paper in the
+  PDFs of the head (`review/pdfink.py`).
+
+## Results
+
+- The SVG backend lays out text wider than the PDF backend, also without
+  `attrs.ily` (the plain variants), so text contacts, the gaps of pages
+  with text, and page numbers from the SVGs can differ from the PDFs.
+  The PDF measurements are the reference: the compressed pages of
+  `pdfgaps.py` match the PR description for all nine pieces, and no text
+  contact checked in a PDF crop was real.
+- Direct causes found at the head: the manual beams across the bar line
+  at `op76-n5-lys/i-viola.ily:74` and `i-violin2.ily:84` (12 contacts),
+  `\autoBeamOff` at `hallelujah-lys/bass.ly:10` (48 flags on ledger
+  lines), `\stemDown` at `hallelujah-lys/trumpet2.ly:11` (4 flags on note
+  heads), and the manual beams of flute 2 in the second movement of k130
+  ("already have a beam").  The variants remove each without adding a
+  contact.
+- The notes written with `!` cause 223 accidental contacts; removing the
+  `!` clears them.
+- Lyric hyphens at the ends of hallelujah systems end up to 3.34 pt right
+  of the staves on 9 pages.  vivaldi-o3 has ink left of the paper on 19 A4
+  and 20 letter pages ("Violone e Cembalo").
