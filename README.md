@@ -76,7 +76,8 @@ locale.
   and <https://github.com/yzhou216/runner-sandbox/actions/runs/51728240695>,
   were cancelled before any job ran, to add commits of chp-10-05 and
   chp-10-01.
-- Round 8: the branch rebuilt after round 7, with the \tieDown of the
+- Round 8, <https://github.com/yzhou216/runner-sandbox/actions/runs/51760129607>:
+  the branch rebuilt after round 7, with the \tieDown of the
   second voice of bar 166 of moonlight3 kept and the Tie call of bar 47
   removed from both files of chp-10-01: the moonlight commit and its
   parent, the update-applied chain chp1-v2 to chp1-v3, the heads of
@@ -86,3 +87,7 @@ locale.
   environment of the analysis failed to build at the newest nixpkgs
   (mupdf 1.28.5); the workflow now takes that environment from the
   nixpkgs that the flake of the project locks, 9166c1c574e3.
+- Round 9: the branch with a commit that removes the \tieDown at the
+  start of the lower staff of chp-10-01, which sets the ties of bars 21,
+  49 and 65 onto ledger lines: the update-applied chain chp1-v4 to
+  chp1-v5, the head of chp-10-01, and the strict check.
