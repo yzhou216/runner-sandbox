@@ -28,14 +28,18 @@ jobs:
     outputs:
       matrix: ${{ steps.m.outputs.matrix }}
       run: ${{ steps.m.outputs.run }}
+      mode: ${{ steps.m.outputs.mode }}
     steps:
       - uses: actions/checkout@v7
       - id: m
         run: |
           run=$(sed -n 1p "$SESSION/analyze.txt")
           states=$(sed -n 2p "$SESSION/analyze.txt")
-          printf 'run=%s\n' "$run" >>"$GITHUB_OUTPUT"
-          printf 'matrix=%s\n' "$(jq --compact-output --raw-input 'split(" ")' <<<"$states")" >>"$GITHUB_OUTPUT"
+          {
+            printf 'run=%s\n' "$run"
+            printf 'mode=%s\n' "$(sed -n 3p "$SESSION/analyze.txt")"
+            printf 'matrix=%s\n' "$(jq --compact-output --raw-input 'split(" ")' <<<"$states")"
+          } >>"$GITHUB_OUTPUT"
   measure:
     needs: plan
     runs-on: ubuntu-latest
@@ -58,6 +62,7 @@ jobs:
       - name: Measure
         env:
           STATE: ${{ matrix.state }}
+          MODE: ${{ needs.plan.outputs.mode }}
         run: |
           mkdir -p work out
           tar --extract --file=dl/pdfs.tar --directory=work
@@ -75,6 +80,10 @@ jobs:
           nix shell --impure --expr "$PYENV" --command bash -c '
             set -o errexit
             if [[ -s $0 ]]; then python3 -I "$SESSION/fine.py" "$1" "$0" out/fine.tsv; fi
+            if [[ ${MODE:-} == flaghead ]]; then
+              python3 -I "$SESSION/flaghead.py" "$1" out/flaghead.tsv
+              exit 0
+            fi
             python3 -I "$SESSION/overrun.py" "$1" out/overrun.tsv out/gaps6.tsv
             if [[ -f $SESSION/midi.py ]]; then python3 -I "$SESSION/midi.py" "$1" out/midi $2; fi
           ' "$jobs" "$dir" "$pub"
