@@ -30,8 +30,8 @@ env:
   PROJECT: MutopiaProject/MutopiaProject
   HEAD_SHA: efe2caa6e9982bef6ab35c95bfabb1b4a67eff58
   BASE_SHA: 1b772e632c27a196da8d15676cf78046f2fb5286
-  REUSE_RUN: ""
-  ONLY: ""
+  REUSE_RUN: "51846322609"
+  ONLY: "op76-n3-3-f234568 n3-sz-score"
   PIECES: MozartWA/KV130/k130 HandelGF/hallelujah HaydnFJ/O76 VivaldiA/O3/vivaldi-o3
   IDENTICAL: "a0c74561eacb48e2eb9fb9603a493b209456c7e6:MozartWA/KV130/k130"
   PYENV: (builtins.getFlake "github:NixOS/nixpkgs/9166c1c574e359658c018c4a8a852ded7e553a18").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
