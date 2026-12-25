@@ -8,21 +8,22 @@ SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 Engraving of `AbtF/Vocalise1` with `make pieces` in the `nix develop` shell
 of MutopiaProject, from a checkout under `$HOME/Música/repo`, before
-(master 6cf8b654c6) and after (449d92d4b8) the shell sets `LC_ALL`, with
+(master 6cf8b654c6) and after (47d79fb291) the shell sets `LC_ALL`, with
 every locale variable of the runner unset, with `LANG=en_US.UTF-8`, and with
 `LANGUAGE=fr` besides.
 
 ## Outcome
 
-Run 51814306716 (ubuntu-latest, macos-15, macos-26):
+Run 51820645421 (ubuntu-latest, macos-15, macos-26):
 
 - Master with no locale fails on all three: Guile in the C locale cannot
   open `catalog/schema.scm` under `M??sica`.
-- The branch engraves in every case.  It sets `C.UTF-8` on GNU/Linux and
-  `en_US.UTF-8` on Darwin.
+- The branch, which sets `C.UTF-8` on every system, engraves in every case.
 - With `LANGUAGE=fr`, LilyPond writes French messages under `en_US.UTF-8` on
-  every runner, and English ones under `C.UTF-8` on GNU/Linux and Darwin
-  alike.
+  every runner, and English ones under `C.UTF-8`.
+
+Run 51814306716 tested an earlier version (449d92d4b8) that set
+`en_US.UTF-8` on Darwin, where `LANGUAGE=fr` still gave French messages.
 
 Other findings:
 
