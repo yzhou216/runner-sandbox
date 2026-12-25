@@ -1,8 +1,52 @@
+diff --git i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/viola1_1.ly w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/viola1_1.ly
+index 056cfc8e7f..ea22da765b 100644
+--- i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/viola1_1.ly
++++ w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/viola1_1.ly
+@@ -152,8 +152,9 @@ FirstViolaFirstMovement =
+       }
+     }
+     <bes d> <bes d>4 <bes d>4 <bes d>4 <bes d>8~ |
++    \set doubleSlurs = ##t
+     <bes d> <bes d>4 <bes d>4 <bes d>4 <bes d>8( |
+-    <b d>) <b d>4 <b d>4 <b d>4 <b d>8~ |
++    <b d>) \set doubleSlurs = ##f <b d>4 <b d>4 <b d>4 <b d>8~ |
+     <b d>( f d f b d f d')~ |
+     d( b f) f,( b d f d')~ |
+     d( b f) f,( b d f d')~ |
+diff --git i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/viola2_1.ly w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/viola2_1.ly
+index c2e90aa68f..e46c50a243 100644
+--- i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/viola2_1.ly
++++ w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/viola2_1.ly
+@@ -47,6 +47,7 @@ SecondViolaFirstMovement =
+       g,1\dim) |
+       aes1(\p |
+       g8) <ees g>4 <ees g> <ees g> <ees g>8~ |
++      \set doubleSlurs = ##t
+       <ees g> <ees g>4 <ees g> <ees g> <ees g>8( |
+       <d g>\cresc) <d g>4 <d g> <d g> <d g>8( |
+ 
+@@ -55,6 +56,7 @@ SecondViolaFirstMovement =
+       <g bes>)\p <g bes>4 <g bes> <g bes> <g bes>8~ |
+       <g bes> <g bes>4 <g bes> <g bes> <g bes>8( |
+       <f bes>\cresc) <f bes>4 <f bes>8( <g bes>)\f <g bes>4 <g bes>8~ |
++      \set doubleSlurs = ##f
+       <g bes> <g bes>4 <g bes>8 \repeat "tremolo" 4 {e'16( g)} |
+       f8 r r4 r c,(\< |
+       des\!\> c8)\! r r4 c\<( |
+@@ -232,7 +234,7 @@ SecondViolaFirstMovement =
+     f( e f g aes g aes bes) c(\ff bes c d ees! f g a |
+     bes8) c,16( bes d c ees d) f( e g f aes g f ees) |
+     d_\markup{\bold\italic "sempre" \dynamic "ff"}( c ees d f ees d c) bes( a bes b c bes aes g) |
+-    aes( g f e) f( ees d c) d8 bes'16( a bes c d ees) |
++    aes( g f e) f( ees d c) \stemUp d8 bes'16( a bes c d ees) \stemNeutral |
+ 
+     %% Bar 220
+     f( ees d c d ees f g) f(\< ees d c bes aes! g f\! |
 diff --git i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/violin1_1.ly w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/violin1_1.ly
-index 25f8a57849..5da6d24f45 100644
+index 1c17738e28..18d09a3327 100644
 --- i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/violin1_1.ly
 +++ w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/violin1_1.ly
-@@ -332,7 +332,7 @@ FirstViolinFirstMovement =
+@@ -333,7 +333,7 @@ FirstViolinFirstMovement =
      b\cresc( c d c f ees d c) |
      b(\< c d c f ees d c) |
      bes!4\f ees c aes'8_\markup{\bold\italic\whiteout "espress."} f |

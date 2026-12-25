@@ -1,5 +1,5 @@
 diff --git i/ftp/GottschalkLM/O100/TheDyingSwan/TheDyingSwan.ly w/ftp/GottschalkLM/O100/TheDyingSwan/TheDyingSwan.ly
-index b1857f0b58..42c48cb06f 100644
+index e92b1151de..94b84dee3c 100644
 --- i/ftp/GottschalkLM/O100/TheDyingSwan/TheDyingSwan.ly
 +++ w/ftp/GottschalkLM/O100/TheDyingSwan/TheDyingSwan.ly
 @@ -304,7 +304,7 @@ ksf = { \override Staff.KeySignature #'transparent = ##f }
@@ -7,7 +7,7 @@ index b1857f0b58..42c48cb06f 100644
  
          \times 2/3 {
 -          si'^\< <re' fad' si'>8.\! \change Staff = down \stemUp
-+          si'^\< <re' fad' si'>8.\! \change Staff = down
++          si'^\< <re' fad' si'>8.\! \change Staff = down \stemNeutral
            \clef treble < do' la'>16
          }
          \change Staff = up

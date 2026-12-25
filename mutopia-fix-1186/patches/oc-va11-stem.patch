@@ -1,18 +1,5 @@
-diff --git i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/cello1_2.ly w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/cello1_2.ly
-index 9dd0883e0e..72a78f704a 100644
---- i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/cello1_2.ly
-+++ w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/cello1_2.ly
-@@ -38,7 +38,7 @@ FirstCelloSecondMovement =
-     \tuplet 3/2 {g[\( bes c]} \tuplet 3/2 {des[ bes aes]} \tuplet 3/2 {g[ bes des]} \tuplet 3/2 {g,[ bes c]} \tuplet 3/2 {des[ bes aes]} \tuplet 3/2 {g[ bes des]\)} |
-     \tuplet 3/2 {a[\( c d!]} \tuplet 3/2 {ees[ d c]} \tuplet 3/2 {bes[ c a]} \tuplet 3/2 {g[ bes c]} \tuplet 3/2 {d[ bes a]} \tuplet 3/2 {g[ bes d]\)} |
-     \tuplet 3/2 {g,[\( bes d]} \tuplet 3/2 {ees[ bes aes!]} \tuplet 3/2 {g[ bes ees]} \tuplet 3/2 {g,[ c e]\)} \tuplet 3/2 {e,[( g c])} \tuplet 3/2 {c,([ f aes)]} |
--    \tuplet 3/2 {c,[\( ees! f]} \tuplet 3/2 {ges[ ees des]} \tuplet 3/2 {c[ ees ges]\)} \tuplet 3/2 {bes,[\(\< d ees]\!} \tuplet 3/2 {f[\> d c]\!}  \tuplet 3/2 {bes[ d f]\)} |
-+    \tuplet 3/2 {c,[\( ees! f]} \tuplet 3/2 {ges[ ees des]} \tuplet 3/2 {c[ ees ges]\)} \stemDown \tuplet 3/2 {bes,[\(\< d ees]\!} \stemNeutral \tuplet 3/2 {f[\> d c]\!}  \tuplet 3/2 {bes[ d f]\)} |
-     \tuplet 3/2 {bes,[\(\< ees f]\!} \tuplet 3/2 {ges[\> ees bes\!]\)} \tuplet 3/2 {bes([ ees ges])} \tuplet 3/2 {bes,[\(\<_\markup{\bold\italic\large "cresc."} f' g\!]} \tuplet 3/2 {aes[\> f bes,]\!\)} \tuplet 3/2 {bes([ f' aes)]} |
-     \tuplet 3/2 {bes,[( g' bes])} \tuplet 3/2 {bes,[( d f)]} \tuplet 3/2 {bes,[( e g])} \tuplet 3/2 {bes,[(\f f' aes])} \tuplet 3/2 {bes,[(\< ees ges])} \tuplet 3/2 {bes,([ d f)]} |
-     \tuplet 3/2 {aes-.\ff[ aes-. g-.]} \tuplet 3/2 {f-.[ f-. ees-.]} \tuplet 3/2 {d[ d d]} <>\dim \tuplet 3/2 {ees8.:16} \tuplet 3/2 {f8.:16} \tuplet 3/2 {g8.:16} |
 diff --git i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/viola1_1.ly w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/viola1_1.ly
-index 5c5fb78bb3..4e6737c617 100644
+index 056cfc8e7f..f3712a950d 100644
 --- i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/viola1_1.ly
 +++ w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/viola1_1.ly
 @@ -152,8 +152,9 @@ FirstViolaFirstMovement =
@@ -36,7 +23,7 @@ index 5c5fb78bb3..4e6737c617 100644
      %% Bar 220
      f( ees d c d ees f g) aes(\< g f g aes bes c d\! |
 diff --git i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/viola2_1.ly w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/viola2_1.ly
-index ebe8fbee2d..8fce2c9e87 100644
+index c2e90aa68f..e46c50a243 100644
 --- i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/viola2_1.ly
 +++ w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/viola2_1.ly
 @@ -47,6 +47,7 @@ SecondViolaFirstMovement =
@@ -65,10 +52,10 @@ index ebe8fbee2d..8fce2c9e87 100644
      %% Bar 220
      f( ees d c d ees f g) f(\< ees d c bes aes! g f\! |
 diff --git i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/violin1_1.ly w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/violin1_1.ly
-index 25f8a57849..5da6d24f45 100644
+index 1c17738e28..18d09a3327 100644
 --- i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/violin1_1.ly
 +++ w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/violin1_1.ly
-@@ -332,7 +332,7 @@ FirstViolinFirstMovement =
+@@ -333,7 +333,7 @@ FirstViolinFirstMovement =
      b\cresc( c d c f ees d c) |
      b(\< c d c f ees d c) |
      bes!4\f ees c aes'8_\markup{\bold\italic\whiteout "espress."} f |

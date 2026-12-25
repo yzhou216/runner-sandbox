@@ -1,5 +1,5 @@
 diff --git i/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/HornNotes.ily w/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/HornNotes.ily
-index 12450a46a6..386385633f 100644
+index 12450a46a6..d51f4ff80e 100644
 --- i/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/HornNotes.ily
 +++ w/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/HornNotes.ily
 @@ -4,6 +4,7 @@ hornNotes = \relative c''
@@ -10,6 +10,28 @@ index 12450a46a6..386385633f 100644
    r4._"(sans les Pistons)" r4\f \tuplet 3/2 {r16 g( d')} |
    c4.-^ g-^ |
    c,2.~-^\fp^\dimMolto | c~\pp | c~ |
+@@ -18,18 +19,20 @@ hornNotes = \relative c''
+   d4) e8( d c b |
+   c4.)( g8)\) r
+ 
+-  c,8\(( |
++  c,8\(^( |
+   g'4 g8-.) bes( c d) |
+   e4( d8 c4) e8( |
+   d4) e8( d c b |
+   c4.~) c8\) r
+ 
++  \once \override PhrasingSlur .positions = #'(3 . 0)
+   c8\(( |
+   g'4) g8( f4) f8( |
+   e4) e8( f d f |
+   e4) e8( c d e |
+   d4.~) g,8\) r
+ 
++  \once \override PhrasingSlur .positions = #'(3 . 0)
+   c8\(( |
+   g'4) g8( f4) f8( |
+   e4) e8( f d f |
 diff --git i/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/PianoNotes.ily w/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/PianoNotes.ily
 index 90a12f6380..7923e29698 100644
 --- i/ftp/DukasP/DukasVillanelle/DukasVillanelle-lys/PianoNotes.ily
