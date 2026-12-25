@@ -1,0 +1,13 @@
+diff --git i/ftp/BachJS/BWV639/Ich_ruf_zu_dir2/Ich_ruf_zu_dir2.ly w/ftp/BachJS/BWV639/Ich_ruf_zu_dir2/Ich_ruf_zu_dir2.ly
+index 8c64536d6f..e18d56f550 100644
+--- i/ftp/BachJS/BWV639/Ich_ruf_zu_dir2/Ich_ruf_zu_dir2.ly
++++ w/ftp/BachJS/BWV639/Ich_ruf_zu_dir2/Ich_ruf_zu_dir2.ly
+@@ -164,7 +164,7 @@ titre = "Ich ruf zu Dir, Herr Jesus Christ "
+ 
+ \paper {
+   %annotate-spacing = ##t
+-  obsolete-page-top-space = 0\mm  top-system-spacing.basic-distance = #(/ obsolete-page-top-space staff-space)
++
+   head-separation = 0\mm
+   obsolete-between-system-space = 0.1\cm  system-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space)  score-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space)
+   obsolete-between-system-padding = #0  system-system-spacing.padding = #(/ obsolete-between-system-padding staff-space)  score-system-spacing.padding = #(/ obsolete-between-system-padding staff-space)

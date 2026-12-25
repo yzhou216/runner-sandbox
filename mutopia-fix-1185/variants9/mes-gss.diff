@@ -1,0 +1,12 @@
+diff --git i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/part-reduction.ly w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/part-reduction.ly
+index aae6a6a9c9..8e0e7c8ecd 100644
+--- i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/part-reduction.ly
++++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/part-reduction.ly
+@@ -1,6 +1,6 @@
+ \header { copyrightYear = "2009" }
+ 
+-#(set-global-staff-size (if (eqv? #f (ly:get-option 'vocal)) 16 18))
++
+ #(ly:set-option 'non-incipit #t)
+ #(ly:set-option 'use-rehearsal-numbers #t)
+ \include "italiano.ly"

@@ -1,0 +1,13 @@
+diff --git i/ftp/VivaldiA/O8/spring/spring-lys/spring-sonnet.ly w/ftp/VivaldiA/O8/spring/spring-lys/spring-sonnet.ly
+index 7bb6a13dd9..a7ce32822a 100644
+--- i/ftp/VivaldiA/O8/spring/spring-lys/spring-sonnet.ly
++++ w/ftp/VivaldiA/O8/spring/spring-lys/spring-sonnet.ly
+@@ -36,7 +36,7 @@ SonnetSpringOne = \new Voice {
+   s1^ \markup{"E i fonti allo Spirar de'Zeffiretti  Con dolce mormorio Scorrono intanto:"}
+   s1*12
+   % mark "D" : measure 44
+-  \break
++
+   s1^ \markup{"Vengon' coprendo l'aer di nero amanto  E Lampi, e tuoni ad annuntiarla eletti;"}
+   s1*14
+   % mark "E" : measure 59

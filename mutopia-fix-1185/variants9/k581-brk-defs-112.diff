@@ -1,0 +1,13 @@
+diff --git i/ftp/MozartWA/KV581/k581/k581-lys/defs.ly w/ftp/MozartWA/KV581/k581/k581-lys/defs.ly
+index b4cc512961..96f4e772b5 100644
+--- i/ftp/MozartWA/KV581/k581/k581-lys/defs.ly
++++ w/ftp/MozartWA/KV581/k581/k581-lys/defs.ly
+@@ -109,7 +109,7 @@ markingsIII =  {
+   \mark \markup { \large \bold "Menuetto." }
+   s4
+   \skip2.*7
+-  s2 \break
++  s2
+   s4
+   \skip2.*23
+ 

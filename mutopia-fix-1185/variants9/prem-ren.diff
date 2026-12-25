@@ -1,0 +1,342 @@
+diff --git i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/Allemande/score.ily w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/Allemande/score.ily
+index 1e5b1156b9..43f801217a 100644
+--- i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/Allemande/score.ily
++++ w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/Allemande/score.ily
+@@ -1,6 +1,6 @@
+ \score {
+   \notemode {
+-    \new PianoStaff \with { instrumentName = \markup \center-column { \smallCaps Allemande } } <<
++    \new PianoStaff \with { instrumentName = \markup \center-column { \editionSmallCaps Allemande } } <<
+       \new Staff = "up" <<
+         \global
+         {
+diff --git i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LAimable/score.ily w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LAimable/score.ily
+index 5f6c529258..303b7b043b 100644
+--- i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LAimable/score.ily
++++ w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LAimable/score.ily
+@@ -1,6 +1,6 @@
+ \score {
+   \notemode {
+-    \new PianoStaff \with { instrumentName = \markup \center-column { \smallCaps "L'Aimable" } } <<
++    \new PianoStaff \with { instrumentName = \markup \center-column { \editionSmallCaps "L'Aimable" } } <<
+       \new Staff = "up" <<
+         \global
+         {
+diff --git i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LIncertaine/score.ily w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LIncertaine/score.ily
+index 5ec1a80071..3aa9052d2a 100644
+--- i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LIncertaine/score.ily
++++ w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LIncertaine/score.ily
+@@ -1,6 +1,6 @@
+ \score {
+   \notemode {
+-    \new PianoStaff \with { instrumentName = \markup \center-column { \smallCaps "L'Incertaine" } } <<
++    \new PianoStaff \with { instrumentName = \markup \center-column { \editionSmallCaps "L'Incertaine" } } <<
+       \new Staff = "up" <<
+         \global
+         <<
+diff --git i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaBagatelle/score.ily w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaBagatelle/score.ily
+index ba45bd4aa2..1683d21ded 100644
+--- i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaBagatelle/score.ily
++++ w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaBagatelle/score.ily
+@@ -1,6 +1,6 @@
+ \score {
+   \notemode {
+-    \new PianoStaff \with { instrumentName = \markup \center-column { \smallCaps "La Bagatelle" } } <<
++    \new PianoStaff \with { instrumentName = \markup \center-column { \editionSmallCaps "La Bagatelle" } } <<
+       \new Staff = "up" <<
+         \global
+         {
+diff --git i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaMajestueuse/score.ily w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaMajestueuse/score.ily
+index e963b812e5..bb89e5f18c 100644
+--- i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaMajestueuse/score.ily
++++ w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaMajestueuse/score.ily
+@@ -1,6 +1,6 @@
+ \score {
+   \notemode {
+-    \new PianoStaff \with { instrumentName = \markup \center-column { \smallCaps "La Majestueuse" \smaller Courante } } <<
++    \new PianoStaff \with { instrumentName = \markup \center-column { \editionSmallCaps "La Majestueuse" \smaller Courante } } <<
+       \new Staff = "up" <<
+         \global
+         {
+diff --git i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaMarcheDesScythes/score.ily w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaMarcheDesScythes/score.ily
+index 0d09fbdf1e..c335f3f8c4 100644
+--- i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaMarcheDesScythes/score.ily
++++ w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaMarcheDesScythes/score.ily
+@@ -1,6 +1,6 @@
+ \score {
+   \notemode {
+-    \new PianoStaff \with { instrumentName = \markup \center-column \smallCaps { "La Marche" "des Scythes" } } <<
++    \new PianoStaff \with { instrumentName = \markup \center-column \editionSmallCaps { "La Marche" "des Scythes" } } <<
+       \new Staff = "up" <<
+         \global
+         {
+diff --git i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaRemouleuse/score.ily w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaRemouleuse/score.ily
+index 18d1157533..e07315d3ba 100644
+--- i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaRemouleuse/score.ily
++++ w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaRemouleuse/score.ily
+@@ -1,6 +1,6 @@
+ \score {
+   \notemode {
+-    \new PianoStaff \with { instrumentName = \markup \center-column { \smallCaps "La Remouleuse" \smaller "Rondeau" } } <<
++    \new PianoStaff \with { instrumentName = \markup \center-column { \editionSmallCaps "La Remouleuse" \smaller "Rondeau" } } <<
+       \new Staff = "up" <<
+         \global
+         {
+diff --git i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaSensible/score.ily w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaSensible/score.ily
+index 86e05fdb3a..7d3728cc15 100644
+--- i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaSensible/score.ily
++++ w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaSensible/score.ily
+@@ -1,6 +1,6 @@
+ \score {
+   \notemode {
+-    \new PianoStaff \with { instrumentName = \markup \center-column { \smallCaps "La Sensible" \smaller Rondeau } } <<
++    \new PianoStaff \with { instrumentName = \markup \center-column { \editionSmallCaps "La Sensible" \smaller Rondeau } } <<
+       \new Staff = "up" <<
+         \global
+         {
+diff --git i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaZaide/score.ily w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaZaide/score.ily
+index 6e4009d4e4..1873a7d233 100644
+--- i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaZaide/score.ily
++++ w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LaZaide/score.ily
+@@ -1,6 +1,6 @@
+ \score {
+   \notemode {
+-    \new PianoStaff \with { instrumentName = \markup \center-column { \smallCaps "La Zaïde" \smaller Rondeau } } <<
++    \new PianoStaff \with { instrumentName = \markup \center-column { \editionSmallCaps "La Zaïde" \smaller Rondeau } } <<
+       \new Staff = "up" <<
+         \global
+         {
+diff --git i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LeVertigo/score.ily w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LeVertigo/score.ily
+index bdcf3f489b..7f3419f5d3 100644
+--- i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LeVertigo/score.ily
++++ w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LeVertigo/score.ily
+@@ -1,6 +1,6 @@
+ \score {
+   \notemode {
+-    \new PianoStaff \with { instrumentName = \markup \center-column { \smallCaps "Le Vertigo" \smaller Rondeau } } <<
++    \new PianoStaff \with { instrumentName = \markup \center-column { \editionSmallCaps "Le Vertigo" \smaller Rondeau } } <<
+       \new Staff = "up" <<
+         \global
+         {
+diff --git i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LesMatelots/score.ily w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LesMatelots/score.ily
+index c1059a6dae..1b8b91aced 100644
+--- i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LesMatelots/score.ily
++++ w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LesMatelots/score.ily
+@@ -1,6 +1,6 @@
+ \score {
+   \notemode {
+-    \new PianoStaff \with { instrumentName = \markup \smallCaps "Les Matelots" } <<
++    \new PianoStaff \with { instrumentName = \markup \editionSmallCaps "Les Matelots" } <<
+       \new Staff = "up" <<
+         \global
+         {
+diff --git i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LesTendresSentiments/score.ily w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LesTendresSentiments/score.ily
+index eb81cfddf2..c34d1943c6 100644
+--- i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LesTendresSentiments/score.ily
++++ w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/LesTendresSentiments/score.ily
+@@ -2,7 +2,7 @@
+   \notemode {
+     \new PianoStaff \with {
+       instrumentName = \markup \center-column {
+-        \smallCaps { "Les tendres" Sentiments }
++        \editionSmallCaps { "Les tendres" Sentiments }
+         \smaller Rondeau
+       }
+     }
+diff --git i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/SuiteDeLaBagatelle/score.ily w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/SuiteDeLaBagatelle/score.ily
+index 178991add4..13f4f1bb23 100644
+--- i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/SuiteDeLaBagatelle/score.ily
++++ w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/SuiteDeLaBagatelle/score.ily
+@@ -1,6 +1,6 @@
+ \score {
+   \notemode {
+-    \new PianoStaff \with { instrumentName = \markup \center-column \smallCaps { "Suite de" "la Bagatelle" } } <<
++    \new PianoStaff \with { instrumentName = \markup \center-column \editionSmallCaps { "Suite de" "la Bagatelle" } } <<
+       \new Staff = "up" <<
+         \global
+         {
+diff --git i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/Tambourin/score.ily w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/Tambourin/score.ily
+index 18c7f759bb..b1ee86a14b 100644
+--- i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/Tambourin/score.ily
++++ w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/Tambourin/score.ily
+@@ -1,6 +1,6 @@
+ \score {
+   \notemode {
+-    \new PianoStaff \with { instrumentName = \markup \center-column { \smallCaps Tambourin \line \smaller { Suite des Matelots } } } <<
++    \new PianoStaff \with { instrumentName = \markup \center-column { \editionSmallCaps Tambourin \line \smaller { Suite des Matelots } } } <<
+       \new Staff = "up" <<
+         \global
+         {
+diff --git i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/main.ly w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/main.ly
+index f3fba8ad6e..de1418d15b 100644
+--- i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/main.ly
++++ w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/main.ly
+@@ -23,9 +23,9 @@
+   \pageBreak
+ 
+   %% Table of contents
+-  \markup \vspace #6
++  \markup \editionVspace #6
+   \markuplist \table-of-contents
+-  \markup \vspace #10
++  \markup \editionVspace #10
+ }
+ 
+ \bookpart {
+@@ -77,7 +77,7 @@
+   \paper { page-count = 1 }
+   \piece "Les tendres Sentiments"
+   \includeScore "LesTendresSentiments"
+-  \markup \vspace #1 %% TODO: remove this hack
++  \markup \editionVspace #1 %% TODO: remove this hack
+ }
+ \bookpart {
+   \markup\null
+@@ -85,7 +85,7 @@
+ \bookpart {
+   \piece "Le Vertigo"
+   \includeScore "LeVertigo"
+-  \markup \vspace #2 %% TODO: remove this hack
++  \markup \editionVspace #2 %% TODO: remove this hack
+ }
+ \bookpart {
+   \paper { page-count = 2 }
+diff --git i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/common.ily w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/common.ily
+index 5bbe74b782..ca95ba7d2e 100644
+--- i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/common.ily
++++ w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/common.ily
+@@ -68,7 +68,7 @@
+ \null \null \null \null \null \null
+ \fill-line {
+   \fontsize #12
+-  \apply-fromproperty #make-smallCaps-markup #'header:title
++  \apply-fromproperty #make-editionSmallCaps-markup #'header:title
+ }
+ \null \null \null \null \null \null
+ \fill-line {
+diff --git i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/marks.ily w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/marks.ily
+index dcf1e74c12..c1608a8ae8 100644
+--- i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/marks.ily
++++ w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/marks.ily
+@@ -1,6 +1,6 @@
+ #(define-markup-command (characteri paper props name) (markup?)
+    (interpret-markup paper props
+-                     (markup #:large #:smallCaps name)))
++                     (markup #:large #:editionSmallCaps name)))
+ 
+ #(define-markup-command (character paper props name) (markup?)
+    (interpret-markup paper props
+diff --git i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/markup.ily w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/markup.ily
+index c6a70db313..2cbb754341 100644
+--- i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/markup.ily
++++ w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/markup.ily
+@@ -4,10 +4,10 @@
+ %%%
+ %%% Markup commands
+ %%% ===============
+-%%%   \vspace <amount>
++%%%   \editionVspace <amount>
+ %%%     like \hspace, but for vertical space
+ %%%
+-%%%   \smallCaps <string>
++%%%   \editionSmallCaps <string>
+ %%%     like built-in \smallCaps, but dealing with accented letters
+ %%%
+ %%%   \when-property <symbol> <markup>
+@@ -29,7 +29,7 @@
+ %%%   \wordwrap-center-lines <markup-list>
+ %%%     make a markup list composed centered lines of text.
+ 
+-#(define-markup-command (vspace layout props amount) (number?)
++#(define-markup-command (editionVspace layout props amount) (number?)
+    "This produces a invisible object taking vertical space."
+    (let ((amount (* amount 3.0)))
+      (if (> amount 0)
+@@ -217,7 +217,7 @@
+            (lambda (char1 char2)
+              (member (string char1 char2) lower-case-accented-chars string=?)))))
+ 
+-#(define-markup-command (smallCaps layout props text) (markup?)
++#(define-markup-command (editionSmallCaps layout props text) (markup?)
+    "Turn @code{text}, which should be a string, to small caps.
+ @example
+ \\markup \\small-caps \"Text between double quotes\"
+diff --git i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/music-commands.ily w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/music-commands.ily
+index 471eac9c66..807694d98a 100644
+--- i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/music-commands.ily
++++ w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/music-commands.ily
+@@ -181,7 +181,7 @@ instrumentName =
+ 
+ characterName =
+ #(define-music-function (name) (markup?)
+-   #{ \set Staff . instrumentName = \markup \large \smallCaps $name #})
++   #{ \set Staff . instrumentName = \markup \large \editionSmallCaps $name #})
+ 
+ midiTempo =
+ #(define-music-function (quater-nb-par-min) (number?)
+diff --git i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/test-markup.ly w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/test-markup.ly
+index a33d718fb7..a3a50c0d11 100644
+--- i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/test-markup.ly
++++ w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/test-markup.ly
+@@ -1,3 +1,3 @@
+ \version "2.26.0"
+ \include "markup.ily"
+-\markup { \smallCaps "éàêèçœæìôÉÀÊÈÇŒÆÌÔéàêèçœæìô" }
++\markup { \editionSmallCaps "éàêèçœæìôÉÀÊÈÇŒÆÌÔéàêèçœæìô" }
+diff --git i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/titling.ily w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/titling.ily
+index 23ccfb6450..93efd915c1 100644
+--- i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/titling.ily
++++ w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/common/titling.ily
+@@ -179,16 +179,16 @@
+    (interpret-markup layout props
+                      (if (*part*)
+                          (markup #:pad-markup 2 #:fill-line (#:fontsize 6 arg))
+-                         (markup #:column (#:vspace 3
++                         (markup #:column (#:editionVspace 3
+                                                     #:pad-markup 3 #:fill-line (#:fontsize 6 arg))))))
+ 
+ #(define-markup-command (scene layout props arg) (markup?)
+    (interpret-markup layout props
+                      (if (*part*)
+                          (markup #:pad-markup 0.5 #:fill-line (#:fontsize 4 arg))
+-                         (markup #:column (#:vspace 1
++                         (markup #:column (#:editionVspace 1
+                                                     #:fill-line (#:fontsize 4 arg)
+-                                                    #:vspace 1)))))
++                                                    #:editionVspace 1)))))
+ 
+ #(define-markup-command (scene-description layout props arg) (markup?)
+    (interpret-markup layout props
+@@ -196,7 +196,7 @@
+                          empty-markup
+                          (markup #:column (#:fill-line (#:override '(line-width . 80)
+                                                                    #:fontsize 2 arg)
+-                                                       #:vspace 1)))))
++                                                       #:editionVspace 1)))))
+ 
+ #(define-markup-command (title layout props arg) (markup?)
+    (interpret-markup layout props
+@@ -220,9 +220,9 @@
+                                         default))))
+ \paper {
+   tocTitleMarkup = \markup \column {
+-    \combine \null \vspace #2
++    \combine \null \editionVspace #2
+     \fontsize #6 \fill-line { \paper-prop #'tocTitle "TABLE OF CONTENTS" }
+-    \combine \null \vspace #2
++    \combine \null \editionVspace #2
+   }
+   tocPieceMarkup = \markup \fill-line {
+     \line-width-ratio #(if (< (*staff-size*) 18) 0.7 0.8) \fill-line {
+@@ -240,9 +240,9 @@
+     \fill-line { \fromproperty #'toc:text }
+   }
+   tocActMarkup = \markup \large \italic \column {
+-    \combine \null \vspace #1
++    \combine \null \editionVspace #1
+     \fontsize #2 \fill-line { \fromproperty #'toc:text }
+-    \combine \null \vspace #1
++    \combine \null \editionVspace #1
+   }
+ }
+ 

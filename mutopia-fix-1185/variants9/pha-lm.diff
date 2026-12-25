@@ -1,0 +1,13 @@
+diff --git i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/layout.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/layout.ily
+index 1ccf120e1e..d06277a86c 100644
+--- i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/layout.ily
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/layout.ily
+@@ -27,7 +27,7 @@
+   #(define page-breaking ly:minimal-breaking)
+ 
+   %% Margins, line width
+-  left-margin = 12\mm
++
+   right-margin = 12\mm
+   #(define line-width (- paper-width (* 24 mm)))
+ 

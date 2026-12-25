@@ -1,26 +1,686 @@
 [
-  {
-    "state": "v-k581-ldc",
-    "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
-    "piece": "MozartWA/KV581/k581",
-    "patch": "variants8/k581-ldc.diff"
-  },
-  {
-    "state": "v-k581-ldva",
-    "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
-    "piece": "MozartWA/KV581/k581",
-    "patch": "variants8/k581-ldva.diff"
-  },
-  {
-    "state": "v-k581-ldv2",
-    "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
-    "piece": "MozartWA/KV581/k581",
-    "patch": "variants8/k581-ldv2.diff"
-  },
-  {
-    "state": "v-k581-ldall",
-    "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
-    "piece": "MozartWA/KV581/k581",
-    "patch": "variants8/k581-ldall.diff"
-  }
+ {
+  "state": "s-mes-lm",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "HandelGF/HWV56/Messiah",
+  "patch": "variants9/mes-lm.diff"
+ },
+ {
+  "state": "s-mes-rm",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "HandelGF/HWV56/Messiah",
+  "patch": "variants9/mes-rm.diff"
+ },
+ {
+  "state": "s-mes-lw",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "HandelGF/HWV56/Messiah",
+  "patch": "variants9/mes-lw.diff"
+ },
+ {
+  "state": "s-mes-rb",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "HandelGF/HWV56/Messiah",
+  "patch": "variants9/mes-rb.diff"
+ },
+ {
+  "state": "s-mes-rlb",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "HandelGF/HWV56/Messiah",
+  "patch": "variants9/mes-rlb.diff"
+ },
+ {
+  "state": "s-mes-tms",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "HandelGF/HWV56/Messiah",
+  "patch": "variants9/mes-tms.diff"
+ },
+ {
+  "state": "s-mes-sms",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "HandelGF/HWV56/Messiah",
+  "patch": "variants9/mes-sms.diff"
+ },
+ {
+  "state": "s-mes-mms",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "HandelGF/HWV56/Messiah",
+  "patch": "variants9/mes-mms.diff"
+ },
+ {
+  "state": "s-mes-msys",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "HandelGF/HWV56/Messiah",
+  "patch": "variants9/mes-msys.diff"
+ },
+ {
+  "state": "s-mes-tss",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "HandelGF/HWV56/Messiah",
+  "patch": "variants9/mes-tss.diff"
+ },
+ {
+  "state": "s-mes-sss",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "HandelGF/HWV56/Messiah",
+  "patch": "variants9/mes-sss.diff"
+ },
+ {
+  "state": "s-mes-lbs",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "HandelGF/HWV56/Messiah",
+  "patch": "variants9/mes-lbs.diff"
+ },
+ {
+  "state": "s-mes-scs",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "HandelGF/HWV56/Messiah",
+  "patch": "variants9/mes-scs.diff"
+ },
+ {
+  "state": "s-mes-ind",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "HandelGF/HWV56/Messiah",
+  "patch": "variants9/mes-ind.diff"
+ },
+ {
+  "state": "s-mes-vag1",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "HandelGF/HWV56/Messiah",
+  "patch": "variants9/mes-vag1.diff"
+ },
+ {
+  "state": "s-mes-vag2",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "HandelGF/HWV56/Messiah",
+  "patch": "variants9/mes-vag2.diff"
+ },
+ {
+  "state": "s-mes-prd",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "HandelGF/HWV56/Messiah",
+  "patch": "variants9/mes-prd.diff"
+ },
+ {
+  "state": "s-mes-gss",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "HandelGF/HWV56/Messiah",
+  "patch": "variants9/mes-gss.diff"
+ },
+ {
+  "state": "s-mes-ren",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "HandelGF/HWV56/Messiah",
+  "patch": "variants9/mes-ren.diff"
+ },
+ {
+  "state": "s-pha-lm",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "LullyJB/LWV61/LWV61Phaeton",
+  "patch": "variants9/pha-lm.diff"
+ },
+ {
+  "state": "s-pha-rm",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "LullyJB/LWV61/LWV61Phaeton",
+  "patch": "variants9/pha-rm.diff"
+ },
+ {
+  "state": "s-pha-lw",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "LullyJB/LWV61/LWV61Phaeton",
+  "patch": "variants9/pha-lw.diff"
+ },
+ {
+  "state": "s-pha-rb",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "LullyJB/LWV61/LWV61Phaeton",
+  "patch": "variants9/pha-rb.diff"
+ },
+ {
+  "state": "s-pha-rlb",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "LullyJB/LWV61/LWV61Phaeton",
+  "patch": "variants9/pha-rlb.diff"
+ },
+ {
+  "state": "s-pha-bss",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "LullyJB/LWV61/LWV61Phaeton",
+  "patch": "variants9/pha-bss.diff"
+ },
+ {
+  "state": "s-pha-ats",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "LullyJB/LWV61/LWV61Phaeton",
+  "patch": "variants9/pha-ats.diff"
+ },
+ {
+  "state": "s-pha-bts",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "LullyJB/LWV61/LWV61Phaeton",
+  "patch": "variants9/pha-bts.diff"
+ },
+ {
+  "state": "s-pha-btts",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "LullyJB/LWV61/LWV61Phaeton",
+  "patch": "variants9/pha-btts.diff"
+ },
+ {
+  "state": "s-pha-bsp",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "LullyJB/LWV61/LWV61Phaeton",
+  "patch": "variants9/pha-bsp.diff"
+ },
+ {
+  "state": "s-pha-ind",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "LullyJB/LWV61/LWV61Phaeton",
+  "patch": "variants9/pha-ind.diff"
+ },
+ {
+  "state": "s-pha-vag1",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "LullyJB/LWV61/LWV61Phaeton",
+  "patch": "variants9/pha-vag1.diff"
+ },
+ {
+  "state": "s-pha-vag2",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "LullyJB/LWV61/LWV61Phaeton",
+  "patch": "variants9/pha-vag2.diff"
+ },
+ {
+  "state": "s-pha-gss14",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "LullyJB/LWV61/LWV61Phaeton",
+  "patch": "variants9/pha-gss14.diff"
+ },
+ {
+  "state": "s-pha-gss18",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "LullyJB/LWV61/LWV61Phaeton",
+  "patch": "variants9/pha-gss18.diff"
+ },
+ {
+  "state": "s-pha-rr",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "LullyJB/LWV61/LWV61Phaeton",
+  "patch": "variants9/pha-rr.diff"
+ },
+ {
+  "state": "s-pha-ind0",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "LullyJB/LWV61/LWV61Phaeton",
+  "patch": "variants9/pha-ind0.diff"
+ },
+ {
+  "state": "s-pha-ren",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "LullyJB/LWV61/LWV61Phaeton",
+  "patch": "variants9/pha-ren.diff"
+ },
+ {
+  "state": "s-k581-brk-cello-iii-59",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "MozartWA/KV581/k581",
+  "patch": "variants9/k581-brk-cello-iii-59.diff"
+ },
+ {
+  "state": "s-k581-brk-cello-iii-121",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "MozartWA/KV581/k581",
+  "patch": "variants9/k581-brk-cello-iii-121.diff"
+ },
+ {
+  "state": "s-k581-brk-clarinet-iii-52",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "MozartWA/KV581/k581",
+  "patch": "variants9/k581-brk-clarinet-iii-52.diff"
+ },
+ {
+  "state": "s-k581-brk-clarinet-iii-68",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "MozartWA/KV581/k581",
+  "patch": "variants9/k581-brk-clarinet-iii-68.diff"
+ },
+ {
+  "state": "s-k581-brk-viola-iii-60",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "MozartWA/KV581/k581",
+  "patch": "variants9/k581-brk-viola-iii-60.diff"
+ },
+ {
+  "state": "s-k581-brk-viola-iii-137",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "MozartWA/KV581/k581",
+  "patch": "variants9/k581-brk-viola-iii-137.diff"
+ },
+ {
+  "state": "s-k581-brk-violin1-iii-57",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "MozartWA/KV581/k581",
+  "patch": "variants9/k581-brk-violin1-iii-57.diff"
+ },
+ {
+  "state": "s-k581-brk-violin1-iii-161",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "MozartWA/KV581/k581",
+  "patch": "variants9/k581-brk-violin1-iii-161.diff"
+ },
+ {
+  "state": "s-k581-brk-violin2-iii-57",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "MozartWA/KV581/k581",
+  "patch": "variants9/k581-brk-violin2-iii-57.diff"
+ },
+ {
+  "state": "s-k581-brk-violin2-iii-119",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "MozartWA/KV581/k581",
+  "patch": "variants9/k581-brk-violin2-iii-119.diff"
+ },
+ {
+  "state": "s-k581-brk-defs-95",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "MozartWA/KV581/k581",
+  "patch": "variants9/k581-brk-defs-95.diff"
+ },
+ {
+  "state": "s-k581-brk-defs-152",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "MozartWA/KV581/k581",
+  "patch": "variants9/k581-brk-defs-152.diff"
+ },
+ {
+  "state": "s-k581-brk-defs-156",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "MozartWA/KV581/k581",
+  "patch": "variants9/k581-brk-defs-156.diff"
+ },
+ {
+  "state": "s-k581-brk-defs-160",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "MozartWA/KV581/k581",
+  "patch": "variants9/k581-brk-defs-160.diff"
+ },
+ {
+  "state": "s-k581-brk-defs-164",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "MozartWA/KV581/k581",
+  "patch": "variants9/k581-brk-defs-164.diff"
+ },
+ {
+  "state": "s-k581-brk-defs-168",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "MozartWA/KV581/k581",
+  "patch": "variants9/k581-brk-defs-168.diff"
+ },
+ {
+  "state": "s-k581-brk-defs-174",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "MozartWA/KV581/k581",
+  "patch": "variants9/k581-brk-defs-174.diff"
+ },
+ {
+  "state": "s-k581-brk-defs-112",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "MozartWA/KV581/k581",
+  "patch": "variants9/k581-brk-defs-112.diff"
+ },
+ {
+  "state": "s-k581-gss17",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "MozartWA/KV581/k581",
+  "patch": "variants9/k581-gss17.diff"
+ },
+ {
+  "state": "s-k581-gss138",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "MozartWA/KV581/k581",
+  "patch": "variants9/k581-gss138.diff"
+ },
+ {
+  "state": "s-k581-cind-28",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "MozartWA/KV581/k581",
+  "patch": "variants9/k581-cind-28.diff"
+ },
+ {
+  "state": "s-k581-cind-54",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "MozartWA/KV581/k581",
+  "patch": "variants9/k581-cind-54.diff"
+ },
+ {
+  "state": "s-k581-cind-82",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "MozartWA/KV581/k581",
+  "patch": "variants9/k581-cind-82.diff"
+ },
+ {
+  "state": "s-k581-cind-107",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "MozartWA/KV581/k581",
+  "patch": "variants9/k581-cind-107.diff"
+ },
+ {
+  "state": "s-k581-sind-85",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "MozartWA/KV581/k581",
+  "patch": "variants9/k581-sind-85.diff"
+ },
+ {
+  "state": "s-k581-srb-86",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "MozartWA/KV581/k581",
+  "patch": "variants9/k581-srb-86.diff"
+ },
+ {
+  "state": "s-k581-sind-166",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "MozartWA/KV581/k581",
+  "patch": "variants9/k581-sind-166.diff"
+ },
+ {
+  "state": "s-k581-srb-167",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "MozartWA/KV581/k581",
+  "patch": "variants9/k581-srb-167.diff"
+ },
+ {
+  "state": "s-k581-sind-253",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "MozartWA/KV581/k581",
+  "patch": "variants9/k581-sind-253.diff"
+ },
+ {
+  "state": "s-k581-srb-254",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "MozartWA/KV581/k581",
+  "patch": "variants9/k581-srb-254.diff"
+ },
+ {
+  "state": "s-k581-sind-336",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "MozartWA/KV581/k581",
+  "patch": "variants9/k581-sind-336.diff"
+ },
+ {
+  "state": "s-k581-srb-337",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "MozartWA/KV581/k581",
+  "patch": "variants9/k581-srb-337.diff"
+ },
+ {
+  "state": "s-rem-ps",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "SzervacA/REMIX_AE_I",
+  "patch": "variants9/rem-ps.diff"
+ },
+ {
+  "state": "s-rem-ps-pad",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "SzervacA/REMIX_AE_I",
+  "patch": "variants9/rem-ps-pad.diff"
+ },
+ {
+  "state": "s-rem-ps-rb",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "SzervacA/REMIX_AE_I",
+  "patch": "variants9/rem-ps-rb.diff"
+ },
+ {
+  "state": "s-rem-ps-rlb",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "SzervacA/REMIX_AE_I",
+  "patch": "variants9/rem-ps-rlb.diff"
+ },
+ {
+  "state": "s-rem-ps-bb2",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "SzervacA/REMIX_AE_I",
+  "patch": "variants9/rem-ps-bb2.diff"
+ },
+ {
+  "state": "s-rem-ps-bb3",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "SzervacA/REMIX_AE_I",
+  "patch": "variants9/rem-ps-bb3.diff"
+ },
+ {
+  "state": "s-rem-ps-pad-rb",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "SzervacA/REMIX_AE_I",
+  "patch": "variants9/rem-ps-pad-rb.diff"
+ },
+ {
+  "state": "s-rem-ps-pad-rlb",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "SzervacA/REMIX_AE_I",
+  "patch": "variants9/rem-ps-pad-rlb.diff"
+ },
+ {
+  "state": "s-rem-ps-pad-bb2",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "SzervacA/REMIX_AE_I",
+  "patch": "variants9/rem-ps-pad-bb2.diff"
+ },
+ {
+  "state": "s-rem-ps-pad-bb3",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "SzervacA/REMIX_AE_I",
+  "patch": "variants9/rem-ps-pad-bb3.diff"
+ },
+ {
+  "state": "s-rem-bc131",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "SzervacA/REMIX_AE_I",
+  "patch": "variants9/rem-bc131.diff"
+ },
+ {
+  "state": "s-rem-bc171",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "SzervacA/REMIX_AE_I",
+  "patch": "variants9/rem-bc171.diff"
+ },
+ {
+  "state": "s-ich-pb",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "BachJS/BWV639/Ich_ruf_zu_dir2",
+  "patch": "variants9/ich-pb.diff"
+ },
+ {
+  "state": "s-ich-sc",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "BachJS/BWV639/Ich_ruf_zu_dir2",
+  "patch": "variants9/ich-sc.diff"
+ },
+ {
+  "state": "s-ich-gss",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "BachJS/BWV639/Ich_ruf_zu_dir2",
+  "patch": "variants9/ich-gss.diff"
+ },
+ {
+  "state": "s-ich-pts",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "BachJS/BWV639/Ich_ruf_zu_dir2",
+  "patch": "variants9/ich-pts.diff"
+ },
+ {
+  "state": "s-ich-hs",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "BachJS/BWV639/Ich_ruf_zu_dir2",
+  "patch": "variants9/ich-hs.diff"
+ },
+ {
+  "state": "s-ich-bss",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "BachJS/BWV639/Ich_ruf_zu_dir2",
+  "patch": "variants9/ich-bss.diff"
+ },
+ {
+  "state": "s-ich-bsp",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "BachJS/BWV639/Ich_ruf_zu_dir2",
+  "patch": "variants9/ich-bsp.diff"
+ },
+ {
+  "state": "s-ich-fs",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "BachJS/BWV639/Ich_ruf_zu_dir2",
+  "patch": "variants9/ich-fs.diff"
+ },
+ {
+  "state": "s-ich-rb",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "BachJS/BWV639/Ich_ruf_zu_dir2",
+  "patch": "variants9/ich-rb.diff"
+ },
+ {
+  "state": "s-ich-rlb",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "BachJS/BWV639/Ich_ruf_zu_dir2",
+  "patch": "variants9/ich-rlb.diff"
+ },
+ {
+  "state": "s-ich-tm",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "BachJS/BWV639/Ich_ruf_zu_dir2",
+  "patch": "variants9/ich-tm.diff"
+ },
+ {
+  "state": "s-ich-bm",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "BachJS/BWV639/Ich_ruf_zu_dir2",
+  "patch": "variants9/ich-bm.diff"
+ },
+ {
+  "state": "s-ich-bb",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "BachJS/BWV639/Ich_ruf_zu_dir2",
+  "patch": "variants9/ich-bb.diff"
+ },
+ {
+  "state": "s-chop-rlb",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "ChopinFF/O28/Chop-28-2",
+  "patch": "variants9/chop-rlb.diff"
+ },
+ {
+  "state": "s-chop-sgs",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "ChopinFF/O28/Chop-28-2",
+  "patch": "variants9/chop-sgs.diff"
+ },
+ {
+  "state": "s-etr-ind",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "MonteverdiC/SV260/Et_resurrexit",
+  "patch": "variants9/etr-ind.diff"
+ },
+ {
+  "state": "s-hsp-gss",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "ScheidemannH/HSpre13",
+  "patch": "variants9/hsp-gss.diff"
+ },
+ {
+  "state": "s-hsp-ind",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "ScheidemannH/HSpre13",
+  "patch": "variants9/hsp-ind.diff"
+ },
+ {
+  "state": "s-hsp-vag",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "ScheidemannH/HSpre13",
+  "patch": "variants9/hsp-vag.diff"
+ },
+ {
+  "state": "s-hsp-lw",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "ScheidemannH/HSpre13",
+  "patch": "variants9/hsp-lw.diff"
+ },
+ {
+  "state": "s-tri-brk",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "SzervacA/Tritto",
+  "patch": "variants9/tri-brk.diff"
+ },
+ {
+  "state": "s-val-pb35",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "ValvasensiLG/Valvasensi_Concerti",
+  "patch": "variants9/val-pb35.diff"
+ },
+ {
+  "state": "s-val-pb40",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "ValvasensiLG/Valvasensi_Concerti",
+  "patch": "variants9/val-pb40.diff"
+ },
+ {
+  "state": "s-spr-rl",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "VivaldiA/O8/spring",
+  "patch": "variants9/spr-rl.diff"
+ },
+ {
+  "state": "s-spr-rr",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "VivaldiA/O8/spring",
+  "patch": "variants9/spr-rr.diff"
+ },
+ {
+  "state": "s-spr-gss",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "VivaldiA/O8/spring",
+  "patch": "variants9/spr-gss.diff"
+ },
+ {
+  "state": "s-spr-brk39",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "VivaldiA/O8/spring",
+  "patch": "variants9/spr-brk39.diff"
+ },
+ {
+  "state": "s-spr-brk43",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "VivaldiA/O8/spring",
+  "patch": "variants9/spr-brk43.diff"
+ },
+ {
+  "state": "s-sum-gss",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "VivaldiA/O8/summer",
+  "patch": "variants9/sum-gss.diff"
+ },
+ {
+  "state": "s-sum-nb32",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "VivaldiA/O8/summer",
+  "patch": "variants9/sum-nb32.diff"
+ },
+ {
+  "state": "s-sum-nb39",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "VivaldiA/O8/summer",
+  "patch": "variants9/sum-nb39.diff"
+ },
+ {
+  "state": "s-prem-ren",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "RoyerJNP/PremierLivre",
+  "patch": "variants9/prem-ren.diff"
+ },
+ {
+  "state": "s-val-ren",
+  "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+  "piece": "ValvasensiLG/Valvasensi_Concerti",
+  "patch": "variants9/val-ren.diff"
+ }
 ]

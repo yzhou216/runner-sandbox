@@ -1,0 +1,13 @@
+diff --git i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/layout.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/layout.ily
+index b2b63c9823..74968842a1 100644
+--- i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/layout.ily
++++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/layout.ily
+@@ -24,7 +24,7 @@
+ 
+ \paper {
+   %% Margins, line width
+-  left-margin = 12\mm
++
+   right-margin = 12\mm
+   #(define line-width (- paper-width (* 24 mm)))
+ 

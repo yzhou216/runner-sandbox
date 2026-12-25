@@ -1,0 +1,13 @@
+diff --git i/ftp/BachJS/BWV639/Ich_ruf_zu_dir2/Ich_ruf_zu_dir2.ly w/ftp/BachJS/BWV639/Ich_ruf_zu_dir2/Ich_ruf_zu_dir2.ly
+index 8c64536d6f..a41a15c637 100644
+--- i/ftp/BachJS/BWV639/Ich_ruf_zu_dir2/Ich_ruf_zu_dir2.ly
++++ w/ftp/BachJS/BWV639/Ich_ruf_zu_dir2/Ich_ruf_zu_dir2.ly
+@@ -191,7 +191,7 @@ titre = "Ich ruf zu Dir, Herr Jesus Christ "
+     >>
+     \new Staff {  \clef "bass"  \basse }
+   >>
+-  \header { breakbefore = ##t }
++  \header {  }
+   \layout{  }
+ }
+ 

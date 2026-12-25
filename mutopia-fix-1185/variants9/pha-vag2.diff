@@ -1,0 +1,13 @@
+diff --git i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/layout.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/layout.ily
+index 1ccf120e1e..5c3da1828f 100644
+--- i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/layout.ily
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/layout.ily
+@@ -97,7 +97,7 @@
+     \Staff
+     \override Beam.auto-knee-gap = #'()
+     \override VerticalAxisGroup.remove-empty = ##t
+-    \override VerticalAxisGroup.minimum-Y-extent = #'(-4 . 4)
++
+   }
+   \context {
+     \Staff

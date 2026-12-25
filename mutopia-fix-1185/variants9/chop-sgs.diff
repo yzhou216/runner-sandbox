@@ -1,0 +1,13 @@
+diff --git i/ftp/ChopinFF/O28/Chop-28-2/Chop-28-2.ly w/ftp/ChopinFF/O28/Chop-28-2/Chop-28-2.ly
+index 7c5504ec92..fb426d0571 100644
+--- i/ftp/ChopinFF/O28/Chop-28-2/Chop-28-2.ly
++++ w/ftp/ChopinFF/O28/Chop-28-2/Chop-28-2.ly
+@@ -230,7 +230,7 @@ theScore = \score{
+   \layout {
+     \context {
+       \PianoStaff
+-      \override StaffGrouper.staff-staff-spacing.basic-distance = #15
++
+     }
+   }
+ 

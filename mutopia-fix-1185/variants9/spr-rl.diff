@@ -1,0 +1,78 @@
+diff --git i/ftp/VivaldiA/O8/spring/spring-lys/spring-cello.ly w/ftp/VivaldiA/O8/spring/spring-lys/spring-cello.ly
+index 9760c443bb..ae724f0f15 100644
+--- i/ftp/VivaldiA/O8/spring/spring-lys/spring-cello.ly
++++ w/ftp/VivaldiA/O8/spring/spring-lys/spring-cello.ly
+@@ -50,7 +50,7 @@
+   >>
+   \layout {
+     % seems to need both to make cello mmrest fill line
+-    ragged-last = ##f
++
+     ragged-right = ##f
+   }
+   \header { piece = "Largo" }
+diff --git i/ftp/VivaldiA/O8/spring/spring-lys/spring-score.ly w/ftp/VivaldiA/O8/spring/spring-lys/spring-score.ly
+index 6048ab0695..f87624af50 100644
+--- i/ftp/VivaldiA/O8/spring/spring-lys/spring-score.ly
++++ w/ftp/VivaldiA/O8/spring/spring-lys/spring-score.ly
+@@ -141,7 +141,7 @@
+   % end
+   \layout {
+     % seems to need both to make cello mmrest fill line
+-    ragged-last = ##f
++
+     ragged-right = ##f
+     % part=solo
+     \context {
+diff --git i/ftp/VivaldiA/O8/spring/spring-lys/spring-solo.ly w/ftp/VivaldiA/O8/spring/spring-lys/spring-solo.ly
+index 324d21923f..3a36f67fd2 100644
+--- i/ftp/VivaldiA/O8/spring/spring-lys/spring-solo.ly
++++ w/ftp/VivaldiA/O8/spring/spring-lys/spring-solo.ly
+@@ -64,7 +64,7 @@
+   >>
+   \layout {
+     % seems to need both to make cello mmrest fill line
+-    ragged-last = ##f
++
+     ragged-right = ##f
+     % part=solo
+     \context {
+diff --git i/ftp/VivaldiA/O8/spring/spring-lys/spring-viola.ly w/ftp/VivaldiA/O8/spring/spring-lys/spring-viola.ly
+index b13091041c..863a95e056 100644
+--- i/ftp/VivaldiA/O8/spring/spring-lys/spring-viola.ly
++++ w/ftp/VivaldiA/O8/spring/spring-lys/spring-viola.ly
+@@ -49,7 +49,7 @@
+   >>
+   \layout {
+     % seems to need both to make cello mmrest fill line
+-    ragged-last = ##f
++
+     ragged-right = ##f
+   }
+   \header { piece = "Largo" }
+diff --git i/ftp/VivaldiA/O8/spring/spring-lys/spring-violin1.ly w/ftp/VivaldiA/O8/spring/spring-lys/spring-violin1.ly
+index e26b680441..95402b3bd7 100644
+--- i/ftp/VivaldiA/O8/spring/spring-lys/spring-violin1.ly
++++ w/ftp/VivaldiA/O8/spring/spring-lys/spring-violin1.ly
+@@ -49,7 +49,7 @@
+   >>
+   \layout {
+     % seems to need both to make cello mmrest fill line
+-    ragged-last = ##f
++
+     ragged-right = ##f
+   }
+   \header { piece = "Largo" }
+diff --git i/ftp/VivaldiA/O8/spring/spring-lys/spring-violin2.ly w/ftp/VivaldiA/O8/spring/spring-lys/spring-violin2.ly
+index 2e6b79142a..f6c2631aa8 100644
+--- i/ftp/VivaldiA/O8/spring/spring-lys/spring-violin2.ly
++++ w/ftp/VivaldiA/O8/spring/spring-lys/spring-violin2.ly
+@@ -49,7 +49,7 @@
+   >>
+   \layout {
+     % seems to need both to make cello mmrest fill line
+-    ragged-last = ##f
++
+     ragged-right = ##f
+   }
+   \header { piece = "Largo" }

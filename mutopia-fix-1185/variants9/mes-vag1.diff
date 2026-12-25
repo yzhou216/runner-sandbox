@@ -1,0 +1,13 @@
+diff --git i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/layout.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/layout.ily
+index b2b63c9823..6aa7dedc9b 100644
+--- i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/layout.ily
++++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/layout.ily
+@@ -89,7 +89,7 @@
+   \context {
+     \Staff
+     \name Staff
+-    \override VerticalAxisGroup.minimum-Y-extent = #'(-4 . 4)
++
+     %% Figured bass
+     ignoreFiguredBassRest = ##f
+     figuredBassAlterationDirection = #RIGHT

@@ -1,0 +1,13 @@
+diff --git i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/layout.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/layout.ily
+index 1ccf120e1e..4dafa6fb1e 100644
+--- i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/layout.ily
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/layout.ily
+@@ -55,7 +55,7 @@
+   noindent = #(compute-indent 0)
+   largeindent = #(compute-indent 25)
+   hugeindent = #(compute-indent 35)
+-  indent = \smallindent
++
+ 
+   \context {
+     \Score

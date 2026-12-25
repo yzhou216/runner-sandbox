@@ -1,0 +1,13 @@
+diff --git i/ftp/SzervacA/REMIX_AE_I/REMIX_AE_I.ly w/ftp/SzervacA/REMIX_AE_I/REMIX_AE_I.ly
+index 783a859066..b1483cac30 100644
+--- i/ftp/SzervacA/REMIX_AE_I/REMIX_AE_I.ly
++++ w/ftp/SzervacA/REMIX_AE_I/REMIX_AE_I.ly
+@@ -194,7 +194,7 @@ VoiceI = \context Voice = VoiceI {
+ }
+ VoiceII = \context Voice = VoiceII {
+   \clef treble
+-  s1*1/4 | s1*2/4 \relative c' {
++  s1*1/4 | \set ignoreBarChecks = ##t s1*2/4 \relative c' {
+     \transpose a g \qq \qw \relative c' {
+       r2. r1 bes'8 [a g f] es1 r2 | r
+       \transpose a bes \qq \qw r2. bes'8 a4 c b8 r2. |

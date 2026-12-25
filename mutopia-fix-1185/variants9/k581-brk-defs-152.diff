@@ -1,0 +1,13 @@
+diff --git i/ftp/MozartWA/KV581/k581/k581-lys/defs.ly w/ftp/MozartWA/KV581/k581/k581-lys/defs.ly
+index b4cc512961..950048bb3b 100644
+--- i/ftp/MozartWA/KV581/k581/k581-lys/defs.ly
++++ w/ftp/MozartWA/KV581/k581/k581-lys/defs.ly
+@@ -149,7 +149,7 @@ markingsIIIbis =  {
+ markingsIV =  {
+   \mark \markup { \large \bold "Allegretto con Variationi." }
+   \skip1*16
+-  \break
++
+ 
+   \mark \markup { \large \bold "Var. I"}
+   \skip1*16

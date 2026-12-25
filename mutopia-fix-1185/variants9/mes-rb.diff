@@ -1,0 +1,13 @@
+diff --git i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/layout.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/layout.ily
+index b2b63c9823..83f700d9c4 100644
+--- i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/layout.ily
++++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/layout.ily
+@@ -28,7 +28,7 @@
+   right-margin = 12\mm
+   #(define line-width (- paper-width (* 24 mm)))
+ 
+-  ragged-bottom = ##f
++
+   ragged-last-bottom = ##f
+ 
+   %% Note: these are not scaled; they are in staff-spaces.

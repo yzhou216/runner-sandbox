@@ -1,0 +1,58 @@
+diff --git i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/part-reduction.ly w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/part-reduction.ly
+index aae6a6a9c9..036e413cba 100644
+--- i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/part-reduction.ly
++++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/part-reduction.ly
+@@ -50,7 +50,7 @@
+   \includeScore "ACairTenor"
+ }
+ \bookpart {
+-  \paper { obsolete-between-system-padding = 0\mm  system-system-spacing.padding = #(/ obsolete-between-system-padding staff-space)  score-system-spacing.padding = #(/ obsolete-between-system-padding staff-space) }
++  \paper {  }
+   \pieceToc \markup { Chorus: \italic { And the glory of the Lord } }
+   \includeScore "ADchorus"
+   \pieceToc \markup { Recitative: \italic { Thus saith the Lord of Hosts } (bass) }
+@@ -63,7 +63,7 @@
+   \includeScore "AFBairAlto"
+ }
+ \bookpart {
+-  \paper { obsolete-between-system-padding = 0\mm  system-system-spacing.padding = #(/ obsolete-between-system-padding staff-space)  score-system-spacing.padding = #(/ obsolete-between-system-padding staff-space) }
++  \paper {  }
+   \pieceToc \markup { Chorus: \italic { And He shall purify the sons of Levi } }
+   \includeScore "AGchorus"
+ }
+@@ -74,7 +74,7 @@
+   \includeScore "AIairAlto"
+ }
+ \bookpart {
+-  \paper { obsolete-between-system-padding = 0\mm  system-system-spacing.padding = #(/ obsolete-between-system-padding staff-space)  score-system-spacing.padding = #(/ obsolete-between-system-padding staff-space) }
++  \paper {  }
+   \pieceToc \markup { Chorus: \italic { O thou that tellest good tidings } }
+   \includeScore "AJchorus"
+ }
+@@ -85,7 +85,7 @@
+   \includeScore "ALairBass"
+ }
+ \bookpart {
+-  \paper { obsolete-between-system-padding = 0\mm  system-system-spacing.padding = #(/ obsolete-between-system-padding staff-space)  score-system-spacing.padding = #(/ obsolete-between-system-padding staff-space) }
++  \paper {  }
+   \pieceToc \markup { Chorus: \italic { For unto us a child is born } }
+   \includeScore "AMchorus"
+ }
+@@ -104,7 +104,7 @@
+   \includeScore "ARrecitSoprano"
+ }
+ \bookpart {
+-  \paper { obsolete-between-system-padding = 0\mm  system-system-spacing.padding = #(/ obsolete-between-system-padding staff-space)  score-system-spacing.padding = #(/ obsolete-between-system-padding staff-space) }
++  \paper {  }
+   \pieceToc \markup { Chorus: \italic { Glory to God in the highest } }
+   \includeScore "ASchorus"
+ }
+@@ -122,7 +122,7 @@
+ }
+ \bookpart {
+   \paper {
+-    obsolete-between-system-padding = 0\mm  system-system-spacing.padding = #(/ obsolete-between-system-padding staff-space)  score-system-spacing.padding = #(/ obsolete-between-system-padding staff-space)
++    
+     #(define page-breaking ly:minimal-breaking)
+   }
+   \pieceToc \markup { Chorus: \italic { His yoke is easy, His burthen } }

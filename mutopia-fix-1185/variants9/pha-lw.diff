@@ -1,0 +1,13 @@
+diff --git i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/layout.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/layout.ily
+index 1ccf120e1e..e0516d2e81 100644
+--- i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/layout.ily
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/layout.ily
+@@ -29,7 +29,7 @@
+   %% Margins, line width
+   left-margin = 12\mm
+   right-margin = 12\mm
+-  #(define line-width (- paper-width (* 24 mm)))
++
+ 
+   ragged-bottom = ##f
+   ragged-last-bottom = ##f

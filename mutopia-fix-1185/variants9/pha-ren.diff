@@ -1,0 +1,960 @@
+diff --git i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/DDCmeropsClymeneChoeur/voix-dessus.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/DDCmeropsClymeneChoeur/voix-dessus.ily
+index 7c351d39c3..b891693e1a 100644
+--- i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/DDCmeropsClymeneChoeur/voix-dessus.ily
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/DDCmeropsClymeneChoeur/voix-dessus.ily
+@@ -20,7 +20,7 @@ dod''2. dod''4 |
+ re'' mi'' mi''4. re''8 |
+ <<
+   { re''2 r }
+-  { s4 s2.^\markup \column { \smallCaps "Chœur de prétresses" "et des peuples qui prient Isis" } }
++  { s4 s2.^\markup \column { \editionSmallCaps "Chœur de prétresses" "et des peuples qui prient Isis" } }
+ >> |
+ \noBreak
+ \clef "vdessus" r4  re'' re'' do'' |
+diff --git i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EAAchoeur/parts.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EAAchoeur/parts.ily
+index fca379165d..27a4e049c5 100644
+--- i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EAAchoeur/parts.ily
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EAAchoeur/parts.ily
+@@ -1,14 +1,14 @@
+ \piecePartSpecs #(let ((marks #{
+   \override Score.NonMusicalPaperColumn.keep-inside-line = ##t
+-  \markUpBegin \mark \markup \small \smallCaps Ritournelle
++  \markUpBegin \mark \markup \small \editionSmallCaps Ritournelle
+   s4 s2.*30 s2
+-  \markUpBegin \mark \markup \small \smallCaps Chœur
++  \markUpBegin \mark \markup \small \editionSmallCaps Chœur
+   s4 s2.*28 s2
+-  \markUpBegin \mark \markup \small \smallCaps Ritournelle
++  \markUpBegin \mark \markup \small \editionSmallCaps Ritournelle
+   s4 s2.*30 s2
+-  \markUpBegin \mark \markup \small \smallCaps Récit
++  \markUpBegin \mark \markup \small \editionSmallCaps Récit
+   s4 s2.*30 s2 \break
+-  \markUpBegin \mark \markup \column \small \smallCaps {
++  \markUpBegin \mark \markup \column \small \editionSmallCaps {
+     "Chœur des heures du jour" "et des quatre saisons"
+                               } #}))
+                    `((dessus1 #:notes "dessus1" #:music ,marks)
+diff --git i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EAAchoeur/score-voix.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EAAchoeur/score-voix.ily
+index 953216e8ae..b9dc9cb7ba 100644
+--- i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EAAchoeur/score-voix.ily
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EAAchoeur/score-voix.ily
+@@ -2,14 +2,14 @@
+   \new ChoirStaff <<
+     \new Staff \withLyrics <<
+       {
+-        \markUpBegin \mark \markup \smaller \smallCaps Ritournelle
++        \markUpBegin \mark \markup \smaller \editionSmallCaps Ritournelle
+         s4 s2.*30 s2
+-        \markUpBegin \mark \markup \smaller \smallCaps "Chœur des heures du jour"
++        \markUpBegin \mark \markup \smaller \editionSmallCaps "Chœur des heures du jour"
+         s4 s2.*28 s2
+         s4 \break s2.*30 s2
+-        \markUpBegin \mark \markup \smaller \smallCaps "Récit d'une des heures du jour"
++        \markUpBegin \mark \markup \smaller \editionSmallCaps "Récit d'une des heures du jour"
+         s4 s2.*30 s2 \break
+-        \markUpBegin \mark \markup \column \smaller \smallCaps {
++        \markUpBegin \mark \markup \column \smaller \editionSmallCaps {
+           "Chœur des heures du jour" "et des quatre saisons"
+         }
+       }
+diff --git i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EAAchoeur/score.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EAAchoeur/score.ily
+index dd057d06e1..35b67e35ed 100644
+--- i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EAAchoeur/score.ily
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EAAchoeur/score.ily
+@@ -22,15 +22,15 @@
+     >> \includeLyrics "paroles4"
+     \new Staff <<
+       {
+-        \markUpBegin \mark \markup \smaller \smallCaps Ritournelle
++        \markUpBegin \mark \markup \smaller \editionSmallCaps Ritournelle
+         s4 s2.*30 s2 \break
+-        \markUpBegin \mark \markup \smaller \smallCaps "Chœur des heures du jour"
++        \markUpBegin \mark \markup \smaller \editionSmallCaps "Chœur des heures du jour"
+         s4 s2.*28 s2 \break
+-        \markUpBegin \mark \markup \smaller \smallCaps Ritournelle
++        \markUpBegin \mark \markup \smaller \editionSmallCaps Ritournelle
+         s4 s2.*30 s2 \break
+-        \markUpBegin \mark \markup \smaller \smallCaps "Récit d'une des heures du jour"
++        \markUpBegin \mark \markup \smaller \editionSmallCaps "Récit d'une des heures du jour"
+         s4 s2.*30 s2 \break
+-        \markUpBegin \mark \markup \column \smaller \smallCaps {
++        \markUpBegin \mark \markup \column \smaller \editionSmallCaps {
+           "Chœur des heures du jour" "et des quatre saisons"
+         }
+       }
+diff --git i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EACchoeur/score-voix.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EACchoeur/score-voix.ily
+index a0bb29214b..aa75468627 100644
+--- i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EACchoeur/score-voix.ily
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/EACchoeur/score-voix.ily
+@@ -1,7 +1,7 @@
+ \score {
+   \new ChoirStaff <<
+     \new Staff \withLyrics <<
+-      \markUpBegin \mark \markup \column \smaller \smallCaps {
++      \markUpBegin \mark \markup \column \smaller \editionSmallCaps {
+         "Chœur des heures du jour" "et des quatre saisons"
+       }
+       \global \includeNotes "voix1"
+diff --git i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/main.ly w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/main.ly
+index c59315bcc4..a1a226d9f2 100644
+--- i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/main.ly
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/main.ly
+@@ -63,26 +63,26 @@ page lviii manquante (mesures 73 à 79)
+   \markuplist {
+     \with-line-width-ratio #0.6
+     \override-lines #'(baseline-skip . 3.5) {
+-      \vspace #3
++      \editionVspace #3
+       \scene \line { ACTEURS DU PROLOGUE }
+-      \vspace #1
+-      \wordwrap-lines { \smallCaps Astrée, déesse, fille de Jupiter et de Thémis }
++      \editionVspace #1
++      \wordwrap-lines { \editionSmallCaps Astrée, déesse, fille de Jupiter et de Thémis }
+       \wordwrap-lines { Troupe de compagnes d'Astrée }
+-      \wordwrap-lines { \smallCaps Saturne, dieu qui régnait durant l'âge d'or }
++      \wordwrap-lines { \editionSmallCaps Saturne, dieu qui régnait durant l'âge d'or }
+       \wordwrap-lines { Troupe de suivants de Saturne }
+-      \vspace #3
++      \editionVspace #3
+       \scene \line { ACTEURS DE LA TRAGÉDIE }
+-      \vspace #1
+-      \wordwrap-lines { \smallCaps Libye, fille de Merops, roi d'Égypte }
+-      \wordwrap-lines { \smallCaps Théone, fille de Protée }
+-      \wordwrap-lines { \smallCaps Phaéton, fils du Soleil et de Clymène }
+-      \wordwrap-lines { \smallCaps Clymène, fille de l'Océan et de Thétys }
+-      \wordwrap-lines { \smallCaps Protée, dieu marin conducteur des troupeaux de Neptune }
++      \editionVspace #1
++      \wordwrap-lines { \editionSmallCaps Libye, fille de Merops, roi d'Égypte }
++      \wordwrap-lines { \editionSmallCaps Théone, fille de Protée }
++      \wordwrap-lines { \editionSmallCaps Phaéton, fils du Soleil et de Clymène }
++      \wordwrap-lines { \editionSmallCaps Clymène, fille de l'Océan et de Thétys }
++      \wordwrap-lines { \editionSmallCaps Protée, dieu marin conducteur des troupeaux de Neptune }
+       \wordwrap-lines { Troupe des suivants de Protée }
+-      \wordwrap-lines { \smallCaps Triton, dieu marin, frère de Clymène }
++      \wordwrap-lines { \editionSmallCaps Triton, dieu marin, frère de Clymène }
+       \wordwrap-lines { Troupe des suivants de Triton }
+-      \wordwrap-lines { \smallCaps Épaphus, fils de Jupiter et de la déesse Isis }
+-      \wordwrap-lines { \smallCaps Merops, roi d'Égypte, qui a épousé Clymène après la mort d'une première épouse, dont il a eu Libye }
++      \wordwrap-lines { \editionSmallCaps Épaphus, fils de Jupiter et de la déesse Isis }
++      \wordwrap-lines { \editionSmallCaps Merops, roi d'Égypte, qui a épousé Clymène après la mort d'une première épouse, dont il a eu Libye }
+       \wordwrap-lines { Troupe d'Égyptiens et d'Égyptiennes }
+       \wordwrap-lines { Un roi éthiopien, tributaire de Merops }
+       \wordwrap-lines { Troupe d'Éthiopiens et d'Éthiopiennes }
+@@ -91,15 +91,15 @@ page lviii manquante (mesures 73 à 79)
+       \wordwrap-lines { Troupe de prêtresses de la déesse Isis }
+       \wordwrap-lines { Troupe de jeunes personnes choisies pour porter des offrandes au temple d'Isis }
+       \wordwrap-lines { Des furies et des fantômes terribles }
+-      \wordwrap-lines { \smallCaps { Les Vents } }
+-      \wordwrap-lines { \smallCaps { Le Soleil } }
+-      \wordwrap-lines { \smallCaps { Les Heures du jour } }
+-      \wordwrap-lines { \smallCaps {Les Saisons de l'année } }
++      \wordwrap-lines { \editionSmallCaps { Les Vents } }
++      \wordwrap-lines { \editionSmallCaps { Le Soleil } }
++      \wordwrap-lines { \editionSmallCaps { Les Heures du jour } }
++      \wordwrap-lines { \editionSmallCaps {Les Saisons de l'année } }
+       \wordwrap-lines { Quatre quadrilles, dont chacune accompagne une des quatres saisons }
+       \wordwrap-lines { Troupe de pasteurs égyptiens }
+       \wordwrap-lines { Troupe de bergères égyptiennes }
+-      \wordwrap-lines { \smallCaps { La déesse de la Terre } }
+-      \wordwrap-lines { \smallCaps Jupiter }
++      \wordwrap-lines { \editionSmallCaps { La déesse de la Terre } }
++      \wordwrap-lines { \editionSmallCaps Jupiter }
+     }
+   }
+ }
+@@ -159,19 +159,19 @@ page lviii manquante (mesures 73 à 79)
+     dans le milieu, et la mer dans l'éloignement.
+   }
+   \scene "Scène I"
+-  \sceneDescription \markup \wordwrap-center { \smallCaps Libye, seule. }
++  \sceneDescription \markup \wordwrap-center { \editionSmallCaps Libye, seule. }
+   \pieceToc \markup { Libye : \italic { Heureuse une âme indifférente ! } }
+   \includeScore "BAAlibye"
+   \scene "Scène II"
+-  \sceneDescription \markup \wordwrap-center \smallCaps { Théone, Libye. }
++  \sceneDescription \markup \wordwrap-center \editionSmallCaps { Théone, Libye. }
+   \pieceToc \markup { Théone, Libye : \italic { Je ne vous croyais pas dans un lieu solitaire } }
+   \includeScore "BBAtheoneLibye"
+   \scene "Scène III"
+-  \sceneDescription \markup \wordwrap-center \smallCaps { Phaéton, Théone. }
++  \sceneDescription \markup \wordwrap-center \editionSmallCaps { Phaéton, Théone. }
+   \pieceToc \markup { Phaéton, Théone : \italic { Vous passez sans me voir ? } }
+   \includeScore "BCAphaetonTheone"
+   \scene "Scène IV"
+-  \sceneDescription \markup \wordwrap-center \smallCaps { Clymène, Phaéton. }
++  \sceneDescription \markup \wordwrap-center \editionSmallCaps { Clymène, Phaéton. }
+   \pieceToc \markup { Clymène, Phaéton : \italic { Vous paraissez chagrin, mon fils } }
+   \includeScore "BDAclymenePhaeton"
+   \scene "Scène V"
+@@ -180,7 +180,7 @@ page lviii manquante (mesures 73 à 79)
+       Protée sort de la mer, il conduit les troupeaux de Neptune,
+       et il est accompagné d'une troupe de dieux marins.
+     }
+-    \wordwrap-center { \smallCaps Protée et sa suite. }
++    \wordwrap-center { \editionSmallCaps Protée et sa suite. }
+   }
+   \pieceToc \markup { Protée : \italic { Heureux qui peut voir du rivage } }
+   \includeScore "BEAprotee"
+@@ -189,12 +189,12 @@ page lviii manquante (mesures 73 à 79)
+     sur le rivage, où ils vont prendre soin des troupeaux de Neptune.
+   }
+   \scene "Scène VI"
+-  \sceneDescription \markup \wordwrap-center { \smallCaps Clymène, \smallCaps Protée endormi. }
++  \sceneDescription \markup \wordwrap-center { \editionSmallCaps Clymène, \editionSmallCaps Protée endormi. }
+   \pieceToc \markup { Clymène : \italic { Vous avec qui le sang me lie } }
+   \includeScore "BFAclymene"
+   \scene "Scène VII"
+   \sceneDescription \markup \center-column {
+-    \wordwrap-center { \smallCaps Triton, suivants de Triton, \smallCaps Protée endormi. }
++    \wordwrap-center { \editionSmallCaps Triton, suivants de Triton, \editionSmallCaps Protée endormi. }
+     \wordwrap-center {
+       Triton sort de la mer, accompagné d'une troupe de suivants, dont
+       une partie fait un concert d'instruments, et l'autre partie dance.
+@@ -224,7 +224,7 @@ page lviii manquante (mesures 73 à 79)
+   \includeScore "BGDtriton"
+   \scene "Scène VIII"
+   \sceneDescription \markup \wordwrap-center {
+-    \smallCaps { Triton, Clymène, } suivants de Triton, \smallCaps Protée.
++    \editionSmallCaps { Triton, Clymène, } suivants de Triton, \editionSmallCaps Protée.
+   }
+   \pieceToc \markup { Triton, Protée }
+   \includeScore "BHAtritonProtee"
+@@ -252,26 +252,26 @@ page lviii manquante (mesures 73 à 79)
+     orné et préparé pour une grande cérémonie.
+   }
+   \scene "Scène I"
+-  \sceneDescription \markup \wordwrap-center \smallCaps { Clymène, Phaéton. }
++  \sceneDescription \markup \wordwrap-center \editionSmallCaps { Clymène, Phaéton. }
+   \pieceToc \markup { Ritournelle }
+   \includeScore "CAAritournelle"
+   \pieceToc \markup { Clymène, Phaéton }
+   \includeScore "CABclymenePhaeton"
+   \scene "Scène II"
+-  \sceneDescription \markup \wordwrap-center { \smallCaps Théone, seule. }
++  \sceneDescription \markup \wordwrap-center { \editionSmallCaps Théone, seule. }
+   \pieceToc \markup { Théone : \italic { Il me fuit, l'inconstant ! } }
+   \includeScore "CBAtheone"
+   \scene "Scène III"
+-  \sceneDescription \markup \wordwrap-center \smallCaps { Libye, Théone. }
++  \sceneDescription \markup \wordwrap-center \editionSmallCaps { Libye, Théone. }
+   \pieceToc \markup { Libye, Théone : \italic { Que l'incertitude est un rigoureux tourment ! } }
+   \includeScore "CCAlibyeTheone"
+   \scene "Scène IV"
+-  \sceneDescription \markup \wordwrap-center \smallCaps { Épaphus, Libye. }
++  \sceneDescription \markup \wordwrap-center \editionSmallCaps { Épaphus, Libye. }
+   \pieceToc \markup { Libye, Épaphus : \italic { Quel malheur ! Dieux ! quelle tristesse ! } }
+   \includeScore "CDAepaphusLibye"
+   \scene "Scène V"
+   \sceneDescription \markup \wordwrap-center {
+-    \smallCaps { Libye, Merops, Clymène, Phaéton, }
++    \editionSmallCaps { Libye, Merops, Clymène, Phaéton, }
+     un roi éthiopien, un roi indien,
+     troupe d'Égyptiens et d'Égyptiennes,
+     troupe d'Éthiopiens et d'Éthiopiennes,
+@@ -304,26 +304,26 @@ page lviii manquante (mesures 73 à 79)
+   }
+   \scene "Scène I"
+   \sceneDescription \markup \wordwrap-center {
+-    \smallCaps { Théone, Phaéton, } suivants de Phaéton.
++    \editionSmallCaps { Théone, Phaéton, } suivants de Phaéton.
+   }
+   \pieceToc \markup { Théone, Phaéton : \italic { Ah ! Phaéton, est-il possible } }
+   \includeScore "DAAtheonePhaeton"
+   \scene "Scène II"
+   \sceneDescription \markup \wordwrap-center {
+-    \smallCaps Phaéton, suivants de Phaéton.
++    \editionSmallCaps Phaéton, suivants de Phaéton.
+   }
+   \pieceToc \markup { Phaéton : \italic { Je plains ses malheurs } }
+   \includeScore "DBAphaeton"
+   \scene "Scène III"
+   \sceneDescription \markup \wordwrap-center {
+-    \smallCaps { Épaphus, Phaéton, } suite de Phaéton.
++    \editionSmallCaps { Épaphus, Phaéton, } suite de Phaéton.
+   }
+   \pieceToc \markup { Épaphus, Phaéton }
+   \includeScore "DCAepaphusPhaeton"
+   \scene "Scène IV"
+   \sceneDescription \markup \center-column {
+     \wordwrap-center {
+-      \smallCaps { Phaéton, Épaphus, Merops, Clymène, Libye, }
++      \editionSmallCaps { Phaéton, Épaphus, Merops, Clymène, Libye, }
+       les deux rois tributaires de Merops, troupes de peuples
+       différents, troupes de jeunes égyptiens et de jeunes égyptiennes
+       qu'on a pris soin de choisir et de parer magnifiquement pour porter
+@@ -353,7 +353,7 @@ page lviii manquante (mesures 73 à 79)
+   \pieceTocTitle "Entrée des Furies"
+   \includeScore "DEAfuries"
+   \scene "Scène VI"
+-  \sceneDescription \markup \wordwrap-center \smallCaps { Clymène, Phaéton. }
++  \sceneDescription \markup \wordwrap-center \editionSmallCaps { Clymène, Phaéton. }
+   \pieceToc \markup { Clymène, Phaéton }
+   \includeScore "DFAclymenePhaeton"
+   \pieceToc \markup { Clymène : \italic { Vous êtes son fils je le jure } }
+@@ -369,7 +369,7 @@ page lviii manquante (mesures 73 à 79)
+     Le théâtre change, et représente le palais du Soleil.
+   }
+   \scene "Scène I"
+-  \sceneDescription \markup \wordwrap-center \smallCaps {
++  \sceneDescription \markup \wordwrap-center \editionSmallCaps {
+     Le Soleil, les Heures du jour, le Printemps, l'Éte, l'Automne, l'Hiver,
+     suite des quatres saisons.
+   }
+@@ -384,7 +384,7 @@ page lviii manquante (mesures 73 à 79)
+   \scene "Scène II"
+   \sceneDescription \markup \center-column {
+     \wordwrap-center {
+-      \smallCaps { Le Soleil, Phaéton, les Heures du jour, les quatre Saisons, }
++      \editionSmallCaps { Le Soleil, Phaéton, les Heures du jour, les quatre Saisons, }
+       suite des quatres saisons.
+     }
+     \wordwrap-center {
+@@ -423,7 +423,7 @@ page lviii manquante (mesures 73 à 79)
+   }
+   \scene "Scène I"
+   \sceneDescription \markup \wordwrap-center {
+-    \smallCaps Clymène, et une des deux rois tributaires de Merops.
++    \editionSmallCaps Clymène, et une des deux rois tributaires de Merops.
+   }
+   \pieceToc \markup Ritournelle
+   \includeScore "FAAritournelle"
+@@ -436,18 +436,18 @@ page lviii manquante (mesures 73 à 79)
+   }
+   \scene "Scène II"
+   \sceneDescription \markup \wordwrap-center {
+-    \smallCaps Épaphus, troupe de peuples qui suivent Clymène.
++    \editionSmallCaps Épaphus, troupe de peuples qui suivent Clymène.
+   }
+   \pieceToc \markup { Épaphus : \italic { Dieu qui vous déclarez mon père } }
+   \includeScore "FBAepaphus"
+   \scene "Scène III"
+-  \sceneDescription \markup \wordwrap-center \smallCaps { Épaphus, Libye. }
++  \sceneDescription \markup \wordwrap-center \editionSmallCaps { Épaphus, Libye. }
+   \pieceToc \markup { Libye, Épaphus : \italic { O rigoureux martyre ! } }
+   \includeScore "FCAlibyeEpaphus"
+   \scene "Scène IV"
+   \sceneDescription \markup \center-column {
+     \wordwrap-center {
+-      \smallCaps { Merops, Clymène, }
++      \editionSmallCaps { Merops, Clymène, }
+       les deux rois tributaires de Mérops, troupes de divers peuples,
+       troupes de pasteurs égyptiens et de bergères égyptiennes.
+     }
+@@ -472,7 +472,7 @@ page lviii manquante (mesures 73 à 79)
+   \includeScore "FDCair"
+   \scene "Scène V"
+   \sceneDescription \markup \wordwrap-center {
+-    \smallCaps { Théone, Merops, Clymène, }
++    \editionSmallCaps { Théone, Merops, Clymène, }
+     les deux rois tributaires de Mérops, troupes de divers peuples,
+     troupes de pasteurs égyptiens et de bergères égyptiennes.
+   }
+@@ -482,7 +482,7 @@ page lviii manquante (mesures 73 à 79)
+   \includeScore "FEBchoeur"
+   \scene "Scène VI"
+   \sceneDescription \markup \wordwrap-center {
+-    \smallCaps { La Déesse de la Terre, Théone, Merops, Clymène, }
++    \editionSmallCaps { La Déesse de la Terre, Théone, Merops, Clymène, }
+     les deux rois tributaires de Mérops, troupes de divers peuples,
+     troupes de pasteurs égyptiens et de bergères égyptiennes.
+   }
+@@ -491,7 +491,7 @@ page lviii manquante (mesures 73 à 79)
+   \scene "Scène VII"
+   \sceneDescription \markup \center-column {
+     \wordwrap-center {
+-      \smallCaps { Phaéton, Merops, Clymène, Libye, Théone, }
++      \editionSmallCaps { Phaéton, Merops, Clymène, Libye, Théone, }
+       les deux rois tributaires de Mérops, troupes de divers peuples,
+       troupes de pasteurs égyptiens et de bergères égyptiennes.
+     }
+@@ -504,7 +504,7 @@ page lviii manquante (mesures 73 à 79)
+   \includeScore "FGAchoeur"
+   \scene "Scène VIII"
+   \sceneDescription \markup \wordwrap-center {
+-    \smallCaps { Jupiter, Phaéton, Merops, Clymène, Libye, Théone, }
++    \editionSmallCaps { Jupiter, Phaéton, Merops, Clymène, Libye, Théone, }
+     les deux rois tributaires de Mérops, troupes de divers peuples,
+     troupes de pasteurs égyptiens et de bergères égyptiennes.
+   }
+diff --git i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part-bc.ly w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part-bc.ly
+index f4d006227c..502bdaf52f 100644
+--- i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part-bc.ly
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part-bc.ly
+@@ -107,23 +107,23 @@
+     dans le milieu, et la mer dans l'éloignement.
+   }
+   \scene "Scène I"
+-  \sceneDescription \markup \wordwrap-center { \smallCaps Libye, seule. }
++  \sceneDescription \markup \wordwrap-center { \editionSmallCaps Libye, seule. }
+   \pieceToc \markup { Libye : \italic { Heureuse une âme indifférente ! } }
+   \includeScore "BAAlibye"
+ }
+ \bookpart {
+   \scene "Scène II"
+-  \sceneDescription \markup \wordwrap-center \smallCaps { Théone, Libye. }
++  \sceneDescription \markup \wordwrap-center \editionSmallCaps { Théone, Libye. }
+   \pieceToc \markup { Théone, Libye : \italic { Je ne vous croyais pas dans un lieu solitaire } }
+   \includeScore "BBAtheoneLibye"
+ }
+ \bookpart {
+   \scene "Scène III"
+-  \sceneDescription \markup \wordwrap-center \smallCaps { Phaéton, Théone. }
++  \sceneDescription \markup \wordwrap-center \editionSmallCaps { Phaéton, Théone. }
+   \pieceToc \markup { Phaéton, Théone : \italic { Vous passez sans me voir ? } }
+   \includeScore "BCAphaetonTheone"
+   \scene "Scène IV"
+-  \sceneDescription \markup \wordwrap-center \smallCaps { Clymène, Phaéton. }
++  \sceneDescription \markup \wordwrap-center \editionSmallCaps { Clymène, Phaéton. }
+   \pieceToc \markup { Clymène, Phaéton : \italic { Vous paraissez chagrin, mon fils } }
+   \includeScore "BDAclymenePhaeton"
+   \scene "Scène V"
+@@ -132,7 +132,7 @@
+       Protée sort de la mer, il conduit les troupeaux de Neptune,
+       et il est accompagné d'une troupe de dieux marins.
+     }
+-    \wordwrap-center { \smallCaps Protée et sa suite. }
++    \wordwrap-center { \editionSmallCaps Protée et sa suite. }
+   }
+   \pieceToc \markup { Protée : \italic { Heureux qui peut voir du rivage } }
+   \includeScore "BEAprotee"
+@@ -141,12 +141,12 @@
+     sur le rivage, où ils vont prendre soin des troupeaux de Neptune.
+   }
+   \scene "Scène VI"
+-  \sceneDescription \markup \wordwrap-center { \smallCaps Clymène, \smallCaps Protée endormi. }
++  \sceneDescription \markup \wordwrap-center { \editionSmallCaps Clymène, \editionSmallCaps Protée endormi. }
+   \pieceToc \markup { Clymène : \italic { Vous avec qui le sang me lie } }
+   \includeScore "BFAclymene"
+   \scene "Scène VII"
+   \sceneDescription \markup \center-column {
+-    \wordwrap-center { \smallCaps Triton, suivants de Triton, \smallCaps Protée endormi. }
++    \wordwrap-center { \editionSmallCaps Triton, suivants de Triton, \editionSmallCaps Protée endormi. }
+     \wordwrap-center {
+       Triton sort de la mer, accompagné d'une troupe de suivants, dont
+       une partie fait un concert d'instruments, et l'autre partie dance.
+@@ -176,7 +176,7 @@
+   \includeScore "BGDtriton"
+   \scene "Scène VIII"
+   \sceneDescription \markup \wordwrap-center {
+-    \smallCaps { Triton, Clymène, } suivants de Triton, \smallCaps Protée.
++    \editionSmallCaps { Triton, Clymène, } suivants de Triton, \editionSmallCaps Protée.
+   }
+   \pieceToc \markup { Triton, Protée }
+   \includeScore "BHAtritonProtee"
+@@ -197,26 +197,26 @@
+     orné et préparé pour une grande cérémonie.
+   }
+   \scene "Scène I"
+-  \sceneDescription \markup \wordwrap-center \smallCaps { Clymène, Phaéton. }
++  \sceneDescription \markup \wordwrap-center \editionSmallCaps { Clymène, Phaéton. }
+   \pieceToc \markup { Ritournelle }
+   \includeScore "CAAritournelle"
+   \pieceToc \markup { Clymène, Phaéton }
+   \includeScore "CABclymenePhaeton"
+   \scene "Scène II"
+-  \sceneDescription \markup \wordwrap-center { \smallCaps Théone, seule. }
++  \sceneDescription \markup \wordwrap-center { \editionSmallCaps Théone, seule. }
+   \pieceToc \markup { Théone : \italic { Il me fuit, l'inconstant ! } }
+   \includeScore "CBAtheone"
+   \scene "Scène III"
+-  \sceneDescription \markup \wordwrap-center \smallCaps { Libye, Théone. }
++  \sceneDescription \markup \wordwrap-center \editionSmallCaps { Libye, Théone. }
+   \pieceToc \markup { Libye, Théone : \italic { Que l'incertitude est un rigoureux tourment ! } }
+   \includeScore "CCAlibyeTheone"
+   \scene "Scène IV"
+-  \sceneDescription \markup \wordwrap-center \smallCaps { Épaphus, Libye. }
++  \sceneDescription \markup \wordwrap-center \editionSmallCaps { Épaphus, Libye. }
+   \pieceToc \markup { Libye, Épaphus : \italic { Quel malheur ! Dieux ! quelle tristesse ! } }
+   \includeScore "CDAepaphusLibye"
+   \scene "Scène V"
+   \sceneDescription \markup \wordwrap-center {
+-    \smallCaps { Libye, Merops, Clymène, Phaéton, }
++    \editionSmallCaps { Libye, Merops, Clymène, Phaéton, }
+     un roi éthiopien, un roi indien,
+     troupe d'Égyptiens et d'Égyptiennes,
+     troupe d'Éthiopiens et d'Éthiopiennes,
+@@ -249,26 +249,26 @@
+   }
+   \scene "Scène I"
+   \sceneDescription \markup \wordwrap-center {
+-    \smallCaps { Théone, Phaéton, } suivants de Phaéton.
++    \editionSmallCaps { Théone, Phaéton, } suivants de Phaéton.
+   }
+   \pieceToc \markup { Théone, Phaéton : \italic { Ah ! Phaéton, est-il possible } }
+   \includeScore "DAAtheonePhaeton"
+   \scene "Scène II"
+   \sceneDescription \markup \wordwrap-center {
+-    \smallCaps Phaéton, suivants de Phaéton.
++    \editionSmallCaps Phaéton, suivants de Phaéton.
+   }
+   \pieceToc \markup { Phaéton : \italic { Je plains ses malheurs } }
+   \includeScore "DBAphaeton"
+   \scene "Scène III"
+   \sceneDescription \markup \wordwrap-center {
+-    \smallCaps { Épaphus, Phaéton, } suite de Phaéton.
++    \editionSmallCaps { Épaphus, Phaéton, } suite de Phaéton.
+   }
+   \pieceToc \markup { Épaphus, Phaéton }
+   \includeScore "DCAepaphusPhaeton"
+   \scene "Scène IV"
+   \sceneDescription \markup \center-column {
+     \wordwrap-center {
+-      \smallCaps { Phaéton, Épaphus, Merops, Clymène, Libye, }
++      \editionSmallCaps { Phaéton, Épaphus, Merops, Clymène, Libye, }
+       les deux rois tributaires de Merops, troupes de peuples
+       différents, troupes de jeunes égyptiens et de jeunes égyptiennes
+       qu'on a pris soin de choisir et de parer magnifiquement pour porter
+@@ -298,7 +298,7 @@
+   \pieceTocTitle "Entrée des Furies"
+   \includeScore "DEAfuries"
+   \scene "Scène VI"
+-  \sceneDescription \markup \wordwrap-center \smallCaps { Clymène, Phaéton. }
++  \sceneDescription \markup \wordwrap-center \editionSmallCaps { Clymène, Phaéton. }
+   \pieceToc \markup { Clymène, Phaéton }
+   \includeScore "DFAclymenePhaeton"
+   \pieceToc \markup { Clymène : \italic { Vous êtes son fils je le jure } }
+@@ -314,7 +314,7 @@
+     Le théâtre change, et représente le palais du Soleil.
+   }
+   \scene "Scène I"
+-  \sceneDescription \markup \wordwrap-center \smallCaps {
++  \sceneDescription \markup \wordwrap-center \editionSmallCaps {
+     Le Soleil, les Heures du jour, le Printemps, l'Éte, l'Automne, l'Hiver,
+     suite des quatres saisons.
+   }
+@@ -329,7 +329,7 @@
+   \scene "Scène II"
+   \sceneDescription \markup \center-column {
+     \wordwrap-center {
+-      \smallCaps { Le Soleil, Phaéton, les Heures du jour, les quatre Saisons, }
++      \editionSmallCaps { Le Soleil, Phaéton, les Heures du jour, les quatre Saisons, }
+       suite des quatres saisons.
+     }
+     \wordwrap-center {
+@@ -368,7 +368,7 @@
+   }
+   \scene "Scène I"
+   \sceneDescription \markup \wordwrap-center {
+-    \smallCaps Clymène, et une des deux rois tributaires de Merops.
++    \editionSmallCaps Clymène, et une des deux rois tributaires de Merops.
+   }
+   \pieceToc \markup Ritournelle
+   \includeScore "FAAritournelle"
+@@ -381,18 +381,18 @@
+   }
+   \scene "Scène II"
+   \sceneDescription \markup \wordwrap-center {
+-    \smallCaps Épaphus, troupe de peuples qui suivent Clymène.
++    \editionSmallCaps Épaphus, troupe de peuples qui suivent Clymène.
+   }
+   \pieceToc \markup { Épaphus : \italic { Dieu qui vous déclarez mon père } }
+   \includeScore "FBAepaphus"
+   \scene "Scène III"
+-  \sceneDescription \markup \wordwrap-center \smallCaps { Épaphus, Libye. }
++  \sceneDescription \markup \wordwrap-center \editionSmallCaps { Épaphus, Libye. }
+   \pieceToc \markup { Libye, Épaphus : \italic { O rigoureux martyre ! } }
+   \includeScore "FCAlibyeEpaphus"
+   \scene "Scène IV"
+   \sceneDescription \markup \center-column {
+     \wordwrap-center {
+-      \smallCaps { Merops, Clymène, }
++      \editionSmallCaps { Merops, Clymène, }
+       les deux rois tributaires de Mérops, troupes de divers peuples,
+       troupes de pasteurs égyptiens et de bergères égyptiennes.
+     }
+@@ -417,7 +417,7 @@
+   \includeScore "FDCair"
+   \scene "Scène V"
+   \sceneDescription \markup \wordwrap-center {
+-    \smallCaps { Théone, Merops, Clymène, }
++    \editionSmallCaps { Théone, Merops, Clymène, }
+     les deux rois tributaires de Mérops, troupes de divers peuples,
+     troupes de pasteurs égyptiens et de bergères égyptiennes.
+   }
+@@ -427,7 +427,7 @@
+   \includeScore "FEBchoeur"
+   \scene "Scène VI"
+   \sceneDescription \markup \wordwrap-center {
+-    \smallCaps { La Déesse de la Terre, Théone, Merops, Clymène, }
++    \editionSmallCaps { La Déesse de la Terre, Théone, Merops, Clymène, }
+     les deux rois tributaires de Mérops, troupes de divers peuples,
+     troupes de pasteurs égyptiens et de bergères égyptiennes.
+   }
+@@ -436,7 +436,7 @@
+   \scene "Scène VII"
+   \sceneDescription \markup \center-column {
+     \wordwrap-center {
+-      \smallCaps { Phaéton, Merops, Clymène, Libye, Théone, }
++      \editionSmallCaps { Phaéton, Merops, Clymène, Libye, Théone, }
+       les deux rois tributaires de Mérops, troupes de divers peuples,
+       troupes de pasteurs égyptiens et de bergères égyptiennes.
+     }
+@@ -449,7 +449,7 @@
+   \includeScore "FGAchoeur"
+   \scene "Scène VIII"
+   \sceneDescription \markup \wordwrap-center {
+-    \smallCaps { Jupiter, Phaéton, Merops, Clymène, Libye, Théone, }
++    \editionSmallCaps { Jupiter, Phaéton, Merops, Clymène, Libye, Théone, }
+     les deux rois tributaires de Mérops, troupes de divers peuples,
+     troupes de pasteurs égyptiens et de bergères égyptiennes.
+   }
+diff --git i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part.ly w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part.ly
+index ced01994bb..98a09ed0ce 100644
+--- i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part.ly
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part.ly
+@@ -107,21 +107,21 @@
+     dans le milieu, et la mer dans l'éloignement.
+   }
+   \scene "Scène I"
+-  \sceneDescription \markup \wordwrap-center { \smallCaps Libye, seule. }
++  \sceneDescription \markup \wordwrap-center { \editionSmallCaps Libye, seule. }
+   \pieceToc \markup { Libye : \italic { Heureuse une âme indifférente ! } }
+   \includeScore "BAAlibye"
+   \partPageTurn #'(dessus1 dessus2)
+   \scene "Scène II"
+-  \sceneDescription \markup \wordwrap-center \smallCaps { Théone, Libye. }
++  \sceneDescription \markup \wordwrap-center \editionSmallCaps { Théone, Libye. }
+   \pieceToc \markup { Théone, Libye : \italic { Je ne vous croyais pas dans un lieu solitaire } }
+   \includeScore "BBAtheoneLibye"
+   \partPageBreak #'(dessus1 dessus2)
+   \scene "Scène III"
+-  \sceneDescription \markup \wordwrap-center \smallCaps { Phaéton, Théone. }
++  \sceneDescription \markup \wordwrap-center \editionSmallCaps { Phaéton, Théone. }
+   \pieceToc \markup { Phaéton, Théone : \italic { Vous passez sans me voir ? } }
+   \includeScore "BCAphaetonTheone"
+   \scene "Scène IV"
+-  \sceneDescription \markup \wordwrap-center \smallCaps { Clymène, Phaéton. }
++  \sceneDescription \markup \wordwrap-center \editionSmallCaps { Clymène, Phaéton. }
+   \pieceToc \markup { Clymène, Phaéton : \italic { Vous paraissez chagrin, mon fils } }
+   \includeScore "BDAclymenePhaeton"
+   \partPageTurn #'(dessus1 dessus2)
+@@ -131,7 +131,7 @@
+       Protée sort de la mer, il conduit les troupeaux de Neptune,
+       et il est accompagné d'une troupe de dieux marins.
+     }
+-    \wordwrap-center { \smallCaps Protée et sa suite. }
++    \wordwrap-center { \editionSmallCaps Protée et sa suite. }
+   }
+   \pieceToc \markup { Protée : \italic { Heureux qui peut voir du rivage } }
+   \includeScore "BEAprotee"
+@@ -140,12 +140,12 @@
+     sur le rivage, où ils vont prendre soin des troupeaux de Neptune.
+   }
+   \scene "Scène VI"
+-  \sceneDescription \markup \wordwrap-center { \smallCaps Clymène, \smallCaps Protée endormi. }
++  \sceneDescription \markup \wordwrap-center { \editionSmallCaps Clymène, \editionSmallCaps Protée endormi. }
+   \pieceToc \markup { Clymène : \italic { Vous avec qui le sang me lie } }
+   \includeScore "BFAclymene"
+   \scene "Scène VII"
+   \sceneDescription \markup \center-column {
+-    \wordwrap-center { \smallCaps Triton, suivants de Triton, \smallCaps Protée endormi. }
++    \wordwrap-center { \editionSmallCaps Triton, suivants de Triton, \editionSmallCaps Protée endormi. }
+     \wordwrap-center {
+       Triton sort de la mer, accompagné d'une troupe de suivants, dont
+       une partie fait un concert d'instruments, et l'autre partie dance.
+@@ -175,7 +175,7 @@
+   \includeScore "BGDtriton"
+   \scene "Scène VIII"
+   \sceneDescription \markup \wordwrap-center {
+-    \smallCaps { Triton, Clymène, } suivants de Triton, \smallCaps Protée.
++    \editionSmallCaps { Triton, Clymène, } suivants de Triton, \editionSmallCaps Protée.
+   }
+   \pieceToc \markup { Triton, Protée }
+   \includeScore "BHAtritonProtee"
+@@ -196,26 +196,26 @@
+     orné et préparé pour une grande cérémonie.
+   }
+   \scene "Scène I"
+-  \sceneDescription \markup \wordwrap-center \smallCaps { Clymène, Phaéton. }
++  \sceneDescription \markup \wordwrap-center \editionSmallCaps { Clymène, Phaéton. }
+   \pieceToc \markup { Ritournelle }
+   \includeScore "CAAritournelle"
+   \pieceToc \markup { Clymène, Phaéton }
+   \includeScore "CABclymenePhaeton"
+   \scene "Scène II"
+-  \sceneDescription \markup \wordwrap-center { \smallCaps Théone, seule. }
++  \sceneDescription \markup \wordwrap-center { \editionSmallCaps Théone, seule. }
+   \pieceToc \markup { Théone : \italic { Il me fuit, l'inconstant ! } }
+   \includeScore "CBAtheone"
+   \scene "Scène III"
+-  \sceneDescription \markup \wordwrap-center \smallCaps { Libye, Théone. }
++  \sceneDescription \markup \wordwrap-center \editionSmallCaps { Libye, Théone. }
+   \pieceToc \markup { Libye, Théone : \italic { Que l'incertitude est un rigoureux tourment ! } }
+   \includeScore "CCAlibyeTheone"
+   \scene "Scène IV"
+-  \sceneDescription \markup \wordwrap-center \smallCaps { Épaphus, Libye. }
++  \sceneDescription \markup \wordwrap-center \editionSmallCaps { Épaphus, Libye. }
+   \pieceToc \markup { Libye, Épaphus : \italic { Quel malheur ! Dieux ! quelle tristesse ! } }
+   \includeScore "CDAepaphusLibye"
+   \scene "Scène V"
+   \sceneDescription \markup \wordwrap-center {
+-    \smallCaps { Libye, Merops, Clymène, Phaéton, }
++    \editionSmallCaps { Libye, Merops, Clymène, Phaéton, }
+     un roi éthiopien, un roi indien,
+     troupe d'Égyptiens et d'Égyptiennes,
+     troupe d'Éthiopiens et d'Éthiopiennes,
+@@ -248,26 +248,26 @@
+   }
+   \scene "Scène I"
+   \sceneDescription \markup \wordwrap-center {
+-    \smallCaps { Théone, Phaéton, } suivants de Phaéton.
++    \editionSmallCaps { Théone, Phaéton, } suivants de Phaéton.
+   }
+   \pieceToc \markup { Théone, Phaéton : \italic { Ah ! Phaéton, est-il possible } }
+   \includeScore "DAAtheonePhaeton"
+   \scene "Scène II"
+   \sceneDescription \markup \wordwrap-center {
+-    \smallCaps Phaéton, suivants de Phaéton.
++    \editionSmallCaps Phaéton, suivants de Phaéton.
+   }
+   \pieceToc \markup { Phaéton : \italic { Je plains ses malheurs } }
+   \includeScore "DBAphaeton"
+   \scene "Scène III"
+   \sceneDescription \markup \wordwrap-center {
+-    \smallCaps { Épaphus, Phaéton, } suite de Phaéton.
++    \editionSmallCaps { Épaphus, Phaéton, } suite de Phaéton.
+   }
+   \pieceToc \markup { Épaphus, Phaéton }
+   \includeScore "DCAepaphusPhaeton"
+   \scene "Scène IV"
+   \sceneDescription \markup \center-column {
+     \wordwrap-center {
+-      \smallCaps { Phaéton, Épaphus, Merops, Clymène, Libye, }
++      \editionSmallCaps { Phaéton, Épaphus, Merops, Clymène, Libye, }
+       les deux rois tributaires de Merops, troupes de peuples
+       différents, troupes de jeunes égyptiens et de jeunes égyptiennes
+       qu'on a pris soin de choisir et de parer magnifiquement pour porter
+@@ -297,7 +297,7 @@
+   \pieceTocTitle "Entrée des Furies"
+   \includeScore "DEAfuries"
+   \scene "Scène VI"
+-  \sceneDescription \markup \wordwrap-center \smallCaps { Clymène, Phaéton. }
++  \sceneDescription \markup \wordwrap-center \editionSmallCaps { Clymène, Phaéton. }
+   \pieceToc \markup { Clymène, Phaéton }
+   \includeScore "DFAclymenePhaeton"
+   \pieceToc \markup { Clymène : \italic { Vous êtes son fils je le jure } }
+@@ -313,7 +313,7 @@
+     Le théâtre change, et représente le palais du Soleil.
+   }
+   \scene "Scène I"
+-  \sceneDescription \markup \wordwrap-center \smallCaps {
++  \sceneDescription \markup \wordwrap-center \editionSmallCaps {
+     Le Soleil, les Heures du jour, le Printemps, l'Éte, l'Automne, l'Hiver,
+     suite des quatres saisons.
+   }
+@@ -328,7 +328,7 @@
+   \scene "Scène II"
+   \sceneDescription \markup \center-column {
+     \wordwrap-center {
+-      \smallCaps { Le Soleil, Phaéton, les Heures du jour, les quatre Saisons, }
++      \editionSmallCaps { Le Soleil, Phaéton, les Heures du jour, les quatre Saisons, }
+       suite des quatres saisons.
+     }
+     \wordwrap-center {
+@@ -367,7 +367,7 @@
+   }
+   \scene "Scène I"
+   \sceneDescription \markup \wordwrap-center {
+-    \smallCaps Clymène, et une des deux rois tributaires de Merops.
++    \editionSmallCaps Clymène, et une des deux rois tributaires de Merops.
+   }
+   \pieceToc \markup Ritournelle
+   \includeScore "FAAritournelle"
+@@ -380,18 +380,18 @@
+   }
+   \scene "Scène II"
+   \sceneDescription \markup \wordwrap-center {
+-    \smallCaps Épaphus, troupe de peuples qui suivent Clymène.
++    \editionSmallCaps Épaphus, troupe de peuples qui suivent Clymène.
+   }
+   \pieceToc \markup { Épaphus : \italic { Dieu qui vous déclarez mon père } }
+   \includeScore "FBAepaphus"
+   \scene "Scène III"
+-  \sceneDescription \markup \wordwrap-center \smallCaps { Épaphus, Libye. }
++  \sceneDescription \markup \wordwrap-center \editionSmallCaps { Épaphus, Libye. }
+   \pieceToc \markup { Libye, Épaphus : \italic { O rigoureux martyre ! } }
+   \includeScore "FCAlibyeEpaphus"
+   \scene "Scène IV"
+   \sceneDescription \markup \center-column {
+     \wordwrap-center {
+-      \smallCaps { Merops, Clymène, }
++      \editionSmallCaps { Merops, Clymène, }
+       les deux rois tributaires de Mérops, troupes de divers peuples,
+       troupes de pasteurs égyptiens et de bergères égyptiennes.
+     }
+@@ -416,7 +416,7 @@
+   \includeScore "FDCair"
+   \scene "Scène V"
+   \sceneDescription \markup \wordwrap-center {
+-    \smallCaps { Théone, Merops, Clymène, }
++    \editionSmallCaps { Théone, Merops, Clymène, }
+     les deux rois tributaires de Mérops, troupes de divers peuples,
+     troupes de pasteurs égyptiens et de bergères égyptiennes.
+   }
+@@ -426,7 +426,7 @@
+   \includeScore "FEBchoeur"
+   \scene "Scène VI"
+   \sceneDescription \markup \wordwrap-center {
+-    \smallCaps { La Déesse de la Terre, Théone, Merops, Clymène, }
++    \editionSmallCaps { La Déesse de la Terre, Théone, Merops, Clymène, }
+     les deux rois tributaires de Mérops, troupes de divers peuples,
+     troupes de pasteurs égyptiens et de bergères égyptiennes.
+   }
+@@ -435,7 +435,7 @@
+   \scene "Scène VII"
+   \sceneDescription \markup \center-column {
+     \wordwrap-center {
+-      \smallCaps { Phaéton, Merops, Clymène, Libye, Théone, }
++      \editionSmallCaps { Phaéton, Merops, Clymène, Libye, Théone, }
+       les deux rois tributaires de Mérops, troupes de divers peuples,
+       troupes de pasteurs égyptiens et de bergères égyptiennes.
+     }
+@@ -448,7 +448,7 @@
+   \includeScore "FGAchoeur"
+   \scene "Scène VIII"
+   \sceneDescription \markup \wordwrap-center {
+-    \smallCaps { Jupiter, Phaéton, Merops, Clymène, Libye, Théone, }
++    \editionSmallCaps { Jupiter, Phaéton, Merops, Clymène, Libye, Théone, }
+     les deux rois tributaires de Mérops, troupes de divers peuples,
+     troupes de pasteurs égyptiens et de bergères égyptiennes.
+   }
+diff --git i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/common.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/common.ily
+index ea4156b958..5e1da84ce7 100644
+--- i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/common.ily
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/common.ily
+@@ -74,7 +74,7 @@
+ \null \null \null \null \null \null
+ \fill-line {
+   \fontsize #12
+-  \apply-fromproperty #make-smallCaps-markup #'header:title
++  \apply-fromproperty #make-editionSmallCaps-markup #'header:title
+ }
+ \null \null \null \null \null \null
+ \fill-line {
+diff --git i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/marks.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/marks.ily
+index eaa4aa31f5..3c186d9525 100644
+--- i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/marks.ily
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/marks.ily
+@@ -1,6 +1,6 @@
+ #(define-markup-command (characteri paper props name) (markup?)
+    (interpret-markup paper props
+-                     (markup #:large #:smallCaps name)))
++                     (markup #:large #:editionSmallCaps name)))
+ 
+ #(define-markup-command (character paper props name) (markup?)
+    (interpret-markup paper props
+diff --git i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/markup.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/markup.ily
+index c6a70db313..2cbb754341 100644
+--- i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/markup.ily
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/markup.ily
+@@ -4,10 +4,10 @@
+ %%%
+ %%% Markup commands
+ %%% ===============
+-%%%   \vspace <amount>
++%%%   \editionVspace <amount>
+ %%%     like \hspace, but for vertical space
+ %%%
+-%%%   \smallCaps <string>
++%%%   \editionSmallCaps <string>
+ %%%     like built-in \smallCaps, but dealing with accented letters
+ %%%
+ %%%   \when-property <symbol> <markup>
+@@ -29,7 +29,7 @@
+ %%%   \wordwrap-center-lines <markup-list>
+ %%%     make a markup list composed centered lines of text.
+ 
+-#(define-markup-command (vspace layout props amount) (number?)
++#(define-markup-command (editionVspace layout props amount) (number?)
+    "This produces a invisible object taking vertical space."
+    (let ((amount (* amount 3.0)))
+      (if (> amount 0)
+@@ -217,7 +217,7 @@
+            (lambda (char1 char2)
+              (member (string char1 char2) lower-case-accented-chars string=?)))))
+ 
+-#(define-markup-command (smallCaps layout props text) (markup?)
++#(define-markup-command (editionSmallCaps layout props text) (markup?)
+    "Turn @code{text}, which should be a string, to small caps.
+ @example
+ \\markup \\small-caps \"Text between double quotes\"
+diff --git i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/music-commands.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/music-commands.ily
+index 3f1e8c049f..1dbfe38d10 100644
+--- i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/music-commands.ily
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/music-commands.ily
+@@ -163,7 +163,7 @@ instrumentName =
+ 
+ characterName =
+ #(define-music-function (name) (markup?)
+-   #{ \set Staff . instrumentName = \markup \large \smallCaps $name #})
++   #{ \set Staff . instrumentName = \markup \large \editionSmallCaps $name #})
+ 
+ midiTempo =
+ #(define-music-function (quater-nb-par-min) (number?)
+diff --git i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/test-markup.ly w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/test-markup.ly
+index a33d718fb7..a3a50c0d11 100644
+--- i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/test-markup.ly
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/test-markup.ly
+@@ -1,3 +1,3 @@
+ \version "2.26.0"
+ \include "markup.ily"
+-\markup { \smallCaps "éàêèçœæìôÉÀÊÈÇŒÆÌÔéàêèçœæìô" }
++\markup { \editionSmallCaps "éàêèçœæìôÉÀÊÈÇŒÆÌÔéàêèçœæìô" }
+diff --git i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/titling.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/titling.ily
+index 0148f9e88d..f3c77458a4 100644
+--- i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/titling.ily
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/titling.ily
+@@ -179,16 +179,16 @@
+    (interpret-markup layout props
+                      (if (*part*)
+                          (markup #:pad-markup 2 #:fill-line (#:fontsize 6 arg))
+-                         (markup #:column (#:vspace 3
++                         (markup #:column (#:editionVspace 3
+                                                     #:pad-markup 3 #:fill-line (#:fontsize 6 arg))))))
+ 
+ #(define-markup-command (scene layout props arg) (markup?)
+    (interpret-markup layout props
+                      (if (*part*)
+                          (markup #:pad-markup 0.5 #:fill-line (#:fontsize 4 arg))
+-                         (markup #:column (#:vspace 1
++                         (markup #:column (#:editionVspace 1
+                                                     #:fill-line (#:fontsize 4 arg)
+-                                                    #:vspace 1)))))
++                                                    #:editionVspace 1)))))
+ 
+ #(define-markup-command (scene-description layout props arg) (markup?)
+    (interpret-markup layout props
+@@ -196,7 +196,7 @@
+                          empty-markup
+                          (markup #:column (#:fill-line (#:override '(line-width . 80)
+                                                                    #:fontsize 2 arg)
+-                                                       #:vspace 1)))))
++                                                       #:editionVspace 1)))))
+ 
+ #(define-markup-command (title layout props arg) (markup?)
+    (interpret-markup layout props
+@@ -220,9 +220,9 @@
+                                         default))))
+ \paper {
+   tocTitleMarkup = \markup \column {
+-    \combine \null \vspace #2
++    \combine \null \editionVspace #2
+     \fontsize #6 \fill-line { \paper-prop #'tocTitle "TABLE OF CONTENTS" }
+-    \combine \null \vspace #2
++    \combine \null \editionVspace #2
+   }
+   tocPieceMarkup = \markup \fill-line {
+     \line-width-ratio #(if (< (*staff-size*) 18) 0.7 0.8) \fill-line {
+@@ -240,9 +240,9 @@
+     \fill-line { \fromproperty #'toc:text }
+   }
+   tocActMarkup = \markup \large \italic \column {
+-    \combine \null \vspace #1
++    \combine \null \editionVspace #1
+     \fontsize #2 \fill-line { \fromproperty #'toc:text }
+-    \combine \null \vspace #1
++    \combine \null \editionVspace #1
+   }
+ }
+ 

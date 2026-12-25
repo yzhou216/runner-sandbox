@@ -1,0 +1,13 @@
+diff --git i/ftp/ScheidemannH/HSpre13/HSpre13.ly w/ftp/ScheidemannH/HSpre13/HSpre13.ly
+index 5b92e4c7a8..6fe854eb99 100644
+--- i/ftp/ScheidemannH/HSpre13/HSpre13.ly
++++ w/ftp/ScheidemannH/HSpre13/HSpre13.ly
+@@ -648,7 +648,7 @@ bass = \context Voice = "four"  \relative c' {
+     >>
+     \context Staff = "pedal" <<
+       \global
+-      \override Staff.VerticalAxisGroup.minimum-Y-extent = #'(-2 . 2)
++
+       \bass
+     >>
+   >>

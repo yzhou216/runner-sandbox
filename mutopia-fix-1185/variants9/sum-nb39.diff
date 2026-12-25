@@ -1,0 +1,13 @@
+diff --git i/ftp/VivaldiA/O8/summer/summer-lys/summer-sonnet.ly w/ftp/VivaldiA/O8/summer/summer-lys/summer-sonnet.ly
+index abf99dedeb..0ddd772160 100644
+--- i/ftp/VivaldiA/O8/summer/summer-lys/summer-sonnet.ly
++++ w/ftp/VivaldiA/O8/summer/summer-lys/summer-sonnet.ly
+@@ -36,7 +36,7 @@ SonnetSummerOne = \new Voice {
+   s4.*11
+   % Vento Borea : measure 90
+   s4.^ \markup{"mà contesa  Muove Borea improviso al Suo vicino;"}
+-  \noBreak
++
+   s4.*25
+   % mark "E" : measure 116
+   s4.^ \markup{"E piange il Pastorel, perche Sospesa  Teme fiera borasca, e'l Suo destino;"}

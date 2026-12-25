@@ -1,0 +1,13 @@
+diff --git i/ftp/MozartWA/KV581/k581/k581-lys/defs.ly w/ftp/MozartWA/KV581/k581/k581-lys/defs.ly
+index b4cc512961..7da96f1c7c 100644
+--- i/ftp/MozartWA/KV581/k581/k581-lys/defs.ly
++++ w/ftp/MozartWA/KV581/k581/k581-lys/defs.ly
+@@ -92,7 +92,7 @@ markingsI =  {
+   \override Score.RehearsalMark.extra-offset = #'(0.0 . 1.5)
+   \mark \markup { \large \bold "Allegro." }
+   \skip1*79
+-  \break
++
+ 
+   \skip1*118
+   \bar "|."

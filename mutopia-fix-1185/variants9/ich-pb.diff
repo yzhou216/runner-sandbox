@@ -1,0 +1,13 @@
+diff --git i/ftp/BachJS/BWV639/Ich_ruf_zu_dir2/Ich_ruf_zu_dir2.ly w/ftp/BachJS/BWV639/Ich_ruf_zu_dir2/Ich_ruf_zu_dir2.ly
+index 8c64536d6f..562a07f04e 100644
+--- i/ftp/BachJS/BWV639/Ich_ruf_zu_dir2/Ich_ruf_zu_dir2.ly
++++ w/ftp/BachJS/BWV639/Ich_ruf_zu_dir2/Ich_ruf_zu_dir2.ly
+@@ -99,7 +99,7 @@ altop = \relative do' {
+ 
+ 
+ basse = \relative do, {
+-  \pageBreak
++
+   \global
+   \clef "bass"
+   \repeat volta 2 {

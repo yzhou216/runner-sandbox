@@ -1,0 +1,84 @@
+diff --git i/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/book-titling.ily w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/book-titling.ily
+index 5acdb37b0c..0d16a3580c 100644
+--- i/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/book-titling.ily
++++ w/ftp/ValvasensiLG/Valvasensi_Concerti/Valvasensi_Concerti-lys/book-titling.ily
+@@ -74,7 +74,7 @@ Example:
+ %%% Utility markups
+ 
+ %% vertical space skip
+-#(define-markup-command (vspace layout props amount) (number?)
++#(define-markup-command (editionVspace layout props amount) (number?)
+    "This produces a invisible object taking vertical space."
+    (let ((amount (* amount 3.0)))
+      (if (> amount 0)
+@@ -173,21 +173,21 @@ Example:
+ %%%
+ \paper {
+   bookTitleMarkup = \markup \when-property #'header:title \column {
+-  \combine \null \vspace #6
++  \combine \null \editionVspace #6
+   \fill-line { \fontsize #8 \italic \fromproperty #'header:composer
+ }
+-\combine \null \vspace #1
++\combine \null \editionVspace #1
+ \fill-line { \fontsize #8 \italic \fromproperty #'header:poet }
+-\combine \null \vspace #6
++\combine \null \editionVspace #6
+ \fill-line { \fontsize #10 \fromproperty #'header:title }
+-\combine \null \vspace #6
++\combine \null \editionVspace #6
+ \fill-line { \postscript "-20 0 moveto 40 0 rlineto stroke" }
+-\combine \null \vspace #6
++\combine \null \editionVspace #6
+ \fill-line { \fontsize #5 \fromproperty #'header:date }
+-\combine \null \vspace #1
++\combine \null \editionVspace #1
+ \fill-line {
+   \when-property #'header:arrangement \column {
+-    \combine \null \vspace #5
++    \combine \null \editionVspace #5
+     \fill-line { \fontsize #3 \fromproperty #'header:arrangement }
+   }
+ }
+@@ -207,9 +207,9 @@ scoreTitleMarkup = \markup \null
+                                         default))))
+ \paper {
+   tocTitleMarkup = \markup \column {
+-    \combine \null \vspace #2
++    \combine \null \editionVspace #2
+     \fontsize #6 \fill-line { \paper-prop #'tocTitle "TABLE OF CONTENTS" }
+-    \combine \null \vspace #2
++    \combine \null \editionVspace #2
+   }
+   tocPieceMarkup = \markup \fill-line {
+     \line-width-ratio #0.7 \fill-line {
+@@ -221,9 +221,9 @@ scoreTitleMarkup = \markup \null
+     \fill-line { \fromproperty #'toc:text }
+   }
+   tocChapterMarkup = \markup \large \italic \column {
+-    \combine \null \vspace #1
++    \combine \null \editionVspace #1
+     \fontsize #2 \fill-line { \fromproperty #'toc:text }
+-    \combine \null \vspace #1
++    \combine \null \editionVspace #1
+   }
+ }
+ 
+@@ -379,14 +379,14 @@ bookTitle =
+ 
+ #(define-markup-command (chapter-title layout props title) (markup?)
+    (interpret-markup layout props
+-                     (markup #:column (#:vspace 3
++                     (markup #:column (#:editionVspace 3
+                                                 #:pad-markup 3 #:fill-line (#:fontsize 5 title)))))
+ 
+ #(define-markup-command (section-title layout props title) (markup?)
+    (interpret-markup layout props
+-                     (markup #:column (#:vspace 1
++                     (markup #:column (#:editionVspace 1
+                                                 #:fill-line (#:fontsize 3 title)
+-                                                #:vspace 1))))
++                                                #:editionVspace 1))))
+ 
+ #(define-markup-command (piece-title layout props title) (markup?)
+    (interpret-markup layout props

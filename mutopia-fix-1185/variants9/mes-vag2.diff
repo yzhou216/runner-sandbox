@@ -1,0 +1,13 @@
+diff --git i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/layout.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/layout.ily
+index b2b63c9823..3b83fabe7b 100644
+--- i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/layout.ily
++++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/layout.ily
+@@ -100,7 +100,7 @@
+     \Staff
+     \override Beam.auto-knee-gap = #'()
+     \override VerticalAxisGroup.remove-empty = ##t
+-    \override VerticalAxisGroup.minimum-Y-extent = #'(-4 . 4)
++
+   }
+   \context {
+     \Staff

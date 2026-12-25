@@ -1,0 +1,13 @@
+diff --git i/ftp/VivaldiA/O8/summer/summer-lys/summer-sonnet.ly w/ftp/VivaldiA/O8/summer/summer-lys/summer-sonnet.ly
+index abf99dedeb..35b56bc678 100644
+--- i/ftp/VivaldiA/O8/summer/summer-lys/summer-sonnet.ly
++++ w/ftp/VivaldiA/O8/summer/summer-lys/summer-sonnet.ly
+@@ -29,7 +29,7 @@ SonnetSummerOne = \new Voice {
+   s4.*6	% time sig change : measure 52
+   % mark "C" : measure 58
+   s4.^ \markup{"e tosto intesa  Canta la Tortorella e'l gardelino."}
+-  \noBreak
++
+   s4.*19
+   % mark "D" : measure 78
+   s4.^ \markup{"Zeffiro dolce Spira,"}

@@ -1,0 +1,13 @@
+diff --git i/ftp/VivaldiA/O8/spring/spring-lys/spring-sonnet.ly w/ftp/VivaldiA/O8/spring/spring-lys/spring-sonnet.ly
+index 7bb6a13dd9..5d7535d198 100644
+--- i/ftp/VivaldiA/O8/spring/spring-lys/spring-sonnet.ly
++++ w/ftp/VivaldiA/O8/spring/spring-lys/spring-sonnet.ly
+@@ -40,7 +40,7 @@ SonnetSpringOne = \new Voice {
+   s1^ \markup{"Vengon' coprendo l'aer di nero amanto  E Lampi, e tuoni ad annuntiarla eletti;"}
+   s1*14
+   % mark "E" : measure 59
+-  \break
++
+   s1^ \markup{"Indi tacendo questi, gl'Augelletti  Tornan' di nuovo al lor canoro incanto:"}
+   s1*23
+ }

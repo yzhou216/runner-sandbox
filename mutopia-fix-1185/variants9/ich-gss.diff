@@ -1,0 +1,13 @@
+diff --git i/ftp/BachJS/BWV639/Ich_ruf_zu_dir2/Ich_ruf_zu_dir2.ly w/ftp/BachJS/BWV639/Ich_ruf_zu_dir2/Ich_ruf_zu_dir2.ly
+index 8c64536d6f..a8fa1ad1c1 100644
+--- i/ftp/BachJS/BWV639/Ich_ruf_zu_dir2/Ich_ruf_zu_dir2.ly
++++ w/ftp/BachJS/BWV639/Ich_ruf_zu_dir2/Ich_ruf_zu_dir2.ly
+@@ -3,7 +3,7 @@
+ \include "italiano.ly"
+ 
+ #(set-default-paper-size "a4" 'landscape)
+-#(set-global-staff-size 16.1)
++
+ 
+ global = {  \key fa \minor   \time 4/4 }
+ 

@@ -1,0 +1,26 @@
+diff --git i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part-bc.ly w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part-bc.ly
+index f4d006227c..a3e2caa37d 100644
+--- i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part-bc.ly
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part-bc.ly
+@@ -28,7 +28,7 @@
+ #(ly:set-option 'use-rehearsal-numbers #t)
+ 
+ \include "italiano.ly"
+-#(set-global-staff-size 18)
++
+ \include "common/common.ily"
+ 
+ \setOpus "Lully/Opera/LWV61Phaeton"
+diff --git i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part.ly w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part.ly
+index ced01994bb..5de50ecf98 100644
+--- i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part.ly
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part.ly
+@@ -28,7 +28,7 @@
+ #(ly:set-option 'use-rehearsal-numbers #t)
+ 
+ \include "italiano.ly"
+-#(set-global-staff-size 18)
++
+ \include "common/common.ily"
+ 
+ \setOpus "Lully/Opera/LWV61Phaeton"

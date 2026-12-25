@@ -1,0 +1,13 @@
+diff --git i/ftp/SzervacA/REMIX_AE_I/REMIX_AE_I.ly w/ftp/SzervacA/REMIX_AE_I/REMIX_AE_I.ly
+index 783a859066..465e5abefa 100644
+--- i/ftp/SzervacA/REMIX_AE_I/REMIX_AE_I.ly
++++ w/ftp/SzervacA/REMIX_AE_I/REMIX_AE_I.ly
+@@ -128,7 +128,7 @@ VoiceII = \context Voice = VoiceII {
+   \time 15/8
+   \key c \major
+   \clef treble
+-  s1*15/8 |
++  s1*14/8 | s8
+   \qq \relative c' {
+     cis'2 b4 g2. as4. |
+     a4 ais8 [gis a] bes [b] c4 des8 [ces bes] g4.~ |

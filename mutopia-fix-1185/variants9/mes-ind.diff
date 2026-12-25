@@ -1,0 +1,13 @@
+diff --git i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/layout.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/layout.ily
+index b2b63c9823..2b0410821f 100644
+--- i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/layout.ily
++++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/layout.ily
+@@ -56,7 +56,7 @@
+   noindent = #(compute-indent 0)
+   largeindent = #(compute-indent 25)
+   hugeindent = #(compute-indent 35)
+-  indent = \smallindent
++
+ 
+   \context {
+     \Score
