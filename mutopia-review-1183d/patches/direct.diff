@@ -1,0 +1,27 @@
+diff --git a/build-aux/piece-files.sh b/build-aux/piece-files.sh
+index 52ab8c84f1..2ebbcd618a 100644
+--- a/build-aux/piece-files.sh
++++ b/build-aux/piece-files.sh
+@@ -47,9 +47,10 @@ entries_of() {
+     printf '%s\n' "$dir/$base.ly" "$dir/$base-lys/$base.ly"
+     printf '%s\n' "$dir"/*.ly "$dir"/*-lys/*.ly | LC_ALL=C sort
+     printf '%s\n' "$dir"/parts/*.ly "$dir"/*-lys/parts/*.ly | LC_ALL=C sort
++    printf '%s\n' "$dir"/*-lys/[0-9]/*.ly | LC_ALL=C sort
+   } | awk '!seen[$0]++' | while IFS= read -r file; do
+     entry=${file##*/}
+-    if [[ -f $file && ${entry,,} != *header* ]] &&
++    if [[ -f $file && ${entry,,} != *header* && $entry != *_template.ly ]] &&
+       ! grep --quiet --line-regexp --fixed-strings -- "$entry" <<<"$included"; then
+       printf '%s\n' "$file"
+     fi
+@@ -63,7 +64,9 @@ entries_of() {
+ scores_of() {
+   local dir=$1 file output
+   entries_of "$dir" | while IFS= read -r file; do
+-    output=${file##*/}
++    output=${file#"$dir"/}
++    output=${output#*-lys/}
++    output=${output//\//-}
+     printf '%s\t%s\t%s\t%s\n' "${file%/*}" "${file##*/}" "${output%.ly}" "${file#"$dir"/}"
+   done
+ }
