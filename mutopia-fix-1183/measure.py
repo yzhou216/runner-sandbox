@@ -156,15 +156,16 @@ def main():
                 pno = page0.number + 1
                 # A page whose music LilyPond printed turned by 90 degrees,
                 # as for set-default-paper-size with 'landscape, is measured
-                # on a copy turned back, without its links
-                if turned(page0):
+                # on a copy turned back, without its links.  Only a page with
+                # no staves upright counts as turned, since tall bar lines of a
+                # full score can outnumber the horizontal lines of its page.
+                page = page0
+                objs, staves, ss, erasers = geom.page_objects(doc, page, fonts.page_fonts(page.number))
+                if not staves and turned(page0):
                     tdoc = pymupdf.open()
                     page = tdoc.new_page(width=page0.rect.height, height=page0.rect.width)
                     page.show_pdf_page(page.rect, doc, page0.number, rotate=90)
                     objs, staves, ss, erasers = geom.page_objects(tdoc, page, geom.FontCache(tdoc).page_fonts(0))
-                else:
-                    page = page0
-                    objs, staves, ss, erasers = geom.page_objects(doc, page, fonts.page_fonts(page.number))
                 pix = page.get_pixmap(matrix=pymupdf.Matrix(1, 1), colorspace=pymupdf.csGRAY, alpha=False)
                 md5 = hashlib.md5(pix.samples).hexdigest()
                 if objs:
