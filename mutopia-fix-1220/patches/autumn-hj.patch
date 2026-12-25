@@ -1,0 +1,16 @@
+diff --git a/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-sonnet.ly b/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-sonnet.ly
+index 65b52d4..1a801cb 100644
+--- a/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-sonnet.ly
++++ b/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-sonnet.ly
+@@ -30,10 +30,9 @@ SonnetAutumnOne = \new Voice {
+ }
+ 
+ SonnetAutumnTwo = \new Voice {
+-  \override TextScript.outside-staff-priority = #9999
+   % mark "D"
+   %s2.^ \markup{ \column {"Fà ch'ogn'uno tralasci e balli canti"  "L'aria che temperata dà piacere,"  "E la Staggion ch'invita tanti e tanti"}}
+-  s2.^ \markup{\hspace #-10 \smaller "Fà ch'ogn'uno tralasci e balli canti  L'aria che temperata dà piacere,  E la Staggion ch'invita tanti e tanti"}
++  s2.- \markup{"Fà ch'ogn'uno tralasci e balli canti  L'aria che temperata dà piacere,  E la Staggion ch'invita tanti e tanti"}
+   s2.*44
+ }
+ 
