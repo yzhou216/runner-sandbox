@@ -42,20 +42,28 @@ series.bundle on base.txt.
   byte-identical to the head; MIDI 52 of 52 and
   96 of 105; each commit before an add-file commit fails check-pieces as
   the base does, and the add-file commits build.
-- Round 10, on 77412bdbf: vDbrk and vHbrk print, after page breaking,
+- Round 10, on 77412bdbf (runs 51708837521, which printed nothing at
+  the default log level, and 51709402946): vDbrk and vHbrk print, after page breaking,
   each forced break that ends or starts a system and its page
   (patches/v-dbrk.patch, v-hbrk.patch).
-- Round 11, on 77412bdbf: one job per forced break that starts or ends
+- Round 11, on 77412bdbf (run 51710231635): one job per forced break that starts or ends
   a system on a compressed page (round 10), with that break removed
   (patches/b-*.patch), for the count of compressed pages per PDF.
-- Round 12, on dee29481c (the series with the removals of the forced
+- Round 12, run 51711241272, on dee29481c (the series with the removals of the forced
   breaks of EAAprelude, FDBdavidChoeur, ACFgavotte, and EFIariette,
   whose removal lowers the count of compressed pages of a PDF in which
   they start or end a system on a compressed page): head jobs, the
   states after the first removal of each piece (vDfdb, vHefi), the
   forced breaks by page again, convert, check, commits, published.
-- Round 13, on dee29481c: head jobs with overrun.py (ink past the right
+- Round 13, run 51738795151, on dee29481c: head jobs with overrun.py (ink past the right
   margin); vDq1 (only the second break of FDBdavidChoeur line 21
   removed), vDq2 (that one and EAAprelude), vDq3 (both of
   FDBdavidChoeur); the forced-break variants of round 11 that still
   start or end a system on a compressed page (patches/c-*.patch).
+- Round 14, on 5b1e2fb40 (the line 21 break of FDBdavidChoeur and the
+  break of EAAprelude removed; the line 22 break kept, as its removal
+  no longer lowers a count after the other two): colored heads, vDf1
+  (77412bdbf with only the line 21 removal), vDeaa (EAAprelude
+  restored), forced breaks by page, the FFCchoeur breaks on the new
+  compressed pages (patches/e-*.patch), convert, check, commits,
+  published.
