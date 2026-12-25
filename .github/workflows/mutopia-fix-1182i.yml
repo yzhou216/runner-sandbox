@@ -72,7 +72,8 @@
 # the heads of the pieces without changes, the re-tests of the code that
 # stays on the parent of the commits that remove the rest, and runs the
 # strict job for the ten pieces that the round changes and the reproduce
-# job.
+# job.  Its first start, 51796173806, was cancelled for a rebuild without
+# the commit that removed the \fingerNoPad of bar 24 of BWV1041.
 name: mutopia fix 1182i
 on:
   push:
@@ -86,11 +87,11 @@ concurrency:
   cancel-in-progress: true
 env:
   PROJECT: MutopiaProject/MutopiaProject
-  HEAD_SHA: 7dc16e1279bd032e3f223663005bedb3f3bd5926
+  HEAD_SHA: c4897b68148e2be6237e3323a624becd59f26987
   BASE_SHA: f33528d69107914819039c18d5586985cee05f07
   OLD_HEAD: 1cdb16c7dc6a472fa3b24dcc8f09023ba2aa145e
   STRICT_SHA: 4c973461104fb66b60759197b10afa16b0fdf340
-  ONLY: "n-m0 n-m1 n-m2 n-m3 n-m4 n-m5 n-m6 n-m7 n-m8 n-m9 n-m10 n-m11 n-m12 n-m13 n-m14 n-b19 n-b20 n-b21 n-b22 n-b23 n-b24 n-b25 n-b26 n-b27 n-b28 n-d3-h n-854-h n-lv33 n-lv34 n-co36 n-c47 n-k56 n-k57 n-k58 n-k59 n-k60 n-k61 n-k62 n-k63 n-k64 n-k65 n-k66 n-k67 n-k68 n-k69 n-cz-h n-q72 n-q73 n-q74 n-q75 n-vd1-h n-vd82 n-s90 n-s91 n-s92 n-s93 n-s94 n-s95 n-s96 n-h97 n-h98 n-h99 n-h100 v-n-s93-sms v-n-s93-wss v-n-s93-bf739 v-n-s93-ps171 v-n-s93-l158 v-n-q72-va26 v-n-q72-v226 v-n-h98-ss v-n-b19-psd v-n-k59-su66"
+  ONLY: "n-m0 n-m1 n-m2 n-m3 n-m4 n-m5 n-m6 n-m7 n-m8 n-m9 n-m10 n-m11 n-m12 n-m13 n-m14 n-b19 n-b20 n-b21 n-b22 n-b23 n-b24 n-b25 n-b26 n-b27 n-d3-h n-854-h n-lv32 n-lv33 n-co35 n-c46 n-k55 n-k56 n-k57 n-k58 n-k59 n-k60 n-k61 n-k62 n-k63 n-k64 n-k65 n-k66 n-k67 n-k68 n-cz-h n-q71 n-q72 n-q73 n-q74 n-vd1-h n-vd81 n-s89 n-s90 n-s91 n-s92 n-s93 n-s94 n-s95 n-h96 n-h97 n-h98 n-h99 v-n-s92-sms v-n-s92-wss v-n-s92-bf739 v-n-s92-ps171 v-n-s92-l158 v-n-q71-va26 v-n-q71-v226 v-n-h97-ss v-n-b19-psd v-n-k58-su66"
   STRICT_PIECES: >-
     ftp/AdamA/minuit_chretiens ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo
     ftp/BeethovenLv/O62/Coriolan ftp/BeethovenLv/O111/lvb_sonate_111_1
