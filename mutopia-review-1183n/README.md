@@ -33,7 +33,8 @@ pt, and a gap under 0.01 pt a third time on the exact curves.
   `\dynamic`, and both on `ii-violoncello.ily:49` of op76-n6, and the "!"
   of `i-viola.ily:205` and `iv-violin1.ily:56` of op76-n6.  All 22 jobs
   succeeded.
-- Run 4: 7 variants of the head that check the variants of the
+- <https://github.com/yzhou216/runner-sandbox/actions/runs/51817428356>:
+  7 variants of the head that check the variants of the
   description there: `\italic` alone and `^` alone on the texts on bar
   lines of k130 and op76-n2, `\italic` alone on those of op76-n1,
-  op76-n4, and op76-n6.
+  op76-n4, and op76-n6.  All 8 jobs succeeded.
