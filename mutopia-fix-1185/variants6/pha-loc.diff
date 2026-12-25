@@ -1,0 +1,13 @@
+diff --git i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/includes.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/includes.ily
+index 2d5cb58f76..efc737e029 100644
+--- i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/includes.ily
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/includes.ily
+@@ -353,7 +353,7 @@ global =
+ includeNotes =
+ #(define-music-function (pathname) (string?)
+    (let ((include-file (include-pathname pathname)))
+-     #{ \notemode { \include $include-file } #}))
++     (parameterize ((*location* #f)) #{ \notemode { \include $include-file } #})))
+ 
+ includeLyrics =
+ #(define-music-function (pathname) (string?)

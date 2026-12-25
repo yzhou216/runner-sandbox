@@ -1,0 +1,13 @@
+diff --git i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/includes.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/includes.ily
+index 05ce4263db..f20aea3639 100644
+--- i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/includes.ily
++++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/includes.ily
+@@ -313,7 +313,7 @@ global =
+ includeNotes =
+ #(define-music-function (pathname) (string?)
+    (let ((include-file (include-pathname pathname)))
+-     #{ \notemode { \include $include-file } #}))
++     (parameterize ((*location* #f)) #{ \notemode { \include $include-file } #})))
+ 
+ includeLyrics =
+ #(define-music-function (pathname) (string?)
