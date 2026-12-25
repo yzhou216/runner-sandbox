@@ -31,7 +31,7 @@ env:
   HEAD_SHA: 9ffc50bc2d3cb077acfef725b14eef8a8b578726
   BASE_SHA: 1b772e632c27a196da8d15676cf78046f2fb5286
   REUSE_RUN: ""
-  ONLY: "k130-ji k130-beams n1-dyn n1-dynit n1-tn n2-ji n2-69u n2-69d n2-69all n3-tn n4-tn n6-pocof2 n6-pocod n6-pocodi k130-11-9ffc50b op76-n1-5-cc79458 op76-n2-3-8134970 op76-n3-2-2579578 op76-n4-2-19764d9 op76-n6-3-94e70ab vivaldi-o3-3-4517da2"
+  ONLY: ""
   PIECES: MozartWA/KV130/k130 HandelGF/hallelujah HaydnFJ/O76 VivaldiA/O3/vivaldi-o3
   IDENTICAL: "e350576d552fbaa72a2fe56e9006ce5646fa9e7f:MozartWA/KV130/k130"
   PYENV: (builtins.getFlake "github:NixOS/nixpkgs/9166c1c574e359658c018c4a8a852ded7e553a18").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
@@ -140,6 +140,10 @@ jobs:
           grep --extended-regexp --ignore-case 'warning|error|assertion|programming|compress|not smart' report/piece.log | head -n 60 || true
           if [[ -d work/dist/ftp/$PIECE ]]; then
             nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/measure.py" "work/dist/ftp/$PIECE" report "work/build/ly/$PIECE"
+            if grep --quiet "^$STATE	" "$SESSION/fine.tsv" 2>/dev/null; then
+              nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/fine.py" "work/dist/ftp/$PIECE" "$SESSION/fine.tsv" "$STATE" >report/fine.tsv
+              cat report/fine.tsv
+            fi
             wc -l report/*.tsv
           fi
       - name: Draw contact sheets and find ink past the edges
@@ -152,7 +156,6 @@ jobs:
               python3 -I "$1/sample.py" report/contacts.tsv 4 >sheets/rows.tsv
               python3 -I "$1/crops.py" "work/dist/ftp/$2" sheets/rows.tsv "sheets/$3"
               python3 -I "$1/edges.py" "work/dist/ftp/$2" >report/edges.tsv
-              if [[ -s "$1/fine.tsv" ]]; then python3 -I "$1/fine.py" "work/dist/ftp/$2" "$1/fine.tsv" "$3" >report/fine.tsv; fi
             ' _ "$SESSION" "$PIECE" "$STATE"
             wc -l report/edges.tsv
             head -n 20 report/edges.tsv

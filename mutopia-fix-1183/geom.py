@@ -544,7 +544,6 @@ for a, bs in {
     "staff": ["head", "acc", "clef", "timesig", "rest", "flag", "stem", "bar", "beam", "curve", "arp", "brtip"],
     # A slur or tie on a ledger line counts as a contact
     "ledger": ["head", "stem", "ledger", "rest"],
-    "head": ["head"],
     "stem": ["flag", "beam"],
     "bar": ["bar", "brtip", "curve", "dashed", "diag"],
     "timesig": ["timesig"],
@@ -567,6 +566,15 @@ def natural(a, b, contact, shared_stem=False, region=None, staves=None):
     # A flag that touches a note head counts, even that of its own stem
     if (ca, cb) in NATURAL:
         return True
+    if ca == "head" and cb == "head":
+        # Note heads of a chord, which share a stem, or of two voices
+        # merged into one head, or a second, are normal; two heads of one
+        # pitch in different voices that overlap without merging count
+        ba, bb = a["geom"].bounds, b["geom"].bounds
+        h = max(ba[3] - ba[1], bb[3] - bb[1])
+        same_pitch = abs((ba[1] + ba[3]) / 2 - (bb[1] + bb[3]) / 2) < 0.2 * h
+        merged = all(abs(u - v) < 0.3 for u, v in zip(ba, bb))
+        return shared_stem or merged or not same_pitch or not (a["geom"].intersection(b["geom"]).area > 0)
     if a["sid"] is not None and a["sid"] == b["sid"] and ca == cb and ca in SPAN_WORDS:
         # Letters or digits of one word, such as "cresc.", "ppp", or "12".
         # LilyPond 2.26 also writes the glyphs of different grobs in one

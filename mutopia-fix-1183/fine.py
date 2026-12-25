@@ -43,10 +43,17 @@ def main():
         objs, staves, ss, erasers = geom.page_objects(doc, page, geom.FontCache(doc).page_fonts(page.number))
         box = geom.box(x0, y0, x1, y1)
         sel = [o for o in objs if o["geom"].intersects(box) and o["cls"] != "staff"]
-        for o in sel:
-            print(key, pno, "bounds", o["cls"], o["name"], ",".join(f"{v:.4f}" for v in o["geom"].bounds), sep="\t")
+        if len(sel) <= 12:
+            for o in sel:
+                print(key, pno, "bounds", o["cls"], o["name"], ",".join(f"{v:.4f}" for v in o["geom"].bounds), sep="\t")
         for i, a in enumerate(sel):
             for b in sel[i + 1:]:
+                # In a large region, only accidentals or ledger lines with
+                # slurs and ties, and note heads with note heads
+                if len(sel) > 12 and {a["cls"], b["cls"]} not in ({"acc", "curve"}, {"curve", "ledger"}, {"head"}):
+                    continue
+                if a["geom"].distance(b["geom"]) > 0.05:
+                    continue
                 inter = a["geom"].intersection(b["geom"])
                 print(key, pno, a["cls"], a["name"], b["cls"], b["name"],
                       f"{inter.area:.3e}", f"{a['geom'].distance(b['geom']):.5f}", sep="\t")
