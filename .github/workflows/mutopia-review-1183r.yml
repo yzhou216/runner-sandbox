@@ -109,7 +109,7 @@ jobs:
       - name: pack
         if: always()
         run: |
-          tar --create --gzip --file 'eng-${{ matrix.job.name }}.tar.gz' --exclude='out/pc-ly' --exclude='out/plain-ly' --exclude='out/plain' out || true
+          tar --create --gzip --file 'eng-${{ matrix.job.name }}.tar.gz' --exclude='out/plain-ly' --exclude='out/plain' out || true
           ls -la
       - if: always()
         uses: actions/upload-artifact@v7
