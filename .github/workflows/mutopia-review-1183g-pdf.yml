@@ -5,7 +5,8 @@
 # Review of MutopiaProject/MutopiaProject#1183 at its head: engrave each
 # piece with its build, A4 and letter, and measure the gaps between staves
 # and systems on the pages of its PDFs (review/pdfgaps.py), to check the
-# compressed pages without the SVG backend.
+# compressed pages without the SVG backend, and the ink right of the staves
+# or past the paper (review/pdfink.py).
 name: mutopia review 1183g pdf
 on:
   push:
@@ -64,6 +65,11 @@ jobs:
           work=$RUNNER_TEMP/work/$TAG res=$GITHUB_WORKSPACE/results/$TAG
           nix shell --impure --expr "$PYENV" --command python3 -I sandbox/review/pdfgaps.py "$work/new/pdf" "$res/pdfgaps.jsonl"
           wc --lines "$res/pdfgaps.jsonl"
+      - name: Find ink right of the staves and past the paper
+        run: |
+          work=$RUNNER_TEMP/work/$TAG res=$GITHUB_WORKSPACE/results/$TAG
+          nix shell --impure --expr "$PYENV" --command python3 -I sandbox/review/pdfink.py "$work/new/pdf" "$res/pdfink.jsonl" Violone
+          wc --lines "$res/pdfink.jsonl"
       - name: Pack the results
         if: always()
         run: |
