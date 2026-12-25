@@ -1,0 +1,41 @@
+diff --git i/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/ii-violin1.ily w/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/ii-violin1.ily
+index 42b60a4a21..d2cb78be6b 100644
+--- i/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/ii-violin1.ily
++++ w/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/ii-violin1.ily
+@@ -6,7 +6,7 @@ violinISecondMov =  \relative a' {
+   \noTupletBracket
+ 
+   \repeat volta 2 {
+-    a8(-\markup { \italic { mezza voce } }
++    a8(-\markup { { mezza voce } }
+     | fis[)-. fis]-. \acciaccatura a16 g16[( fis32 g])
+     a4^\markup { \italic { ten. } } b8\fz
+     | e,4 \acciaccatura e16 d16( cis32 b) a4 a'8(
+diff --git i/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/iii-viola.ily w/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/iii-viola.ily
+index 649fbab17f..dc2f535954 100644
+--- i/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/iii-viola.ily
++++ w/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/iii-viola.ily
+@@ -65,8 +65,8 @@ violaThirdMov =  \relative d {
+ 
+   \repeat volta 2 {
+     | R2.
+-    | r4 r f'-.^\markup { \italic { sempre stacc. } }
+-    _\markup { \dynamic p \italic cresc. }
++    | r4 r f'-.-\markup { { sempre stacc. } }
++    -\markup { \dynamic p cresc. }
+     | f-. f-. f-.
+     | f-. f-. <a, fis'!>-.\f
+     | <a fis'>-. <a fis'>-. <a fis'>-.
+diff --git i/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/iii-violin2.ily w/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/iii-violin2.ily
+index 1fa428128c..2a1c943194 100644
+--- i/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/iii-violin2.ily
++++ w/ftp/HaydnFJ/O76/op76-n2/op76-n2-lys/iii-violin2.ily
+@@ -62,7 +62,7 @@ violinIIThirdMov =  \relative d' {
+   % Trio
+ 
+   \repeat volta 2 {
+-    d4-.\p^\markup { \italic { sempre stacc. } }
++    d4-.\p-\markup { { sempre stacc. } }
+     | d-. d-. d-.
+     | d-. d-. a'-.
+     | a-.-\markup { \italic { cresc. } } a-. a-.
