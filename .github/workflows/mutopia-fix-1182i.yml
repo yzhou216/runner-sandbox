@@ -53,6 +53,10 @@
 # directions of Sym9, the \tupletUp of BWV1041, two \stemDown of
 # Chop-28-17, ties and stems of prelude 4 of ArtDeToucherLeClavecin, and
 # the \stemUp of zzn, zzo, and zzq of minuit_chretiens.
+# Its first run, 51759079736, failed before engraving: the nixpkgs of the
+# flake registry had moved to a revision whose mupdf does not build.
+# PYENV now takes the nixpkgs of the project's flake.lock, which has
+# pymupdf 1.28.2 and mupdf 1.28.5, the versions of run 7c.
 name: mutopia fix 1182i
 on:
   push:
@@ -75,7 +79,7 @@ env:
     ftp/AdamA/minuit_chretiens ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo
     ftp/ChopinFF/O28/Chop-28-17 ftp/CouperinF/ArtDeToucherLeClavecin
     ftp/DonizettiG/quart18 ftp/DvorakA/O95/Sym9
-  PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
+  PYENV: (builtins.getFlake "github:NixOS/nixpkgs/9166c1c574e359658c018c4a8a852ded7e553a18").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-fix-1182i
   PIECES: >-
     ftp/AdamA/minuit_chretiens ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo
