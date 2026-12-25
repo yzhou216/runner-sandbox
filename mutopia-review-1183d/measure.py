@@ -104,7 +104,10 @@ def source(b, links):
 
 
 def turned(page):
-    """True when the page has more long vertical lines than horizontal."""
+    """True when the page has more long vertical lines than horizontal and
+    no horizontal staff, so that a page of tall span bars is not turned."""
+    if geom.staff_lines(page.get_drawings()):
+        return False
     h = v = 0
     for d in page.get_drawings():
         for it in d["items"]:

@@ -1,0 +1,225 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Fresh review of MutopiaProject/MutopiaProject#1183 (treewide/entries)
+# at e59e763c6 on treewide/pitch at 1b772e632, commit by commit.  The engrave
+# jobs engrave, with the build of each commit and LilyPond 2.26.0 of its
+# flake, with point-and-click on, each piece the pull request changes at
+# each commit and its parent, plus the variants of states.json, and
+# measure the PDFs and MIDI files (measure.py).  The reproduce job lints
+# the commit messages and runs nix fmt at each commit.  The
+# compare job compares each state with its parent and draws crops.
+name: mutopia review 1183d 2
+on:
+  push:
+    paths:
+      - mutopia-review-1183d/run2.txt
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  HEAD_SHA: e59e763c6916c9dc102ce8405e05f81f058d7482
+  BASE_SHA: 1b772e632c27a196da8d15676cf78046f2fb5286
+  PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
+  SESSION: sandbox/mutopia-review-1183d
+defaults:
+  run:
+    shell: bash
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: m
+        run: printf 'matrix=%s\n' "$(jq --compact-output . mutopia-review-1183d/states2.json)" >>"$GITHUB_OUTPUT"
+  engrave:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 14
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      STATE: ${{ matrix.state }}
+      SHA: ${{ matrix.sha }}
+      PIECE: ${{ matrix.piece }}
+      PATCH: ${{ matrix.patch }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.HEAD_SHA }}
+          fetch-depth: 200
+          path: mutopia
+      - name: Check out the state
+        working-directory: mutopia
+        run: |
+          git merge-base --is-ancestor "$SHA" "$HEAD_SHA"
+          git checkout --quiet "$SHA"
+          [[ $(git rev-parse HEAD) == "$SHA" ]]
+          if [[ -n $PATCH ]]; then
+            git apply --verbose "../$SESSION/$PATCH"
+          fi
+          sed --in-place 's/--define-default=no-point-and-click/--define-default=point-and-click/' build-aux/engrave-piece.sh
+          [[ $(grep --count -- '--define-default=point-and-click' build-aux/engrave-piece.sh) == 1 ]]
+          git log -1 --format='%H %s'
+          git diff --stat
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Engrave the piece with the build of the state
+        working-directory: mutopia
+        run: |
+          # shellcheck disable=SC2016
+          nix develop --command bash -c '
+            bash "../$SESSION/wrap.sh" ../wrap
+            export PATH=$PWD/../wrap:$PATH
+            lilypond --version | head -n 1
+            make --keep-going --jobs="$(nproc)" PIECES_UNDER="$PIECE" pieces 2>&1 | tail -n 40 || true
+            for t in check-pieces check-glyphs check-composers check-typesetters check-instruments check-styles; do
+              printf "### %s\n" "$t"
+              make --keep-going PIECES_UNDER="$PIECE" "$t" 2>&1 | tail -n 30
+              printf "### %s exit %s\n" "$t" "${PIPESTATUS[0]}"
+            done >../checks.txt
+            for f in unknown-typesetters unknown-instruments; do
+              printf "### build/%s.txt\n" "$f"; cat "build/$f.txt" 2>/dev/null || true
+            done >>../checks.txt
+          ' || true
+          cat ../checks.txt || true
+          mkdir -p build/logs build/meta build/ly dist/ftp
+          cp ../checks.txt build/checks.txt || true
+          tar --create --file=../pdfs.tar build/checks.txt "build/logs/$PIECE.log" "build/meta/$PIECE.scm" "dist/ftp/$PIECE" "build/ly/$PIECE" ||
+            tar --create --file=../pdfs.tar build/checks.txt build/logs build/meta
+      - name: Measure
+        run: |
+          mkdir -p work report
+          tar --extract --file=pdfs.tar --directory=work
+          meta=work/build/meta/$PIECE.scm
+          if [[ -f $meta ]]; then
+            sed --quiet 's/^ (status \. \([a-z]*\))$/\1/p' "$meta" >report/status.txt
+            cp "$meta" report/meta.scm
+          else
+            echo missing >report/status.txt
+          fi
+          cp "work/build/logs/$PIECE.log" report/piece.log || true
+          cp work/build/checks.txt report/ || true
+          cat report/status.txt
+          grep --extended-regexp --ignore-case 'warning|error|assertion|programming|compress|not smart' report/piece.log | head -n 60 || true
+          if [[ -d work/dist/ftp/$PIECE ]]; then
+            nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/measure.py" "work/dist/ftp/$PIECE" report "work/build/ly/$PIECE"
+            wc -l report/*.tsv
+          fi
+      - if: always()
+        run: tar --create --file=report.tar report
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: report-${{ matrix.state }}
+          path: report.tar
+          retention-days: 30
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pdfs-${{ matrix.state }}
+          path: pdfs.tar
+          retention-days: 14
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.HEAD_SHA }}
+          fetch-depth: 200
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Lint the commit messages
+        working-directory: mutopia
+        run: |
+          mkdir -p ../repro
+          nix run .#lint-commits -- "$BASE_SHA" "$HEAD_SHA" 2>&1 | tee ../repro/lint-commits.txt
+      - name: Run nix fmt at each commit
+        working-directory: mutopia
+        run: |
+          bash -x "../$SESSION/fmtcheck.sh" ../repro/fmt "$BASE_SHA" "$HEAD_SHA" 2>../repro/fmt.trace
+          cat ../repro/fmt/fmt.txt
+      - if: always()
+        run: tar --create --file=repro.tar repro
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: repro
+          path: repro.tar
+          retention-days: 30
+  compare:
+    needs: engrave
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: report-*
+          path: dl
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: pdfs-*
+          path: dlp
+      - name: Unpack
+        run: |
+          mkdir -p reports pdfs
+          for d in dl/report-*; do
+            s=${d#dl/report-}
+            mkdir -p "reports/$s"
+            tar --extract --file="$d/report.tar" --directory="reports/$s" --strip-components=1
+          done
+          for d in dlp/pdfs-*; do
+            s=${d#dlp/pdfs-}
+            mkdir -p "pdfs/$s"
+            tar --extract --file="$d/pdfs.tar" --directory="pdfs/$s"
+          done
+      - name: Compare
+        run: |
+          nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/compare.py" "$SESSION/states2.json" reports out
+          cat out/summary.txt
+      - name: Crops
+        run: |
+          # shellcheck disable=SC2016
+          pydir=$(nix shell --impure --expr "$PYENV" --command bash -c 'dirname "$(command -v python3)"')
+          PATH=$pydir:$PATH bash "$SESSION/crops-all.sh" "$SESSION/states2.json" pdfs out
+          find out/sheets -maxdepth 1 -type f | head -n 50
+          mkdir -p out/reports
+          cp -r reports/. out/reports/
+          find out/reports -name 'meta.scm' -delete
+      - if: always()
+        run: tar --create --file=out.tar out
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: out
+          path: out.tar
+          retention-days: 30

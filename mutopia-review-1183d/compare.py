@@ -136,19 +136,23 @@ def contact_diff(pa, ch):
         return (r["mkey"], r["clsA"], r["nameA"], r["clsB"], r["nameB"])
     ua = list(pa)
     ub = list(ch)
-    # By the source of the nearest note head
-    ib = collections.defaultdict(list)
-    for r in ub:
-        ib[sig(r) + (r.get("near", "-"),)].append(r)
-    rest_a = []
-    used = set()
-    for r in ua:
-        k = sig(r) + (r.get("near", "-"),)
-        if r.get("near", "-") != "-" and ib.get(k):
-            used.add(id(ib[k].pop(0)))
-        else:
-            rest_a.append(r)
-    rest_b = [r for r in ub if id(r) not in used]
+    # By the sources of the two objects, then by the source of the
+    # nearest note head
+    for field in (lambda r: (r.get("srcA", "-"), r.get("srcB", "-")), lambda r: (r.get("near", "-"),)):
+        ib = collections.defaultdict(list)
+        for r in ub:
+            ib[sig(r) + field(r)].append(r)
+        rest = []
+        used = set()
+        for r in ua:
+            k = sig(r) + field(r)
+            if any(v != "-" for v in field(r)) and ib.get(k):
+                used.add(id(ib[k].pop(0)))
+            else:
+                rest.append(r)
+        ua = rest
+        ub = [r for r in ub if id(r) not in used]
+    rest_a, rest_b = ua, ub
     # Then by position on the same page
     removed = []
     taken = set()
