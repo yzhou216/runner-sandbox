@@ -172,8 +172,34 @@ class FontCache:
                     self.byxref[xref] = Font(fb[3], fb[1]) if fb[3] else None
                 except Exception:
                     self.byxref[xref] = None
-            out[base.split("+", 1)[-1]] = self.byxref[xref]
+            if self.byxref[xref] is not None:
+                out.setdefault(base.split("+", 1)[-1], []).append(self.byxref[xref])
         return out
+
+
+def agl_char(name):
+    try:
+        from fontTools.agl import toUnicode
+        return toUnicode(name)
+    except Exception:
+        return ""
+
+
+def span_font(cands, span):
+    """Font of SPAN among the subsets CANDS of one font name: Ghostscript
+    writes several subsets of one font, with one name in the text trace,
+    so take the subset whose glyph names give the characters of the span."""
+    if not cands:
+        return None
+    if len(cands) == 1:
+        return cands[0]
+    def score(f):
+        n = 0
+        for ucs, gid, _, _ in span["chars"]:
+            if 0 <= gid < len(f.names) and agl_char(f.names[gid]) == chr(ucs):
+                n += 1
+        return n
+    return max(cands, key=score)
 
 
 def white(c):
@@ -588,7 +614,7 @@ def page_objects(doc, page, fonts):
     for sid, span in enumerate(page.get_texttrace()):
         if span.get("type") == 3 or span.get("opacity", 1) == 0:
             continue
-        f = fonts.get(span["font"])
+        f = span_font(fonts.get(span["font"]), span)
         if f is None:
             continue
         size = span["size"]
