@@ -1,0 +1,12 @@
+diff --git a/ftp/HoretzkyF/horetzky56/horetzky56.ly b/ftp/HoretzkyF/horetzky56/horetzky56.ly
+index dbbb21f10d..099a175c31 100644
+--- a/ftp/HoretzkyF/horetzky56/horetzky56.ly
++++ b/ftp/HoretzkyF/horetzky56/horetzky56.ly
+@@ -8,6 +8,7 @@
+   left-margin = 0.75 \in
+   line-width = 7.0 \in
+   obsolete-between-system-padding = #2.0  system-system-spacing.padding = #(/ obsolete-between-system-padding staff-space)  score-system-spacing.padding = #(/ obsolete-between-system-padding staff-space)
++  obsolete-between-system-space = #2.0  system-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space)  score-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space)
+   ragged-last-bottom = ##t
+   ragged-bottom = ##f
+ }
