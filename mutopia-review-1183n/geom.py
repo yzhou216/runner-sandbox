@@ -415,8 +415,8 @@ def staff_lines(drawings):
         else:
             groups.append([x0, x1, [y]])
     staves = []
-    for x0, x1, ys in groups:
-        ys = sorted(set(round(y, 3) for y in ys))
+    for x0, x1, raw_ys in groups:
+        ys = sorted(set(round(y, 3) for y in raw_ys))
         used = set()
         for i, y in enumerate(ys):
             if y in used:
@@ -430,7 +430,10 @@ def staff_lines(drawings):
                 run = [y + k * dd for k in range(5)]
                 hits = [next((w for w in ys if abs(w - r) < 0.08), None) for r in run]
                 if all(h is not None for h in hits):
-                    staves.append(dict(top=hits[0], bottom=hits[4], ss=dd, x0=x0, x1=x1, lines=hits))
+                    # Unrounded line positions, the mean of the segments
+                    # of each line
+                    ex = [float(np.mean([v for v in raw_ys if abs(v - h) < 0.0006])) for h in hits]
+                    staves.append(dict(top=ex[0], bottom=ex[4], ss=(ex[4] - ex[0]) / 4, x0=x0, x1=x1, lines=ex))
                     used.update(hits)
                     break
     staves.sort(key=lambda s: (s["top"], s["x0"]))
@@ -515,6 +518,11 @@ def classify(dtype, items, closed_sub, dashed, curved, g, box, staves, ss):
                 ref = s["top"] if cy < s["top"] else s["bottom"]
                 k = abs(cy - ref) / s["ss"]
                 if abs(k - round(k)) < 0.15:
+                    # LilyPond 2.26 draws a ledger line as a box with
+                    # rounded corners, a fill and a stroke; a single
+                    # stroked line here is a bracket or spanner arm
+                    if dtype == "s" and len(items) == 1 and items[0][0] == "l":
+                        return "tarm"
                     return "ledger"
         return "hline"
     if curved:
@@ -615,10 +623,11 @@ def page_objects(doc, page, fonts):
             h = o["geom"].bounds[3] - o["geom"].bounds[1]
             o["cls"] = "timesig" if st and h > 1.5 * st["ss"] else "fing"
     objs += glyphs
-    for o in objs:
+    for i, o in enumerate(objs):
         o["erasers"] = []
+        o["oid"] = i
     # Objects as drawn, before any white object covers them
-    unerased = [dict(o) for o in objs]
+    unerased = [dict(o, erasers=[]) for o in objs]
     # Erase what a later white object covers
     if erasers:
         tree = shapely.STRtree([o["geom"] for o in objs])

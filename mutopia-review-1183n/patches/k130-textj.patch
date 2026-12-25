@@ -1,0 +1,20 @@
+--- a/ftp/MozartWA/KV130/k130/k130-lys/violin2-ii.ly
++++ b/ftp/MozartWA/KV130/k130/k130-lys/violin2-ii.ly
+@@ -6,7 +6,7 @@
+   \noTupletBracket
+ 
+   \repeat volta 2 {
+-    f8\p^\markup { \italic { con sordino } } d f
++    f8\p-\markup { con sordino } d f
+     | bes4.
+     | \grace {
+       \override Flag.stroke-style = #"grace"
+@@ -150,7 +150,7 @@
+     | R4.*3
+   }
+ 
+-  | bes'8\f^\markup { \italic { senza sord. } } f bes
++  | bes'8\f-\markup { senza sord. } f bes
+   | d4 \grace {
+     \override Flag.stroke-style = #"grace"
+     f16

@@ -133,6 +133,30 @@ def staff_line_of(o, staves):
     return None, None
 
 
+def depth(c):
+    """Radius of the largest circle inside the shared area of a contact of
+    small fine area, which tells an overlap from a flattening artifact."""
+    if not (0 < c["farea"] < 1e-3):
+        return ""
+    try:
+        inter = geom.fine(c["a"])[0].intersection(geom.fine(c["b"])[0])
+        if inter.is_empty:
+            return "0"
+        parts = getattr(inter, "geoms", [inter])
+        best = 0.0
+        for g in parts:
+            if g.geom_type != "Polygon" or g.area <= 0:
+                continue
+            try:
+                r = geom.shapely.maximum_inscribed_circle(g, 1e-7).length
+            except Exception:
+                r = g.area / max(g.length, 1e-12)
+            best = max(best, r)
+        return f"{best:.7f}"
+    except Exception as e:
+        return "err"
+
+
 def fmt_box(g):
     return ",".join(f"{v:.2f}" for v in g.bounds)
 
@@ -205,12 +229,12 @@ def measure_pdf(arg):
         for si, sy in enumerate(systs):
             if prev_last is not None:
                 a, b = prev_last, sy[0]
-                rows["gaps"].append((key, pno, si, "system", 0, f"{(b['top'] - a['bottom']) / a['ss']:.4f}", f"{a['ss']:.3f}",
-                                     f"{a['bottom']:.2f}", f"{b['top']:.2f}"))
+                rows["gaps"].append((key, pno, si, "system", 0, f"{(b['top'] - a['bottom']) / a['ss']:.5f}", f"{a['ss']:.5f}",
+                                     f"{a['bottom']:.4f}", f"{b['top']:.4f}", f"{b['ss']:.5f}"))
             for ti in range(1, len(sy)):
                 a, b = sy[ti - 1], sy[ti]
-                rows["gaps"].append((key, pno, si, "staff", ti, f"{(b['top'] - a['bottom']) / a['ss']:.4f}", f"{a['ss']:.3f}",
-                                     f"{a['bottom']:.2f}", f"{b['top']:.2f}"))
+                rows["gaps"].append((key, pno, si, "staff", ti, f"{(b['top'] - a['bottom']) / a['ss']:.5f}", f"{a['ss']:.5f}",
+                                     f"{a['bottom']:.4f}", f"{b['top']:.4f}", f"{b['ss']:.5f}"))
             prev_last = sy[-1]
 
         def describe(c, table):
@@ -238,11 +262,28 @@ def measure_pdf(arg):
                                 f"{cx:.2f}", f"{cy:.2f}", fmt_box(a["geom"]), fmt_box(b["geom"]),
                                 link_of(a, links), link_of(b, links),
                                 near_head["src_link"] if near_head is not None else "", extra[0], extra[1],
-                                note_of(a) or note_of(b), int(c.get("ownstem", False))))
+                                note_of(a) or note_of(b), int(c.get("ownstem", False)), depth(c)))
 
         keep, near = [], []
-        for c in geom.contacts(objs, TOL, staves, keep, near):
+        found = geom.contacts(objs, TOL, staves, keep, near)
+        for c in found:
             describe(c, "contacts")
+        # Contacts of the ink as drawn, under any white object
+        for seq, eg in erasers:
+            rows["erasers"].append((key, pno, seq, fmt_box(eg), f"{eg.area:.4f}"))
+        if erasers:
+            seen = {frozenset((c["a"]["oid"], c["b"]["oid"])) for c in found}
+            for c in geom.contacts(unerased, TOL, staves, [], []):
+                if frozenset((c["a"]["oid"], c["b"]["oid"])) not in seen:
+                    describe(c, "whiteout")
+        # Every object right of the right end of the staves of the page
+        if staves:
+            right = max(s["x1"] for s in staves)
+            for o in objs:
+                b = o["geom"].bounds
+                if b[2] > right + 0.25:
+                    rows["right"].append((key, pno, f"{right:.2f}", o["cls"], o["name"], fmt_box(o["geom"]),
+                                          f"{b[2] - right:.3f}", link_of(o, links)))
         for c in near:
             describe(c, "near")
         for c in keep:
@@ -256,9 +297,12 @@ def measure_pdf(arg):
 HEADERS = {
     "pages": "key\tpage\twidth\theight\tobjects\tstaves\tsystems\tink_x0\tink_y0\tink_x1\tink_y1\toutside",
     "staves": "key\tpage\tsystem\tstaff\ttop\tbottom\tss\tx0\tx1\tink_x1\tink_obj\tink_src",
-    "gaps": "key\tpage\tsystem\tkind\tindex\tgap_ss\tss\ty_upper\ty_lower",
-    "contacts": "key\tpage\tclsA\tnameA\tclsB\tnameB\tarea\tdist\tfarea\tfdist\tsecond\tcx\tcy\tbboxA\tbboxB\tsrcA\tsrcB\tsrcHead\textraA\textraB\tsrcNote\townstem",
-    "near": "key\tpage\tclsA\tnameA\tclsB\tnameB\tarea\tdist\tfarea\tfdist\tsecond\tcx\tcy\tbboxA\tbboxB\tsrcA\tsrcB\tsrcHead\textraA\textraB\tsrcNote\townstem",
+    "gaps": "key\tpage\tsystem\tkind\tindex\tgap_ss\tss\ty_upper\ty_lower\tss_lower",
+    "contacts": "key\tpage\tclsA\tnameA\tclsB\tnameB\tarea\tdist\tfarea\tfdist\tsecond\tcx\tcy\tbboxA\tbboxB\tsrcA\tsrcB\tsrcHead\textraA\textraB\tsrcNote\townstem\tdepth",
+    "near": "key\tpage\tclsA\tnameA\tclsB\tnameB\tarea\tdist\tfarea\tfdist\tsecond\tcx\tcy\tbboxA\tbboxB\tsrcA\tsrcB\tsrcHead\textraA\textraB\tsrcNote\townstem\tdepth",
+    "whiteout": "key\tpage\tclsA\tnameA\tclsB\tnameB\tarea\tdist\tfarea\tfdist\tsecond\tcx\tcy\tbboxA\tbboxB\tsrcA\tsrcB\tsrcHead\textraA\textraB\tsrcNote\townstem\tdepth",
+    "erasers": "key\tpage\tseqno\tbbox\tarea",
+    "right": "key\tpage\tstaff_x1\tcls\tname\tbbox\tpast\tsrc",
     "curvestaff": "key\tpage\tclsA\tclsB\tarea\tdist\tcx\tcy\tsrcA",
     "outside": "key\tpage\tcls\tname\tbbox\tsrc",
     "links": "key\tpage\tx0\ty0\tx1\ty1\tsrc",
