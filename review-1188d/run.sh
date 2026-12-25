@@ -70,7 +70,7 @@ engrave() {
       gs -q -dNOSAFER -dBATCH -dNOPAUSE -sDEVICE=pdfwrite -dNoOutputFonts -r72000 \
         -o "$out/color/$paper/$name.outlined.pdf" "$out/color/$paper/$name.ps" \
         >"$out/logs/gs-$paper-$name.log" 2>&1 || echo "gs status $?" >>"$out/logs/gs-$paper-$name.log"
-      rm -f "$out/color/$paper/$name.ps"
+      [[ $piece == test ]] || rm -f "$out/color/$paper/$name.ps"
       python3 -I "$here/scan.py" "$out/color/$paper/$name.outlined.pdf" "$out/color/$paper/$name.tsv" \
         "$out/color/$paper/$name.scan.json" 2>"$out/logs/scan-$paper-$name.log" ||
         echo "scan status $?" >>"$out/logs/scan-$paper-$name.log"
@@ -79,6 +79,10 @@ engrave() {
 }
 export -f engrave
 export out dir piece here
+# Fontconfig cache made once, before the parallel runs
+mkdir -p "$HOME/.cache/fontconfig"
+printf '\\version "2.26.0"\n\\markup { a \\italic b \\bold c }\n' >"$out/warm.ly"
+(cd "$out" && lilypond --loglevel=ERROR --output="$out/warm" warm.ly) || true
 xargs --arg-file="$jobs" --max-procs=4 --max-lines=1 bash -c 'engrave $0 $1 $2'
 
 # Hashes of the plain output, MIDI notes, and warnings

@@ -53,7 +53,7 @@ jobs:
         if: always()
         run: |
           o=out/${{ matrix.state }}-${{ matrix.target }}
-          tar --create --gzip --file=report.tar.gz --exclude='*.pdf' --exclude='*.tsv' --exclude='*.midi' --exclude='*.ps' "$o"
+          tar --create --gzip --file=report.tar.gz --exclude='DavidEtJonathas*.pdf' --exclude='HippolyteEtAricie*.pdf' --exclude='DavidEtJonathas*.tsv' --exclude='HippolyteEtAricie*.tsv' --exclude='*.midi' --exclude='*.ps' "$o"
           tar --create --file=pdf.tar $(find "$o/plain" -name '*.pdf' | sort)
           ls -la report.tar.gz pdf.tar
           head -50 "$o"/logs/*.log | head -300

@@ -245,7 +245,7 @@ def main():
     doc = fitz.open(pdf)
     out = {"pages": len(doc), "size": [round(doc[0].rect.width, 2), round(doc[0].rect.height, 2)] if len(doc) else None,
            "contacts": [], "near": [], "systems": [], "overrun": [], "edge": [], "sig": [], "heads": [],
-           "unknown_colors": 0}
+           "unknown_colors": 0, "debug": []}
     for pno in range(len(doc)):
         page = doc[pno]
         W, H = page.rect.width, page.rect.height
@@ -273,6 +273,11 @@ def main():
                     if g is not None and not g.is_empty:
                         geoms.append(g)
                         gid.append(cid)
+        ntext = sum(len(b.get("lines", [])) for b in page.get_text("rawdict").get("blocks", []) if b.get("type") == 0)
+        cols = defaultdict(int)
+        for c in gid:
+            cols[info(c)["name"]] += 1
+        out["debug"].append({"page": pno + 1, "geoms": len(geoms), "text_lines": ntext, "names": dict(cols)})
         if not geoms:
             out["sig"].append("")
             continue

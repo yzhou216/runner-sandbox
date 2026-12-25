@@ -5,12 +5,12 @@
 % Gives every grob with a stencil a color of its own, a 24-bit identifier,
 % and writes a table of the identifiers to the file that RV_TABLE names:
 %   G id name instance staff origin       a grob
-%   S id staff instance system rel-y rel-staff-space lines   a staff piece
+%   S id staff instance system 0 rel-staff-space lines   a staff piece
 %   I instance line-width                 a Score context
 %   R kind id other-id                    a relation between two grobs
 % Each broken piece of a StaffSymbol gets an identifier of its own, given
-% when its stencil is made, after page layout.  Color changes no extent, so
-% the layout is the same as without this file.
+% when its stencil is made.  Color changes no extent, so the layout is the
+% same as without this file.
 
 \version "2.26.0"
 
@@ -106,10 +106,9 @@
            (if (ly:stencil? st)
                (let* ((pid (rv:new-id!))
                       (sys (ly:grob-system g))
-                      (rely (if (ly:grob? sys) (ly:grob-relative-coordinate g sys Y) 0))
                       (lines (ly:grob-property g 'line-count 5)))
-                 (format (rv:out) "S\t~a\t~a\t~a\t~a\t~a\t~a\t~a\n"
-                         pid staff inst (rv:system-number sys) rely
+                 (format (rv:out) "S\t~a\t~a\t~a\t~a\t0\t~a\t~a\n"
+                         pid staff inst (rv:system-number sys)
                          (ly:staff-symbol-staff-space g) lines)
                  (stencil-with-color st (rv:rgb pid)))
                st))))))
