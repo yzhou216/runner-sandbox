@@ -42,3 +42,11 @@ the head and variants on ubuntu-latest with LilyPond 2.26.0.
   wMdir, self-alignment-X wMal, padding wMpad) and the `\italic` of its
   one use in BAFguerrier (wMit); the `ly:minimal-breaking` of
   common/layout.ily (wDmb).  Score and parts (p) jobs, colored.
+- Round 3, run 51784294144: no `\markDownEnd` setting clears the ink
+  of "On reprend le chœur page ..." past the staff; wDsi clears the
+  contact of "Samuel disparaît"; wDmbp lowers the compressed pages of A4
+  basse and taille.
+- Round 4, on 648e29f6f7187fe758dcb94a2ad747a97fe63d9f (the minimal page breaker and the `\italic` of
+  "Samuel disparaît" removed before the update): heads; the page-turn
+  code (xDpt, xDptr), the ritournelle offsets (xDxo), and the `^` of
+  "Flûtes" (xDfl) restored; convert, check, commits, published.
