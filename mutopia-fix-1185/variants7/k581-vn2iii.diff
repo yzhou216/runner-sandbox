@@ -1,0 +1,13 @@
+diff --git a/ftp/MozartWA/KV581/k581/k581-lys/violin2-iii.ly b/ftp/MozartWA/KV581/k581/k581-lys/violin2-iii.ly
+index dab97d6fed..5b1fc0876d 100644
+--- a/ftp/MozartWA/KV581/k581/k581-lys/violin2-iii.ly
++++ b/ftp/MozartWA/KV581/k581/k581-lys/violin2-iii.ly
+@@ -10,7 +10,7 @@ violinIIThirdMov =  \relative a' {
+   \tupletSpan 4
+ 
+   \repeat volta 2 {
+-    a4\f-\markup { \italic { senza sordino } }
++    \lowerText a4\f-\markup { \italic { senza sordino } }
+     | a2(  gis4)
+     | a r \lowerDynamics d,(\p
+     |  cis) a(  fis')

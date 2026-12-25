@@ -1,92 +1,128 @@
 [
   {
-    "state": "v-b599-acc",
-    "sha": "6eb23632ffc52b07cd876fce6154b1fe6f736779",
-    "piece": "BachJS/BWV599/bwv599",
-    "patch": "variants6/b599-acc.diff"
-  },
-  {
-    "state": "v-k581-acc",
-    "sha": "6eb23632ffc52b07cd876fce6154b1fe6f736779",
+    "state": "k581-h",
+    "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
     "piece": "MozartWA/KV581/k581",
-    "patch": "variants6/k581-acc.diff"
+    "patch": ""
   },
   {
-    "state": "v-k581-beam",
-    "sha": "6eb23632ffc52b07cd876fce6154b1fe6f736779",
-    "piece": "MozartWA/KV581/k581",
-    "patch": "variants6/k581-beam.diff"
-  },
-  {
-    "state": "v-k581-ital",
-    "sha": "6eb23632ffc52b07cd876fce6154b1fe6f736779",
-    "piece": "MozartWA/KV581/k581",
-    "patch": "variants6/k581-ital.diff"
-  },
-  {
-    "state": "v-k581-lower",
-    "sha": "6eb23632ffc52b07cd876fce6154b1fe6f736779",
-    "piece": "MozartWA/KV581/k581",
-    "patch": "variants6/k581-lower.diff"
-  },
-  {
-    "state": "v-k581-lowital",
-    "sha": "6eb23632ffc52b07cd876fce6154b1fe6f736779",
-    "piece": "MozartWA/KV581/k581",
-    "patch": "variants6/k581-lowital.diff"
-  },
-  {
-    "state": "v-prem-acc",
-    "sha": "6eb23632ffc52b07cd876fce6154b1fe6f736779",
+    "state": "prem-h",
+    "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
     "piece": "RoyerJNP/PremierLivre",
-    "patch": "variants6/prem-acc.diff"
+    "patch": ""
   },
   {
-    "state": "v-spr-acc",
-    "sha": "6eb23632ffc52b07cd876fce6154b1fe6f736779",
-    "piece": "VivaldiA/O8/spring",
-    "patch": "variants6/spr-acc.diff"
-  },
-  {
-    "state": "v-sum-acc",
-    "sha": "6eb23632ffc52b07cd876fce6154b1fe6f736779",
-    "piece": "VivaldiA/O8/summer",
-    "patch": "variants6/sum-acc.diff"
-  },
-  {
-    "state": "v-caro-beam",
-    "sha": "6eb23632ffc52b07cd876fce6154b1fe6f736779",
-    "piece": "GiordanoG/caromioben",
-    "patch": "variants6/caro-beam.diff"
-  },
-  {
-    "state": "v-inv3-beam",
-    "sha": "6eb23632ffc52b07cd876fce6154b1fe6f736779",
-    "piece": "BachJS/BWV774/bach-invention-03",
-    "patch": "variants6/inv3-beam.diff"
-  },
-  {
-    "state": "v-rem-beam",
-    "sha": "6eb23632ffc52b07cd876fce6154b1fe6f736779",
+    "state": "rem-h",
+    "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
     "piece": "SzervacA/REMIX_AE_I",
-    "patch": "variants6/rem-beam.diff"
+    "patch": ""
   },
   {
-    "state": "v-bux-dir",
-    "sha": "6eb23632ffc52b07cd876fce6154b1fe6f736779",
-    "piece": "BuxtehudeD/Wv185/BuxWv185",
-    "patch": "variants6/bux-dir.diff"
+    "state": "spr-h",
+    "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+    "piece": "VivaldiA/O8/spring",
+    "patch": ""
   },
   {
-    "state": "v-chop-dir",
-    "sha": "6eb23632ffc52b07cd876fce6154b1fe6f736779",
-    "piece": "ChopinFF/O28/Chop-28-2",
-    "patch": "variants6/chop-dir.diff"
+    "state": "sum-h",
+    "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+    "piece": "VivaldiA/O8/summer",
+    "patch": ""
   },
   {
-    "state": "v-tri-dir",
-    "sha": "6eb23632ffc52b07cd876fce6154b1fe6f736779",
-    "piece": "SzervacA/Tritto",
-    "patch": "variants6/tri-dir.diff"
+    "state": "u-k581-celloi",
+    "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+    "piece": "MozartWA/KV581/k581",
+    "patch": "variants7/k581-celloi.diff"
+  },
+  {
+    "state": "u-k581-celloiv",
+    "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+    "piece": "MozartWA/KV581/k581",
+    "patch": "variants7/k581-celloiv.diff"
+  },
+  {
+    "state": "u-k581-clariii",
+    "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+    "piece": "MozartWA/KV581/k581",
+    "patch": "variants7/k581-clariii.diff"
+  },
+  {
+    "state": "u-k581-violai",
+    "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+    "piece": "MozartWA/KV581/k581",
+    "patch": "variants7/k581-violai.diff"
+  },
+  {
+    "state": "u-k581-violaiv",
+    "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+    "piece": "MozartWA/KV581/k581",
+    "patch": "variants7/k581-violaiv.diff"
+  },
+  {
+    "state": "u-k581-vn1iii",
+    "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+    "piece": "MozartWA/KV581/k581",
+    "patch": "variants7/k581-vn1iii.diff"
+  },
+  {
+    "state": "u-k581-vn1iv",
+    "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+    "piece": "MozartWA/KV581/k581",
+    "patch": "variants7/k581-vn1iv.diff"
+  },
+  {
+    "state": "u-k581-vn2i",
+    "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+    "piece": "MozartWA/KV581/k581",
+    "patch": "variants7/k581-vn2i.diff"
+  },
+  {
+    "state": "u-k581-vn2iii",
+    "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+    "piece": "MozartWA/KV581/k581",
+    "patch": "variants7/k581-vn2iii.diff"
+  },
+  {
+    "state": "u-prem-scythes",
+    "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+    "piece": "RoyerJNP/PremierLivre",
+    "patch": "variants7/prem-scythes.diff"
+  },
+  {
+    "state": "u-rem-beam",
+    "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+    "piece": "SzervacA/REMIX_AE_I",
+    "patch": "variants7/rem-beam.diff"
+  },
+  {
+    "state": "u-spr-1",
+    "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+    "piece": "VivaldiA/O8/spring",
+    "patch": "variants7/spr-1.diff"
+  },
+  {
+    "state": "u-spr-3",
+    "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+    "piece": "VivaldiA/O8/spring",
+    "patch": "variants7/spr-3.diff"
+  },
+  {
+    "state": "u-sum-1",
+    "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+    "piece": "VivaldiA/O8/summer",
+    "patch": "variants7/sum-1.diff"
+  },
+  {
+    "state": "u-sum-1a",
+    "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+    "piece": "VivaldiA/O8/summer",
+    "patch": "variants7/sum-1a.diff"
+  },
+  {
+    "state": "u-sum-3",
+    "sha": "846b7d699d96b65580e662f61546fbc4cf797ea9",
+    "piece": "VivaldiA/O8/summer",
+    "patch": "variants7/sum-3.diff"
   }
 ]

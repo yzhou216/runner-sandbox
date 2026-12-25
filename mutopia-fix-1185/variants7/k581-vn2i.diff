@@ -1,0 +1,36 @@
+diff --git a/ftp/MozartWA/KV581/k581/k581-lys/violin2-i.ly b/ftp/MozartWA/KV581/k581/k581-lys/violin2-i.ly
+index 4029ac6f2c..24ec11922a 100644
+--- a/ftp/MozartWA/KV581/k581/k581-lys/violin2-i.ly
++++ b/ftp/MozartWA/KV581/k581/k581-lys/violin2-i.ly
+@@ -124,11 +124,11 @@ violinIIFirstMov =  \relative cis'' {
+     | r8  g[(\f c  e)]  g[( c e  g)]
+     |  f16[( a f  d)]  b[( d b  g)]  f[( g f  d)]  b[( d b  g)]
+     | c4 e'2 e4~
+-    | e e,2(  cis4)
++    | e e,2(  cis!4)
+     | d f'2 f4(
+     |  fis!) fis,!2(  dis4)
+     | e b'2 b4(
+-    |  cis) <b, eis>2 <b eis>4
++    |  cis!) <b, eis>2 <b eis>4
+     | <cis fis>1\fp ~
+ 
+ %%% 100
+@@ -184,7 +184,7 @@ violinIIFirstMov =  \relative cis'' {
+ 
+ %%% 140
+     | gis! r r2
+-    | a'2.(\fp  gis8[  a)]
++    | a'2.(\fp  gis!8[  a)]
+     | b4 r r2
+     | a2.(\fp  b8[  c)]
+     | d4 r d,2\fp ~
+@@ -214,7 +214,7 @@ violinIIFirstMov =  \relative cis'' {
+     |  b) b4 b gis gis8
+     | r  a[( c  a)] r  b[( d  b)]
+     | r  b[(  a) a-.]  a[ a gis gis]
+-    | gis'!2(->  fis4) b,
++    | gis'!2(->  fis!4) b,
+     |  a8[(  cis!)] e2(  gis4)
+     | a r cis, cis
+ 

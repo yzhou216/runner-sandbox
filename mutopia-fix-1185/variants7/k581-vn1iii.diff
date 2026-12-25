@@ -1,0 +1,22 @@
+diff --git a/ftp/MozartWA/KV581/k581/k581-lys/violin1-iii.ly b/ftp/MozartWA/KV581/k581/k581-lys/violin1-iii.ly
+index 8e3c3abebe..43ffcd7abe 100644
+--- a/ftp/MozartWA/KV581/k581/k581-lys/violin1-iii.ly
++++ b/ftp/MozartWA/KV581/k581/k581-lys/violin1-iii.ly
+@@ -144,7 +144,7 @@ violinIThirdMov =  \relative cis'' {
+     |  a,[(  gis)] r  e'[( b'  d,)]
+     |  c[(  e)]  e,[-.\f b''(\p gis  d)]
+     |  c[(  e)]  e,[-.\f b''(\p gis  d)]
+-    |  c[(  a') b,(  g') a,(  f')]
++    |  c[(  a') b,(  g'!) a,(  f')]
+     |  g,![(  e') f,(  d') e,(  c')]
+     |  d,[(  bes')]  a[-.\f f'(\p c  a)]
+     |  d,[(  bes')]  a[-.\f f'(\p c  a)]
+@@ -200,7 +200,7 @@ violinIThirdMov =  \relative cis'' {
+ %%% 100
+     |  e[ gis b, a' fis  dis)]
+     | e4-. e-.
+-    << { e4 ~ | e } \\ { dis4( |  d) } >> <d e> <d e>
++    << { e4 ~ | e } \\ { dis4( |  d!) } >> <d e> <d e>
+     | <d e> <d e> <d e>
+     | <d e> <d e> <d e>
+     | <d e>2. ~

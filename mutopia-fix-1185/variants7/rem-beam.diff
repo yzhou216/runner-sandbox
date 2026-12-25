@@ -1,0 +1,13 @@
+diff --git a/ftp/SzervacA/REMIX_AE_I/REMIX_AE_I.ly b/ftp/SzervacA/REMIX_AE_I/REMIX_AE_I.ly
+index 783a859066..517f19a1bb 100644
+--- a/ftp/SzervacA/REMIX_AE_I/REMIX_AE_I.ly
++++ b/ftp/SzervacA/REMIX_AE_I/REMIX_AE_I.ly
+@@ -224,7 +224,7 @@ qq = \relative c' {
+   r4 c r | r8 c r4 c8 d | r4 d8 a r4 | a8 b r4 b8 cis | r4 cis8 fis, r4 |
+   fis8 gis8 r4 gis8 ais | r4 b r4 | a8 b r4 b8 a | b4 c8 d r4 | b4 r2 |
+   cis8 b cis4 r4 | r cis8 b r4 | r2 a8 d | c4 r2 | r bes8 c | r4 c8 d r4 |
+-  d8 e r4. e8 | f4 e8 r4. | r e4 a,8 | d r cis r4 b8 | a c b a4 g8 |
++  d8 e r4. e8 | f4 e8 r4. | r e4 a,8 | d r cis r4 b8[ | a] c b a4 g8 |
+ }
+ qw = \relative c' {
+   f2.~ | f8. a16 b2~ | b fis8 b | a2.~ | a4. b4 cis8 | d2.~ |

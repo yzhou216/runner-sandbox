@@ -1,0 +1,22 @@
+diff --git a/ftp/MozartWA/KV581/k581/k581-lys/cello-i.ly b/ftp/MozartWA/KV581/k581/k581-lys/cello-i.ly
+index 0e8bc3be95..d1eded7e64 100644
+--- a/ftp/MozartWA/KV581/k581/k581-lys/cello-i.ly
++++ b/ftp/MozartWA/KV581/k581/k581-lys/cello-i.ly
+@@ -118,7 +118,7 @@ celloFirstMov =  \relative a, {
+ %%% 90
+     | R1*5
+     | r8  d8[(\f f  a)]  d[( f a  d)]
+-    |  dis16[( fis dis  b)]  a[( b a  fis!)]  dis[( fis dis  b)]  a[( b a  fis!)]
++    |  dis16[( fis! dis  b)]  a[( b a  fis!)]  dis[( fis dis  b)]  a[( b a  fis!)]
+     | e4 e''2 e4(
+     |  eis) cis,,!2 cis4
+     | fis1\fp
+@@ -206,7 +206,7 @@ celloFirstMov =  \relative a, {
+     | gis,! e' b' r
+     | a r d, r
+     | e r e r
+-    | eis2(->^\markup { arco } fis4  d)
++    | eis2(->^\markup { arco } fis!4  d)
+     | e! e e e,
+     |  a8[ a a a]  a[ a a a]
+ 
