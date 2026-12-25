@@ -4,44 +4,29 @@ SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
 SPDX-License-Identifier: 0BSD OR CC0-1.0
 -->
 
-# runner-sandbox
+# MutopiaProject #1218 review 1218o: mutopiacomposer check on macOS awk and scratch pieces
 
-Skill that lets LLM agents build and test on GNU/Linux, Darwin, and Windows
-(amd64 and aarch64), riscv64, and FreeBSD virtual machines from any machine,
-through free hosted runners
+Review of MutopiaProject #1218 (`catalog-keys`) at c47e99137 on master
+6cf8b654c.
 
-Each session pushes a branch to a public sandbox repository, follows its
-workflow runs, and leaves a `README.md` with the outcome.
-[SKILL.md](SKILL.md) holds the instructions, `platforms/` the platform notes,
-`scripts/` helpers that find earlier sessions and follow runs, and
-`templates/` a starting workflow.  Branches other than `master` record earlier
-sessions.
+Run 51730136888
+<https://github.com/yzhou216/runner-sandbox/actions/runs/51730136888>,
+success:
 
-## Setup
-
-Fork this repository, then clone it into the agent's skills directory:
-
-```sh
-gh repo fork yzhou216/runner-sandbox --clone=false --default-branch-only
-gh repo clone yzhou216/runner-sandbox <skills-dir>/runner-sandbox -- --depth 1
-```
-
-- Keep the fork public so standard runners stay free.  Everything sessions
-  push, log, or upload is public.
-- The skill uses the repository named `runner-sandbox` in the user's account;
-  to use another, set `RUNNER_SANDBOX_REPO` to its `owner/name`.
-- For riscv64 jobs, install the
-  [RISE RISC-V Runners](https://riscv-runners.riseproject.dev/) GitHub App on
-  the fork.
-- If the fork's Actions tab says workflows are disabled, enable them there.
-- Agents without skill support can read `AGENTS.md`.  Run `git pull` in the
-  clone to update the skill.
-
-## Contributing
-
-With the user's approval, sessions propose findings as pull requests that
-change the skill's files and cite the supporting runs.
-
-## License
-
-Licensed under `0BSD OR CC0-1.0`
+- `awk` (macos-latest, macOS 26.7.3, `awk version 20200816`, and
+  ubuntu-latest, GNU Awk 5.3.2): the awk program of the check at
+  c47e99137, `review/check.awk`, over the 31 case files in
+  `review/cases`, gives `review/expected.txt`, the output of gawk,
+  `gawk --posix`, mawk, BusyBox awk, and BWK awk 20261106 locally.
+- `engrave` (ubuntu-latest, LilyPond 2.26.0 of the flake), with
+  `review/engrave-test.sh` at c47e99137 and at 6cf8b654c:
+  - head: an unknown key fails before LilyPond runs in a piece that sets
+    `composer` (A) and in one that takes the name from the catalog (B);
+    a known `#"BachJS"` passes with `composer` (C), fails on the rule of
+    the published source without it (D), and passes with a second file
+    that has `mutopiacomposer = "BachJS"`, whose published copy has
+    `composer = "J. S. Bach"`, while the `#"KEY"` file keeps its line
+    (E); an unknown key after a `%` in a string passes (F); a broken
+    `catalog/composers.scm` stops the script with status 1 and no
+    metadata (G).
+  - master: A passes; B fails after LilyPond runs; G engraves.
