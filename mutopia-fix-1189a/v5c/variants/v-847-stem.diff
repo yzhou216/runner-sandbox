@@ -1,0 +1,13 @@
+diff --git i/ftp/BachJS/BWV847/bwv847a/bwv847a.ly w/ftp/BachJS/BWV847/bwv847a/bwv847a.ly
+index 1e4358e0fa..becde600ec 100644
+--- i/ftp/BachJS/BWV847/bwv847a/bwv847a.ly
++++ w/ftp/BachJS/BWV847/bwv847a/bwv847a.ly
+@@ -158,7 +158,7 @@ left =  {
+     %35
+     \stemUp mi'16 reb' sib sol do lab fa lab sol sib sol mi lab fa re fa |
+     mi sol mi do fa re si re <<
+-      \new Voice { \stemDown do,2 ~ do1 }
++      \new Voice { do,2 ~ do1 }
+       \new Voice { \stemDown \tieDown r16 \shiftOn sol' \shiftOff do8 ~ do4 ~ do1 }
+     >>
+   }
