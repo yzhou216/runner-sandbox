@@ -1,0 +1,15 @@
+--- a/ftp/RachmaninoffS/O23/rach-prelude23-06/rach-prelude23-06.ly
++++ b/ftp/RachmaninoffS/O23/rach-prelude23-06/rach-prelude23-06.ly
+@@ -848,12 +848,6 @@
+                (ly:stencil-scale (ly:script-interface::print grob) 0.75 0.75)
+                (ly:script-interface::print grob))))
+       % extent estimators, DON'T BE NAUGHTY
+-      \override DynamicText.Y-extent =
+-      #(ly:make-unpure-pure-container ly:grob::stencil-height '(-0 . 0))
+-      \override Slur.Y-extent =
+-      #(ly:make-unpure-pure-container ly:slur::height '(-0 . 0))
+-      \override PhrasingSlur.Y-extent =
+-      #(ly:make-unpure-pure-container ly:slur::height '(-0 . 0))
+     }
+     \context {
+       \Staff

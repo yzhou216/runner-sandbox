@@ -1,0 +1,18 @@
+--- a/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/common/common.ily
++++ b/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/common/common.ily
+@@ -33,7 +33,6 @@
+   }
+   \context {
+     \Staff
+-    \override VerticalAxisGroup #'minimum-Y-extent = #'(-4 . 4)
+   }
+ }
+ 
+@@ -70,7 +69,6 @@
+ 
+   \include "common/titling.ily"
+ 
+-  page-top-space = #(* 5 mm)
+   left-margin = 15\mm
+   right-margin = 15\mm
+   #(define line-width (- paper-width (* 30 mm)))
