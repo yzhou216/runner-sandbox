@@ -126,9 +126,14 @@ def curve_kind(src):
 
 
 def turned(page):
-    """True when the page has more long vertical lines than horizontal."""
+    """True when the page has no staff and more long vertical lines than
+    horizontal; a page of one system of many staves has more long bar lines
+    than staff lines."""
+    drawings = page.get_drawings()
+    if geom.staff_lines(drawings):
+        return False
     h = v = 0
-    for d in page.get_drawings():
+    for d in drawings:
         for it in d["items"]:
             if it[0] == "l":
                 p, q = it[1], it[2]
