@@ -1,0 +1,11 @@
+--- a/ftp/BeethovenLv/O129/beethoven_rondo_op129/beethoven_rondo_op129-lys/pF.ly
++++ b/ftp/BeethovenLv/O129/beethoven_rondo_op129/beethoven_rondo_op129-lys/pF.ly
+@@ -303,7 +303,7 @@
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ dynF =  {
+ %%% 339-343
+-  s2_\markup{\dynamic f \italic "ben marcato"} | s2*4 |
++  s2_\markup{f \italic "ben marcato"} | s2*4 |
+   \myBreak
+ %%% 344-354
+   s2*11

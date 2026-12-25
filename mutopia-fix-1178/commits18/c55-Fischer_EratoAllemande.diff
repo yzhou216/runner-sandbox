@@ -1,0 +1,22 @@
+diff --git a/ftp/FischerJKF/Fischer_EratoAllemande/Fischer_EratoAllemande.ly b/ftp/FischerJKF/Fischer_EratoAllemande/Fischer_EratoAllemande.ly
+index 8e5a3742a1..b4ece8f9cc 100644
+--- a/ftp/FischerJKF/Fischer_EratoAllemande/Fischer_EratoAllemande.ly
++++ b/ftp/FischerJKF/Fischer_EratoAllemande/Fischer_EratoAllemande.ly
+@@ -44,7 +44,7 @@ mela =  \relative c'' {
+ melb =  \relative c'' {
+   \repeat "volta" 2 {
+     \voiceOne a4~a16 \oneVoice fis g e fis d' a h c?8 h16 a | h g h d << {f8. f16} \\ {r16 a, g r }>> e' g, a g e' g, \voiceOne a g | \oneVoice fis? c' h a h8 a16 g \voiceOne g4 \oneVoice r16 h c h |
+-    a e' e a, a fis' fis a, g4 r16 a a fis | dis4 r16 h' h dis, e4. <dis? fis>8 | <<{g16 fis g a <g e>8 <fis dis>} \\ {e8[ e]}>>
++    a e' e a, a fis' fis a, g4 r16 a a fis | dis4 r16 h' h dis, e4. <dis? fis>8 | <<{g16 fis g a <g e>8 <fis dis>} \\ {e8 e}>>
+   }
+   \alternative { {\voiceOne e4. r16 h'} {e,4. \bar"|."}}
+ }
+@@ -53,7 +53,7 @@ melbb =  \relative c' {
+   \override VoiceFollower   #'style = #'dashed-line
+   \repeat "volta" 2 {
+     \voiceTwo r16 e cis e \showStaffSwitch \sd \voiceOne a,4 ~ \hideStaffSwitch a8 fis r16 g d'8 ~ |d4 c8 d c4. \su \voiceTwo e8 | \sd \voiceOne  a,8[ g]~ g[ fis] \su \voiceTwo r16 d' h8 s4 |
+-    s2 r16 e e h c?4 | h2~h16 h a g a8 c | \voiceFour h4 ~ \voiceTwo h8. a16 ~
++    s2 r16 e e h c?4 | h2~h16 h a g a8 c | h4 ~ h8. a16 ~
+   }
+   \alternative { {a16 fis gis8~gis8. s16} {a16\repeatTie fis gis8~gis8} }
+ }

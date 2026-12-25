@@ -1,0 +1,20 @@
+diff --git a/ftp/DiabelliA/O149/op149-6/op149-6.ly b/ftp/DiabelliA/O149/op149-6/op149-6.ly
+index aa74fae8cf..e0c60dc95f 100644
+--- a/ftp/DiabelliA/O149/op149-6/op149-6.ly
++++ b/ftp/DiabelliA/O149/op149-6/op149-6.ly
+@@ -130,7 +130,6 @@ secondoAllegroUp =  {
+   \time 3/4
+   \clef treble
+   \relative c' {
+-    \set fingeringOrientations = #'(left)
+     \accidentalStyle "modern"
+     \repeat volta 2 {
+       r4 <c-1 e-3 g-5> <c e g>
+@@ -324,7 +323,6 @@ secondoTrioUp =  {
+   \clef treble
+   \key ees \major
+   \relative c' {
+-    \set fingeringOrientations = #'(left)
+     \accidentalStyle "modern"
+     \repeat volta 2 {
+       r4 <c ees-3 g-5> <c ees g>

@@ -7,7 +7,10 @@
 # Writes OUTDIR/overrun.tsv, the objects of each system whose ink ends more
 # than 0.25 pt right of the right end of its staff lines, and
 # OUTDIR/clefdigit.tsv, the contacts of a clef with a digit, such as the 8
-# of a transposing clef, which measure.py leaves out.
+# of a transposing clef, which measure.py leaves out, and, from round 18
+# on, OUTDIR/skipped.tsv, the contacts of two note heads and of a bar line
+# with a hairpin or dashed line, which measure.py also leaves out, with the
+# horizontal distance of the centres of the two objects.
 import os
 import sys
 import shapely
@@ -25,12 +28,21 @@ def clef_digit(a, b):
     return False
 
 
+SKIP = ({"head"}, {"bar", "diag"}, {"bar", "dashed"})
+
+
+def skipped(a, b):
+    return {a["cls"], b["cls"]} in SKIP
+
+
 def main():
     piecedir, out = sys.argv[1], sys.argv[2]
     os.makedirs(out, exist_ok=True)
     natural = geom.natural
     fo = open(os.path.join(out, "overrun.tsv"), "w")
     fc = open(os.path.join(out, "clefdigit.tsv"), "w")
+    fs = open(os.path.join(out, "skipped.tsv"), "w")
+    print("key\tpage\tclsA\tnameA\tclsB\tnameB\tarea\tdist\tdx\tbboxA\tbboxB\tsrcA\tsrcB", file=fs)
     print("key\tpage\tsystem\tstaff_x1\tcls\tname\tbbox\tsrc", file=fo)
     print("key\tpage\tclsA\tnameA\tclsB\tnameB\tarea\tdist\tbboxA\tbboxB\tsrcA\tsrcB", file=fc)
     for key, data in measure.members(piecedir):
@@ -65,9 +77,23 @@ def main():
                               sep="\t", file=fc)
             finally:
                 geom.natural = natural
+            # Contacts that the skipped classes of geom.natural leave out
+            geom.natural = lambda a, b, *r, **k: False if skipped(a, b) else natural(a, b, *r, **k)
+            try:
+                for c in geom.contacts(objs, measure.TOL, staves):
+                    a, b = c["a"], c["b"]
+                    if skipped(a, b):
+                        ba, bb = a["geom"].bounds, b["geom"].bounds
+                        dx = abs((ba[0] + ba[2]) / 2 - (bb[0] + bb[2]) / 2)
+                        print(key, pno, a["cls"], a["name"], b["cls"], b["name"], f"{c['area']:.4f}",
+                              f"{c['dist']:.4f}", f"{dx:.2f}", fb(a["geom"]), fb(b["geom"]),
+                              measure.source(ba, links), measure.source(bb, links), sep="\t", file=fs)
+            finally:
+                geom.natural = natural
         doc.close()
     fo.close()
     fc.close()
+    fs.close()
 
 
 if __name__ == "__main__":

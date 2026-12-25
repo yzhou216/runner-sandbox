@@ -1,0 +1,28 @@
+diff --git a/ftp/DiabelliA/O149/op149-26/op149-26.ly b/ftp/DiabelliA/O149/op149-26/op149-26.ly
+index bbb0aea0f5..33a784b2ef 100644
+--- a/ftp/DiabelliA/O149/op149-26/op149-26.ly
++++ b/ftp/DiabelliA/O149/op149-26/op149-26.ly
+@@ -48,7 +48,6 @@ primoUp =  {
+     \override Score.OttavaBracket   #'padding = #2
+     \ottava #1
+     \accidentalStyle "modern"
+-    \set fingeringOrientations = #'(left)
+     \repeat volta 2 {
+       \set Timing.measureLength = #(ly:make-moment 1 8)
+       a16(-1 b)-2
+@@ -88,7 +87,6 @@ primoDown =  {
+   \key c \major
+   \relative c'' {
+     \accidentalStyle "modern"
+-    \set fingeringOrientations = #'(down)
+     \repeat volta 2 {
+       \set Timing.measureLength = #(ly:make-moment 1 8)
+       a16(-5 b)-4
+@@ -136,7 +134,6 @@ secondoUp =  {
+   \key c \major
+   \relative c {
+     \accidentalStyle "modern"
+-    \set fingeringOrientations = #'(left)
+     \repeat volta 2 {
+       \set Timing.measureLength = #(ly:make-moment 1 8)
+       r8

@@ -1,0 +1,11 @@
+--- a/ftp/BeethovenLv/O129/beethoven_rondo_op129/beethoven_rondo_op129-lys/pD.ly
++++ b/ftp/BeethovenLv/O129/beethoven_rondo_op129/beethoven_rondo_op129-lys/pD.ly
+@@ -255,7 +255,7 @@
+   s2*3 | s4. s8_\p | s2*2 |
+   \myBreak
+ %%% 155-160
+-  s2*2 | s4. s8_\deprecatedcresc | s2*3 |
++  s2*2 | s4. s8-\deprecatedcresc | s2*3 |
+   \myBreak
+ %%% 161-166
+   s4 s^\deprecateddim | s2*3 | s2^\pp | s2 |

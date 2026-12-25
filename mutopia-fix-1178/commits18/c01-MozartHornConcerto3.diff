@@ -1,0 +1,26 @@
+diff --git a/ftp/MozartWA/KV447/MozartHornConcerto3/MozartHornConcerto3-lys/tremolo.ily b/ftp/MozartWA/KV447/MozartHornConcerto3/MozartHornConcerto3-lys/tremolo.ily
+index 37abcb19ed..ec02940cf9 100644
+--- a/ftp/MozartWA/KV447/MozartHornConcerto3/MozartHornConcerto3-lys/tremolo.ily
++++ b/ftp/MozartWA/KV447/MozartHornConcerto3/MozartHornConcerto3-lys/tremolo.ily
+@@ -1,4 +1,3 @@
+-\version "2.26.0"
+ % tremolo functions
+ #(define (tremolo-repeat-count dur music)
+    (let* ((elements (ly:music-property music 'elements))
+@@ -26,13 +25,13 @@
+        music))
+ 
+ %dur is 8, 16, 32, etc.
+-tremolos = #(define-music-function (dur mus) (integer? ly:music?)
++tremolos = #(define-music-function (parser location dur mus) (integer? ly:music?)
+               (music-map (lambda (x) (tremoloize dur x)) mus))
+ 
+ #(define (unfold-tremolos mus)
+    (if (eq? (ly:music-property mus 'name) 'TremoloRepeatedMusic)
+-       (unfold-repeats '() mus)
++       (unfold-repeats mus)
+        mus))
+ 
+-unfoldTremolos = #(define-music-function (mus) (ly:music?)
++unfoldTremolos = #(define-music-function (parser location mus) (ly:music?)
+                     (music-map unfold-tremolos mus))

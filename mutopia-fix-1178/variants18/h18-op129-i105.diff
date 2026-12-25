@@ -1,0 +1,11 @@
+--- a/ftp/BeethovenLv/O129/beethoven_rondo_op129/beethoven_rondo_op129-lys/defs.ly
++++ b/ftp/BeethovenLv/O129/beethoven_rondo_op129/beethoven_rondo_op129-lys/defs.ly
+@@ -102,7 +102,7 @@
+ sp = \markup{\dynamic sp}
+ spp = \markup{\dynamic spp}
+ rfz = \markup{\dynamic rfz}
+-deprecatedcresc = \markup { \italic "cresc." }
++deprecatedcresc = \markup { "cresc." }
+ deprecateddim = \markup { \italic "dimin." }
+ 
+ 

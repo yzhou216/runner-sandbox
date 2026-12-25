@@ -1,0 +1,11 @@
+--- a/ftp/BeethovenLv/O129/beethoven_rondo_op129/beethoven_rondo_op129-lys/pF.ly
++++ b/ftp/BeethovenLv/O129/beethoven_rondo_op129/beethoven_rondo_op129-lys/pF.ly
+@@ -338,7 +338,7 @@
+   s2*2 | s2_\deprecatedcresc | s2 | s4 s_\deprecateddim | s2 |
+   \myBreak
+ %%% 425-429
+-  s4_\p s8 s_\markup{\italic "sempre dimin."} | s2*4 |
++  s4_\p s8 s-\markup{"sempre dimin."} | s2*4 |
+   \myBreak
+ %%% 430-434
+   s2*3 | s2_\pp | s2 |

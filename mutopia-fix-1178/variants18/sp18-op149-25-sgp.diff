@@ -1,0 +1,18 @@
+--- a/ftp/DiabelliA/O149/op149-25/op149-25.ly
++++ b/ftp/DiabelliA/O149/op149-25/op149-25.ly
+@@ -31,7 +31,6 @@
+   \context {
+     \Score
+     % add space between staves in piano staff
+-    \override StaffGrouper #'staff-staff-spacing #'padding = #5
+   }
+ }
+ 
+@@ -124,7 +123,6 @@
+   \key c \major
+   \relative c' {
+     \accidentalStyle "modern"
+-    \set fingeringOrientations = #'(left)
+     \repeat volta 2 {
+       e8[-3-. d-2-. c]-1-. r e[-. d-. c]-. r
+       b[-4-. a-3-. gis]-.-2 r b[-. a-. gis]-. r

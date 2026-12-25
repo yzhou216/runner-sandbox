@@ -1,0 +1,541 @@
+[
+ {
+  "piece": "DiabelliA/O149/op149-7",
+  "name": "sp18-op149-7",
+  "before": "6cd269391f",
+  "vars": {
+   "msp": {
+    "op149-7.ly": [
+     [
+      "dl",
+      "^\\s*markup-system-spacing #'padding"
+     ]
+    ]
+   },
+   "sgp": {
+    "op149-7.ly": [
+     [
+      "dl",
+      "^\\s*\\\\override StaffGrouper #'staff-staff-spacing #'padding"
+     ]
+    ]
+   },
+   "msp-sgp": {
+    "op149-7.ly": [
+     [
+      "dl",
+      "^\\s*markup-system-spacing #'padding"
+     ],
+     [
+      "dl",
+      "^\\s*\\\\override StaffGrouper #'staff-staff-spacing #'padding"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "piece": "DiabelliA/O149/op149-17",
+  "name": "sp18-op149-17",
+  "before": "449f4af18f",
+  "vars": {
+   "msp": {
+    "op149-17.ly": [
+     [
+      "dl",
+      "^\\s*markup-system-spacing #'padding"
+     ]
+    ]
+   },
+   "sgp": {
+    "op149-17.ly": [
+     [
+      "dl",
+      "^\\s*\\\\override StaffGrouper #'staff-staff-spacing #'padding"
+     ]
+    ]
+   },
+   "msp-sgp": {
+    "op149-17.ly": [
+     [
+      "dl",
+      "^\\s*markup-system-spacing #'padding"
+     ],
+     [
+      "dl",
+      "^\\s*\\\\override StaffGrouper #'staff-staff-spacing #'padding"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "piece": "DiabelliA/O149/op149-20",
+  "name": "sp18-op149-20",
+  "before": "0887d50ae0",
+  "vars": {
+   "sgd": {
+    "op149-20.ly": [
+     [
+      "dl",
+      "^\\s*\\\\override StaffGrouper #'staff-staff-spacing #'basic-distance"
+     ]
+    ]
+   },
+   "msp": {
+    "op149-20.ly": [
+     [
+      "dl",
+      "^\\s*markup-system-spacing #'padding"
+     ]
+    ]
+   },
+   "sgp": {
+    "op149-20.ly": [
+     [
+      "dl",
+      "^\\s*\\\\override StaffGrouper #'staff-staff-spacing #'padding"
+     ]
+    ]
+   },
+   "sgd-msp": {
+    "op149-20.ly": [
+     [
+      "dl",
+      "^\\s*\\\\override StaffGrouper #'staff-staff-spacing #'basic-distance"
+     ],
+     [
+      "dl",
+      "^\\s*markup-system-spacing #'padding"
+     ]
+    ]
+   },
+   "sgd-sgp": {
+    "op149-20.ly": [
+     [
+      "dl",
+      "^\\s*\\\\override StaffGrouper #'staff-staff-spacing #'basic-distance"
+     ],
+     [
+      "dl",
+      "^\\s*\\\\override StaffGrouper #'staff-staff-spacing #'padding"
+     ]
+    ]
+   },
+   "msp-sgp": {
+    "op149-20.ly": [
+     [
+      "dl",
+      "^\\s*markup-system-spacing #'padding"
+     ],
+     [
+      "dl",
+      "^\\s*\\\\override StaffGrouper #'staff-staff-spacing #'padding"
+     ]
+    ]
+   },
+   "sgd-msp-sgp": {
+    "op149-20.ly": [
+     [
+      "dl",
+      "^\\s*\\\\override StaffGrouper #'staff-staff-spacing #'basic-distance"
+     ],
+     [
+      "dl",
+      "^\\s*markup-system-spacing #'padding"
+     ],
+     [
+      "dl",
+      "^\\s*\\\\override StaffGrouper #'staff-staff-spacing #'padding"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "piece": "DiabelliA/O149/op149-25",
+  "name": "sp18-op149-25",
+  "before": "5f3c4e4ba3",
+  "vars": {
+   "msp": {
+    "op149-25.ly": [
+     [
+      "dl",
+      "^\\s*markup-system-spacing #'padding"
+     ]
+    ]
+   },
+   "sgp": {
+    "op149-25.ly": [
+     [
+      "dl",
+      "^\\s*\\\\override StaffGrouper #'staff-staff-spacing #'padding"
+     ]
+    ]
+   },
+   "msp-sgp": {
+    "op149-25.ly": [
+     [
+      "dl",
+      "^\\s*markup-system-spacing #'padding"
+     ],
+     [
+      "dl",
+      "^\\s*\\\\override StaffGrouper #'staff-staff-spacing #'padding"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "piece": "MozartWA/KV495/MozartHornConcerto4",
+  "name": "sp18-kv4",
+  "before": "373e663481",
+  "vars": {
+   "gss": {
+    "MozartHornConcerto4-lys/Score.ly": [
+     [
+      "dl",
+      "^#\\(set-global-staff-size 16\\)"
+     ]
+    ]
+   },
+   "rlb": {
+    "MozartHornConcerto4-lys/Score.ly": [
+     [
+      "dl",
+      "^\\s*ragged-last-bottom = ##f"
+     ]
+    ],
+    "MozartHornConcerto4-lys/part.ily": [
+     [
+      "dl",
+      "^\\s*ragged-last-bottom = ##f"
+     ]
+    ]
+   },
+   "pb1": {
+    "MozartHornConcerto4-lys/Score.ly": [
+     [
+      "dln",
+      130,
+      "^\\s*\\\\pageBreak"
+     ]
+    ]
+   },
+   "pb2": {
+    "MozartHornConcerto4-lys/Score.ly": [
+     [
+      "dln",
+      203,
+      "^\\s*\\\\pageBreak"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "piece": "MozartWA/KV495/MozartHornConcerto4",
+  "name": "h18-kv4",
+  "at": "head",
+  "vars": {
+   "gss": {
+    "MozartHornConcerto4-lys/Score.ly": [
+     [
+      "dl",
+      "^#\\(set-global-staff-size 16\\)"
+     ]
+    ]
+   },
+   "rlb": {
+    "MozartHornConcerto4-lys/Score.ly": [
+     [
+      "dl",
+      "^\\s*ragged-last-bottom = ##f"
+     ]
+    ],
+    "MozartHornConcerto4-lys/part.ily": [
+     [
+      "dl",
+      "^\\s*ragged-last-bottom = ##f"
+     ]
+    ]
+   },
+   "pb1": {
+    "MozartHornConcerto4-lys/Score.ly": [
+     [
+      "dln",
+      129,
+      "^\\s*\\\\pageBreak"
+     ]
+    ]
+   },
+   "pb2": {
+    "MozartHornConcerto4-lys/Score.ly": [
+     [
+      "dln",
+      202,
+      "^\\s*\\\\pageBreak"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "piece": "DiabelliA/O149/op149-8",
+  "name": "h18-op149-8",
+  "at": "head",
+  "vars": {
+   "dbi": {
+    "op149-8.ly": [
+     [
+      "sub",
+      50,
+      "_\\markup\\bold\\italic{dim.}",
+      "-\\markup{dim.}"
+     ],
+     [
+      "sub",
+      173,
+      "_\\markup\\bold\\italic{dim.}",
+      "-\\markup{dim.}"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "piece": "DiabelliA/O149/op149-9",
+  "name": "h18-op149-9",
+  "at": "head",
+  "vars": {
+   "di43": {
+    "op149-9.ly": [
+     [
+      "sub",
+      43,
+      "_\\markup\\italic{rall.}",
+      "-\\markup{rall.}"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "piece": "BeethovenLv/O129/beethoven_rondo_op129",
+  "name": "h18-op129",
+  "at": "head",
+  "vars": {
+   "u258": {
+    "beethoven_rondo_op129-lys/pD.ly": [
+     [
+      "sub",
+      258,
+      "s8_\\deprecatedcresc",
+      "s8-\\deprecatedcresc"
+     ]
+    ]
+   },
+   "i105": {
+    "beethoven_rondo_op129-lys/defs.ly": [
+     [
+      "sub",
+      105,
+      "\\markup { \\italic \"cresc.\" }",
+      "\\markup { \"cresc.\" }"
+     ]
+    ]
+   },
+   "j258": {
+    "beethoven_rondo_op129-lys/pD.ly": [
+     [
+      "sub",
+      258,
+      "s8_\\deprecatedcresc",
+      "s8-\\deprecatedcresc"
+     ]
+    ],
+    "beethoven_rondo_op129-lys/defs.ly": [
+     [
+      "sub",
+      105,
+      "\\markup { \\italic \"cresc.\" }",
+      "\\markup { \"cresc.\" }"
+     ]
+    ]
+   },
+   "u306": {
+    "beethoven_rondo_op129-lys/pF.ly": [
+     [
+      "sub",
+      306,
+      "s2_\\markup",
+      "s2-\\markup"
+     ]
+    ]
+   },
+   "i306": {
+    "beethoven_rondo_op129-lys/pF.ly": [
+     [
+      "sub",
+      306,
+      "\\italic \"ben marcato\"",
+      "\"ben marcato\""
+     ]
+    ]
+   },
+   "d306": {
+    "beethoven_rondo_op129-lys/pF.ly": [
+     [
+      "sub",
+      306,
+      "\\dynamic f",
+      "f"
+     ]
+    ]
+   },
+   "j306": {
+    "beethoven_rondo_op129-lys/pF.ly": [
+     [
+      "sub",
+      306,
+      "s2_\\markup{\\dynamic f \\italic \"ben marcato\"}",
+      "s2-\\markup{f \"ben marcato\"}"
+     ]
+    ]
+   },
+   "u341": {
+    "beethoven_rondo_op129-lys/pF.ly": [
+     [
+      "sub",
+      341,
+      "s_\\markup",
+      "s-\\markup"
+     ]
+    ]
+   },
+   "i341": {
+    "beethoven_rondo_op129-lys/pF.ly": [
+     [
+      "sub",
+      341,
+      "\\markup{\\italic \"sempre dimin.\"}",
+      "\\markup{\"sempre dimin.\"}"
+     ]
+    ]
+   },
+   "j341": {
+    "beethoven_rondo_op129-lys/pF.ly": [
+     [
+      "sub",
+      341,
+      "s_\\markup{\\italic \"sempre dimin.\"}",
+      "s-\\markup{\"sempre dimin.\"}"
+     ]
+    ]
+   },
+   "u347": {
+    "beethoven_rondo_op129-lys/pF.ly": [
+     [
+      "sub",
+      347,
+      "s_\\ff",
+      "s-\\ff"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "piece": "DiabelliA/O163/diabeli.op163.s1-2",
+  "name": "h18-s1-2",
+  "at": "head",
+  "vars": {
+   "pall3": {
+    "diabeli.op163.s1-2.ly": [
+     [
+      "dln",
+      480,
+      "TextScript #'font-size"
+     ],
+     [
+      "dln",
+      481,
+      "TextScript #'font-shape"
+     ],
+     [
+      "sub",
+      23,
+      "\\markup{\\italic{dolce}}",
+      "\\markup{dolce}"
+     ],
+     [
+      "sub",
+      31,
+      "\\markup{\\italic{dolce}}",
+      "\\markup{dolce}"
+     ],
+     [
+      "sub",
+      35,
+      "\\markup{\\italic{dolce}}",
+      "\\markup{dolce}"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "piece": "DiabelliA/O163/diabeli.op163.s1-3",
+  "name": "h18-s1-3",
+  "at": "head",
+  "vars": {
+   "pall3": {
+    "diabeli.op163.s1-3.ly": [
+     [
+      "dln",
+      339,
+      "TextScript #'font-size"
+     ],
+     [
+      "dln",
+      340,
+      "TextScript #'font-shape"
+     ],
+     [
+      "sub",
+      29,
+      "\\markup{\\italic{cresc. poco a poco}}",
+      "\\markup{cresc. poco a poco}"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "piece": "MozartWA/KV447/MozartHornConcerto3",
+  "name": "h18-kv3",
+  "at": "head",
+  "vars": {
+   "cital": {
+    "MozartHornConcerto3-lys/defs.ily": [
+     [
+      "sub",
+      20,
+      "\\markup { \\italic \"cresc.\" }",
+      "\\markup { \"cresc.\" }"
+     ]
+    ]
+   },
+   "cstyle": {
+    "MozartHornConcerto3-lys/defs.ily": [
+     [
+      "dln",
+      22,
+      "DynamicTextSpanner #'style = #'dashed-line"
+     ]
+    ]
+   }
+  }
+ }
+]

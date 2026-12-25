@@ -1,0 +1,12 @@
+diff --git a/ftp/DiabelliA/O149/op149-19/op149-19.ly b/ftp/DiabelliA/O149/op149-19/op149-19.ly
+index 939d472083..91c6e73817 100644
+--- a/ftp/DiabelliA/O149/op149-19/op149-19.ly
++++ b/ftp/DiabelliA/O149/op149-19/op149-19.ly
+@@ -156,7 +156,6 @@ secondoUp =  {
+   \key f \major
+   \relative c'' {
+     \accidentalStyle "modern"
+-    \set fingeringOrientations = #'(left)
+     \repeat volta 2 {
+       \set Timing.measureLength = #(ly:make-moment 1 8)
+       a8-5-.

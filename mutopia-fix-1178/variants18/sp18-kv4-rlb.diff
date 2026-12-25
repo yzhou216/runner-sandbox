@@ -1,0 +1,21 @@
+--- a/ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys/Score.ly
++++ b/ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys/Score.ly
+@@ -39,7 +39,7 @@
+ 
+ \paper
+ {
+-  ragged-last-bottom = ##f
++  short-indent = 5\mm
+ }
+ 
+ instrument = "Orchestra"
+--- a/ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys/part.ily
++++ b/ftp/MozartWA/KV495/MozartHornConcerto4/MozartHornConcerto4-lys/part.ily
+@@ -4,7 +4,6 @@
+ 
+ \paper
+ {
+-  ragged-last-bottom = ##f
+ }
+ 
+ \book

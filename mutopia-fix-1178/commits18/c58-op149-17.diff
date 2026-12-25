@@ -1,0 +1,26 @@
+diff --git a/ftp/DiabelliA/O149/op149-17/op149-17.ly b/ftp/DiabelliA/O149/op149-17/op149-17.ly
+index 88e1f0957a..2ff1e2e85c 100644
+--- a/ftp/DiabelliA/O149/op149-17/op149-17.ly
++++ b/ftp/DiabelliA/O149/op149-17/op149-17.ly
+@@ -26,13 +26,6 @@
+   % add space between composer and the first staff
+   markup-system-spacing #'padding = #4
+ }
+-\layout {
+-  \context {
+-    \Score
+-    % add space between staves in piano staff
+-    \override StaffGrouper #'staff-staff-spacing #'padding = #5
+-  }
+-}
+ 
+ primoDynamics =  {
+   \override DynamicTextSpanner #'style = #'none
+@@ -173,7 +166,6 @@ secondoUp =  {
+   \key d \major
+   \relative c' {
+     \accidentalStyle "modern"
+-    \set fingeringOrientations = #'(left)
+     \repeat volta 2 {
+       <d-1 fis-3>8[-. a'-5-. <d, fis>-. a']-.
+       <d, fis>[-. a' <d, fis>-. a']-.
