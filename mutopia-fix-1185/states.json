@@ -1,142 +1,7 @@
 [
   {
-    "state": "b549-2",
-    "sha": "ffff5abb4a44633a1151c7556271ad95b0ac1be2",
-    "piece": "BachJS/BWV549/BWV549prelude",
-    "kind": "commit",
-    "parent": "",
-    "patch": "",
-    "head": false
-  },
-  {
-    "state": "b549-3",
-    "sha": "809ea0cea8de992f485785a4a993052575ac36d6",
-    "piece": "BachJS/BWV549/BWV549prelude",
-    "kind": "commit",
-    "parent": "b549-2",
-    "patch": "",
-    "head": false
-  },
-  {
-    "state": "b549-n",
-    "sha": "b76e3ef7b99d4a992557e0cad312a9fd2dc23d94",
-    "piece": "BachJS/BWV549/BWV549prelude",
-    "kind": "commit",
-    "parent": "b549-3",
-    "patch": "",
-    "head": false
-  },
-  {
-    "state": "b549-u",
-    "sha": "d3b854fc633e44b606c9958a910830a9e416f678",
-    "piece": "BachJS/BWV549/BWV549prelude",
-    "kind": "commit",
-    "parent": "b549-n",
-    "patch": "",
-    "head": true
-  },
-  {
-    "state": "v-bwv549-fing",
-    "sha": "1f4bbc925493d0842070e99beeedb26ed31b624c",
-    "piece": "BachJS/BWV549/BWV549prelude",
-    "kind": "variant",
-    "parent": "b549-u",
-    "patch": "variants3/bwv549-fing.diff",
-    "head": false
-  },
-  {
-    "state": "v-b549-a1",
-    "sha": "1f4bbc925493d0842070e99beeedb26ed31b624c",
-    "piece": "BachJS/BWV549/BWV549prelude",
-    "kind": "variant",
-    "parent": "b549-u",
-    "patch": "variants/b549-a1.diff",
-    "head": false
-  },
-  {
-    "state": "v-b549-hd",
-    "sha": "1f4bbc925493d0842070e99beeedb26ed31b624c",
-    "piece": "BachJS/BWV549/BWV549prelude",
-    "kind": "variant",
-    "parent": "b549-u",
-    "patch": "variants3/b549-hd.diff",
-    "head": false
-  },
-  {
-    "state": "b599-1",
-    "sha": "e710f92b31b80490c6a28126ea3aba21bda1aabe",
-    "piece": "BachJS/BWV599/bwv599",
-    "kind": "commit",
-    "parent": "",
-    "patch": "",
-    "head": false
-  },
-  {
-    "state": "b599-2",
-    "sha": "f019dda291f0531210fa04518071f3ff50c6e23d",
-    "piece": "BachJS/BWV599/bwv599",
-    "kind": "commit",
-    "parent": "b599-1",
-    "patch": "",
-    "head": false
-  },
-  {
-    "state": "b599-3",
-    "sha": "55eddeb36eefa594aa027b3c89781c549d8684e1",
-    "piece": "BachJS/BWV599/bwv599",
-    "kind": "commit",
-    "parent": "b599-2",
-    "patch": "",
-    "head": true
-  },
-  {
-    "state": "lobt-h",
-    "sha": "edf319101342ca6878eb5dab6d4f041031486048",
-    "piece": "BachJS/BWV609/Lobt",
-    "kind": "commit",
-    "parent": "",
-    "patch": "",
-    "head": true
-  },
-  {
-    "state": "chri-h",
-    "sha": "a05ebb4a090e0b54cee9a0abdac6d4477439a013",
-    "piece": "BachJS/BWV625/ChristlagMut",
-    "kind": "commit",
-    "parent": "",
-    "patch": "",
-    "head": true
-  },
-  {
-    "state": "ich-h",
-    "sha": "605796173ded6cc2dc69209351af9d4c90fbbfc0",
-    "piece": "BachJS/BWV639/Ich_ruf_zu_dir2",
-    "kind": "commit",
-    "parent": "",
-    "patch": "",
-    "head": true
-  },
-  {
-    "state": "v-ich-forced",
-    "sha": "1f4bbc925493d0842070e99beeedb26ed31b624c",
-    "piece": "BachJS/BWV639/Ich_ruf_zu_dir2",
-    "kind": "variant",
-    "parent": "ich-h",
-    "patch": "variants/ich-forced.diff",
-    "head": false
-  },
-  {
-    "state": "wom-h",
-    "sha": "7e4d0a14a4ed2eedaa3f1b29ba44545dc77842f9",
-    "piece": "BachJS/BWV646/Womut",
-    "kind": "commit",
-    "parent": "",
-    "patch": "",
-    "head": true
-  },
-  {
-    "state": "bux-2",
-    "sha": "93b510e33781fe2283418c9b7821a2cd95063ce8",
+    "state": "bux-p",
+    "sha": "5895fa9c0816c6bb6b8e4b1ed11ac9329bb824b1",
     "piece": "BuxtehudeD/Wv185/BuxWv185",
     "kind": "commit",
     "parent": "",
@@ -144,53 +9,44 @@
     "head": false
   },
   {
-    "state": "bux-3",
-    "sha": "d502d7f9f73c8948cc7a7bd076195aafe220c2a8",
+    "state": "bux-ot",
+    "sha": "636eaba69b0ad8166a38dc6ccc136949c056b1c1",
     "piece": "BuxtehudeD/Wv185/BuxWv185",
     "kind": "commit",
-    "parent": "bux-2",
+    "parent": "bux-p",
     "patch": "",
     "head": false
   },
   {
-    "state": "bux-4",
-    "sha": "3665ea0b1ae0327be0096641d51e7c2f5b9545a1",
+    "state": "bux-u",
+    "sha": "3714ccfbd8edcd68011949d039da5a2fd9f96008",
     "piece": "BuxtehudeD/Wv185/BuxWv185",
     "kind": "commit",
-    "parent": "bux-3",
-    "patch": "",
-    "head": false
-  },
-  {
-    "state": "bux-5",
-    "sha": "81edea0a1d80b02e9bb03081fc964a106c24c773",
-    "piece": "BuxtehudeD/Wv185/BuxWv185",
-    "kind": "commit",
-    "parent": "bux-4",
-    "patch": "",
-    "head": false
-  },
-  {
-    "state": "bux-6",
-    "sha": "0d9d3dcab8f50e5567be6d56218fff60b1245966",
-    "piece": "BuxtehudeD/Wv185/BuxWv185",
-    "kind": "commit",
-    "parent": "bux-5",
+    "parent": "bux-ot",
     "patch": "",
     "head": true
   },
   {
     "state": "v-bux-fing",
-    "sha": "1f4bbc925493d0842070e99beeedb26ed31b624c",
+    "sha": "3a0911f92638892c8b843531fca937768eaf219d",
     "piece": "BuxtehudeD/Wv185/BuxWv185",
     "kind": "variant",
-    "parent": "bux-6",
+    "parent": "bux-u",
     "patch": "variants/bux-fing.diff",
     "head": false
   },
   {
+    "state": "v-bux-fo",
+    "sha": "3a0911f92638892c8b843531fca937768eaf219d",
+    "piece": "BuxtehudeD/Wv185/BuxWv185",
+    "kind": "variant",
+    "parent": "bux-u",
+    "patch": "variants4/bux-fo.diff",
+    "head": false
+  },
+  {
     "state": "mend-u",
-    "sha": "7a0eaf47994070c8c5f36321546fc9f9835155f1",
+    "sha": "c2ec92a3b253934d9e2c9fb8849b44dba6d57c03",
     "piece": "Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6",
     "kind": "commit",
     "parent": "",
@@ -198,8 +54,17 @@
     "head": true
   },
   {
+    "state": "v-mend-x",
+    "sha": "3a0911f92638892c8b843531fca937768eaf219d",
+    "piece": "Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6",
+    "kind": "variant",
+    "parent": "mend-u",
+    "patch": "variants4/mend-x.diff",
+    "head": false
+  },
+  {
     "state": "v-mend-offm",
-    "sha": "1f4bbc925493d0842070e99beeedb26ed31b624c",
+    "sha": "3a0911f92638892c8b843531fca937768eaf219d",
     "piece": "Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6",
     "kind": "variant",
     "parent": "mend-u",
@@ -207,26 +72,8 @@
     "head": false
   },
   {
-    "state": "v-mend-otm",
-    "sha": "1f4bbc925493d0842070e99beeedb26ed31b624c",
-    "piece": "Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6",
-    "kind": "variant",
-    "parent": "mend-u",
-    "patch": "variants/mend-otm.diff",
-    "head": false
-  },
-  {
-    "state": "v-mend-legato",
-    "sha": "1f4bbc925493d0842070e99beeedb26ed31b624c",
-    "piece": "Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6",
-    "kind": "variant",
-    "parent": "mend-u",
-    "patch": "variants/mend-legato.diff",
-    "head": false
-  },
-  {
     "state": "v-mend-td",
-    "sha": "1f4bbc925493d0842070e99beeedb26ed31b624c",
+    "sha": "3a0911f92638892c8b843531fca937768eaf219d",
     "piece": "Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6",
     "kind": "variant",
     "parent": "mend-u",
@@ -234,21 +81,48 @@
     "head": false
   },
   {
-    "state": "prem-u",
-    "sha": "c059a80e8f488527d841ba3ecb7de11bb023da82",
-    "piece": "RoyerJNP/PremierLivre",
+    "state": "lobt-h",
+    "sha": "31caa5ef79d71984bb21cde8cf9f93451c814652",
+    "piece": "BachJS/BWV609/Lobt",
     "kind": "commit",
     "parent": "",
     "patch": "",
     "head": true
   },
   {
-    "state": "v-prem-td",
-    "sha": "1f4bbc925493d0842070e99beeedb26ed31b624c",
-    "piece": "RoyerJNP/PremierLivre",
+    "state": "v-lobt-tlo",
+    "sha": "3a0911f92638892c8b843531fca937768eaf219d",
+    "piece": "BachJS/BWV609/Lobt",
     "kind": "variant",
-    "parent": "prem-u",
-    "patch": "variants3/prem-td.diff",
+    "parent": "lobt-h",
+    "patch": "variants4/lobt-tlo.diff",
+    "head": false
+  },
+  {
+    "state": "b549-u",
+    "sha": "69989065b41e7c7f4c798e20f34ce36a166274dd",
+    "piece": "BachJS/BWV549/BWV549prelude",
+    "kind": "commit",
+    "parent": "",
+    "patch": "",
+    "head": true
+  },
+  {
+    "state": "v-b549-fo",
+    "sha": "3a0911f92638892c8b843531fca937768eaf219d",
+    "piece": "BachJS/BWV549/BWV549prelude",
+    "kind": "variant",
+    "parent": "b549-u",
+    "patch": "variants4/b549-fo.diff",
+    "head": false
+  },
+  {
+    "state": "v-b549-fu",
+    "sha": "3a0911f92638892c8b843531fca937768eaf219d",
+    "piece": "BachJS/BWV549/BWV549prelude",
+    "kind": "variant",
+    "parent": "b549-u",
+    "patch": "variants4/b549-fu.diff",
     "head": false
   }
 ]

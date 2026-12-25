@@ -1,0 +1,38 @@
+diff --git i/ftp/BuxtehudeD/Wv185/BuxWv185/BuxWv185.ly w/ftp/BuxtehudeD/Wv185/BuxWv185/BuxWv185.ly
+index 74aa025e9d..3a2732e359 100644
+--- i/ftp/BuxtehudeD/Wv185/BuxWv185/BuxWv185.ly
++++ w/ftp/BuxtehudeD/Wv185/BuxWv185/BuxWv185.ly
+@@ -119,11 +119,11 @@ ttt = \relative do' {
+   |%19 ttt
+   si4\rest sol fa8 sol fa^\markup\teeny MD  \once \override Fingering.direction = #UP mib-2
+   |%20 ttt
+-  re do-3 re-1 mi-2 \fo <fa-1>4 \ufo si\rest
++  re do-3 re-1 mi-2 <fa-1>4 si\rest
+   |%21 ttt
+   si\rest si8\rest re,-2 sol4-1 fa~
+   |%22 ttt
+-  fa sib,8 do16-1 re-2 mib4-1-4 \fo <re-1> ~
++  fa sib,8 do16-1 re-2 mib4-1-4 <re-1> ~
+   |%23 ttt
+   re2~re8 mib-2 re-1 do-2
+   |%24 ttt
+@@ -174,15 +174,15 @@ bbb = \relative do' {
+   |%19 bbb
+   sol la sib sol la4. do8-3
+   |%20 bbb
+-  sib2-2-4 \fo <la-5>8 <sib-2> la sol
++  sib2-2-4 <la-5>8 <sib-2> la sol
+   |%21 bbb
+-  \ufo fa4-5 sib2-3 la4-1-4~
++  fa4-5 sib2-3 la4-1-4~
+   |%22 bbb
+-  la sol2-3-5 \fo <fa-5>4  ~
++  la sol2-3-5 <fa-5>4  ~
+   |%23 bbb
+   fa8 sol16-4 la-3  sib4-2  la2-4
+   |%24 bbb
+-  \fo sol1-3-5
++  sol1-3-5
+ }
+ 
+ mmm = \relative do {
