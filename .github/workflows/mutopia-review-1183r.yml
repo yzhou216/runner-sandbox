@@ -1,0 +1,118 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Review of MutopiaProject #1183 at its head: engraving with LilyPond
+# 2.26.0, A4 and letter, with point-and-click links; MIDI against the
+# published files; lyric events of hallelujah against the base; and the
+# measurements of review-1183r/measure.py.
+name: mutopia review 1183r
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    outputs:
+      jobs: ${{ steps.read.outputs.jobs }}
+      measure: ${{ steps.read.outputs.measure }}
+      engrave: ${{ steps.read.outputs.engrave }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: read
+        run: |
+          printf 'jobs=%s\n' "$(jq --compact-output . review-1183r/jobs.json)" >>"$GITHUB_OUTPUT"
+          if [[ -f review-1183r/engrave-run.txt ]]; then
+            printf 'engrave=0\n' >>"$GITHUB_OUTPUT"
+          else
+            printf 'engrave=1\n' >>"$GITHUB_OUTPUT"
+          fi
+          if [[ -f review-1183r/measure.py ]]; then
+            printf 'measure=1\n' >>"$GITHUB_OUTPUT"
+          else
+            printf 'measure=0\n' >>"$GITHUB_OUTPUT"
+          fi
+  engrave:
+    needs: setup
+    if: needs.setup.outputs.engrave == '1'
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJSON(needs.setup.outputs.jobs) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+      - name: engrave
+        env:
+          PLAIN: ${{ matrix.job.plain }}
+        run: review-1183r/engrave.sh '${{ matrix.job.piece }}' '${{ matrix.job.sha }}' '${{ matrix.job.patch }}' out
+      - name: plain against point-and-click
+        if: matrix.job.plain == 1
+        run: |
+          nix shell nixpkgs#poppler-utils --command bash -c '
+            set -o errexit -o nounset -o pipefail
+            name=${0##*/}
+            mkdir -p cmp/pc cmp/plain
+            for tag in a4 let; do
+              for kind in pc plain; do
+                rm -rf "cmp/$kind/$tag"; mkdir -p "cmp/$kind/$tag"
+                if [[ -f out/$kind/$name-$tag-pdfs.zip ]]; then unzip -q "out/$kind/$name-$tag-pdfs.zip" -d "cmp/$kind/$tag"; else cp "out/$kind/$name-$tag.pdf" "cmp/$kind/$tag/"; fi
+              done
+              for f in cmp/pc/$tag/*.pdf; do
+                b=$(basename "$f")
+                pdftoppm -r 50 -gray "$f" "cmp/pc/$tag/${b%.pdf}"
+                pdftoppm -r 50 -gray "cmp/plain/$tag/$b" "cmp/plain/$tag/${b%.pdf}"
+              done
+            done
+            (cd cmp/pc && find . -name "*.pgm" -exec md5sum {} + | sort -k2) >cmp/pc.md5
+            (cd cmp/plain && find . -name "*.pgm" -exec md5sum {} + | sort -k2) >cmp/plain.md5
+            if diff cmp/pc.md5 cmp/plain.md5 >out/plain-vs-pc.diff; then
+              echo "rendered pages identical: $(wc -l <cmp/pc.md5)" | tee out/plain-vs-pc.txt
+            else
+              echo "rendered pages differ" | tee out/plain-vs-pc.txt; head out/plain-vs-pc.diff
+            fi
+          ' '${{ matrix.job.piece }}'
+      - name: published files
+        if: matrix.job.pub == 1
+        run: |
+          review-1183r/published.sh '${{ matrix.job.piece }}' pub
+          nix shell nixpkgs#python3 --command python3 -I review-1183r/midicmp.py '${{ matrix.job.piece }}' out/midi pub/midi out/midicmp.json | tee out/midicmp.txt
+          nix shell nixpkgs#poppler-utils --command bash -c '
+            for d in out/pdf pub/pdf; do
+              find "$d" -name "*.pdf" | sort | while read -r f; do
+                printf "%s\t%s\n" "$f" "$(pdfinfo "$f" | sed --quiet "s/^Pages: *//p")"
+              done
+            done' | tee out/pages.tsv
+      - name: lyric events
+        if: matrix.job.lyrics != ''
+        run: |
+          review-1183r/lyrics.sh '${{ matrix.job.piece }}' '${{ matrix.job.lyrics }}' out/events-base
+          review-1183r/lyrics.sh '${{ matrix.job.piece }}' '${{ matrix.job.sha }}' out/events-head
+          for f in out/events-base/*.events; do
+            b=$(basename "$f")
+            if [[ -f out/events-head/$b ]]; then
+              if cmp --silent "$f" "out/events-head/$b"; then
+                echo "same: $b $(grep -c lyric "$f" || true) lyric events"
+              else
+                echo "differ: $b"; diff "$f" "out/events-head/$b" | head -20
+              fi
+            else
+              echo "only base: $b"
+            fi
+          done | tee out/events-compare.txt
+      - name: pack
+        if: always()
+        run: |
+          tar --create --gzip --file 'eng-${{ matrix.job.name }}.tar.gz' --exclude='out/pc-ly' --exclude='out/plain-ly' --exclude='out/plain' out || true
+          ls -la
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: eng-${{ matrix.job.name }}
+          path: eng-${{ matrix.job.name }}.tar.gz
