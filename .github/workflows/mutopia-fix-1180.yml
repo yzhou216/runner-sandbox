@@ -14,7 +14,9 @@
 # coordinator cases of 08:55Z and 09:20Z, and the head of Traviata_13.  Run
 # 13 engraves the 12 pieces at the head, the commit that removes the italic
 # of the "[dim.]" of Bydlo and its parent, and runs the reproduce and strict
-# jobs.  The
+# jobs.  Run 14 engraves Erlkoenig_alt at each commit from the page break
+# fix to the update, with the new commit that removes pinceDD, and runs
+# the reproduce and strict jobs on fix-1180v.  The
 # engrave jobs engrave, with the build of each state and LilyPond 2.26.0
 # of its flake, the states of mutopia-fix-1180/states.json: a commit of
 # the new head NEW_SHA, not yet pushed (head.bundle), with a patch of
@@ -49,12 +51,12 @@ env:
   PROJECT: MutopiaProject/MutopiaProject
   BASE_SHA: 515a2f7a355b4951dea602e654bccf82e32a3d27
   OLD_SHA: 1ab4e4663d3717ac64aa2ee6405f5f57e2c953f3
-  NEW_SHA: 1fcccda81e4a28e921674be94bd32e5b9485ba4a
-  NEW_REF: fix-1180u
+  NEW_SHA: 31a0aaddd476554443083453dfe91f0e56de03b8
+  NEW_REF: fix-1180v
   COUNT_LEDGER_CURVE: "1"
   STRICT_BASE: 4c973461104fb66b60759197b10afa16b0fdf340
-  STRICT_SHA: 0f8cd72748988bcadbd45c905b2bac3b6961e4fc
-  STRICT_REF: strict-1180u
+  STRICT_SHA: bd6ba584a7b963501a03748e6001418332dcbe2a
+  STRICT_REF: strict-1180v
   ONLY: ""
   PYENV: (builtins.getFlake "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-fix-1180
