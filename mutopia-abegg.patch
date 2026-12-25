@@ -1,4 +1,4 @@
-From 482057641db9505d4055754549208d65ed6f6e63 Mon Sep 17 00:00:00 2001
+From e009d644ad627372ca7d9ea1a6ff333225ea9196 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 22 Dec 2026 16:46:04 -0800
 Subject: [PATCH] SchumannR/O1/abegg-variations: init
@@ -21,16 +21,16 @@ Print a treble clef at the second ending in bar 56, where neither
 edition has a clef.  Apply each dynamic to both hands in the MIDI
 output.
 ---
- .../O1/abegg-variations/abegg-variations.ly   | 1205 +++++++++++++++++
- 1 file changed, 1205 insertions(+)
+ .../O1/abegg-variations/abegg-variations.ly   | 1209 +++++++++++++++++
+ 1 file changed, 1209 insertions(+)
  create mode 100644 ftp/SchumannR/O1/abegg-variations/abegg-variations.ly
 
 diff --git a/ftp/SchumannR/O1/abegg-variations/abegg-variations.ly b/ftp/SchumannR/O1/abegg-variations/abegg-variations.ly
 new file mode 100644
-index 0000000000..9a404e2a4b
+index 0000000000..dc51d0cbc0
 --- /dev/null
 +++ b/ftp/SchumannR/O1/abegg-variations/abegg-variations.ly
-@@ -0,0 +1,1205 @@
+@@ -0,0 +1,1209 @@
 +\version "2.26.0"
 +
 +\header {
@@ -216,8 +216,10 @@ index 0000000000..9a404e2a4b
 +    % bar 51.  LilyPond cannot end a slur in another voice, so it starts here
 +    % on e'8, the first note of the melody voice.  The source ties e'8 (beamed,
 +    % stem up) to a hollow e'2 with a down stem; the e'8 is written in both
-+    % voices so that the slur and the tie each stay in one voice.
-+    << { \voiceTwo cis'16-3 bes-2 \change Staff = "lower" a16 e cis bes, a,-1 g, e,-1 cis, bes,, a,,) \change Staff = "upper" } \new Voice = "p03s5mel" { \voiceOne s8 e'8-1\p\<\( g'8-2-"marcato" bes'8\!\cresc <a' cis''>4-> } \new Voice { \voiceTwo s8 e'8~ e'2 } \new Voice = "p03s5in" { \voiceTwo s2 <a' cis''>8 g'8( } >> \oneVoice |  % 50
++    % voices so that the slur and the tie each stay in one voice.  At beat 3
++    % the up stem holds only cis'' (a quarter) and the down stem only a' (an
++    % eighth, beamed to g').
++    << { \voiceTwo cis'16-3 bes-2 \change Staff = "lower" a16 e cis bes, a,-1 g, e,-1 cis, bes,, a,,) \change Staff = "upper" } \new Voice = "p03s5mel" { \voiceOne s8 e'8-1\p\<\( g'8-2-"marcato" bes'8\!\cresc cis''4-> } \new Voice { \voiceTwo s8 e'8~ e'2 } \new Voice = "p03s5in" { \voiceTwo s2 a'8 g'8( } >> \oneVoice |  % 50
 +    % The sharp of cis''' in beat 1.5 (printed c'' under the 8va) also holds
 +    % for cis'' in beat 2.5, at the same staff position.
 +    << { \voiceTwo s8 \ottava #1 cis'''16 <g'' e'''> d''' f'' \ottava #0 cis'' <g' e''> d'' e' f' g' } \context Voice = "p03s5mel" { \voiceOne d''8-.\) a'''8\sf f'''8 a''8\sf f''8 b'8( } \context Voice = "p03s5in" { \voiceTwo f'8) } >> \oneVoice |  % 51
@@ -762,8 +764,9 @@ index 0000000000..9a404e2a4b
 +    <g' g''>8) bes''16( g'' e'' c'' bes' g' e'8) \clef bass <gis,, gis,>8( |  % 34
 +    <a,, a,>8 <gis, gis> <a, a> \clef treble <gis gis'> <a a'> <gis' gis''> |  % 35
 +    <a' a''>8) r8 r4 <c' es' a'>4 \clef bass |  % 36
-+    % <bes d'> printed with an up stem (eighth, beamed to g') and a down stem (quarter)
-+    << { \voiceOne s8 r8 <bes d'>8 g'8 s4 } \new Voice { \voiceTwo bes,8 g4. g,8-. <b f'>8 } \new Voice { \voiceFour s4 <bes d'>4 s4 } >> \oneVoice |  % 37
++    % The up stem of the chord at beat 2 holds only d' (an eighth, beamed to
++    % g') and the down stem only bes (a quarter).
++    << { \voiceOne s8 r8 d'8 g'8 s4 } \new Voice { \voiceTwo bes,8 g4. g,8-. <b f'>8 } \new Voice { \voiceFour s4 bes4 s4 } >> \oneVoice |  % 37
 +    << { \voiceOne c8-.( \clef treble r8 <e' g'>8 c''8 bes8-.) <g' c''>8 } \new Voice { \voiceTwo s8 c'4.-> s4 } >> \oneVoice |  % 38
 +    << { \voiceOne a8-.( r8 <f' a'>8 c''8) s4 } \new Voice { \voiceTwo s8 c'4.-> \clef bass f8-. <a f'>8 } >> \oneVoice |  % 39
 +    c4\<( \grace { e16 g } e'8-.\!) r8 <c fis a>4 |  % 40
@@ -1139,12 +1142,13 @@ index 0000000000..9a404e2a4b
 +  g'8 f' e' ees' d' des' |  % 185
 +  c'8 \clef bass c' b bes a aes |  % 186
 +  g8 f e ees d des) |  % 187
-+  % Each chord has an up-stem (eighth, beamed with the next note) and a
-+  % down-stem (quarter, after the bass note).
-+  << { \voiceOne r8 <bes c'>8-> e' r8 <g bes>8-> e' } \new Voice { \voiceTwo c8-. <bes c'>4 bes,8-. <g bes>4 } >> \oneVoice |  % 188
-+  << { \voiceOne r8 <e g>8-> e' r8 <cis e>8-> a } \new Voice { \voiceTwo a,8-. <e g>4 a,8 <cis e>4 } >> \oneVoice |  % 189
-+  << { \voiceOne r8 <f a>8-> d' r8 <f aes>8-> d' } \new Voice { \voiceTwo d8-. <f a>4 c8-. <f aes>4 } >> \oneVoice |  % 190
-+  << { \voiceOne r8 <d f>8-> d' r8 <gis, b,>8-> e } \new Voice { \voiceTwo b,8-. <d f>4 e,8 <gis, b,>4 } >> \oneVoice |  % 191
++  % In bars 188-191 the up stem of each two-note chord holds only the upper
++  % note (an eighth, beamed with the next note) and the down stem only the
++  % lower one (a quarter, after the bass note).
++  << { \voiceOne r8 c'8-> e' r8 bes8-> e' } \new Voice { \voiceTwo c8-. bes4 bes,8-. g4 } >> \oneVoice |  % 188
++  << { \voiceOne r8 g8-> e' r8 e8-> a } \new Voice { \voiceTwo a,8-. e4 a,8 cis4 } >> \oneVoice |  % 189
++  << { \voiceOne r8 a8-> d' r8 aes8-> d' } \new Voice { \voiceTwo d8-. f4 c8-. f4 } >> \oneVoice |  % 190
++  << { \voiceOne r8 f8-> d' r8 b,8-> e } \new Voice { \voiceTwo b,8-. d4 e,8 gis,4 } >> \oneVoice |  % 191
 +  a,8 <a, e>8-> <d f>8 <c-5 g-2>8-> <f a>8 <e-5 b-2>8-> |  % 192
 +  % Slur into bar 194 printed as two curves, one above and one below the chords
 +  <a c'>8 <g-5 d'-2>8-> <c' e'>8 <a e'>8-> <d' f'>8 <c' g'>8->( \clef treble |  % 193
