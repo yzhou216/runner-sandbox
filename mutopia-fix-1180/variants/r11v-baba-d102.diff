@@ -1,0 +1,11 @@
+--- a/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba-andante.ily
++++ b/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/baba-andante.ily
+@@ -59,7 +59,7 @@ upperAndante = \relative c'' {
+     fs16 ( ds fs ds fs ds  fs ds fs ds fs ds
+     fs ds fs ds fs ds  fs ds fs ds fs ds )
+   }
+-  | \tuplet 3/2 8 { f!16 ( d! f d f d  f d f d f d  f d f d f d  f d f d f d ) }
++  | \tuplet 3/2 8 { f!16 ( d f d f d  f d f d f d  f d f d f d  f d f d f d ) }
+   \bar "||"
+   \time 2/4
+   | \tuplet 3/2 8 { f16 ( d f d f d  f d f d f d ) }

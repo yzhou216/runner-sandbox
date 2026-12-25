@@ -1,0 +1,31 @@
+--- a/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/secondo2.ly
++++ b/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/secondo2.ly
+@@ -51,7 +51,7 @@ secondoRightii = {
+       g16 a! g a b a b g as b as b c b c as |
+       as\f b as b c b c as f as ges f es ges f es|
+       f as ges as f as g f g b as g f as g f | g b as b g b as g as c b as g b as g |
+-      as8 r <<f es>> r <<f d>> r <<f as>> r \clef F | c,,16( f a! f c4) r2 |
++      as8 r <<f es>> r <<f d>> r <<f as>> r \clef F | c,,16( f a f c4) r2 |
+       c16( f a f c4) r2 | h'2( c4 des) | r16 c,( d e f g a b! c8 d! e f) |
+       <<b,1\startTrillSpan {s2. s8..\stopTrillSpan \grace{a32([ b]}}>> |
+       a8) r \clef G <<a' f>> r <<f g>> r <<g e>> r |
+--- a/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/secondo3.ly
++++ b/ftp/MozartWA/KV594/Fantasia/Fantasia-lys/secondo3.ly
+@@ -3,7 +3,7 @@
+ 
+ secondoOutroiii = {
+   f8)( a c f c a |
+-  f) b( des! f des b | f) a( c f c a | f) b( des f des b | f2.) | f2.~ |
++  f) b( des f des b | f) a( c f c a | f) b( des f des b | f2.) | f2.~ |
+   f8 e( f c f c | f)
+ }
+ 
+@@ -16,7 +16,7 @@ secondoRightiii = {
+     \mark \default
+     r r <<{g\fp( as b as g as g f g e)}{e f g f e f es d e c}>> | c <<h2 f'~>> |
+     <<c8 f>> r r4 c4~ | c8 es!( des! c b as \clef F | g2.) | g2( b4 | as2 b4) |
+-    r8 c,( des! es f ges | f) g!( as b c des | d) d,( c2)( |
++    r8 c,( des es f ges | f) g!( as b c des | d) d,( c2)( |
+     %% MARK H
+     \mark \default
+     \secondoOutroiii r8 f r f r | f2 r4 \bar "||"

@@ -7,8 +7,9 @@
 # ties on ledger lines as contacts (COUNT_LEDGER_CURVE).  From run 10 the
 # new head is rebuilt on treewide/unfold-repeats, and OLD_SHA, the commit
 # that the jobs check out before they fetch head.bundle, is its base.  Run
-# 11 engraves four variants of code at contacts that the commits of this
-# round add, with the commits they apply to.  The
+# 11 engraves variants of code at contacts of the heads, with the commits
+# they apply to, and takes pymupdf from the nixpkgs-unstable of run 10,
+# since mupdf of the next one is not in the binary cache.  The
 # engrave jobs engrave, with the build of each state and LilyPond 2.26.0
 # of its flake, the states of mutopia-fix-1180/states.json: a commit of
 # the new head NEW_SHA, not yet pushed (head.bundle), with a patch of
@@ -50,7 +51,7 @@ env:
   STRICT_SHA: 6f2dad1d66023419704dc7a13628c3fa532e121a
   STRICT_REF: strict-1180p
   ONLY: ""
-  PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
+  PYENV: (builtins.getFlake "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-fix-1180
 defaults:
   run:
