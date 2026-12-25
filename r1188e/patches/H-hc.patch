@@ -1,0 +1,13 @@
+diff --git i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/BCAplutonChoeur/score.ily w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/BCAplutonChoeur/score.ily
+index 731244c38c..ab71256e65 100644
+--- i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/BCAplutonChoeur/score.ily
++++ w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/BCAplutonChoeur/score.ily
+@@ -12,7 +12,7 @@
+         \global \includeNotes "violon2"
+       >>
+       \newHaraKiriStaffB <<
+-        { s2.*40 s4. s4.^"Haute-contres" }
++        { s2.*40 s4. s4.-"Haute-contres" }
+         \global \includeNotes "haute-contre"
+       >>
+       \newHaraKiriStaffB <<
