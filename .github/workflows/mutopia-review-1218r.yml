@@ -1,0 +1,146 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Full builds of MutopiaProject for review of PR 1218: master (m), the PR
+# head (c), and strict-ci with the PR head merged (s), then make check,
+# a comparison of m and c, and a stamp and rebuild scenario
+name: mutopia review 1218r
+on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+env:
+  M_SHA: 6cf8b654c687601ac4d1142184ace165f72d8cb8
+  C_SHA: f73fd8005a59a0554078a569ba2b3923f726e474
+  S_SHA: 4c973461104fb66b60759197b10afa16b0fdf340
+jobs:
+  pieces:
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [m, c, s]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sb
+      - name: Check out the variant
+        run: |
+          case ${{ matrix.variant }} in m) sha=$M_SHA ;; c) sha=$C_SHA ;; s) sha=$S_SHA ;; esac
+          git init -q repo
+          git -C repo fetch -q --depth 1 https://github.com/MutopiaProject/MutopiaProject "$sha"
+          git -C repo checkout -q FETCH_HEAD
+          if [[ ${{ matrix.variant }} == s ]]; then
+            git -C repo apply --index "$PWD/sb/mutopia-1218r/merge.patch"
+          fi
+          git -C repo log -1 --format='%H %s'
+          sha256sum repo/build-aux/engrave-piece.sh repo/build-aux/list-pieces.sh
+      - uses: cachix/install-nix-action@v31
+      - name: Engrave the shard
+        working-directory: repo
+        run: nix develop --command make --jobs="$(nproc)" SOURCE_URL= SHARD=${{ matrix.shard }}/16 pack
+      - uses: actions/upload-artifact@v7
+        with:
+          name: shard-${{ matrix.variant }}-${{ matrix.shard }}
+          path: repo/build/shard.tar
+          retention-days: 3
+  check:
+    needs: pieces
+    if: always()
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [m, c, s]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sb
+      - name: Check out the variant
+        run: |
+          case ${{ matrix.variant }} in m) sha=$M_SHA ;; c) sha=$C_SHA ;; s) sha=$S_SHA ;; esac
+          git init -q repo
+          git -C repo fetch -q --depth 1 https://github.com/MutopiaProject/MutopiaProject "$sha"
+          git -C repo checkout -q FETCH_HEAD
+          if [[ ${{ matrix.variant }} == s ]]; then
+            git -C repo apply --index "$PWD/sb/mutopia-1218r/merge.patch"
+          fi
+      - uses: cachix/install-nix-action@v31
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: shard-${{ matrix.variant }}-*
+          path: shards
+      - run: ls shards | wc -l
+      - working-directory: repo
+        run: nix develop --command make unpack SOURCE_URL= SHARDS="$PWD/../shards/*/shard.tar"
+      - name: make --keep-going check
+        working-directory: repo
+        run: |
+          mkdir -p ../out
+          set +e
+          nix develop --command make --keep-going SOURCE_URL= check 2>&1 | tee ../out/check.txt
+          echo "exit ${PIPESTATUS[0]}" | tee -a ../out/check.txt
+          cp build/failed.txt ../out/ 2>/dev/null
+          grep -rl 'catalog/composers.scm has no such key' build/logs | sort >../out/no-such-key-logs.txt
+          for f in $(cat ../out/no-such-key-logs.txt); do echo "== $f"; cat "$f"; done >../out/no-such-key.txt
+          while read -r p; do echo "== $p"; head -15 "build/logs/$p.log"; done <build/failed.txt >../out/failed-logs.txt 2>/dev/null
+          true
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: check-${{ matrix.variant }}
+          path: out
+  compare:
+    needs: pieces
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: shard-[mc]-*
+          path: shards
+      - run: |
+          mkdir -p cmp/m cmp/c
+          for f in shards/shard-m-*/shard.tar; do tar -x -C cmp/m -f "$f"; done
+          for f in shards/shard-c-*/shard.tar; do tar -x -C cmp/c -f "$f"; done
+          bash mutopia-1218r/compare.sh cmp
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: compare
+          path: cmp/report
+  scenario:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [m, c]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sb
+      - run: |
+          case ${{ matrix.variant }} in m) sha=$M_SHA ;; c) sha=$C_SHA ;; esac
+          git init -q repo
+          git -C repo fetch -q --depth 1 https://github.com/MutopiaProject/MutopiaProject "$sha"
+          git -C repo checkout -q FETCH_HEAD
+      - uses: cachix/install-nix-action@v31
+      - working-directory: repo
+        run: nix develop --command bash -x "$PWD/../sb/mutopia-1218r/scenario.sh" "$PWD/../out" 2>../trace.txt
+      - if: always()
+        run: cp trace.txt out/ || true
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: scenario-${{ matrix.variant }}
+          path: out
