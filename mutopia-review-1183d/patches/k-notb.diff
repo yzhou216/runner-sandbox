@@ -1,0 +1,13 @@
+diff --git a/ftp/MozartWA/KV130/k130/k130-lys/defs.ly b/ftp/MozartWA/KV130/k130/k130-lys/defs.ly
+index 4f7a34b60f..b49347f964 100644
+--- a/ftp/MozartWA/KV130/k130/k130-lys/defs.ly
++++ b/ftp/MozartWA/KV130/k130/k130-lys/defs.ly
+@@ -76,7 +76,7 @@ LowerBeam = \once \override Beam.shorten = #1.7
+ 
+ tupletBracket = \override TupletBracket.bracket-visibility = ##t
+ 
+-noTupletBracket = \override TupletBracket.bracket-visibility = ##f
++noTupletBracket = {}
+ 
+ smartTupletBracket = \override TupletBracket.bracket-visibility = #'if-no-beam
+ 

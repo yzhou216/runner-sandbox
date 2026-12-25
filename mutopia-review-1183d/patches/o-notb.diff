@@ -1,0 +1,13 @@
+diff --git a/ftp/HaydnFJ/O76/op76-n1/defs.ily b/ftp/HaydnFJ/O76/op76-n1/defs.ily
+index 74541313c7..1f18c82423 100644
+--- a/ftp/HaydnFJ/O76/op76-n1/defs.ily
++++ b/ftp/HaydnFJ/O76/op76-n1/defs.ily
+@@ -14,7 +14,7 @@ noTupletNum = \override TupletNumber.stencil = ##f
+ 
+ tupletBracket = \override TupletBracket.bracket-visibility = ##t
+ 
+-noTupletBracket = \override TupletBracket.bracket-visibility = ##f
++noTupletBracket = {}
+ 
+ preNaturalTrill = \once \override TextScript.self-alignment-X = #-0.6
+ naturalTrill = \markup {

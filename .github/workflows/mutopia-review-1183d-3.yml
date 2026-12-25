@@ -7,7 +7,7 @@
 # jobs engrave, with the build of each commit and LilyPond 2.26.0 of its
 # flake, with point-and-click on, each piece the pull request changes at
 # each commit and its parent, plus the variants of states.json, and
-# measure the PDFs and MIDI files (measure.py).  The reproduce job lints
+# measure the PDFs and MIDI files (measure.py).  The reproduce job of run 2 lints
 # the commit messages and runs nix fmt at each commit.  The
 # compare job compares each state with its parent and draws crops.
 name: mutopia review 1183d 3

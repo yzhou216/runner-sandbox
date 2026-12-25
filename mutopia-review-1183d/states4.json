@@ -1,0 +1,98 @@
+[
+ {
+  "state": "k-head",
+  "sha": "e59e763c6916c9dc102ce8405e05f81f058d7482",
+  "piece": "MozartWA/KV130/k130",
+  "kind": "commit",
+  "parent": "",
+  "patch": ""
+ },
+ {
+  "state": "k-notb",
+  "sha": "e59e763c6916c9dc102ce8405e05f81f058d7482",
+  "piece": "MozartWA/KV130/k130",
+  "kind": "variant",
+  "parent": "k-head",
+  "patch": "patches/k-notb.diff"
+ },
+ {
+  "state": "n1-head",
+  "sha": "e59e763c6916c9dc102ce8405e05f81f058d7482",
+  "piece": "HaydnFJ/O76/op76-n1",
+  "kind": "commit",
+  "parent": "",
+  "patch": ""
+ },
+ {
+  "state": "n1-notb",
+  "sha": "e59e763c6916c9dc102ce8405e05f81f058d7482",
+  "piece": "HaydnFJ/O76/op76-n1",
+  "kind": "variant",
+  "parent": "n1-head",
+  "patch": "patches/o-notb.diff"
+ },
+ {
+  "state": "n2-head",
+  "sha": "e59e763c6916c9dc102ce8405e05f81f058d7482",
+  "piece": "HaydnFJ/O76/op76-n2",
+  "kind": "commit",
+  "parent": "",
+  "patch": ""
+ },
+ {
+  "state": "n2-notb",
+  "sha": "e59e763c6916c9dc102ce8405e05f81f058d7482",
+  "piece": "HaydnFJ/O76/op76-n2",
+  "kind": "variant",
+  "parent": "n2-head",
+  "patch": "patches/o-notb.diff"
+ },
+ {
+  "state": "n3-head",
+  "sha": "e59e763c6916c9dc102ce8405e05f81f058d7482",
+  "piece": "HaydnFJ/O76/op76-n3",
+  "kind": "commit",
+  "parent": "",
+  "patch": ""
+ },
+ {
+  "state": "n3-notb",
+  "sha": "e59e763c6916c9dc102ce8405e05f81f058d7482",
+  "piece": "HaydnFJ/O76/op76-n3",
+  "kind": "variant",
+  "parent": "n3-head",
+  "patch": "patches/o-notb.diff"
+ },
+ {
+  "state": "n4-head",
+  "sha": "e59e763c6916c9dc102ce8405e05f81f058d7482",
+  "piece": "HaydnFJ/O76/op76-n4",
+  "kind": "commit",
+  "parent": "",
+  "patch": ""
+ },
+ {
+  "state": "n4-notb",
+  "sha": "e59e763c6916c9dc102ce8405e05f81f058d7482",
+  "piece": "HaydnFJ/O76/op76-n4",
+  "kind": "variant",
+  "parent": "n4-head",
+  "patch": "patches/o-notb.diff"
+ },
+ {
+  "state": "n5-head",
+  "sha": "e59e763c6916c9dc102ce8405e05f81f058d7482",
+  "piece": "HaydnFJ/O76/op76-n5",
+  "kind": "commit",
+  "parent": "",
+  "patch": ""
+ },
+ {
+  "state": "n5-notb",
+  "sha": "e59e763c6916c9dc102ce8405e05f81f058d7482",
+  "piece": "HaydnFJ/O76/op76-n5",
+  "kind": "variant",
+  "parent": "n5-head",
+  "patch": "patches/o-notb.diff"
+ }
+]
