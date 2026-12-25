@@ -45,3 +45,6 @@ series.bundle on base.txt.
 - Round 10, on 77412bdbf: vDbrk and vHbrk print, after page breaking,
   each forced break that ends or starts a system and its page
   (patches/v-dbrk.patch, v-hbrk.patch).
+- Round 11, on 77412bdbf: one job per forced break that starts or ends
+  a system on a compressed page (round 10), with that break removed
+  (patches/b-*.patch), for the count of compressed pages per PDF.
