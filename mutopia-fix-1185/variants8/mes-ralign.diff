@@ -1,0 +1,60 @@
+diff --git i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/includes.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/includes.ily
+index 05ce4263db..f20aea3639 100644
+--- i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/includes.ily
++++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/includes.ily
+@@ -313,7 +313,7 @@ global =
+ includeNotes =
+ #(define-music-function (pathname) (string?)
+    (let ((include-file (include-pathname pathname)))
+-     #{ \notemode { \include $include-file } #}))
++     (with-fluids (((@@ (lily) %location) #f)) #{ \notemode { \include $include-file } #})))
+ 
+ includeLyrics =
+ #(define-music-function (pathname) (string?)
+diff --git i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/common.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/common.ily
+index 70e48127bd..ef18f33150 100644
+--- i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/common.ily
++++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/common.ily
+@@ -74,4 +74,4 @@ partNoBreak=
+    (add-no-page-break (*parser*))
+    (make-music 'Music 'void #t))
+ 
+-fineMark = { \dacapoOverrides \mark \markup \right-align \italic Fine. }
++fineMark = { \dacapoOverrides \mark \markup \italic Fine. }
+diff --git i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/marks.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/marks.ily
+index dcf1e74c12..9551bec93c 100644
+--- i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/marks.ily
++++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/marks.ily
+@@ -73,27 +73,27 @@ dacapoOverrides = {
+ }
+ 
+ fineMark = {
+-  \dacapoOverrides \mark \markup \right-align \italic Fin.
++  \dacapoOverrides \mark \markup \italic Fin.
+ }
+ 
+ dalSegnoMark = {
+-  \dacapoOverrides \mark \markup \right-align \italic "Dal Segno."
++  \dacapoOverrides \mark \markup \italic "Dal Segno."
+ }
+ 
+ dacapoMark = {
+-  \dacapoOverrides \mark \markup \right-align \italic "Da Capo."
++  \dacapoOverrides \mark \markup \italic "Da Capo."
+ }
+ 
+ dacapoMarkText =
+ #(define-music-function (text) (markup?)
+    #{
+      \dacapoOverrides
+-     \mark \markup \column \right-align { \italic "Da Capo." $text }
++     \mark \markup \column { \italic "Da Capo." $text }
+    #})
+ 
+ dalsegnoMarkText =
+ #(define-music-function (text) (markup?)
+    #{
+      \dacapoOverrides
+-     \mark \markup \column \right-align { \italic "Dal Segno." $text }
++     \mark \markup \column { \italic "Dal Segno." $text }
+    #})

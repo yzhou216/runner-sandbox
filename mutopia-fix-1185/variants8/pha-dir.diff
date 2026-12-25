@@ -1,0 +1,145 @@
+diff --git i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/includes.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/includes.ily
+index 2d5cb58f76..efc737e029 100644
+--- i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/includes.ily
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/common/includes.ily
+@@ -353,7 +353,7 @@ global =
+ includeNotes =
+ #(define-music-function (pathname) (string?)
+    (let ((include-file (include-pathname pathname)))
+-     #{ \notemode { \include $include-file } #}))
++     (with-fluids (((@@ (lily) %location) #f)) #{ \notemode { \include $include-file } #})))
+ 
+ includeLyrics =
+ #(define-music-function (pathname) (string?)
+diff --git i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AACastree/dessus2.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AACastree/dessus2.ily
+index 27e85a8b63..4f6bc62f9d 100644
+--- i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AACastree/dessus2.ily
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/AACastree/dessus2.ily
+@@ -1,4 +1,4 @@
+-r2^"Tailles de flûtes" la'4 |
++r2-"Tailles de flûtes" la'4 |
+ mi''4. mi''8 si'4 |
+ do''2 do''4 |
+ do''4. do''8 re''4 |
+diff --git i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/BGAair/dessus2.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/BGAair/dessus2.ily
+index 8301f43ecd..a9894c8308 100644
+--- i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/BGAair/dessus2.ily
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/BGAair/dessus2.ily
+@@ -1,4 +1,4 @@
+-mi''4^"Violons" fa'' |
++mi''4-"Violons" fa'' |
+ sol''2 ~ sol''8 fa''16 sol'' |
+ la''4 sib''8 la'' sol'' fa'' |
+ sol''4. fa''8 ( mi''4 )|
+@@ -6,12 +6,12 @@ r mi'' fa'' |
+ sol''2 ~ sol''8 fa''16 sol'' |
+ la''4 sib''8 la'' sol'' fa'' |
+ mi''2. |
+-si'2^"Hautbois" la'4 |
++si'2-"Hautbois" la'4 |
+ si'4. do''8 re''4 |
+ do''8 si' do'' re'' do''4 |
+ si'8 la' si' do'' si'4 |
+ do''8 si' do'' re'' do'' re'' |
+-si'4 re''^"Violons" mi'' |
++si'4 re''-"Violons" mi'' |
+ fa''2. |
+ mi''4 fa'' sol'' |
+ la'' re''4. do''8 |
+@@ -23,20 +23,20 @@ r sol'' la'' |
+ fa''4. mi''8 re''4 |
+ mi'' fa''8 mi'' re'' do'' |
+ si'2. |
+-fad'2^"Hautbois" mi'4 |
++fad'2-"Hautbois" mi'4 |
+ fad'4. sol'8 la'4 |
+ sol'8 fad' sol' la' sol'4 |
+ fad'8 mi' fad' sol' fad'4 |
+ sol'8 fad' sol' la' sol' la' |
+-fad'4 la'^"Violons" si' |
++fad'4 la'-"Violons" si' |
+ do''2. |
+ si'4 do'' re'' |
+ mi'' la'4. sol'8 |
+-sol'4 si'^"Hautbois" si' |
++sol'4 si'-"Hautbois" si' |
+ do'' re'' mi'' |
+ si' do'' re'' |
+ do''8 si' do'' re'' do'' re'' |
+-si'4 sol''^"Violons" mi'' |
++si'4 sol''-"Violons" mi'' |
+ la'' fa'' re'' |
+ mi'' re''4. do''8 |
+ do''4 r2 |
+diff --git i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/BHCentracte/basse.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/BHCentracte/basse.ily
+index 8cc7d91d4b..c1ec0e1e30 100644
+--- i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/BHCentracte/basse.ily
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/BHCentracte/basse.ily
+@@ -1,4 +1,4 @@
+-do4^"Basses de violons" re |
++do4-"Basses de violons" re |
+ mi4. re8 do4 |
+ fa2 fa4 |
+ do'2. |
+@@ -28,7 +28,7 @@ re'4. sol8 fad4 |
+ sol2 sol4 |
+ re2 re'4 |
+ sol2 sol4 |
+-re' re2^"Violons" |
++re' re2-"Violons" |
+ la4 mi fad |
+ sol la si |
+ do' re' re |
+@@ -36,7 +36,7 @@ sol2.^"Basson" |
+ sol, |
+ sol4 do si, |
+ do2 do4 |
+-sol mi^"Violons" la |
++sol mi-"Violons" la |
+ fa re sol |
+ do sol,2 |
+ do4
+diff --git i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/BHCentracte/dessus2.ily w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/BHCentracte/dessus2.ily
+index 90fb5bda9e..56310208c9 100644
+--- i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/BHCentracte/dessus2.ily
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/BHCentracte/dessus2.ily
+@@ -1,4 +1,4 @@
+-mi''4^"Violons" fa'' |
++mi''4-"Violons" fa'' |
+ sol''2 ~ sol''8 fa''16 sol'' |
+ la''4 sib''8 la'' sol'' fa'' |
+ sol''4. fa''8 ( mi''4 )|
+@@ -6,7 +6,7 @@ r mi'' fa'' |
+ sol''2 ~ sol''8 fa''16 sol'' |
+ la''4 sib''8 la'' sol'' fa'' |
+ mi''2. |
+-si'2^"Hautbois" la'4 |
++si'2-"Hautbois" la'4 |
+ si'4. do''8 re''4 |
+ do''8 si' do'' re'' do''4 |
+ si'8 la' si' do'' si'4 |
+@@ -23,20 +23,20 @@ r sol'' la'' |
+ fa''4. mi''8 re''4 |
+ mi'' fa''8 mi'' re'' do'' |
+ si'2. |
+-fad'2^"Hautbois" mi'4 |
++fad'2-"Hautbois" mi'4 |
+ fad'4. sol'8 la'4 |
+ sol'8 fad' sol' la' sol'4 |
+ fad'8 mi' fad' sol' fad'4 |
+ sol'8 fad' sol' la' sol' la' |
+-fad'4 la'^"Violons" si' |
++fad'4 la'-"Violons" si' |
+ do''2. |
+ si'4 do'' re'' |
+ mi'' la'4. sol'8 |
+-sol'4 si'^"Hautbois" si' |
++sol'4 si'-"Hautbois" si' |
+ do'' re'' mi'' |
+ si' do'' re'' |
+ do''8 si' do'' re'' do'' re'' |
+-si'4 sol''^"Violons" mi'' |
++si'4 sol''-"Violons" mi'' |
+ la'' fa'' re'' |
+ mi'' re''4. do''8 |
+ do''4

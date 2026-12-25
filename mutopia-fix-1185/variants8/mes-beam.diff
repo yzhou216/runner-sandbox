@@ -1,0 +1,210 @@
+diff --git i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/includes.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/includes.ily
+index 05ce4263db..f20aea3639 100644
+--- i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/includes.ily
++++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/includes.ily
+@@ -313,7 +313,7 @@ global =
+ includeNotes =
+ #(define-music-function (pathname) (string?)
+    (let ((include-file (include-pathname pathname)))
+-     #{ \notemode { \include $include-file } #}))
++     (with-fluids (((@@ (lily) %location) #f)) #{ \notemode { \include $include-file } #})))
+ 
+ includeLyrics =
+ #(define-music-function (pathname) (string?)
+diff --git i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/ACairTenor/tenore.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/ACairTenor/tenore.ily
+index 126d3be061..577e2aee06 100644
+--- i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/ACairTenor/tenore.ily
++++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/ACairTenor/tenore.ily
+@@ -12,7 +12,7 @@ sold' [ fad' ]\melismaEnd mi'8 r4 r8 mi sold si |
+ mi'4.\melisma fad'16 [ mi' ] red' [ dod' ]\melismaEnd si8 r4 |
+ r8 fad si fad sold16 [\melisma fad mi8 ]~ mi16 [ sold lad si ]|
+ lad [ sold fad8 ]~ fad16 [ lad si dod' ] si [ lad sold8 ]~ sold16 [ si dod' red' ]|
+-dod' [ si lad8 ]~ lad16 [ dod' red' mi' ] red' [ dod' si red' ] mi' [ red' dod' mi' | fad'8 ]
++dod' [ si lad8 ]~ lad16 [ dod' red' mi' ] red' [ dod' si red' ] mi'  red' dod' mi' | fad'8 
+ \melismaEnd si r4 r8 fad si red' |
+ fad'4 fad8 mi' red' [ mi'16 red' dod'8 ] si |
+ fad2 r |
+diff --git i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/AGchorus/valto.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/AGchorus/valto.ily
+index 29f04a6bad..31e76824c3 100644
+--- i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/AGchorus/valto.ily
++++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/AGchorus/valto.ily
+@@ -35,7 +35,7 @@ r sib' sib'\melisma lab' ~|
+ lab'\melismaEnd sol' sol' fad' |
+ R1*2 |
+ r2 r8 re' sol' sol' |
+-fa'16 [\melisma sol' fa' mib' ] fa' [ re' do' re' ] mib' [ fa' mib' re' ] mib' [ do' sib do' | re'8 ]\melismaEnd
++fa'16 [\melisma sol' fa' mib' ] fa' [ re' do' re' ] mib' [ fa' mib' re' ] mib'  do' sib do' | re'8 \melismaEnd
+ re' sib' sib' la'16 [\melisma sib' la' sol' ] la' [ fad' mi' fad' ]|
+ sol'8 \melismaEnd re' sol' sib' la'16 [\melisma sib' la' sol' ] la' [ fa' sib' la' ]|
+ sol' [ fad' sol' la' ] sol' [ sib' la' sol' ] fad'4 \melismaEnd sol' |
+diff --git i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/AWchorus/vbasso.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/AWchorus/vbasso.ily
+index 654da7b29e..c7c07fd017 100644
+--- i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/AWchorus/vbasso.ily
++++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/AWchorus/vbasso.ily
+@@ -22,7 +22,7 @@ re16 [ do ] sib,8 r4 r r8 sib |
+ do'16 [ re' ] mib'8 r sol fa [ mib ] sib sib, |
+ mib16 [ fa ] sol8 r lab sib [ do' ] fa sib |
+ sol16 [ fa mib8 ] r sib, mib8. [ fa16 sol8 ] fa16 [ mib ]|
+-sib4 ~ sib16 [\melisma do' sib do' ] la16. [ sol32 la16 sib ] la [ sib sol la | fa8] \melismaEnd
++sib4 ~ sib16 [\melisma do' sib do' ] la16. [ sol32 la16 sib ] la  sib sol la | fa8 \melismaEnd
+ fa r4 r r8 sib |
+ la16 [ sol ] fa4 re'8 do'4 r8 sib |
+ fa4 r r2 |
+@@ -32,7 +32,7 @@ sib,4 r8 sib, mib4. \melisma re16 [ do ]|
+ sol2 re4. fa8 |
+ sol4 la sib \melismaEnd sol8 sol |
+ fa4 r8 fa re8. [ do16 sib,8 ] sib |
+-la8. [ sol16 ] fa8 fa sol16. [\melisma fa32 sol16 la ] sol [ la sol la | sib8 ]\melismaEnd
++la8. [ sol16 ] fa8 fa sol16. [\melisma fa32 sol16 la ] sol  la sol la | sib8 \melismaEnd
+ sib, r mib re16 [ do ] sib,4 mib8 |
+ sib16 [( do' ] re'4 ) sib8 la16 [( sol ] fa4 ) sib8 |
+ la16 [ sol ] fa8 r re' do' [ sib ] fa fa |
+diff --git i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BEchorus/vbasso.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BEchorus/vbasso.ily
+index 65747552b8..13f122a604 100644
+--- i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BEchorus/vbasso.ily
++++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BEchorus/vbasso.ily
+@@ -50,7 +50,7 @@ do'4 do r re'8 re' |
+ re'4 re r2 |
+ R1*2 |
+ r4 mi8 do fa do fa sib, |
+-do4 do'8 sib la16 [\melisma sol fa la ] sol [ fa mi sol | fa8 ]\melismaEnd
++do4 do'8 sib la16 [\melisma sol fa la ] sol  fa mi sol | fa8 \melismaEnd
+ do do' sib la4 fa |
+ R1 |
+ r4 fa8 mib re16[\melisma do sib, sib ] la [ sol fa la ]|
+diff --git i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BEchorus/vcanto.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BEchorus/vcanto.ily
+index 660a0ee04a..e7fb6d338e 100644
+--- i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BEchorus/vcanto.ily
++++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BEchorus/vcanto.ily
+@@ -21,7 +21,7 @@ mi'' [ re'' fa'' mi'' ] la'' [ sol'' si' do'' ]|
+ re''4 \melismaEnd r r sol''8 sol'' |
+ sol''4 sol' r2 |
+ r4 re''8 fa'' mi''16 [\melisma re'' do'' mi'' ] re'' [ do'' si' re'' ]|
+-mi'' [ re'' do'' mi'' ] re'' [ mi'' fa'' re'' ] mi'' [ re'' do'' mi'' ] re'' [ mi'' fa'' re'' | mi''8 ]\melismaEnd
++mi'' [ re'' do'' mi'' ] re'' [ mi'' fa'' re'' ] mi'' [ re'' do'' mi'' ] re''  mi'' fa'' re'' | mi''8 \melismaEnd
+ do'' sol'' sol'' sol''4 sol'' |
+ sol'' sol'' sol''8 [ fa'' mi'' ] re''16 [ do'' ]|
+ si'4. si'8 do''4 do''8 do'' |
+diff --git i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BEchorus/vtenore.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BEchorus/vtenore.ily
+index 195d182b8a..94bdd2e27b 100644
+--- i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BEchorus/vtenore.ily
++++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BEchorus/vtenore.ily
+@@ -20,7 +20,7 @@ mi' [ re' fa' mi' ] la [ sol si do' ]|
+ re'4 \melismaEnd r r2 |
+ R1 |
+ r4 re'8 fa' mi'16 [\melisma re' do' mi' ] re' [ do' si re' ]|
+-mi' [ re' do' mi' ] re' [ mi' fa' re' ] mi' [ re' do' mi' ] re' [ mi' fa' re' | mi'8 ]\melismaEnd
++mi' [ re' do' mi' ] re' [ mi' fa' re' ] mi' [ re' do' mi' ] re'  mi' fa' re' | mi'8 \melismaEnd
+ do' sol sol sol4 sol |
+ sol sol sol2 |
+ r4 sol8 la si sol do' si |
+diff --git i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BPchorus/valto.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BPchorus/valto.ily
+index 9001f91e7f..c5bd60e93d 100644
+--- i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BPchorus/valto.ily
++++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BPchorus/valto.ily
+@@ -7,7 +7,7 @@ la'4 la' r2 |
+ r4 la'8 la'16 la' sib'8 sib'16 sib' sib'8 sib' |
+ la' la' r fa' fa'2 |
+ fa'4. sol'8 la'2 |
+-la'4 la'8 la' la'16 [\melisma sol' la' sol' ] fa' [ sol' fa' sol' | la'8. ]\melismaEnd
++la'4 la'8 la' la'16 [\melisma sol' la' sol' ] fa'  sol' fa' sol' | la'8. \melismaEnd
+ fa'16 fa'8 fa' fa'16 [\melisma sol' fa' sol' ] la' [ sib' la' sol' | fa'8. ]\melismaEnd
+ fa'16 fa'8 fa' do' do'16 do' fa'8 la' |
+ sol'4 sol' fa'8 sib' sol'4 |
+diff --git i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BPchorus/vbasso.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BPchorus/vbasso.ily
+index 7154cf0ffd..f43a2e9ecf 100644
+--- i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BPchorus/vbasso.ily
++++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BPchorus/vbasso.ily
+@@ -10,12 +10,12 @@ fa fa r4 r2 |
+ R1 |
+ fa4 fa8 fa fa8. fa16 fa8 fa |
+ fa16 [\melisma sol fa sol ] la [ sib la sib do'8. ]\melismaEnd fa16 fa8 fa |
+-fa16 [\melisma sol fa sol ] la [ sib la sol ] fa [ sol fa sol ] la [ sib la sib | do'8. ]\melismaEnd
++fa16 [\melisma sol fa sol ] la [ sib la sol ] fa [ sol fa sol ] la  sib la sib | do'8. \melismaEnd
+ do'16 do'4 re'8 sib do'4 |
+ fa r sib sib8 sib |
+ sib8. sib,16 sib,8 sib, sib,16 [\melisma do sib, do ] sib, [ do sib, do ]|
+ re [ mib re mib ] fa [ fa sol la sib8. ]\melismaEnd fa16 fa8 fa |
+-sib,16 [\melisma do sib, do ] sib, [ do sib, do ] re [ mib re mib ] fa [ fa sol la | sib8. ]\melismaEnd
++sib,16 [\melisma do sib, do ] sib, [ do sib, do ] re [ mib re mib ] fa  fa sol la | sib8. \melismaEnd
+ sib16 sib8 sib sib,16 [\melisma do sib, do ] re [ mib re mib | fa8. ]\melismaEnd
+ fa16 fa8 fa do16 [\melisma re do re ] mib [ fa mib fa ]|
+ sol [ la sol la ] sib [ do' sib do' re'8 ]\melismaEnd mib'16 re' do'8 sib |
+diff --git i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BPchorus/vcanto.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BPchorus/vcanto.ily
+index 4fea89d28e..2f8ae87fc0 100644
+--- i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BPchorus/vcanto.ily
++++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BPchorus/vcanto.ily
+@@ -8,7 +8,7 @@ r4 do''8 do''16 do'' re''8 re''16 re'' re''8 re'' |
+ do'' do'' r fa' fa'2 |
+ fa'4. sol'8 la'2 |
+ do''4 do''8 do'' fa'16 [\melisma sol' fa' sol' ] la' [ sib' la' sib' | do''8. ]\melismaEnd
+-la'16 la'8 la' la'16[ \melisma sib' la' sib' ] do'' [ do'' re'' mi'' | fa''8. ]\melismaEnd
++la'16 la'8 la' la'16[ \melisma sib' la' sib' ] do''  do'' re'' mi'' | fa''8. \melismaEnd
+ do''16 do''8 do'' la'16 [\melisma sib' la' sib' ] do'' [ re'' do'' re'' | mi''8. ]\melismaEnd
+ re''16 do''4 la'8 re'' do''4 |
+ do'' r re'' re''8 sib' |
+diff --git i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BTchorus/valto.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BTchorus/valto.ily
+index b155c1b819..418e76ea66 100644
+--- i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BTchorus/valto.ily
++++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BTchorus/valto.ily
+@@ -33,7 +33,7 @@ sol'4 sol' r |
+ R2.*5 |
+ sol'4 mi' do' |
+ la8 [\melisma fa' ]~ fa'16 [ sol' fa' mi' ] re' [ mi' re' do' ]|
+-si8 [ sol' ]~ sol'16 [ la' sol' fa' ] mi' [ fa' mi' re' | do'8 ]\melismaEnd
++si8 [ sol' ]~ sol'16 [ la' sol' fa' ] mi'  fa' mi' re' | do'8 \melismaEnd
+ sol' sol'4 ( fad' )|
+ sol' sol' r |
+ R2. |
+diff --git i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/CIchorus/valto.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/CIchorus/valto.ily
+index 1bcbafa762..69264d724b 100644
+--- i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/CIchorus/valto.ily
++++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/CIchorus/valto.ily
+@@ -56,7 +56,7 @@ la'16 [ sol' fad' mi' ] re'8 si' la' la' r la' |
+ sol' sol' r sol' fad' fad' r fad' |
+ la'16 [ sol' fad' mi' ] re'8 re' sol' sol' r mi' |
+ la' la' r fad' si' si' r la' |
+-la' la' r la' si'16 [\melisma la' sol' fad' ] mi' [ re' dod' si | la8 ]\melismaEnd
++la' la' r la' si'16 [\melisma la' sol' fad' ] mi'  re' dod' si | la8 \melismaEnd
+ la r la' la'4 sol'8 si' |
+ la'2 la'4 r8 la' |
+ la'2 la'4 la' |
+diff --git i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/CJchorus/valto.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/CJchorus/valto.ily
+index 44f911284f..25fff5a092 100644
+--- i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/CJchorus/valto.ily
++++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/CJchorus/valto.ily
+@@ -1,5 +1,5 @@
+ R1*10 |
+-re'4. \melisma mi'8 fad' [ sol' la' mi' | fad' ]\melismaEnd
++re'4. \melisma mi'8 fad'  sol' la' mi' | fad' \melismaEnd
+ re' si'2 \melisma la'4 |
+ re' sol'2 fad'4 |
+ si4. \melismaEnd si8 dod' [\melisma la ] la'4 |
+@@ -29,7 +29,7 @@ mi'8 [ re'16 dod' ] si8 [ dod' ] re'4. re'8 |
+ dod' [ re'16 mi' ] fad'8 [ mi' ] re' [ mi'16 fad' ] sol'8 [ fad' ]|
+ mi'4 la'2 sol'4 ~|
+ sol' fad' mi'2 \melismaEnd |
+-la4 re' ~\melisma re'8 [ mi' fad' sol' | la' ]\melismaEnd
++la4 re' ~\melisma re'8  mi' fad' sol' | la' \melismaEnd
+ fad' si'2 \melisma la'4 |
+ re' sol'2 fad'4 |
+ sold'4. fad'16 [ mi' ] la'4. sold'16 [ fad' ]|
+diff --git i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/CJchorus/vbasso.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/CJchorus/vbasso.ily
+index 01e59d0e81..5d3be322d3 100644
+--- i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/CJchorus/vbasso.ily
++++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/CJchorus/vbasso.ily
+@@ -1,4 +1,4 @@
+-re4. \melisma mi8 fad [ sol la mi | fad ]\melismaEnd
++re4. \melisma mi8 fad  sol la mi | fad \melismaEnd
+ re si2 \melisma la4 |
+ re sol2 fad4 |
+ si4. \melismaEnd si8 dod' [\melisma la ] re'4 ~|
+@@ -18,7 +18,7 @@ R1*2 |
+ r4 re'2 dod'4 |
+ si2 la |
+ R1*10 |
+-re4. \melisma mi8 fad [ sol la mi | fad ]\melismaEnd
++re4. \melisma mi8 fad  sol la mi | fad \melismaEnd
+ re si2 \melisma la4 |
+ re sol2 fad4 |
+ si4. \melismaEnd si8 dod' [\melisma la ] re'4 ~|

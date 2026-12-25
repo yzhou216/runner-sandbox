@@ -1,0 +1,26 @@
+diff --git i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/includes.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/includes.ily
+index 05ce4263db..f20aea3639 100644
+--- i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/includes.ily
++++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/includes.ily
+@@ -313,7 +313,7 @@ global =
+ includeNotes =
+ #(define-music-function (pathname) (string?)
+    (let ((include-file (include-pathname pathname)))
+-     #{ \notemode { \include $include-file } #}))
++     (with-fluids (((@@ (lily) %location) #f)) #{ \notemode { \include $include-file } #})))
+ 
+ includeLyrics =
+ #(define-music-function (pathname) (string?)
+diff --git i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/marks.ily w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/marks.ily
+index dcf1e74c12..36a3c164c2 100644
+--- i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/marks.ily
++++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/common/marks.ily
+@@ -67,7 +67,7 @@ segnoMarkEnd = {
+ dacapoOverrides = {
+   \once \override Score.RehearsalMark.break-visibility = #begin-of-line-invisible
+   \once \override Score.RehearsalMark.direction = #DOWN
+-  \once \override Score.RehearsalMark.self-alignment-X = #RIGHT
++
+   \once \override Score.RehearsalMark.padding = #2
+   \once \override Score.RehearsalMark.after-line-breaking = ##t
+ }
