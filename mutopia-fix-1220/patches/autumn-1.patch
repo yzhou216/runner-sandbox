@@ -1,0 +1,88 @@
+diff --git a/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-score.ly b/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-score.ly
+index aceba65..b5489be 100644
+--- a/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-score.ly
++++ b/ftp/VivaldiA/O8/autumn/autumn-lys/autumn-score.ly
+@@ -23,6 +23,10 @@
+ 
+ % part=x
+ %% score-only settings
++#(set-global-staff-size 18)  % or bigger paper for score?
++\paper {
++  ragged-bottom = ##t
++}
+ % end
+ 
+ \score {
+diff --git a/ftp/VivaldiA/O8/autumn/autumn-lys/autumn2d.ly b/ftp/VivaldiA/O8/autumn/autumn-lys/autumn2d.ly
+index 3435b76..82e503c 100644
+--- a/ftp/VivaldiA/O8/autumn/autumn-lys/autumn2d.ly
++++ b/ftp/VivaldiA/O8/autumn/autumn-lys/autumn2d.ly
+@@ -14,17 +14,17 @@ VioloncelloAutumnTwo =  {
+     cis2. ~ |
+     cis2. ~ |
+     cis2. (
+-    c2. ) |
++    c!2. ) |
+     d2. (
+     dis2. ) ~ |
+     dis |
+     ais ~ |
+     ais (
+-    a ) |
++    a! ) |
+     g |
+     gis ~ |
+     gis (
+-    g )|
++    g! )|
+     f |
+     e ~ |
+     e |
+diff --git a/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3.ly b/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3.ly
+index 69a490c..2df87c5 100644
+--- a/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3.ly
++++ b/ftp/VivaldiA/O8/autumn/autumn-lys/autumn3.ly
+@@ -121,6 +121,7 @@ ViolinoPrincipaleAutumnThree =  {
+       }
+     }
+   >>
++  \tupletSpan 8
+   \relative f'' {
+     \tuplet 6/4 {
+       b!32[( f g, g, g' f')]	b!32[( f g, g, g' f')]	b!32[( f g, g, g' f')] |
+@@ -129,7 +130,7 @@ ViolinoPrincipaleAutumnThree =  {
+   % 60
+   <<
+     \context Voice = SoloUp {
+-      \voiceOne
++      \stemUp
+       <f'' d'''>4.:32
+       <e'' d'''>:
+       <e'' c'''>:
+@@ -142,7 +143,7 @@ ViolinoPrincipaleAutumnThree =  {
+       <d'' b''>:
+       <g' e'' c'''> |
+     } \context Voice = SoloDown {
+-      \voiceTwo
++      \stemDown
+       <g g'>4.:32 ~
+       <g g'>: ~
+       <g g'>: ~
+@@ -193,7 +194,7 @@ ViolinoPrincipaleAutumnThree =  {
+     } 	g16 r |
+     % 90
+     \tuplet 3/2 {
+-      e''16[ d32( c b a]	gis16[ fis e]) 	gis![( b d]) |
++      e''16[ d32( c b a]	gis16[ fis e]) 	gis![( b! d]) |
+       c[ a e] 	c[ a e]
+     } 	a16 r |
+     \tuplet 3/2 {
+@@ -266,7 +267,7 @@ ViolinoPrincipaleAutumnThree =  {
+     ges( a!  bes) |
+     c( des  e!) |
+     % 140
+-    f8 ~ f32[ a f c]	a[ c a f] |
++    f8[] ~ f32[ a f c]	a[ c a f] |
+     c16 f g4\trill |
+     f8 a'16_"Tutti" a a bes |
+     c8 a a |

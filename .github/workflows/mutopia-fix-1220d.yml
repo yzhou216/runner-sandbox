@@ -3,22 +3,24 @@
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 # Fourth fix round of MutopiaProject/MutopiaProject#1220
-# (remaining-failures), variants.  mutopia-fix-1220/fix1220.bundle holds
-# the head of the third round, 554eebf6a, on master d3de81b29, on
-# 3e610b4e9, the head of #1218; every state is that head with a patch
-# that gives the code of master with the update to LilyPond 2.26 applied
-# and a set of the removals of the round.  The engrave jobs engrave, with the build
+# (remaining-failures).  The new commits are not pushed:
+# mutopia-fix-1220/fix1220.bundle holds them on master d3de81b29, on
+# 3e610b4e9, the head of #1218.  The engrave jobs engrave, with the build
 # of each state and LilyPond 2.26.0 of its flake, with point-and-click
 # on, each state of mutopia-fix-1220/states.json: a commit of the bundle,
 # or an update commit of the bundle with a patch, which gives the parent
 # and the commit of each change made before that update with the update
 # applied.  They run the catalog checks for the piece and measure the
-# PDFs and MIDI files (measure.py, tagline.py).  The compare job compares each state
+# PDFs and MIDI files (measure.py, tagline.py).  The reproduce job runs convert-ly 2.26.0 and nix fmt on
+# the parents of the new update commits (reproduce.sh) and nix fmt at
+# each new commit (fmtcheck.sh).  The compare job compares each state
 # with its parent, compares the MIDI with that of the old site
 # (midicmp.py), sorts the contacts of every state into collisions and
 # contacts drawn on purpose (classify.py), compares the note heads of
-# each state with those of its parent (heads.py), and draws crops of the
-# head states.
+# each state with those of its parent (heads.py), compares the pages and
+# files of the commits that change only header fields with those of
+# their parents and master (samepages.py), and draws crops of the head
+# states.
 name: mutopia fix 1220d
 on:
   push:
@@ -35,7 +37,7 @@ env:
   PUSHED_SHA: f060ae2dfdd6234f8e7baf5267b461eb405904e3
   MASTER_SHA: d3de81b29086be3399c10c38981746f092b582c2
   NEW_BASE: 3e610b4e984ff7c49f73dc3d76639181239d349b
-  NEW_HEAD: 554eebf6a02e57b359b4d853aa3feeccf1200f8a
+  NEW_HEAD: d660017dfa833428656e9caf9b3c1cade07040d1
   BUNDLE_REF: refs/heads/tmp-fix1220-bundle
   PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-fix-1220
@@ -157,6 +159,54 @@ jobs:
           name: pdfs-${{ matrix.state }}
           path: pdfs.tar
           retention-days: 30
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.MASTER_SHA }}
+          fetch-depth: 1
+          path: mutopia
+      - name: Fetch the new commits
+        working-directory: mutopia
+        run: |
+          git fetch --quiet "../$SESSION/fix1220.bundle" "$BUNDLE_REF:refs/heads/fix"
+          git checkout --quiet "$NEW_HEAD"
+          git log --oneline "$NEW_BASE..$NEW_HEAD"
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Reproduce the update commits
+        working-directory: mutopia
+        run: |
+          mkdir -p ../repro
+          nix develop --command bash "../$SESSION/reproduce.sh" ../repro \
+            ab84e79c4cf494c3b33ff01fe4d481208c9aa3ce:GershwinG/rialto_ripples \
+            18d6d1edc85a02bb34914cc3efab0f70c0f02ac6:VivaldiA/O8/autumn
+          head -n 100 ../repro/*.stat
+          cat ../repro/*.diff | head -n 300
+      - name: Run nix fmt at each commit
+        working-directory: mutopia
+        run: |
+          bash -x "../$SESSION/fmtcheck.sh" ../repro/fmt "$NEW_BASE" "$NEW_HEAD" 2>../repro/fmt.trace
+          cat ../repro/fmt/fmt.txt
+      - name: Lint the commits
+        working-directory: mutopia
+        run: |
+          nix run .#lint-commits -- "$NEW_BASE" "$NEW_HEAD" 2>&1 | tee ../repro/lint.txt
+      - if: always()
+        run: tar --create --file=repro.tar repro
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: repro
+          path: repro.tar
+          retention-days: 30
   compare:
     needs: engrave
     if: always()
@@ -233,9 +283,28 @@ jobs:
               [[ -s reports/$state/systems.tsv && -s reports/$parent/systems.tsv ]] || continue
               printf '##### %s %s\n' "$parent" "$state"
               nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/heads.py" \
-                "pdfs/$parent/dist/ftp/$piece" "reports/$parent" "pdfs/$state/dist/ftp/$piece" "reports/$state" |
-                grep --invert-match --extended-regexp '^[>. ]*[0-9]*$' || printf 'heads exit %s\n' "$?"
+                "pdfs/$parent/dist/ftp/$piece" "reports/$parent" "pdfs/$state/dist/ftp/$piece" "reports/$state" ||
+                printf 'heads exit %s\n' "$?"
             done | tee out/heads.txt
+      - name: Compare the pages of the header commits with their parents
+        run: |
+          for p in glad eagle bell hrn3 romanze; do
+            piece=$(jq --raw-output --arg s "$p-1" '.[] | select(.state == $s) | .piece' "$SESSION/states.json")
+            printf '##### %s %s\n' "$p" "$piece"
+            nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/samepages.py" \
+              "pdfs/$p-0/dist/ftp/$piece" "pdfs/$p-1/dist/ftp/$piece" || printf 'samepages exit %s\n' "$?"
+          done | tee out/samepages.txt
+      - name: Compare the files of the header commits with master and their parents
+        run: |
+          for p in glad eagle bell hrn3 romanze; do
+            for pair in m:0 0:1 m:1; do
+              a=$p-${pair%:*} b=$p-${pair#*:}
+              printf '##### %s %s\n' "$a" "$b"
+              if diff <(cut --fields=1,3 "reports/$a/files.tsv") <(cut --fields=1,3 "reports/$b/files.tsv"); then
+                printf 'same files\n'
+              fi
+            done
+          done | tee out/filecmp.txt
       - name: Crops
         run: |
           # shellcheck disable=SC2016

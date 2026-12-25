@@ -9,7 +9,9 @@
 # 0 or a shared area; a pair within the tolerance of geom.py but apart is
 # left out.  On purpose are the tips of a system bracket on its line
 # (brtip x stem), the bar of a multi-measure rest on its end lines and on
-# the staff line that it covers (diag x stem, diag x staff), and a digit
+# the staff line that it covers (diag x stem, diag x staff, for a diag
+# more than four times as wide as it is high, which a hook of a tuplet
+# bracket is not), and a digit
 # whose centre lies within the staff on a staff line.  A digit whose
 # centre lies outside the staff on its top or bottom line, such as a
 # tuplet number set on the staff from above or below, is a collision.
@@ -59,6 +61,11 @@ def bbox(s):
     return [float(v) for v in s.split(",")]
 
 
+def wide(b):
+    x0, y0, x1, y1 = bbox(b)
+    return x1 - x0 > 4 * (y1 - y0)
+
+
 def outer_digit(r, data):
     """Where the digit lies against the staff of the line it touches."""
     line, digit = (r["bboxA"], r["bboxB"]) if r["clsA"] == "staff" else (r["bboxB"], r["bboxA"])
@@ -92,7 +99,7 @@ def main():
             continue
         pair = (r["clsA"], r["clsB"])
         kind = f"{r['clsA']}x{r['clsB']}"
-        if pair in PURPOSE:
+        if pair in PURPOSE and (pair[0] != "diag" or wide(r["bboxA"])):
             purpose[kind] += 1
             continue
         if {"staff", "text"} == set(pair):
