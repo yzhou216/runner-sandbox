@@ -49,3 +49,5 @@ no break of the score qualifies at round F), GH*: one more break removed.
 Round S (run.txt): the David score after its break procedure (no break of the score qualifies
 at round F), parent SD0s = round G's parent, colored: one page setting (20:10Z list) or page-breaking
 setting removed (SD*, SD-index.tsv); SDm3 removes both margins and the line width.
+
+Rounds G and S run together (run.txt), since a push cancels the running build.
