@@ -1,0 +1,48 @@
+diff --git i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/main.ly w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/main.ly
+index c59315bcc4..b7ca4e2053 100644
+--- i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/main.ly
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/main.ly
+@@ -36,7 +36,7 @@
+ 
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ \bookpart {
+-  \paper { #(define page-breaking ly:minimal-breaking) }
++
+   %% Title page
+   \markup \null
+   \pageBreak
+@@ -59,7 +59,7 @@ page lviii manquante (mesures 73 à 79)
+ }
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ \bookpart {
+-  \paper { #(define page-breaking ly:minimal-breaking) }
++
+   \markuplist {
+     \with-line-width-ratio #0.6
+     \override-lines #'(baseline-skip . 3.5) {
+diff --git i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part-bc.ly w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part-bc.ly
+index f4d006227c..1d2d96e58a 100644
+--- i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part-bc.ly
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part-bc.ly
+@@ -41,7 +41,7 @@
+ 
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ \bookpart {
+-  \paper { #(define page-breaking ly:minimal-breaking) }
++
+   %% Title page
+   \markup \null
+   \pageBreak
+diff --git i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part.ly w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part.ly
+index ced01994bb..4235c7de96 100644
+--- i/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part.ly
++++ w/ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/part.ly
+@@ -41,7 +41,7 @@
+ 
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ \bookpart {
+-  \paper { #(define page-breaking ly:minimal-breaking) }
++
+   %% Title page
+   \markup \null
+   \pageBreak

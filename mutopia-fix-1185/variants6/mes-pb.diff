@@ -1,0 +1,91 @@
+diff --git i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/main.ly w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/main.ly
+index c3093f118c..7bb51e87af 100644
+--- i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/main.ly
++++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/main.ly
+@@ -3,7 +3,7 @@
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ \bookpart {
+   \header { title = "Messiah" }
+-  \paper { #(define page-breaking ly:minimal-breaking) }
++
+   %% Title page
+   \markup \null \pageBreak
+   %% Table of contents
+diff --git i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/part-keyboard.ly w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/part-keyboard.ly
+index dc342bdc8e..d7110bd7cc 100644
+--- i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/part-keyboard.ly
++++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/part-keyboard.ly
+@@ -3,7 +3,7 @@
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ \bookpart {
+   \header { title = "Messiah" }
+-  \paper { #(define page-breaking ly:minimal-breaking) }
++
+   %% Title page
+   \markup\null\pageBreak
+   %% Table of contents
+diff --git i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/part-tromba.ly w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/part-tromba.ly
+index ccb435a089..32c44eb5ce 100644
+--- i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/part-tromba.ly
++++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/part-tromba.ly
+@@ -3,7 +3,7 @@
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ \bookpart {
+   \header { title = "Messiah" }
+-  \paper { #(define page-breaking ly:minimal-breaking) }
++
+   %% Title page
+   \markup\null\pageBreak
+   %% Table of contents
+diff --git i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/part-tympani.ly w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/part-tympani.ly
+index 9b6fd98fd9..47466127ad 100644
+--- i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/part-tympani.ly
++++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/part-tympani.ly
+@@ -3,7 +3,7 @@
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ \bookpart {
+   \header { title = "Messiah" }
+-  \paper { #(define page-breaking ly:minimal-breaking) }
++
+   %% Title page
+   \markup\null\pageBreak
+   %% Table of contents
+diff --git i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/part-vocal-keyboard.ly w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/part-vocal-keyboard.ly
+index c3093f118c..7bb51e87af 100644
+--- i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/part-vocal-keyboard.ly
++++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/part-vocal-keyboard.ly
+@@ -3,7 +3,7 @@
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ \bookpart {
+   \header { title = "Messiah" }
+-  \paper { #(define page-breaking ly:minimal-breaking) }
++
+   %% Title page
+   \markup \null \pageBreak
+   %% Table of contents
+diff --git i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/part-vocal.ly w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/part-vocal.ly
+index 4a26e51322..787e5e1d9e 100644
+--- i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/part-vocal.ly
++++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/part-vocal.ly
+@@ -3,7 +3,7 @@
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ \bookpart {
+   \header { title = "Messiah" }
+-  \paper { #(define page-breaking ly:minimal-breaking) }
++
+   %% Title page
+   \markup\null\pageBreak
+   %% Table of contents
+diff --git i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/part.ly w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/part.ly
+index 80ab2f096b..fa14eeed05 100644
+--- i/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/part.ly
++++ w/ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/part.ly
+@@ -3,7 +3,7 @@
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ \bookpart {
+   \header { title = "Messiah" }
+-  \paper { #(define page-breaking ly:minimal-breaking) }
++
+   %% Title page
+   \markup\null\pageBreak
+   %% Table of contents

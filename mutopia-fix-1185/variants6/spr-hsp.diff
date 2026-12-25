@@ -1,0 +1,12 @@
+diff --git i/ftp/VivaldiA/O8/spring/spring-lys/spring-sonnet.ly w/ftp/VivaldiA/O8/spring/spring-lys/spring-sonnet.ly
+index 7bb6a13dd9..23f4134d9c 100644
+--- i/ftp/VivaldiA/O8/spring/spring-lys/spring-sonnet.ly
++++ w/ftp/VivaldiA/O8/spring/spring-lys/spring-sonnet.ly
+@@ -55,6 +55,6 @@ SonnetSpringTwo = \new Voice {
+ SonnetSpringThree = \new Voice {
+   % mark "G"
+   \override TextScript.outside-staff-priority = #9999
+-  s1.^ \markup{\hspace #-15 \smaller "Di pastoral Zampogna al Suon festante  Danzan Ninfe e Pastor nel tetto amato  Di primavera all'apparir brillante."}
++  s1.^ \markup{\smaller "Di pastoral Zampogna al Suon festante  Danzan Ninfe e Pastor nel tetto amato  Di primavera all'apparir brillante."}
+   s1.*88
+ }

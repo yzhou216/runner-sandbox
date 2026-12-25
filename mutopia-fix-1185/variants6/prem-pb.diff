@@ -1,0 +1,13 @@
+diff --git i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/main.ly w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/main.ly
+index f3fba8ad6e..5bcfdd0554 100644
+--- i/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/main.ly
++++ w/ftp/RoyerJNP/PremierLivre/PremierLivre-lys/PancraceRoyer/PremierLivre/main.ly
+@@ -13,7 +13,7 @@
+       }
+     }
+   }
+-  \paper { #(define page-breaking ly:minimal-breaking) }
++
+   %% Title page
+   \markup \null
+   \pageBreak
