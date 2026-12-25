@@ -1,0 +1,70 @@
+diff --git i/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-piano-1.ly w/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-piano-1.ly
+index 0a5b91ec1f..b6939ff972 100644
+--- i/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-piano-1.ly
++++ w/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-piano-1.ly
+@@ -28,7 +28,7 @@ pianoRightPartI = \relative c' {
+       | e4 dis8 fis e2
+       % 10
+       | e4. cis8 a'4 b8 a
+-      | a4. d8 d4. gis,8 \pageBreak
++      | a4. d8 d4. gis,8
+       | e4 fis8 cis' b4 a
+       | gis8 fis4 a8 gis4 a8 cis
+       | b a fis d~ d r a' cis \break
+diff --git i/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-piano-2.ly w/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-piano-2.ly
+index d3797c21f5..d56fd938f5 100644
+--- i/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-piano-2.ly
++++ w/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-piano-2.ly
+@@ -24,7 +24,7 @@ pianoRightPartII = \relative c' {
+       | b4 r fis b~
+       | b a2 <d, gis b>4
+       | <e a cis> a e g
+-      | fis <d fis b> <b e gis!> r \pageBreak
++      | fis <d fis b> <b e gis!> r
+       | r8 e d cis b cis d b
+       % 10
+       | <a fis'> <b e> e4 d8 e16 fis gis8 <gis b>
+@@ -41,7 +41,7 @@ pianoRightPartII = \relative c' {
+       | fis e fis e fis4 r8 fis \break
+       | gis fis gis fis gis4 r8 gis
+       | a gis a gis a4 r8 <cis, a'>
+-      | <b e b'>4 r8 \once \override NoteColumn #'force-hshift = #-1.5 <e e'> <e e'>4 <e e'> \pageBreak
++      | <b e b'>4 r8 \once \override NoteColumn #'force-hshift = #-1.5 <e e'> <e e'>4 <e e'>
+       | <e cis' e> <b' fis'> b r8 gis
+       | fis cis fis cis' d4 r8 fis,
+       | e b e b' cis4 r8 e, \break
+@@ -55,7 +55,7 @@ pianoRightPartII = \relative c' {
+       | a,4 e' d8 cis b4
+       | a r8 e'8 e4 r8 <a, e'>
+       | <a fis'>4 r8 dis8 e fis gis4
+-      | fis2 gis8 r8 r4 \pageBreak
++      | fis2 gis8 r8 r4
+       | r8 gis a b a e e4
+       | fis e a a
+       | b cis~ cis b~ \break
+diff --git i/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-piano-4.ly w/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-piano-4.ly
+index ef37dd2a42..49b1c1c10c 100644
+--- i/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-piano-4.ly
++++ w/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-piano-4.ly
+@@ -24,7 +24,7 @@ pianoRightPartIV = \relative c' {
+       | e4 a8 b4. <cis, a'> <b e>
+       | <a cis>4 <a fis'>8 <a cis>4 <b d e>8 a cis e a, cis e
+       | r8 b e gis b, e r a, dis a' a, dis
+-      | <b gis'>4 r8 <cis fis>4 <cis fis>8 dis fis b e, gis b \break \pageBreak
++      | <b gis'>4 r8 <cis fis>4 <cis fis>8 dis fis b e, gis b \break
+       | fis a b e, gis b dis, fis b e, gis b
+       | fis a b e, gis b dis, fis b e, fis b
+       % 10
+diff --git i/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-violin-2.ly w/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-violin-2.ly
+index f18ab1ab08..6a9db9826d 100644
+--- i/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-violin-2.ly
++++ w/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-violin-2.ly
+@@ -21,7 +21,7 @@ violinPartII = \relative g {
+   % 10
+   | fis gis a2 gis4~
+   | gis  fis2 eis4 \tag #'vllayout \noPageBreak
+-  | fis8 gis a cis, dis( a')  b,( a') \tag #'vllayout \pageBreak
++  | fis8 gis a cis, dis( a')  b,( a')
+   | g e16 fis g8 b, cis( g') a,( g')
+   | fis e16 d cis8 b ais [fis'] e dis16 cis
+   | dis8 [b] a gis16 fis <gis e'>2

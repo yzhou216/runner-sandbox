@@ -1,1 +1,42 @@
-[]
+[
+ {
+  "state": "h3-pb",
+  "sha": "86aa1bb0975524c35c6793f7d9218fec2a2c1c53",
+  "piece": "HandelGF/HWV361/hwv361",
+  "parent": "h3",
+  "patch": "patches/h3-pb.diff",
+  "conv": false,
+  "droppbs": false,
+  "heavy": false
+ },
+ {
+  "state": "q2-pb",
+  "sha": "86aa1bb0975524c35c6793f7d9218fec2a2c1c53",
+  "piece": "DonizettiG/quart18",
+  "parent": "q2",
+  "patch": "patches/q2-pb.diff",
+  "conv": false,
+  "droppbs": false,
+  "heavy": true
+ },
+ {
+  "state": "s11-ppb",
+  "sha": "86aa1bb0975524c35c6793f7d9218fec2a2c1c53",
+  "piece": "DvorakA/O95/Sym9",
+  "parent": "s11",
+  "patch": "patches/s11-ppb.diff",
+  "conv": false,
+  "droppbs": false,
+  "heavy": true
+ },
+ {
+  "state": "s11-sc",
+  "sha": "86aa1bb0975524c35c6793f7d9218fec2a2c1c53",
+  "piece": "DvorakA/O95/Sym9",
+  "parent": "s11",
+  "patch": "patches/s11-sc.diff",
+  "conv": false,
+  "droppbs": false,
+  "heavy": true
+ }
+]

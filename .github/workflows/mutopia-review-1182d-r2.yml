@@ -4,9 +4,10 @@
 
 # Second round of the fresh review of MutopiaProject/MutopiaProject#1182
 # (treewide/other-1) at 86aa1bb09: the jobs of mutopia-review-1182d.yml
-# for the states of mutopia-review-1182d/states2.json, and the reproduce
-# job with the grep of reproduce.sh fixed for pieces without
-# old-relative.
+# for the states of mutopia-review-1182d/states2.json, and a probe job
+# that runs probe.py on the PDFs of states of the first run, listed in
+# probe-states.txt, with the queries of probe-queries.txt.  The run of
+# e0984c4 had the reproduce job in place of the probe job.
 name: mutopia review 1182d r2
 on:
   push:
@@ -158,35 +159,39 @@ jobs:
           name: pdfs-${{ matrix.state }}
           path: pdfs.tar
           retention-days: 30
-  reproduce:
+  probe:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN1: "51701807006"
     steps:
       - uses: actions/checkout@v7
         with:
           path: sandbox
-      - uses: actions/checkout@v7
-        with:
-          repository: ${{ env.PROJECT }}
-          ref: ${{ env.HEAD_SHA }}
-          fetch-depth: 120
-          path: mutopia
       - uses: cachix/install-nix-action@v32
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
-      - name: Reproduce the update commits
-        working-directory: mutopia
+      - name: Probe the PDFs of states of the first run
         run: |
-          nix develop --command bash "../$SESSION/reproduce.sh" ../repro \
-            e104ad8ce479ad89194fe744574e962d0a523a3e:CouperinF/ArtDeToucherLeClavecin \
-            46571bdd523c01680d6e32cf62ac862dd4a2cbb9:DvorakA/O95/Sym9
-          wc -c ../repro/*
-          head -n 400 ../repro/*.stat ../repro/*.diff ../repro/*.log
+          mkdir -p probe
+          while read -r state piece; do
+            [[ -n $state ]] || continue
+            gh run download "$RUN1" --repo "$GITHUB_REPOSITORY" --name "pdfs-$state" --dir "dl/$state"
+            mkdir -p "work/$state"
+            tar --extract --file="dl/$state/pdfs.tar" --directory="work/$state"
+            grep "^$state " "$SESSION/probe-queries.txt" | cut --delimiter=' ' --fields=2- >"q-$state.txt"
+            # shellcheck disable=SC2016
+            nix shell --impure --expr "$PYENV" --command \
+              python3 -I "$SESSION/probe.py" "work/$state/dist/ftp/$piece" "q-$state.txt" \
+              | sed "s/^/$state /" | tee --append probe/probe.txt
+            rm -r --force -- "dl/$state" "work/$state"
+          done <"$SESSION/probe-states.txt"
       - if: always()
-        run: tar --create --file=repro.tar repro
+        run: tar --create --file=probe.tar probe
       - if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: repro
-          path: repro.tar
+          name: probe
+          path: probe.tar
           retention-days: 30

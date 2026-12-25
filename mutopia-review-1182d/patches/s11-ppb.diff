@@ -1,0 +1,13 @@
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/header.ily w/ftp/DvorakA/O95/Sym9/Sym9-lys/header.ily
+index 95caea45db..71d5a04d95 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/header.ily
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/header.ily
+@@ -55,7 +55,7 @@ stopSlurSpan = {}
+ 
+ % Page breaks for parts are in the .notes.ly files
+ % Breaks for the score are in percussion.notes.ly
+-partPageBreak = \tag #'part \pageBreak
++partPageBreak = {}
+ scoreBreak = \tag #'score \break
+ 
+ inE = <<

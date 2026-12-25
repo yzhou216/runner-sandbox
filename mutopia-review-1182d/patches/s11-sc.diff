@@ -1,0 +1,64 @@
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/brass.ly w/ftp/DvorakA/O95/Sym9/Sym9-lys/brass.ly
+index faa3facc3b..ed04534fa2 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/brass.ly
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/brass.ly
+@@ -133,7 +133,6 @@
+           \large{ "  (Movement I starts on page" \page-ref #'mA "0" "?" ".)" }
+         }
+       }
+-      \layout { system-count = 5 }
+     }
+   } %}
+   %%{S
+@@ -173,7 +172,6 @@
+           \large{ "  (Movement I starts on page" \page-ref #'mA "0" "?" ".)" }
+         }
+       }
+-      \layout { system-count = 5 }
+     }
+   } %}
+   %%{S
+@@ -213,7 +211,6 @@
+           \large{ "  (Movement I starts on page" \page-ref #'mA "0" "?" ".)" }
+         }
+       }
+-      \layout { system-count = 5 }
+     }
+   } %}
+   %%{S
+@@ -253,7 +250,6 @@
+           \large{ "  (Movement I starts on page" \page-ref #'mA "0" "?" ".)" }
+         }
+       }
+-      \layout { system-count = 5 }
+     }
+   } %}
+   %%{S
+@@ -295,7 +291,6 @@
+     \paper { bookTitleMarkup = "" } \score {
+       \keepWithTag #'part \new Staff << \tromboneImL \conductormL >>
+       \header { piece = \markup\huge"Movement II" }
+-      \layout { system-count = 5 }
+     } \markup\huge{"Movement III Tacet"}
+   } %}
+   %%{F
+@@ -341,7 +336,6 @@
+           \large{ "  (Movement I starts on page" \page-ref #'mA "0" "?" ".)" }
+         }
+       }
+-      \layout { system-count = 5 }
+     } \markup\huge{"Movement III Tacet"}
+   } %}
+ %%%{F
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.ly w/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.ly
+index 5cb9f366da..0bf637ce1d 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.ly
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.ly
+@@ -65,7 +65,6 @@
+     \paper { bookTitleMarkup = "" } \score {
+       \keepWithTag #'part \new Staff << \timpanimL \conductormL >>
+       \header { piece = \markup\huge"Movement II" }
+-      \layout { system-count = 5 }
+     }
+   } %}
+   \bookpart {
