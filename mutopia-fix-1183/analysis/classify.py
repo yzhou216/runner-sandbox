@@ -95,6 +95,14 @@ def main():
     for r in rows:
         r["cat"] = classify(r, ST)
         out.append(r)
+    # A digit that touches an outer staff line counts for every line it
+    # touches; only a digit that touches inner lines alone is exempt
+    outer = {(r["key"], r["page"], r["bboxA"], r["bboxB"]) for r in out if r["cat"] == "tuplet-on-staff"}
+    glyph = lambda r: (r["key"], r["page"], r["bboxB"] if r["clsA"] == "staff" else r["bboxA"])
+    outer_glyphs = {glyph(r) for r in out if r["cat"] == "tuplet-on-staff"}
+    for r in out:
+        if r["cat"] == "ok:digit-inside" and glyph(r) in outer_glyphs:
+            r["cat"] = "tuplet-on-staff"
     c = collections.Counter(r["cat"] for r in out)
     kept = [r for r in out if not r["cat"].startswith(("art:", "ok:"))]
     print(f"{os.path.basename(d)}: {len(rows)} contacts, {len(kept)} kept; " + ", ".join(f"{k} {v}" for k, v in sorted(c.items())))
