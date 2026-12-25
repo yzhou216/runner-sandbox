@@ -1,0 +1,20 @@
+--- a/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/great-gate-allegro.ily
++++ b/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/great-gate-allegro.ily
+@@ -314,7 +314,7 @@ allegroLower = \relative c {
+     \new Voice {
+       <<
+         \new Voice {
+-          \voiceOne \once \ignoreClash <g' g'>2 ( <d d'>4 <c c'> )
++          \voiceOne <g' g'>2 ( <d d'>4 <c c'> )
+           | <bf g' bf>2 <d bf' d>
+         }
+         \new Voice { \voiceTwo s2 bf'2 | s1 }
+@@ -329,7 +329,7 @@ allegroLower = \relative c {
+     \new Voice {
+       <<
+         \new Voice {
+-          \voiceOne \once \ignoreClash <g' g'>2 ( <d d'>4 <c c'> )
++          \voiceOne <g' g'>2 ( <d d'>4 <c c'> )
+           | <bf g' bf>2 <d bf' d>
+         }
+         \new Voice { \voiceTwo s2 bf'2 | s1 }

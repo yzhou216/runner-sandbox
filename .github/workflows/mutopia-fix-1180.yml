@@ -6,7 +6,9 @@
 # the review mutopia/2026-12-24-review-1180d.  This run counts slurs and
 # ties on ledger lines as contacts (COUNT_LEDGER_CURVE).  From run 10 the
 # new head is rebuilt on treewide/unfold-repeats, and OLD_SHA, the commit
-# that the jobs check out before they fetch head.bundle, is its base.  The
+# that the jobs check out before they fetch head.bundle, is its base.  Run
+# 11 engraves four variants of code at contacts that the commits of this
+# round add, with the commits they apply to.  The
 # engrave jobs engrave, with the build of each state and LilyPond 2.26.0
 # of its flake, the states of mutopia-fix-1180/states.json: a commit of
 # the new head NEW_SHA, not yet pushed (head.bundle), with a patch of

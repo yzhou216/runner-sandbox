@@ -1,0 +1,11 @@
+--- a/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/catacombae.ly
++++ b/ftp/MussorgskyM/pictures-at-an-exhibition/pictures-at-an-exhibition-lys/catacombae.ly
+@@ -58,7 +58,7 @@ upper = \relative c' {
+   <<
+     { as2. ( _\ffsf | b2. _\pdim ) }
+     \\
+-    { \forceShiftOff <g _~ fs' ^~ >2. | q2. }
++    { <g _~ fs' ^~ >2. | q2. }
+   >>
+   \break
+ 
