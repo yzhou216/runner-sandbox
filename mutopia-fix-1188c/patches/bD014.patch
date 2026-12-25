@@ -1,0 +1,11 @@
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/BABguerriers/score-basse-continue.ily
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/BABguerriers/score-basse-continue.ily
+@@ -3,7 +3,7 @@
+     \newTinyHaraKiriStaff \withLyrics <<
+       \characterName \markup "Un Guerrier"
+       \global \clef "vtaille" \includeNotes "voix-reduction"
+-      { s2.*18 s1*12 s2. \break }
++      { s2.*18 s1*12 s2. }
+     >> \includeLyrics "paroles-reduction"
+     \new Staff <<
+       \instrumentName \markup { Basse continue }

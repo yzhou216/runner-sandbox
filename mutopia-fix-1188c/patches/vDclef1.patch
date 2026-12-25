@@ -1,0 +1,10 @@
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/staff.ily
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/staff.ily
+@@ -31,7 +31,6 @@
+      #{  <<
+        \context Voice = $name \with { autoBeaming = ##f } <<
+          \set Staff . explicitClefVisibility = #end-of-line-invisible
+-         \override Staff.Clef.full-size-change = ##t
+          %%\override Staff.Clef.break-visibility = #end-of-line-invisible
+          \override Score.BreakAlignment.break-align-orders =
+          ##(; end-of-line:

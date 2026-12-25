@@ -1,0 +1,11 @@
+--- a/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCCrondeau/score.ily
++++ b/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCCrondeau/score.ily
+@@ -3,7 +3,7 @@
+     \new Staff <<
+       \instrumentName \markup Hautbois
+       {
+-        s2 s2.*7 s4 \break
++        s2 s2.*7 s4
+         s2 s2.*7 s4 \break
+       }
+       \keepWithTag #'autres \global

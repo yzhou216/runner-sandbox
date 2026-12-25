@@ -1,0 +1,11 @@
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CCAdavidJonathas/score-basse-continue.ily
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CCAdavidJonathas/score-basse-continue.ily
+@@ -2,7 +2,7 @@
+   \new StaffGroupNoBar <<
+     \newTinyHaraKiriStaff \withLyrics <<
+       \global \clef "vdessus" \includeNotes "voix-reduction"
+-      { s1*5 s2.*12 \break }
++      { s1*5 s2.*12 }
+     >> \includeLyrics "paroles-reduction"
+     \new Staff <<
+       \global \clef "basse" \includeNotes "basse-continue"

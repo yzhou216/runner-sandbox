@@ -1,0 +1,11 @@
+--- a/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/AEAdianeAricieHippolyte/score.ily
++++ b/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/AEAdianeAricieHippolyte/score.ily
+@@ -6,7 +6,7 @@
+     \newHaraKiriStaffB \withLyrics <<
+       {
+         s1 s1 s1*3 s2. s1*3 s1 s1 s1 s1 s1*2 s1*3 s2. s1*6
+-        s1 \noBreak
++        s1
+       }
+       \global \includeNotes "hippolyte"
+     >> \includeLyrics "paroles-hippolyte"

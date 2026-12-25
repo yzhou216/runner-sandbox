@@ -1,0 +1,14 @@
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/part.ly
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/part.ly
+@@ -54,11 +54,6 @@
+                   (basse "Basse" () (#:notes "basse" #:clef "bass"))
+                   (voix "Parties vocales" () (#:score "score-voix")))
+ 
+-\paper {
+-  #(define page-breaking (if (eqv? (*part*) 'voix)
+-                             ly:optimal-breaking
+-                             page-breaking))
+-}
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ \bookpart {
+   \paper { #(define page-breaking ly:minimal-breaking) }

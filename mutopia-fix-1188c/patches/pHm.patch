@@ -1,0 +1,12 @@
+--- a/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily
++++ b/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily
+@@ -28,9 +28,6 @@
+   #(define page-breaking ly:minimal-breaking)
+ 
+   %% Margins, line width
+-  left-margin = 12\mm
+-  right-margin = 12\mm
+-  #(define line-width (- paper-width (* 24 mm)))
+ 
+   ragged-bottom = ##f
+   ragged-last-bottom = ##f
