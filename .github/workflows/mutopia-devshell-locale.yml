@@ -24,7 +24,7 @@ jobs:
           - name: master
             sha: 6cf8b654c687601ac4d1142184ace165f72d8cb8
           - name: branch
-            sha: 449d92d4b86bc2703de2894254d00b893d82f21b
+            sha: 47d79fb29115c9b3dcf799b2c707572b0dac0d51
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
     steps:
