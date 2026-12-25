@@ -1,0 +1,11 @@
+--- a/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/CGKrigaudon/score.ily
++++ b/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/CGKrigaudon/score.ily
+@@ -2,7 +2,7 @@
+   \new StaffGroup <<
+     \new Staff <<
+       \instrumentName \markup Dessus
+-      { s4 s1*7 s2. \break }
++      { s4 s1*7 s2. }
+       \global \includeNotes "dessus"
+     >>
+     \new Staff <<

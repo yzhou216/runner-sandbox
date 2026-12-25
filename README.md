@@ -21,3 +21,8 @@ system spacing (between-system-space) removed, zD1 and zH1, which lowers
 the count of compressed pages of every file in round A (pDss, pHss); one
 break command removed from it (cD*, cH*) and the other page settings (qD*,
 qH*).
+
+Round C (run.txt): parents zD2 = zD1 with the break after bar 57 of
+AABsaul/score-basse-continue.ily removed (cD003) and zH2 = zH1 with the
+break of EFEmenuet/global.ily removed (cH054); one break command removed
+from them (dD*, dH*) and the other page settings (rD*, rH*).

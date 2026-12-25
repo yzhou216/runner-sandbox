@@ -1,0 +1,11 @@
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CBDjoadab/score-basse-continue.ily
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/CBDjoadab/score-basse-continue.ily
+@@ -8,7 +8,7 @@
+       \instrumentName \markup Basses
+       \global \clef "basse" \includeNotes "basse-continue"
+       {
+-        s1*8 \break s1
++        s1*8 s1
+         s4 -\markup \column {
+           \line { Ritournelle comme }
+           \line { ci-devant page \page-refII #'CBAjoadab . }
