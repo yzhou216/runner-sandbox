@@ -1,0 +1,13 @@
+diff --git i/ftp/GiordanoG/caromioben/caromioben.ly w/ftp/GiordanoG/caromioben/caromioben.ly
+index fca5573ded..9964901991 100644
+--- i/ftp/GiordanoG/caromioben/caromioben.ly
++++ w/ftp/GiordanoG/caromioben/caromioben.ly
+@@ -160,7 +160,7 @@ pianoRH = \relative c' {
+   >> <fis' d a>4 <e cis g> |
+   <d fis,>8[ a' d fis] <a d, a>4(
+   <<
+-    { \voiceOne  g8.[ fis16] }\\
++    { \voiceOne  g8. fis16 }\\
+     { \voiceTwo <d b>4 }
+   >> |
+   <e cis>8[ <cis a e> <d a d,> <g, d>] <fis d a>4 <e cis g> |

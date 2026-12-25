@@ -1,0 +1,26 @@
+diff --git i/ftp/MozartWA/KV581/k581/k581-lys/violin1-iii.ly w/ftp/MozartWA/KV581/k581/k581-lys/violin1-iii.ly
+index 43ffcd7abe..38dc64e9f3 100644
+--- i/ftp/MozartWA/KV581/k581/k581-lys/violin1-iii.ly
++++ w/ftp/MozartWA/KV581/k581/k581-lys/violin1-iii.ly
+@@ -10,7 +10,7 @@ violinIThirdMov =  \relative cis'' {
+   \tupletSpan 4
+ 
+   \repeat volta 2 {
+-    cis4\f-\markup { \italic { senza sordino } }
++    cis4\f-\markup { senza sordino }
+     | cis2(  b4)
+     | a4-. r gis-.\p
+     | a-. a(-.  a)-.
+diff --git i/ftp/MozartWA/KV581/k581/k581-lys/violin2-iii.ly w/ftp/MozartWA/KV581/k581/k581-lys/violin2-iii.ly
+index 5b1fc0876d..060c12b2bf 100644
+--- i/ftp/MozartWA/KV581/k581/k581-lys/violin2-iii.ly
++++ w/ftp/MozartWA/KV581/k581/k581-lys/violin2-iii.ly
+@@ -10,7 +10,7 @@ violinIIThirdMov =  \relative a' {
+   \tupletSpan 4
+ 
+   \repeat volta 2 {
+-    \lowerText a4\f-\markup { \italic { senza sordino } }
++    \lowerText a4\f-\markup { senza sordino }
+     | a2(  gis4)
+     | a r \lowerDynamics d,(\p
+     |  cis) a(  fis')

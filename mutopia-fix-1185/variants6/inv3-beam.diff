@@ -1,0 +1,13 @@
+diff --git i/ftp/BachJS/BWV774/bach-invention-03/bach-invention-03.ly w/ftp/BachJS/BWV774/bach-invention-03/bach-invention-03.ly
+index 56e313df35..a484ccfac5 100644
+--- i/ftp/BachJS/BWV774/bach-invention-03/bach-invention-03.ly
++++ w/ftp/BachJS/BWV774/bach-invention-03/bach-invention-03.ly
+@@ -122,7 +122,7 @@ voicetwo =  \relative c {
+   cis,[ ais'16 gis ais8] |
+   b16[ a!( g! fis e  d)] |
+   e[ d( fis e d  cis)] |
+-  d[ e fis8 fis,] \clef "bass" |
++  d e fis8 fis, \clef "bass" |
+   b[ fis d] |
+   b4 r8 |
+   r16  b[( cis dis e  fis)] |

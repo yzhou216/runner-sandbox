@@ -1,0 +1,13 @@
+diff --git i/ftp/SzervacA/Tritto/Tritto.ly w/ftp/SzervacA/Tritto/Tritto.ly
+index d2adb449bd..af634a30b4 100644
+--- i/ftp/SzervacA/Tritto/Tritto.ly
++++ w/ftp/SzervacA/Tritto/Tritto.ly
+@@ -280,7 +280,7 @@ vIII=\context Voice=vIII{\clef bass s4 | \qe s4*17 }
+ 
+ qq=\relative c' {
+   \partial 4 a'4 | cis r b | g r bes8 c | d4. r |
+-  cis8^^ b r4 c8 bes | ces^^ des es2 | d8 c4. b8 cis | ais4. bis8 gis b |
++  cis8-^ b r4 c8 bes | ces-^ des es2 | d8 c4. b8 cis | ais4. bis8 gis b |
+   a c4 des4. | bes2 d4 | b r8 dis cis4 | r d c | as ces8 des4. | bes4 r4. d8 |
+   e4. dis8 cis4 | d2 c4 | a4. cis8 dis4 | b2 d4 | des ces8 es4. | f2.~ |
+   f4. e8 c4 | cis8 gis4 ais8 b4~ | b c8 as bes4~ | bes ces des8 es | d2 cis8 b |

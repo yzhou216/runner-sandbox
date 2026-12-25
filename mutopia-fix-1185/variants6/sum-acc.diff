@@ -1,0 +1,42 @@
+diff --git i/ftp/VivaldiA/O8/summer/summer-lys/summer1.ly w/ftp/VivaldiA/O8/summer/summer-lys/summer1.ly
+index 7356dabb29..6cb552e0cd 100644
+--- i/ftp/VivaldiA/O8/summer/summer-lys/summer1.ly
++++ w/ftp/VivaldiA/O8/summer/summer-lys/summer1.ly
+@@ -22,7 +22,7 @@ ViolinoPrincipaleSummerOne =  {
+     c4. ~ |
+     c4. |	% 15
+     c'8 ( bes a |
+-    g fis  ees!) |
++    g fis  ees) |
+     d4. ~ |
+     d4. ~ |
+     d4 r8 |	% 20
+diff --git i/ftp/VivaldiA/O8/summer/summer-lys/summer1a.ly w/ftp/VivaldiA/O8/summer/summer-lys/summer1a.ly
+index e71884c9a7..40cd4d165e 100644
+--- i/ftp/VivaldiA/O8/summer/summer-lys/summer1a.ly
++++ w/ftp/VivaldiA/O8/summer/summer-lys/summer1a.ly
+@@ -22,7 +22,7 @@ ViolinoPrimoSummerOne =  {
+     c4. ~ |
+     c4. |  % 15
+     c'8 ( bes a |
+-    g fis  ees!) |
++    g fis  ees) |
+     d4. ~ |
+     d4. ~ |
+     d4 r8 |  % 20
+diff --git i/ftp/VivaldiA/O8/summer/summer-lys/summer3.ly w/ftp/VivaldiA/O8/summer/summer-lys/summer3.ly
+index 6ceb45c904..26ad9e51dd 100644
+--- i/ftp/VivaldiA/O8/summer/summer-lys/summer3.ly
++++ w/ftp/VivaldiA/O8/summer/summer-lys/summer3.ly
+@@ -149,9 +149,9 @@ ViolinoPrincipaleSummerThree =  {
+     g16 a bes	c d e fis	g a bes a |	% e is marked natural in principale, but flat in primo and secondo parts
+     g f ees d 	c bes a g	fis e d c |
+     bes g bes g	bes g bes g	bes g bes g |  % 115
+-    ees'_"Solo" ( d) fis ( e)	g ( fis!) a ( g) 	bes ( a) c ( bes) |
++    ees'_"Solo" ( d) fis ( e)	g ( fis) a ( g) 	bes ( a) c ( bes) |
+     d ( c) ees ( d) 	f ( e) g ( fis) 	a ( g) bes ( a) |
+-    ees, ( d) fis ( e)	g ( fis!) a ( g) 	bes ( a) c ( bes) |
++    ees, ( d) fis ( e)	g ( fis) a ( g) 	bes ( a) c ( bes) |
+     d ( c) ees ( d) 	f ( e) g ( fis) 	a ( g) bes ( a) |
+     d,,_"Tutti" d d d	d d d d 	d d d d |  % 120
+     g d bes g	g' d bes g 	g' d bes g |

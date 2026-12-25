@@ -1,0 +1,13 @@
+diff --git i/ftp/ChopinFF/O28/Chop-28-2/Chop-28-2.ly w/ftp/ChopinFF/O28/Chop-28-2/Chop-28-2.ly
+index 7c5504ec92..34734ab636 100644
+--- i/ftp/ChopinFF/O28/Chop-28-2/Chop-28-2.ly
++++ w/ftp/ChopinFF/O28/Chop-28-2/Chop-28-2.ly
+@@ -202,7 +202,7 @@ middleDynamics = {
+   s1*3
+   %% bar 21
+   s2
+-  s2^\markup { "sostenuto" }
++  s2-\markup { "sostenuto" }
+   %% bar 22
+   s1
+   s1

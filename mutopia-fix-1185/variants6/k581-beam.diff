@@ -1,0 +1,13 @@
+diff --git i/ftp/MozartWA/KV581/k581/k581-lys/viola-iv.ly w/ftp/MozartWA/KV581/k581/k581-lys/viola-iv.ly
+index 0848c2bc0b..6f44c9aaa1 100644
+--- i/ftp/MozartWA/KV581/k581/k581-lys/viola-iv.ly
++++ w/ftp/MozartWA/KV581/k581/k581-lys/viola-iv.ly
+@@ -304,7 +304,7 @@ violaFourthMov =  \relative e' {
+ 
+ %%% 110
+   | cis4\f cis a fis ~
+-  | fis  b8.[(  a16)] gis4.(\trill  fis16[  gis)]
++  | fis  b8.(  a16) gis4.(\trill  fis16[  gis)]
+   | a4 e' fis fis
+   | e2 ~  e8[ a\p a a]
+   |  a[ a a a]  a[ a a a]
