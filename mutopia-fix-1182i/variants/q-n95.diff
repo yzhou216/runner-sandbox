@@ -1,0 +1,100 @@
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/brass.ly w/ftp/DvorakA/O95/Sym9/Sym9-lys/brass.ly
+index faa3facc3b..e528ef1d55 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/brass.ly
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/brass.ly
+@@ -65,6 +65,7 @@
+ \addQuote "bassoonmF" \keepWithTag#'quote << \bassoonImF \bassoonIImF >>
+ 
+ \paper {
++  system-system-spacing.basic-distance = #18
+   score-markup-spacing.basic-distance = #20
+ }
+ #(define output-suffix "Horn1")
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/brass.notesL.ily w/ftp/DvorakA/O95/Sym9/Sym9-lys/brass.notesL.ily
+index 71a20daffc..ee3c07b7b4 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/brass.notesL.ily
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/brass.notesL.ily
+@@ -320,7 +320,7 @@ tromboneIImL = \relative c {
+   \key cs\minor
+   R1*8
+   R1*10
+-  R1*14
++  R1*14 \partPageBreak
+   R1*12
+   \barNumberCheck#FourmL
+   R1*5
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.ly w/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.ly
+index 5cb9f366da..66807c255d 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.ly
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.ly
+@@ -49,6 +49,7 @@
+ 
+ \paper {
+   #(layout-set-staff-size 20)
++  system-system-spacing.basic-distance = #18
+   score-markup-spacing.basic-distance = #20
+ }
+ #(define output-suffix "Timpani")
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesF.ily w/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesF.ily
+index b119399cd1..cc6aaa3ded 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesF.ily
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesF.ily
+@@ -113,7 +113,7 @@ timpanimF = \relative c {
+   r4 d8\pp d r2
+   R1
+   \cueWhile "cellomF" "cello" #UP R1*2
+-  r4 d8\pp d r2 R1*14
++  r4 d8\pp d r2 R1*14 \partPageBreak
+   \trCueWhile "violin1mF" "violin 15ma" #UP c, R1*4
+   d1:16\p\< | <<
+     s1\ff
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.ly w/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.ly
+index a4c7624364..6f24662f09 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.ly
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.ly
+@@ -48,6 +48,7 @@
+ \addQuote "violamF" \keepWithTag#'quote \violamF
+ 
+ \paper {
++  system-system-spacing.basic-distance = #18
+   score-markup-spacing.basic-distance = #20
+ }
+ #(define output-suffix "Violin1")
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.ly w/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.ly
+index 7675be11e0..774e257670 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.ly
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.ly
+@@ -68,6 +68,7 @@
+ 
+ \paper {
+   #(layout-set-staff-size 19)
++  system-system-spacing.basic-distance = #18
+   score-markup-spacing.basic-distance = #20
+ }
+ #(define output-suffix "Flute1")
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesL.ily w/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesL.ily
+index 9afe3c715f..5647c72b0e 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesL.ily
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesL.ily
+@@ -246,7 +246,7 @@ oboeIImL = \relative c'' {
+   a,4.(\> d8 cs2) |
+   cs2.(\pp bs8 gs cs1)\>~ |
+   \barNumberCheck#ThreemL
+-  cs8\! r r4 r2 R1*25
++  cs8\! r r4 r2 R1*25 \partPageBreak
+   \cueWhile "oboe1mL" "oboe I" #UP R1
+   gs1\p
+   \override Script.script-priority = #0
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesS.ily w/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesS.ily
+index 8ceb95083e..95956a2e88 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesS.ily
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.notesS.ily
+@@ -389,7 +389,7 @@ oboeImS = \relative c'' {
+   gs'8\p gs gs gs a[ a] | gs gs gs gs a[ a] |
+   \scoreDynamicsOff gs8\< gs gs gs a[ a] | gs gs gs gs a[ a] |
+   gs2.:8\f <<gs2.:8 {s2 s4\>} >> |
+-  a8[ a] gs gs gs gs\!
++  a8[ a] gs gs gs gs\! \pageBreak
+   \barNumberCheck#TwomS
+   R2.*14
+   \cueWhile "horn1mS" "horn" #DOWN {

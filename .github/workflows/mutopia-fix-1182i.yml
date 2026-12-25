@@ -74,6 +74,15 @@
 # strict job for the ten pieces that the round changes and the reproduce
 # job.  Its first start, 51796173806, was cancelled for a rebuild without
 # the commit that removed the \fingerNoPad of bar 24 of BWV1041.
+# Run 8i, on branch mutopia/2026-12-25-fix-1182i-i: fix-1182q-cou in the
+# bundle, with the vspace markup command of ArtDeToucherLeClavecin
+# renamed to vskip (rules of 18:20Z), every Couperin state from the parent
+# of that commit to the update, and Sym9 states on the files of the update
+# commit for the cases of 15:00Z and 18:20Z: the page-breaking spacing
+# written back, the system-system-spacing of the parts kept, single
+# removals of the breaks and spacing settings that bound the compressed
+# pages then, and the commits after them on that parent.  measure.py now
+# also lists contacts under a whiteout (14:40Z) in a column of its own.
 name: mutopia fix 1182i
 on:
   push:
@@ -87,14 +96,13 @@ concurrency:
   cancel-in-progress: true
 env:
   PROJECT: MutopiaProject/MutopiaProject
-  HEAD_SHA: 81f0ad5f7e117d1f22754e3431b209a9224855d4
+  HEAD_SHA: 17108a6f3c76a7dd459a2da8ee2339cf6f905e54
   BASE_SHA: f33528d69107914819039c18d5586985cee05f07
   OLD_HEAD: 1cdb16c7dc6a472fa3b24dcc8f09023ba2aa145e
   STRICT_SHA: 4c973461104fb66b60759197b10afa16b0fdf340
-  ONLY: "p-s-h p-lvb-h p-q-h"
+  ONLY: "q-k54 q-k55 q-k56 q-k57 q-k58 q-k59 q-k60 q-k61 q-k62 q-k63 q-k64 q-k65 q-k66 q-k67 q-k68 q-k69 q-a87v q-v475 q-v158 q-vsb27 q-vsb55 q-vwsms q-vwss q-n94 q-n95 q-n94-205 q-n94-277 q-n94-S453 q-n94-188 q-n94-L68 q-n94-L327"
   STRICT_PIECES: >-
-    ftp/BeethovenLv/O111/lvb_sonate_111_1 ftp/DonizettiG/quart18
-    ftp/DvorakA/O95/Sym9
+    ftp/CouperinF/ArtDeToucherLeClavecin
   PYENV: (builtins.getFlake "github:NixOS/nixpkgs/9166c1c574e359658c018c4a8a852ded7e553a18").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-fix-1182i
   PIECES: >-
@@ -149,7 +157,7 @@ jobs:
       - name: Check out the state
         working-directory: mutopia
         run: |
-          git fetch --quiet "../$SESSION/wip.bundle" refs/heads/fix-1182p:refs/heads/wip
+          git fetch --quiet "../$SESSION/wip.bundle" refs/heads/fix-1182q-cou:refs/heads/wip
           git merge-base --is-ancestor "$SHA" "$HEAD_SHA" || [[ $SHA == "$BASE_SHA" ]]
           git checkout --quiet "$SHA"
           [[ $(git rev-parse HEAD) == "$SHA" ]]
@@ -239,7 +247,7 @@ jobs:
       - name: Reproduce the update commits
         working-directory: mutopia
         run: |
-          git fetch --quiet "../$SESSION/wip.bundle" refs/heads/fix-1182p:refs/heads/wip
+          git fetch --quiet "../$SESSION/wip.bundle" refs/heads/fix-1182q-cou:refs/heads/wip
           git checkout --quiet "$HEAD_SHA"
           mapfile -t updates < <(git log --reverse --format='%H %s' "$BASE_SHA..$HEAD_SHA" |
             sed --quiet 's/^\([0-9a-f]*\) \(.*\): update to LilyPond 2\.26$/\1:\2/p')
@@ -286,7 +294,7 @@ jobs:
         run: |
           [[ $(git rev-parse HEAD) == "$STRICT_SHA" ]]
           git fetch --quiet --depth=1 origin "$BASE_SHA" "$OLD_HEAD"
-          git fetch --quiet "../$SESSION/wip.bundle" refs/heads/fix-1182p:refs/heads/wip
+          git fetch --quiet "../$SESSION/wip.bundle" refs/heads/fix-1182q-cou:refs/heads/wip
           # No commit of strict-ci after OLD_HEAD, the old head, touches these
           # directories, so this is the merge of the head into strict-ci
           # for them

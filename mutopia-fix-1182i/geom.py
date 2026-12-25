@@ -13,6 +13,8 @@ import collections
 import numpy as np
 import pymupdf
 import shapely
+
+HIDDEN = []
 from shapely.geometry import Polygon, LineString, MultiPolygon, box
 from shapely.ops import unary_union, substring
 from shapely.validation import make_valid
@@ -527,7 +529,12 @@ def page_objects(doc, page, fonts):
             h = o["geom"].bounds[3] - o["geom"].bounds[1]
             o["cls"] = "timesig" if st and h > 1.5 * st["ss"] else "fing"
     objs += glyphs
-    # Erase what a later white object covers
+    # Erase what a later white object covers; keep the full ink of each
+    # object for contacts under a whiteout (rules of 2026-12-25 14:40Z)
+    for o in objs:
+        o["full"] = o["geom"]
+    global HIDDEN
+    HIDDEN = []
     if erasers:
         tree = shapely.STRtree([o["geom"] for o in objs])
         for seq, eg in erasers:
@@ -535,6 +542,7 @@ def page_objects(doc, page, fonts):
                 o = objs[i]
                 if o["seqno"] < seq and o["geom"].intersects(eg):
                     o["geom"] = valid(o["geom"].difference(eg))
+        HIDDEN = [o for o in objs if o["geom"].is_empty]
         objs = [o for o in objs if not o["geom"].is_empty]
     return objs, staves, ss, erasers
 

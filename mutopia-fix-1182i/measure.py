@@ -72,7 +72,7 @@ def main():
     ccsv = open(os.path.join(out, "contacts.tsv"), "w")
     gcsv = open(os.path.join(out, "gaps.tsv"), "w")
     mcsv = open(os.path.join(out, "midi.tsv"), "w")
-    print("key\tpage\tclsA\tnameA\tclsB\tnameB\tarea\tdist\tx0\ty0\tx1\ty1\tbboxA\tbboxB", file=ccsv)
+    print("key\tpage\tclsA\tnameA\tclsB\tnameB\tarea\tdist\tx0\ty0\tx1\ty1\tbboxA\tbboxB\twhiteout", file=ccsv)
     print("key\tpage\twidth\theight\trender_md5\tobjects\tstaves\tsystems\tink_x0\tink_y0\tink_x1\tink_y1\toutside", file=pcsv)
     scsv = open(os.path.join(out, "systems.tsv"), "w")
     print("key\tpage\tsystem\tstaves\tx0\tx1\ttop\tbottom\tss\tink_x1", file=scsv)
@@ -132,11 +132,16 @@ def main():
                         print(key, pno, si, "staff", ti, f"{(b['top'] - a['bottom']) / a['ss']:.3f}", f"{a['ss']:.3f}",
                               f"{a['bottom']:.2f}", f"{b['top']:.2f}", nb, sep="\t", file=gcsv)
                     prev_last = sy[-1]
-                for c in geom.contacts(objs, TOL, staves):
+                # Contacts of the full ink, flagged where a later white
+                # object covers the contact
+                full = [dict(o, geom=o["full"]) for o in objs + geom.HIDDEN] if erasers else objs
+                seen = {(c["a"]["seqno"], c["a"]["name"], c["b"]["seqno"], c["b"]["name"]) for c in geom.contacts(objs, TOL, staves)} if erasers else None
+                for c in geom.contacts(full, TOL, staves):
                     a, b = c["a"], c["b"]
                     fb = lambda g: ",".join(f"{v:.2f}" for v in g.bounds)
+                    wo = int(seen is not None and (a["seqno"], a["name"], b["seqno"], b["name"]) not in seen)
                     print(key, pno, a["cls"], a["name"], b["cls"], b["name"], f"{c['area']:.4f}", f"{c['dist']:.4f}",
-                          *(f"{v:.2f}" for v in c["reg"]), fb(a["geom"]), fb(b["geom"]), sep="\t", file=ccsv)
+                          *(f"{v:.2f}" for v in c["reg"]), fb(a["geom"]), fb(b["geom"]), wo, sep="\t", file=ccsv)
             doc.close()
     for f in (fcsv, pcsv, ccsv, gcsv, mcsv, scsv):
         f.close()
