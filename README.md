@@ -31,3 +31,9 @@ the head and variants on ubuntu-latest with LilyPond 2.26.0.
   the contacts (vDsr and vDso are byte-identical to the head).
 - Round 2, on af75d4ae1fd3680cf8f91923b31720b540a1275c (the series with the two `^` removals before the
   updates): heads, convert, check, commits, published.
+- Round 2, run 51780827838: the head PDF and MIDI files are
+  byte-identical to vDfl, vDflp, and vHbs of round 1; convert reproduces
+  both updates; make --keep-going check on strict-ci with the head
+  merged exits 0; each commit builds as expected; MIDI 52 of 52 and 96
+  of 105 published files have the same notes.  Pushed to #1188 as
+  af75d4ae1.
