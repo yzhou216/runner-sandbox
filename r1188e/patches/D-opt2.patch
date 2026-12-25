@@ -1,0 +1,91 @@
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas-basse-continue.ly w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas-basse-continue.ly
+index 31faeeac29..37c78b3bea 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas-basse-continue.ly
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas-basse-continue.ly
+@@ -2,5 +2,8 @@
+ 
+ % Part basse-continue of part-bc.ly with the Mutopia header
+ \include "DavidEtJonathas-header.ly"
++#(ly:add-option 'part "" "Part to engrave")
++#(ly:add-option 'non-incipit #f "Parts without incipits")
++#(ly:add-option 'use-rehearsal-numbers #f "Rehearsal numbers")
+ #(ly:set-option 'part "basse-continue")
+ \include "Charpentier/Opera/DavidEtJonathas/part-bc.ly"
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas-basse.ly w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas-basse.ly
+index defef03a9c..63eb91d3fa 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas-basse.ly
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas-basse.ly
+@@ -2,5 +2,8 @@
+ 
+ % Part basse of part.ly with the Mutopia header
+ \include "DavidEtJonathas-header.ly"
++#(ly:add-option 'part "" "Part to engrave")
++#(ly:add-option 'non-incipit #f "Parts without incipits")
++#(ly:add-option 'use-rehearsal-numbers #f "Rehearsal numbers")
+ #(ly:set-option 'part "basse")
+ \include "Charpentier/Opera/DavidEtJonathas/part.ly"
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas-dessus1.ly w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas-dessus1.ly
+index d2cd958eba..67f585977d 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas-dessus1.ly
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas-dessus1.ly
+@@ -2,5 +2,8 @@
+ 
+ % Part dessus1 of part.ly with the Mutopia header
+ \include "DavidEtJonathas-header.ly"
++#(ly:add-option 'part "" "Part to engrave")
++#(ly:add-option 'non-incipit #f "Parts without incipits")
++#(ly:add-option 'use-rehearsal-numbers #f "Rehearsal numbers")
+ #(ly:set-option 'part "dessus1")
+ \include "Charpentier/Opera/DavidEtJonathas/part.ly"
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas-dessus2.ly w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas-dessus2.ly
+index cc6edf8056..974a71cdb8 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas-dessus2.ly
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas-dessus2.ly
+@@ -2,5 +2,8 @@
+ 
+ % Part dessus2 of part.ly with the Mutopia header
+ \include "DavidEtJonathas-header.ly"
++#(ly:add-option 'part "" "Part to engrave")
++#(ly:add-option 'non-incipit #f "Parts without incipits")
++#(ly:add-option 'use-rehearsal-numbers #f "Rehearsal numbers")
+ #(ly:set-option 'part "dessus2")
+ \include "Charpentier/Opera/DavidEtJonathas/part.ly"
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas-haute-contre.ly w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas-haute-contre.ly
+index 4f1f0cc7e2..2c265dafc3 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas-haute-contre.ly
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas-haute-contre.ly
+@@ -2,5 +2,8 @@
+ 
+ % Part haute-contre of part.ly with the Mutopia header
+ \include "DavidEtJonathas-header.ly"
++#(ly:add-option 'part "" "Part to engrave")
++#(ly:add-option 'non-incipit #f "Parts without incipits")
++#(ly:add-option 'use-rehearsal-numbers #f "Rehearsal numbers")
+ #(ly:set-option 'part "haute-contre")
+ \include "Charpentier/Opera/DavidEtJonathas/part.ly"
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas-taille.ly w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas-taille.ly
+index 4abc5f06cd..cb61e77648 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas-taille.ly
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas-taille.ly
+@@ -2,5 +2,8 @@
+ 
+ % Part taille of part.ly with the Mutopia header
+ \include "DavidEtJonathas-header.ly"
++#(ly:add-option 'part "" "Part to engrave")
++#(ly:add-option 'non-incipit #f "Parts without incipits")
++#(ly:add-option 'use-rehearsal-numbers #f "Rehearsal numbers")
+ #(ly:set-option 'part "taille")
+ \include "Charpentier/Opera/DavidEtJonathas/part.ly"
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas-voix.ly w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas-voix.ly
+index 74e5156ef8..1e9e0b6972 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas-voix.ly
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/DavidEtJonathas-voix.ly
+@@ -2,5 +2,8 @@
+ 
+ % Part voix of part.ly with the Mutopia header
+ \include "DavidEtJonathas-header.ly"
++#(ly:add-option 'part "" "Part to engrave")
++#(ly:add-option 'non-incipit #f "Parts without incipits")
++#(ly:add-option 'use-rehearsal-numbers #f "Rehearsal numbers")
+ #(ly:set-option 'part "voix")
+ \include "Charpentier/Opera/DavidEtJonathas/part.ly"
