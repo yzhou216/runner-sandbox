@@ -1,0 +1,24 @@
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/part-bc.ly w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/part-bc.ly
+index d41e4329e1..220e49c582 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/part-bc.ly
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/part-bc.ly
+@@ -39,7 +39,6 @@
+ #(ly:set-option 'use-rehearsal-numbers #t)
+ 
+ \include "italiano.ly"
+-#(set-global-staff-size 18)
+ \include "common/common.ily"
+ 
+ \include "Charpentier/Opera/DavidEtJonathas/common.ily"
+diff --git i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/part.ly w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/part.ly
+index ca2c92ed58..b334bb9f20 100644
+--- i/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/part.ly
++++ w/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/part.ly
+@@ -39,7 +39,6 @@
+ #(ly:set-option 'use-rehearsal-numbers #t)
+ 
+ \include "italiano.ly"
+-#(set-global-staff-size 18)
+ \include "common/common.ily"
+ 
+ \include "Charpentier/Opera/DavidEtJonathas/common.ily"

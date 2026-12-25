@@ -1,0 +1,12 @@
+diff --git i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/marks.ily w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/marks.ily
+index 0e7a584e48..ffd217c77e 100644
+--- i/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/marks.ily
++++ w/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/marks.ily
+@@ -35,7 +35,6 @@ markDownBegin = {
+ }
+ 
+ markDownEnd = {
+-  \once \override Score.RehearsalMark.break-visibility = #begin-of-line-invisible
+   \once \override Score.RehearsalMark.direction = #DOWN
+   \once \override Score.RehearsalMark.self-alignment-X = #RIGHT
+   \once \override Score.RehearsalMark.padding = #3
