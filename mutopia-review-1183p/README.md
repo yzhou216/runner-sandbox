@@ -37,3 +37,11 @@ nixpkgs revision of the flake.lock of the reviewed commit.
   \pageBreak, and the staff size: 2/2 to 4/4 (A4/letter), never below
   2/2.  op76-n3 score.pdf on top of n3-b3, every combination of b1, b2,
   b4, and the staff size: letter 1 to 3, A4 0 to 15, never below 1/0.
+- 51859599638: k130 with a reference score of stemless whole-note seconds
+  (ref-seconds.ly) inserted before the first score (states6.json); ok.
+- 51860879470: flaghead.py on that run.  The chord <c'' d''>1 and both
+  \partcombine cases: heads 1.702 ss apart, 0.129 pt shared, as the horn 3
+  and 4 heads of horn3-i.ly:101-102; the two-voice << \\ >> case does not
+  touch.
+- 51859881870: fingstaff.py at the head; no fingering-class glyph touches
+  a staff line in any piece.
