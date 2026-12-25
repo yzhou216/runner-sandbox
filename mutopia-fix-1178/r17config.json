@@ -1,0 +1,92 @@
+[
+ {
+  "piece": "DiabelliA/O149/op149-10",
+  "name": "c67-op149-10",
+  "at": "5c4b8a9b9e8314b67b8e7f1c31320eed53954dc4",
+  "vars": {
+   "marc115": {
+    "op149-10.ly": [
+     [
+      "sub",
+      115,
+      "b2-3^^",
+      "b2-3-^"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "piece": "DiabelliA/O149/op149-14",
+  "name": "c67-op149-14",
+  "at": "5c4b8a9b9e8314b67b8e7f1c31320eed53954dc4",
+  "vars": {
+   "dm227": {
+    "op149-14.ly": [
+     [
+      "sub",
+      227,
+      "s1_\\markup",
+      "s1-\\markup"
+     ]
+    ]
+   },
+   "dm297": {
+    "op149-14.ly": [
+     [
+      "sub",
+      297,
+      "s1_\\markup",
+      "s1-\\markup"
+     ]
+    ]
+   },
+   "dm227-297": {
+    "op149-14.ly": [
+     [
+      "sub",
+      227,
+      "s1_\\markup",
+      "s1-\\markup"
+     ],
+     [
+      "sub",
+      297,
+      "s1_\\markup",
+      "s1-\\markup"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "piece": "DiabelliA/O149/op149-21",
+  "name": "c67-op149-21",
+  "at": "5c4b8a9b9e8314b67b8e7f1c31320eed53954dc4",
+  "vars": {
+   "sgp": {
+    "op149-21.ly": [
+     [
+      "dln",
+      28,
+      "% add space between staves in piano staff"
+     ],
+     [
+      "dln",
+      29,
+      "StaffGrouper #'staff-staff-spacing #'padding = #5"
+     ]
+    ]
+   },
+   "dts": {
+    "op149-21.ly": [
+     [
+      "dln",
+      34,
+      "DynamicTextSpanner #'style = #'none"
+     ]
+    ]
+   }
+  }
+ }
+]
