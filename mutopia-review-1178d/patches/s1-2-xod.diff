@@ -1,0 +1,18 @@
+--- a/ftp/DiabelliA/O163/diabeli.op163.s1-2/diabeli.op163.s1-2.ly	2026-12-24 18:02:36.418669878 -0800
++++ b/ftp/DiabelliA/O163/diabeli.op163.s1-2/diabeli.op163.s1-2.ly	2026-12-24 18:02:36.435669629 -0800
+@@ -430,7 +430,6 @@
+ 
+       \override TextScript #'font-size = #2
+       \override TextScript #'font-shape = #'italic
+-      \override DynamicText #'extra-offset = #'(0 . 2.0)
+       \override Hairpin #'extra-offset = #'(0 . 2.0)
+ 
+       \consists "Skip_event_swallow_translator"
+@@ -476,7 +475,6 @@
+ 
+       \override TextScript #'font-size = #2
+       \override TextScript #'font-shape = #'italic
+-      \override DynamicText #'extra-offset = #'(0 . 2.0)
+       \override Hairpin #'extra-offset = #'(0 . 2.0)
+ 
+       \consists "Skip_event_swallow_translator"

@@ -25,7 +25,7 @@ concurrency:
 env:
   PROJECT: MutopiaProject/MutopiaProject
   HEAD_SHA: 1ab4e4663d3717ac64aa2ee6405f5f57e2c953f3
-  ONLY: ""
+  ONLY: "MozartHornConcerto3@b09cd9182 kv447-appo solace@818608f0c solace-stem diabeli.op163.s1-2@f60b37b54 s1-2-xo s1-2-xod s1-2-xoh diabeli.op163.s1-4@cfa897fcd s1-4-xo s1-4-xod s1-4-xoh diabeli.op163.s2-1@59501ba23 s2-1-xo s2-1-xod s2-1-xoh diabeli.op163.s2-3@59501ba23 s2-3-xo s2-3-xod s2-3-xoh"
   PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-review-1178d
 defaults:

@@ -1,0 +1,20 @@
+--- a/ftp/JoplinS/solace/solace-lys/partTwo.ly	2026-12-24 18:02:37.460654616 -0800
++++ b/ftp/JoplinS/solace/solace-lys/partTwo.ly	2026-12-24 18:02:37.524653679 -0800
+@@ -23,7 +23,7 @@
+   \repeat volta 2 {
+     % 22 - 25
+     <<
+-      { \stemNeutral <f a>8 c32( d e f \stemUp g16)( f8) \tuplet 3/2 { f32 g f } } \\
++      { <f a>8 c32( d e f g16)( f8) \tuplet 3/2 { f32 g f } } \\
+       % ridiculous silent grace notes to prevent extra barline from drawing
+       { \grace { s8.\f } s4 a,8. af16 }
+     >> |
+@@ -33,7 +33,7 @@
+ 
+     % 26 - 29
+     <<
+-      { \stemNeutral <f a>8 c32( d e f \stemUp g16)( f8) \tuplet 3/2 { f32 g f } } \\
++      { <f a>8 c32( d e f g16)( f8) \tuplet 3/2 { f32 g f } } \\
+       { s4\f a,8. af16 }
+     >> |
+     <af f'>16 <g e'> <g e'> <g c e>~<g c e>8 <g bf e> |
