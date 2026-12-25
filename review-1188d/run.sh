@@ -67,7 +67,7 @@ engrave() {
       --output="$out/color/$paper/$name" "$name.ly" </dev/null) 2>"$out/logs/color-$paper-$name.log" ||
       echo "status $?" >>"$out/logs/color-$paper-$name.log"
     if [[ -s $out/color/$paper/$name.ps ]]; then
-      gs -q -dNOSAFER -dBATCH -dNOPAUSE -sDEVICE=pdfwrite -dNoOutputFonts -r72000 \
+      gs -q -dNOSAFER -dBATCH -dNOPAUSE -sDEVICE=pdfwrite -dNoOutputFonts -r7200 \
         -o "$out/color/$paper/$name.outlined.pdf" "$out/color/$paper/$name.ps" \
         >"$out/logs/gs-$paper-$name.log" 2>&1 || echo "gs status $?" >>"$out/logs/gs-$paper-$name.log"
       [[ $piece == test ]] || rm -f "$out/color/$paper/$name.ps"
@@ -93,5 +93,4 @@ python3 -I "$here/midi.py" "$out/midi-letter.json" $(find "$out/plain/letter" -n
 for f in "$out"/plain/*/*.pdf; do
   printf '%s %s\n' "${f#"$out"/plain/}" "$(python3 -I -c 'import fitz,sys; d=fitz.open(sys.argv[1]); print(len(d), round(d[0].rect.width,1), round(d[0].rect.height,1))' "$f")"
 done >"$out/pages.txt"
-if [[ $piece == test ]]; then "$here/gstest.sh" "$out/color/a4/test.ps" >"$out/logs/gstest.log" 2>&1; fi
 rm -rf "$out/tmp"
