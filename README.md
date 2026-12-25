@@ -71,4 +71,7 @@ locale.
   (moon-t), the Tie call of bar 47 removed from the letter file of
   chp-10-01, and the strict check.  The first attempt,
   <https://github.com/yzhou216/runner-sandbox/actions/runs/51726499704>,
-  was cancelled before any job ran, to add chp-10-05.
+  and the second,
+  <https://github.com/yzhou216/runner-sandbox/actions/runs/51727705525>,
+  were cancelled before any job ran, to add chp-10-05 and then to
+  replace its commit.
