@@ -26,8 +26,12 @@ make the commits of the fixed branch.  `strict.json` and `strict/` hold
 the merge of the fixed branch into strict-ci for
 `.github/workflows/mutopia-fix-1178-strict.yml`.  `states5.json`,
 `commits5/`, and `variants5/` hold round 5, and `states6.json` and
-`commits6/` round 6.  `run.json` is the list of states of the last
-run.
+`commits6/` round 6.  `gen7.py` to `gen13.py` write the states of
+rounds 7 to 13 (`statesN.json`, `commitsN/`, and `variantsN/`), from
+`r8config.json` to `r13config.json` where a round has one; `extra10.py`
+writes, from round 10 on, the ink past the end of the staff lines
+(`overrun.tsv`) and the contacts of clef digits (`clefdigit.tsv`) of each
+state.  `run.json` is the list of states of the last run.
 
 ## Runs
 
@@ -85,3 +89,42 @@ run.
    logs hold the 4 cyclic-dependency programming errors of
    beethoven_rondo_op129 and, in that of brahms-vals9, "Fontconfig
    error: No writable cache directories" of the runner.
+10. <https://github.com/yzhou216/runner-sandbox/actions/runs/51719600831>:
+    round 7, the narrowed fingeringOrientations commits, the removal of
+    each kept `\set`, and the spacing settings one at a time after them.
+    Every job passed.
+11. <https://github.com/yzhou216/runner-sandbox/actions/runs/51726288864>:
+    round 8, op149-13, op149-21, solace, diabeli.op163.s1-1, s1-2, and the
+    new spacing commits.  Every job passed.
+12. <https://github.com/yzhou216/runner-sandbox/actions/runs/51757292925>:
+    round 9, the pieces whose commits changed after rounds 7 and 8, at
+    tree 80ec486bd.  It failed: the measurement took an unpinned nixpkgs.
+13. <https://github.com/yzhou216/runner-sandbox/actions/runs/51758896642>:
+    round 9 again, with the nixpkgs of the measurement pinned to
+    1e69be93f906 of rounds 1 to 8.  Every job passed.
+14. <https://github.com/yzhou216/runner-sandbox/actions/runs/51760448774>:
+    strict check of tree 80ec486bd merged into strict-ci at 4c9734611
+    (merged tree addec5192): `make --keep-going check` exits 0, with an
+    empty `build/failed.txt` and `build/glyphs.txt`; the only messages in
+    the piece logs are the 4 cyclic-dependency programming errors of
+    beethoven_rondo_op129.
+15. <https://github.com/yzhou216/runner-sandbox/actions/runs/51762013553>:
+    round 10, the directions of markups and dynamics and a manual beam at
+    the contacts of the head, the ink past the end of the staff lines,
+    and the contacts of clef digits.  Every job passed.
+16. <https://github.com/yzhou216/runner-sandbox/actions/runs/51764784550>:
+    round 11, font commands, the extra-offsets of dynamics and hairpins of
+    DiabelliA/O163, a dash period of KV447, a spanner style of op149-19,
+    and the `\voiceFour` of Fischer_EratoAllemande.  Every job passed.
+17. <https://github.com/yzhou216/runner-sandbox/actions/runs/51795040634>:
+    strict check of tree 6ce10da9b merged into strict-ci at 4c9734611
+    (merged tree a8431c288), with the same result as run 14.
+18. <https://github.com/yzhou216/runner-sandbox/actions/runs/51796528668>:
+    round 12, KV447 without its ragged settings, `short-indent`, or staff
+    size.  Every job passed.
+19. <https://github.com/yzhou216/runner-sandbox/actions/runs/51798118451>:
+    round 13, op149-7 at its new spacing commit, its parent, and the head.
+    Every job passed.
+20. <https://github.com/yzhou216/runner-sandbox/actions/runs/51798118436>:
+    strict check of tree fc0e58598 merged into strict-ci at 4c9734611
+    (merged tree 24fd25cc5), with the same result as run 14.
