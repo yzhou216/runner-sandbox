@@ -11,7 +11,8 @@
 # and runs exact.py on the score and violin1 PDFs, A4 and letter, of the
 # pdfs-STATE artifact of run RUN.  probe.txt lists pages on which probe.py
 # lists the objects right of a given x, and owners.txt states whose
-# accidentals owners.py lists with their note heads.
+# accidentals owners.py lists with their note heads; render.txt gives
+# the windows that render.py renders with MuPDF, Poppler, and Ghostscript.
 name: mutopia review 1183k exact
 on:
   push:
@@ -19,6 +20,7 @@ on:
       - mutopia-review-1183k/exact.txt
       - mutopia-review-1183k/probe.txt
       - mutopia-review-1183k/owners.txt
+      - mutopia-review-1183k/render.txt
 permissions:
   contents: read
   actions: read
@@ -27,6 +29,7 @@ concurrency:
   cancel-in-progress: true
 env:
   PYENV: (builtins.getFlake "github:NixOS/nixpkgs/9166c1c574e359658c018c4a8a852ded7e553a18").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy p.scipy])
+  REND: with (builtins.getFlake "github:NixOS/nixpkgs/9166c1c574e359658c018c4a8a852ded7e553a18").legacyPackages.x86_64-linux; buildEnv { name = "render"; paths = [ (python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.numpy p.scipy])) poppler-utils ghostscript ]; }
   SESSION: sandbox/mutopia-review-1183k
 defaults:
   run:
@@ -112,6 +115,27 @@ jobs:
               done
             done
             wc -l "report/owners/$state.tsv"
+          done
+          # Each line of render.txt reads RUN STATE TAG PDF PAGE PGX PGY PCX
+          # PCY HALF, the nearest points that exact.py gives
+          grep --invert-match '^#' "$SESSION/render.txt" | while read -r run state tag name pno pgx pgy pcx pcy half; do
+            [[ -n $run && -n $state ]] || continue
+            dir="pdfs/$state"
+            if [[ ! -d $dir/dist ]]; then
+              mkdir --parents "$dir"
+              gh run download "$run" --repo "$REPO" --name "pdfs-$state" --dir "$dir" </dev/null
+              tar --extract --file "$dir/pdfs.tar" --directory "$dir"
+            fi
+            unz="unz/$state/$tag"
+            if [[ ! -d $unz ]]; then
+              mkdir --parents "$unz"
+              unzip -q -o "$(find "$dir/dist" -name "$tag-pdfs.zip" | head -n 1)" -d "$unz"
+            fi
+            out="report/render/$state-$tag"
+            mkdir --parents "$out"
+            nix shell --impure --expr "$REND" --command \
+              python3 -I "$SESSION/render.py" "$unz/$name.pdf" "$pno" "$pgx" "$pgy" "$pcx" "$pcy" "$half" "$out" </dev/null
+            cat "$out"/*.txt
           done
           for f in report/*/*.txt; do
             if grep --quiet '^== page' "$f"; then
