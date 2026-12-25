@@ -1,0 +1,57 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Comparison of the master and catalog-keys builds of run 51742476577, and
+# the new check of catalog-keys on the three pieces at master
+name: mutopia review 1218r compare
+on: push
+permissions:
+  actions: read
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: shard-[mc]-*
+          path: shards
+          run-id: 51742476577
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - run: |
+          mkdir -p cmp/m cmp/c
+          for f in shards/shard-m-*/shard.tar; do tar -x -C cmp/m -f "$f"; done
+          for f in shards/shard-c-*/shard.tar; do tar -x -C cmp/c -f "$f"; done
+          bash mutopia-1218r/compare.sh cmp
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: compare
+          path: cmp/report
+  master-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - run: |
+          git init -q repo
+          git -C repo fetch -q --depth 1 https://github.com/MutopiaProject/MutopiaProject 6cf8b654c687601ac4d1142184ace165f72d8cb8 f73fd8005a59a0554078a569ba2b3923f726e474
+          git -C repo checkout -q 6cf8b654c687601ac4d1142184ace165f72d8cb8
+          git -C repo checkout f73fd8005a59a0554078a569ba2b3923f726e474 -- build-aux
+          git -C repo status --short
+      - uses: cachix/install-nix-action@v31
+      - working-directory: repo
+        run: |
+          mkdir -p ../out
+          nix develop --command make SOURCE_URL= PIECES_UNDER="MozartWA/KV299/Mozart-Concerto ElgarE/there-is-sweet-music WadeJF/adeste" pieces 2>&1 | tee ../out/make.txt
+          for p in MozartWA/KV299/Mozart-Concerto ElgarE/there-is-sweet-music WadeJF/adeste; do echo "== $p"; grep -v -e 'Fontconfig' -e '.cache/fontconfig' "build/logs/$p.log"; grep status "build/meta/$p.scm"; done | tee ../out/logs.txt
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: master-check
+          path: out

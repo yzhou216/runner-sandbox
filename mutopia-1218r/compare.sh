@@ -39,7 +39,7 @@ done | tee -a $r/compare.txt
 echo "== logs that differ" | tee -a $r/compare.txt
 (cd m && find build/logs -type f | sort) | while read -r f; do
   [[ -f c/$f ]] || continue
-  cmp -s "m/$f" "c/$f" || { echo "--- $f"; diff "m/$f" "c/$f" | head -20; }
+  if ! diff -q <(grep -v -e "^Fontconfig error" -e "/.cache/fontconfig" -e "^\$" "m/$f") <(grep -v -e "^Fontconfig error" -e "/.cache/fontconfig" -e "^\$" "c/$f") >/dev/null; then echo "--- $f"; diff "m/$f" "c/$f" || true; fi
 done | tee -a $r/compare.txt
 echo "== status counts" | tee -a $r/compare.txt
 for s in m c; do echo "$s: $(grep -rl '(status . failed)' $s/build/meta | wc -l) failed of $(find $s/build/meta -name '*.scm' | wc -l)"; done | tee -a $r/compare.txt

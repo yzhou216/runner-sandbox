@@ -6,7 +6,7 @@
 # head (c), and strict-ci with the PR head merged (s), then make check,
 # a comparison of m and c, and a stamp and rebuild scenario
 name: mutopia review 1218r
-on: push
+on: workflow_dispatch # Ran as 51742476577; later pushes run the compare workflow only
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
