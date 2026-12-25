@@ -1,0 +1,43 @@
+--- a/ftp/DiabelliA/O149/op149-14/op149-14.ly
++++ b/ftp/DiabelliA/O149/op149-14/op149-14.ly
+@@ -23,8 +23,6 @@
+ }
+ 
+ \paper {
+-  % add space between composer and the first staff
+-  markup-system-spacing #'padding = #4
+   ragged-bottom = ##t
+ }
+ \layout {
+@@ -32,6 +30,7 @@
+     \Score
+     % add space between staves in piano staff
+     \override StaffGrouper #'staff-staff-spacing #'padding = #5
++    \override StaffGrouper #'staff-staff-spacing #'basic-distance = #16
+     % stretch measures slightly
+     \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 16)
+   }
+@@ -121,7 +120,6 @@
+   \key f \major
+   \relative c' {
+     \accidentalStyle "modern"
+-    \set fingeringOrientations = #'(left)
+     \repeat volta 2 {
+       r8 <a-1 c-2 f-5> r <a c f> r <a c f>
+       r8 <g-1 bes-2 c-3 e-5>8[ <g bes c e> <g bes c e> ] r <g bes c e>
+@@ -308,7 +306,6 @@
+   \key aes \major
+   \relative c {
+     \accidentalStyle "modern"
+-    \set fingeringOrientations = #'(left)
+     \repeat volta 2 {
+       r8 <f-1 aes-3 c-5>16 <f aes c> <f aes c>8 <f aes c> r <f aes c>
+       r8 <g-2 bes-4 c-5>16 <g bes c> <g bes c>8 <g bes c> r <g bes c>
+@@ -352,7 +349,6 @@
+       aes-2 ees-4 ees4(-> aes8) r
+     }
+     \repeat volta 2 {
+-      \set fingeringOrientations = #'(left)
+       << { e8[-5 <bes'-2 c-1> <bes c> <bes c>8] e,[ <bes' c>8] } \\ { e,2 e4 } >>
+       << { f8[-5 <aes-3 c-1> <aes c> <aes c>8] f[ <aes c>8] } \\ { f2 f4 } >>
+       << { e8[-5 <bes'-2 c-1> <bes c> <bes c>8] e,[ <bes' c>8] } \\ { e,2 e4 } >>

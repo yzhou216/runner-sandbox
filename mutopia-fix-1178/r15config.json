@@ -1,0 +1,221 @@
+[
+ {
+  "piece": "DiabelliA/O149/op149-14",
+  "name": "c05-op149-14",
+  "at": "356dfcd704f2d8048da3e941c5ba628a9b4c28f4",
+  "vars": {
+   "sgp": {
+    "op149-14.ly": [
+     [
+      "dl",
+      "^\\s*% add space between staves in piano staff\\s*$"
+     ],
+     [
+      "dl",
+      "^\\s*\\\\override StaffGrouper #'staff-staff-spacing #'padding = #5"
+     ]
+    ]
+   },
+   "rb": {
+    "op149-14.ly": [
+     [
+      "dl",
+      "^\\s*ragged-bottom = ##t\\s*$"
+     ]
+    ]
+   },
+   "bd-sgp": {
+    "op149-14.ly": [
+     [
+      "dl",
+      "^\\s*\\\\override StaffGrouper #'staff-staff-spacing #'basic-distance = #16"
+     ],
+     [
+      "dl",
+      "^\\s*% add space between staves in piano staff\\s*$"
+     ],
+     [
+      "dl",
+      "^\\s*\\\\override StaffGrouper #'staff-staff-spacing #'padding = #5"
+     ]
+    ]
+   },
+   "bd-rb": {
+    "op149-14.ly": [
+     [
+      "dl",
+      "^\\s*\\\\override StaffGrouper #'staff-staff-spacing #'basic-distance = #16"
+     ],
+     [
+      "dl",
+      "^\\s*ragged-bottom = ##t\\s*$"
+     ]
+    ]
+   },
+   "sgp-rb": {
+    "op149-14.ly": [
+     [
+      "dl",
+      "^\\s*% add space between staves in piano staff\\s*$"
+     ],
+     [
+      "dl",
+      "^\\s*\\\\override StaffGrouper #'staff-staff-spacing #'padding = #5"
+     ],
+     [
+      "dl",
+      "^\\s*ragged-bottom = ##t\\s*$"
+     ]
+    ]
+   },
+   "bd-sgp-rb": {
+    "op149-14.ly": [
+     [
+      "dl",
+      "^\\s*\\\\override StaffGrouper #'staff-staff-spacing #'basic-distance = #16"
+     ],
+     [
+      "dl",
+      "^\\s*% add space between staves in piano staff\\s*$"
+     ],
+     [
+      "dl",
+      "^\\s*\\\\override StaffGrouper #'staff-staff-spacing #'padding = #5"
+     ],
+     [
+      "dl",
+      "^\\s*ragged-bottom = ##t\\s*$"
+     ]
+    ]
+   },
+   "fo": {
+    "op149-14.ly": [
+     [
+      "dl",
+      "^\\s*\\\\set fingeringOrientations"
+     ]
+    ]
+   },
+   "fo-bd": {
+    "op149-14.ly": [
+     [
+      "dl",
+      "^\\s*\\\\set fingeringOrientations"
+     ],
+     [
+      "dl",
+      "^\\s*\\\\override StaffGrouper #'staff-staff-spacing #'basic-distance = #16"
+     ]
+    ]
+   },
+   "fo-sgp": {
+    "op149-14.ly": [
+     [
+      "dl",
+      "^\\s*\\\\set fingeringOrientations"
+     ],
+     [
+      "dl",
+      "^\\s*% add space between staves in piano staff\\s*$"
+     ],
+     [
+      "dl",
+      "^\\s*\\\\override StaffGrouper #'staff-staff-spacing #'padding = #5"
+     ]
+    ]
+   },
+   "fo-rb": {
+    "op149-14.ly": [
+     [
+      "dl",
+      "^\\s*\\\\set fingeringOrientations"
+     ],
+     [
+      "dl",
+      "^\\s*ragged-bottom = ##t\\s*$"
+     ]
+    ]
+   },
+   "fo-bd-sgp": {
+    "op149-14.ly": [
+     [
+      "dl",
+      "^\\s*\\\\set fingeringOrientations"
+     ],
+     [
+      "dl",
+      "^\\s*\\\\override StaffGrouper #'staff-staff-spacing #'basic-distance = #16"
+     ],
+     [
+      "dl",
+      "^\\s*% add space between staves in piano staff\\s*$"
+     ],
+     [
+      "dl",
+      "^\\s*\\\\override StaffGrouper #'staff-staff-spacing #'padding = #5"
+     ]
+    ]
+   },
+   "fo-bd-rb": {
+    "op149-14.ly": [
+     [
+      "dl",
+      "^\\s*\\\\set fingeringOrientations"
+     ],
+     [
+      "dl",
+      "^\\s*\\\\override StaffGrouper #'staff-staff-spacing #'basic-distance = #16"
+     ],
+     [
+      "dl",
+      "^\\s*ragged-bottom = ##t\\s*$"
+     ]
+    ]
+   },
+   "fo-sgp-rb": {
+    "op149-14.ly": [
+     [
+      "dl",
+      "^\\s*\\\\set fingeringOrientations"
+     ],
+     [
+      "dl",
+      "^\\s*% add space between staves in piano staff\\s*$"
+     ],
+     [
+      "dl",
+      "^\\s*\\\\override StaffGrouper #'staff-staff-spacing #'padding = #5"
+     ],
+     [
+      "dl",
+      "^\\s*ragged-bottom = ##t\\s*$"
+     ]
+    ]
+   },
+   "fo-bd-sgp-rb": {
+    "op149-14.ly": [
+     [
+      "dl",
+      "^\\s*\\\\set fingeringOrientations"
+     ],
+     [
+      "dl",
+      "^\\s*\\\\override StaffGrouper #'staff-staff-spacing #'basic-distance = #16"
+     ],
+     [
+      "dl",
+      "^\\s*% add space between staves in piano staff\\s*$"
+     ],
+     [
+      "dl",
+      "^\\s*\\\\override StaffGrouper #'staff-staff-spacing #'padding = #5"
+     ],
+     [
+      "dl",
+      "^\\s*ragged-bottom = ##t\\s*$"
+     ]
+    ]
+   }
+  }
+ }
+]
