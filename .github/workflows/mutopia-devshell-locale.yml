@@ -3,8 +3,9 @@
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 # Engraving of a MutopiaProject piece from a checkout under a directory
-# whose name is not ASCII, in the shell of its flake, before and after the
-# shell sets LC_ALL, with no locale and with en_US.UTF-8 from the host
+# whose name is not ASCII, in the shell of its flake, which sets LC_ALL to
+# C.UTF-8, with no locale, with en_US.UTF-8, and with LANGUAGE=fr from the
+# host
 name: mutopia devshell locale
 on: push
 concurrency:
@@ -18,12 +19,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-latest, macos-14, macos-15, macos-26]
         rev:
-          - name: master
-            sha: 6cf8b654c687601ac4d1142184ace165f72d8cb8
           - name: branch
-            sha: 4db4aed5edfefd53f2ebedf66c79bcb207c545c7
+            sha: 146e3e8ef0052a15e7fc3c1f88eba94b484b9b76
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
     steps:
@@ -57,17 +56,22 @@ jobs:
           # The inner script expands in the shell of nix develop
           # shellcheck disable=SC2016
           inner='
-            echo "LANG=${LANG-unset} LC_ALL=${LC_ALL-unset} LANGUAGE=${LANGUAGE-unset}"
+            env | grep -E "^(LANG|LC_|LANGUAGE)" | sort | tr "\n" " "; echo
             guile -c "(display (setlocale LC_ALL)) (newline)"
             lilypond --loglevel=ERROR --output="$RUNNER_TEMP/w" "$RUNNER_TEMP/w.ly" 2>&1 | head -n 1
             make pieces PIECES_UNDER=AbtF/Vocalise1 BUILD="$RUNNER_TEMP/$1/build" DIST="$RUNNER_TEMP/$1/dist" 2>&1 | tail -n 3
             test -s "$RUNNER_TEMP/$1/dist/ftp/AbtF/Vocalise1/Vocalise1-a4.pdf"
           '
+          # Every locale variable of the runner unset
+          unset_all=(env -u LANG -u LANGUAGE)
+          for var in $(env | sed -n 's/^\(LC_[A-Z_]*\)=.*/\1/p'); do
+            unset_all+=(-u "$var")
+          done
           for v in none en_US.UTF-8 fr; do
             case $v in
-              none) set -- env -u LANG -u LC_ALL -u LANGUAGE ;;
-              fr) set -- env -u LC_ALL LANG=en_US.UTF-8 LANGUAGE=fr ;;
-              *) set -- env -u LC_ALL -u LANGUAGE LANG=$v ;;
+              none) set -- "${unset_all[@]}" ;;
+              fr) set -- "${unset_all[@]}" LANG=en_US.UTF-8 LANGUAGE=fr ;;
+              *) set -- "${unset_all[@]}" LANG=$v ;;
             esac
             {
               echo "== $v"
@@ -79,7 +83,7 @@ jobs:
             } 2>&1 | tee "$GITHUB_WORKSPACE/out/$v.log"
           done
           grep -h RESULT "$GITHUB_WORKSPACE"/out/*.log | tee "$GITHUB_WORKSPACE/out/summary.log"
-          if [ ${{ matrix.rev.name }} = branch ] && grep --quiet FAILED "$GITHUB_WORKSPACE/out/summary.log"; then
+          if grep --quiet FAILED "$GITHUB_WORKSPACE/out/summary.log"; then
             exit 1
           fi
       - if: always()
