@@ -537,5 +537,115 @@
   "head": false,
   "pnc": true,
   "pagediff": true
+ },
+ {
+  "state": "k-it",
+  "sha": "d5b5f64806786dff6b1a2ae71ac781d458cc8808",
+  "piece": "MozartWA/KV130/k130",
+  "kind": "variant",
+  "parent": "k130@d5b5f6480",
+  "patch": "patches/k-it.diff",
+  "head": false,
+  "pnc": true,
+  "pagediff": true
+ },
+ {
+  "state": "k-up",
+  "sha": "d5b5f64806786dff6b1a2ae71ac781d458cc8808",
+  "piece": "MozartWA/KV130/k130",
+  "kind": "variant",
+  "parent": "k130@d5b5f6480",
+  "patch": "patches/k-up.diff",
+  "head": false,
+  "pnc": true,
+  "pagediff": true
+ },
+ {
+  "state": "n1-it",
+  "sha": "d5b5f64806786dff6b1a2ae71ac781d458cc8808",
+  "piece": "HaydnFJ/O76/op76-n1",
+  "kind": "variant",
+  "parent": "n1@4cb71b9a7",
+  "patch": "patches/n1-it.diff",
+  "head": false,
+  "pnc": true,
+  "pagediff": true
+ },
+ {
+  "state": "n1-arco",
+  "sha": "d5b5f64806786dff6b1a2ae71ac781d458cc8808",
+  "piece": "HaydnFJ/O76/op76-n1",
+  "kind": "variant",
+  "parent": "n1@4cb71b9a7",
+  "patch": "patches/n1-arco.diff",
+  "head": false,
+  "pnc": true,
+  "pagediff": true
+ },
+ {
+  "state": "n1-bang",
+  "sha": "d5b5f64806786dff6b1a2ae71ac781d458cc8808",
+  "piece": "HaydnFJ/O76/op76-n1",
+  "kind": "variant",
+  "parent": "n1@4cb71b9a7",
+  "patch": "patches/n1-bang.diff",
+  "head": false,
+  "pnc": true,
+  "pagediff": true
+ },
+ {
+  "state": "n2-it",
+  "sha": "d5b5f64806786dff6b1a2ae71ac781d458cc8808",
+  "piece": "HaydnFJ/O76/op76-n2",
+  "kind": "variant",
+  "parent": "n2@4d62f9cb6",
+  "patch": "patches/n2-it.diff",
+  "head": false,
+  "pnc": true,
+  "pagediff": true
+ },
+ {
+  "state": "n2-up",
+  "sha": "d5b5f64806786dff6b1a2ae71ac781d458cc8808",
+  "piece": "HaydnFJ/O76/op76-n2",
+  "kind": "variant",
+  "parent": "n2@4d62f9cb6",
+  "patch": "patches/n2-up.diff",
+  "head": false,
+  "pnc": true,
+  "pagediff": true
+ },
+ {
+  "state": "n4-it",
+  "sha": "d5b5f64806786dff6b1a2ae71ac781d458cc8808",
+  "piece": "HaydnFJ/O76/op76-n4",
+  "kind": "variant",
+  "parent": "n4@aeb171a11",
+  "patch": "patches/n4-it.diff",
+  "head": false,
+  "pnc": true,
+  "pagediff": true
+ },
+ {
+  "state": "n6-it",
+  "sha": "d5b5f64806786dff6b1a2ae71ac781d458cc8808",
+  "piece": "HaydnFJ/O76/op76-n6",
+  "kind": "variant",
+  "parent": "n6@c97e86567",
+  "patch": "patches/n6-it.diff",
+  "head": false,
+  "pnc": true,
+  "pagediff": true
+ },
+ {
+  "state": "n6-bang",
+  "sha": "d5b5f64806786dff6b1a2ae71ac781d458cc8808",
+  "piece": "HaydnFJ/O76/op76-n6",
+  "kind": "variant",
+  "parent": "n6@c97e86567",
+  "patch": "patches/n6-bang.diff",
+  "head": false,
+  "pnc": true,
+  "pagediff": true
  }
 ]

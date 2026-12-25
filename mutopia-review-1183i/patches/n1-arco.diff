@@ -1,0 +1,39 @@
+diff --git i/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/iv-viola.ily w/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/iv-viola.ily
+index 4474411548..f061d5a26f 100644
+--- i/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/iv-viola.ily
++++ w/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/iv-viola.ily
+@@ -246,7 +246,7 @@ violaFourthMov =  \relative g {
+   | d' fis, d' fis,
+   | d' r r2
+   | <b d>4-\markup { \italic cresc. } r <b d> r
+-  | <b d> r r d'4\ff^\markup { arco }
++  | <b d> r r d'4\ff-\markup { arco }
+   | \tuplet 3/2 { e8[-. d-. c]-. b[-. a-. g]-. fis[-. e-. d]-. c[-. b-. a]-. }
+   | g4 r r2
+   | R1
+diff --git i/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/iv-violin2.ily w/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/iv-violin2.ily
+index 2e87f685de..e5383ff892 100644
+--- i/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/iv-violin2.ily
++++ w/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/iv-violin2.ily
+@@ -246,7 +246,7 @@ violinIIFourthMov =  \relative g' {
+   | fis a fis a
+   | fis a c g
+   | d-\markup { \italic cresc. } b' g d'
+-  | b g' r g\ff^\markup { arco }
++  | b g' r g\ff-\markup { arco }
+   | \tuplet 3/2 { g8[-. fis-. e]-. d[-. c-. b]-. a[-. g-. fis]-. e[-. d-. c]-. }
+   | b4-. d-. g-. d-.
+   | b-. d-. g-. d-.
+diff --git i/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/iv-violoncello.ily w/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/iv-violoncello.ily
+index dc233d6257..ac4ce0fe1d 100644
+--- i/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/iv-violoncello.ily
++++ w/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/iv-violoncello.ily
+@@ -231,7 +231,7 @@ celloFourthMov =  \relative e, {
+   | c' d, c' d,
+   | c' r r2
+   | g4-\markup { \italic cresc. } r g r
+-  | g r r b,\ff^\markup { arco }
++  | g r r b,\ff-\markup { arco }
+   | c r d r
+   | g r r2
+   | R1
