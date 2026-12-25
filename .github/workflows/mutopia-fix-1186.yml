@@ -18,6 +18,8 @@
 # (ncompare.py).  Unless run.txt holds no-repro, the reproduce job runs
 # convert-ly 2.26.0 and nix fmt on the parent of each update commit of
 # updates.txt, and nix fmt at each commit (reproduce.sh, fmtcheck.sh).
+# The measuring Python comes from the nixpkgs of the flake.lock of the
+# project, whose pymupdf 1.28.2 and mupdf 1.28.5 run r9 used as well.
 name: mutopia fix 1186
 on:
   push:
@@ -31,7 +33,7 @@ concurrency:
   cancel-in-progress: true
 env:
   PROJECT: MutopiaProject/MutopiaProject
-  PYENV: (builtins.getFlake "nixpkgs").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
+  PYENV: (builtins.getFlake "github:NixOS/nixpkgs/9166c1c574e359658c018c4a8a852ded7e553a18").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-fix-1186
 defaults:
   run:
