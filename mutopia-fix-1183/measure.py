@@ -254,7 +254,9 @@ def main():
                     if b["cls"] == "flag":
                         sb = flag_source(b["geom"].bounds, b["name"], links) or sb
                     fb = lambda g: ",".join(f"{v:.2f}" for v in g.bounds)
-                    print(key, pno, a["cls"], a["name"], b["cls"], b["name"], f"{c['area']:.4f}", f"{c['dist']:.4f}",
+                    # Two note heads: whether a stem touches both
+                    name_b = b["name"] + ("+stem" if a["cls"] == b["cls"] == "head" and c["shared"] else "")
+                    print(key, pno, a["cls"], a["name"], b["cls"], name_b, f"{c['area']:.4f}", f"{c['dist']:.4f}",
                           *(f"{v:.2f}" for v in c["reg"]), fb(a["geom"]), fb(b["geom"]),
                           sa, sb, text(sa), text(sb), sep="\t", file=ccsv)
             doc.close()

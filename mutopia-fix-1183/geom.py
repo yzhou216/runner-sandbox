@@ -567,15 +567,11 @@ def natural(a, b, contact, shared_stem=False, region=None, staves=None):
     if (ca, cb) in NATURAL:
         return True
     if ca == "head" and cb == "head":
-        # Note heads of a chord or a second, at different pitches, and two
-        # heads merged into one are normal; two heads of one pitch that
-        # overlap without merging count, even where the stems of their two
-        # voices touch both
+        # Two heads merged into one are normal; the other pairs are
+        # written out, with whether they share a stem, for the analysis to
+        # tell the heads of a chord from heads of two voices
         ba, bb = a["geom"].bounds, b["geom"].bounds
-        h = max(ba[3] - ba[1], bb[3] - bb[1])
-        same_pitch = abs((ba[1] + ba[3]) / 2 - (bb[1] + bb[3]) / 2) < 0.2 * h
-        merged = all(abs(u - v) < 0.3 for u, v in zip(ba, bb))
-        return merged or not same_pitch or not (a["geom"].intersection(b["geom"]).area > 0)
+        return all(abs(u - v) < 0.3 for u, v in zip(ba, bb))
     if a["sid"] is not None and a["sid"] == b["sid"] and ca == cb and ca in SPAN_WORDS:
         # Letters or digits of one word, such as "cresc.", "ppp", or "12".
         # LilyPond 2.26 also writes the glyphs of different grobs in one
@@ -666,7 +662,7 @@ def contacts(objs, tol, staves=None):
             continue
         if (a["cls"], a["name"]) > (b["cls"], b["name"]):
             a, b, ga, gb = b, a, gb, ga
-        out.append(dict(a=a, b=b, area=area, dist=dist, reg=reg, center=center))
+        out.append(dict(a=a, b=b, area=area, dist=dist, reg=reg, center=center, shared=bool(stems[i] & stems[j])))
     return out
 
 
