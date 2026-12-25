@@ -1,0 +1,39 @@
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/violin1-i.ly w/ftp/MozartWA/KV130/k130/k130-lys/violin1-i.ly
+index 974ad2d930..d67c798bc5 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/violin1-i.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/violin1-i.ly
+@@ -184,7 +184,7 @@ violinIFirstMov =  \relative f'' {
+   | g r a r bes r g r
+   | f'(\f c) c-. c-. c4 a8\p r
+   | g r a r bes r g r
+-  | \lowerDynamics f(\f c) c-. c-. a'( f) f-.f-.
++  | f(\f c) c-. c-. a'( f) f-.f-.
+ 
+   % 130
+   | c' a c a c a f c
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/violin2-i.ly w/ftp/MozartWA/KV130/k130/k130-lys/violin2-i.ly
+index e95c642175..a651686cd0 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/violin2-i.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/violin2-i.ly
+@@ -163,7 +163,7 @@ violinIIFirstMov =  \relative f' {
+   | e r f r g r e r
+   | f'(\f c) c-. c-. c4-. f,8\p r
+   | e r f r g r e r
+-  | \lowerDynamics f(\f c) c-. c-. a'( f) f-. f-.
++  | f(\f c) c-. c-. a'( f) f-. f-.
+ 
+   % 130
+   | c' a c a c a f c
+diff --git i/ftp/MozartWA/KV130/k130/k130-lys/violin2-iv.ly w/ftp/MozartWA/KV130/k130/k130-lys/violin2-iv.ly
+index eacb13c750..4a1efcee04 100644
+--- i/ftp/MozartWA/KV130/k130/k130-lys/violin2-iv.ly
++++ w/ftp/MozartWA/KV130/k130/k130-lys/violin2-iv.ly
+@@ -277,7 +277,7 @@ violinIIFourthMov =  \relative a' {
+   | f16 f, f f f4: f2:
+   | f: f':
+   | f32[( g a8.)] f4-. e32[( f g8.)] e4-.
+-  | r4 \lowerDynamics c,(\p f a)
++  | r4 c,(\p f a)
+   | a2 \grace {
+     \override Flag.stroke-style = #"grace"
+     c16
