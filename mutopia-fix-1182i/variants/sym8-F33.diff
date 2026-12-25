@@ -1,0 +1,61 @@
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/brass.ly w/ftp/DvorakA/O95/Sym9/Sym9-lys/brass.ly
+index faa3facc3b..e528ef1d55 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/brass.ly
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/brass.ly
+@@ -65,6 +65,7 @@
+ \addQuote "bassoonmF" \keepWithTag#'quote << \bassoonImF \bassoonIImF >>
+ 
+ \paper {
++  system-system-spacing.basic-distance = #18
+   score-markup-spacing.basic-distance = #20
+ }
+ #(define output-suffix "Horn1")
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.ly w/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.ly
+index 5cb9f366da..66807c255d 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.ly
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.ly
+@@ -49,6 +49,7 @@
+ 
+ \paper {
+   #(layout-set-staff-size 20)
++  system-system-spacing.basic-distance = #18
+   score-markup-spacing.basic-distance = #20
+ }
+ #(define output-suffix "Timpani")
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesF.ily w/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesF.ily
+index 57e3041c35..cc6aaa3ded 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesF.ily
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/percussion.notesF.ily
+@@ -14,7 +14,7 @@ conductormF = \relative c {
+   <<
+     s1*33
+     \tag#'score {
+-      s1*32 \scoreBreak \grace s8 % match ViolinI
++      s1*32 \grace s8 % match ViolinI
+       s1*1
+     }
+   >>
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.ly w/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.ly
+index a4c7624364..6f24662f09 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.ly
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/strings.ly
+@@ -48,6 +48,7 @@
+ \addQuote "violamF" \keepWithTag#'quote \violamF
+ 
+ \paper {
++  system-system-spacing.basic-distance = #18
+   score-markup-spacing.basic-distance = #20
+ }
+ #(define output-suffix "Violin1")
+diff --git i/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.ly w/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.ly
+index 7675be11e0..774e257670 100644
+--- i/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.ly
++++ w/ftp/DvorakA/O95/Sym9/Sym9-lys/woods.ly
+@@ -68,6 +68,7 @@
+ 
+ \paper {
+   #(layout-set-staff-size 19)
++  system-system-spacing.basic-distance = #18
+   score-markup-spacing.basic-distance = #20
+ }
+ #(define output-suffix "Flute1")
