@@ -2,6 +2,9 @@
 %%
 %% SPDX-License-Identifier: 0BSD OR CC0-1.0
 
+%% Copy of the lilypond skill's scripts/dump-events.ily, with a duration
+%% guard for events without one.
+
 %% Print every musical event of a score as a tab-separated line on
 %% standard output, without touching the score file.  events.rs loads this
 %% with --define-default=include-settings and reads the lines; to use it
@@ -136,10 +139,10 @@
                    (if (ly:duration? d) (ly:duration->string d) "?"))))
      ((rest-event engraver event)
       (dump-line context "rest" ""  ""
-                 (ly:duration->string (ly:event-property event 'duration))))
+                 (let ((d (ly:event-property event 'duration))) (if (ly:duration? d) (ly:duration->string d) "?"))))
      ((multi-measure-rest-event engraver event)
       (dump-line context "mmrest" "" ""
-                 (ly:duration->string (ly:event-property event 'duration))))
+                 (let ((d (ly:event-property event 'duration))) (if (ly:duration? d) (ly:duration->string d) "?"))))
      ((lyric-event engraver event)
       (dump-line context "lyric" (dump-text (ly:event-property event 'text)) ""
                  (let ((d (ly:event-property event 'duration)))

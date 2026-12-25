@@ -1,11 +1,85 @@
 [
- {"name": "k130", "piece": "MozartWA/KV130/k130", "sha": "0244431b43b269b67ef49490ef1161d2d8d76aee", "patch": "", "pub": 1},
- {"name": "hallelujah", "piece": "HandelGF/hallelujah", "sha": "0244431b43b269b67ef49490ef1161d2d8d76aee", "patch": "", "pub": 1, "plain": 1, "lyrics": "1b772e632c27a196da8d15676cf78046f2fb5286"},
- {"name": "op76-n1", "piece": "HaydnFJ/O76/op76-n1", "sha": "0244431b43b269b67ef49490ef1161d2d8d76aee", "patch": "", "pub": 1},
- {"name": "op76-n2", "piece": "HaydnFJ/O76/op76-n2", "sha": "0244431b43b269b67ef49490ef1161d2d8d76aee", "patch": "", "pub": 1},
- {"name": "op76-n3", "piece": "HaydnFJ/O76/op76-n3", "sha": "0244431b43b269b67ef49490ef1161d2d8d76aee", "patch": "", "pub": 1},
- {"name": "op76-n4", "piece": "HaydnFJ/O76/op76-n4", "sha": "0244431b43b269b67ef49490ef1161d2d8d76aee", "patch": "", "pub": 1, "plain": 1},
- {"name": "op76-n5", "piece": "HaydnFJ/O76/op76-n5", "sha": "0244431b43b269b67ef49490ef1161d2d8d76aee", "patch": "", "pub": 1},
- {"name": "op76-n6", "piece": "HaydnFJ/O76/op76-n6", "sha": "0244431b43b269b67ef49490ef1161d2d8d76aee", "patch": "", "pub": 1},
- {"name": "vivaldi-o3", "piece": "VivaldiA/O3/vivaldi-o3", "sha": "0244431b43b269b67ef49490ef1161d2d8d76aee", "patch": "", "pub": 1}
+ {
+  "name": "k130",
+  "piece": "MozartWA/KV130/k130",
+  "sha": "0244431b43b269b67ef49490ef1161d2d8d76aee",
+  "patch": "",
+  "pub": 1,
+  "shards": 4,
+  "from_run": "51864290231"
+ },
+ {
+  "name": "hallelujah",
+  "piece": "HandelGF/hallelujah",
+  "sha": "0244431b43b269b67ef49490ef1161d2d8d76aee",
+  "patch": "",
+  "pub": 1,
+  "plain": 1,
+  "lyrics": "1b772e632c27a196da8d15676cf78046f2fb5286",
+  "shards": 3
+ },
+ {
+  "name": "op76-n1",
+  "piece": "HaydnFJ/O76/op76-n1",
+  "sha": "0244431b43b269b67ef49490ef1161d2d8d76aee",
+  "patch": "",
+  "pub": 1,
+  "shards": 2,
+  "from_run": "51864290231"
+ },
+ {
+  "name": "op76-n2",
+  "piece": "HaydnFJ/O76/op76-n2",
+  "sha": "0244431b43b269b67ef49490ef1161d2d8d76aee",
+  "patch": "",
+  "pub": 1,
+  "shards": 2,
+  "from_run": "51864290231"
+ },
+ {
+  "name": "op76-n3",
+  "piece": "HaydnFJ/O76/op76-n3",
+  "sha": "0244431b43b269b67ef49490ef1161d2d8d76aee",
+  "patch": "",
+  "pub": 1,
+  "shards": 2,
+  "from_run": "51864290231"
+ },
+ {
+  "name": "op76-n4",
+  "piece": "HaydnFJ/O76/op76-n4",
+  "sha": "0244431b43b269b67ef49490ef1161d2d8d76aee",
+  "patch": "",
+  "pub": 1,
+  "plain": 1,
+  "shards": 2,
+  "from_run": "51864290231"
+ },
+ {
+  "name": "op76-n5",
+  "piece": "HaydnFJ/O76/op76-n5",
+  "sha": "0244431b43b269b67ef49490ef1161d2d8d76aee",
+  "patch": "",
+  "pub": 1,
+  "shards": 2,
+  "from_run": "51864290231"
+ },
+ {
+  "name": "op76-n6",
+  "piece": "HaydnFJ/O76/op76-n6",
+  "sha": "0244431b43b269b67ef49490ef1161d2d8d76aee",
+  "patch": "",
+  "pub": 1,
+  "shards": 2,
+  "from_run": "51864290231"
+ },
+ {
+  "name": "vivaldi-o3",
+  "piece": "VivaldiA/O3/vivaldi-o3",
+  "sha": "0244431b43b269b67ef49490ef1161d2d8d76aee",
+  "patch": "",
+  "pub": 1,
+  "shards": 12,
+  "from_run": "51864290231"
+ }
 ]

@@ -5,7 +5,8 @@
 # Review of MutopiaProject #1183 at its head: engraving with LilyPond
 # 2.26.0, A4 and letter, with point-and-click links; MIDI against the
 # published files; lyric events of hallelujah against the base; and the
-# measurements of review-1183r/measure.py.
+# measurements of review-1183r/measure.py.  A job of review-1183r/jobs.json
+# with from_run takes its engraving from that run.
 name: mutopia review 1183r
 on: push
 concurrency:
@@ -18,31 +19,22 @@ jobs:
   setup:
     runs-on: ubuntu-latest
     outputs:
-      jobs: ${{ steps.read.outputs.jobs }}
-      measure: ${{ steps.read.outputs.measure }}
       engrave: ${{ steps.read.outputs.engrave }}
+      measure: ${{ steps.read.outputs.measure }}
     steps:
       - uses: actions/checkout@v7
       - id: read
         run: |
-          printf 'jobs=%s\n' "$(jq --compact-output . review-1183r/jobs.json)" >>"$GITHUB_OUTPUT"
-          if [[ -f review-1183r/engrave-run.txt ]]; then
-            printf 'engrave=0\n' >>"$GITHUB_OUTPUT"
-          else
-            printf 'engrave=1\n' >>"$GITHUB_OUTPUT"
-          fi
-          if [[ -f review-1183r/measure.py ]]; then
-            printf 'measure=1\n' >>"$GITHUB_OUTPUT"
-          else
-            printf 'measure=0\n' >>"$GITHUB_OUTPUT"
-          fi
+          printf 'engrave=%s\n' "$(jq --compact-output '[.[] | select((.from_run // "") == "")]' review-1183r/jobs.json)" >>"$GITHUB_OUTPUT"
+          printf 'measure=%s\n' "$(jq --compact-output '[.[] | select((.measure // 1) == 1) | . as $j | range(0; .shards) | {name: $j.name, piece: $j.piece, shard: ., shards: $j.shards, from_run: ($j.from_run // "")}]' review-1183r/jobs.json)" >>"$GITHUB_OUTPUT"
+          cat "$GITHUB_OUTPUT"
   engrave:
     needs: setup
-    if: needs.setup.outputs.engrave == '1'
+    if: needs.setup.outputs.engrave != '[]'
     strategy:
       fail-fast: false
       matrix:
-        job: ${{ fromJSON(needs.setup.outputs.jobs) }}
+        job: ${{ fromJSON(needs.setup.outputs.engrave) }}
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
@@ -96,11 +88,13 @@ jobs:
           review-1183r/lyrics.sh '${{ matrix.job.piece }}' '${{ matrix.job.sha }}' out/events-head
           for f in out/events-base/*.events; do
             b=$(basename "$f")
-            if [[ -f out/events-head/$b ]]; then
-              if cmp --silent "$f" "out/events-head/$b"; then
-                echo "same: $b $(grep -c lyric "$f" || true) lyric events"
+            h=out/events-head/$b
+            [[ $b != combined-score.events ]] || h=out/events-head/hallelujah.events
+            if [[ -f $h ]]; then
+              if cmp --silent "$f" "$h"; then
+                echo "same: $b $(wc -l <"$f") events, $(grep -c lyric "$f" || true) lyric"
               else
-                echo "differ: $b"; diff "$f" "out/events-head/$b" | head -20
+                echo "differ: $b"; diff "$f" "$h" | head -20 || true
               fi
             else
               echo "only base: $b"
@@ -116,3 +110,47 @@ jobs:
         with:
           name: eng-${{ matrix.job.name }}
           path: eng-${{ matrix.job.name }}.tar.gz
+  measure:
+    needs: [setup, engrave]
+    if: always() && needs.setup.outputs.measure != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJSON(needs.setup.outputs.measure) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+      - if: matrix.job.from_run == ''
+        uses: actions/download-artifact@v7
+        with:
+          name: eng-${{ matrix.job.name }}
+      - if: matrix.job.from_run != ''
+        uses: actions/download-artifact@v7
+        with:
+          name: eng-${{ matrix.job.name }}
+          run-id: ${{ matrix.job.from_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: measure
+        run: |
+          tar --extract --gzip --file 'eng-${{ matrix.job.name }}.tar.gz'
+          find out/pdf -name '*.pdf' | LC_ALL=C sort | awk -v n='${{ matrix.job.shards }}' -v k='${{ matrix.job.shard }}' '(NR - 1) % n == k' >pdfs.txt
+          cat pdfs.txt
+          mkdir -p meas
+          nix shell --impure --expr '(builtins.getFlake "github:NixOS/nixpkgs/9166c1c574e359658c018c4a8a852ded7e553a18").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf p.shapely p.fonttools p.numpy])' --command bash -c '
+            set -o errexit -o nounset -o pipefail
+            while read -r f; do
+              rel=${f#out/pdf/}
+              mkdir -p "meas/$(dirname "$rel")"
+              python3 -I review-1183r/measure.py "$f" "meas/${rel%.pdf}.json.gz" out/pc-ly
+            done <pdfs.txt
+          ' 2>&1 | tee meas/log.txt
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: meas-${{ matrix.job.name }}-${{ matrix.job.shard }}
+          path: meas
