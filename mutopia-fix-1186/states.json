@@ -1,101 +1,38 @@
 [
  {
-  "state": "DvorakSYMPH7-1-cbbf49a",
-  "sha": "cbbf49afc7682e7af8c14a5e8acd760e79f4c30a",
-  "piece": "DvorakA/O70/DvorakSYMPH7",
+  "state": "SchubertF-D733-1-TroisMarches-1-a098a40",
+  "sha": "a098a401c33da885a3e493f73785471433d4bdbc",
+  "piece": "SchubertF/D733/SchubertF-D733-1-TroisMarches",
   "kind": "commit",
   "parent": "",
   "patch": "",
   "head": false
  },
  {
-  "state": "DvorakSYMPH7-2-e3bda36",
-  "sha": "e3bda36deb28eac695fbc919098bfb4dbaecce35",
-  "piece": "DvorakA/O70/DvorakSYMPH7",
+  "state": "SchubertF-D733-1-TroisMarches-2-ac7af6c",
+  "sha": "ac7af6c56f0526dc198f89868e05d2add6362e10",
+  "piece": "SchubertF/D733/SchubertF-D733-1-TroisMarches",
   "kind": "commit",
-  "parent": "DvorakSYMPH7-1-cbbf49a",
+  "parent": "SchubertF-D733-1-TroisMarches-1-a098a40",
   "patch": "",
   "head": false
  },
  {
-  "state": "DvorakSYMPH7-3-36164ab",
-  "sha": "36164abb07e9980f6cc191a9d89853723cd075af",
-  "piece": "DvorakA/O70/DvorakSYMPH7",
+  "state": "SchubertF-D733-1-TroisMarches-3-5dbb61b",
+  "sha": "5dbb61bfa3c401d325067740167f482d9d3fbbb7",
+  "piece": "SchubertF/D733/SchubertF-D733-1-TroisMarches",
   "kind": "commit",
-  "parent": "DvorakSYMPH7-2-e3bda36",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "DvorakSYMPH7-4-9b3a3aa",
-  "sha": "9b3a3aa9c1f2ada6f328a5956321ef3c79fac98a",
-  "piece": "DvorakA/O70/DvorakSYMPH7",
-  "kind": "commit",
-  "parent": "DvorakSYMPH7-3-36164ab",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "DvorakSYMPH7-5-554775b",
-  "sha": "554775be566801022009df1a3cdb16ffaaf08c2c",
-  "piece": "DvorakA/O70/DvorakSYMPH7",
-  "kind": "commit",
-  "parent": "DvorakSYMPH7-4-9b3a3aa",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "DvorakSYMPH7-6-dbae0fb",
-  "sha": "dbae0fb9dccefcff4f57c7ff2ad87ad52253181a",
-  "piece": "DvorakA/O70/DvorakSYMPH7",
-  "kind": "commit",
-  "parent": "DvorakSYMPH7-5-554775b",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "DvorakSYMPH7-7-f25389f",
-  "sha": "f25389fb557e01e5f1adef2c905f3c81e2cdc456",
-  "piece": "DvorakA/O70/DvorakSYMPH7",
-  "kind": "commit",
-  "parent": "DvorakSYMPH7-6-dbae0fb",
-  "patch": "",
-  "head": false
- },
- {
-  "state": "DvorakSYMPH7-8-66b251b",
-  "sha": "66b251b7dfcfd662f8d52abd5bfc2e42cbc8053c",
-  "piece": "DvorakA/O70/DvorakSYMPH7",
-  "kind": "commit",
-  "parent": "DvorakSYMPH7-7-f25389f",
+  "parent": "SchubertF-D733-1-TroisMarches-2-ac7af6c",
   "patch": "",
   "head": true
  },
  {
-  "state": "MozartK622-h-382ddab",
-  "sha": "382ddabecb039e56c32c6d98bf68943419304e72",
-  "piece": "MozartWA/KV622/MozartK622",
-  "kind": "commit",
-  "parent": "",
-  "patch": "",
-  "head": true
- },
- {
-  "state": "k622-cue",
-  "sha": "382ddabecb039e56c32c6d98bf68943419304e72",
-  "piece": "MozartWA/KV622/MozartK622",
+  "state": "d7331-cl201",
+  "sha": "5dbb61bfa3c401d325067740167f482d9d3fbbb7",
+  "piece": "SchubertF/D733/SchubertF-D733-1-TroisMarches",
   "kind": "variant",
-  "parent": "MozartK622-h-382ddab",
-  "patch": "patches/k622-cue.patch",
-  "head": false
- },
- {
-  "state": "k622-a1dir",
-  "sha": "382ddabecb039e56c32c6d98bf68943419304e72",
-  "piece": "MozartWA/KV622/MozartK622",
-  "kind": "variant",
-  "parent": "MozartK622-h-382ddab",
-  "patch": "patches/k622-a1dir.patch",
+  "parent": "SchubertF-D733-1-TroisMarches-3-5dbb61b",
+  "patch": "patches/d7331-cl201.patch",
   "head": false
  }
 ]
