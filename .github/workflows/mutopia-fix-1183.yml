@@ -31,7 +31,7 @@ env:
   HEAD_SHA: efe2caa6e9982bef6ab35c95bfabb1b4a67eff58
   BASE_SHA: 1b772e632c27a196da8d15676cf78046f2fb5286
   REUSE_RUN: "51846322609"
-  ONLY: "op76-n3-3-f234568 n3-tn"
+  ONLY: "k130-11-efe2caa hallelujah-4-ed5f730 op76-n1-5-0144010 op76-n2-3-74469a4 op76-n3-3-f234568 op76-n4-2-69ac403 op76-n5-4-2c20817 op76-n6-3-b40f036 vivaldi-o3-3-e11bd06"
   PIECES: MozartWA/KV130/k130 HandelGF/hallelujah HaydnFJ/O76 VivaldiA/O3/vivaldi-o3
   IDENTICAL: "a0c74561eacb48e2eb9fb9603a493b209456c7e6:MozartWA/KV130/k130"
   PYENV: (builtins.getFlake "github:NixOS/nixpkgs/9166c1c574e359658c018c4a8a852ded7e553a18").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
@@ -140,6 +140,7 @@ jobs:
           grep --extended-regexp --ignore-case 'warning|error|assertion|programming|compress|not smart' report/piece.log | head -n 60 || true
           if [[ -d work/dist/ftp/$PIECE ]]; then
             nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/measure.py" "work/dist/ftp/$PIECE" report "work/build/ly/$PIECE"
+            nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/linkdump.py" "work/dist/ftp/$PIECE" report/contacts.tsv >report/links.tsv
             if grep --quiet "^$STATE	" "$SESSION/fine.tsv" 2>/dev/null; then
               nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/fine.py" "work/dist/ftp/$PIECE" "$SESSION/fine.tsv" "$STATE" >report/fine.tsv
               cat report/fine.tsv
