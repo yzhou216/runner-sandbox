@@ -1,0 +1,21 @@
+diff --git i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov3/mov3-violin-solo.ily w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov3/mov3-violin-solo.ily
+--- i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov3/mov3-violin-solo.ily
++++ w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov3/mov3-violin-solo.ily
+@@ -131,7 +131,7 @@
+   | b16\( f g, f' b8\) b16\( f g, f' b8\) b16\( f g, f' b8\)
+   \mbreak
+   %85
+-  | bes8-2\(( e,-3) g,-.-1\) c,( g') \fingerNoStaffPad e'_3\upbow bes'-2( a) bes
++  | bes8-2\(( e,-3) g,-.-1\) c,( g') e'_3\upbow bes'-2( a) bes
+   | a16-2\( e f,e' a8\) a16\( e f,e' a8\) a16\( e f,e' a8\)
+   | a16\( d,f,d' a'8\) a16\( d,f,d' a'8\) a16\( d,f,d' a'8\)
+   \mbreak
+@@ -161,7 +161,7 @@
+   | f8\downbow-3\(( e d) ~ d16\) e\(( fis g a b c8) d16\upbow( c b a\))
+   | b16\( c d c b a  g-2 a b a g f\) e\upbow-2\( f g f e d\)
+   %105
+-  | \once\stemUp e16\open\(_\scrUber \fingerUnderSlur \undo\fingerNoStaffPad e-2[ c-4 e-2] \stemUp e8\open\) \repeat unfold 2 { e16\( \stemNeutral e16[ c e] \stemUp e8\) }
++  | \once\stemUp e16\open\(_\scrUber \fingerUnderSlur e-2[ c-4 e-2] \stemUp e8\open\) \repeat unfold 2 { e16\( \stemNeutral e16[ c e] \stemUp e8\) }
+   \mbreak
+   | e16\open\(\cresc \stemNeutral fis-2[ c-3 fis] \stemUp e8\) \repeat unfold 2 { e16\( \stemNeutral fis[ c fis] \stemUp e8\) }
+   | e16\open\( \stemNeutral gis-2[ b,-1 gis'] \stemUp e8\) \repeat unfold 2 { e16\( \stemNeutral gis[ b, gis'] \stemUp e8\) }

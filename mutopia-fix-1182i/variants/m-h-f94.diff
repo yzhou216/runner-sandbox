@@ -1,0 +1,12 @@
+diff --git i/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-piano-2.ly w/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-piano-2.ly
+--- i/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-piano-2.ly
++++ w/ftp/HandelGF/HWV361/hwv361/hwv361-lys/HWV361-piano-2.ly
+@@ -91,7 +91,7 @@
+       % 10
+       | s4 a8 b16 cis d4~ d8 e
+       | e4 fis2 eis4
+-      | s2 \once \override NoteColumn #'force-hshift = #1.6 <a, b>2
++      | s2 <a, b>2
+       | s4. d8 \once \override NoteColumn #'force-hshift = #1.8 e2
+       | d4 cis cis <e fis>
+       | <dis fis> b~ b s4

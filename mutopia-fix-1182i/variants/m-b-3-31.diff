@@ -1,0 +1,16 @@
+diff --git i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov3/mov3-violin-solo.ily w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov3/mov3-violin-solo.ily
+--- i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov3/mov3-violin-solo.ily
++++ w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov3/mov3-violin-solo.ily
+@@ -28,9 +28,9 @@
+ 
+   | c4--( g8^.) g'4.( ~ g4 a,8^.)
+   | b4--( g8^.) f'4.( ~ f4 d8-.)
+-  | \scriptPadHalf e4--( g8-.) e4 \fingerNoStaffPad b8-3\downbow c(\upbow gis a\open)
+-  \mbreak
+-  | d8-2( c d) b'4-- gis8-.\downbow \undo\fingerNoStaffPad \undo\scriptUnderSlur a4--_1\upbow( b8-.)
++  | \scriptPadHalf e4--( g8-.) e4 b8-3\downbow c(\upbow gis a\open)
++  \mbreak
++  | d8-2( c d) b'4-- gis8-.\downbow \undo\scriptUnderSlur a4--_1\upbow( b8-.)
+   %20
+   | e,8-2( d e) a,\open( c-2 e-4) g!( f e\open)
+   | f8-3( e f) d( f a-1) a-2( bes d,)

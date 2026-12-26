@@ -102,6 +102,16 @@
 # after the forced accidentals, hwv361 after the margins), and the breaks
 # of page 2 of the Letter lvb_sonate_111_1 at the base, where it is
 # compressed until the poco ritenente commit.
+# Run 8m, on branch mutopia/2026-12-25-fix-1182i-m: single removals of
+# the BWV1041 fingering settings and the hwv361 force-hshift overrides,
+# whose objects touch under the counting of 19:45Z; the paper and layout
+# settings of the files with compressed pages at the head of their piece
+# (Bach-Duet3, Coriolan, the hwv361 violin part, the quart18 score); the
+# breaks of the second violin of quart18 after the Trio break; and for
+# Sym9, the part breaks of page 4 of the Letter first oboe after commit
+# 91, the alignment, direction, padding and size of the arco, pizz, div
+# and instrument-change markups under whiteout, and the paper settings of
+# the fourth movement.
 name: mutopia fix 1182i
 on:
   push:
@@ -119,7 +129,7 @@ env:
   BASE_SHA: f33528d69107914819039c18d5586985cee05f07
   OLD_HEAD: 1cdb16c7dc6a472fa3b24dcc8f09023ba2aa145e
   STRICT_SHA: 4c973461104fb66b60759197b10afa16b0fdf340
-  ONLY: "v-l-h97-p4pb27 v-l-h97-p4np23 v-l-h97-p4br23 v-l-h97-p4np16 v-l-h97-p3np20 v-l-h97-p3br20 v-l-q73-v226 v-l-q73-v2115 v-l-q73-v2iii170 v-l-lvb-35 v-l-lvb-44 v-l-lvb-51 v-l-d29-35 v-l-d29-36 v-l-d29-38 v-l-d29-39 v-l-d29-40 v-l-d29-42 v-l-d29-43"
+  ONLY: "v-m-b-141 v-m-b-2-34 v-m-b-2-25 v-m-b-2-67 v-m-b-2-68 v-m-b-3-31 v-m-b-3-95 v-m-b-3-134 v-m-h-f44 v-m-h-f94 v-m-h-vlw v-m-h-vtm v-m-h-vbm v-m-h-vlm v-m-h-vi1 v-m-h-vi2 v-m-h-vi3 v-m-h-vi4 v-m-d-pts v-m-d-lw v-m-d-rb v-m-d-rlb v-m-c-ss v-m-c-ind v-m-c-sind v-m-c-pind v-m-c-psind v-m-q-a-v2115 v-m-q-a-v226 v-m-q-h v-m-q-h-ss v-m-s-91-a475 v-m-s-91-l158 v-m-s-91-pad-arco v-m-s-91-pad-pizz v-m-s-91-pad-div v-m-s-91-hal-E v-m-s-91-up-E v-m-s-91-pad-E v-m-s-91-lg-E v-m-s-91-hal-C v-m-s-91-up-C v-m-s-91-pad-C v-m-s-91-lg-C v-m-s-91-hal-F v-m-s-91-up-F v-m-s-91-pad-F v-m-s-91-lg-F v-m-s-91-hal-B v-m-s-91-up-B v-m-s-91-pad-B v-m-s-91-lg-B v-m-s-91-hal-A v-m-s-91-up-A v-m-s-91-pad-A v-m-s-91-lg-A v-m-s-91-hal-Ef v-m-s-91-up-Ef v-m-s-91-pad-Ef v-m-s-91-lg-Ef v-m-s-96-ss v-m-s-96-ind v-m-s-96-sind v-m-s-96-rlb m-s96"
   STRICT_PIECES: ""
   PYENV: (builtins.getFlake "github:NixOS/nixpkgs/9166c1c574e359658c018c4a8a852ded7e553a18").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-fix-1182i

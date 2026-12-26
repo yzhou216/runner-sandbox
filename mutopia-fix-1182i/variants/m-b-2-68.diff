@@ -1,0 +1,12 @@
+diff --git i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov2/mov2-violin-solo.ily w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov2/mov2-violin-solo.ily
+--- i/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov2/mov2-violin-solo.ily
++++ w/ftp/BachJS/BWV1041/bach-bwv1041-part-violin-solo/bach-bwv1041-part-violin-solo-lys/mov2/mov2-violin-solo.ily
+@@ -65,7 +65,7 @@
+   | r2 \tuplet 3/2 { \undo \hideTupletNumber r16\mf \posScriptC g[_3^\downbow\( a\open_\scrOpen] \posScriptD b c_1 d \hideTupletNumber e\) c\( d \scriptUnderSlur e\open_1[ f g\)] }
+   %45
+   | \tuplet 3/2 { a\(\f[ f g] a\) b---2_1 c-- d([ c b)] a-3_4( g f) g\([ e f] g\) \fingerNoStaffPad a---1_4 b-- c([ b a)] g(-4 f e) }
+-  | \tuplet 3/2 { f([ e d)] e-3( d c) } << { \stemDown \fingerNoStaffPad b8.-1\trill c16\upbow c2\downbow } \\ { s8 s8\> s4 s4\! } >>
++  | \tuplet 3/2 { f([ e d)] e-3( d c) } << { \stemDown b8.-1\trill c16\upbow c2\downbow } \\ { s8 s8\> s4 s4\! } >>
+   |\bar "|."
+ }
+ 
