@@ -182,9 +182,18 @@ mutopia/2026-12-24-review-1191.
   and line width removed together lower the score from 29 and 31 to 23
   and 27; the `incipit-width` and `indent` settings of LWV22 and LWV56
   are needed by the incipit code and fail when removed.
-- run P (jobs r-*): r3-h2, the removals after the LWV08 indent, the
+- <https://github.com/yzhou216/runner-sandbox/actions/runs/51871197299>
+  (run P, jobs r-*): r3-h2, the removals after the LWV08 indent, the
   LWV56 score after b55 and b56, and the LWV56 parts after the
   basse-continue chain, each removed alone after the removals before it
   in commit order; the margins of LWV22 and LWV56 together; the heads
   and incipit jobs again with the contact classes and borderline pages
   of the coordinator's 19:45Z, 20:10Z and 20:45Z notes.
+  Cancelled after 3 of its 162 jobs, as the shared runners took about
+  five minutes a job.
+- run Q (jobs r-*, o-h22, o-h56s, and the incipit jobs): the jobs of run
+  P less the `indent = \largeindent` settings of single scenes other
+  than the 12 of the score whose first system lies on a compressed page
+  after the removals before them (the tests of the parts follow for
+  their scenes that start on a compressed page), and less the jobs that
+  repeat a state of another job.
