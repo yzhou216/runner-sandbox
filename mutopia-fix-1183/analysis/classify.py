@@ -55,6 +55,13 @@ def classify(r, ST):
         ox = min(A[2], B[2]) - max(A[0], B[0])
         if abs(dy - ss / 2) < 0.1 * ss and ox < 0.3 * min(A[2] - A[0], B[2] - B[0]):
             return "ok:second"
+    if pair == {"curve", "stem"}:
+        # A slur that LilyPond attaches at the end of a stem, such as a
+        # grace slur at the stem of its main note
+        s = A if a == "stem" else B
+        cy0, cy1 = float(r["y0"]), float(r["y1"])
+        if min(abs(cy0 - s[1]), abs(cy1 - s[3]), abs(cy1 - s[1]), abs(cy0 - s[3])) < 0.1:
+            return "ok:slur-stem-end"
     if pair == {"brtip", "stem"}:
         t, s = (A, B) if a == "brtip" else (B, A)
         if abs(t[0] - s[0]) < 0.3:
