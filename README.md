@@ -128,7 +128,8 @@ locale.
   tupletNumberFormatFunction in bwv1030 and bwv851a (r12-1030-,
   r12-851-).  The scan no longer counts the tip of a bracket at the end
   of its thin line, nor custodes on staff lines.
-- Round 13: the update-applied state before the commits of round 11
+- Round 13, <https://github.com/yzhou216/runner-sandbox/actions/runs/51867879379>:
+  the update-applied state before the commits of round 11
   of each of the 70 pieces (r12-...-0 or r13-...-0), measured with a
   scan that turns a page whose staves are not found upright by the
   quarter turn that puts its clefs at the left (round 12 and before
@@ -144,3 +145,12 @@ locale.
   settings that act on one object (r13j-); each of the 19 commits that
   remove forced accidentals, directions and beams in round 11 on the
   state before it (r13x-); and the two bwv687 variants of round 12.
+- Round 14: the update-applied state before the update commits of the
+  branch rebuilt with the commits of round 12 (r14-...-0), with the same
+  scan as round 13, and on these states the removal of the \shiftOn or
+  the force-hshift override in effect at note heads of two voices that
+  overlap: 5.Inquietude \noteShift (r14h-Inq-ns), bwv544 \shiftOn of the
+  second soprano, alto and tenor (r14h-544-), bwv617, bwv659, bwv662,
+  bwv681 and nr3 \shiftOn (r14h-617-so to r14h-nr3-so) and the
+  force-hshift override of the lower staff of chp-10-01-a4.ly
+  (r14h-chp1-fh).
