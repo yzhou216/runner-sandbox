@@ -1,0 +1,29 @@
+diff --git a/ftp/DiabelliA/O149/op149-9/op149-9.ly b/ftp/DiabelliA/O149/op149-9/op149-9.ly
+index 5649129ea9..b21a5ce371 100644
+--- a/ftp/DiabelliA/O149/op149-9/op149-9.ly
++++ b/ftp/DiabelliA/O149/op149-9/op149-9.ly
+@@ -103,7 +103,6 @@ primoDown =  {
+     \repeat volta 2 {
+       c4(-2 b8 c4 a8)
+       d4.(-1 b)-3
+-      \set fingeringOrientations = #'(left)
+       <c-2 d-1>4. <c d>
+       <b-3 d-1>4. <b d>
+       c4(-2 b8 c4 a8)
+@@ -250,12 +249,12 @@ secondoDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoUp
+-      \applyMusic #unfold-repeats \secondoUp
++      \unfoldRepeats \primoUp
++      \unfoldRepeats \secondoUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoDown
+-      \applyMusic #unfold-repeats \secondoDown
++      \unfoldRepeats \primoDown
++      \unfoldRepeats \secondoDown
+     >>
+   >>
+ 

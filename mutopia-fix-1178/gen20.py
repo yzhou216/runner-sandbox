@@ -48,6 +48,13 @@ old = {}
 for s18 in json.load(open(os.path.join(here, "states18.json"))):
     if s18["n"]:
         old.setdefault((s18["piece"], git("rev-parse", f"{s18['commit']}:ftp/{s18['piece']}").strip()), (s18["state"], s18["pub"]))
+# Commit states of later rounds, given as ROUND=STATES.json in the REUSE
+# environment variable, separated by commas, reused as ROUND/STATE
+for item in filter(None, os.environ.get("REUSE", "").split(",")):
+    tag, path = item.split("=", 1)
+    for s2 in json.load(open(path)):
+        if s2["n"] and not s2.get("reuse"):
+            old.setdefault((s2["piece"], git("rev-parse", f"{s2['commit']}:ftp/{s2['piece']}").strip()), (f"{tag}/{s2['state']}", s2["pub"]))
 states, bypiece = [], {}
 for p in pieces:
     short = p.rsplit("/", 1)[1]

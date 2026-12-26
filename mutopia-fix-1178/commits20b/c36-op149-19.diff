@@ -1,0 +1,37 @@
+diff --git a/ftp/DiabelliA/O149/op149-19/op149-19.ly b/ftp/DiabelliA/O149/op149-19/op149-19.ly
+index 3863e2f914..9e8ae9e606 100644
+--- a/ftp/DiabelliA/O149/op149-19/op149-19.ly
++++ b/ftp/DiabelliA/O149/op149-19/op149-19.ly
+@@ -156,7 +156,6 @@ secondoUp =  {
+   \key f \major
+   \relative c'' {
+     \accidentalStyle "modern"
+-    \set fingeringOrientations = #'(left)
+     \repeat volta 2 {
+       \set Timing.measureLength = #(ly:make-moment 1 8)
+       a8-5-.
+@@ -247,7 +246,6 @@ secondoDown =  {
+       }
+       { d2 }
+     }
+-    \set fingeringOrientations = #'(left)
+     <d-5 f-3 gis-2 b-1>2
+     <d-5 f-3 a-1>2
+ 
+@@ -287,12 +285,12 @@ secondoDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoUp
+-      \applyMusic #unfold-repeats \secondoUp
++      \unfoldRepeats \primoUp
++      \unfoldRepeats \secondoUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoDown
+-      \applyMusic #unfold-repeats \secondoDown
++      \unfoldRepeats \primoDown
++      \unfoldRepeats \secondoDown
+     >>
+   >>
+   \midi {

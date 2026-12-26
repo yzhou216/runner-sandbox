@@ -1,0 +1,56 @@
+diff --git a/ftp/DiabelliA/O149/op149-25/op149-25.ly b/ftp/DiabelliA/O149/op149-25/op149-25.ly
+index 8271c41ace..27fd8eba42 100644
+--- a/ftp/DiabelliA/O149/op149-25/op149-25.ly
++++ b/ftp/DiabelliA/O149/op149-25/op149-25.ly
+@@ -23,10 +23,6 @@
+ }
+ 
+ 
+-\paper {
+-  % add space between composer and the first staff
+-  markup-system-spacing #'padding = #4
+-}
+ \layout {
+   \context {
+     \Score
+@@ -52,7 +48,6 @@ primoUp =  {
+     \override Score.OttavaBracket   #'padding = #2
+     \ottava #1
+     \accidentalStyle "modern"
+-    \set fingeringOrientations = #'(left)
+     \repeat volta 2 {
+       c16(-3 d b c) a8-. r c16(-3 d b c) a8-. r
+       d16(-4 e c d) b8-. r d16(-4 e c d) b8-. r
+@@ -124,7 +119,6 @@ secondoUp =  {
+   \key c \major
+   \relative c' {
+     \accidentalStyle "modern"
+-    \set fingeringOrientations = #'(left)
+     \repeat volta 2 {
+       e8[-3-. d-2-. c]-1-. r e[-. d-. c]-. r
+       b[-4-. a-3-. gis]-.-2 r b[-. a-. gis]-. r
+@@ -156,7 +150,6 @@ secondoDown =  {
+   \key c \major
+   \relative c {
+     \accidentalStyle "modern"
+-    \set fingeringOrientations = #'(left)
+     \repeat volta 2 {
+       a4-3 r8 e'8-. a,4 r8 e'-.
+       e,4 r8 e'-. e,4 r8 e'-.
+@@ -210,12 +203,12 @@ secondoDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoUp
+-      \applyMusic #unfold-repeats \secondoUp
++      \unfoldRepeats \primoUp
++      \unfoldRepeats \secondoUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoDown
+-      \applyMusic #unfold-repeats \secondoDown
++      \unfoldRepeats \primoDown
++      \unfoldRepeats \secondoDown
+     >>
+   >>
+   \midi {

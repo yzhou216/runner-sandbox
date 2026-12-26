@@ -1,0 +1,80 @@
+--- a/ftp/DiabelliA/O149/op149-7/op149-7.ly
++++ b/ftp/DiabelliA/O149/op149-7/op149-7.ly
+@@ -24,7 +24,6 @@
+ 
+ \paper {
+   % add space between composer and the first staff
+-  markup-system-spacing #'padding = #4
+ }
+ \layout {
+   \context {
+@@ -88,7 +87,6 @@
+   \clef treble
+   \relative c'' {
+     \set tupletSpannerDuration = #(ly:make-moment 1 4)
+-    \set fingeringOrientations = #'(left)
+     \repeat volta 2 {
+       <e-3 g-1>2 <e g>
+       <f-2 g-1>4 <f g> <e-3 g-1> <e g>
+@@ -132,7 +130,6 @@
+   \time 4/4
+   \clef bass
+   \relative c' {
+-    \set fingeringOrientations = #'(left)
+     \accidentalStyle "modern"
+     \set tupletSpannerDuration = #(ly:make-moment 1 4)
+     \repeat volta 2 {
+@@ -187,9 +184,9 @@
+     }
+     \repeat volta 2 {
+       g4-1 r g, r
+-      c-3 r c-3^^ e-2^^
++      c-3 r c-3-^ e-2-^
+       g r g, r
+-      c-3 r c-3^^ e-2^^
++      c-3 r c-3-^ e-2-^
+       g r <g, g'> <g g'>8. <g g'>16
+       <g g'>4 r <g g'> <g g'>8. <g g'>16
+       <g g'>8 r <b b'> r <c c'> r <e e'> r
+@@ -229,12 +226,12 @@
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoMarciaUp
+-      \applyMusic #unfold-repeats \secondoMarciaUp
++      \unfoldRepeats \primoMarciaUp
++      \unfoldRepeats \secondoMarciaUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoMarciaDown
+-      \applyMusic #unfold-repeats \secondoMarciaDown
++      \unfoldRepeats \primoMarciaDown
++      \unfoldRepeats \secondoMarciaDown
+     >>
+   >>
+   \midi {
+@@ -323,7 +320,6 @@
+   \key ees \major
+   \clef treble
+   \relative c' {
+-    \set fingeringOrientations = #'(left)
+     \accidentalStyle "modern"
+     \repeat volta 2 {
+       <c-1 ees-3>8-. g'-. g-. g-. c,-1-. g'-. g-. g-.
+@@ -404,12 +400,12 @@
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoTrioUp
+-      \applyMusic #unfold-repeats \secondoTrioUp
++      \unfoldRepeats \primoTrioUp
++      \unfoldRepeats \secondoTrioUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoTrioDown
+-      \applyMusic #unfold-repeats \secondoTrioDown
++      \unfoldRepeats \primoTrioDown
++      \unfoldRepeats \secondoTrioDown
+     >>
+   >>
+ 

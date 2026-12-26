@@ -1,0 +1,41 @@
+[
+ {
+  "piece": "DiabelliA/O149/op149-7",
+  "name": "v20b-op149-7",
+  "before": "605fb9cceae0",
+  "vars": {
+   "msp": {
+    "op149-7.ly": [
+     [
+      "dl",
+      "^\\s*markup-system-spacing #'padding"
+     ]
+    ]
+   },
+   "sgp": {
+    "op149-7.ly": [
+     [
+      "dl",
+      "^\\s*\\\\override StaffGrouper #'staff-staff-spacing #'padding"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "piece": "DiabelliA/O149/op149-25",
+  "name": "v20b-op149-25",
+  "before": "c9f54d996958",
+  "vars": {
+   "sgp": {
+    "op149-25.ly": [
+     [
+      "blkb",
+      "^\\\\layout \\{",
+      "^\\}"
+     ]
+    ]
+   }
+  }
+ }
+]

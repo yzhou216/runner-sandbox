@@ -1,0 +1,45 @@
+diff --git a/ftp/DiabelliA/O149/op149-24/op149-24.ly b/ftp/DiabelliA/O149/op149-24/op149-24.ly
+index 0bad8a27e5..d25d6e9955 100644
+--- a/ftp/DiabelliA/O149/op149-24/op149-24.ly
++++ b/ftp/DiabelliA/O149/op149-24/op149-24.ly
+@@ -53,7 +53,6 @@ primoUp =  {
+     \override Score.OttavaBracket   #'padding = #2
+     \ottava #1
+     \accidentalStyle "modern"
+-    \set fingeringOrientations = #'(left)
+     \repeat volta 2 {
+       \set Timing.measureLength = #(ly:make-moment 1 4)
+       e8.(-5 c16)-3
+@@ -160,7 +159,6 @@ secondoUp =  {
+   \key c \major
+   \relative c' {
+     \accidentalStyle "modern"
+-    \set fingeringOrientations = #'(left)
+     \repeat volta 2 {
+       \set Timing.measureLength = #(ly:make-moment 1 4)
+       r4
+@@ -208,7 +206,6 @@ secondoDown =  {
+   \key c \major
+   \relative c {
+     \accidentalStyle "modern"
+-    \set fingeringOrientations = #'(left)
+     \repeat volta 2 {
+       \set Timing.measureLength = #(ly:make-moment 1 4)
+       r4
+@@ -276,12 +273,12 @@ secondoDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoUp
+-      \applyMusic #unfold-repeats \secondoUp
++      \unfoldRepeats \primoUp
++      \unfoldRepeats \secondoUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoDown
+-      \applyMusic #unfold-repeats \secondoDown
++      \unfoldRepeats \primoDown
++      \unfoldRepeats \secondoDown
+     >>
+   >>
+   \midi {

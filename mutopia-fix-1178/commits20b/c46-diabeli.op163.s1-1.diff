@@ -1,0 +1,69 @@
+diff --git a/ftp/DiabelliA/O163/diabeli.op163.s1-1/diabeli.op163.s1-1.ly b/ftp/DiabelliA/O163/diabeli.op163.s1-1/diabeli.op163.s1-1.ly
+index 5d02bbdfc7..bdeff521dd 100644
+--- a/ftp/DiabelliA/O163/diabeli.op163.s1-1/diabeli.op163.s1-1.ly
++++ b/ftp/DiabelliA/O163/diabeli.op163.s1-1/diabeli.op163.s1-1.ly
+@@ -38,7 +38,6 @@ primoUp =  {
+     \override Score.OttavaBracket   #'padding = #2
+     #(set-octavation 1)
+     #(set-accidental-style 'modern)
+-    \set fingeringOrientations = #'(left)
+     <c-1 e-3 g-5>2 <c e g>4 <c e g>4
+     <d-2 f-4 g-5>4.(\arpeggio f8 d4) r
+     <d f g>2 <d f g>4 <d f g>
+@@ -94,7 +93,6 @@ primoDown =  {
+   \key c \major
+   \relative c'' {
+     #(set-accidental-style 'modern)
+-    \set fingeringOrientations = #'(left)
+ 
+     <c-5 e-3 g-1>2 <c e g>4 <c e g>4
+     <d-4 f-2 g-1>4.(\arpeggio f8 d4) r
+@@ -164,7 +162,6 @@ secondoUp =  {
+   \key c \major
+   \relative c' {
+     #(set-accidental-style 'modern)
+-    \set fingeringOrientations = #'(left)
+ 
+     % First line
+ 
+@@ -230,7 +227,6 @@ secondoDown =  {
+   \key c \major
+   \relative c, {
+     #(set-accidental-style 'modern)
+-    \set fingeringOrientations = #'(left)
+ 
+     % First line
+ 
+@@ -321,7 +317,6 @@ secondoDown =  {
+     \context {
+       \PianoStaff
+       \accepts Dynamics
+-      \override VerticalAlignment #'forced-distance = #7
+     }
+   }
+   \header {
+@@ -368,7 +363,6 @@ secondoDown =  {
+     \context {
+       \PianoStaff
+       \accepts Dynamics
+-      \override VerticalAlignment #'forced-distance = #7
+     }
+   }
+   \header {
+@@ -389,12 +383,12 @@ secondoDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoUp
+-      \applyMusic #unfold-repeats \secondoUp
++      \unfoldRepeats \primoUp
++      \unfoldRepeats \secondoUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoDown
+-      \applyMusic #unfold-repeats \secondoDown
++      \unfoldRepeats \primoDown
++      \unfoldRepeats \secondoDown
+     >>
+   >>
+ 

@@ -1,0 +1,53 @@
+diff --git a/ftp/DiabelliA/O163/diabeli.op163.s2-4/diabeli.op163.s2-4.ly b/ftp/DiabelliA/O163/diabeli.op163.s2-4/diabeli.op163.s2-4.ly
+index f722423555..99a0bb9e89 100644
+--- a/ftp/DiabelliA/O163/diabeli.op163.s2-4/diabeli.op163.s2-4.ly
++++ b/ftp/DiabelliA/O163/diabeli.op163.s2-4/diabeli.op163.s2-4.ly
+@@ -39,7 +39,6 @@ primoUp =  {
+     \override Score.OttavaBracket   #'padding = #2
+     #(set-octavation 1)
+     #(set-accidental-style 'modern)
+-    \set fingeringOrientations = #'(left)
+ 
+     % line 1
+     \repeat "volta" 2 {
+@@ -123,7 +122,6 @@ primoDown =  {
+   \key g \major
+   \relative c'' {
+     #(set-accidental-style 'modern)
+-    \set fingeringOrientations = #'(left)
+ 
+     \repeat "volta" 2 {
+       % line 1
+@@ -419,7 +417,6 @@ secondoDown =  {
+     \context {
+       \PianoStaff
+       \accepts Dynamics
+-      \override VerticalAlignment #'forced-distance = #7
+     }
+   }
+   \header {
+@@ -466,7 +463,6 @@ secondoDown =  {
+     \context {
+       \PianoStaff
+       \accepts Dynamics
+-      \override VerticalAlignment #'forced-distance = #7
+     }
+   }
+   \header {
+@@ -487,12 +483,12 @@ secondoDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoUp
+-      \applyMusic #unfold-repeats \secondoUp
++      \unfoldRepeats \primoUp
++      \unfoldRepeats \secondoUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoDown
+-      \applyMusic #unfold-repeats \secondoDown
++      \unfoldRepeats \primoDown
++      \unfoldRepeats \secondoDown
+     >>
+   >>
+   \midi {
