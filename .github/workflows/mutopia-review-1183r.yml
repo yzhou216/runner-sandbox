@@ -26,7 +26,7 @@ jobs:
       - id: read
         run: |
           printf 'engrave=%s\n' "$(jq --compact-output '[.[] | select((.from_run // "") == "")]' review-1183r/jobs.json)" >>"$GITHUB_OUTPUT"
-          printf 'measure=%s\n' "$(jq --compact-output '[.[] | select((.measure // 1) == 1) | . as $j | range(0; .shards) | {name: $j.name, piece: $j.piece, shard: ., shards: $j.shards, from_run: ($j.from_run // "")}]' review-1183r/jobs.json)" >>"$GITHUB_OUTPUT"
+          printf 'measure=%s\n' "$(jq --compact-output '[.[] | select((.measure // 1) == 1) | . as $j | range(0; .shards) | {name: $j.name, piece: $j.piece, shard: ., shards: $j.shards, files: ($j.files // ""), from_run: ($j.from_run // "")}]' review-1183r/jobs.json)" >>"$GITHUB_OUTPUT"
           cat "$GITHUB_OUTPUT"
   engrave:
     needs: setup
@@ -138,7 +138,7 @@ jobs:
       - name: measure
         run: |
           tar --extract --gzip --file 'eng-${{ matrix.job.name }}.tar.gz'
-          find out/pdf -name '*.pdf' | LC_ALL=C sort | awk -v n='${{ matrix.job.shards }}' -v k='${{ matrix.job.shard }}' '(NR - 1) % n == k' >pdfs.txt
+          find out/pdf -name '*.pdf' | LC_ALL=C sort | grep --extended-regexp -- '${{ matrix.job.files }}' | awk -v n='${{ matrix.job.shards }}' -v k='${{ matrix.job.shard }}' '(NR - 1) % n == k' >pdfs.txt
           cat pdfs.txt
           mkdir -p meas
           nix shell --impure --expr '(builtins.getFlake "github:NixOS/nixpkgs/9166c1c574e359658c018c4a8a852ded7e553a18").legacyPackages.x86_64-linux.python3.withPackages (p: [p.pymupdf p.shapely p.fonttools p.numpy])' --command bash -c '

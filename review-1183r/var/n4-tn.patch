@@ -1,0 +1,30 @@
+SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+
+SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+Variant n4-tn of MutopiaProject at 0244431b43 for the review of #1183.
+
+diff -ru a/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/ii-violin2.ily b/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/ii-violin2.ily
+--- a/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/ii-violin2.ily	2026-12-25 16:34:02.502902773 -0800
++++ b/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/ii-violin2.ily	2026-12-25 16:34:02.502902773 -0800
+@@ -89,7 +89,7 @@
+     as'[-. f-. d!-. bes-. as-. f]-.
+     d[ f as c as f]
+     es[ g b c d es]
+-  } \tupletNum
++  } 
+   | c4 r r
+   | es,2.
+   | <as, d>4. <as d>8[ <as d> <as d> ]
+diff -ru a/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/ii-violoncello.ily b/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/ii-violoncello.ily
+--- a/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/ii-violoncello.ily	2026-12-25 16:34:02.503902754 -0800
++++ b/ftp/HaydnFJ/O76/op76-n4/op76-n4-lys/ii-violoncello.ily	2026-12-25 16:34:02.503902754 -0800
+@@ -92,7 +92,7 @@
+   | d4( cis d)
+   | es2.
+   | d4( cis d)
+-  | \tupletNum
++  | 
+   \repeat unfold 3 {
+     \tuplet 3/2 { es16[( d es g bes g)] }
+     \noTupletNum

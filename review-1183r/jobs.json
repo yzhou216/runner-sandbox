@@ -1,85 +1,137 @@
 [
  {
-  "name": "k130",
+  "name": "k130-it",
   "piece": "MozartWA/KV130/k130",
   "sha": "0244431b43b269b67ef49490ef1161d2d8d76aee",
-  "patch": "",
-  "pub": 1,
-  "shards": 4,
-  "from_run": "51864290231"
+  "patch": "var/k130-it.patch",
+  "pub": 0,
+  "shards": 2,
+  "files": "/k130\\.pdf$|/k130-violin2\\.pdf$"
  },
  {
-  "name": "hallelujah",
-  "piece": "HandelGF/hallelujah",
+  "name": "k130-dir",
+  "piece": "MozartWA/KV130/k130",
   "sha": "0244431b43b269b67ef49490ef1161d2d8d76aee",
-  "patch": "",
-  "pub": 1,
-  "plain": 1,
-  "lyrics": "1b772e632c27a196da8d15676cf78046f2fb5286",
-  "shards": 3
+  "patch": "var/k130-dir.patch",
+  "pub": 0,
+  "shards": 2,
+  "files": "/k130\\.pdf$|/k130-violin2\\.pdf$"
  },
  {
-  "name": "op76-n1",
+  "name": "n1-it",
   "piece": "HaydnFJ/O76/op76-n1",
   "sha": "0244431b43b269b67ef49490ef1161d2d8d76aee",
-  "patch": "",
-  "pub": 1,
+  "patch": "var/n1-it.patch",
+  "pub": 0,
   "shards": 2,
-  "from_run": "51864290231"
+  "files": "/(score|viola|violin1|violin2)\\.pdf$"
  },
  {
-  "name": "op76-n2",
+  "name": "n2-it",
   "piece": "HaydnFJ/O76/op76-n2",
   "sha": "0244431b43b269b67ef49490ef1161d2d8d76aee",
-  "patch": "",
-  "pub": 1,
+  "patch": "var/n2-it.patch",
+  "pub": 0,
   "shards": 2,
-  "from_run": "51864290231"
+  "files": "/(score|violin1|violin2)\\.pdf$"
  },
  {
-  "name": "op76-n3",
-  "piece": "HaydnFJ/O76/op76-n3",
+  "name": "n2-it68",
+  "piece": "HaydnFJ/O76/op76-n2",
   "sha": "0244431b43b269b67ef49490ef1161d2d8d76aee",
-  "patch": "",
-  "pub": 1,
-  "shards": 2,
-  "from_run": "51864290231"
+  "patch": "var/n2-it68.patch",
+  "pub": 0,
+  "shards": 1,
+  "files": "/(score|viola)\\.pdf$"
  },
  {
-  "name": "op76-n4",
+  "name": "n2-it69",
+  "piece": "HaydnFJ/O76/op76-n2",
+  "sha": "0244431b43b269b67ef49490ef1161d2d8d76aee",
+  "patch": "var/n2-it69.patch",
+  "pub": 0,
+  "shards": 1,
+  "files": "/(score|viola)\\.pdf$"
+ },
+ {
+  "name": "n2-dir65",
+  "piece": "HaydnFJ/O76/op76-n2",
+  "sha": "0244431b43b269b67ef49490ef1161d2d8d76aee",
+  "patch": "var/n2-dir65.patch",
+  "pub": 0,
+  "shards": 1,
+  "files": "/(score|violin2)\\.pdf$"
+ },
+ {
+  "name": "n2-dir68",
+  "piece": "HaydnFJ/O76/op76-n2",
+  "sha": "0244431b43b269b67ef49490ef1161d2d8d76aee",
+  "patch": "var/n2-dir68.patch",
+  "pub": 0,
+  "shards": 1,
+  "files": "/(score|viola)\\.pdf$"
+ },
+ {
+  "name": "n2-dir69",
+  "piece": "HaydnFJ/O76/op76-n2",
+  "sha": "0244431b43b269b67ef49490ef1161d2d8d76aee",
+  "patch": "var/n2-dir69.patch",
+  "pub": 0,
+  "shards": 1,
+  "files": "/(score|viola)\\.pdf$"
+ },
+ {
+  "name": "n4-it",
   "piece": "HaydnFJ/O76/op76-n4",
   "sha": "0244431b43b269b67ef49490ef1161d2d8d76aee",
-  "patch": "",
-  "pub": 1,
-  "plain": 1,
+  "patch": "var/n4-it.patch",
+  "pub": 0,
   "shards": 2,
-  "from_run": "51864290231"
+  "files": "/(score|viola|violin1|violin2)\\.pdf$"
  },
  {
-  "name": "op76-n5",
-  "piece": "HaydnFJ/O76/op76-n5",
-  "sha": "0244431b43b269b67ef49490ef1161d2d8d76aee",
-  "patch": "",
-  "pub": 1,
-  "shards": 2,
-  "from_run": "51864290231"
- },
- {
-  "name": "op76-n6",
+  "name": "n6-it",
   "piece": "HaydnFJ/O76/op76-n6",
   "sha": "0244431b43b269b67ef49490ef1161d2d8d76aee",
-  "patch": "",
-  "pub": 1,
+  "patch": "var/n6-it.patch",
+  "pub": 0,
   "shards": 2,
-  "from_run": "51864290231"
+  "files": "/(score|viola|violin2)\\.pdf$"
  },
  {
-  "name": "vivaldi-o3",
-  "piece": "VivaldiA/O3/vivaldi-o3",
+  "name": "n6-bang",
+  "piece": "HaydnFJ/O76/op76-n6",
   "sha": "0244431b43b269b67ef49490ef1161d2d8d76aee",
-  "patch": "",
-  "pub": 1,
-  "shards": 12,
-  "from_run": "51864290231"
+  "patch": "var/n6-bang.patch",
+  "pub": 0,
+  "shards": 2,
+  "files": "/(score|viola|violin1)\\.pdf$"
+ },
+ {
+  "name": "n1-tn",
+  "piece": "HaydnFJ/O76/op76-n1",
+  "sha": "0244431b43b269b67ef49490ef1161d2d8d76aee",
+  "patch": "var/n1-tn.patch",
+  "pub": 0,
+  "shards": 2,
+  "files": ""
+ },
+ {
+  "name": "n3-tn",
+  "piece": "HaydnFJ/O76/op76-n3",
+  "sha": "0244431b43b269b67ef49490ef1161d2d8d76aee",
+  "patch": "var/n3-tn.patch",
+  "pub": 0,
+  "shards": 2,
+  "files": ""
+ },
+ {
+  "name": "n4-tn",
+  "piece": "HaydnFJ/O76/op76-n4",
+  "sha": "0244431b43b269b67ef49490ef1161d2d8d76aee",
+  "patch": "var/n4-tn.patch",
+  "pub": 0,
+  "shards": 2,
+  "files": ""
  }
 ]

@@ -1,0 +1,27 @@
+SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+
+SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+Variant k130-it of MutopiaProject at 0244431b43 for the review of #1183.
+
+diff -ru a/ftp/MozartWA/KV130/k130/k130-lys/violin2-ii.ly b/ftp/MozartWA/KV130/k130/k130-lys/violin2-ii.ly
+--- a/ftp/MozartWA/KV130/k130/k130-lys/violin2-ii.ly	2026-12-25 16:34:02.348905640 -0800
++++ b/ftp/MozartWA/KV130/k130/k130-lys/violin2-ii.ly	2026-12-25 16:34:02.348905640 -0800
+@@ -6,7 +6,7 @@
+   \noTupletBracket
+ 
+   \repeat volta 2 {
+-    f8\p^\markup { \italic { con sordino } } d f
++    f8\p^\markup { { con sordino } } d f
+     | bes4.
+     | \grace {
+       \override Flag.stroke-style = #"grace"
+@@ -150,7 +150,7 @@
+     | R4.*3
+   }
+ 
+-  | bes'8\f^\markup { \italic { senza sord. } } f bes
++  | bes'8\f^\markup { { senza sord. } } f bes
+   | d4 \grace {
+     \override Flag.stroke-style = #"grace"
+     f16

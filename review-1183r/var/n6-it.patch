@@ -1,0 +1,51 @@
+SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+
+SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+Variant n6-it of MutopiaProject at 0244431b43 for the review of #1183.
+
+diff -ru a/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/i-viola.ily b/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/i-viola.ily
+--- a/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/i-viola.ily	2026-12-25 16:34:02.417904355 -0800
++++ b/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/i-viola.ily	2026-12-25 16:34:02.418904337 -0800
+@@ -71,7 +71,7 @@
+     | c8-. r r8. bes16-.
+ 
+     % 60
+-    | as8-. r r8. f16-.-\markup { \italic "dim." }
++    | as8-. r r8. f16-.-\markup { "dim." }
+     | as8-. r r8. d16\p
+     | es4( f
+     | es d)
+diff -ru a/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/i-violin2.ily b/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/i-violin2.ily
+--- a/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/i-violin2.ily	2026-12-25 16:34:02.418904337 -0800
++++ b/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/i-violin2.ily	2026-12-25 16:34:02.418904337 -0800
+@@ -54,7 +54,7 @@
+   }
+ 
+   \repeat volta 2 {
+-    bes'16-\markup { \italic "dolce" }
++    bes'16-\markup { "dolce" }
+     | g4( as)
+     | bes8 r r8. c16
+     | f,4( g)
+@@ -88,7 +88,7 @@
+     | as,8-. r r8. c16-.
+ 
+     % 60
+-    | f,8-. r r8. ces'16-.-\markup { \italic "dim." }
++    | f,8-. r r8. ces'16-.-\markup { "dim." }
+     | d,8-. r r8. ces'16(\p
+     | es,8)[-. r16 bes'(] c,!8)[-. r16 as'(]
+     | bes,8)[-. r16 g'(] as,8)[-. r16 f']
+diff -ru a/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/iv-viola.ily b/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/iv-viola.ily
+--- a/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/iv-viola.ily	2026-12-25 16:34:02.418904337 -0800
++++ b/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/iv-viola.ily	2026-12-25 16:34:02.418904337 -0800
+@@ -204,7 +204,7 @@
+     | es8-. b'-. c-. g-. as-. e-.
+     | f-. es!-. r es-. d-. d'-.
+     | es-. es,-. r g-.-> as-. bes!-.
+-    | c-.\p c,-. c-. c-. c-.-\markup { \italic "cresc." } c-.
++    | c-.\p c,-. c-. c-. c-.-\markup { "cresc." } c-.
+     | c-. c-. c-. c-. c-. c-.
+     | bes-.\fz bes-. bes-. bes-.-\> bes-. bes-.-\!
+ 

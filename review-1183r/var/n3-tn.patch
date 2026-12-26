@@ -1,0 +1,81 @@
+SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+
+SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+Variant n3-tn of MutopiaProject at 0244431b43 for the review of #1183.
+
+diff -ru a/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-viola.ily b/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-viola.ily
+--- a/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-viola.ily	2026-12-25 16:34:02.480903182 -0800
++++ b/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-viola.ily	2026-12-25 16:34:02.480903182 -0800
+@@ -147,7 +147,7 @@
+   | f-. \tuplet 3/2 { g8( f e) } f4-. \tuplet 3/2 { bes,8( a bes) }
+   | c4-. \tuplet 3/2 { d8( c d) } es!4-. d-.
+   | es-. \tuplet 3/2 { f8( es d) } es4-. r
+-  | r2 r4 \tuplet 3/2 { es8( f es) } \tupletNum
++  | r2 r4 \tuplet 3/2 { es8( f es) } 
+   | d4-. g,-. g'-. g-.
+ 
+   % 120
+diff -ru a/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-violin1.ily b/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-violin1.ily
+--- a/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-violin1.ily	2026-12-25 16:34:02.480903182 -0800
++++ b/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-violin1.ily	2026-12-25 16:34:02.480903182 -0800
+@@ -61,7 +61,7 @@
+     | as g2( f4)
+     | \tuplet 3/2 { bes'8\f g f es d c bes as g f es d } \noTupletNum
+     | \tuplet 3/2 { es( d es) g( fis g) bes( a bes) es( d es) }
+-    | \tuplet 3/2 { f b d c bes as g f e f g es } \tupletNum
++    | \tuplet 3/2 { f b d c bes as g f e f g es } 
+     | d4-. \tuplet 3/2 { bes8( a bes) c( bes c) d( c d) } \noTupletNum
+ 
+     % 50
+@@ -112,7 +112,7 @@
+   | a2( bes4) f'-.
+   | ges2( f4) r
+   | R1*4
+-  | r4 \tupletNum \tuplet 3/2 { as8\f bes as ges f es des c bes }
++  | r4 \tuplet 3/2 { as8\f bes as ges f es des c bes }
+ 
+   % 90
+   | as4( des c ges')
+diff -ru a/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-violin2.ily b/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-violin2.ily
+--- a/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-violin2.ily	2026-12-25 16:34:02.481903164 -0800
++++ b/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-violin2.ily	2026-12-25 16:34:02.481903164 -0800
+@@ -75,7 +75,7 @@
+     | f4 r r2
+ 
+     % 60
+-    | \tuplet 3/2 { g'8 as bes as g f es d c bes as g } \tupletNum
++    | \tuplet 3/2 { g'8 as bes as g f es d c bes as g } 
+     | f2( g4 as)
+     | bes r <es, es'> r
+     | <es es'> r <bes' f'> r
+@@ -148,7 +148,7 @@
+   | as-. bes-. as-. \tuplet 3/2 { d,8( c d) }
+   | es4-. \tuplet 3/2 { f8( es f) } g4-. as-.
+   | g-. as-. g-. \tuplet 3/2 { es'8( f es) }
+-  | d4-. \tuplet 3/2 { c8( d c) } \tupletNum b4-. fis-.
++  | d4-. \tuplet 3/2 { c8( d c) } b4-. fis-.
+   | g-. b-. c-. d-.
+ 
+   % 120
+@@ -187,7 +187,7 @@
+   | \tuplet 3/2 { e-. f-. g-. g as! bes bes c des des c bes }
+   | as4 r \tuplet 3/2 { f8( e f) as( g a) }
+   | c4 r \tuplet 3/2 { c,8( b c) g'( fis g) }
+-  | c4 r \tuplet 3/2 { c,8( b c) g'( fis g) } \tupletNum
++  | c4 r \tuplet 3/2 { c,8( b c) g'( fis g) } 
+   | g,4 r fis'' r
+ 
+   % 150
+diff -ru a/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-violoncello.ily b/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-violoncello.ily
+--- a/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-violoncello.ily	2026-12-25 16:34:02.481903164 -0800
++++ b/ftp/HaydnFJ/O76/op76-n3/op76-n3-lys/iv-violoncello.ily	2026-12-25 16:34:02.481903164 -0800
+@@ -79,7 +79,7 @@
+     | \tuplet 3/2 { des'8 es f es des c bes as g f es des } \noTupletNum
+     | \tuplet 3/2 { c es as c b c d, f bes d! d d }
+     | \tuplet 3/2 { es, g bes es es es as, c f as as as }
+-    | \tuplet 3/2 { bes, es g bes bes bes bes, d f bes bes bes } \tupletNum
++    | \tuplet 3/2 { bes, es g bes bes bes bes, d f bes bes bes } 
+     | es,1 ~
+     | es
+     | es, ~

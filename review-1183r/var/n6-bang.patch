@@ -1,0 +1,30 @@
+SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+
+SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+Variant n6-bang of MutopiaProject at 0244431b43 for the review of #1183.
+
+diff -ru a/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/i-viola.ily b/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/i-viola.ily
+--- a/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/i-viola.ily	2026-12-25 16:34:02.424904225 -0800
++++ b/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/i-viola.ily	2026-12-25 16:34:02.424904225 -0800
+@@ -202,7 +202,7 @@
+   | c r8 c
+ 
+   % 170
+-  | g4( a!)
++  | g4( a)
+   | bes r8 bes
+   | f4( g)
+   | as8 es4 c'8
+diff -ru a/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/iv-violin1.ily b/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/iv-violin1.ily
+--- a/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/iv-violin1.ily	2026-12-25 16:34:02.424904225 -0800
++++ b/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/iv-violin1.ily	2026-12-25 16:34:02.424904225 -0800
+@@ -53,7 +53,7 @@
+     | b2(\f c4)
+ 
+     % 40
+-    | b2( bes!4)
++    | b2( bes4)
+     | \acciaccatura d8 c4 bes a
+     | bes r r
+     | r16 f( a c es8) es-. d-. c-.

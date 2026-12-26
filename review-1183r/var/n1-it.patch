@@ -1,0 +1,42 @@
+SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+
+SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+Variant n1-it of MutopiaProject at 0244431b43 for the review of #1183.
+
+diff -ru a/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/i-viola.ily b/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/i-viola.ily
+--- a/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/i-viola.ily	2026-12-25 16:34:02.374905156 -0800
++++ b/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/i-viola.ily	2026-12-25 16:34:02.374905156 -0800
+@@ -53,7 +53,7 @@
+     % 40
+     | g2\fz d4-. d-.
+     | f2(\ff d)
+-    | e r4 dis4-.-\markup { \italic poco \dynamic f }
++    | e r4 dis4-.-\markup { poco \dynamic f }
+     | e2( cis)
+     | d4( gis a) r
+     | g!( e fis2)
+diff -ru a/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/i-violin1.ily b/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/i-violin1.ily
+--- a/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/i-violin1.ily	2026-12-25 16:34:02.374905156 -0800
++++ b/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/i-violin1.ily	2026-12-25 16:34:02.374905156 -0800
+@@ -48,7 +48,7 @@
+     % 40
+     | d8-\fz-( bes-) g-. d-. d'4-. d-.
+     | d8-\ff-( cis d e-) f-( e f d-)
+-    | cis-( e-) cis-. a-. a,4-. b'-.-\markup { \italic poco \dynamic { f } }
++    | cis-( e-) cis-. a-. a,4-. b'-.-\markup { poco \dynamic { f } }
+     | g-( e a-) g8-. e-.
+     | d4-( fis e-) cis8-. a-.
+     | e'4-( g fis-) d8-. a-.
+diff -ru a/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/i-violin2.ily b/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/i-violin2.ily
+--- a/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/i-violin2.ily	2026-12-25 16:34:02.374905156 -0800
++++ b/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/i-violin2.ily	2026-12-25 16:34:02.375905137 -0800
+@@ -48,7 +48,7 @@
+     | g2\fz g,4-. g'-.
+     | g2\fz g,4-. g'-.
+     | gis1\ff(
+-    | a2) r4 fis,-.-\markup { \italic poco \dynamic f }
++    | a2) r4 fis,-.-\markup { poco \dynamic f }
+     | g2( e)
+     | fis4( d' cis) r
+     | cis2( d)
