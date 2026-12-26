@@ -1,7 +1,7 @@
-From 898b2985876e7a293d1ecc4dccfb7b8ea7afbe68 Mon Sep 17 00:00:00 2001
+From 756993115d98860a805ff373c4ab64c0c1e97122 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:17:51 -0800
-Subject: [PATCH 001/255] BachJS/BWV36b/bwv0036b: write \version "2.19.47"
+Subject: [PATCH 001/253] BachJS/BWV36b/bwv0036b: write \version "2.19.47"
 
 The ten files that LilyPond engraves, bwv0036b_conductor.ly,
 bwv0036b_continuo.ly, bwv0036b_flute.ly, bwv0036b_midi.ly,
@@ -133,10 +133,10 @@ index 3bbcafe65a..83819356c4 100644
 2.56.1
 
 
-From c0ff32e7d4a298593b849400222fbadfd97e1014 Mon Sep 17 00:00:00 2001
+From eee895b864380cbfa357d06daaded2aa3cb78df4 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:37:30 -0800
-Subject: [PATCH 002/255] BachJS/BWV36b/bwv0036b: remove the Mark_engraver of
+Subject: [PATCH 002/253] BachJS/BWV36b/bwv0036b: remove the Mark_engraver of
  each staff
 
 The staff definitions of common/ consist Mark_engraver and
@@ -433,10 +433,10 @@ index 1720d3fe4f..b38932dd17 100644
 2.56.1
 
 
-From 7ce10282fd1c0fbd8346cd1bc07fe3d596596474 Mon Sep 17 00:00:00 2001
+From 252fc531291b7690ddd5ef31f413d86ca6657e3a Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:37:30 -0800
-Subject: [PATCH 003/255] BachJS/BWV36b/bwv0036b: remove the marks of the
+Subject: [PATCH 003/253] BachJS/BWV36b/bwv0036b: remove the marks of the
  bottom staff
 
 The conductor and vocal scores add marks to the bottom staff of some
@@ -536,10 +536,10 @@ index 6143177fb7..ef61bb8d16 100644
 2.56.1
 
 
-From 9c7ca7b6ea60331b99fa7b4e0844764ea902ef9a Mon Sep 17 00:00:00 2001
+From b93001659152c6bb07b8c7006691c87bad2a32c1 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:37:30 -0800
-Subject: [PATCH 004/255] BachJS/BWV36b/bwv0036b: remove the letter paper size
+Subject: [PATCH 004/253] BachJS/BWV36b/bwv0036b: remove the letter paper size
 
 common/cantataStyle.ily sets the paper size to letter, so that the A4
 PDFs of the build, like those of the old site, have letter pages.
@@ -569,10 +569,10 @@ index 3b382741cf..159099fbad 100644
 2.56.1
 
 
-From 685f03f2268ff9c13a54a50197cf09970aba41a9 Mon Sep 17 00:00:00 2001
+From 22f6d8eb49e8919d69d198dd6efadf4e14bd8c60 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 05:34:01 -0800
-Subject: [PATCH 005/255] BachJS/BWV36b/bwv0036b: remove the system-count
+Subject: [PATCH 005/253] BachJS/BWV36b/bwv0036b: remove the system-count
  settings
 
 Twelve bookparts set system-count in a \paper block of their own: 5 for
@@ -751,10 +751,10 @@ index 6793e52096..f4da36bec6 100644
 2.56.1
 
 
-From c448d01db0f9b3156d72f15daee217a74ad437b3 Mon Sep 17 00:00:00 2001
+From b491f1cd16797f93ca3902edc9553050256a5602 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 05:34:01 -0800
-Subject: [PATCH 006/255] BachJS/BWV36b/bwv0036b: remove min-systems-per-page
+Subject: [PATCH 006/253] BachJS/BWV36b/bwv0036b: remove min-systems-per-page
  of the vocal score
 
 The bookparts of movements 1 and 8 of the vocal score set
@@ -800,10 +800,10 @@ index f4da36bec6..9743008449 100644
 2.56.1
 
 
-From d8e3f0587417ce083307830db81e2d60816e35c0 Mon Sep 17 00:00:00 2001
+From a44599067fb48a292164c7e4da6ff7bc0bd4aaa4 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:17:05 -0800
-Subject: [PATCH 007/255] BachJS/BWV36b/bwv0036b: remove the offset of
+Subject: [PATCH 007/253] BachJS/BWV36b/bwv0036b: remove the offset of
  schleifer
 
 \schleifer of common/definitions.ily draws a schleifer as the accidental
@@ -926,10 +926,10 @@ index 43c915caf6..8dbd6ae4ff 100644
 2.56.1
 
 
-From 22ef712244f23829916a297b0f4e81cfbe1516cb Mon Sep 17 00:00:00 2001
+From e8ead3b138204dda1386d3a4cf3097a7d1152d6e Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:17:19 -0800
-Subject: [PATCH 008/255] BachJS/BWV36b/bwv0036b: remove the lyric font
+Subject: [PATCH 008/253] BachJS/BWV36b/bwv0036b: remove the lyric font
 
 common/cantataStyle.ily sets the font of LyricText to Linux Libertine O
 in every score.  Remove the override, so that the lyrics use the default
@@ -960,10 +960,10 @@ index 159099fbad..cecf9048ab 100644
 2.56.1
 
 
-From c3f0f0ee9ca57ac9b95c7fc782689656afb47638 Mon Sep 17 00:00:00 2001
+From 652a6fe4d48d31493b07a2b28fbbdd65096992b1 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Fri, 25 Dec 2026 05:42:22 -0800
-Subject: [PATCH 009/255] BachJS/BWV36b/bwv0036b: remove the tuplet number font
+Subject: [PATCH 009/253] BachJS/BWV36b/bwv0036b: remove the tuplet number font
 
 common/cantataStyle.ily sets the font of TupletNumber to Linux Libertine
 O Bold Italic in every score.  Remove the override, so that the tuplet
@@ -993,10 +993,10 @@ index cecf9048ab..ed539e0c39 100644
 2.56.1
 
 
-From 7526672e1e3fd43c8eeb8c83e663376e7be46938 Mon Sep 17 00:00:00 2001
+From e61f930fa9b1422177247d5e85f7badeb9566f33 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Fri, 25 Dec 2026 06:18:41 -0800
-Subject: [PATCH 010/255] BachJS/BWV36b/bwv0036b: remove \modTieTwo
+Subject: [PATCH 010/253] BachJS/BWV36b/bwv0036b: remove \modTieTwo
 
 common/definitions.ily defines \modTieTwo, which gives a tie a fixed shape with \shape, and parts/bwv0036b_01.ily applies it to five ties of the keyboard part of movement 1, which the vocal score prints.  In LilyPond 2.26.0 one of them, the tie from "fis_~" in line 1140 to "<fis b>8", touches the beam of "<fis b>8" on both papers.  Remove the function and its five uses.
 
@@ -1072,10 +1072,10 @@ index ef61bb8d16..c61129c7e2 100644
 2.56.1
 
 
-From 05f83a7a3200d959fab258addf58bb5dfac71f43 Mon Sep 17 00:00:00 2001
+From 35961575750ae173d81857c91b1aad0bcbfc94d0 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Fri, 25 Dec 2026 06:18:53 -0800
-Subject: [PATCH 011/255] BachJS/BWV36b/bwv0036b: remove the tuplet number
+Subject: [PATCH 011/253] BachJS/BWV36b/bwv0036b: remove the tuplet number
  offset of \modBeam
 
 \modBeam of common/definitions.ily sets the positions of a beam and, with \once \override TupletNumber.Y-offset, the height of a tuplet number that starts at the same moment.  In the keyboard part of movement 1, which the vocal score prints, it places the numbers of the triplets "<a e'> d cis" of lines 1149 and 1171 of parts/bwv0036b_01.ily on a staff line in LilyPond 2.26.0, on both papers.  Remove the Y-offset override.
@@ -1101,10 +1101,10 @@ index f483831783..d539152e69 100644
 2.56.1
 
 
-From 5d178fb7643d9412dc416587bd09f327f6716afe Mon Sep 17 00:00:00 2001
+From 6085beebe7a74c415c849470340e64c12b5fd57f Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Fri, 25 Dec 2026 06:19:03 -0800
-Subject: [PATCH 012/255] BachJS/BWV36b/bwv0036b: remove \modBeam
+Subject: [PATCH 012/253] BachJS/BWV36b/bwv0036b: remove \modBeam
 
 \modBeam of common/definitions.ily, which now only sets the positions of a beam, is applied to 53 beams of the keyboard part of movement 1, which the vocal score prints.  In LilyPond 2.26.0 the beam that it places in line 1140 of parts/bwv0036b_01.ily touches the tie from "fis_~" to "<fis b>8" on both papers.  Remove the function and its uses.
 
@@ -1353,10 +1353,10 @@ index c61129c7e2..c2cc8e7951 100644
 2.56.1
 
 
-From c440be544c7068cef1dbd7bbf157fea65eeec44c Mon Sep 17 00:00:00 2001
+From 781777ba8402a594c39d71ac1388b21edfa28ff6 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Fri, 25 Dec 2026 10:47:39 -0800
-Subject: [PATCH 013/255] BachJS/BWV36b/bwv0036b: remove \modStemShift
+Subject: [PATCH 013/253] BachJS/BWV36b/bwv0036b: remove \modStemShift
 
 \modStemShift of common/definitions.ily sets the Y-offset of a stem and moves its note column left with NoteColumn.force-hshift, and parts/bwv0036b_01.ily applies it to 35 chords of the keyboard part of movement 1, which the vocal score prints.  Remove the function and its uses.
 
@@ -1548,10 +1548,10 @@ index c2cc8e7951..d7a0b58afe 100644
 2.56.1
 
 
-From 31031de35d6fceaf96dfc6701891613065cd1148 Mon Sep 17 00:00:00 2001
+From bb30f888902ae6fd25eff5a9102aef62b74a6a39 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Fri, 25 Dec 2026 10:47:40 -0800
-Subject: [PATCH 014/255] BachJS/BWV36b/bwv0036b: remove \modStem
+Subject: [PATCH 014/253] BachJS/BWV36b/bwv0036b: remove \modStem
 
 \modStem of common/definitions.ily sets the Y-offset of a stem, and parts/bwv0036b_01.ily applies it to 22 notes and chords of the keyboard part of movement 1, which the vocal score prints.  Remove the function and its uses.
 
@@ -1720,10 +1720,10 @@ index d7a0b58afe..8cfd665969 100644
 2.56.1
 
 
-From f974e9b94a1bf0299ef73725c69bac89231fa10a Mon Sep 17 00:00:00 2001
+From 285543767221f8b105230653fcbcb5a5c05b4df6 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
-Date: Fri, 25 Dec 2026 15:57:53 -0800
-Subject: [PATCH 015/255] BachJS/BWV36b/bwv0036b: remove the tie directions of
+Date: Fri, 25 Dec 2026 16:20:14 -0800
+Subject: [PATCH 015/253] BachJS/BWV36b/bwv0036b: remove the tie directions of
  bars 53 and 55
 
 TODO
@@ -1751,10 +1751,10 @@ index 8cfd665969..c4e643455a 100644
 2.56.1
 
 
-From c1f4bb91adb9d7a9bd798da143f264ea21b0ed9a Mon Sep 17 00:00:00 2001
+From fdfdd9f7f872dd8eed0dd9d96ae0a1988afb1855 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 15 Dec 2026 04:29:40 -0800
-Subject: [PATCH 016/255] BachJS/BWV36b/bwv0036b: update to LilyPond 2.26
+Subject: [PATCH 016/253] BachJS/BWV36b/bwv0036b: update to LilyPond 2.26
 
 Run convert-ly --edit of LilyPond 2.26.0 on every LilyPond file of the
 piece, as build-aux/engrave-piece.sh does at build time:
@@ -2301,10 +2301,10 @@ index 8dbd6ae4ff..eb9b257bb9 100644
 2.56.1
 
 
-From 81932866a1e0aeae9fdd0d7f42b09d59b94001d6 Mon Sep 17 00:00:00 2001
+From 44602e692b6dc2c32476dfc427205ff814a0b3f2 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:37:34 -0800
-Subject: [PATCH 017/255] BachJS/BWV542/bwv542: remove set-script-property
+Subject: [PATCH 017/253] BachJS/BWV542/bwv542: remove set-script-property
 
 set-script-property sets avoid-slur of a script to outside by looking up
 default-script-alist with a string key.  default-script-alist of
@@ -2338,10 +2338,10 @@ index d3c1c81433..1354642bd2 100644
 2.56.1
 
 
-From 3bd3e5d16ad4b9e29aeec9e5f1f5118801aad76d Mon Sep 17 00:00:00 2001
+From bf1f14b340977b8e96487d11a954ccb0b78e036d Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 05:28:02 -0800
-Subject: [PATCH 018/255] BachJS/BWV542/bwv542: remove the stem length of the
+Subject: [PATCH 018/253] BachJS/BWV542/bwv542: remove the stem length of the
  alto in bar 37
 
 In bar 37 of the fantasia, the beamed eighths c and h of the alto
@@ -2370,10 +2370,10 @@ index 1354642bd2..cb0521e871 100644
 2.56.1
 
 
-From 3e078d4c2d03322a743a16c114fd7bfec4e84d79 Mon Sep 17 00:00:00 2001
+From 3d2173f6b7baa5a4d573b3adf9719644fde00dd2 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 09:55:39 -0800
-Subject: [PATCH 019/255] BachJS/BWV542/bwv542: use \voiceOne and \voiceTwo for
+Subject: [PATCH 019/253] BachJS/BWV542/bwv542: use \voiceOne and \voiceTwo for
  stem directions
 
 \halsup, \halsdown, and \halsneutral set the stem, tie, and slur
@@ -2485,10 +2485,10 @@ index cb0521e871..11c2d70463 100644
 2.56.1
 
 
-From f535b72feb18b73089c6a44a5c24de000df3f1bf Mon Sep 17 00:00:00 2001
+From c7b0957a56ac85a543f899214cadb3a1829dd6fa Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 09:56:00 -0800
-Subject: [PATCH 020/255] BachJS/BWV542/bwv542: remove two stem directions of
+Subject: [PATCH 020/253] BachJS/BWV542/bwv542: remove two stem directions of
  bars 6 and 114
 
 In bar 6 of the fantasia, \halsup sets the stems of the soprano up in
@@ -2532,37 +2532,10 @@ index 11c2d70463..d5e4b1fe49 100644
 2.56.1
 
 
-From a2b8b3d91321f4dbfba0089bd29086069e6ec19f Mon Sep 17 00:00:00 2001
+From 5710d3912dae52616c920152ee747564bb00cb48 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
-Date: Fri, 25 Dec 2026 15:58:03 -0800
-Subject: [PATCH 021/255] BachJS/BWV542/bwv542: remove the break after bar 4
-
-TODO
----
- ftp/BachJS/BWV542/bwv542/bwv542.ly | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/ftp/BachJS/BWV542/bwv542/bwv542.ly b/ftp/BachJS/BWV542/bwv542/bwv542.ly
-index d5e4b1fe49..4390f89b7b 100644
---- a/ftp/BachJS/BWV542/bwv542/bwv542.ly
-+++ b/ftp/BachJS/BWV542/bwv542/bwv542.ly
-@@ -73,7 +73,7 @@ sopranForte = {
-     g8~[\mordent g32 b a g] fis[ g fis g g16.\prallprall \times 2/3 { fis64 g a] }
-     es8~[ es32 f es d] c[ d c d d16.\prallprall \times 2/3 { c64 d es] }
-     h8[ g32 h a! g] d'[ c h f' es d as' g] f8[ es32 d c h!] c[ g c d es c d es]
--    g,8[ fis32 a c es] d[ c c'16~ c32 b! a g] fis[ g a c, d es a, b] c[ fis,! g a c, es d c] \break
-+    g,8[ fis32 a c es] d[ c c'16~ c32 b! a g] fis[ g a c, d es a, b] c[ fis,! g a c, es d c]
-     b32 \unten g[ fis g a b] \oben c d es c \unten g[ a h c] \oben d es
-     f! d \unten g,[ h c d] \oben es f g es \unten c[ h! c]\oben es f g
-     %% Takt  5 ==================================================
--- 
-2.56.1
-
-
-From 588b367300a2963d206fa8e0dc15355033882619 Mon Sep 17 00:00:00 2001
-From: Yiyu Zhou <yiyu@yiyuzhou.io>
-Date: Fri, 25 Dec 2026 15:58:07 -0800
-Subject: [PATCH 022/255] BachJS/BWV542/bwv542: remove the global staff size
+Date: Fri, 25 Dec 2026 16:20:21 -0800
+Subject: [PATCH 021/253] BachJS/BWV542/bwv542: remove the global staff size
 
 TODO
 ---
@@ -2570,7 +2543,7 @@ TODO
  1 file changed, 1 deletion(-)
 
 diff --git a/ftp/BachJS/BWV542/bwv542/bwv542.ly b/ftp/BachJS/BWV542/bwv542/bwv542.ly
-index 4390f89b7b..466c90d533 100644
+index d5e4b1fe49..c0d08a2b20 100644
 --- a/ftp/BachJS/BWV542/bwv542/bwv542.ly
 +++ b/ftp/BachJS/BWV542/bwv542/bwv542.ly
 @@ -33,7 +33,6 @@
@@ -2585,10 +2558,10 @@ index 4390f89b7b..466c90d533 100644
 2.56.1
 
 
-From af788862fbc65aa28a6709644eb8a167f2e20941 Mon Sep 17 00:00:00 2001
+From e8248ae59737ecd775f2010eba7e74ef607a655d Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 15 Dec 2026 04:29:40 -0800
-Subject: [PATCH 023/255] BachJS/BWV542/bwv542: update to LilyPond 2.26
+Subject: [PATCH 022/253] BachJS/BWV542/bwv542: update to LilyPond 2.26
 
 Run convert-ly --edit of LilyPond 2.26.0 on bwv542.ly, from 2.10.23, as
 build-aux/engrave-piece.sh does at build time, and nix fmt.
@@ -2597,7 +2570,7 @@ build-aux/engrave-piece.sh does at build time, and nix fmt.
  1 file changed, 43 insertions(+), 48 deletions(-)
 
 diff --git a/ftp/BachJS/BWV542/bwv542/bwv542.ly b/ftp/BachJS/BWV542/bwv542/bwv542.ly
-index 466c90d533..e6d5786033 100644
+index c0d08a2b20..dd15ddb676 100644
 --- a/ftp/BachJS/BWV542/bwv542/bwv542.ly
 +++ b/ftp/BachJS/BWV542/bwv542/bwv542.ly
 @@ -1,4 +1,4 @@
@@ -2691,7 +2664,7 @@ index 466c90d533..e6d5786033 100644
 +    g8~[\mordent g32 b a g] fis[ g fis g g16.\prallprall \tuplet 3/2 { fis64 g a] }
 +    es8~[ es32 f es d] c[ d c d d16.\prallprall \tuplet 3/2 { c64 d es] }
      h8[ g32 h a! g] d'[ c h f' es d as' g] f8[ es32 d c h!] c[ g c d es c d es]
-     g,8[ fis32 a c es] d[ c c'16~ c32 b! a g] fis[ g a c, d es a, b] c[ fis,! g a c, es d c]
+     g,8[ fis32 a c es] d[ c c'16~ c32 b! a g] fis[ g a c, d es a, b] c[ fis,! g a c, es d c] \break
      b32 \unten g[ fis g a b] \oben c d es c \unten g[ a h c] \oben d es
 @@ -90,7 +90,7 @@ sopranForte = {
      %% Takt 15 ==================================================
@@ -2813,10 +2786,10 @@ index 466c90d533..e6d5786033 100644
 2.56.1
 
 
-From 6e5e60fd789313bf1c0196d31e62243454f0ec1d Mon Sep 17 00:00:00 2001
+From 00c3647b78090597313d427cc7d5c0eb77c5c5c3 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:37:35 -0800
-Subject: [PATCH 024/255] BachJS/BWV582/bwv582: remove set-script-property
+Subject: [PATCH 023/253] BachJS/BWV582/bwv582: remove set-script-property
 
 set-script-property sets avoid-slur of a script to outside by looking up
 default-script-alist with a string key.  default-script-alist of
@@ -2853,10 +2826,10 @@ index 99c4a5d3e2..dfd6538620 100644
 2.56.1
 
 
-From c7770a95c81065ffe777263775f7916001b78243 Mon Sep 17 00:00:00 2001
+From 0dc3d81c3192c601a0e61d2ff352e4a163e71b10 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:37:35 -0800
-Subject: [PATCH 025/255] BachJS/BWV582/bwv582: remove the auto-beam settings
+Subject: [PATCH 024/253] BachJS/BWV582/bwv582: remove the auto-beam settings
 
 \triolen ends beams at every eighth with override-auto-beam-setting, and
 \duolen reverts that with revert-auto-beam-setting.  LilyPond 2.13
@@ -2957,10 +2930,10 @@ index dfd6538620..e1c79a38b4 100644
 2.56.1
 
 
-From b5d30357375d36d48cd6033426324b7ec054025f Mon Sep 17 00:00:00 2001
+From 4afa8db14b835b6a4396172e3071a1bfb5a4d1c4 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:37:35 -0800
-Subject: [PATCH 026/255] BachJS/BWV582/bwv582: write \hideTripletNumber as a
+Subject: [PATCH 025/253] BachJS/BWV582/bwv582: write \hideTripletNumber as a
  stencil override
 
 \hideTripletNumber sets tupletNumberFormatFunction to '() to hide the tuplet numbers that follow, and \showTripletNumber sets it back to denominator-tuplet-formatter.  convert-ly leaves both settings, and LilyPond 2.26.0, which does not have the property, warns "the property 'tupletNumberFormatFunction' does not exist (perhaps a typing error)" and prints the numbers.  Write \hideTripletNumber as an override of the TupletNumber stencil to #f, and \showTripletNumber as its revert.
@@ -2996,10 +2969,10 @@ index e1c79a38b4..46e619b7e1 100644
 2.56.1
 
 
-From 055f04b89bec8ceee09001598212a95a845b9716 Mon Sep 17 00:00:00 2001
+From c9bf4093c3d9e03ae6e03b5d61c42a24e32e30a5 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 09:57:20 -0800
-Subject: [PATCH 027/255] BachJS/BWV582/bwv582: remove adjustSlash
+Subject: [PATCH 026/253] BachJS/BWV582/bwv582: remove adjustSlash
 
 The pedal part marks the end of each variation with a "//" text below
 the staff, and \adjustSlash moves 15 of these texts 2 staff spaces left
@@ -3164,10 +3137,10 @@ index 46e619b7e1..2759da36f5 100644
 2.56.1
 
 
-From a779e31c6deddeb14b78b035a4ef4c43689b7672 Mon Sep 17 00:00:00 2001
+From 77493cf16cf74553a9df76a402788691d64557e8 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 09:58:03 -0800
-Subject: [PATCH 028/255] BachJS/BWV582/bwv582: remove the tuplet staff-padding
+Subject: [PATCH 027/253] BachJS/BWV582/bwv582: remove the tuplet staff-padding
  of bar 137
 
 Two overrides in bar 137 set the staff-padding of the next tuplet
@@ -3201,10 +3174,10 @@ index 2759da36f5..d60c059e45 100644
 2.56.1
 
 
-From c540f30917539e8011050ad36fd8996900b7247b Mon Sep 17 00:00:00 2001
+From 9961f5e441bce99db5e19c679d6d593bef4d065a Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 09:58:25 -0800
-Subject: [PATCH 029/255] BachJS/BWV582/bwv582: remove the script offsets
+Subject: [PATCH 028/253] BachJS/BWV582/bwv582: remove the script offsets
 
 \scriptdownn and \scriptdownnn move the next articulation 2.3 and 3.3
 staff spaces down: the fermata of bar 285 and the prall of bar 72.
@@ -3256,10 +3229,10 @@ index d60c059e45..6d8766bb5d 100644
 2.56.1
 
 
-From bc2baff28ae79652fb3248dc3cf5db76dd6dfce9 Mon Sep 17 00:00:00 2001
+From 2effc414fe36c3ee0365c96f0311a3b7d7ad25a4 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 09:58:34 -0800
-Subject: [PATCH 030/255] BachJS/BWV582/bwv582: remove the stem direction in
+Subject: [PATCH 029/253] BachJS/BWV582/bwv582: remove the stem direction in
  the run of bar 141
 
 In bar 141, the voice that \stemDown turns down in bar 140 has a
@@ -3294,10 +3267,10 @@ index 6d8766bb5d..30b80053ab 100644
 2.56.1
 
 
-From a5c8833d85f30fa90f9677c194774c9ec20aa353 Mon Sep 17 00:00:00 2001
+From d8d4d8c32dccddc3203d9fe015cf450b504c9bc1 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 09:59:20 -0800
-Subject: [PATCH 031/255] BachJS/BWV582/bwv582: use \voiceOne and \voiceTwo for
+Subject: [PATCH 030/253] BachJS/BWV582/bwv582: use \voiceOne and \voiceTwo for
  stem directions
 
 \halsup, \halsdown, and \halsneutral set the stem, tie, and slur
@@ -3459,10 +3432,10 @@ index 30b80053ab..77b7b6074a 100644
 2.56.1
 
 
-From de6fbc9c48b7c5f8ff3f93cc937ce005fff0b7e4 Mon Sep 17 00:00:00 2001
+From 4cc5f21c05103a9fcbb62c17ff3b0220f39633ee Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
-Date: Fri, 25 Dec 2026 15:58:11 -0800
-Subject: [PATCH 032/255] BachJS/BWV582/bwv582: remove the global staff size
+Date: Fri, 25 Dec 2026 16:20:23 -0800
+Subject: [PATCH 031/253] BachJS/BWV582/bwv582: remove the global staff size
 
 TODO
 ---
@@ -3485,10 +3458,10 @@ index 77b7b6074a..23cbabd72b 100644
 2.56.1
 
 
-From 37daac2df138bde2f32f99ad8a4b2271295e7204 Mon Sep 17 00:00:00 2001
+From 390d8679f10cb3774c5881986d0590025c6cd07b Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 15 Dec 2026 04:29:40 -0800
-Subject: [PATCH 033/255] BachJS/BWV582/bwv582: update to LilyPond 2.26
+Subject: [PATCH 032/253] BachJS/BWV582/bwv582: update to LilyPond 2.26
 
 Run convert-ly --edit of LilyPond 2.26.0 on bwv582.ly, from 2.8.1, as
 build-aux/engrave-piece.sh does at build time, and nix fmt.
@@ -3679,10 +3652,10 @@ index 23cbabd72b..1a9590d3bf 100644
 2.56.1
 
 
-From 2e3abc8bcf1419ed4509b56ab22507a53cadf842 Mon Sep 17 00:00:00 2001
+From 09b208abf4359d055dc22d573dfd8708f5a67cfe Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:37:36 -0800
-Subject: [PATCH 034/255] BachJS/BWV652/bwv652: remove set-script-property
+Subject: [PATCH 033/253] BachJS/BWV652/bwv652: remove set-script-property
 
 set-script-property sets avoid-slur of a script to outside by looking up
 default-script-alist with a string key.  default-script-alist of
@@ -3716,10 +3689,10 @@ index 0bc549dc52..418ca1e2bc 100644
 2.56.1
 
 
-From 209721b410edf6d039445c0812d95cb0093c2505 Mon Sep 17 00:00:00 2001
+From b87321e7395e4897b77ec8636166f4b1af91221a Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 05:28:03 -0800
-Subject: [PATCH 035/255] BachJS/BWV652/bwv652: remove the extra-offset of the
+Subject: [PATCH 034/253] BachJS/BWV652/bwv652: remove the extra-offset of the
  prall of bar 1
 
 The \downprall on the dotted d of the tenor in bar 1 has an
@@ -3747,10 +3720,10 @@ index 418ca1e2bc..4037244adc 100644
 2.56.1
 
 
-From f2bd82191d0248723fdc66720f920da8bdd6dd56 Mon Sep 17 00:00:00 2001
+From d667be4c3822a57e7773218b7478bd38ddc825a5 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 05:28:03 -0800
-Subject: [PATCH 036/255] BachJS/BWV652/bwv652: remove the staff-position of
+Subject: [PATCH 035/253] BachJS/BWV652/bwv652: remove the staff-position of
  four alto rests
 
 The multi-measure rests of the alto in bars 1 to 4 have staff-position 6
@@ -3784,10 +3757,10 @@ index 4037244adc..168ac6ea6e 100644
 2.56.1
 
 
-From c2f76441a3fe4c4bc04e79150e56f09e8f484e12 Mon Sep 17 00:00:00 2001
+From 03c038124ba4ddb801c19b4e1f52a90a23b4cecc Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:00:56 -0800
-Subject: [PATCH 037/255] BachJS/BWV652/bwv652: remove tsdown
+Subject: [PATCH 036/253] BachJS/BWV652/bwv652: remove tsdown
 
 \tsdown moves the next text script 0.8 staff spaces down: the mordent
 and turn of bar 15 and the turn of bar 36 in the soprano, which are
@@ -3834,10 +3807,10 @@ index 168ac6ea6e..708af4efa4 100644
 2.56.1
 
 
-From bcc6175ee0c2ad8daa4567de11f6271b3e060c60 Mon Sep 17 00:00:00 2001
+From ce99510264558c9ace48473def94b14e018405d4 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:01:32 -0800
-Subject: [PATCH 038/255] BachJS/BWV652/bwv652: use \voiceOne and \voiceTwo for
+Subject: [PATCH 037/253] BachJS/BWV652/bwv652: use \voiceOne and \voiceTwo for
  stem directions
 
 The alto starts with \halsup and the tenor with \halsdown, which set
@@ -3884,10 +3857,10 @@ index 708af4efa4..22ea2c57c2 100644
 2.56.1
 
 
-From cd30460298eb47360591169df0485c9c0bdafe97 Mon Sep 17 00:00:00 2001
+From 4327bcbec25271138cecfc3f690f0fd7039d3e59 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
-Date: Fri, 25 Dec 2026 15:58:12 -0800
-Subject: [PATCH 039/255] BachJS/BWV652/bwv652: remove the global staff size
+Date: Fri, 25 Dec 2026 16:20:24 -0800
+Subject: [PATCH 038/253] BachJS/BWV652/bwv652: remove the global staff size
 
 TODO
 ---
@@ -3910,10 +3883,10 @@ index 22ea2c57c2..ce442c8210 100644
 2.56.1
 
 
-From 6d38ab87c0894e46c8a35d4c2f7e7358bf0a6159 Mon Sep 17 00:00:00 2001
+From 0969917cc4014748111faf773bea8bdfa03a0fbd Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 15 Dec 2026 04:29:40 -0800
-Subject: [PATCH 040/255] BachJS/BWV652/bwv652: update to LilyPond 2.26
+Subject: [PATCH 039/253] BachJS/BWV652/bwv652: update to LilyPond 2.26
 
 Run convert-ly --edit of LilyPond 2.26.0 on bwv652.ly, from 2.10.33, as
 build-aux/engrave-piece.sh does at build time, and nix fmt.
@@ -4063,10 +4036,10 @@ index ce442c8210..cdaf733c54 100644
 2.56.1
 
 
-From eb1b52e98393e3cf2b90c04a0120313a152e6575 Mon Sep 17 00:00:00 2001
+From 05a5cfb16cd7e96f3932ccea7890b8e42fe2aa2c Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:37:37 -0800
-Subject: [PATCH 041/255] BachJS/BWV654/bwv654: remove set-script-property
+Subject: [PATCH 040/253] BachJS/BWV654/bwv654: remove set-script-property
 
 set-script-property sets avoid-slur of a script to inside by looking up
 default-script-alist with a string key.  default-script-alist of
@@ -4097,10 +4070,10 @@ index 48bcb57c6b..e3a97dec56 100644
 2.56.1
 
 
-From eb91c8cdda3e79f6004e4056a20fe88833d38fa1 Mon Sep 17 00:00:00 2001
+From 0cd793bcf6a00fc63cb68a6b01493170544ac3bf Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:02:16 -0800
-Subject: [PATCH 042/255] BachJS/BWV654/bwv654: remove the script offsets
+Subject: [PATCH 041/253] BachJS/BWV654/bwv654: remove the script offsets
 
 \scriptdow, \scriptdownh, and \scriptdownnn move the next articulation
 0.3, 1.8, and 3.3 staff spaces down: the prall of bar 18, the prall of
@@ -4158,10 +4131,10 @@ index e3a97dec56..06fe4cb65e 100644
 2.56.1
 
 
-From 6451f80d9be4d76d3760ad9e475de4428f94a3e9 Mon Sep 17 00:00:00 2001
+From a15c75cf04dffdbab88ca22179a32cf808d3bfec Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:02:17 -0800
-Subject: [PATCH 043/255] BachJS/BWV654/bwv654: use \voiceOne and \voiceTwo for
+Subject: [PATCH 042/253] BachJS/BWV654/bwv654: use \voiceOne and \voiceTwo for
  stem directions
 
 The alto starts with \halsup and the tenor with \halsdown, which set
@@ -4196,10 +4169,10 @@ index 06fe4cb65e..5731246f5b 100644
 2.56.1
 
 
-From f147d7f5cb68365d5b89f9b0c218a49e29c09df6 Mon Sep 17 00:00:00 2001
+From e05a4501abe38c2cfcab616adc63a35cf8f23ee7 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
-Date: Fri, 25 Dec 2026 15:58:15 -0800
-Subject: [PATCH 044/255] BachJS/BWV654/bwv654: remove the global staff size
+Date: Fri, 25 Dec 2026 16:20:25 -0800
+Subject: [PATCH 043/253] BachJS/BWV654/bwv654: remove the global staff size
 
 TODO
 ---
@@ -4222,10 +4195,10 @@ index 5731246f5b..29c3d838ec 100644
 2.56.1
 
 
-From 1f6f008bd632d950d3adc91a51c8937af8ee59bd Mon Sep 17 00:00:00 2001
+From 053cd1bbc5c43659de20741f0622331beb62d4bd Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 15 Dec 2026 04:29:40 -0800
-Subject: [PATCH 045/255] BachJS/BWV654/bwv654: update to LilyPond 2.26
+Subject: [PATCH 044/253] BachJS/BWV654/bwv654: update to LilyPond 2.26
 
 Run convert-ly --edit of LilyPond 2.26.0 on bwv654.ly, from 2.8.1, as
 build-aux/engrave-piece.sh does at build time, and nix fmt.
@@ -4302,10 +4275,10 @@ index 29c3d838ec..501cad9007 100644
 2.56.1
 
 
-From 1b8af345f52f810703518ad12167a31396c29de8 Mon Sep 17 00:00:00 2001
+From fe934b67157804a6b32849cba9c6651778f7aa51 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:37:38 -0800
-Subject: [PATCH 046/255] BachJS/BWV660/bwv660: remove set-script-property
+Subject: [PATCH 045/253] BachJS/BWV660/bwv660: remove set-script-property
 
 set-script-property sets avoid-slur of a script to outside by looking up
 default-script-alist with a string key.  default-script-alist of
@@ -4345,10 +4318,10 @@ index 138fd2ed80..9b6c625dac 100644
 2.56.1
 
 
-From 07ca604817fd394501b305d017185ed50f5bfae3 Mon Sep 17 00:00:00 2001
+From a19d658e4a4bd70d5192d07d5a8bbc8553e820ec Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:37:38 -0800
-Subject: [PATCH 047/255] BachJS/BWV660/bwv660: remove revert-auto-beam-setting
+Subject: [PATCH 046/253] BachJS/BWV660/bwv660: remove revert-auto-beam-setting
 
 LilyPond 2.13 removed revert-auto-beam-setting, convert-ly leaves it for
 a manual update, and LilyPond 2.26.0 stops with "Unbound variable:
@@ -4378,10 +4351,10 @@ index 9b6c625dac..b4f0e9561d 100644
 2.56.1
 
 
-From 9c0dcd9cf3a951efbecbdfe07684ce9934da6f88 Mon Sep 17 00:00:00 2001
+From ce35883a20355b904496d1c1000d9ba71d6c0022 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 05:28:42 -0800
-Subject: [PATCH 048/255] BachJS/BWV660/bwv660: remove the extra-offset of two
+Subject: [PATCH 047/253] BachJS/BWV660/bwv660: remove the extra-offset of two
  double pralls
 
 The two double pralls of the right hand written as markups, in bars 10
@@ -4417,10 +4390,10 @@ index b4f0e9561d..522c3234da 100644
 2.56.1
 
 
-From c4d101b8b209b3da2d10ddf7521ee0e7d936cd8b Mon Sep 17 00:00:00 2001
+From bc860619373dfb906b31380dda96a2b7a9bcff4a Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:03:18 -0800
-Subject: [PATCH 049/255] BachJS/BWV660/bwv660: remove the note-column shifts
+Subject: [PATCH 048/253] BachJS/BWV660/bwv660: remove the note-column shifts
  of bars 15 and 42
 
 The chords that end bars 15 and 42 are written as four voices, three of
@@ -4466,10 +4439,10 @@ index 522c3234da..3b13cee901 100644
 2.56.1
 
 
-From 62daa0d8d1fb1d327e0a1eafb29a3d3325855bd6 Mon Sep 17 00:00:00 2001
+From 1cb6d5937aaa729ca4a8c7130489a385a8c7b043 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
-Date: Fri, 25 Dec 2026 15:58:18 -0800
-Subject: [PATCH 050/255] BachJS/BWV660/bwv660: remove the global staff size
+Date: Fri, 25 Dec 2026 16:20:27 -0800
+Subject: [PATCH 049/253] BachJS/BWV660/bwv660: remove the global staff size
 
 TODO
 ---
@@ -4492,10 +4465,10 @@ index 3b13cee901..3c1c0f7968 100644
 2.56.1
 
 
-From 59d639850b2b05ed3525baa7c7b6bd96c62ca1a0 Mon Sep 17 00:00:00 2001
+From 085bdeb1170976ae714c4c7c692532232de989bf Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 15 Dec 2026 04:29:40 -0800
-Subject: [PATCH 051/255] BachJS/BWV660/bwv660: update to LilyPond 2.26
+Subject: [PATCH 050/253] BachJS/BWV660/bwv660: update to LilyPond 2.26
 
 Run convert-ly --edit of LilyPond 2.26.0 on bwv660.ly, from 2.10.33, as
 build-aux/engrave-piece.sh does at build time, and nix fmt.
@@ -4612,10 +4585,10 @@ index 3c1c0f7968..b78de3d7c3 100644
 2.56.1
 
 
-From 1e7a7ce9d278005c1b057690f7ad819634947907 Mon Sep 17 00:00:00 2001
+From 64f7c08859c0433f89d02adb1ca2a8d01dcda4b4 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:37:39 -0800
-Subject: [PATCH 052/255] BachJS/BWV682/bwv682: remove set-script-property
+Subject: [PATCH 051/253] BachJS/BWV682/bwv682: remove set-script-property
 
 set-script-property sets avoid-slur of a script to outside by looking up
 default-script-alist with a string key.  default-script-alist of
@@ -4655,10 +4628,10 @@ index a354ae51a3..24a4da7e54 100644
 2.56.1
 
 
-From 2b300dede7b1bf97ba0dde24fb357671ded03af5 Mon Sep 17 00:00:00 2001
+From 7dd1b4c94b592de589c8ecf5702a4313636387d8 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:37:39 -0800
-Subject: [PATCH 053/255] BachJS/BWV682/bwv682: remove the auto-beam settings
+Subject: [PATCH 052/253] BachJS/BWV682/bwv682: remove the auto-beam settings
 
 LilyPond 2.13 removed override-auto-beam-setting and
 revert-auto-beam-setting, convert-ly leaves them for a manual update,
@@ -4693,10 +4666,10 @@ index 24a4da7e54..a7cdc248b2 100644
 2.56.1
 
 
-From 0353ac442698461b164733290c5c08deaedaba21 Mon Sep 17 00:00:00 2001
+From ee73dc3fa97869f11810eb1630db0fd4e22d72da Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 15 Dec 2026 04:29:40 -0800
-Subject: [PATCH 054/255] BachJS/BWV682/bwv682: update to LilyPond 2.26
+Subject: [PATCH 053/253] BachJS/BWV682/bwv682: update to LilyPond 2.26
 
 Run convert-ly --edit of LilyPond 2.26.0 on bwv682.ly, from 2.12.02, as
 build-aux/engrave-piece.sh does at build time, and nix fmt.
@@ -5079,10 +5052,10 @@ index a7cdc248b2..ddabca28f0 100644
 2.56.1
 
 
-From f88281cf70ad5a9a93c1be2ba3513d1bdd2e3512 Mon Sep 17 00:00:00 2001
+From ffd5b1f75faa5edd68e5197a0c24c9000dceca17 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:37:40 -0800
-Subject: [PATCH 055/255] BachJS/BWV769/bwv769: remove set-script-property
+Subject: [PATCH 054/253] BachJS/BWV769/bwv769: remove set-script-property
 
 set-script-property sets avoid-slur of a script to outside by looking up
 default-script-alist with a string key.  default-script-alist of
@@ -5143,10 +5116,10 @@ index e245582bd7..45962c2029 100644
 2.56.1
 
 
-From 43e23c49e9c85318d6d74f54571b7c94f67ef007 Mon Sep 17 00:00:00 2001
+From 0f3e1f9e8f5e2cfeeac193b82beb51240ed217e0 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:37:40 -0800
-Subject: [PATCH 056/255] BachJS/BWV769/bwv769: remove revert-auto-beam-setting
+Subject: [PATCH 055/253] BachJS/BWV769/bwv769: remove revert-auto-beam-setting
 
 LilyPond 2.13 removed revert-auto-beam-setting, convert-ly leaves it for
 a manual update, and LilyPond 2.26.0 stops with "Unbound variable:
@@ -5192,10 +5165,10 @@ index 45962c2029..97aee36a78 100644
 2.56.1
 
 
-From abb6f3208bda3b5049e680e32bcab5092b914c00 Mon Sep 17 00:00:00 2001
+From b44c282b610408a2a3b134089a2c348bceee8d01 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:37:41 -0800
-Subject: [PATCH 057/255] BachJS/BWV769/bwv769: hide the tuplet numbers with a
+Subject: [PATCH 056/253] BachJS/BWV769/bwv769: hide the tuplet numbers with a
  stencil override
 
 pedalone sets tupletNumberFormatFunction to '() to hide the tuplet numbers.  convert-ly leaves the setting, and LilyPond 2.26.0, which does not have the property, warns "the property 'tupletNumberFormatFunction' does not exist (perhaps a typing error)" and prints the numbers.  Override the TupletNumber stencil to #f instead, in bwv769-a4.ly and bwv769-let.ly.
@@ -5236,10 +5209,10 @@ index 97aee36a78..713bc67c0f 100644
 2.56.1
 
 
-From 7d32490672569ae9c338bff46cc7f5a4616e7ebe Mon Sep 17 00:00:00 2001
+From f7a701c193ec31f19b5852a387e53139addc9847 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 05:28:45 -0800
-Subject: [PATCH 058/255] BachJS/BWV769/bwv769: remove the extra-offset of the
+Subject: [PATCH 057/253] BachJS/BWV769/bwv769: remove the extra-offset of the
  alto g of bar 55
 
 In bar 55 of the fifth variation, the note head and the stem of the half
@@ -5286,10 +5259,10 @@ index 713bc67c0f..f486f9efd1 100644
 2.56.1
 
 
-From af5474543ef5dcef35107882eef8828627fabd15 Mon Sep 17 00:00:00 2001
+From 0b49d49e00bcfcc8f5486c2e99f6a0f1938b0e5d Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:04:25 -0800
-Subject: [PATCH 059/255] BachJS/BWV769/bwv769: remove the tie shapes of
+Subject: [PATCH 058/253] BachJS/BWV769/bwv769: remove the tie shapes of
  variations 3 and 4
 
 In variation 3, \tiecontrolpoints sets control-points, defined for each
@@ -5381,10 +5354,10 @@ index f486f9efd1..16a21db74c 100644
 2.56.1
 
 
-From 58b13df75533f7b61cf033deb2773c63ef40ecd4 Mon Sep 17 00:00:00 2001
+From cedfdfea0c821845420de2951c7d2d65e98221b8 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:05:27 -0800
-Subject: [PATCH 060/255] BachJS/BWV769/bwv769: use \voiceOne and \voiceTwo for
+Subject: [PATCH 059/253] BachJS/BWV769/bwv769: use \voiceOne and \voiceTwo for
  stem directions
 
 \halsup, \halsdown, and \halsneutral set the stem, tie, and slur
@@ -5525,75 +5498,19 @@ index 16a21db74c..3204bbb18a 100644
 2.56.1
 
 
-From e073181931153e0288fa2e94439fb4a88309657a Mon Sep 17 00:00:00 2001
+From 320e6fc2dfbd09066053108d26b76ed2acedf7f6 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
-Date: Fri, 25 Dec 2026 15:58:21 -0800
-Subject: [PATCH 061/255] BachJS/BWV769/bwv769: remove the break after bar 23
- of variation 3
+Date: Fri, 25 Dec 2026 16:20:29 -0800
+Subject: [PATCH 060/253] BachJS/BWV769/bwv769: remove a break of variation 3
+ from bwv769-let
 
 TODO
 ---
- ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly  | 2 +-
  ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly b/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly
-index 71b382fef5..db62be927a 100644
---- a/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly
-+++ b/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly
-@@ -288,7 +288,7 @@ sopranthree = {
-     g2 h\rest
-     \mmrestup R1
-     f'2\rest c
--    h2 a \break
-+    h2 a
-     g2 a
-     %% Takt 25 ==================================================
-     f4 e d2
 diff --git a/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly b/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly
-index 3204bbb18a..73efaaf3f3 100644
---- a/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly
-+++ b/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly
-@@ -288,7 +288,7 @@ sopranthree = {
-     g2 h\rest
-     \mmrestup R1
-     f'2\rest c
--    h2 a \break
-+    h2 a
-     g2 a
-     %% Takt 25 ==================================================
-     f4 e d2
--- 
-2.56.1
-
-
-From 400586ad68b34126c6a8055988beebfd67dc7e2e Mon Sep 17 00:00:00 2001
-From: Yiyu Zhou <yiyu@yiyuzhou.io>
-Date: Fri, 25 Dec 2026 15:58:21 -0800
-Subject: [PATCH 062/255] BachJS/BWV769/bwv769: remove the break after bar 10
- of variation 3
-
-TODO
----
- ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly  | 2 +-
- ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly b/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly
-index db62be927a..cd031627d9 100644
---- a/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly
-+++ b/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly
-@@ -313,7 +313,7 @@ altthree = {
-     %% Takt 10 ==================================================
-     d16 f8 e16 \appoggiatura e f8._\mordent g16 \tieDown \appoggiatura f e8 e\rest g16\rest c h a
-     % avoid slurs clashing into each other in bar 13
--    \overrideProperty #"PianoStaff.NonMusicalPaperColumn" #'line-break-system-details #'((fixed-alignment-extra-space . 3)) \break
-+    \overrideProperty #"PianoStaff.NonMusicalPaperColumn" #'line-break-system-details #'((fixed-alignment-extra-space . 3))
-     g16 f a g f32[( e d16) e32( d c16]) h16 d g8~ g16[ f e32 f d16]
-     c8. d32 e d16 c d8~ d16 g, c h c e8 d16
-     d16 f8 e16 \appoggiatura f e d \appoggiatura e d c c h \appoggiatura c h a \slurDown gis( a) a( h)
-diff --git a/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly b/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly
-index 73efaaf3f3..073298346c 100644
+index 3204bbb18a..749943c192 100644
 --- a/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly
 +++ b/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly
 @@ -313,7 +313,7 @@ altthree = {
@@ -5609,10 +5526,10 @@ index 73efaaf3f3..073298346c 100644
 2.56.1
 
 
-From c0d2bc7f3162d65ee8583abc61e7a00faeebda73 Mon Sep 17 00:00:00 2001
+From e60c6714388c7da8453438b8e254eee193c730a6 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 15 Dec 2026 04:29:40 -0800
-Subject: [PATCH 063/255] BachJS/BWV769/bwv769: update to LilyPond 2.26
+Subject: [PATCH 061/253] BachJS/BWV769/bwv769: update to LilyPond 2.26
 
 Run convert-ly --edit of LilyPond 2.26.0 on bwv769-a4.ly and
 bwv769-let.ly, from 2.8.1, as build-aux/engrave-piece.sh does at build
@@ -5623,7 +5540,7 @@ time, and nix fmt.
  2 files changed, 106 insertions(+), 56 deletions(-)
 
 diff --git a/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly b/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly
-index cd031627d9..4f8ec4e987 100644
+index 71b382fef5..0f457f8966 100644
 --- a/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly
 +++ b/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly
 @@ -1,4 +1,4 @@
@@ -5729,8 +5646,8 @@ index cd031627d9..4f8ec4e987 100644
      %% Takt 10 ==================================================
      d16 f8 e16 \appoggiatura e f8._\mordent g16 \tieDown \appoggiatura f e8 e\rest g16\rest c h a
      % avoid slurs clashing into each other in bar 13
--    \overrideProperty #"PianoStaff.NonMusicalPaperColumn" #'line-break-system-details #'((fixed-alignment-extra-space . 3))
-+    \overrideProperty PianoStaff.NonMusicalPaperColumn.line-break-system-details #'((fixed-alignment-extra-space . 3))
+-    \overrideProperty #"PianoStaff.NonMusicalPaperColumn" #'line-break-system-details #'((fixed-alignment-extra-space . 3)) \break
++    \overrideProperty PianoStaff.NonMusicalPaperColumn.line-break-system-details #'((fixed-alignment-extra-space . 3)) \break
      g16 f a g f32[( e d16) e32( d c16]) h16 d g8~ g16[ f e32 f d16]
      c8. d32 e d16 c d8~ d16 g, c h c e8 d16
      d16 f8 e16 \appoggiatura f e d \appoggiatura e d c c h \appoggiatura c h a \slurDown gis( a) a( h)
@@ -5853,7 +5770,7 @@ index cd031627d9..4f8ec4e987 100644
 +
  }
 diff --git a/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly b/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly
-index 073298346c..401ff2b72e 100644
+index 749943c192..692210464d 100644
 --- a/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly
 +++ b/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly
 @@ -1,4 +1,4 @@
@@ -6086,10 +6003,10 @@ index 073298346c..401ff2b72e 100644
 2.56.1
 
 
-From 5a539beb4cbbe084b2e2a7f5fcf7f5a5903bcfda Mon Sep 17 00:00:00 2001
+From 73eb576ed7d9db790a114875c12df574bdbda4d3 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:37:42 -0800
-Subject: [PATCH 064/255] BachJS/BWV847/bwv847a: remove the system-count
+Subject: [PATCH 062/253] BachJS/BWV847/bwv847a: remove the system-count
  setting
 
 The \paper block defines system-count 12 on letter paper with define
@@ -6117,10 +6034,10 @@ index ea500ea855..1dd4c594ec 100644
 2.56.1
 
 
-From e4155a5c20c0ab8b0cc0786fd940d00e0a1c4491 Mon Sep 17 00:00:00 2001
+From 272179e061e759f5fa13233e81c3382dc5974dca Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:06:31 -0800
-Subject: [PATCH 065/255] BachJS/BWV847/bwv847a: remove the stem direction of
+Subject: [PATCH 063/253] BachJS/BWV847/bwv847a: remove the stem direction of
  bar 25
 
 In bar 25, a \stemUp before \staffTwo turns the stems of the notes on
@@ -6151,10 +6068,10 @@ index 1dd4c594ec..ae41f31cfe 100644
 2.56.1
 
 
-From 33ac8da9054da1258fbe5d2176977ad2f599103d Mon Sep 17 00:00:00 2001
+From e94586dfafb65219216cf071a19e7a99240e7d3c Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:06:32 -0800
-Subject: [PATCH 066/255] BachJS/BWV847/bwv847a: remove the tie direction of
+Subject: [PATCH 064/253] BachJS/BWV847/bwv847a: remove the tie direction of
  the last bars
 
 In bar 37, the voice that holds the low c to the end sets its tie down
@@ -6186,10 +6103,10 @@ index ae41f31cfe..168142e477 100644
 2.56.1
 
 
-From 8b3c36c1af782fc2bed2ccbbac47bdd42c1a0080 Mon Sep 17 00:00:00 2001
+From 474a44245afb037e1d810699181363d462d2c89b Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
-Date: Fri, 25 Dec 2026 15:58:23 -0800
-Subject: [PATCH 067/255] BachJS/BWV847/bwv847a: remove between-system-space
+Date: Fri, 25 Dec 2026 16:20:30 -0800
+Subject: [PATCH 065/253] BachJS/BWV847/bwv847a: remove between-system-space
 
 TODO
 ---
@@ -6213,10 +6130,10 @@ index 168142e477..67a6570272 100644
 2.56.1
 
 
-From 28f805d0417f503a26f17aec38418d9472b425af Mon Sep 17 00:00:00 2001
+From 656500d279b7d6c90a805b44416ad2294ecdb202 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 15 Dec 2026 04:29:41 -0800
-Subject: [PATCH 068/255] BachJS/BWV847/bwv847a: update to LilyPond 2.26
+Subject: [PATCH 066/253] BachJS/BWV847/bwv847a: update to LilyPond 2.26
 
 Run convert-ly --edit of LilyPond 2.26.0 on bwv847a.ly, from 2.9.9, as
 build-aux/engrave-piece.sh does at build time, and nix fmt.
@@ -6315,10 +6232,10 @@ index 67a6570272..0af4f53edd 100644
 2.56.1
 
 
-From a3acf54ae9fed469b2f3082e617d1551055cd1ca Mon Sep 17 00:00:00 2001
+From a93ed80dda443618d28c0223b0b83b35a6cfc67d Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:37:43 -0800
-Subject: [PATCH 069/255] BachJS/BWV848/bwv848a: remove the system-count
+Subject: [PATCH 067/253] BachJS/BWV848/bwv848a: remove the system-count
  settings
 
 The \paper block defines system-count 12 on letter paper and 14 on A4
@@ -6346,10 +6263,10 @@ index 06d970759a..920c0e874b 100644
 2.56.1
 
 
-From fd60a0f484f929ccb8ed7dca353ad2093893cbf1 Mon Sep 17 00:00:00 2001
+From aca627d626ba35d2783d099a8a1c5e59641edcaf Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
-Date: Fri, 25 Dec 2026 15:58:25 -0800
-Subject: [PATCH 070/255] BachJS/BWV848/bwv848a: remove between-system-space
+Date: Fri, 25 Dec 2026 16:20:32 -0800
+Subject: [PATCH 068/253] BachJS/BWV848/bwv848a: remove between-system-space
 
 TODO
 ---
@@ -6373,10 +6290,10 @@ index 920c0e874b..a3b1475774 100644
 2.56.1
 
 
-From 33aa4c2802aa118e077c6c315faaf017a2bf2103 Mon Sep 17 00:00:00 2001
+From d6b8833c1f793b4f39423c524196fa72a79239a8 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 15 Dec 2026 04:29:41 -0800
-Subject: [PATCH 071/255] BachJS/BWV848/bwv848a: update to LilyPond 2.26
+Subject: [PATCH 069/253] BachJS/BWV848/bwv848a: update to LilyPond 2.26
 
 Run convert-ly --edit of LilyPond 2.26.0 on bwv848a.ly, from 2.9.9, as
 build-aux/engrave-piece.sh does at build time, and nix fmt.
@@ -6434,10 +6351,10 @@ index a3b1475774..8a96aeaf92 100644
 2.56.1
 
 
-From 79597584df6b465883f69f09e653e6477221fcfc Mon Sep 17 00:00:00 2001
+From c039a5bd1e4dcd85752473add28602538ef40f20 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:37:44 -0800
-Subject: [PATCH 072/255] BachJS/BWV848/bwv848b: remove the system-count
+Subject: [PATCH 070/253] BachJS/BWV848/bwv848b: remove the system-count
  settings
 
 The \paper block defines system-count 14 on A4 and 19 on paper other
@@ -6474,10 +6391,10 @@ index dc80461fca..9d27123f49 100644
 2.56.1
 
 
-From 7a99f8dfddd94b50239585c2786898055cecd15a Mon Sep 17 00:00:00 2001
+From 2bc836115ab199c6cad0a8a56b1b954e5b58aa20 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:37:45 -0800
-Subject: [PATCH 073/255] BachJS/BWV848/bwv848b: remove
+Subject: [PATCH 071/253] BachJS/BWV848/bwv848b: remove
  override-auto-beam-setting
 
 LilyPond 2.13 removed override-auto-beam-setting, convert-ly leaves it
@@ -6506,10 +6423,10 @@ index 9d27123f49..dd1c491c28 100644
 2.56.1
 
 
-From 92ae900a6099852ed335f3ddb8fb420c893abf69 Mon Sep 17 00:00:00 2001
+From c6555b090069156f690ed13ed9489f0bd3bb093d Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:37:45 -0800
-Subject: [PATCH 074/255] BachJS/BWV848/bwv848b: remove letter and
+Subject: [PATCH 072/253] BachJS/BWV848/bwv848b: remove letter and
  forced-distance
 
 The PianoStaff sets the forced-distance of VerticalAlignment to 10.5, or
@@ -6549,10 +6466,10 @@ index dd1c491c28..f4b106859a 100644
 2.56.1
 
 
-From 01e8793017876f06594bc60f1ff17acf154390fc Mon Sep 17 00:00:00 2001
+From 9c855b59a31d5aed29b597ebe76a22f38cf757c4 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:08:09 -0800
-Subject: [PATCH 075/255] BachJS/BWV848/bwv848b: write the rests of the alto
+Subject: [PATCH 073/253] BachJS/BWV848/bwv848b: write the rests of the alto
  without positions
 
 The alto has seven rests with a pitch, fa4\rest, la,8\rest, la16\rest,
@@ -6615,10 +6532,10 @@ index f4b106859a..bbd144a568 100644
 2.56.1
 
 
-From 1e7e06e495649ef3d47249b1d82e22202c19c296 Mon Sep 17 00:00:00 2001
+From f0b40b100eb3015a900faf1ad53ed1e04f625d3e Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 15 Dec 2026 04:29:41 -0800
-Subject: [PATCH 076/255] BachJS/BWV848/bwv848b: update to LilyPond 2.26
+Subject: [PATCH 074/253] BachJS/BWV848/bwv848b: update to LilyPond 2.26
 
 Run convert-ly --edit of LilyPond 2.26.0 on bwv848b.ly, from 2.9.9, as
 build-aux/engrave-piece.sh does at build time, and nix fmt.
@@ -6689,10 +6606,10 @@ index bbd144a568..20eb3a1961 100644
 2.56.1
 
 
-From b650c042e0a04e314a5e90e277382bbf131bc8b8 Mon Sep 17 00:00:00 2001
+From 94497b26ef5e5db29b306407a3aeb583308a208e Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:37:46 -0800
-Subject: [PATCH 077/255] BachJS/BWV849/bwv849b: remove the system-count
+Subject: [PATCH 075/253] BachJS/BWV849/bwv849b: remove the system-count
  settings
 
 The \paper block defines system-count 18 on letter paper and 19 on A4
@@ -6720,10 +6637,10 @@ index bdf939c9f9..0f01eb6fce 100644
 2.56.1
 
 
-From bfbcdc700f1badede30432fbc724e63ff5c84654 Mon Sep 17 00:00:00 2001
+From 5675a8c0b36fde08b6f1d36a5a55e74b7ecbaa7d Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:37:47 -0800
-Subject: [PATCH 078/255] BachJS/BWV849/bwv849b: remove forced-distance
+Subject: [PATCH 076/253] BachJS/BWV849/bwv849b: remove forced-distance
 
 The PianoStaff sets the forced-distance of VerticalAlignment to 10.5.
 convert-ly cannot convert forced-distance, and LilyPond 2.26.0, which
@@ -6750,10 +6667,10 @@ index 0f01eb6fce..c445e97e5e 100644
 2.56.1
 
 
-From 54fe1f5e880e2d564a997d29aed0371e72fce2fe Mon Sep 17 00:00:00 2001
+From 6a31eefb6fc5d4e53bfe300f598c3d0f54b5da6a Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:09:39 -0800
-Subject: [PATCH 079/255] BachJS/BWV849/bwv849b: write the rests without
+Subject: [PATCH 077/253] BachJS/BWV849/bwv849b: write the rests without
  positions
 
 The five voices have 51 rests with a pitch, such as fa2\rest and
@@ -7055,10 +6972,10 @@ index c445e97e5e..11849f3eb3 100644
 2.56.1
 
 
-From d34a815cf8e01ed31a008e19ef937c2e431a74ee Mon Sep 17 00:00:00 2001
+From b8e9f9eb09e258852d08ea48a4ee9c9564f5e487 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:11:11 -0800
-Subject: [PATCH 080/255] BachJS/BWV849/bwv849b: remove the tie directions
+Subject: [PATCH 078/253] BachJS/BWV849/bwv849b: remove the tie directions
 
 \tieDown sets the direction of the next ties down, and \tieUp turns it
 up again, in bars 15, 18, 31, 33, and 106 of the alto and bar 88 of the
@@ -7125,10 +7042,10 @@ index 11849f3eb3..096f513bc2 100644
 2.56.1
 
 
-From c408715ebdf9a18a6daf310a55bb4b2d081a1dc0 Mon Sep 17 00:00:00 2001
+From b07c9ae074427b8d6ee6f7e8c1eee4b80de9d8cf Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 15 Dec 2026 04:29:41 -0800
-Subject: [PATCH 081/255] BachJS/BWV849/bwv849b: update to LilyPond 2.26
+Subject: [PATCH 079/253] BachJS/BWV849/bwv849b: update to LilyPond 2.26
 
 Run convert-ly --edit of LilyPond 2.26.0 on bwv849b.ly, from 2.9.9, as
 build-aux/engrave-piece.sh does at build time, and nix fmt.
@@ -7196,10 +7113,10 @@ index 096f513bc2..e36c08dae4 100644
 2.56.1
 
 
-From 5a6ee812f44b8f71ed2df0964b734f7833f31688 Mon Sep 17 00:00:00 2001
+From 0764c23eff32ddb98229d8f902ee2b874ecb27bf Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:37:48 -0800
-Subject: [PATCH 082/255] BachJS/BWV853/bwv853b: remove the system-count
+Subject: [PATCH 080/253] BachJS/BWV853/bwv853b: remove the system-count
  setting
 
 The \paper block defines system-count 19 on A4 with define inside if.
@@ -7226,10 +7143,10 @@ index 27c2872b58..f26b2242ad 100644
 2.56.1
 
 
-From 42ee7de3e29b2f4e99cea2433bf21b927385560e Mon Sep 17 00:00:00 2001
+From a0fcc32ec2f93bcece534232171e9330c8e76fcd Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:37:48 -0800
-Subject: [PATCH 083/255] BachJS/BWV853/bwv853b: remove forced-distance
+Subject: [PATCH 081/253] BachJS/BWV853/bwv853b: remove forced-distance
 
 The PianoStaff sets the forced-distance of VerticalAlignment to 11.
 convert-ly cannot convert forced-distance, and LilyPond 2.26.0, which
@@ -7256,10 +7173,10 @@ index f26b2242ad..0adfbf62e5 100644
 2.56.1
 
 
-From d32cf1e8ae804c97b73325d7945cc8a39b1a1e23 Mon Sep 17 00:00:00 2001
+From 623ad4c95efa61b6d05cc7e2278a7de981f3609e Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 05:28:46 -0800
-Subject: [PATCH 084/255] BachJS/BWV853/bwv853b: remove the force-hshift of the
+Subject: [PATCH 082/253] BachJS/BWV853/bwv853b: remove the force-hshift of the
  tenor in bar 44
 
 The g sharp (sold) of the tenor in bar 44 has a force-hshift of 0.1,
@@ -7287,10 +7204,10 @@ index 0adfbf62e5..3b57e69086 100644
 2.56.1
 
 
-From 3a3d2e748a03d35eeea84000630c10a14975a5c6 Mon Sep 17 00:00:00 2001
+From 69cd068f5f6aa7b6a6df034a1cbf9bdc5a5d3f1f Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 15 Dec 2026 04:29:41 -0800
-Subject: [PATCH 085/255] BachJS/BWV853/bwv853b: update to LilyPond 2.26
+Subject: [PATCH 083/253] BachJS/BWV853/bwv853b: update to LilyPond 2.26
 
 Run convert-ly --edit of LilyPond 2.26.0 on bwv853b.ly, from 2.9.9, as
 build-aux/engrave-piece.sh does at build time, and nix fmt.
@@ -7412,10 +7329,10 @@ index 3b57e69086..3999fbcea3 100644
 2.56.1
 
 
-From b3e00ee606913b1fb39cc8eeb81c25c1a39f68cc Mon Sep 17 00:00:00 2001
+From a0e139bee4f23649b73421715d31062df5b65ae7 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:37:49 -0800
-Subject: [PATCH 086/255] BachJS/BWV855/bwv855b: remove the system-count
+Subject: [PATCH 084/253] BachJS/BWV855/bwv855b: remove the system-count
  settings
 
 The \paper block defines system-count 11 on letter paper and 12 on A4
@@ -7443,10 +7360,10 @@ index 39955c9ce7..79e374a79b 100644
 2.56.1
 
 
-From cdb444e5474e11829f237d6afa9f68738ee925b7 Mon Sep 17 00:00:00 2001
+From 8c33f3c41d7efd67ee3130484fa2b445397948c8 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 15 Dec 2026 04:29:41 -0800
-Subject: [PATCH 087/255] BachJS/BWV855/bwv855b: update to LilyPond 2.26
+Subject: [PATCH 085/253] BachJS/BWV855/bwv855b: update to LilyPond 2.26
 
 Run convert-ly --edit of LilyPond 2.26.0 on bwv855b.ly, from 2.9.9, as
 build-aux/engrave-piece.sh does at build time, and nix fmt.
@@ -7511,10 +7428,10 @@ index 79e374a79b..fbc1ff2165 100644
 2.56.1
 
 
-From c3bb4563e66d5df12c94b5b6dcd26d95c66776af Mon Sep 17 00:00:00 2001
+From 86868ee14d8c2cf852660f99b3ccb42d0ca9eb8c Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:37:50 -0800
-Subject: [PATCH 088/255] BachJS/BWV875/bwv875a: remove the system-count
+Subject: [PATCH 086/253] BachJS/BWV875/bwv875a: remove the system-count
  setting
 
 The \paper block defines system-count 12 on letter paper with define
@@ -7542,10 +7459,10 @@ index 4fd3e729a7..413ffa23ca 100644
 2.56.1
 
 
-From dd3582d19fe83f68310e45f7a925da0179163783 Mon Sep 17 00:00:00 2001
+From 1fb2cb52dd4250dbe5c51ace5ba5b221431d645d Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
-Date: Fri, 25 Dec 2026 15:58:29 -0800
-Subject: [PATCH 089/255] BachJS/BWV875/bwv875a: remove between-system-space
+Date: Fri, 25 Dec 2026 16:20:35 -0800
+Subject: [PATCH 087/253] BachJS/BWV875/bwv875a: remove between-system-space
 
 TODO
 ---
@@ -7569,10 +7486,10 @@ index 413ffa23ca..bad923253f 100644
 2.56.1
 
 
-From c1400e999c2f18b8c8ebe518ea8906a8b53daf4b Mon Sep 17 00:00:00 2001
+From 06e6a0353bb75baaa265cbb09b69c78f705ca1cc Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 15 Dec 2026 04:29:41 -0800
-Subject: [PATCH 090/255] BachJS/BWV875/bwv875a: update to LilyPond 2.26
+Subject: [PATCH 088/253] BachJS/BWV875/bwv875a: update to LilyPond 2.26
 
 Run convert-ly --edit of LilyPond 2.26.0 on bwv875a.ly, from 2.10.23, as
 build-aux/engrave-piece.sh does at build time, and nix fmt.
@@ -7642,10 +7559,10 @@ index bad923253f..387a6b5d01 100644
 2.56.1
 
 
-From f800b173e227015d91d938e9c0cb46219a66f265 Mon Sep 17 00:00:00 2001
+From 6ec892aed3757371a73c22fb5e1e579286095aeb Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:37:51 -0800
-Subject: [PATCH 091/255] BeethovenLv/O2/LVB_Sonate_02no1_2: remove shapeII
+Subject: [PATCH 089/253] BeethovenLv/O2/LVB_Sonate_02no1_2: remove shapeII
 
 Remove shapeII.ily, its include, and every \shapeII from
 beethoven-op2-no1-adagio.ly, together with resetShpPSlur, resetShpSlur,
@@ -8113,10 +8030,10 @@ index dc1caf62af..0000000000
 2.56.1
 
 
-From ea651ea5d56090a920164f934c985fdee5aee598 Mon Sep 17 00:00:00 2001
+From afecf87e4ce76944d9cf56e1f761056ea9d6c594 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:37:52 -0800
-Subject: [PATCH 092/255] BeethovenLv/O2/LVB_Sonate_02no1_2: remove
+Subject: [PATCH 090/253] BeethovenLv/O2/LVB_Sonate_02no1_2: remove
  \textUnderSlur from bar 59
 
 \textUnderSlur sets avoid-slur of the next text script to inside and its
@@ -8148,10 +8065,10 @@ index 559e97ccd2..f1fa8f6749 100644
 2.56.1
 
 
-From d28ec5843d53de181c698de69eaa5a5244e6bd44 Mon Sep 17 00:00:00 2001
+From a9dfe5a313dbee235cc80da131bdc8beeb8957d8 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:13:52 -0800
-Subject: [PATCH 093/255] BeethovenLv/O2/LVB_Sonate_02no1_2: remove the slur
+Subject: [PATCH 091/253] BeethovenLv/O2/LVB_Sonate_02no1_2: remove the slur
  shapes
 
 \shpSlurA, \shpSlurB, \shpSlurF, \shpSlurG, \shpSlurH, \shpSlurI, and
@@ -8245,10 +8162,10 @@ index f1fa8f6749..2df39e0162 100644
 2.56.1
 
 
-From 91af4e78921d9f865f4e3ad13e1866c76257b73f Mon Sep 17 00:00:00 2001
+From 7e362080b464367f0164b47ca745e770a0290798 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:14:21 -0800
-Subject: [PATCH 094/255] BeethovenLv/O2/LVB_Sonate_02no1_2: remove the slur
+Subject: [PATCH 092/253] BeethovenLv/O2/LVB_Sonate_02no1_2: remove the slur
  directions
 
 Twenty lines set the direction of a slur or phrasing slur with ^ or _,
@@ -8373,10 +8290,10 @@ index 2df39e0162..f5bbf79cd6 100644
 2.56.1
 
 
-From 3fa4c1f0d91fcab8a429a5ad2cd9826e15e38174 Mon Sep 17 00:00:00 2001
+From 8b2e3de8a6cc651ce674deef18c0d0f91827cd7f Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:14:41 -0800
-Subject: [PATCH 095/255] BeethovenLv/O2/LVB_Sonate_02no1_2: remove the tuplet
+Subject: [PATCH 093/253] BeethovenLv/O2/LVB_Sonate_02no1_2: remove the tuplet
  directions
 
 Three \tupletDown and five \tupletUp put the next tuplet numbers below
@@ -8442,10 +8359,10 @@ index f5bbf79cd6..06df5bf5af 100644
 2.56.1
 
 
-From d6c08b021bd2ac941b0f4385c2d2c4027e714663 Mon Sep 17 00:00:00 2001
+From 2f93da4b9f5d82bf3e8fd8a7d63ac162ae7265f9 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:15:07 -0800
-Subject: [PATCH 096/255] BeethovenLv/O2/LVB_Sonate_02no1_2: remove fingerLift
+Subject: [PATCH 094/253] BeethovenLv/O2/LVB_Sonate_02no1_2: remove fingerLift
 
 \fingerLift moves the fingerings 1.5 staff spaces right and 2.5 up until
 the next \undo\fingerLift, in five places.  Remove \fingerLift and its
@@ -8522,10 +8439,10 @@ index 06df5bf5af..e6f5a26f54 100644
 2.56.1
 
 
-From 2200e02748a70fa3d1c78384aa89e08897cda365 Mon Sep 17 00:00:00 2001
+From 82c02b63fb0017569bb474aff3894e904c7ae4a7 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:15:09 -0800
-Subject: [PATCH 097/255] BeethovenLv/O2/LVB_Sonate_02no1_2: remove fingerLeft
+Subject: [PATCH 095/253] BeethovenLv/O2/LVB_Sonate_02no1_2: remove fingerLeft
 
 \fingerLeft sets fingeringOrientations to left, which puts the
 fingerings of the next chords to the left of the note heads, in two
@@ -8578,10 +8495,10 @@ index e6f5a26f54..15db636845 100644
 2.56.1
 
 
-From 73c9ddf58e1a1976cfe2321fd473dc6d0fe164f3 Mon Sep 17 00:00:00 2001
+From a3d1c78350ebb0cf5582a79d4804afbc4dd63d1f Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:15:38 -0800
-Subject: [PATCH 098/255] BeethovenLv/O2/LVB_Sonate_02no1_2: remove the
+Subject: [PATCH 096/253] BeethovenLv/O2/LVB_Sonate_02no1_2: remove the
  under-slur text settings
 
 \scriptUnderSlur and \textUnderSlur set avoid-slur of the next text
@@ -8639,10 +8556,10 @@ index 15db636845..04041d56f5 100644
 2.56.1
 
 
-From 65c6ff31046d470bf9a1b603b6019449ae040661 Mon Sep 17 00:00:00 2001
+From fad60d4f44d30f861ce471b8a0d81f0b56c40bf9 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Fri, 25 Dec 2026 00:54:45 -0800
-Subject: [PATCH 099/255] BeethovenLv/O2/LVB_Sonate_02no1_2: remove scriptLiftB
+Subject: [PATCH 097/253] BeethovenLv/O2/LVB_Sonate_02no1_2: remove scriptLiftB
 
 \scriptLiftB moves the next text script 0.5 staff spaces right and 11.5
 staff spaces up: the turn of bar 16, which the second voice of the upper
@@ -8680,10 +8597,10 @@ index 04041d56f5..635186e5cc 100644
 2.56.1
 
 
-From aa3c0b808afacdca2d732037f0b5ba53d8f4e0d5 Mon Sep 17 00:00:00 2001
+From 9b3ebe0ea2894b49fc875304e022a5381df9b96f Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 15 Dec 2026 04:29:41 -0800
-Subject: [PATCH 100/255] BeethovenLv/O2/LVB_Sonate_02no1_2: update to LilyPond
+Subject: [PATCH 098/253] BeethovenLv/O2/LVB_Sonate_02no1_2: update to LilyPond
  2.26
 
 Run convert-ly --edit of LilyPond 2.26.0 on beethoven-op2-no1-adagio.ly,
@@ -8751,10 +8668,10 @@ index 635186e5cc..d32fc1b3d9 100644
 2.56.1
 
 
-From 4b53c24dcb06ceca135690c33b203c671a1e9d73 Mon Sep 17 00:00:00 2001
+From 4fa39faecc65596318f1049f73ee42e02774458d Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:24:07 -0800
-Subject: [PATCH 101/255] ClementiM/O42/clementi-op42: define five markup
+Subject: [PATCH 099/253] ClementiM/O42/clementi-op42: define five markup
  commands before use
 
 Move the definitions of chapter-title, section-title, piece-title,
@@ -8845,10 +8762,10 @@ index ab20b0a73b..c794aa5f81 100644
 2.56.1
 
 
-From 77809310ff48fbc21ab85a8dd64d1bed600b740b Mon Sep 17 00:00:00 2001
+From de1ac5c8d15c93ab947ae74bd7a8241c5d9a4996 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:24:22 -0800
-Subject: [PATCH 102/255] ClementiM/O42/clementi-op42: interpret the page
+Subject: [PATCH 100/253] ClementiM/O42/clementi-op42: interpret the page
  number markup
 
 Let print-positive-page-number of ilys/book-titling.ily check
@@ -8885,10 +8802,10 @@ index c794aa5f81..d0adc726ed 100644
 2.56.1
 
 
-From fb05ceec812ab83d128611867455b2fbc257129b Mon Sep 17 00:00:00 2001
+From 2389c9c0ad3ce46e54ec509ca340296a71901cdf Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:24:38 -0800
-Subject: [PATCH 103/255] ClementiM/O42/clementi-op42: upcase accented letters
+Subject: [PATCH 101/253] ClementiM/O42/clementi-op42: upcase accented letters
  with string-upcase
 
 Make string-upper-case of ilys/book-titling.ily string-upcase, and
@@ -8944,10 +8861,10 @@ index d0adc726ed..fe36c60c94 100644
 2.56.1
 
 
-From 14e2d18aa828e633f4ea6cf6ecf9d133e061d5d9 Mon Sep 17 00:00:00 2001
+From 0de402fc58c4f0420aeedf4d4afca7add35c5818 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:24:47 -0800
-Subject: [PATCH 104/255] ClementiM/O42/clementi-op42: set instrumentName
+Subject: [PATCH 102/253] ClementiM/O42/clementi-op42: set instrumentName
  before the voices
 
 In ilys/clementi-op42-p1-06-clefs-expl.ily and
@@ -9016,10 +8933,10 @@ index 27c4cf1a67..ab9a1de014 100644
 2.56.1
 
 
-From 848d79f0008fe3a62b35e5759f6d027d46e95d0c Mon Sep 17 00:00:00 2001
+From 189dda64b3b40726a6bb149e986c6fd9c4b97835 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:37:53 -0800
-Subject: [PATCH 105/255] ClementiM/O42/clementi-op42: remove the X-offset of
+Subject: [PATCH 103/253] ClementiM/O42/clementi-op42: remove the X-offset of
  centermarkup
 
 \centermarkup, which the lesson after Corelli uses twice, sets
@@ -9053,10 +8970,10 @@ index 9002b6c108..2727c92af5 100644
 2.56.1
 
 
-From e39acffdf468897b580e8c68b911bd08b3a849b0 Mon Sep 17 00:00:00 2001
+From 73addb90c18d7f761f26945d12bd1a20fe81adff Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:37:53 -0800
-Subject: [PATCH 106/255] ClementiM/O42/clementi-op42: write the durations
+Subject: [PATCH 104/253] ClementiM/O42/clementi-op42: write the durations
  after measurePosition
 
 Six notes that follow a \set Score.measurePosition with ly:make-moment
@@ -9147,10 +9064,10 @@ index c720731697..f1fc6b37a4 100644
 2.56.1
 
 
-From 1283dcab1ef5376180708f2fcc7c9b84759e8fd2 Mon Sep 17 00:00:00 2001
+From 6a80737a222c91ccf4ea358283054715a9a5a6fa Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:37:54 -0800
-Subject: [PATCH 107/255] ClementiM/O42/clementi-op42: put two dynamics on
+Subject: [PATCH 105/253] ClementiM/O42/clementi-op42: put two dynamics on
  their notes
 
 Lessons 21 and 22 attach a dynamic, f and fz, to a spacer grace note
@@ -9195,10 +9112,10 @@ index 2cd875c918..5e1f41aede 100644
 2.56.1
 
 
-From 094b66cf0decc650ae174b8015cc43b889bbb3ff Mon Sep 17 00:00:00 2001
+From cca50c90c31b2a35d9d74add9d997f098a866134 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:37:55 -0800
-Subject: [PATCH 108/255] ClementiM/O42/clementi-op42: remove the indent of
+Subject: [PATCH 106/253] ClementiM/O42/clementi-op42: remove the indent of
  \paragraph
 
 The files of part 1 and the introduction of part 2 each define
@@ -9525,10 +9442,10 @@ index e340734759..416d27ddb6 100644
 2.56.1
 
 
-From 2e268cd8664d0b985e87dc35941c23601edc5b76 Mon Sep 17 00:00:00 2001
+From af5c14cdc184b845fce7e559938a76f39f26d0ec Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:37:55 -0800
-Subject: [PATCH 109/255] ClementiM/O42/clementi-op42: remove the empty
+Subject: [PATCH 107/253] ClementiM/O42/clementi-op42: remove the empty
  paragraphs
 
 Part 1 and the introduction of part 2 separate paragraphs with 47 empty
@@ -9786,10 +9703,10 @@ index 416d27ddb6..af4bb4c9cc 100644
 2.56.1
 
 
-From 7f03ea8a768eb748e71b7b7437fe7be0b77cd126 Mon Sep 17 00:00:00 2001
+From 68a66beb6621f99913243fc33ddca12f4a4e231c Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:37:56 -0800
-Subject: [PATCH 110/255] ClementiM/O42/clementi-op42: remove ragged-right of
+Subject: [PATCH 108/253] ClementiM/O42/clementi-op42: remove ragged-right of
  the clef tables
 
 The three clef tables of the explanation of the clefs in part 1 set
@@ -9833,10 +9750,10 @@ index 65ad4b413a..19a6db1c43 100644
 2.56.1
 
 
-From f9cbd8f2d0b9287f6069bf9171168052bbf1ff83 Mon Sep 17 00:00:00 2001
+From 15a9c20f0dfc20c4593b97229e7c75c15ae5dab6 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 18:55:22 -0800
-Subject: [PATCH 111/255] ClementiM/O42/clementi-op42: write the pickups with
+Subject: [PATCH 109/253] ClementiM/O42/clementi-op42: write the pickups with
  \partial
 
 The upper and lower staves of 17 files, in 13 lessons, start with a
@@ -10246,10 +10163,10 @@ index 6b75c8bbc4..82a7f882a7 100644
 2.56.1
 
 
-From a637d24d460503907c07dcb32fcfb537540684ec Mon Sep 17 00:00:00 2001
+From 31b630fdb52fa366349ce1c9ef1553bc8a3ddce9 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 18:57:01 -0800
-Subject: [PATCH 112/255] ClementiM/O42/clementi-op42: write the partial bars
+Subject: [PATCH 110/253] ClementiM/O42/clementi-op42: write the partial bars
  with \partial
 
 Sixteen files, in 12 lessons, write each partial bar at the end of a
@@ -11144,10 +11061,10 @@ index 29aaa591ac..abcc928b86 100644
 2.56.1
 
 
-From dcba923a61641b54aec18ceb97327859cd75e5fe Mon Sep 17 00:00:00 2001
+From d15ea0a71e61d0d9677e7ee2ee6be70845710989 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 05:21:58 -0800
-Subject: [PATCH 113/255] ClementiM/O42/clementi-op42: remove Mark_engraver
+Subject: [PATCH 111/253] ClementiM/O42/clementi-op42: remove Mark_engraver
  from two lower staves
 
 The lower staff of lessons 37 and 44 consists Mark_engraver, for a
@@ -11192,10 +11109,10 @@ index f5e50b7a80..3c2204f4b8 100644
 2.56.1
 
 
-From c51bfca25152863430a3f07015cc96b839eec7ef Mon Sep 17 00:00:00 2001
+From 67dcef83fda261726c123276e2b8b2fcf4940cb8 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:27:19 -0800
-Subject: [PATCH 114/255] ClementiM/O42/clementi-op42: remove the text offsets
+Subject: [PATCH 112/253] ClementiM/O42/clementi-op42: remove the text offsets
  of the scale
 
 Remove liftNoteOne, liftNoteTwo, sinkNoteOne, and sinkNoteTwo of
@@ -11252,10 +11169,10 @@ index 88f0366a54..7ce97b2f76 100644
 2.56.1
 
 
-From dbb017a163dddd3dd866124b65a252603d9df957 Mon Sep 17 00:00:00 2001
+From 15f689932ea445c7de71e1e55009562d0f86414d Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:27:40 -0800
-Subject: [PATCH 115/255] ClementiM/O42/clementi-op42: remove the text offsets
+Subject: [PATCH 113/253] ClementiM/O42/clementi-op42: remove the text offsets
  of the intervals
 
 Remove the two TextScript extra-offset overrides of
@@ -11291,10 +11208,10 @@ index 65d76f05f8..a31d18d360 100644
 2.56.1
 
 
-From 2b684cc3ce4a42966318bea621a11a72981349da Mon Sep 17 00:00:00 2001
+From aeef5bb626750f5b2ba1245006141e47d83ab1ee Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:28:03 -0800
-Subject: [PATCH 116/255] ClementiM/O42/clementi-op42: remove the text offsets
+Subject: [PATCH 114/253] ClementiM/O42/clementi-op42: remove the text offsets
  of the time page
 
 Remove the TextScript and TupletNumber extra-offset overrides of
@@ -11350,10 +11267,10 @@ index 91951c30d1..033d78ed3a 100644
 2.56.1
 
 
-From 32e3745950c69de515cc2903d6cf6814f001a73e Mon Sep 17 00:00:00 2001
+From 27442ec43460e132c746ac5e46ebefcf58d2e4f7 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:28:26 -0800
-Subject: [PATCH 117/255] ClementiM/O42/clementi-op42: remove the text offsets
+Subject: [PATCH 115/253] ClementiM/O42/clementi-op42: remove the text offsets
  of abbreviations
 
 Remove the TextScript and TupletNumber extra-offset overrides of
@@ -11463,10 +11380,10 @@ index 74e553dd83..fc5b764fc3 100644
 2.56.1
 
 
-From db5647770ac2eaf6bd3cb000e6e13a165f528819 Mon Sep 17 00:00:00 2001
+From e98ecf13f14fafe705388a9fd1ada23a4fd39165 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:28:45 -0800
-Subject: [PATCH 118/255] ClementiM/O42/clementi-op42: remove the text offsets
+Subject: [PATCH 116/253] ClementiM/O42/clementi-op42: remove the text offsets
  of the style page
 
 Remove the TextScript and TupletNumber extra-offset overrides of
@@ -11713,10 +11630,10 @@ index 63103c2bcb..62f33b6e36 100644
 2.56.1
 
 
-From 090f67a224d053fdc2dce85caa265f0f4b8cb4e1 Mon Sep 17 00:00:00 2001
+From 1bb45b36303240e6aab1521e1c59245e30c1d5d9 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:29:29 -0800
-Subject: [PATCH 119/255] ClementiM/O42/clementi-op42: remove the text offsets
+Subject: [PATCH 117/253] ClementiM/O42/clementi-op42: remove the text offsets
  of the turns page
 
 Remove the TextScript extra-offset overrides of
@@ -12206,10 +12123,10 @@ index 4900fc671c..b8a68bb293 100644
 2.56.1
 
 
-From 0339e58c5ea00c8aeee709429fc4599f9026be3b Mon Sep 17 00:00:00 2001
+From 630d19e83666ce1453c366fb834983bfbcb0c60d Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:30:43 -0800
-Subject: [PATCH 120/255] ClementiM/O42/clementi-op42: remove the text offsets
+Subject: [PATCH 118/253] ClementiM/O42/clementi-op42: remove the text offsets
  of the keys page
 
 Remove the TextScript extra-offset overrides of
@@ -12314,10 +12231,10 @@ index acc73883e5..7a289e68cd 100644
 2.56.1
 
 
-From 2332c19241831a74f7c5b2f482ecc111ce3bb9c8 Mon Sep 17 00:00:00 2001
+From 855584b3db1cbb4af718800b78fcea0f7439bb8c Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:30:57 -0800
-Subject: [PATCH 121/255] ClementiM/O42/clementi-op42: remove the fingering
+Subject: [PATCH 119/253] ClementiM/O42/clementi-op42: remove the fingering
  page text offsets
 
 Remove the three TextScript extra-offset overrides of
@@ -12355,10 +12272,10 @@ index 6deef6364b..21a8f4ebdc 100644
 2.56.1
 
 
-From 576df0e2b4c94930c151db8e492dd7a10400a4c9 Mon Sep 17 00:00:00 2001
+From 1b5c5744b62f19bc80eb79c714363f1fb12d3495 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:30:58 -0800
-Subject: [PATCH 122/255] ClementiM/O42/clementi-op42: remove the text offsets
+Subject: [PATCH 120/253] ClementiM/O42/clementi-op42: remove the text offsets
  of the scales page
 
 Remove the three TextScript extra-offset overrides of
@@ -12401,10 +12318,10 @@ index 2c085cd196..bf7dec78ef 100644
 2.56.1
 
 
-From 0e18ec60c650b75914bbe29d86e84b494f5e2504 Mon Sep 17 00:00:00 2001
+From 04301b333e5650c992469663d63410201ac3f532 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:32:36 -0800
-Subject: [PATCH 123/255] ClementiM/O42/clementi-op42: remove the text offsets
+Subject: [PATCH 121/253] ClementiM/O42/clementi-op42: remove the text offsets
  of the exercises
 
 Remove the TextScript extra-offset overrides of
@@ -12475,10 +12392,10 @@ index 2a409a51ee..4b5ab2dbab 100644
 2.56.1
 
 
-From a8aef5ce8a8087918a4203561cb7e7f224d63e32 Mon Sep 17 00:00:00 2001
+From 8447f5123f9a588a5b224455d83fb0de0cff11ee Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:33:32 -0800
-Subject: [PATCH 124/255] ClementiM/O42/clementi-op42: remove the offsets of
+Subject: [PATCH 122/253] ClementiM/O42/clementi-op42: remove the offsets of
  lesson 42
 
 Remove the TextScript and DynamicText extra-offset overrides of
@@ -12537,10 +12454,10 @@ index 396da686d5..202bf26a35 100644
 2.56.1
 
 
-From 38722eaa47e6d2f2627f9fcab01700a46846fe13 Mon Sep 17 00:00:00 2001
+From 4464d0e91cde74808f28ecb92407260e938747e5 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:33:57 -0800
-Subject: [PATCH 125/255] ClementiM/O42/clementi-op42: remove the offsets of
+Subject: [PATCH 123/253] ClementiM/O42/clementi-op42: remove the offsets of
  lesson 45
 
 Remove the Fingering, TextScript, and Script extra-offset overrides of
@@ -12607,10 +12524,10 @@ index cddd9f809c..364495a507 100644
 2.56.1
 
 
-From d6d374eccc0120ca1f12b3b1de84a26b7ba3a16f Mon Sep 17 00:00:00 2001
+From a72afad4ba1e79c966a2c3f7d51481a0b438a31d Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:33:57 -0800
-Subject: [PATCH 126/255] ClementiM/O42/clementi-op42: remove the offsets of
+Subject: [PATCH 124/253] ClementiM/O42/clementi-op42: remove the offsets of
  lesson 46
 
 Remove the Fingering, TextScript, and Script extra-offset overrides of
@@ -12656,10 +12573,10 @@ index 545818c425..9fc14f049a 100644
 2.56.1
 
 
-From 96cc0c668b24a6e3d1c9f62635979f06f3f67f7c Mon Sep 17 00:00:00 2001
+From 45779539445fae9a10b451df9aa40d421ea09e05 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:34:38 -0800
-Subject: [PATCH 127/255] ClementiM/O42/clementi-op42: remove the slur shapes
+Subject: [PATCH 125/253] ClementiM/O42/clementi-op42: remove the slur shapes
  of lesson 27
 
 Remove the two Slur control-points overrides of
@@ -12689,10 +12606,10 @@ index 5b5c2ad326..cb1ae5a1b7 100644
 2.56.1
 
 
-From 871c5fb67bf427841c25599185600bd97293f8f9 Mon Sep 17 00:00:00 2001
+From 2fa868488f0478761a35460393a7f2779fbef273 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:34:39 -0800
-Subject: [PATCH 128/255] ClementiM/O42/clementi-op42: remove the slur shapes
+Subject: [PATCH 126/253] ClementiM/O42/clementi-op42: remove the slur shapes
  of lesson 34, theme
 
 Remove the three Slur control-points overrides of
@@ -12734,10 +12651,10 @@ index 4f37a81066..e5e9a6ca49 100644
 2.56.1
 
 
-From e2ef816acffbc0a7d2f99db278d9c3b4af927c03 Mon Sep 17 00:00:00 2001
+From ded7d3efc92a0b17abd6f0f5ccb4bbcdc7ddca97 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:34:39 -0800
-Subject: [PATCH 129/255] ClementiM/O42/clementi-op42: remove the slur shapes
+Subject: [PATCH 127/253] ClementiM/O42/clementi-op42: remove the slur shapes
  of lesson 34, var. 2
 
 Remove the five Slur control-points overrides of
@@ -12787,10 +12704,10 @@ index f8775c045b..9fe74fc5b5 100644
 2.56.1
 
 
-From 6239cb56d8fe66ca5dce0303d14206b1ee671c8a Mon Sep 17 00:00:00 2001
+From f3b5cb3b41ea73d63cd028454c41c7b01f70e1e8 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:34:39 -0800
-Subject: [PATCH 130/255] ClementiM/O42/clementi-op42: remove the slur and tie
+Subject: [PATCH 128/253] ClementiM/O42/clementi-op42: remove the slur and tie
  shapes of lesson 41
 
 Remove the PhrasingSlur and Tie control-points overrides of
@@ -12844,10 +12761,10 @@ index c878598c0f..d28be0afcb 100644
 2.56.1
 
 
-From e501035c14f8e1405994ad07e9797b057ad03537 Mon Sep 17 00:00:00 2001
+From de29aaca097a7291df69b09018793a6ac655b787 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 19:57:21 -0800
-Subject: [PATCH 131/255] ClementiM/O42/clementi-op42: remove two tie
+Subject: [PATCH 129/253] ClementiM/O42/clementi-op42: remove two tie
  directions of lesson 41
 
 In the prelude of lesson 41, the third voice of the upper staff writes
@@ -12889,10 +12806,10 @@ index d28be0afcb..233ae89ca4 100644
 2.56.1
 
 
-From d80128c07d93c3c31a74fdc7842369976ebf3c52 Mon Sep 17 00:00:00 2001
+From 40416168039a1042d95bc590658cff7d6fa97f60 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:38:33 -0800
-Subject: [PATCH 132/255] ClementiM/O42/clementi-op42: remove two stem
+Subject: [PATCH 130/253] ClementiM/O42/clementi-op42: remove two stem
  directions of lesson 44
 
 In ilys/clementi-op42-mus-L44-paradies.ily, remove the \stemUp of the
@@ -12934,10 +12851,10 @@ index b812af69f4..7f59f26147 100644
 2.56.1
 
 
-From 69f65470592cd633a92fbcc8c5190923d7494b4e Mon Sep 17 00:00:00 2001
+From 67495a1c960fc089a24b92401cdc654dcdcf12eb Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:38:33 -0800
-Subject: [PATCH 133/255] ClementiM/O42/clementi-op42: remove a \stemDown of
+Subject: [PATCH 131/253] ClementiM/O42/clementi-op42: remove a \stemDown of
  lesson 34, var. 1
 
 In ilys/clementi-op42-mus-L34-cramer-v1.ily, the second part of the
@@ -12966,10 +12883,10 @@ index db18bcf4c9..284c20d29b 100644
 2.56.1
 
 
-From 550380f9dbef893f27c10728fc1322c5acfa326f Mon Sep 17 00:00:00 2001
+From c1da13bf2d35e438748f2e37c5c914a7bd3c5a05 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:39:00 -0800
-Subject: [PATCH 134/255] ClementiM/O42/clementi-op42: number the bars of
+Subject: [PATCH 132/253] ClementiM/O42/clementi-op42: number the bars of
  lesson 41 once
 
 In ilys/clementi-op42-lyt-L41-corelli.ily, leave Bar_number_engraver in
@@ -13012,10 +12929,10 @@ index 813af74617..1467d6dfd4 100644
 2.56.1
 
 
-From 6feeadb6499cd75b20819f7a9297db3e1737caa8 Mon Sep 17 00:00:00 2001
+From 2faf847070d55b8271e63da59c26628aa7e59095 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:40:02 -0800
-Subject: [PATCH 135/255] ClementiM/O42/clementi-op42: remove the spaces around
+Subject: [PATCH 133/253] ClementiM/O42/clementi-op42: remove the spaces around
  the scale examples
 
 Remove the " " strings before and after the scores of the markups of
@@ -13088,10 +13005,10 @@ index 7ce97b2f76..5281dc205c 100644
 2.56.1
 
 
-From 73ccf6118709a394d2c03d8bcecc2914835dbce1 Mon Sep 17 00:00:00 2001
+From 8abc9c9d1b960a0883c8188ce6eb49a8cdf68ec7 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:40:02 -0800
-Subject: [PATCH 136/255] ClementiM/O42/clementi-op42: remove the spaces around
+Subject: [PATCH 134/253] ClementiM/O42/clementi-op42: remove the spaces around
  the intervals
 
 Remove the " " strings before and after the scores of the markups of
@@ -13168,10 +13085,10 @@ index a31d18d360..ad776f0fce 100644
 2.56.1
 
 
-From 643bfcc4442420cfb13b57c3345cf9a9b3d68848 Mon Sep 17 00:00:00 2001
+From eb2890a86bd53f7632660595118d94aeb74d385c Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:40:02 -0800
-Subject: [PATCH 137/255] ClementiM/O42/clementi-op42: remove the spaces around
+Subject: [PATCH 135/253] ClementiM/O42/clementi-op42: remove the spaces around
  the note examples
 
 Remove the " " and "  " strings before and after the scores of the
@@ -13427,10 +13344,10 @@ index f65893925c..7810293198 100644
 2.56.1
 
 
-From be049dece599d8906dd498ef43b49b48be8c8053 Mon Sep 17 00:00:00 2001
+From f02c1fe4270de3d139a2f268200be3ddba42a998 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:40:02 -0800
-Subject: [PATCH 138/255] ClementiM/O42/clementi-op42: remove the spaces around
+Subject: [PATCH 136/253] ClementiM/O42/clementi-op42: remove the spaces around
  the time examples
 
 Remove the " " strings before and after the scores of the markups of
@@ -13620,10 +13537,10 @@ index 033d78ed3a..7dd2e624c4 100644
 2.56.1
 
 
-From e67235d7d76696eb6777d7954be57d2941dd6af2 Mon Sep 17 00:00:00 2001
+From e30944946c406f021a637479d5447220ea3d5488 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:40:39 -0800
-Subject: [PATCH 139/255] ClementiM/O42/clementi-op42: allow line breaks in the
+Subject: [PATCH 137/253] ClementiM/O42/clementi-op42: allow line breaks in the
  exercises
 
 Remove the 72 \noBreak commands of
@@ -14098,10 +14015,10 @@ index 4b5ab2dbab..0ce7f9fc0c 100644
 2.56.1
 
 
-From afb1af66a851bb24869dabdc808615ec78eb48c4 Mon Sep 17 00:00:00 2001
+From ff865c7903b8660d2a226be6dc931b3dd3303b58 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:42:20 -0800
-Subject: [PATCH 140/255] ClementiM/O42/clementi-op42: rename the vspace markup
+Subject: [PATCH 138/253] ClementiM/O42/clementi-op42: rename the vspace markup
  command
 
 Rename the vspace markup command of ilys/book-titling.ily to vskip, and its uses
@@ -14360,10 +14277,10 @@ index 8c6e739054..7870045527 100644
 2.56.1
 
 
-From 4b2ab3f5b5f99baea61ac93e824d5d43a2dde2c2 Mon Sep 17 00:00:00 2001
+From 1d612353412c73d47353cd7c72a3a9d3b4743f6c Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Fri, 25 Dec 2026 06:08:38 -0800
-Subject: [PATCH 141/255] ClementiM/O42/clementi-op42: remove a slur shape of
+Subject: [PATCH 139/253] ClementiM/O42/clementi-op42: remove a slur shape of
  lesson 42
 
 In bar 223 of lesson 42, \once \override Slur #'control-points gives the slur from "bes2" to "as4." a fixed shape about 7 staff spaces wide.  In LilyPond 2.26.0 a line break falls between the two notes, and the first part of the slur keeps that shape, so it runs past the right end of the staves.  Remove the override.
@@ -14390,10 +14307,10 @@ index 202bf26a35..94c7d0795d 100644
 2.56.1
 
 
-From 82172ce32420285b868056b60fd4aadad5d79bb2 Mon Sep 17 00:00:00 2001
+From 4a1db72b743e33bc933a67cd7f51d9aba49a2c20 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Fri, 25 Dec 2026 06:23:17 -0800
-Subject: [PATCH 142/255] ClementiM/O42/clementi-op42: remove a beam position
+Subject: [PATCH 140/253] ClementiM/O42/clementi-op42: remove a beam position
  of lesson 42
 
 In bar 225 of lesson 42, \once \override Beam #'positions = #'(11.8 . 10.8) gives the cross-staff beam of "as([ \staffUp f' es d]" a fixed height.  After the previous commit, in LilyPond 2.26.0 that beam lies on the note head of "f'" and on its stem on both papers.  Remove the override.
@@ -14419,10 +14336,10 @@ index 94c7d0795d..91212cc0fd 100644
 2.56.1
 
 
-From ba9095e2512d15c7c258d97cb761c2d6dfce72b9 Mon Sep 17 00:00:00 2001
+From 1f713a259828cb95141a286ea1a7dbfc33cf3a7c Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
-Date: Fri, 25 Dec 2026 15:58:37 -0800
-Subject: [PATCH 143/255] ClementiM/O42/clementi-op42: remove the text offsets
+Date: Fri, 25 Dec 2026 16:20:41 -0800
+Subject: [PATCH 141/253] ClementiM/O42/clementi-op42: remove the text offsets
  of the sharps page
 
 TODO
@@ -14470,10 +14387,10 @@ index 0717f304ad..b626f5c4a5 100644
 2.56.1
 
 
-From b8245b9e0c7e0ea4681fb0d3ffa977c996969ce6 Mon Sep 17 00:00:00 2001
+From ee13f4702ca4ebcf5cd790a5627fceaa2cc11a90 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 15 Dec 2026 04:29:41 -0800
-Subject: [PATCH 144/255] ClementiM/O42/clementi-op42: update to LilyPond 2.26
+Subject: [PATCH 142/253] ClementiM/O42/clementi-op42: update to LilyPond 2.26
 
 Run convert-ly --edit of LilyPond 2.26.0 on every LilyPond file of the
 piece, as build-aux/engrave-piece.sh does at build time: the 15 files
@@ -20902,10 +20819,10 @@ index 2727c92af5..47a597dab4 100644
 2.56.1
 
 
-From 34a55743c8cfda6a78322798a62669331bbf4ea9 Mon Sep 17 00:00:00 2001
+From 9a10bb27c83aacf8ecf0c2eca1a7e4ea53f64c48 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:38:31 -0800
-Subject: [PATCH 145/255] CouperinF: remove the unused verInv from 6 pieces
+Subject: [PATCH 143/253] CouperinF: remove the unused verInv from 6 pieces
 
 The verInv markup command of common/functions.ily builds its markup with
 #:invisible through the markup macro and is defined before the invisible
@@ -21023,10 +20940,10 @@ index 7d4b1cb92b..094fc84da7 100644
 2.56.1
 
 
-From eab1b1fa882d3b7e1c6b67b1e9ea7784d3d02abb Mon Sep 17 00:00:00 2001
+From 50c05d634eedeed67a2a482bdf0fe1255064fe29 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:38:30 -0800
-Subject: [PATCH 146/255] CouperinF: remove \scoreTweak from scoreInit in 6
+Subject: [PATCH 144/253] CouperinF: remove \scoreTweak from scoreInit in 6
  pieces
 
 scoreInit in common/functions.ily calls \scoreTweak with the name of the
@@ -21133,10 +21050,10 @@ index 094fc84da7..cc089956f6 100644
 2.56.1
 
 
-From 47f43474a10403aab20f24c411b5e627c214521c Mon Sep 17 00:00:00 2001
+From a8efb77f7a31a0c88ff6c8934fafd3be013fae4b Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:47:54 -0800
-Subject: [PATCH 147/255] CouperinF: give format a destination in 6 pieces
+Subject: [PATCH 145/253] CouperinF: give format a destination in 6 pieces
 
 Give format the destination #f in global of common/functions.ily.  In
 Guile 3, format takes a destination before the format string, so
@@ -21239,10 +21156,10 @@ index cc089956f6..4681ba2610 100644
 2.56.1
 
 
-From 795f18b1f70bdfb5dc5488e930be0264930761f8 Mon Sep 17 00:00:00 2001
+From 91bd1bb99ff20fb6e94106106f71be87e63038d5 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:48:06 -0800
-Subject: [PATCH 148/255] CouperinF: brace the lyrics of \lyricsto in 6 pieces
+Subject: [PATCH 146/253] CouperinF: brace the lyrics of \lyricsto in 6 pieces
 
 Write \lyricsto $name \new Lyrics $lyrics in newStaffWithLyrics of
 common/functions.ily as \new Lyrics \lyricsto $name { $lyrics }.  In
@@ -21344,10 +21261,10 @@ index 4681ba2610..075b2e9c42 100644
 2.56.1
 
 
-From b35596e373ace0b08bd7365fc9bda98dfc9397bb Mon Sep 17 00:00:00 2001
+From aeed1e69294f99f8a58d216b062457936b3e850d Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:48:42 -0800
-Subject: [PATCH 149/255] CouperinF/AspiratioMentisAdDeum: define the staff
+Subject: [PATCH 147/253] CouperinF/AspiratioMentisAdDeum: define the staff
  groups for MIDI
 
 Define StaffGroupNoBar and StaffGroupNoBracket, which the \layout block
@@ -21390,10 +21307,10 @@ index 59661f2ca8..f388438f18 100644
 2.56.1
 
 
-From eb37d5c6ba38903cf527ea9d14800ce355772769 Mon Sep 17 00:00:00 2001
+From 47628581c387fc77e3e06a36960afcd0193ab3a6 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:48:43 -0800
-Subject: [PATCH 150/255] CouperinF/AspiratioMentisAdDeum: rename the vspace
+Subject: [PATCH 148/253] CouperinF/AspiratioMentisAdDeum: rename the vspace
  markup command
 
 Rename the vspace markup command of common/functions.ily to vskip, and its uses
@@ -21495,10 +21412,10 @@ index 941749a266..235252da87 100644
 2.56.1
 
 
-From 193c09c9ee5b142efdd39d1505a04db015578a55 Mon Sep 17 00:00:00 2001
+From e2c3d2c002a711156477acaf907787984b9f638a Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:48:43 -0800
-Subject: [PATCH 151/255] CouperinF/AspiratioMentisAdDeum: write \version
+Subject: [PATCH 149/253] CouperinF/AspiratioMentisAdDeum: write \version
  "2.11.20"
 
 AspiratioMentisAdDeum.ly, the file that LilyPond engraves, declares no
@@ -21524,10 +21441,10 @@ index 27178c6e05..151b65eb37 100644
 2.56.1
 
 
-From 8283aa9810a3d1a67108fe569efdd309f1f0bd62 Mon Sep 17 00:00:00 2001
+From 091deadd5c7eeea49e6325d96b1ee0d8b0352682 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 15 Dec 2026 04:29:41 -0800
-Subject: [PATCH 152/255] CouperinF/AspiratioMentisAdDeum: update to LilyPond
+Subject: [PATCH 150/253] CouperinF/AspiratioMentisAdDeum: update to LilyPond
  2.26
 
 Run convert-ly --edit of LilyPond 2.26.0 on every LilyPond file of the
@@ -22168,10 +22085,10 @@ index 6d3a008812..e6cf2f3304 100644
 2.56.1
 
 
-From 9d2e33ad38159d0756bc00f51d7781cc3bd40e84 Mon Sep 17 00:00:00 2001
+From 7e11a4465a9bc66034fe4a60c88af08a2320bdd3 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:48:57 -0800
-Subject: [PATCH 153/255] CouperinF/DialogusInterJesumEtHominem: define the
+Subject: [PATCH 151/253] CouperinF/DialogusInterJesumEtHominem: define the
  staff groups for MIDI
 
 Define StaffGroupNoBar and StaffGroupNoBracket, which the \layout block
@@ -22214,10 +22131,10 @@ index 59661f2ca8..f388438f18 100644
 2.56.1
 
 
-From bc242369183205e67a58370fdcd0c0ee7b9d9eba Mon Sep 17 00:00:00 2001
+From 25ca36bab79e8ef9736964a36bdd4bbb12082880 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:48:58 -0800
-Subject: [PATCH 154/255] CouperinF/DialogusInterJesumEtHominem: rename the
+Subject: [PATCH 152/253] CouperinF/DialogusInterJesumEtHominem: rename the
  vspace markup command
 
 Rename the vspace markup command of common/functions.ily to vskip, and its uses
@@ -22319,10 +22236,10 @@ index a92dd8d51c..b7aea0a9e5 100644
 2.56.1
 
 
-From 5f4e020409061e76bcb1eca360c827da981af629 Mon Sep 17 00:00:00 2001
+From 83a0355e29c981810949e156c81ff08ebb560986 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:48:58 -0800
-Subject: [PATCH 155/255] CouperinF/DialogusInterJesumEtHominem: write \version
+Subject: [PATCH 153/253] CouperinF/DialogusInterJesumEtHominem: write \version
  "2.11.20"
 
 DialogusInterJesumEtHominem.ly, the file that LilyPond engraves,
@@ -22348,10 +22265,10 @@ index 36af30070a..bcbf372b03 100644
 2.56.1
 
 
-From 1f3618166d14aaaa565d87fc730a2f884864ac0b Mon Sep 17 00:00:00 2001
+From 21c93d92e8ee155d308412aab3476b4ccf569c95 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 15 Dec 2026 04:29:41 -0800
-Subject: [PATCH 156/255] CouperinF/DialogusInterJesumEtHominem: update to
+Subject: [PATCH 154/253] CouperinF/DialogusInterJesumEtHominem: update to
  LilyPond 2.26
 
 Run convert-ly --edit of LilyPond 2.26.0 on every LilyPond file of the
@@ -23002,10 +22919,10 @@ index 7d3f04fcec..7926f86890 100644
 2.56.1
 
 
-From c041dcd33b8f3b953e1e938d93e40b9dd77cddab Mon Sep 17 00:00:00 2001
+From 9afc4cae1bffe7ac9d130ed1ab0c4afc154a2f0a Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:49:10 -0800
-Subject: [PATCH 157/255] CouperinF/PrecatioAdDeum: define the staff groups for
+Subject: [PATCH 155/253] CouperinF/PrecatioAdDeum: define the staff groups for
  MIDI
 
 Define StaffGroupNoBar and StaffGroupNoBracket, which the \layout block
@@ -23048,10 +22965,10 @@ index b902467527..c7646f6929 100644
 2.56.1
 
 
-From 62b88e33a75ac103725266d5704a04fe1372d155 Mon Sep 17 00:00:00 2001
+From 53a1db7b61e38c41ce2b196ed0c665b73e9f6ccf Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:49:11 -0800
-Subject: [PATCH 158/255] CouperinF/PrecatioAdDeum: rename the vspace markup
+Subject: [PATCH 156/253] CouperinF/PrecatioAdDeum: rename the vspace markup
  command
 
 Rename the vspace markup command of common/functions.ily to vskip, and its uses
@@ -23153,10 +23070,10 @@ index a92dd8d51c..b7aea0a9e5 100644
 2.56.1
 
 
-From 890974896b9bf4470272f765c08d169b7b49db1a Mon Sep 17 00:00:00 2001
+From c7bacc98cdb2c686da8a61faaf05a61118f6266b Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:49:12 -0800
-Subject: [PATCH 159/255] CouperinF/PrecatioAdDeum: write \version "2.11.22"
+Subject: [PATCH 157/253] CouperinF/PrecatioAdDeum: write \version "2.11.22"
 
 PrecatioAdDeum.ly, the file that LilyPond engraves, declares no version;
 common/common.ily, which it includes, declares 2.11.22.
@@ -23181,10 +23098,10 @@ index d590f9e96f..8b732e31be 100644
 2.56.1
 
 
-From 94cb3d6a02a27f35c1fae5abd3b3d0a5c180d7a6 Mon Sep 17 00:00:00 2001
+From 90bf6b2f80dc766b93196b4fe4d9737769998395 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 15 Dec 2026 04:29:41 -0800
-Subject: [PATCH 160/255] CouperinF/PrecatioAdDeum: update to LilyPond 2.26
+Subject: [PATCH 158/253] CouperinF/PrecatioAdDeum: update to LilyPond 2.26
 
 Run convert-ly --edit of LilyPond 2.26.0 on every LilyPond file of the
 piece, as build-aux/engrave-piece.sh does at build time:
@@ -23823,10 +23740,10 @@ index 6d3a008812..e6cf2f3304 100644
 2.56.1
 
 
-From 49391fb628e17d5d1ee69e4cf9294187c4d6b2a8 Mon Sep 17 00:00:00 2001
+From b84f5eb4fc6e5dbdb345d566471bc4e824bed982 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:49:25 -0800
-Subject: [PATCH 161/255] CouperinF/SalveRegina: define the staff groups for
+Subject: [PATCH 159/253] CouperinF/SalveRegina: define the staff groups for
  MIDI
 
 Define StaffGroupNoBar and StaffGroupNoBracket, which the \layout block
@@ -23869,10 +23786,10 @@ index 59661f2ca8..f388438f18 100644
 2.56.1
 
 
-From 54aaa6ea43114190717869ac1ff65300e4c750c0 Mon Sep 17 00:00:00 2001
+From 1c33fdc52f419608121dbe3946039f83993cf678 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:49:25 -0800
-Subject: [PATCH 162/255] CouperinF/SalveRegina: rename the vspace markup
+Subject: [PATCH 160/253] CouperinF/SalveRegina: rename the vspace markup
  command
 
 Rename the vspace markup command of common/functions.ily to vskip, and its uses
@@ -23974,10 +23891,10 @@ index a92dd8d51c..b7aea0a9e5 100644
 2.56.1
 
 
-From e8022d2b3e6c3804ea0f4bac7585c9bdfb2cf7ea Mon Sep 17 00:00:00 2001
+From d8d873392938a98cd08839959b7b77734b092023 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:49:26 -0800
-Subject: [PATCH 163/255] CouperinF/SalveRegina: write \version "2.11.20"
+Subject: [PATCH 161/253] CouperinF/SalveRegina: write \version "2.11.20"
 
 SalveRegina.ly, the file that LilyPond engraves, declares no version;
 common/common.ily, which it includes, declares 2.11.20.
@@ -24002,10 +23919,10 @@ index 8d7e1db216..363b062441 100644
 2.56.1
 
 
-From ec3f893f72ad8c24388afac353afb8e1d04b6665 Mon Sep 17 00:00:00 2001
+From 3b24c1b022e37e893c7e673309a52bc597f7cb3d Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 15 Dec 2026 04:29:41 -0800
-Subject: [PATCH 164/255] CouperinF/SalveRegina: update to LilyPond 2.26
+Subject: [PATCH 162/253] CouperinF/SalveRegina: update to LilyPond 2.26
 
 Run convert-ly --edit of LilyPond 2.26.0 on every LilyPond file of the
 piece, as build-aux/engrave-piece.sh does at build time:
@@ -24621,10 +24538,10 @@ index 6d3a008812..e6cf2f3304 100644
 2.56.1
 
 
-From a7706e65084bba6564cd06fa7cc5a725ed968064 Mon Sep 17 00:00:00 2001
+From 051f815153dd168d6c2f077b6a421dd24bd194c5 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:49:34 -0800
-Subject: [PATCH 165/255] CouperinF/SalvumMeFacDeus: define the staff groups
+Subject: [PATCH 163/253] CouperinF/SalvumMeFacDeus: define the staff groups
  for MIDI
 
 Define StaffGroupNoBar and StaffGroupNoBracket, which the \layout block
@@ -24667,10 +24584,10 @@ index 59661f2ca8..f388438f18 100644
 2.56.1
 
 
-From 05ba4c32b888c4ebf4a1b503f53265a479840ffb Mon Sep 17 00:00:00 2001
+From 7bf7ed6f4b3a778e3a91ccdce3e9467b9dfd1175 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:49:34 -0800
-Subject: [PATCH 166/255] CouperinF/SalvumMeFacDeus: rename the vspace markup
+Subject: [PATCH 164/253] CouperinF/SalvumMeFacDeus: rename the vspace markup
  command
 
 Rename the vspace markup command of common/functions.ily to vskip, and its uses
@@ -24772,10 +24689,10 @@ index a92dd8d51c..b7aea0a9e5 100644
 2.56.1
 
 
-From 5e82129a0889e5a6a463f93cc6da86ab152b38a7 Mon Sep 17 00:00:00 2001
+From 8e7f5477ce918de42a4c364da61c990901272ab2 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:49:34 -0800
-Subject: [PATCH 167/255] CouperinF/SalvumMeFacDeus: write \version "2.11.20"
+Subject: [PATCH 165/253] CouperinF/SalvumMeFacDeus: write \version "2.11.20"
 
 SalvumMeFacDeus.ly, the file that LilyPond engraves, declares no
 version; common/common.ily, which it includes, declares 2.11.20.
@@ -24800,10 +24717,10 @@ index b7f20b7d70..d9a830ba76 100644
 2.56.1
 
 
-From 496ac86440a8fc67332a9a1e9dc541d519c44782 Mon Sep 17 00:00:00 2001
+From fac9131557501e4361179218320b8fab20253121 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
-Date: Fri, 25 Dec 2026 16:00:01 -0800
-Subject: [PATCH 168/255] CouperinF/SalvumMeFacDeus: remove
+Date: Fri, 25 Dec 2026 16:21:46 -0800
+Subject: [PATCH 166/253] CouperinF/SalvumMeFacDeus: remove
  between-system-space
 
 TODO
@@ -24827,10 +24744,10 @@ index f388438f18..070568d37b 100644
 2.56.1
 
 
-From d4ee2268fe5b0101d159d59a58e090b62ff58e9d Mon Sep 17 00:00:00 2001
+From 2f897e595fac9ce764c6b2ff47f22856bdd17efb Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 15 Dec 2026 04:29:42 -0800
-Subject: [PATCH 169/255] CouperinF/SalvumMeFacDeus: update to LilyPond 2.26
+Subject: [PATCH 167/253] CouperinF/SalvumMeFacDeus: update to LilyPond 2.26
 
 Run convert-ly --edit of LilyPond 2.26.0 on every LilyPond file of the
 piece, as build-aux/engrave-piece.sh does at build time:
@@ -25569,10 +25486,10 @@ index 6d3a008812..e6cf2f3304 100644
 2.56.1
 
 
-From 04a3002080515c6161bd47bd2f75e550686f5d1c Mon Sep 17 00:00:00 2001
+From 4353cfa9b5d34bc981b9f9a4aaf209846022c8cb Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:49:57 -0800
-Subject: [PATCH 170/255] CouperinF/UsquequoDomine: define the staff groups for
+Subject: [PATCH 168/253] CouperinF/UsquequoDomine: define the staff groups for
  MIDI
 
 Define StaffGroupNoBar and StaffGroupNoBracket, which the \layout block
@@ -25615,10 +25532,10 @@ index b902467527..c7646f6929 100644
 2.56.1
 
 
-From 3367f68bec5ef264e7bc05bbcd34bd4b0f8b73c8 Mon Sep 17 00:00:00 2001
+From f6025a128f2d62591963555e43035389440042a0 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:49:58 -0800
-Subject: [PATCH 171/255] CouperinF/UsquequoDomine: rename the vspace markup
+Subject: [PATCH 169/253] CouperinF/UsquequoDomine: rename the vspace markup
  command
 
 Rename the vspace markup command of common/functions.ily to vskip, and its uses
@@ -25720,10 +25637,10 @@ index a92dd8d51c..b7aea0a9e5 100644
 2.56.1
 
 
-From d1f48adff7c633ecabc055882697751ef2d388c5 Mon Sep 17 00:00:00 2001
+From c9756489962e238fdaf8196e7be57796ab96b477 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 10:49:58 -0800
-Subject: [PATCH 172/255] CouperinF/UsquequoDomine: write \version "2.11.22"
+Subject: [PATCH 170/253] CouperinF/UsquequoDomine: write \version "2.11.22"
 
 UsquequoDomine.ly, the file that LilyPond engraves, declares no version;
 common/common.ily, which it includes, declares 2.11.22.
@@ -25748,10 +25665,10 @@ index b90ade5646..5e84b191b3 100644
 2.56.1
 
 
-From 748835155d1e0fa56929effe0f0a0b7528101300 Mon Sep 17 00:00:00 2001
+From 89ab33075ffc7404acf9e6b92f576da2fc5667d9 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 15 Dec 2026 04:29:42 -0800
-Subject: [PATCH 173/255] CouperinF/UsquequoDomine: update to LilyPond 2.26
+Subject: [PATCH 171/253] CouperinF/UsquequoDomine: update to LilyPond 2.26
 
 Run convert-ly --edit of LilyPond 2.26.0 on every LilyPond file of the
 piece, as build-aux/engrave-piece.sh does at build time:
@@ -26363,10 +26280,10 @@ index e5004e7b52..6cccebb0c4 100644
 2.56.1
 
 
-From 566584270d74776c54967fc0000e1be71831aefe Mon Sep 17 00:00:00 2001
+From 276c8fd77f2b111be827926bbff9469c99f9a7c9 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:39:08 -0800
-Subject: [PATCH 174/255] DebussyC/L117/debussy-L117-prels: remove shapeII
+Subject: [PATCH 172/253] DebussyC/L117/debussy-L117-prels: remove shapeII
 
 Remove L117-prel-3/L117-prel-3-lys/shapeII.ily, its three includes, and
 the six \shapeII of
@@ -26739,10 +26656,10 @@ index 8dcb28049d..b028813316 100644
 2.56.1
 
 
-From 418d04e49196ddfcf2156804235558d342d7c204 Mon Sep 17 00:00:00 2001
+From 5abf6dbe8bd957d57af5cd842c8904c5d7c1727d Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:39:08 -0800
-Subject: [PATCH 175/255] DebussyC/L117/debussy-L117-prels: remove the scroll
+Subject: [PATCH 173/253] DebussyC/L117/debussy-L117-prels: remove the scroll
  images
 
 The title page of debussy-L117-prels.ly prints scroll-top.eps above the
@@ -38485,10 +38402,10 @@ index 8ee4a9cd18..0000000000
 2.56.1
 
 
-From c1bba7ae7ac700050362dc55756446f2cb697f83 Mon Sep 17 00:00:00 2001
+From d4446918cbe96e1682baa6b695cab80cc179093a Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 05:37:49 -0800
-Subject: [PATCH 176/255] DebussyC/L117/debussy-L117-prels: remove
+Subject: [PATCH 174/253] DebussyC/L117/debussy-L117-prels: remove
  \shapeSlurSep from prelude 1
 
 In bar 16 of the first prelude, \shapeSlurSep shapes the slur that
@@ -38533,10 +38450,10 @@ index 0f448ca206..d912a39c07 100644
 2.56.1
 
 
-From b728ec000e862f89ac52dbe82e5cb125ccbc91fb Mon Sep 17 00:00:00 2001
+From d1ca241732a9cd940329ed66f8bda18fcb017542 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 05:37:50 -0800
-Subject: [PATCH 177/255] DebussyC/L117/debussy-L117-prels: remove six slur
+Subject: [PATCH 175/253] DebussyC/L117/debussy-L117-prels: remove six slur
  shapes from prelude 2
 
 In the second prelude, \shapeSlurOne in bars 7 and 9, \shapeSlurNine in
@@ -38644,10 +38561,10 @@ index 4ec31ac6a5..4f25b6a2c9 100644
 2.56.1
 
 
-From 305bc52e3b1ea2ab828c715a3fb66506657565b9 Mon Sep 17 00:00:00 2001
+From a9c460aa791815ea0dfd38ec39e79f8f51e25ca3 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 05:37:50 -0800
-Subject: [PATCH 178/255] DebussyC/L117/debussy-L117-prels: remove two text
+Subject: [PATCH 176/253] DebussyC/L117/debussy-L117-prels: remove two text
  offsets of prelude 2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -38683,10 +38600,10 @@ index 4f25b6a2c9..b7555993e6 100644
 2.56.1
 
 
-From f7b3b2f96c245e0a47c9b5f59ca15572daf05875 Mon Sep 17 00:00:00 2001
+From 0e22b6cbb1e36cb3764892cf8d59cdd7523ec1d7 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 05:37:51 -0800
-Subject: [PATCH 179/255] DebussyC/L117/debussy-L117-prels: remove the
+Subject: [PATCH 177/253] DebussyC/L117/debussy-L117-prels: remove the
  extra-offset of rapide
 
 In bar 43 of the second prelude, the text "(rapide)" has an
@@ -38718,10 +38635,10 @@ index b7555993e6..82aeaa3626 100644
 2.56.1
 
 
-From a734f0915f4cb5dae4ea2629adda9a410e3e1597 Mon Sep 17 00:00:00 2001
+From ea48c54795218ab443bf2d2c5aa07947f1d92894 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 19:58:34 -0800
-Subject: [PATCH 180/255] DebussyC/L117/debussy-L117-prels: remove tie
+Subject: [PATCH 178/253] DebussyC/L117/debussy-L117-prels: remove tie
  directions from prelude 1
 
 In prelude 1, the first voice of the upper staff writes the ties of the
@@ -38768,10 +38685,10 @@ index d912a39c07..63a7db470b 100644
 2.56.1
 
 
-From 13d73fc47565309f4e5e0e309d5cba6cfd4257ed Mon Sep 17 00:00:00 2001
+From f4bef27190fd3cd93ceee70deedcf5da9a8cbfb4 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 20:39:42 -0800
-Subject: [PATCH 181/255] DebussyC/L117/debussy-L117-prels: remove
+Subject: [PATCH 179/253] DebussyC/L117/debussy-L117-prels: remove
  \configLVTiesThree
 
 In bar 54 of prelude 2, \configLVTiesThree overrides the
@@ -38822,10 +38739,10 @@ index 82aeaa3626..a4325319ef 100644
 2.56.1
 
 
-From 23948442525cd6a8624a563cd98e2fa88c825754 Mon Sep 17 00:00:00 2001
+From 2342a7898c5d64dae4d05926bd1a8759dd35d2df Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 20:39:42 -0800
-Subject: [PATCH 182/255] DebussyC/L117/debussy-L117-prels: remove two slur
+Subject: [PATCH 180/253] DebussyC/L117/debussy-L117-prels: remove two slur
  directions
 
 In bar 53 of prelude 2, the slur of the grace notes that start in the
@@ -38876,10 +38793,10 @@ index f751d89783..19db6e7cf7 100644
 2.56.1
 
 
-From 94112faedf963de948db449c285f1529c93dcb15 Mon Sep 17 00:00:00 2001
+From b275aa1a61876f7308e551e883114939009635af Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Fri, 25 Dec 2026 05:41:34 -0800
-Subject: [PATCH 183/255] DebussyC/L117/debussy-L117-prels: remove a tuplet
+Subject: [PATCH 181/253] DebussyC/L117/debussy-L117-prels: remove a tuplet
  number offset
 
 In bar 25 of prelude 2, \tweak TupletNumber.Y-offset #-2 moves the
@@ -38909,10 +38826,10 @@ index eaa9248731..76993cff49 100644
 2.56.1
 
 
-From 204107879e8ccb412f9694157e52fbd247038f7b Mon Sep 17 00:00:00 2001
+From 41d1c8884cc39af0303fc29035a1dc986268e70c Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 15:00:24 -0800
-Subject: [PATCH 184/255] DebussyC/L117/debussy-L117-prels: write \version
+Subject: [PATCH 182/253] DebussyC/L117/debussy-L117-prels: write \version
  "2.18.2"
 
 debussy-L117-prels-midi.ly, which LilyPond engraves for the MIDI files,
@@ -38939,10 +38856,10 @@ index 8bea9dc88d..8fec9e6c59 100644
 2.56.1
 
 
-From 1b40f86a76663c59a459aa93578afba759c7b2c5 Mon Sep 17 00:00:00 2001
+From 084b69386337d532f55e1b25d9fcc0012d1d380e Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
-Date: Fri, 25 Dec 2026 16:00:35 -0800
-Subject: [PATCH 185/255] DebussyC/L117/debussy-L117-prels: remove the beam
+Date: Fri, 25 Dec 2026 16:22:09 -0800
+Subject: [PATCH 183/253] DebussyC/L117/debussy-L117-prels: remove the beam
  positions of prelude 1
 
 TODO
@@ -38997,10 +38914,10 @@ index 63a7db470b..f21b8d4c75 100644
 2.56.1
 
 
-From a889a79d468cbe0fdd42372117c23201ada491a2 Mon Sep 17 00:00:00 2001
+From be827305d8ec243897363b894ebaf5ccec1b1ec1 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 15 Dec 2026 04:29:42 -0800
-Subject: [PATCH 186/255] DebussyC/L117/debussy-L117-prels: update to LilyPond
+Subject: [PATCH 184/253] DebussyC/L117/debussy-L117-prels: update to LilyPond
  2.26
 
 Run convert-ly --edit of LilyPond 2.26.0 on every LilyPond file of the
@@ -39409,10 +39326,10 @@ index 2892fc10ce..fa812f6364 100644
 2.56.1
 
 
-From 108c98a8d7ee60b021e747e6ca7538964a085ffb Mon Sep 17 00:00:00 2001
+From b31d4e91504bd1df68d48449ab611414633bb313 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 05:38:28 -0800
-Subject: [PATCH 187/255] HallRB/TenthRegimentMarch: remove ragged-last-bottom
+Subject: [PATCH 185/253] HallRB/TenthRegimentMarch: remove ragged-last-bottom
  from the parts
 
 The 31 part files set ragged-last-bottom to #f, so that LilyPond
@@ -39831,10 +39748,10 @@ index df6a9362cc..2bb781b9f6 100644
 2.56.1
 
 
-From 67745b132a9241d21f542a80f9794d123746745f Mon Sep 17 00:00:00 2001
+From 3ad19ad9f93eef06260b47c2011087c347bc8aea Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 15 Dec 2026 04:29:42 -0800
-Subject: [PATCH 188/255] HallRB/TenthRegimentMarch: update to LilyPond 2.26
+Subject: [PATCH 186/253] HallRB/TenthRegimentMarch: update to LilyPond 2.26
 
 Run convert-ly --edit of LilyPond 2.26.0 on every LilyPond file of the
 piece, as build-aux/engrave-piece.sh does at build time: the 34 files
@@ -40325,10 +40242,10 @@ index a7e2337a0d..ba288ceddb 100644
 2.56.1
 
 
-From 2c35431cb667483fc626ba6f9e6ad110c38bafab Mon Sep 17 00:00:00 2001
+From 9a80b598ff07ee194e6602ac16b2d88771a3c12e Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 14:43:30 -0800
-Subject: [PATCH 189/255] LullyJB/LWV43/lwv43: write \version "2.9.2"
+Subject: [PATCH 187/253] LullyJB/LWV43/lwv43: write \version "2.9.2"
 
 lwv43.ly, the file that LilyPond engraves, declares no version;
 common/common.ily, which it includes, declares 2.9.2.
@@ -40356,10 +40273,10 @@ index 8251348536..7c3a81ec94 100644
 2.56.1
 
 
-From ecc6ff31a05c9f1e649c3c004fc774fcd5798601 Mon Sep 17 00:00:00 2001
+From c3cc89ba336c9d8f50aefc1f1259e8a061d2c828 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:39:15 -0800
-Subject: [PATCH 190/255] LullyJB/LWV43/lwv43: remove the unused verInv
+Subject: [PATCH 188/253] LullyJB/LWV43/lwv43: remove the unused verInv
 
 The verInv markup command of common/functions.ily builds its markup with
 #:invisible through the markup macro and is defined before the invisible
@@ -40393,10 +40310,10 @@ index d448d65cf4..b81122d270 100644
 2.56.1
 
 
-From 7737440bb5dc631f94c22401ac37b8e876ce88e4 Mon Sep 17 00:00:00 2001
+From 2036217f7cae6a28cec7312410a69639005b73bf Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:39:14 -0800
-Subject: [PATCH 191/255] LullyJB/LWV43/lwv43: remove page-layout.ily
+Subject: [PATCH 189/253] LullyJB/LWV43/lwv43: remove page-layout.ily
 
 common/page-layout.ily defines naive-page-breaks, which the \paper block
 of common/common.ily sets as page-breaking, and writes a page layout
@@ -40807,10 +40724,10 @@ index c8971438f8..0000000000
 2.56.1
 
 
-From 32067fa8dc2272fa1240665466edc87b7af09421 Mon Sep 17 00:00:00 2001
+From 02b312180ab78bf77cc3fdeb8940b95397e198c9 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:39:15 -0800
-Subject: [PATCH 192/255] LullyJB/LWV43/lwv43: remove
+Subject: [PATCH 190/253] LullyJB/LWV43/lwv43: remove
  override-auto-beam-setting
 
 LilyPond 2.13 removed override-auto-beam-setting, convert-ly leaves it
@@ -40840,10 +40757,10 @@ index bdd792ad8d..852d144563 100644
 2.56.1
 
 
-From b91c832732b63cc746976f57509153014edfff98 Mon Sep 17 00:00:00 2001
+From 64acfa84ecd2c44ab3136925f09e5322c5850bcf Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:39:15 -0800
-Subject: [PATCH 193/255] LullyJB/LWV43/lwv43: remove \pageBreakHack
+Subject: [PATCH 191/253] LullyJB/LWV43/lwv43: remove \pageBreakHack
 
 \pageBreakHack inserts an empty score that forces a page break between
 scores or markups.  With the update applied, the \overrideProperty of
@@ -41013,10 +40930,10 @@ index 7c3a81ec94..83c8278ed6 100644
 2.56.1
 
 
-From 0d95d3e4e866850b3493fa605252750a6c05bd57 Mon Sep 17 00:00:00 2001
+From 8f02d49930b0d8cde28327107b2cd8c8476bd722 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:39:15 -0800
-Subject: [PATCH 194/255] LullyJB/LWV43/lwv43: remove minimumVerticalExtent
+Subject: [PATCH 192/253] LullyJB/LWV43/lwv43: remove minimumVerticalExtent
 
 common/common.ily sets minimumVerticalExtent of Lyrics to #'(-0 . 0).
 LilyPond 2.26.0 does not have the property and warns "the property
@@ -41050,10 +40967,10 @@ index 4d48412708..3231746d7b 100644
 2.56.1
 
 
-From ccf332e1143508de0dfa75c29adbd2222845482e Mon Sep 17 00:00:00 2001
+From 2bc3b2f89de8e2924948da47b5f72337773ccd76 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 14:42:57 -0800
-Subject: [PATCH 195/255] LullyJB/LWV43/lwv43: remove ragged-bottom
+Subject: [PATCH 193/253] LullyJB/LWV43/lwv43: remove ragged-bottom
 
 Remove ragged-bottom = ##t from the \paper block of common/common.ily.
 With the update applied, it makes LilyPond 2.26.0 compress 9 pages per
@@ -41084,10 +41001,10 @@ index 3231746d7b..6f3e796ee4 100644
 2.56.1
 
 
-From 9f8c1615e90a999edff04a6dd8b61a66b36dcc3e Mon Sep 17 00:00:00 2001
+From 3f4a6a55df491fced5ea5d4a5225c9ee97adaa0c Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 14:43:15 -0800
-Subject: [PATCH 196/255] LullyJB/LWV43/lwv43: remove the vertical spaces of
+Subject: [PATCH 194/253] LullyJB/LWV43/lwv43: remove the vertical spaces of
  the title page
 
 Remove the \vspace commands of balletBookTitleMarkup in
@@ -41173,10 +41090,10 @@ index 83c8278ed6..02186f8a18 100644
 2.56.1
 
 
-From 2248064f82d050d270891170a4218f8bf52062a1 Mon Sep 17 00:00:00 2001
+From a0e9289c6412470481b412741115c8e55dec583e Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 14:43:30 -0800
-Subject: [PATCH 197/255] LullyJB/LWV43/lwv43: rename the vspace markup command
+Subject: [PATCH 195/253] LullyJB/LWV43/lwv43: rename the vspace markup command
 
 Rename the vspace markup command of common/functions.ily to vskip, and its uses
 {{USES}}.  LilyPond 2.26 has a vspace markup command of its own, and
@@ -41673,10 +41590,10 @@ index 45a2a7f0db..6cb17a92aa 100644
 2.56.1
 
 
-From d673432bf4d3a740b652ae33725b95e6dbb9fcb7 Mon Sep 17 00:00:00 2001
+From 201655fa23ea1c40e7dd1795327045c8ca04823c Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 14:43:38 -0800
-Subject: [PATCH 198/255] LullyJB/LWV43/lwv43: define the staff groups for MIDI
+Subject: [PATCH 196/253] LullyJB/LWV43/lwv43: define the staff groups for MIDI
 
 Define StaffGroupNoBar and StaffGroupNoBracket, which the \layout block
 of common/common.ily defines, in a \midi block too.  With the update
@@ -41722,10 +41639,10 @@ index 6f3e796ee4..bd192fc7e1 100644
 2.56.1
 
 
-From 8d5edf1d22b7949fdc0bf3e30266e1ee0297083b Mon Sep 17 00:00:00 2001
+From 63d2d58475bf98844329da53f492becba346c8e0 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 15 Dec 2026 04:29:42 -0800
-Subject: [PATCH 199/255] LullyJB/LWV43/lwv43: update to LilyPond 2.26
+Subject: [PATCH 197/253] LullyJB/LWV43/lwv43: update to LilyPond 2.26
 
 Run convert-ly --edit of LilyPond 2.26.0 on every LilyPond file of the
 piece, as build-aux/engrave-piece.sh does at build time:
@@ -43749,10 +43666,10 @@ index 02186f8a18..01b90c34c3 100644
 2.56.1
 
 
-From 0b8f5b1dbdc953bcc200a43b30879c17bf36e23d Mon Sep 17 00:00:00 2001
+From 05b8a010a68de6335cb1f60696a303b1296bc33e Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:40:12 -0800
-Subject: [PATCH 200/255] LullyJB/LWV71/lwv71: remove the beam of smallNotes
+Subject: [PATCH 198/253] LullyJB/LWV71/lwv71: remove the beam of smallNotes
 
 smallNotes in common/misc-commands.ily adds a beam from the first to the
 last chord of its music, which it finds among the EventChord music.
@@ -43811,10 +43728,10 @@ index 03490235ed..7ccff920bf 100644
 2.56.1
 
 
-From e28f2857d33dd0900b1de8d1b1886149cf30db3e Mon Sep 17 00:00:00 2001
+From 98d095779b46075ec5a1b67b6ceb10ffcccb62f8 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:40:12 -0800
-Subject: [PATCH 201/255] LullyJB/LWV71/lwv71: add a file for each published
+Subject: [PATCH 199/253] LullyJB/LWV71/lwv71: add a file for each published
  score
 
 The build engraves each .ly file at the top of lwv71-lys that no
@@ -44853,10 +44770,10 @@ index 404ed34b3d..211ce8760b 100644
 2.56.1
 
 
-From 53e039ef505cab8ac4cbd0e87d0ad35d351eedbe Mon Sep 17 00:00:00 2001
+From 8ae910a82ed3fa75690dccfb3ffe639364c07f1b Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:40:13 -0800
-Subject: [PATCH 202/255] LullyJB/LWV71/lwv71: remove voltaOnThisStaff
+Subject: [PATCH 200/253] LullyJB/LWV71/lwv71: remove voltaOnThisStaff
 
 score.ily of BBAarmideHidraot, DBAarmidePheniceSidonie, and
 FABarmideRenaud sets voltaOnThisStaff of a vocal staff for some bars, in
@@ -44929,10 +44846,10 @@ index 59a915ee0b..eb26814a34 100644
 2.56.1
 
 
-From ebc9c475b7ee69a8c38336b63110a8f292c56ae5 Mon Sep 17 00:00:00 2001
+From 62f3763fa65c40a2be558c1de03a096fcbaca731 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 14:46:24 -0800
-Subject: [PATCH 203/255] LullyJB/LWV71/lwv71: remove the minimal page breaking
+Subject: [PATCH 201/253] LullyJB/LWV71/lwv71: remove the minimal page breaking
 
 Remove the setting of page-breaking to ly:minimal-breaking from the
 \paper block of common/common.ily, so that LilyPond breaks pages by its
@@ -44967,10 +44884,10 @@ index ca202f4027..ae9ed581a3 100644
 2.56.1
 
 
-From 10f9056c3320358ac8edcd51150517891b826b3a Mon Sep 17 00:00:00 2001
+From a758dac836498177fe1b3e9d14ce53a55e51b0d3 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 14:46:24 -0800
-Subject: [PATCH 204/255] LullyJB/LWV71/lwv71: rename the vspace markup command
+Subject: [PATCH 202/253] LullyJB/LWV71/lwv71: rename the vspace markup command
 
 Rename the vspace markup command of common/marking-commands.ily to vskip, and its uses
 {{USES}}.  LilyPond 2.26 has a vspace markup command of its own, and
@@ -45188,10 +45105,10 @@ index 404ed34b3d..6390b3c0bc 100644
 2.56.1
 
 
-From f72a1b1de609013ef3a91632555582f87dd56c88 Mon Sep 17 00:00:00 2001
+From a961e2419021f07b517172804969d28ff0fdfab3 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 14:47:11 -0800
-Subject: [PATCH 205/255] LullyJB/LWV71/lwv71: rename the empty markup command
+Subject: [PATCH 203/253] LullyJB/LWV71/lwv71: rename the empty markup command
 
 Rename the empty markup command of common/marking-commands.ily to
 blank, and its uses in scoreTitleMarkup of common/parts.ily and
@@ -45245,10 +45162,10 @@ index 28b75abd52..9bec9d108e 100644
 2.56.1
 
 
-From 449d2e5e4c2e1476abd50960a1eb1c8b71b492cf Mon Sep 17 00:00:00 2001
+From b8ff89cba11f6a3ef45efa95a7bcf1e3b94270cf Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 14:47:11 -0800
-Subject: [PATCH 206/255] LullyJB/LWV71/lwv71: define the staff groups for MIDI
+Subject: [PATCH 204/253] LullyJB/LWV71/lwv71: define the staff groups for MIDI
 
 Define StaffGroupNoBar and StaffGroupNoBracket, which the \layout block
 of common/common.ily defines, in a \midi block too.  With the update
@@ -45294,10 +45211,10 @@ index ae9ed581a3..195eeec080 100644
 2.56.1
 
 
-From 30a9ee194d051e8bea17c7e6fb8b7973c6c2ba50 Mon Sep 17 00:00:00 2001
+From 555dff86d80a439e41473223fa088f73acf27077 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 15 Dec 2026 04:29:42 -0800
-Subject: [PATCH 207/255] LullyJB/LWV71/lwv71: update to LilyPond 2.26
+Subject: [PATCH 205/253] LullyJB/LWV71/lwv71: update to LilyPond 2.26
 
 Run convert-ly --edit of LilyPond 2.26.0 on every LilyPond file of the
 piece, as build-aux/engrave-piece.sh does at build time: the files that
@@ -48262,10 +48179,10 @@ index 211ce8760b..c322fe5e83 100644
 2.56.1
 
 
-From fe2eb4e2d82ba047ef7625464d1c7c2e066a0840 Mon Sep 17 00:00:00 2001
+From 0ba13d10ef0e935e1a8c8ca32adbed034493b0b5 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:42:05 -0800
-Subject: [PATCH 208/255] PorporaN/Semiramide_riconosciuta: write the half bars
+Subject: [PATCH 206/253] PorporaN/Semiramide_riconosciuta: write the half bars
  with \partial
 
 ViolinoI.ly of I-7-Aria, II-13-Aria, and II-3-Rec ends a half bar with
@@ -48335,10 +48252,10 @@ index a791296341..d8432e4852 100644
 2.56.1
 
 
-From 5e6804b61576fa7c0a402aab006757375ffb311a Mon Sep 17 00:00:00 2001
+From 7c86ade7e0c298244747cfc16bc1ca1500a96f79 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 14:50:10 -0800
-Subject: [PATCH 209/255] PorporaN/Semiramide_riconosciuta: rename the vspace
+Subject: [PATCH 207/253] PorporaN/Semiramide_riconosciuta: rename the vspace
  markup command
 
 Rename the vspace markup command of book-titling.ily to vskip, and its uses
@@ -48441,10 +48358,10 @@ index f7d3d39bb4..08d6c9457c 100644
 2.56.1
 
 
-From 0116c07033646a6384834b6099deb1b0fdba9503 Mon Sep 17 00:00:00 2001
+From 138633947fb97969d7bdef62ef675f1534d143c2 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 15 Dec 2026 04:29:42 -0800
-Subject: [PATCH 210/255] PorporaN/Semiramide_riconosciuta: update to LilyPond
+Subject: [PATCH 208/253] PorporaN/Semiramide_riconosciuta: update to LilyPond
  2.26
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -52584,10 +52501,10 @@ index 08d6c9457c..ccd67a1ffb 100644
 2.56.1
 
 
-From 52ebeaffbe444f84da061df2d7cf3a747a975bd7 Mon Sep 17 00:00:00 2001
+From 7092539cc604f2a35050dea1379e4e9f0ceaa373 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:42:43 -0800
-Subject: [PATCH 211/255] RachmaninoffS/O23/rach-prelude23-01: remove
+Subject: [PATCH 209/253] RachmaninoffS/O23/rach-prelude23-01: remove
  my-script-alist
 
 my-script-alist, which the score sets as scriptDefinitions, is a copy of
@@ -52648,10 +52565,10 @@ index 6c9a492820..5fae3a82bf 100644
 2.56.1
 
 
-From d811900a4fbd778331094e89fdb46079495067f8 Mon Sep 17 00:00:00 2001
+From bcdea65ea415ec89f2e1d1f715f98bc373523a00 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:42:43 -0800
-Subject: [PATCH 212/255] RachmaninoffS/O23/rach-prelude23-01: use \grace for
+Subject: [PATCH 210/253] RachmaninoffS/O23/rach-prelude23-01: use \grace for
  the opening graces
 
 The piece opens with two grace notes in the left hand, F sharp and C
@@ -52738,10 +52655,10 @@ index 5fae3a82bf..d1415260ad 100644
 2.56.1
 
 
-From 12235f1623c202a7b5aa777a5e6c307bffa34790 Mon Sep 17 00:00:00 2001
+From ff24d34937b88e0c733490b68bb49a03b1552178 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 05:30:59 -0800
-Subject: [PATCH 213/255] RachmaninoffS/O23/rach-prelude23-01: remove
+Subject: [PATCH 211/253] RachmaninoffS/O23/rach-prelude23-01: remove
  Slur.positions of LHgraceB
 
 LHgraceB, the grace notes of the left hand before bar 27, sets the
@@ -52774,10 +52691,10 @@ index d1415260ad..945f873b93 100644
 2.56.1
 
 
-From fc6d058838a630460a9b47bb6930461e1cb96e55 Mon Sep 17 00:00:00 2001
+From aee0a4fbeca1cdd67f02da7b4f7659e3b344053f Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 15 Dec 2026 04:29:42 -0800
-Subject: [PATCH 214/255] RachmaninoffS/O23/rach-prelude23-01: update to
+Subject: [PATCH 212/253] RachmaninoffS/O23/rach-prelude23-01: update to
  LilyPond 2.26
 
 Run convert-ly --edit of LilyPond 2.26.0 on rach-prelude23-01.ly, from
@@ -52860,10 +52777,10 @@ index 945f873b93..4ca4df2686 100644
 2.56.1
 
 
-From a8b08381f09381abafd346114c474babeb8237bf Mon Sep 17 00:00:00 2001
+From 573abe01efbfe558a49c42021a06b4232dbf91ed Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:42:44 -0800
-Subject: [PATCH 215/255] RachmaninoffS/O23/rach-prelude23-04: remove
+Subject: [PATCH 213/253] RachmaninoffS/O23/rach-prelude23-04: remove
  my-script-alist
 
 my-script-alist, which the score sets as scriptDefinitions, is a copy of
@@ -52917,10 +52834,10 @@ index 15b634f34e..7825673afb 100644
 2.56.1
 
 
-From ec0648f04f205121b3cd0ae7925d686c882c7ff4 Mon Sep 17 00:00:00 2001
+From b1c970a68d37c7b1ef20150f8e803a3b0e120988 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 05:31:00 -0800
-Subject: [PATCH 216/255] RachmaninoffS/O23/rach-prelude23-04: remove the
+Subject: [PATCH 214/253] RachmaninoffS/O23/rach-prelude23-04: remove the
  \shape of bar 31
 
 The slur of the run in bar 31 that starts on the upper staff and ends on
@@ -52947,10 +52864,10 @@ index 7825673afb..b04fd15bc2 100644
 2.56.1
 
 
-From e5fd5bdc536ddb6314f02799738814b236e41b03 Mon Sep 17 00:00:00 2001
+From a0a6ecc82cd60e35cfcb1545391188783b92d467 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 05:31:01 -0800
-Subject: [PATCH 217/255] RachmaninoffS/O23/rach-prelude23-04: remove the
+Subject: [PATCH 215/253] RachmaninoffS/O23/rach-prelude23-04: remove the
  \moveDyn of bar 33
 
 The p of bar 33 is moved with \moveDyn -2 #'(0 . -0.5), which in
@@ -52977,10 +52894,10 @@ index b04fd15bc2..2ec41ee20a 100644
 2.56.1
 
 
-From 0d5374f6ec28b24c9ec73e5b62b588264130645a Mon Sep 17 00:00:00 2001
+From f3295b221056b3e2286eec03a912253e1f7bfd82 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 05:31:01 -0800
-Subject: [PATCH 218/255] RachmaninoffS/O23/rach-prelude23-04: remove the
+Subject: [PATCH 216/253] RachmaninoffS/O23/rach-prelude23-04: remove the
  extra-offset of bar 35
 
 The pp of bar 35 has an extra-offset of (2.5 . -2.5) on top of the
@@ -53008,10 +52925,10 @@ index 2ec41ee20a..b953486ced 100644
 2.56.1
 
 
-From f88bc2979b1d4153554ded4cca048f7209b8bab1 Mon Sep 17 00:00:00 2001
+From d463434c5e195d2405e5e42a6f5dcf1b4b4089c3 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 15:09:06 -0800
-Subject: [PATCH 219/255] RachmaninoffS/O23/rach-prelude23-04: remove the
+Subject: [PATCH 217/253] RachmaninoffS/O23/rach-prelude23-04: remove the
  avoid-slur overrides
 
 Five \once overrides set avoid-slur of TupletNumber: outside in bars 12
@@ -53075,10 +52992,10 @@ index b953486ced..6015f6ccc1 100644
 2.56.1
 
 
-From 211c18801ac89ea2d47c27e6a1b31bcdeda3dfcf Mon Sep 17 00:00:00 2001
+From eaa77eba113cc5644e7cc9a21f27cbc32cec70d0 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 15:09:07 -0800
-Subject: [PATCH 220/255] RachmaninoffS/O23/rach-prelude23-04: remove three
+Subject: [PATCH 218/253] RachmaninoffS/O23/rach-prelude23-04: remove three
  tuplet brackets
 
 The piece prints no tuplet brackets, and \onceShowTupBracket prints the
@@ -53126,10 +53043,10 @@ index 6015f6ccc1..62dc48bfeb 100644
 2.56.1
 
 
-From 3c1f25b6f2c0998fa9a13a5e4f69c5c891715088 Mon Sep 17 00:00:00 2001
+From 2fde4410cb6f72f49b11ae6acf8d62c95b35e190 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 15:09:08 -0800
-Subject: [PATCH 221/255] RachmaninoffS/O23/rach-prelude23-04: remove two slur
+Subject: [PATCH 219/253] RachmaninoffS/O23/rach-prelude23-04: remove two slur
  positions
 
 \slurPos sets the positions of the next slur.  In LilyPond 2.26.0, the
@@ -53169,10 +53086,10 @@ index 62dc48bfeb..e2c3744c5a 100644
 2.56.1
 
 
-From 5ebaf503afc11c424caa6ce284d38b3a3850d4ce Mon Sep 17 00:00:00 2001
+From fd177a8012527669db2bacf5d07ac507449d3df0 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 15 Dec 2026 04:29:42 -0800
-Subject: [PATCH 222/255] RachmaninoffS/O23/rach-prelude23-04: update to
+Subject: [PATCH 220/253] RachmaninoffS/O23/rach-prelude23-04: update to
  LilyPond 2.26
 
 Run convert-ly --edit of LilyPond 2.26.0 on rach-prelude23-04.ly, from
@@ -53232,10 +53149,10 @@ index e2c3744c5a..2be0d280d1 100644
 2.56.1
 
 
-From 6356dc187addfd9d19c5f099157e9e930b777efd Mon Sep 17 00:00:00 2001
+From c06da09d95f1d24088988d2a1d26e435b4785652 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:42:44 -0800
-Subject: [PATCH 223/255] RachmaninoffS/O23/rach-prelude23-06: remove
+Subject: [PATCH 221/253] RachmaninoffS/O23/rach-prelude23-06: remove
  my-script-alist
 
 my-script-alist, which the score sets as scriptDefinitions, is a copy of
@@ -53289,10 +53206,10 @@ index f95ee1604f..7d3dfc398e 100644
 2.56.1
 
 
-From 7e0318ecb27a44e9ad32f2af9b1ec2dda1d8e24a Mon Sep 17 00:00:00 2001
+From 76aa5328fec5fd9813bfe5473bc55376da052e7b Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:42:45 -0800
-Subject: [PATCH 224/255] RachmaninoffS/O23/rach-prelude23-06: remove the
+Subject: [PATCH 222/253] RachmaninoffS/O23/rach-prelude23-06: remove the
  Y-extent of Stem
 
 The \layout of the score sets the pure Y-extent of Stem to zero, so that
@@ -53322,10 +53239,10 @@ index 7d3dfc398e..e573b5573b 100644
 2.56.1
 
 
-From 132f3086a30bf74d983196b20e6a0ac14d534d41 Mon Sep 17 00:00:00 2001
+From 72f496732725884d393ae672b007c13d5fa98873 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
-Date: Fri, 25 Dec 2026 16:00:44 -0800
-Subject: [PATCH 225/255] RachmaninoffS/O23/rach-prelude23-06: remove
+Date: Fri, 25 Dec 2026 16:22:19 -0800
+Subject: [PATCH 223/253] RachmaninoffS/O23/rach-prelude23-06: remove
  ragged-last-bottom
 
 TODO
@@ -53349,10 +53266,10 @@ index e573b5573b..d78f411412 100644
 2.56.1
 
 
-From d109e6ff08c09e7d48a4c9ba5fabe38a21c69f3b Mon Sep 17 00:00:00 2001
+From 6a804245c47bfddddca17ba774053ee620fc3fb1 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 05:31:02 -0800
-Subject: [PATCH 226/255] RachmaninoffS/O23/rach-prelude23-06: remove three
+Subject: [PATCH 224/253] RachmaninoffS/O23/rach-prelude23-06: remove three
  to-barline tweaks
 
 The crescendo hairpins of the right hand in bars 1, 5, and 9 have
@@ -53398,10 +53315,10 @@ index d78f411412..404b3e80ef 100644
 2.56.1
 
 
-From 89696fe0ae800c6a6620991c12a111a29056b511 Mon Sep 17 00:00:00 2001
+From 1ccb557cec22a613778f8089ebdeff6914240036 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 05:31:03 -0800
-Subject: [PATCH 227/255] RachmaninoffS/O23/rach-prelude23-06: remove stem
+Subject: [PATCH 225/253] RachmaninoffS/O23/rach-prelude23-06: remove stem
  overrides of bar 13
 
 In bar 13, the voice that draws the tie on the A flat sets the Y-offset
@@ -53436,10 +53353,10 @@ index 404b3e80ef..6400e000a3 100644
 2.56.1
 
 
-From 3d367e2be69374000fbebca62499f1996bc33507 Mon Sep 17 00:00:00 2001
+From 1f8223fa8f1afc39b76f857692f0c4fb09bfa290 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 15:10:19 -0800
-Subject: [PATCH 228/255] RachmaninoffS/O23/rach-prelude23-06: remove the
+Subject: [PATCH 226/253] RachmaninoffS/O23/rach-prelude23-06: remove the
  auto-knee-gap of bar 20
 
 In bar 20 of the left hand, an override sets auto-knee-gap of Beam to 0
@@ -53473,10 +53390,10 @@ index 6400e000a3..5abb9b51bc 100644
 2.56.1
 
 
-From c15f9faa1b879bd02318549b13343137e2de8b54 Mon Sep 17 00:00:00 2001
+From 0307ae6f2ebd7a738981632be68c7e1dd6829761 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 15:10:20 -0800
-Subject: [PATCH 229/255] RachmaninoffS/O23/rach-prelude23-06: remove three
+Subject: [PATCH 227/253] RachmaninoffS/O23/rach-prelude23-06: remove three
  flat slurs
 
 \basicSlur sets the positions of the next slur to (0 . 0), so that
@@ -53528,10 +53445,10 @@ index 5abb9b51bc..746ae19d57 100644
 2.56.1
 
 
-From ba9ff12136f6f4f2ce7d458a04fb46c08c94cf21 Mon Sep 17 00:00:00 2001
+From 77b30ac99ba5b98dbecc2d34c8222beb9dfc233e Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 15:10:22 -0800
-Subject: [PATCH 230/255] RachmaninoffS/O23/rach-prelude23-06: remove two note
+Subject: [PATCH 228/253] RachmaninoffS/O23/rach-prelude23-06: remove two note
  column shifts
 
 \hshift shifts the next note column sideways by its argument.  In
@@ -53572,10 +53489,10 @@ index 746ae19d57..0692e1adaa 100644
 2.56.1
 
 
-From 95398e2f9e17cb014295d5f11040e958d521cf0d Mon Sep 17 00:00:00 2001
+From 1c366d105c3e9b5ef1ce751cdc25cfd2ea0d7b14 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 15:10:22 -0800
-Subject: [PATCH 231/255] RachmaninoffS/O23/rach-prelude23-06: remove the tie
+Subject: [PATCH 229/253] RachmaninoffS/O23/rach-prelude23-06: remove the tie
  positions of bar 30
 
 In bar 30 of the right hand, an override sets the tie-configuration of
@@ -53605,10 +53522,10 @@ index 0692e1adaa..985b7bffde 100644
 2.56.1
 
 
-From 3fc0e32ad3fa3cacf29b27f3721ca7ec206ae484 Mon Sep 17 00:00:00 2001
+From 010af6dffb13b68c430e79bf84bd72995d114aa7 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 19:56:50 -0800
-Subject: [PATCH 232/255] RachmaninoffS/O23/rach-prelude23-06: remove the tie
+Subject: [PATCH 230/253] RachmaninoffS/O23/rach-prelude23-06: remove the tie
  direction of bar 11
 
 In bar 11 of the right hand, the lower voice writes the tie of
@@ -53639,10 +53556,10 @@ index 985b7bffde..4d8d0fe23f 100644
 2.56.1
 
 
-From e4c19951d9c25226a3f029131c8056ead3b1762e Mon Sep 17 00:00:00 2001
+From 07e99db392e1d0e6c806c8693cc28a955579e43c Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 15 Dec 2026 04:29:42 -0800
-Subject: [PATCH 233/255] RachmaninoffS/O23/rach-prelude23-06: update to
+Subject: [PATCH 231/253] RachmaninoffS/O23/rach-prelude23-06: update to
  LilyPond 2.26
 
 Run convert-ly --edit of LilyPond 2.26.0 on rach-prelude23-06.ly, from
@@ -53686,10 +53603,10 @@ index 4d8d0fe23f..f58a2abf4e 100644
 2.56.1
 
 
-From 4c222e37e2bc20e1c2bb3945d2896b49f8293106 Mon Sep 17 00:00:00 2001
+From fd9178df846d31177309d466164f45b420f760c4 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 14:57:18 -0800
-Subject: [PATCH 234/255] RameauJP/lesFetesDeRamire: write \version "2.11.27"
+Subject: [PATCH 232/253] RameauJP/lesFetesDeRamire: write \version "2.11.27"
 
 lesFetesDeRamire.ly, the file that LilyPond engraves, declares no
 version; common/common.ily, which it includes, declares 2.11.27.
@@ -53718,10 +53635,10 @@ index fa229c74fb..696048245b 100644
 2.56.1
 
 
-From cc3363009d995d6da74bf354ae4fbc6b19539477 Mon Sep 17 00:00:00 2001
+From 5e646ee11b8455ad024b628bb74786c0091616dd Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 14:57:10 -0800
-Subject: [PATCH 235/255] RameauJP/lesFetesDeRamire: rename the vspace markup
+Subject: [PATCH 233/253] RameauJP/lesFetesDeRamire: rename the vspace markup
  command
 
 Rename the vspace markup command of common/marking-commands.ily to vskip, and its uses
@@ -53854,10 +53771,10 @@ index 679b465108..67d619bbff 100644
 2.56.1
 
 
-From d96fbf3ce4728a665ee38829101542d2325732f2 Mon Sep 17 00:00:00 2001
+From 9a06bf0f6bf6c82a4ee54a1e97ab6822be7f39bb Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 14:57:18 -0800
-Subject: [PATCH 236/255] RameauJP/lesFetesDeRamire: define the staff groups
+Subject: [PATCH 234/253] RameauJP/lesFetesDeRamire: define the staff groups
  for MIDI
 
 Define StaffGroupNoBar and StaffGroupNoBracket, which the \layout block
@@ -53904,10 +53821,10 @@ index 3ca9f9e62e..8a5919d390 100644
 2.56.1
 
 
-From 59e4b28abde51dd71e5486cc73f51d79edb1675f Mon Sep 17 00:00:00 2001
+From c359cbefbb8c44fac3fc88abf33517b732bc261a Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 15 Dec 2026 04:29:42 -0800
-Subject: [PATCH 237/255] RameauJP/lesFetesDeRamire: update to LilyPond 2.26
+Subject: [PATCH 235/253] RameauJP/lesFetesDeRamire: update to LilyPond 2.26
 
 Run convert-ly --edit of LilyPond 2.26.0 on every LilyPond file of the
 piece, as build-aux/engrave-piece.sh does at build time:
@@ -55715,10 +55632,10 @@ index 67d619bbff..f10abc0ca5 100644
 2.56.1
 
 
-From 5ebe0294a723eb60a7799d8f31a4bfb063c7c27b Mon Sep 17 00:00:00 2001
+From 8cc2268807679fedbe8336bee45a3c98e66ddf6a Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:43:26 -0800
-Subject: [PATCH 238/255] RegerM/O42/sonate: remove the unused cbMarkUp
+Subject: [PATCH 236/253] RegerM/O42/sonate: remove the unused cbMarkUp
 
 cbMarkUp in functions.ly writes the extra-offset of its text as #($vert
 . $horiz), which convert-ly rewrites as #(vert . horiz).  Guile 3 cannot
@@ -55749,10 +55666,10 @@ index c364910945..e8ff06b225 100644
 2.56.1
 
 
-From 1b837e8175ce35bc50f29fc05d9792bc60758027 Mon Sep 17 00:00:00 2001
+From 5cf3fe13431a4e4203e5891f9b5e844971ca39fb Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:43:26 -0800
-Subject: [PATCH 239/255] RegerM/O42/sonate: remove beatLength
+Subject: [PATCH 237/253] RegerM/O42/sonate: remove beatLength
 
 \beamEight and \beamFour in functions.ly set beatLength of the Score to
 1/8 and 1/4.  convert-ly leaves the setting, and LilyPond 2.26.0, which
@@ -55906,10 +55823,10 @@ index 6504d2c96b..8e5741d9d5 100644
 2.56.1
 
 
-From 45ceaf00197f521c7300a01a3637d9b5e024d6b6 Mon Sep 17 00:00:00 2001
+From c189ca702fe3ae580d190918aca14a33c962a712 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:43:26 -0800
-Subject: [PATCH 240/255] RegerM/O42/sonate: remove the extra-offset of the
+Subject: [PATCH 238/253] RegerM/O42/sonate: remove the extra-offset of the
  trill of bar 63
 
 The trill of the lower voice in bar 63 of the first movement has an
@@ -55936,10 +55853,10 @@ index 369b29ef93..d116f135ea 100644
 2.56.1
 
 
-From 45a47d2ca69ebb170d98228c193ddd9b4b1c984b Mon Sep 17 00:00:00 2001
+From 347b0e6bcc08493b0ff9d619354be8fbc4a2da9f Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:43:27 -0800
-Subject: [PATCH 241/255] RegerM/O42/sonate: remove the extra-offset of the
+Subject: [PATCH 239/253] RegerM/O42/sonate: remove the extra-offset of the
  trill of bar 18
 
 The trill of bar 18 of the second movement, which the music places below
@@ -55967,10 +55884,10 @@ index 8e5741d9d5..c8778ca2e7 100644
 2.56.1
 
 
-From 855d81323ebe0c42021ea6fe85aa49e7f24a413e Mon Sep 17 00:00:00 2001
+From 93480732090c3097fd28fbb8c7c088e4a122203c Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 05:23:57 -0800
-Subject: [PATCH 242/255] RegerM/O42/sonate: remove the extra-offset of the
+Subject: [PATCH 240/253] RegerM/O42/sonate: remove the extra-offset of the
  trill of bar 44
 
 The trill of the lower voice in bar 44 of the first movement has an
@@ -55997,10 +55914,10 @@ index d116f135ea..cefb238f0c 100644
 2.56.1
 
 
-From 4ea5ff557a822e4ed806c636b0fa397cb176abbe Mon Sep 17 00:00:00 2001
+From 36492072293a8632ddb1d71de633e76d4142e3c5 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 05:23:57 -0800
-Subject: [PATCH 243/255] RegerM/O42/sonate: remove the extra-offset of the pp
+Subject: [PATCH 241/253] RegerM/O42/sonate: remove the extra-offset of the pp
  of bar 53
 
 The pp of the lower voice in bar 53 of the first movement has an
@@ -56026,10 +55943,10 @@ index cefb238f0c..b70f3eea14 100644
 2.56.1
 
 
-From 4064fea89000b9f50ef4c9bf85e57dc5c91e0718 Mon Sep 17 00:00:00 2001
+From 3eba46c95a79ef7c3247dc6b2812c6b02215a68e Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 05:23:57 -0800
-Subject: [PATCH 244/255] RegerM/O42/sonate: remove the extra-offset of the
+Subject: [PATCH 242/253] RegerM/O42/sonate: remove the extra-offset of the
  upper trill of bar 63
 
 The trill of the upper voice in bar 63 of the first movement has an
@@ -56055,10 +55972,10 @@ index b70f3eea14..9ba601d1dc 100644
 2.56.1
 
 
-From f56e1a9d3894948a5e44dde5680e88e76185df70 Mon Sep 17 00:00:00 2001
+From df22b9cd5ecc47535dbdf704e4f1f63972fa85de Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 05:23:57 -0800
-Subject: [PATCH 245/255] RegerM/O42/sonate: remove the extra-offset of three
+Subject: [PATCH 243/253] RegerM/O42/sonate: remove the extra-offset of three
  arco texts
 
 The "arco" texts of bars 2, 3, and 4 of the third movement have
@@ -56102,10 +56019,10 @@ index 7b6fb9654a..f2e2651817 100644
 2.56.1
 
 
-From 1d77d2ed7d15df69b295305ebdfdd500a9ef512c Mon Sep 17 00:00:00 2001
+From 55f8439c990cb2ac292060ffd9abfa0f67c98694 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 05:23:57 -0800
-Subject: [PATCH 246/255] RegerM/O42/sonate: remove the extra-offset of the
+Subject: [PATCH 244/253] RegerM/O42/sonate: remove the extra-offset of the
  hairpin of bar 7
 
 The crescendo hairpin of bar 7 of the third movement has an
@@ -56131,10 +56048,10 @@ index f2e2651817..ff334423aa 100644
 2.56.1
 
 
-From 897c459825ec54bf37088209e46fce4fc2fc8e6d Mon Sep 17 00:00:00 2001
+From c9363d05858cbd7ef787ba41f50a4e68b583ba83 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 15:03:49 -0800
-Subject: [PATCH 247/255] RegerM/O42/sonate: write the three crescendo texts as
+Subject: [PATCH 245/253] RegerM/O42/sonate: write the three crescendo texts as
  crescendos
 
 In bars 13, 18, and 54 of the first movement, a text spanner prints
@@ -56230,10 +56147,10 @@ index 9ba601d1dc..7279d3c16e 100644
 2.56.1
 
 
-From 1ecd0394980673a3a223cc12531e0dae4a9ae913 Mon Sep 17 00:00:00 2001
+From 816e67664de0114dd606b129b907f02385983e1f Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 15 Dec 2026 04:29:42 -0800
-Subject: [PATCH 248/255] RegerM/O42/sonate: update to LilyPond 2.26
+Subject: [PATCH 246/253] RegerM/O42/sonate: update to LilyPond 2.26
 
 Run convert-ly --edit of LilyPond 2.26.0 on every LilyPond file of the
 piece, as build-aux/engrave-piece.sh does at build time: sonate.ly from
@@ -56828,10 +56745,10 @@ index 4d1ebdbf28..3537c1f80f 100644
 2.56.1
 
 
-From 949822a2420f02e26ba0a366f151dc16c940c910 Mon Sep 17 00:00:00 2001
+From 352daaac57236980c6051387b4ac150029408393 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:43:28 -0800
-Subject: [PATCH 249/255] RegerM/O42/sonate2: remove the unused cbMarkUp
+Subject: [PATCH 247/253] RegerM/O42/sonate2: remove the unused cbMarkUp
 
 cbMarkUp in functions.ly writes the extra-offset of its text as #($vert
 . $horiz), which convert-ly rewrites as #(vert . horiz).  Guile 3 cannot
@@ -56865,10 +56782,10 @@ index 31e6e8d23b..551d6524d6 100644
 2.56.1
 
 
-From daff09df1e7cab365c2668292fd76dd2bd05c920 Mon Sep 17 00:00:00 2001
+From 387ed5465f76193f43643cf1f9cb62325fceefe0 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:43:28 -0800
-Subject: [PATCH 250/255] RegerM/O42/sonate2: remove the unused beamEight and
+Subject: [PATCH 248/253] RegerM/O42/sonate2: remove the unused beamEight and
  beamFour
 
 \beamEight and \beamFour in functions.ly set beatLength of the Score,
@@ -56900,10 +56817,10 @@ index 551d6524d6..e6e75dbddc 100644
 2.56.1
 
 
-From b7dc0876f371c65ef684b7aca0c57922109b136b Mon Sep 17 00:00:00 2001
+From 397a2e2e5f423959f0c8ff96448f5bbff667f600 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Thu, 24 Dec 2026 05:24:26 -0800
-Subject: [PATCH 251/255] RegerM/O42/sonate2: remove outside-staff-priority of
+Subject: [PATCH 249/253] RegerM/O42/sonate2: remove outside-staff-priority of
  the turn of bar 30
 
 The turn with a sharp below it in bar 30 of the second movement, a
@@ -56930,10 +56847,10 @@ index 2e01962ae7..cd9c0ed50a 100644
 2.56.1
 
 
-From c194ee85f9ecc424a46b35e8cf0ed476b2fd20de Mon Sep 17 00:00:00 2001
+From 1bed13729bd35cfa38c3931d3f2e0333df9d399b Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 15 Dec 2026 04:29:43 -0800
-Subject: [PATCH 252/255] RegerM/O42/sonate2: update to LilyPond 2.26
+Subject: [PATCH 250/253] RegerM/O42/sonate2: update to LilyPond 2.26
 
 Run convert-ly --edit of LilyPond 2.26.0 on the 5 LilyPond files of the
 piece, from 2.12.0, as build-aux/engrave-piece.sh does at build time,
@@ -57229,10 +57146,10 @@ index 216d700e90..b19b9cb4ae 100644
 2.56.1
 
 
-From 55ade2e42a99c7375a7dc07c14bbca9ccb2d6f31 Mon Sep 17 00:00:00 2001
+From d4c76ac3ab59ad3b726a6797bf93ec45e8d504f9 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:43:29 -0800
-Subject: [PATCH 253/255] RegerM/O42/sonate3: remove the unused cbMarkUp
+Subject: [PATCH 251/253] RegerM/O42/sonate3: remove the unused cbMarkUp
 
 cbMarkUp in functions.ly writes the extra-offset of its text as #($vert
 . $horiz), which convert-ly rewrites as #(vert . horiz).  Guile 3 cannot
@@ -57263,10 +57180,10 @@ index e95f0de6bb..22e880ef63 100644
 2.56.1
 
 
-From b8b1573d855a578e2704b12a1fda485a639db099 Mon Sep 17 00:00:00 2001
+From e941d9a2592a8588858882878a304a031ce03ec1 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Wed, 23 Dec 2026 04:43:29 -0800
-Subject: [PATCH 254/255] RegerM/O42/sonate3: remove the unused beamSixteen,
+Subject: [PATCH 252/253] RegerM/O42/sonate3: remove the unused beamSixteen,
  beamEight, beamFour
 
 \beamSixteen, \beamEight, and \beamFour in functions.ly set beatLength
@@ -57302,10 +57219,10 @@ index 22e880ef63..b60e5cb42c 100644
 2.56.1
 
 
-From 4d8f669abe2d1d4cd3b2a1d55c006ab125e63efc Mon Sep 17 00:00:00 2001
+From 2a48a4fe58b7b3b4a838afa49eea861b72377ee6 Mon Sep 17 00:00:00 2001
 From: Yiyu Zhou <yiyu@yiyuzhou.io>
 Date: Tue, 15 Dec 2026 04:29:43 -0800
-Subject: [PATCH 255/255] RegerM/O42/sonate3: update to LilyPond 2.26
+Subject: [PATCH 253/253] RegerM/O42/sonate3: update to LilyPond 2.26
 
 Run convert-ly --edit of LilyPond 2.26.0 on the 6 LilyPond files of the
 piece, functions.ly, music.1.ly, and sonate3.ly from 2.12.0 and the

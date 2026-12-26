@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 # Round 5 of the fixes of MutopiaProject/MutopiaProject#1189
-# (treewide/guile): the 255 commits of v5l/series.mbox on
+# (treewide/guile): the 253 commits of v5l/series.mbox on
 # treewide/sceaux-2.26 at 6731ebd57, which are not pushed yet.  Adapted
 # from the workflow of the review branch mutopia/2026-12-24-review-1189b.
 # The engrave jobs apply the series with git am, check out the commit of
@@ -13,7 +13,7 @@
 # links, so that links.py can classify the contacts.  The strict job runs
 # make check for the 35 pieces on strict-ci with their directories at the
 # head of the series.  The compare job compares each state with its parent.
-# Run l: the 255 commits of asm/r12, the series of run k with the
+# Run l: the 253 commits of asm/r13, the series of run k with the
 # compressed-page removals of the count criterion, the Debussy beam
 # positions, the bwv0036b tie directions, and the Clementi text offsets
 # added, and the Clementi MIDI file including book-titling.ily.  Every
@@ -38,7 +38,7 @@ env:
   PROJECT: MutopiaProject/MutopiaProject
   BASE_SHA: 6731ebd57b76745ee48affae8f846c5f5ca7892b
   STRICT_SHA: 4c973461104fb66b60759197b10afa16b0fdf340
-  N: 255
+  N: 253
   ONLY: ""
   PYENV: (builtins.getFlake "github:NixOS/nixpkgs/9166c1c574e359658c018c4a8a852ded7e553a18").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-fix-1189a/v5l
