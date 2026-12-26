@@ -13612,5 +13612,4371 @@
    "q-opt56.patch"
   ],
   "color": false
+ },
+ {
+  "name": "r-08i-base",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV08/lwv08"
+  ],
+  "patches": [
+   "r-08i-base.patch"
+  ],
+  "scan": false,
+  "items": [
+   "08ind"
+  ]
+ },
+ {
+  "name": "r-08i-sss",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV08/lwv08"
+  ],
+  "patches": [
+   "r-08i-sss.patch"
+  ],
+  "scan": false,
+  "items": [
+   "08ind",
+   "08sss"
+  ]
+ },
+ {
+  "name": "r-08i-ats",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV08/lwv08"
+  ],
+  "patches": [
+   "r-08i-ats.patch"
+  ],
+  "scan": false,
+  "items": [
+   "08ind",
+   "08ats"
+  ]
+ },
+ {
+  "name": "r-08i-bts",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV08/lwv08"
+  ],
+  "patches": [
+   "r-08i-bts.patch"
+  ],
+  "scan": false,
+  "items": [
+   "08ind",
+   "08bts"
+  ]
+ },
+ {
+  "name": "r-08i-btws",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV08/lwv08"
+  ],
+  "patches": [
+   "r-08i-btws.patch"
+  ],
+  "scan": false,
+  "items": [
+   "08ind",
+   "08btws"
+  ]
+ },
+ {
+  "name": "r-08is-ats",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV08/lwv08"
+  ],
+  "patches": [
+   "r-08is-ats.patch"
+  ],
+  "scan": false,
+  "items": [
+   "08ind",
+   "08sss",
+   "08ats"
+  ]
+ },
+ {
+  "name": "r-08is-bts",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV08/lwv08"
+  ],
+  "patches": [
+   "r-08is-bts.patch"
+  ],
+  "scan": false,
+  "items": [
+   "08ind",
+   "08sss",
+   "08bts"
+  ]
+ },
+ {
+  "name": "r-08is-btws",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV08/lwv08"
+  ],
+  "patches": [
+   "r-08is-btws.patch"
+  ],
+  "scan": false,
+  "items": [
+   "08ind",
+   "08sss",
+   "08btws"
+  ]
+ },
+ {
+  "name": "r-08is-base",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV08/lwv08"
+  ],
+  "patches": [
+   "r-08is-base.patch"
+  ],
+  "scan": false,
+  "items": [
+   "08ind",
+   "08sss"
+  ]
+ },
+ {
+  "name": "r-08is-outer",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV08/lwv08"
+  ],
+  "patches": [
+   "r-08is-outer.patch",
+   "m-v0508-entree-outer.patch"
+  ],
+  "scan": false,
+  "items": [
+   "08ind",
+   "08sss"
+  ]
+ },
+ {
+  "name": "r-22b-mar",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee"
+  ],
+  "patches": [
+   "r-22b-mar.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b9",
+   "b25",
+   "22sss",
+   "22lm",
+   "22rm",
+   "22lw"
+  ]
+ },
+ {
+  "name": "r-56s1-base",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56s1-base.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56s1-b95",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56s1-b95.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b95"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56s1-b96",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56s1-b96.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b96"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56s2-base",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56s2-base.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56s2-ps",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56s2-ps.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56ps"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56s2-lm",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56s2-lm.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56lm"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56s2-rm",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56s2-rm.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56rm"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56s2-lw",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56s2-lw.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56lw"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56s2-rb",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56s2-rb.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56rb"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56s2-rlb",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56s2-rlb.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56rlb"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56s2-sss",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56s2-sss.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-base",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-base.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-ats",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-ats.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss",
+   "56ats"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-bts",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-bts.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss",
+   "56bts"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-btws",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-btws.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss",
+   "56btws"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-ssp",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-ssp.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss",
+   "56ssp"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-my1",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-my1.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss",
+   "56my1"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-my2",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-my2.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss",
+   "56my2"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-b150",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-b150.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss",
+   "b150"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-mi",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-mi.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss",
+   "56mi"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-mr",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-mr.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss",
+   "56mr"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-mar",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-mar.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss",
+   "56lm",
+   "56rm",
+   "56lw"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-pi-AABflore-s",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-pi-AABflore-s.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss",
+   "56pi-AABflore-s"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-pi-AAEvertumnePalaemon-s",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-pi-AAEvertumnePalaemon-s.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss",
+   "56pi-AAEvertumnePalaemon-s"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-pi-AAGflore-s",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-pi-AAGflore-s.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss",
+   "56pi-AAGflore-s"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-pi-AAHvenus-s",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-pi-AAHvenus-s.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss",
+   "56pi-AAHvenus-s"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-pi-AAJvenus-s",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-pi-AAJvenus-s.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss",
+   "56pi-AAJvenus-s"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-pi-CABvulcain-s",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-pi-CABvulcain-s.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss",
+   "56pi-CABvulcain-s"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-pi-CBCvulcain-s",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-pi-CBCvulcain-s.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss",
+   "56pi-CBCvulcain-s"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-pi-CDApsyche-s",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-pi-CDApsyche-s.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss",
+   "56pi-CDApsyche-s"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-pi-CFDamour-s",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-pi-CFDamour-s.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss",
+   "56pi-CFDamour-s"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-pi-CFFnymphe-s",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-pi-CFFnymphe-s.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss",
+   "56pi-CFFnymphe-s"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-pi-CFGnymphes-s",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-pi-CFGnymphes-s.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss",
+   "56pi-CFGnymphes-s"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-pi-DABvenus-s",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-pi-DABvenus-s.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss",
+   "56pi-DABvenus-s"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-pi-DBApsyche-s",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-pi-DBApsyche-s.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss",
+   "56pi-DBApsyche-s"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-pi-DDApsyche-s",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-pi-DDApsyche-s.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss",
+   "56pi-DDApsyche-s"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-pi-DECpsyche-s",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-pi-DECpsyche-s.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss",
+   "56pi-DECpsyche-s"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-pi-EABpsyche-s",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-pi-EABpsyche-s.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss",
+   "56pi-EABpsyche-s"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-pi-EACpsyche-s",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-pi-EACpsyche-s.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss",
+   "56pi-EACpsyche-s"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-pi-EAEfuries-s",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-pi-EAEfuries-s.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss",
+   "56pi-EAEfuries-s"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-pi-EAJfuries-s",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-pi-EAJfuries-s.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss",
+   "56pi-EAJfuries-s"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-pi-EAKnymphesPsyche-s",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-pi-EAKnymphesPsyche-s.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss",
+   "56pi-EAKnymphesPsyche-s"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-pi-FABpsyche-s",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-pi-FABpsyche-s.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss",
+   "56pi-FABpsyche-s"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-pi-FDCjupiter-s",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-pi-FDCjupiter-s.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss",
+   "56pi-FDCjupiter-s"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-pi-FDEapollon-s",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-pi-FDEapollon-s.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss",
+   "56pi-FDEapollon-s"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-pi-FDHbacchus-s",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-pi-FDHbacchus-s.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss",
+   "56pi-FDHbacchus-s"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-pi-FDImome-s",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-pi-FDImome-s.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss",
+   "56pi-FDImome-s"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-pi-FDJmars-s",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-pi-FDJmars-s.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss",
+   "56pi-FDJmars-s"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-pi-FDKchoeur-s",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-pi-FDKchoeur-s.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss",
+   "56pi-FDKchoeur-s"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-pi-FDMapollon-s",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-pi-FDMapollon-s.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss",
+   "56pi-FDMapollon-s"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-pi-FDQbacchus-s",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-pi-FDQbacchus-s.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss",
+   "56pi-FDQbacchus-s"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-pi-FDSsilene-s",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-pi-FDSsilene-s.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss",
+   "56pi-FDSsilene-s"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-pi-FDVmome-s",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-pi-FDVmome-s.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss",
+   "56pi-FDVmome-s"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-pi-FDXprelude-s",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-pi-FDXprelude-s.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss",
+   "56pi-FDXprelude-s"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-pi-FDYrondeau-s",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-pi-FDYrondeau-s.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss",
+   "56pi-FDYrondeau-s"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ss2-pi-FDZair-s",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ss2-pi-FDZair-s.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b55",
+   "b56",
+   "b97",
+   "56sss",
+   "56pi-FDZair-s"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56p1-base",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56p1-base.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly"
+  ]
+ },
+ {
+  "name": "r-56p1-iw18",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56p1-iw18.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56iw18"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly"
+  ]
+ },
+ {
+  "name": "r-56p1-ps",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56p1-ps.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56ps"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly"
+  ]
+ },
+ {
+  "name": "r-56p1-lm",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56p1-lm.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56lm"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly"
+  ]
+ },
+ {
+  "name": "r-56p1-rm",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56p1-rm.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56rm"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly"
+  ]
+ },
+ {
+  "name": "r-56p1-lw",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56p1-lw.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56lw"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly"
+  ]
+ },
+ {
+  "name": "r-56p1-rb",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56p1-rb.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56rb"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly"
+  ]
+ },
+ {
+  "name": "r-56p1-rlb",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56p1-rlb.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56rlb"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly"
+  ]
+ },
+ {
+  "name": "r-56p1-sss",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56p1-sss.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-base",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-base.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-ats",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-ats.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56ats"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-bts",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-bts.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56bts"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-btws",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-btws.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56btws"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-ssp",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-ssp.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56ssp"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-ind",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-ind.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56ind"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-my1",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-my1.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56my1"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-my2",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-my2.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56my2"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-b152",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-b152.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "b152"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-t-alto-i",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-t-alto-i.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56t-alto-i"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-t-alto-r",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-t-alto-r.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56t-alto-r"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-t-basse-continue-i",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-t-basse-continue-i.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56t-basse-continue-i"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-t-basse-continue-r",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-t-basse-continue-r.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56t-basse-continue-r"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-t-basse-i",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-t-basse-i.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56t-basse-i"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-t-basse-r",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-t-basse-r.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56t-basse-r"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-t-silence-i",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-t-silence-i.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56t-silence-i"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-t-silence-r",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-t-silence-r.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56t-silence-r"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-t-full-i",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-t-full-i.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56t-full-i"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-t-full-r",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-t-full-r.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56t-full-r"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-mar",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-mar.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56lm",
+   "56rm",
+   "56lw"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-AABflore-bc",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-AABflore-bc.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-AABflore-bc"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-AABflore-v",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-AABflore-v.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-AABflore-v"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-AAEvertumnePalaemon-v",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-AAEvertumnePalaemon-v.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-AAEvertumnePalaemon-v"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-AAGflore-bc",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-AAGflore-bc.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-AAGflore-bc"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-AAGflore-v",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-AAGflore-v.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-AAGflore-v"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-AAHvenus-bc",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-AAHvenus-bc.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-AAHvenus-bc"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-AAHvenus-v",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-AAHvenus-v.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-AAHvenus-v"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-AAJvenus-bc",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-AAJvenus-bc.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-AAJvenus-bc"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-AAJvenus-v",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-AAJvenus-v.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-AAJvenus-v"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-CABvulcain-bc",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-CABvulcain-bc.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-CABvulcain-bc"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-CABvulcain-v",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-CABvulcain-v.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-CABvulcain-v"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-CBCvulcain-bc",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-CBCvulcain-bc.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-CBCvulcain-bc"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-CBCvulcain-v",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-CBCvulcain-v.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-CBCvulcain-v"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-CDApsyche-bc",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-CDApsyche-bc.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-CDApsyche-bc"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-CDApsyche-v",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-CDApsyche-v.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-CDApsyche-v"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-CFDamour-bc",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-CFDamour-bc.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-CFDamour-bc"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-CFDamour-v",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-CFDamour-v.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-CFDamour-v"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-CFFnymphe-bc",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-CFFnymphe-bc.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-CFFnymphe-bc"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-CFFnymphe-v",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-CFFnymphe-v.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-CFFnymphe-v"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-CFGnymphes-v",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-CFGnymphes-v.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-CFGnymphes-v"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-DABvenus-bc",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-DABvenus-bc.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-DABvenus-bc"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-DABvenus-v",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-DABvenus-v.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-DABvenus-v"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-DBApsyche-bc",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-DBApsyche-bc.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-DBApsyche-bc"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-DBApsyche-v",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-DBApsyche-v.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-DBApsyche-v"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-DDApsyche-bc",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-DDApsyche-bc.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-DDApsyche-bc"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-DDApsyche-v",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-DDApsyche-v.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-DDApsyche-v"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-DECpsyche-bc",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-DECpsyche-bc.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-DECpsyche-bc"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-DECpsyche-v",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-DECpsyche-v.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-DECpsyche-v"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-EABpsyche-bc",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-EABpsyche-bc.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-EABpsyche-bc"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-EABpsyche-v",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-EABpsyche-v.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-EABpsyche-v"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-EACpsyche-bc",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-EACpsyche-bc.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-EACpsyche-bc"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-EACpsyche-v",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-EACpsyche-v.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-EACpsyche-v"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-EAEfuries-v",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-EAEfuries-v.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-EAEfuries-v"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-EAJfuries-v",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-EAJfuries-v.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-EAJfuries-v"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-EAKnymphesPsyche-v",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-EAKnymphesPsyche-v.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-EAKnymphesPsyche-v"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-FABpsyche-bc",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-FABpsyche-bc.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-FABpsyche-bc"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-FABpsyche-v",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-FABpsyche-v.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-FABpsyche-v"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-FDCjupiter-bc",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-FDCjupiter-bc.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-FDCjupiter-bc"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-FDCjupiter-v",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-FDCjupiter-v.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-FDCjupiter-v"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-FDEapollon-bc",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-FDEapollon-bc.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-FDEapollon-bc"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-FDEapollon-v",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-FDEapollon-v.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-FDEapollon-v"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-FDHbacchus-bc",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-FDHbacchus-bc.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-FDHbacchus-bc"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-FDHbacchus-v",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-FDHbacchus-v.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-FDHbacchus-v"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-FDImome-bc",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-FDImome-bc.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-FDImome-bc"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-FDImome-v",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-FDImome-v.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-FDImome-v"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-FDJmars-bc",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-FDJmars-bc.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-FDJmars-bc"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-FDJmars-v",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-FDJmars-v.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-FDJmars-v"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-FDMapollon-bc",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-FDMapollon-bc.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-FDMapollon-bc"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-FDMapollon-v",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-FDMapollon-v.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-FDMapollon-v"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-FDQbacchus-bc",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-FDQbacchus-bc.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-FDQbacchus-bc"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-FDQbacchus-v",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-FDQbacchus-v.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-FDQbacchus-v"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-FDSsilene-bc",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-FDSsilene-bc.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-FDSsilene-bc"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-FDSsilene-v",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-FDSsilene-v.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-FDSsilene-v"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-FDVmome-bc",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-FDVmome-bc.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-FDVmome-bc"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-voix.ly"
+  ]
+ },
+ {
+  "name": "r-56ps1-pi-FDVmome-v",
+  "commit": "b8b19aa8cc38c9a2a52de488de0565bc7969ad15",
+  "pieces": [
+   "LullyJB/LWV56/lwv56"
+  ],
+  "patches": [
+   "r-56ps1-pi-FDVmome-v.patch"
+  ],
+  "scan": false,
+  "items": [
+   "b154",
+   "b62",
+   "b69",
+   "b100",
+   "b97",
+   "56sss",
+   "56pi-FDVmome-v"
+  ],
+  "drop": [
+   "LullyJB/LWV56/lwv56/lwv56-lys/lwv56.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus1.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-dessus2.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-haute-contre.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-taille.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-quinte.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-trompette.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-tambour.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-timbales.ly",
+   "LullyJB/LWV56/lwv56/lwv56-lys/LWV56Psyche-basse-continue.ly"
+  ]
  }
 ]

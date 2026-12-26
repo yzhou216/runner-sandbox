@@ -1,0 +1,37 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BCAaglaureCidippePsyche/score.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BCAaglaureCidippePsyche/score.ily
+index 062cddb5d8..cf3b556874 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BCAaglaureCidippePsyche/score.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BCAaglaureCidippePsyche/score.ily
+@@ -10,8 +10,8 @@
+       \global \clef "basse" \includeNotes "basse"
+       \includeFigures "chiffres"
+       {
+-        s1 s2.*2 s1*4 \break
+-        s1*4 \break
++        s1 s2.*2 s1*4
++        s1*4
+         s1*6 \break
+       }
+     >>
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAHair/global.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAHair/global.ily
+index 1b7464ed54..13557d2d47 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAHair/global.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAHair/global.ily
+@@ -1,5 +1,4 @@
+ \oldKey re \minor
+ \newKey sol \minor
+ \time 2/2 s1*15 \alternatives s1 s1
+-\break
+ \time 2/2 s1*17 \bar ":|."
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/layout.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/layout.ily
+index 365b2479cf..6ee230dc7f 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/layout.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/layout.ily
+@@ -20,7 +20,6 @@
+        (else (*paper-size* (let ((size (ly:get-option 'paper-size)))
+                              (if (symbol? size) size (string->symbol size))))))
+ 
+-#(set-default-paper-size (symbol->string (*paper-size*)))
+ 
+ 
+ \paper {

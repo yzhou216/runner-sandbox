@@ -11,9 +11,13 @@ or flag, ledger lines and the note heads and stems they belong to, the
 note heads of one stem, unisons that LilyPond merges (same extent), slur
 ends at the stem of a bound note, bar lines and span bars, and the
 system start delimiters, but a bracket, brace, or square on staff lines
-is a collision.  Digits and string numbers inside a staff may
-cross its lines.  Every other contact is a collision, with no area
-threshold.  Slurs, phrasing slurs, and ties are classes of their own.
+is a collision.  Note heads a third apart in one column are normal, as
+is the head of one voice on the stem of the other voice's note in that
+column.  Ties, slurs, and the spanners of SPANNERS that cross bar lines
+or span bars are normal.  Digits and string numbers inside a staff may
+touch its inner lines; one that reaches the top or bottom line is a
+collision.  Every other contact is a collision, with no area threshold.
+Each count is of pairs of objects in contact.
 
 Writes OUTDIR/collisions.tsv (one line per collision), counts.tsv (per
 PDF, class pair, and verdict), edges.tsv (ink past the page edge),
@@ -43,6 +47,9 @@ CROSS_OK = {"Stem", "Beam", "Slur", "PhrasingSlur", "Tie", "VoiceFollower", "Gli
 DIGITS = {"Fingering", "StringNumber", "TupletNumber", "StrokeFinger"}
 SYSTEM_START = {"SystemStartBar", "SystemStartBrace", "SystemStartBracket", "SystemStartSquare"}
 CURVES = {"Slur", "PhrasingSlur", "Tie", "LaissezVibrerTie", "RepeatTie"}
+SPANNERS = {"Hairpin", "TextSpanner", "DynamicTextSpanner", "TrillSpanner", "OttavaBracket"}
+# Note heads of each stem, per PDF: (pdf, stem id) -> list of extents
+STEM_HEADS = collections.defaultdict(list)
 
 
 def grob(fields):
@@ -52,7 +59,7 @@ def grob(fields):
                 ext=(x0, y0, x1, y1))
 
 
-def verdict(a, b):
+def verdict(a, b, pdf=None):
     na, nb = a["name"], b["name"]
     pair = {na, nb}
     if na == "Page" and nb == "Page":
@@ -61,6 +68,10 @@ def verdict(a, b):
         other, staff = (a, b) if nb == "StaffSymbol" else (b, a)
         on = other["name"]
         if on in DIGITS:
+            y0, y1 = staff["ext"][1], staff["ext"][3]
+            band = 0.15 * (y1 - y0) / 4
+            if other["ext"][1] <= y0 + band or other["ext"][3] >= y1 - band:
+                return None
             return "normal:digits-in-staff"
         # A bracket, brace, or square sits left of the staff lines
         if on in SYSTEM_START - {"SystemStartBar"}:
@@ -70,7 +81,16 @@ def verdict(a, b):
         return None
     if pair == {"NoteHead", "Stem"}:
         h, st = (a, b) if na == "NoteHead" else (b, a)
-        return "normal:head-stem" if h["r1"] == st["s"] else None
+        if h["r1"] == st["s"]:
+            return "normal:head-stem"
+        # The stem of the other voice's note a third away in this column
+        for g in STEM_HEADS.get((pdf, st["s"]), []):
+            if abs(g[0] - h["ext"][0]) < 0.05 and abs(g[2] - h["ext"][2]) < 0.05:
+                hh = min(g[3] - g[1], h["ext"][3] - h["ext"][1])
+                overlap = min(g[3], h["ext"][3]) - max(g[1], h["ext"][1])
+                if overlap < 0.25 * hh:
+                    return "normal:column-third"
+        return None
     if pair == {"Stem", "Beam"}:
         st, bm = (a, b) if na == "Stem" else (b, a)
         return "normal:stem-beam" if st["r1"] == bm["s"] else None
@@ -97,7 +117,9 @@ def verdict(a, b):
                 return "normal:column-third"
         return None
     if pair & CURVES and pair & {"BarLine", "SpanBar"} and len(pair) == 2:
-        return "noted:curve-crosses-bar-line"
+        return "normal:curve-crosses-bar-line"
+    if pair & SPANNERS and pair & {"BarLine", "SpanBar"} and len(pair) == 2:
+        return "normal:spanner-crosses-bar-line"
     if na == nb and na in ("Dots", "Stem", "Flag", "Rest", "Accidental") and all(abs(p - q) < 0.05 for p, q in zip(a["ext"], b["ext"])):
         return "normal:merged"
     if pair & {"Slur", "PhrasingSlur"} and "Stem" in pair and len(pair) == 2:
@@ -122,6 +144,18 @@ def main():
     unknown = open(os.path.join(outdir, "unknown.tsv"), "w", encoding="utf-8")
     staffs = collections.defaultdict(list)
     sizes = {}
+    # First pass: the note heads of each stem
+    for path in sys.argv[2:]:
+        with open(path, encoding="utf-8", errors="replace") as f:
+            for line in f:
+                r = line.rstrip("\n").split("\t")
+                if r[0] != "C":
+                    continue
+                a, b = grob(r[9:21]), grob(r[21:33])
+                if {a["name"], b["name"]} == {"NoteHead", "Stem"}:
+                    h, st = (a, b) if a["name"] == "NoteHead" else (b, a)
+                    if h["r1"] == st["s"]:
+                        STEM_HEADS[(r[1], st["s"])].append(h["ext"])
     for path in sys.argv[2:]:
         with open(path, encoding="utf-8", errors="replace") as f:
             for line in f:
@@ -134,7 +168,7 @@ def main():
                     a, b = grob(r[9:21]), grob(r[21:33])
                     if a["name"] > b["name"]:
                         a, b = b, a
-                    v = verdict(a, b)
+                    v = verdict(a, b, label)
                     pdf = label
                     counts[(pdf, a["name"], b["name"], v or "collision")] += 1
                     if v is None:

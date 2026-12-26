@@ -1,0 +1,49 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BCAaglaureCidippePsyche/score.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BCAaglaureCidippePsyche/score.ily
+index 062cddb5d8..cf3b556874 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BCAaglaureCidippePsyche/score.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/BCAaglaureCidippePsyche/score.ily
+@@ -10,8 +10,8 @@
+       \global \clef "basse" \includeNotes "basse"
+       \includeFigures "chiffres"
+       {
+-        s1 s2.*2 s1*4 \break
+-        s1*4 \break
++        s1 s2.*2 s1*4
++        s1*4
+         s1*6 \break
+       }
+     >>
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFGnymphes/score.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFGnymphes/score.ily
+index 3949bb64fe..56393cf980 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFGnymphes/score.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/CFGnymphes/score.ily
+@@ -10,6 +10,6 @@
+     >> \includeLyrics "paroles2"
+     \new Staff << \global \clef "basse" \includeNotes "basse" >>
+   >>
+-  \layout { indent = \largeindent }
++  \layout { }
+   \midi { \tempo 4 = 132 }
+ }
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAHair/global.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAHair/global.ily
+index 1b7464ed54..13557d2d47 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAHair/global.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/Lully/Opera/LWV56Psyche/EAHair/global.ily
+@@ -1,5 +1,4 @@
+ \oldKey re \minor
+ \newKey sol \minor
+ \time 2/2 s1*15 \alternatives s1 s1
+-\break
+ \time 2/2 s1*17 \bar ":|."
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/layout.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/layout.ily
+index 365b2479cf..ffbb13126a 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/layout.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/layout.ily
+@@ -32,7 +32,6 @@
+   ragged-bottom = ##f
+   ragged-last-bottom = ##f
+ 
+-  obsolete-between-system-space = 10 \mm  system-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space)  score-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space)
+   obsolete-after-title-space = 5 \mm  markup-system-spacing.basic-distance = #(/ obsolete-after-title-space staff-space)
+   obsolete-before-title-space = 10 \mm  score-markup-spacing.basic-distance = #(/ obsolete-before-title-space staff-space)
+   obsolete-between-title-space = 2 \mm  markup-markup-spacing.basic-distance = #(/ obsolete-between-title-space staff-space)

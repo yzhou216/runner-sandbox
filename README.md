@@ -168,11 +168,23 @@ mutopia/2026-12-24-review-1191.
   byte-identical and end the "imported from both" warnings; the LWV56
   parts fail with the options registered, since `ly:add-option` with a
   default of `#f` rejects the string that the part files set for `part`.
-- run N (jobs q-*): r3-h2, each remaining setting of the `\paper` and
+- <https://github.com/yzhou216/runner-sandbox/actions/runs/51867094637>
+  (run N, jobs q-*): r3-h2, each remaining setting of the `\paper` and
   `\layout` blocks (paper size, margins, line width, ragged settings,
   indents, `minimum-Y-extent`, `incipit-width`), the staff sizes, and the
   `\break` commands of LWV05 and LWV08 removed alone, each after the
   removals before it in commit order; the chain of the basse-continue
   removals; the incipit settings at r3-h2; LWV56 with the commands
   renamed and the options registered, `part` with `#:type
-  'string-or-false`.
+  'string-or-false`.  Cancelled after 111 of its 195 jobs: the parts jobs left
+  assumed the removal of two `\partPageBreak` commands that stay.  The
+  LWV08 indent lowers its letter count from 21 to 20; the LWV56 margins
+  and line width removed together lower the score from 29 and 31 to 23
+  and 27; the `incipit-width` and `indent` settings of LWV22 and LWV56
+  are needed by the incipit code and fail when removed.
+- run P (jobs r-*): r3-h2, the removals after the LWV08 indent, the
+  LWV56 score after b55 and b56, and the LWV56 parts after the
+  basse-continue chain, each removed alone after the removals before it
+  in commit order; the margins of LWV22 and LWV56 together; the heads
+  and incipit jobs again with the contact classes and borderline pages
+  of the coordinator's 19:45Z, 20:10Z and 20:45Z notes.

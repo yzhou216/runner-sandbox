@@ -31,7 +31,9 @@ staves of each, and measures in staff spaces of the global staff size; a
 page whose number of staves differs from the table is counted as
 unmatched.  Prints, per run and source, the number of pages and each
 compressed page with its smallest staff gap ("s"), its smallest system gap
-("y"), and the number of gaps below the limits.
+("y"), and the number of gaps below the limits, and on a line of its own
+each borderline page: a gap within PDF precision, 0.0005 staff spaces, of
+the counting threshold, 4.98 or 7.98 staff spaces.
 """
 import collections
 import glob
@@ -43,6 +45,7 @@ import pymupdf
 STAFF_LIMIT = 5.0
 SYSTEM_LIMIT = 8.0
 TOLERANCE = 0.02
+BORDERLINE = 0.0005
 
 
 def pdf_staves(page):
@@ -75,9 +78,12 @@ def pdf_staves(page):
 class Pages:
     def __init__(self):
         self.pages = {}
+        self.border = []
 
     def add(self, page, kind, d):
         limit = STAFF_LIMIT if kind == "s" else SYSTEM_LIMIT
+        if abs(d - (limit - TOLERANCE)) <= BORDERLINE:
+            self.border.append((page, kind, d))
         if d < limit - TOLERANCE:
             p = self.pages.setdefault(page, {"s": None, "y": None, "n": 0})
             p[kind] = d if p[kind] is None or d < p[kind] else p[kind]
@@ -91,6 +97,9 @@ class Pages:
         print(f"{label}: {npages} pages, {len(out)} compressed, "
               f"{sum(p['n'] for p in self.pages.values())} gaps: "
               f"{', '.join(out) or 'none'}{extra}")
+        if self.border:
+            print(f"{label.rsplit(' ', 1)[0]} borderline {label.rsplit(' ', 1)[-1]}: "
+                  + ", ".join(f"{n} ({k} {d:.4f})" for n, k, d in sorted(self.border)))
 
 
 def edge(ya, ssa, yb, ssb):
