@@ -1,0 +1,59 @@
+[
+ {
+  "piece": "MozartWA/KV447/MozartHornConcerto3",
+  "name": "v20-kv3",
+  "before": "6a5b8d8bfb06",
+  "vars": {
+   "si": {
+    "MozartHornConcerto3-lys/score.ly": [
+     [
+      "blkb",
+      "^\\\\paper\\s*$",
+      "^\\}"
+     ]
+    ]
+   },
+   "gss": {
+    "MozartHornConcerto3-lys/score.ly": [
+     [
+      "blkb",
+      "^#\\(set-global-staff-size 16\\)\\s*$",
+      "^#\\(set-global-staff-size 16\\)\\s*$"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "piece": "MozartWA/KV495/MozartHornConcerto4",
+  "name": "v20-kv4a",
+  "before": "1e6dfd058512",
+  "vars": {
+   "rlbp": {
+    "MozartHornConcerto4-lys/part.ily": [
+     [
+      "blkb",
+      "^\\\\paper\\s*$",
+      "^\\}"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "piece": "MozartWA/KV495/MozartHornConcerto4",
+  "name": "v20-kv4b",
+  "before": "82cc1cc51d42",
+  "vars": {
+   "rlbs": {
+    "MozartHornConcerto4-lys/Score.ly": [
+     [
+      "blkb",
+      "^\\\\paper\\s*$",
+      "^\\}"
+     ]
+    ]
+   }
+  }
+ }
+]

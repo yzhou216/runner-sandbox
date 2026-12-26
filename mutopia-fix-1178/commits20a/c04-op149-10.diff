@@ -1,0 +1,29 @@
+diff --git a/ftp/DiabelliA/O149/op149-10/op149-10.ly b/ftp/DiabelliA/O149/op149-10/op149-10.ly
+index 88c57cf284..07d01e9c1c 100644
+--- a/ftp/DiabelliA/O149/op149-10/op149-10.ly
++++ b/ftp/DiabelliA/O149/op149-10/op149-10.ly
+@@ -25,7 +25,6 @@
+ \paper {
+   % add space between composer and the first staff
+   markup-system-spacing #'padding = #4
+-  ragged-bottom = ##t
+ }
+ \layout {
+   \context {
+@@ -326,12 +325,12 @@ secondoDown =  {
+ \score{
+   \context PianoStaff  <<
+     \context Staff = "up"   <<
+-      \applyMusic #unfold-repeats \primoUp
+-      \applyMusic #unfold-repeats \secondoUp
++      \unfoldRepeats \primoUp
++      \unfoldRepeats \secondoUp
+     >>
+     \context Staff = "down" <<
+-      \applyMusic #unfold-repeats \primoDown
+-      \applyMusic #unfold-repeats \secondoDown
++      \unfoldRepeats \primoDown
++      \unfoldRepeats \secondoDown
+     >>
+   >>
+ 
