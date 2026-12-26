@@ -1,0 +1,11 @@
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ADAsaulOmbre/score-basse-continue.ily
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ADAsaulOmbre/score-basse-continue.ily
+@@ -3,7 +3,7 @@
+     \newTinyHaraKiriStaffB \withLyrics <<
+       \keepWithTag #'() \global \clef "vbasse"
+       \includeNotes "saul"
+-      { s1.*7 \break }
++      { s1.*7 }
+     >> \includeLyrics "paroles-saul"
+     \new Staff <<
+       \keepWithTag #'() \global

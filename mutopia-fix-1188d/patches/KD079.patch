@@ -1,0 +1,10 @@
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/main.ly
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/main.ly
+@@ -43,7 +43,6 @@
+ \setOpus "Charpentier/Opera/DavidEtJonathas"
+ \opusTitle "David et Jonathas"
+ 
+-\paper { #(define page-breaking ly:optimal-breaking) }
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ \bookpart {
+   \paper { #(define page-breaking ly:minimal-breaking) }

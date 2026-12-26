@@ -1,0 +1,11 @@
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ECAjonathasChoeur/score.ily
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/ECAjonathasChoeur/score.ily
+@@ -5,7 +5,7 @@
+         \newHaraKiriStaff <<
+           \global \clef "dessus"
+           \instrumentName \markup Dessus
+-          { s1*47 \break s1*8 \break s1 s1.*6 s1*4 s1.*32 s1*45 \break }
++          { s1*47 \break s1*8 s1 s1.*6 s1*4 s1.*32 s1*45 \break }
+           {
+             \includeNotes "dessus-a"
+             \includeNotes "dessus-b1"

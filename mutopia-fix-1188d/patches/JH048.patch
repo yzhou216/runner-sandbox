@@ -1,0 +1,11 @@
+--- a/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EEEdiane/score.ily
++++ b/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EEEdiane/score.ily
+@@ -1,7 +1,7 @@
+ \score {
+   \new StaffGroupNoBar <<
+     \newHaraKiriStaffB <<
+-      { s2.*6 \break s2._"Basson seul et violoncelles" }
++      { s2.*6 s2._"Basson seul et violoncelles" }
+       \global \includeNotes "basson"
+     >>
+     \new Staff \withLyrics <<

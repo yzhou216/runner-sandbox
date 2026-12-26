@@ -1,0 +1,8 @@
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FDAdavidJonathas/score-voix.ily
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/Charpentier/Opera/DavidEtJonathas/FDAdavidJonathas/score-voix.ily
+@@ -2,5 +2,4 @@
+   \new Staff \withLyrics <<
+     \global \clef "vhaute-contre" \includeNotes "david-jonathas"
+   >> \includeLyrics "paroles"
+-  \layout { indent = \noindent }
+ }

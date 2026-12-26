@@ -1,0 +1,9 @@
+--- a/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EBCaricieChoeur/score.ily
++++ b/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/EBCaricieChoeur/score.ily
+@@ -49,6 +49,5 @@
+       \keepWithTag #'basse \global \includeNotes "basse"
+     >>
+   >>
+-  \layout { indent = \largeindent }
+   \midi { \tempo 4 = 120 }
+ }

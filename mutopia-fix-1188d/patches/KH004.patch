@@ -1,0 +1,9 @@
+--- a/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/ABBaricie/score.ily
++++ b/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/ABBaricie/score.ily
+@@ -19,6 +19,5 @@
+       \global \includeNotes "aricie"
+     >> \includeLyrics "paroles"
+   >>
+-  \layout { indent = \largeindent }
+   \midi { \tempo 4 = 108 }
+ }

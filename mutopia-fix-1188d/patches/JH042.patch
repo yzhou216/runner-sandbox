@@ -1,0 +1,11 @@
+--- a/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCGrondeauChoeur/score.ily
++++ b/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/DCGrondeauChoeur/score.ily
+@@ -4,7 +4,7 @@
+       \new Staff <<
+         \instrumentName \markup { Hautbois I }
+         \keepWithTag #'autres \global
+-        { s2. s1.*48 \noBreak s1.*16 \noBreak }
++        { s2. s1.*48 s1.*16 \noBreak }
+         \includeNotes "hautbois1"
+       >>
+       \new Staff <<

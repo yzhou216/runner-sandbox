@@ -1,0 +1,10 @@
+--- a/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/layout.ily
++++ b/ftp/CharpentierMA/H490/DavidEtJonathas/DavidEtJonathas-lys/common/layout.ily
+@@ -95,7 +95,6 @@
+     \Staff
+     \override Beam.auto-knee-gap = #'()
+     \override VerticalAxisGroup.remove-empty = ##t
+-    \override VerticalAxisGroup.minimum-Y-extent = #'(-4 . 4)
+   }
+   \context {
+     \Staff

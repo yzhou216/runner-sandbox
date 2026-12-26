@@ -1,0 +1,10 @@
+--- a/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily
++++ b/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily
+@@ -126,7 +126,6 @@
+   \context {
+     \Staff
+     \name Staff
+-    \override VerticalAxisGroup.minimum-Y-extent = #'(-4 . 4)
+     %% Figured bass
+     figuredBassAlterationDirection = #RIGHT
+     \override BassFigureAlignment.stacking-dir = #UP

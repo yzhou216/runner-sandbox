@@ -1,0 +1,10 @@
+--- a/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily
++++ b/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily
+@@ -96,7 +96,6 @@
+   noindent = #(compute-indent 0)
+   largeindent = #(compute-indent 25)
+   indent = \smallindent
+-  small-indent = 5\mm
+ 
+   \context {
+     \Score

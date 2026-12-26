@@ -1,0 +1,9 @@
+--- a/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/AABouverture/score.ily
++++ b/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/Rameau/Opera/HippolyteEtAricie/AABouverture/score.ily
+@@ -5,6 +5,5 @@
+     \new Staff << \global \includeNotes "taille" >>
+     \new Staff << \global \includeNotes "basse" >>
+   >>
+-  \layout { indent = \noindent }
+   \midi { \tempo 4 = 144 }
+ }

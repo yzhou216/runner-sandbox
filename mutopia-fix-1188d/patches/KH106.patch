@@ -1,0 +1,10 @@
+--- a/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily
++++ b/ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/layout.ily
+@@ -95,7 +95,6 @@
+   smallindent = #(compute-indent 10)
+   noindent = #(compute-indent 0)
+   largeindent = #(compute-indent 25)
+-  indent = \smallindent
+   small-indent = 5\mm
+ 
+   \context {
