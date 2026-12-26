@@ -10,7 +10,9 @@
 # of a transposing clef, which measure.py leaves out, and, from round 18
 # on, OUTDIR/skipped.tsv, the contacts of two note heads and of a bar line
 # with a hairpin or dashed line, which measure.py also leaves out, with the
-# horizontal distance of the centres of the two objects.
+# horizontal distance of the centres of the two objects, and, from round
+# 20 on, for two note heads, the standard placement that geom.head_pair
+# finds (unison, third, or second), or "counted"
 import os
 import sys
 import shapely
@@ -42,7 +44,7 @@ def main():
     fo = open(os.path.join(out, "overrun.tsv"), "w")
     fc = open(os.path.join(out, "clefdigit.tsv"), "w")
     fs = open(os.path.join(out, "skipped.tsv"), "w")
-    print("key\tpage\tclsA\tnameA\tclsB\tnameB\tarea\tdist\tdx\tbboxA\tbboxB\tsrcA\tsrcB", file=fs)
+    print("key\tpage\tclsA\tnameA\tclsB\tnameB\tarea\tdist\tdx\tbboxA\tbboxB\tsrcA\tsrcB\tkind", file=fs)
     print("key\tpage\tsystem\tstaff_x1\tcls\tname\tbbox\tsrc", file=fo)
     print("key\tpage\tclsA\tnameA\tclsB\tnameB\tarea\tdist\tbboxA\tbboxB\tsrcA\tsrcB", file=fc)
     for key, data in measure.members(piecedir):
@@ -87,7 +89,9 @@ def main():
                         dx = abs((ba[0] + ba[2]) / 2 - (bb[0] + bb[2]) / 2)
                         print(key, pno, a["cls"], a["name"], b["cls"], b["name"], f"{c['area']:.4f}",
                               f"{c['dist']:.4f}", f"{dx:.2f}", fb(a["geom"]), fb(b["geom"]),
-                              measure.source(ba, links), measure.source(bb, links), sep="\t", file=fs)
+                              measure.source(ba, links), measure.source(bb, links),
+                              (geom.head_pair(a, b, staves) or "counted") if a["cls"] == b["cls"] == "head" else "",
+                              sep="\t", file=fs)
             finally:
                 geom.natural = natural
         doc.close()

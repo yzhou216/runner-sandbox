@@ -545,7 +545,6 @@ for a, bs in {
     "staff": ["head", "acc", "clef", "timesig", "rest", "flag", "stem", "bar", "beam", "curve", "arp", "brtip"],
     # A slur or tie on a ledger line counts as a contact
     "ledger": ["head", "stem", "ledger", "rest"],
-    "head": ["head"],
     "stem": ["flag", "beam"],
     "bar": ["bar", "brtip", "curve", "dashed", "diag"],
     "timesig": ["timesig"],
@@ -560,6 +559,42 @@ for a, bs in {
 
 
 LINES = {"diag", "hline", "stem", "bracket", "dashed"}
+
+
+def head_pair(a, b, staves):
+    """Kind of standard placement of two touching note heads, or None.
+
+    Two heads at one place are merged unison heads, two heads a third
+    apart in one column touch at their edges, and two heads a second apart
+    are set on opposite sides of the stem, or side by side without a stem,
+    with a slight overlap.  Heads of different voices that overlap in any
+    other way count as a contact."""
+    ax0, ay0, ax1, ay1 = a["geom"].bounds
+    bx0, by0, bx1, by1 = b["geom"].bounds
+    w = ((ax1 - ax0) + (bx1 - bx0)) / 2
+    cx, cy = (ax0 + ax1 + bx0 + bx1) / 4, (ay0 + ay1 + by0 + by1) / 4
+    st = staff_for(cx, cy, staves or [], 60.0)
+    ss = st["ss"] if st else min(ay1 - ay0, by1 - by0)
+    dx = abs((ax0 + ax1) / 2 - (bx0 + bx1) / 2)
+    dy = abs((ay0 + ay1) / 2 - (by0 + by1) / 2)
+    if dx < 0.25 * w and dy < 0.15 * ss:
+        return "unison"
+    if dx < 0.25 * w and abs(dy - ss) < 0.3 * ss:
+        return "third"
+    if abs(dx - w) < 0.35 * w and abs(dy - 0.5 * ss) < 0.2 * ss:
+        return "second"
+    return None
+
+
+def outer_line(f, s, region, staves):
+    """True when glyph f touches the top or bottom line of a staff."""
+    inter = f["geom"].intersection(s["geom"])
+    y0, y1 = (inter.bounds[1], inter.bounds[3]) if not inter.is_empty else (region[1], region[3])
+    x = (region[0] + region[2]) / 2
+    for st in staves or []:
+        if st["x0"] - 2 <= x <= st["x1"] + 2 and st["top"] - st["ss"] <= y0 and y1 <= st["bottom"] + st["ss"]:
+            return any(min(abs(y - st["top"]), abs(y - st["bottom"])) < 0.3 * st["ss"] for y in (y0, y1))
+    return True
 SPAN_WORDS = {"text", "dyn", "fing"}
 
 
@@ -570,6 +605,13 @@ def natural(a, b, contact, shared_stem=False, region=None, staves=None):
         return True
     if (ca, cb) in NATURAL:
         return True
+    if ca == "head" and cb == "head":
+        return head_pair(a, b, staves) is not None
+    if {ca, cb} == {"bar", "arp"}:
+        # A trill spanner that crosses a bar line
+        n = a["name"] if ca == "arp" else b["name"]
+        if "trill" in n:
+            return True
     if a["sid"] is not None and a["sid"] == b["sid"] and ca == cb and ca in SPAN_WORDS:
         # Letters or digits of one word, such as "cresc.", "ppp", or "12".
         # LilyPond 2.26 also writes the glyphs of different grobs in one
@@ -618,11 +660,11 @@ def natural(a, b, contact, shared_stem=False, region=None, staves=None):
         # The same accidental printed twice at one place
         return True
     if {ca, cb} == {"fing", "staff"} and staves is not None:
-        # A fingering beside a note within the staff
-        f = a if ca == "fing" else b
-        fy = (f["geom"].bounds[1] + f["geom"].bounds[3]) / 2
-        fx = (f["geom"].bounds[0] + f["geom"].bounds[2]) / 2
-        if any(s["x0"] <= fx <= s["x1"] and s["top"] - 0.5 * s["ss"] <= fy <= s["bottom"] + 0.5 * s["ss"] for s in staves):
+        # A digit inside the staff that touches inner staff lines alone, as
+        # a fingering or a tuplet number beside a note may; one that touches
+        # the top or bottom line counts, wherever its centre lies
+        f, s = (a, b) if ca == "fing" else (b, a)
+        if not outer_line(f, s, region, staves):
             return True
     return False
 

@@ -227,14 +227,14 @@ def main():
                         a, b = prev_last, sy[0]
                         nb = sum(1 for o in objs if a["bottom"] + 0.3 < (o["geom"].bounds[1] + o["geom"].bounds[3]) / 2 < b["top"] - 0.3
                                  and o["cls"] in ("text", "dyn", "hline"))
-                        print(key, pno, si, "system", 0, f"{(b['top'] - a['bottom']) / a['ss']:.3f}", f"{a['ss']:.3f}",
-                              f"{a['bottom']:.2f}", f"{b['top']:.2f}", nb, sep="\t", file=gcsv)
+                        print(key, pno, si, "system", 0, f"{(b['top'] - a['bottom']) / a['ss']:.4f}", f"{a['ss']:.4f}",
+                              f"{a['bottom']:.3f}", f"{b['top']:.3f}", nb, sep="\t", file=gcsv)
                     for ti in range(1, len(sy)):
                         a, b = sy[ti - 1], sy[ti]
                         nb = sum(1 for o in objs if a["bottom"] + 0.3 < (o["geom"].bounds[1] + o["geom"].bounds[3]) / 2 < b["top"] - 0.3
                                  and o["cls"] in ("text", "dyn", "hline"))
-                        print(key, pno, si, "staff", ti, f"{(b['top'] - a['bottom']) / a['ss']:.3f}", f"{a['ss']:.3f}",
-                              f"{a['bottom']:.2f}", f"{b['top']:.2f}", nb, sep="\t", file=gcsv)
+                        print(key, pno, si, "staff", ti, f"{(b['top'] - a['bottom']) / a['ss']:.4f}", f"{a['ss']:.4f}",
+                              f"{a['bottom']:.3f}", f"{b['top']:.3f}", nb, sep="\t", file=gcsv)
                     prev_last = sy[-1]
                 links = page_links(page) if page is page0 else []
                 heads = [o for o in objs if o["cls"] == "head"]
