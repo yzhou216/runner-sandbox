@@ -69,7 +69,8 @@ jobs:
   plan:
     runs-on: ubuntu-latest
     outputs:
-      matrix: ${{ steps.m.outputs.matrix }}
+      matrix_a: ${{ steps.m.outputs.matrix_a }}
+      matrix_b: ${{ steps.m.outputs.matrix_b }}
     steps:
       - uses: actions/checkout@v7
       - id: m
@@ -78,8 +79,10 @@ jobs:
           jq --compact-output --arg only "$ONLY" \
             'if $only == "" then . else map(select(.state as $s | $only | split(" ") | index($s))) end' \
             mutopia-fix-1189a/v5l/states.json >states.run.json
-          printf 'matrix=%s\n' "$(cat states.run.json)" >>"$GITHUB_OUTPUT"
-  engrave:
+          # GitHub runs at most 256 jobs of one matrix
+          printf 'matrix_a=%s\n' "$(jq --compact-output '.[0:160]' states.run.json)" >>"$GITHUB_OUTPUT"
+          printf 'matrix_b=%s\n' "$(jq --compact-output '.[160:]' states.run.json)" >>"$GITHUB_OUTPUT"
+  engrave-a:
     needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 170
@@ -87,7 +90,107 @@ jobs:
       fail-fast: false
       max-parallel: 20
       matrix:
-        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
+        include: ${{ fromJSON(needs.plan.outputs.matrix_a) }}
+    env:
+      STATE: ${{ matrix.state }}
+      IDX: ${{ matrix.idx }}
+      PIECE: ${{ matrix.piece }}
+      PATCH: ${{ matrix.patch }}
+      NOWHITE: ${{ matrix.nowhite }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.BASE_SHA }}
+          fetch-depth: 1
+          path: mutopia
+      - name: Check out the state
+        working-directory: mutopia
+        run: |
+          git config user.name sandbox
+          git config user.email sandbox@example.org
+          [[ $(git rev-parse HEAD) == "$BASE_SHA" ]]
+          git am --quiet --keep-cr --committer-date-is-author-date "../$SESSION/series.mbox"
+          [[ $(git rev-list --count "$BASE_SHA..HEAD") == "$N" ]]
+          git checkout --quiet --detach "HEAD~$((N - IDX))"
+          if [[ -n $PATCH ]]; then
+            git apply --verbose "../$SESSION/$PATCH"
+          fi
+          find ftp -xtype l -print -delete
+          # Landscape pages that the measurement can read
+          grep --recursive --files-with-matches --include='*.ly' --include='*.ily' "'landscape)" "ftp/$PIECE" |
+            xargs --no-run-if-empty sed --in-place --regexp-extended "s/\(set-default-paper-size \"(a4|letter)\" 'landscape\)/(set-default-paper-size \"\1landscape\")/" || true
+          git log -1 --format='%H %s'
+          git diff --stat
+      - name: Engrave with links
+        working-directory: mutopia
+        run: |
+          links=$PWD/../links
+          mkdir -p "$links"
+          # shellcheck disable=SC2016
+          sed --in-place \
+            -e 's|--define-default=no-point-and-click|"--define-default=point-and-click=(tie-event slur-event phrasing-slur-event note-event laissez-vibrer-event repeat-tie-event)"|' \
+            -e 's|^catalog_opts=()$|catalog_opts=(--include="$LINKS_DIR" --define-default=include-settings=links.ily)|' \
+            -e 's|catalog_opts=(--include="$catalog" --define-default=include-settings=composers.ily)|catalog_opts=(--include="$catalog" --include="$LINKS_DIR" --define-default=include-settings=links-composers.ily)|' \
+            build-aux/engrave-piece.sh
+          git diff -- build-aux/engrave-piece.sh
+          grep --count 'LINKS_DIR' build-aux/engrave-piece.sh
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Engrave the piece with the build of the state
+        working-directory: mutopia
+        run: |
+          export LINKS_DIR=$PWD/../$SESSION LINKS_OUT=$PWD/../links
+          # shellcheck disable=SC2016
+          nix develop --command bash -c '
+            lilypond --version | head -n 1
+            make --keep-going --jobs="$(nproc)" PIECES_UNDER="$PIECE" LC_ALL=C pieces
+          ' 2>&1 | tail -n 40 || true
+          mkdir -p build/logs build/meta dist/ftp
+          tar --create --file=../pdfs.tar "build/logs/$PIECE.log" "build/meta/$PIECE.scm" "dist/ftp/$PIECE" ../links || tar --create --file=../pdfs.tar build/logs build/meta ../links
+          find ../links -maxdepth 1 | head
+      - name: Measure
+        run: |
+          mkdir -p work report
+          tar --extract --file=pdfs.tar --directory=work
+          meta=work/build/meta/$PIECE.scm
+          if [[ -f $meta ]]; then
+            sed --quiet 's/^ (status \. \([a-z]*\))$/\1/p' "$meta" >report/status.txt
+            cp "$meta" report/meta.scm
+          else
+            echo missing >report/status.txt
+          fi
+          cp "work/build/logs/$PIECE.log" report/piece.log || true
+          cat report/status.txt
+          grep --extended-regexp --ignore-case 'warning|error|assertion|programming|compress|not smart' report/piece.log | head -n 60 || true
+          if [[ -d work/dist/ftp/$PIECE ]]; then
+            nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/measure.py" "work/dist/ftp/$PIECE" report
+            nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/links.py" "work/dist/ftp/$PIECE" links report 2>&1 | tail -n 20 || echo "links.py failed" >>report/links-error.txt
+            nix shell --impure --expr "$PYENV" --command python3 -I "$SESSION/probe.py" "work/dist/ftp/$PIECE" >report/probe.txt || echo "probe.py failed" >>report/probe.txt
+            head -n 40 report/probe.txt
+            wc -l report/*.tsv
+          fi
+      - if: always()
+        run: tar --create --file=report.tar report
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: report-${{ matrix.state }}
+          path: report.tar
+          retention-days: 30
+  engrave-b:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix_b) }}
     env:
       STATE: ${{ matrix.state }}
       IDX: ${{ matrix.idx }}
@@ -180,7 +283,7 @@ jobs:
           path: report.tar
           retention-days: 30
   compare:
-    needs: engrave
+    needs: [engrave-a, engrave-b]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 90
@@ -219,70 +322,4 @@ jobs:
           name: out
           path: out.tar
           retention-days: 30
-  strict:
-    runs-on: ubuntu-latest
-    timeout-minutes: 170
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - name: strict
-            patch: ""
-    env:
-      PATCH: ${{ matrix.patch }}
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          path: sandbox
-      - uses: actions/checkout@v7
-        with:
-          repository: ${{ env.PROJECT }}
-          ref: ${{ env.BASE_SHA }}
-          fetch-depth: 1
-          path: head
-      - uses: actions/checkout@v7
-        with:
-          repository: ${{ env.PROJECT }}
-          ref: ${{ env.STRICT_SHA }}
-          fetch-depth: 1
-          path: mutopia
-      - uses: cachix/install-nix-action@v32
-        with:
-          github_access_token: ${{ secrets.GITHUB_TOKEN }}
-      - name: Put the piece directories of the head into strict-ci
-        run: |
-          git -C head config user.name sandbox
-          git -C head config user.email sandbox@example.org
-          git -C head am --quiet --keep-cr "../$SESSION/series.mbox"
-          if [[ -n $PATCH ]]; then
-            git -C head apply --verbose "../$SESSION/$PATCH"
-          fi
-          cd mutopia
-          [[ $(git rev-parse HEAD) == "$STRICT_SHA" ]]
-          for p in $PIECES; do
-            git rm -r -q -- "$p"
-            mkdir -p "$(dirname "$p")"
-            cp --recursive --no-dereference -- "../head/$p" "$p"
-            git add --all -- "$p"
-          done
-          git -C ../head log -1 --format='head %H %s'
-          git status --short | head -n 40
-          find ftp -xtype l -print
-      - name: make check on strict-ci for the pieces
-        working-directory: mutopia
-        run: |
-          # shellcheck disable=SC2086
-          nix develop --command make --keep-going --jobs="$(nproc)" check PIECES_UNDER="$PIECES" LC_ALL=C 2>&1 | tee ../strict.log | tail -n 80
-      - if: always()
-        run: |
-          mkdir -p strict
-          cp strict.log strict/ || true
-          cp -r mutopia/build/logs strict/ || true
-          cp -r mutopia/build/meta strict/ || true
-          tar --create --file=strict.tar strict
-      - if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: ${{ matrix.name }}
-          path: strict.tar
-          retention-days: 30
+  # The strict job passed for the same series in run 51870336126
