@@ -113,7 +113,8 @@ locale.
   moonlight the slur shapes that run past the right margin of page 15
   of moonlight3 (c1-), then the offsets of three markups (c2-), then
   their directions (c3-); and the strict check.
-- Round 12: variants of the update-applied state before the commits of
+- Round 12, <https://github.com/yzhou216/runner-sandbox/actions/runs/51837411520>:
+  variants of the update-applied state before the commits of
   round 11 that remove forced accidentals, directions and beams, with no
   strict check.  For each candidate removal, the state with it is
   compared with the state without it: the offsets, padding, tie
@@ -127,3 +128,19 @@ locale.
   tupletNumberFormatFunction in bwv1030 and bwv851a (r12-1030-,
   r12-851-).  The scan no longer counts the tip of a bracket at the end
   of its thin line, nor custodes on staff lines.
+- Round 13: the update-applied state before the commits of round 11
+  of each of the 70 pieces (r12-...-0 or r13-...-0), measured with a
+  scan that turns a page whose staves are not found upright by the
+  quarter turn that puts its clefs at the left (round 12 and before
+  measured the landscape organ pieces upside down, so that their
+  systems split at the brace, and did not turn bwv687 at all), counts
+  note heads that overlap other than as merged unisons, thirds in one
+  column or seconds on the two sides of a stem, counts digits that cross
+  the top or bottom line of a staff, and leaves out spanner lines across
+  bar lines; on these states, in the pieces with compressed pages,
+  each break, page-breaking setting, paper and layout setting, staff
+  size and vertical spacing override of a file that feeds an output
+  file with compressed pages, removed alone (r13p-); joint removals of
+  settings that act on one object (r13j-); each of the 19 commits that
+  remove forced accidentals, directions and beams in round 11 on the
+  state before it (r13x-); and the two bwv687 variants of round 12.

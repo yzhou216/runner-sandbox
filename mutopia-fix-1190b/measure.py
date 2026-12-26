@@ -123,18 +123,6 @@ def nearest(c, hl, links):
     return "-"
 
 
-def turned(page):
-    """True when the page has more long vertical lines than horizontal."""
-    h = v = 0
-    for d in page.get_drawings():
-        for it in d["items"]:
-            if it[0] == "l":
-                p, q = it[1], it[2]
-                h += abs(p.y - q.y) < 0.02 and abs(q.x - p.x) > 40
-                v += abs(p.x - q.x) < 0.02 and abs(q.y - p.y) > 40
-    return v >= 5 and v > 2 * h
-
-
 LYDIR = None
 LINES = {}
 
@@ -187,15 +175,29 @@ def main():
                 pno = page0.number + 1
                 # A page whose music LilyPond printed turned by 90 degrees,
                 # as for set-default-paper-size with 'landscape, is measured
-                # on a copy turned back, without its links
-                if turned(page0):
-                    tdoc = pymupdf.open()
-                    page = tdoc.new_page(width=page0.rect.height, height=page0.rect.width)
-                    page.show_pdf_page(page.rect, doc, page0.number, rotate=90)
-                    objs, staves, ss, erasers = geom.page_objects(tdoc, page, geom.FontCache(tdoc).page_fonts(0))
-                else:
-                    page = page0
-                    objs, staves, ss, erasers = geom.page_objects(doc, page, fonts.page_fonts(page.number))
+                # on a copy turned back, without its links.  A page on which
+                # no staff is found upright is tried turned both ways; the
+                # turn that finds the most staves, and of those the one that
+                # puts the clefs at the left, is measured, so that each
+                # system starts at the left and its brace and start bar link
+                # its staves.  A page whose staves are found upright is not
+                # turned, even when its bar lines outnumber its long staff
+                # lines.
+                page = page0
+                objs, staves, ss, erasers = geom.page_objects(doc, page, fonts.page_fonts(page.number))
+                if not staves:
+                    best = None
+                    for rot in (-90, 90):
+                        tdoc = pymupdf.open()
+                        tpage = tdoc.new_page(width=page0.rect.height, height=page0.rect.width)
+                        tpage.show_pdf_page(tpage.rect, doc, page0.number, rotate=rot)
+                        res = geom.page_objects(tdoc, tpage, geom.FontCache(tdoc).page_fonts(0))
+                        cx = sorted((o["geom"].bounds[0] + o["geom"].bounds[2]) / 2 for o in res[0] if o["cls"] == "clef")
+                        rank = (-len(res[1]), cx[len(cx) // 2] if cx else tpage.rect.width)
+                        if res[1] and (best is None or rank < best[0]):
+                            best = (rank, tdoc, tpage, res)
+                    if best is not None:
+                        _, tdoc, page, (objs, staves, ss, erasers) = best
                 pix = page.get_pixmap(matrix=pymupdf.Matrix(1, 1), colorspace=pymupdf.csGRAY, alpha=False)
                 md5 = hashlib.md5(pix.samples).hexdigest()
                 if objs:

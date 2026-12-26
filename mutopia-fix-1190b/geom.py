@@ -545,9 +545,10 @@ for a, bs in {
               "custos"],
     # A slur or tie on a ledger line counts as a contact
     "ledger": ["head", "stem", "ledger", "rest"],
-    "head": ["head"],
     "stem": ["flag", "beam"],
-    "bar": ["bar", "brtip", "curve", "dashed", "diag"],
+    # Spanners that cross bar lines and span bars: slurs and ties, the
+    # lines of hairpins, text spanners and ottava brackets, and trill lines
+    "bar": ["bar", "brtip", "curve", "dashed", "diag", "hline", "arp"],
     "timesig": ["timesig"],
     "arp": ["arp"],
     "pedal": ["pedal"],
@@ -570,6 +571,21 @@ def natural(a, b, contact, shared_stem=False, region=None, staves=None):
         return True
     if (ca, cb) in NATURAL:
         return True
+    if ca == "head" and cb == "head":
+        # Unison heads merged into one, heads a third apart in one column,
+        # and heads a second apart set on the two sides of their stem, or
+        # side by side without a stem.  Other overlaps of note heads, as of
+        # two voices that are not merged, count.
+        ba, bb = a["geom"].bounds, b["geom"].bounds
+        w = max(ba[2] - ba[0], bb[2] - bb[0])
+        st = staff_for(contact[0], contact[1], staves, 30) if staves else None
+        ss = st["ss"] if st else min(ba[3] - ba[1], bb[3] - bb[1]) / 1.1
+        dx = abs((ba[0] + ba[2]) - (bb[0] + bb[2])) / 2
+        dy = abs((ba[1] + ba[3]) - (bb[1] + bb[3])) / 2 / ss
+        if dx < 0.25 * w and (dy < 0.2 or 0.8 <= dy <= 1.2):
+            return True
+        if 0.6 * w <= dx <= 1.15 * w and 0.35 <= dy <= 0.65:
+            return True
     if {ca, cb} == {"brtip", "stem"}:
         # The tip of a bracket at the end of its thin line, which the
         # scan reads as a stem
@@ -625,11 +641,15 @@ def natural(a, b, contact, shared_stem=False, region=None, staves=None):
         # The same accidental printed twice at one place
         return True
     if {ca, cb} == {"fing", "staff"} and staves is not None:
-        # A fingering beside a note within the staff
-        f = a if ca == "fing" else b
+        # A digit within the staff, such as a fingering beside a note,
+        # that touches an inner staff line.  A digit that crosses the top
+        # or bottom line of its staff counts, wherever its centre lies.
+        f, ln = (a, b) if ca == "fing" else (b, a)
         fy = (f["geom"].bounds[1] + f["geom"].bounds[3]) / 2
         fx = (f["geom"].bounds[0] + f["geom"].bounds[2]) / 2
-        if any(s["x0"] <= fx <= s["x1"] and s["top"] - 0.5 * s["ss"] <= fy <= s["bottom"] + 0.5 * s["ss"] for s in staves):
+        ly = (ln["geom"].bounds[1] + ln["geom"].bounds[3]) / 2
+        if any(s["x0"] <= fx <= s["x1"] and s["top"] - 0.5 * s["ss"] <= fy <= s["bottom"] + 0.5 * s["ss"]
+               and s["top"] + 0.25 * s["ss"] < ly < s["bottom"] - 0.25 * s["ss"] for s in staves):
             return True
     return False
 
