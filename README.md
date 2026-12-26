@@ -145,7 +145,8 @@ locale.
   settings that act on one object (r13j-); each of the 19 commits that
   remove forced accidentals, directions and beams in round 11 on the
   state before it (r13x-); and the two bwv687 variants of round 12.
-- Round 14: the update-applied state before the update commits of the
+- Round 14, <https://github.com/yzhou216/runner-sandbox/actions/runs/51871903346>:
+  the update-applied state before the update commits of the
   branch rebuilt with the commits of round 12 (r14-...-0), with the same
   scan as round 13, and on these states the removal of the \shiftOn or
   the force-hshift override in effect at note heads of two voices that
@@ -154,3 +155,12 @@ locale.
   bwv681 and nr3 \shiftOn (r14h-617-so to r14h-nr3-so) and the
   force-hshift override of the lower staff of chp-10-01-a4.ly
   (r14h-chp1-fh).
+- Round 15: the commits of round 11 and 12 (forced accidentals,
+  directions, beams, offsets and the like, before the updates), split
+  into single-line steps applied one at a time in commit order and, in
+  a commit, in line order, each step compared with the step before it,
+  all with the update of the piece applied (r15-<piece>-N; a commit that
+  changes several top-level files, each its own output file, takes one
+  step of each file per state).  A step that clears nothing after the
+  steps before it shows code that a commit removes where an earlier
+  removal already cleared the problem.
