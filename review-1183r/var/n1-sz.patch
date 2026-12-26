@@ -1,0 +1,18 @@
+SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+
+SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+Variant n1-sz of MutopiaProject at 0244431b43 for the review of #1183.
+
+diff -ru a/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/violin2.ly b/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/violin2.ly
+--- a/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/violin2.ly	2026-12-25 16:39:55.224688568 -0800
++++ b/ftp/HaydnFJ/O76/op76-n1/op76-n1-lys/violin2.ly	2026-12-25 16:39:55.224688568 -0800
+@@ -21,7 +21,7 @@
+ violinIIOverridesIII = {}
+ violinIIOverridesIV = {}
+ 
+-#(set-global-staff-size 16.0)
++
+ 
+ \layout {
+   \compressFullBarRests

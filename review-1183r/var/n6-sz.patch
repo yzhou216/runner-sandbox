@@ -1,0 +1,18 @@
+SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+
+SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+Variant n6-sz of MutopiaProject at 0244431b43 for the review of #1183.
+
+diff -ru a/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/score.ly b/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/score.ly
+--- a/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/score.ly	2026-12-25 16:39:55.229688499 -0800
++++ b/ftp/HaydnFJ/O76/op76-n6/op76-n6-lys/score.ly	2026-12-25 16:39:55.229688499 -0800
+@@ -16,7 +16,7 @@
+ \include "i-viola.ily"
+ \include "i-violoncello.ily"
+ 
+-#(set-global-staff-size 12)
++
+ 
+ \layout {
+   \context {

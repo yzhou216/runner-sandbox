@@ -1,0 +1,18 @@
+SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+
+SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+Variant k130-brk of MutopiaProject at 0244431b43 for the review of #1183.
+
+diff -ru a/ftp/MozartWA/KV130/k130/k130-lys/violin1-i.ly b/ftp/MozartWA/KV130/k130/k130-lys/violin1-i.ly
+--- a/ftp/MozartWA/KV130/k130/k130-lys/violin1-i.ly	2026-12-25 16:39:55.197688940 -0800
++++ b/ftp/MozartWA/KV130/k130/k130-lys/violin1-i.ly	2026-12-25 16:39:55.198688926 -0800
+@@ -101,7 +101,7 @@
+     | c4\f <e c'> c, r
+   }
+ 
+-  \break
++  
+ 
+   | R1*2
+   | c'16[(\p g8.) g8-. g-.] g-. g-. g-. g-.

@@ -133,5 +133,95 @@
   "pub": 0,
   "shards": 2,
   "files": ""
+ },
+ {
+  "name": "k130-brk",
+  "piece": "MozartWA/KV130/k130",
+  "sha": "0244431b43b269b67ef49490ef1161d2d8d76aee",
+  "patch": "var/k130-brk.patch",
+  "pub": 0,
+  "shards": 2,
+  "files": "/k130\\.pdf$|/k130-violin1\\.pdf$"
+ },
+ {
+  "name": "n1-v2pb",
+  "piece": "HaydnFJ/O76/op76-n1",
+  "sha": "0244431b43b269b67ef49490ef1161d2d8d76aee",
+  "patch": "var/n1-v2pb.patch",
+  "pub": 0,
+  "shards": 1,
+  "files": "/violin2\\.pdf$"
+ },
+ {
+  "name": "n1-v2nb",
+  "piece": "HaydnFJ/O76/op76-n1",
+  "sha": "0244431b43b269b67ef49490ef1161d2d8d76aee",
+  "patch": "var/n1-v2nb.patch",
+  "pub": 0,
+  "shards": 1,
+  "files": "/violin2\\.pdf$"
+ },
+ {
+  "name": "n1-v2bb",
+  "piece": "HaydnFJ/O76/op76-n1",
+  "sha": "0244431b43b269b67ef49490ef1161d2d8d76aee",
+  "patch": "var/n1-v2bb.patch",
+  "pub": 0,
+  "shards": 1,
+  "files": "/violin2\\.pdf$"
+ },
+ {
+  "name": "n1-sz",
+  "piece": "HaydnFJ/O76/op76-n1",
+  "sha": "0244431b43b269b67ef49490ef1161d2d8d76aee",
+  "patch": "var/n1-sz.patch",
+  "pub": 0,
+  "shards": 1,
+  "files": "/violin2\\.pdf$"
+ },
+ {
+  "name": "n3-sz",
+  "piece": "HaydnFJ/O76/op76-n3",
+  "sha": "0244431b43b269b67ef49490ef1161d2d8d76aee",
+  "patch": "var/n3-sz.patch",
+  "pub": 0,
+  "shards": 1,
+  "files": "/score\\.pdf$"
+ },
+ {
+  "name": "n6-sz",
+  "piece": "HaydnFJ/O76/op76-n6",
+  "sha": "0244431b43b269b67ef49490ef1161d2d8d76aee",
+  "patch": "var/n6-sz.patch",
+  "pub": 0,
+  "shards": 1,
+  "files": "/score\\.pdf$"
+ },
+ {
+  "name": "n3-b1",
+  "piece": "HaydnFJ/O76/op76-n3",
+  "sha": "0244431b43b269b67ef49490ef1161d2d8d76aee",
+  "patch": "var/n3-b1.patch",
+  "pub": 0,
+  "shards": 1,
+  "files": "/score\\.pdf$"
+ },
+ {
+  "name": "n3-b2",
+  "piece": "HaydnFJ/O76/op76-n3",
+  "sha": "0244431b43b269b67ef49490ef1161d2d8d76aee",
+  "patch": "var/n3-b2.patch",
+  "pub": 0,
+  "shards": 1,
+  "files": "/score\\.pdf$"
+ },
+ {
+  "name": "n3-b4",
+  "piece": "HaydnFJ/O76/op76-n3",
+  "sha": "0244431b43b269b67ef49490ef1161d2d8d76aee",
+  "patch": "var/n3-b4.patch",
+  "pub": 0,
+  "shards": 1,
+  "files": "/score\\.pdf$"
  }
 ]
