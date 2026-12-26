@@ -112,6 +112,10 @@
 # 91, the alignment, direction, padding and size of the arco, pizz, div
 # and instrument-change markups under whiteout, and the paper settings of
 # the fourth movement.
+# Run 8m2, on branch mutopia/2026-12-25-fix-1182i-m2: the three variants
+# of run 8m whose patches held a context line past the end of the file
+# (BWV1041 movement 2 bar 46, Bach-Duet3 ragged-bottom and
+# ragged-last-bottom), with the patches corrected.
 name: mutopia fix 1182i
 on:
   push:
@@ -129,7 +133,7 @@ env:
   BASE_SHA: f33528d69107914819039c18d5586985cee05f07
   OLD_HEAD: 1cdb16c7dc6a472fa3b24dcc8f09023ba2aa145e
   STRICT_SHA: 4c973461104fb66b60759197b10afa16b0fdf340
-  ONLY: "v-m-b-141 v-m-b-2-34 v-m-b-2-25 v-m-b-2-67 v-m-b-2-68 v-m-b-3-31 v-m-b-3-95 v-m-b-3-134 v-m-h-f44 v-m-h-f94 v-m-h-vlw v-m-h-vtm v-m-h-vbm v-m-h-vlm v-m-h-vi1 v-m-h-vi2 v-m-h-vi3 v-m-h-vi4 v-m-d-pts v-m-d-lw v-m-d-rb v-m-d-rlb v-m-c-ss v-m-c-ind v-m-c-sind v-m-c-pind v-m-c-psind v-m-q-a-v2115 v-m-q-a-v226 v-m-q-h v-m-q-h-ss v-m-s-91-a475 v-m-s-91-l158 v-m-s-91-pad-arco v-m-s-91-pad-pizz v-m-s-91-pad-div v-m-s-91-hal-E v-m-s-91-up-E v-m-s-91-pad-E v-m-s-91-lg-E v-m-s-91-hal-C v-m-s-91-up-C v-m-s-91-pad-C v-m-s-91-lg-C v-m-s-91-hal-F v-m-s-91-up-F v-m-s-91-pad-F v-m-s-91-lg-F v-m-s-91-hal-B v-m-s-91-up-B v-m-s-91-pad-B v-m-s-91-lg-B v-m-s-91-hal-A v-m-s-91-up-A v-m-s-91-pad-A v-m-s-91-lg-A v-m-s-91-hal-Ef v-m-s-91-up-Ef v-m-s-91-pad-Ef v-m-s-91-lg-Ef v-m-s-96-ss v-m-s-96-ind v-m-s-96-sind v-m-s-96-rlb m-s96"
+  ONLY: "v-m-b-2-68 v-m-d-rb v-m-d-rlb"
   STRICT_PIECES: ""
   PYENV: (builtins.getFlake "github:NixOS/nixpkgs/9166c1c574e359658c018c4a8a852ded7e553a18").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-fix-1182i
