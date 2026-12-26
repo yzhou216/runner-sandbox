@@ -1,0 +1,20 @@
+--- a/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly
++++ b/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly
+@@ -38,7 +38,6 @@
+ #(set-default-paper-size "letter" 'landscape)
+ %}
+ 
+-#(set-global-staff-size 18)
+ halsdown = { \voiceTwo }
+ halsneutral = { \oneVoice }
+ halsup = { \voiceOne }mmrestdown = { \once \override MultiMeasureRest #'staff-position = #-2 }
+--- a/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly
++++ b/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly
+@@ -38,7 +38,6 @@
+ % Settings for Letter paper format
+ #(set-default-paper-size "letter" 'landscape)
+ 
+-#(set-global-staff-size 18)
+ halsdown = { \voiceTwo }
+ halsneutral = { \oneVoice }
+ halsup = { \voiceOne }mmrestdown = { \once \override MultiMeasureRest #'staff-position = #-2 }

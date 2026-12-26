@@ -1,0 +1,300 @@
+diff --git c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BBAarmideHidraot/score.ily w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BBAarmideHidraot/score.ily
+index 08a2db2025..b95af88e52 100644
+--- c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BBAarmideHidraot/score.ily
++++ w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BBAarmideHidraot/score.ily
+@@ -9,6 +9,12 @@
+     >>
+     \newStaffWithLyrics <<
+       %%\override Score.VerticalAxisGroup.remove-first = ##t
++      {
++        s1*5 s1*2 s2. s1*4 s2. s1*4 s2.*2 s1 s2.*3 s1*6 s2.
++        \set Staff . voltaOnThisStaff = ##t
++        s2.*10
++        \set Staff . voltaOnThisStaff = ##f
++      }
+       \characterName \markup "Armide"
+       \set Staff . shortInstrumentName = "A."
+       \global \basDessus \includeNotes "armide"
+diff --git c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/DBAarmidePheniceSidonie/score.ily w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/DBAarmidePheniceSidonie/score.ily
+index f91b991b3f..e95438ada2 100644
+--- c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/DBAarmidePheniceSidonie/score.ily
++++ w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/DBAarmidePheniceSidonie/score.ily
+@@ -9,6 +9,11 @@
+       \characterName \markup "Sidonie"
+       \set Staff . shortInstrumentName = "S."
+       \global \basDessus \includeNotes "sidonie"
++      {
++        s1*10 s2. s1 s2. s1 s2.*15 s1*7 s2. s1*14 s1.*34 s1*4
++        \set Staff.voltaOnThisStaff = ##t s1*3
++        \set Staff.voltaOnThisStaff = ##f
++      }
+     >> \includeLyrics "paroles-sidonie"
+     \newStaffWithLyrics <<
+       \characterName \markup "Armide"
+diff --git c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FABarmideRenaud/score.ily w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FABarmideRenaud/score.ily
+index 0599fa9edf..ed8acffc8a 100644
+--- c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FABarmideRenaud/score.ily
++++ w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FABarmideRenaud/score.ily
+@@ -9,6 +9,13 @@
+       \characterName \markup Renaud
+       \set Staff . shortInstrumentName = "R."
+       \global \voixHauteContre \includeNotes "renaud"
++      {
++        s1*4 s2. s1 s2. s1*6 s2.*3 s1*4 s2. s1 s1 s2. s1*2 s2.*4 s1
++        s2. s1 s2.*16 s2.*11
++        \set Staff . voltaOnThisStaff = ##t
++        s2.*4
++        \set Staff . voltaOnThisStaff = ##f
++      }
+ 
+     >> \includeLyrics "paroles-renaud"
+     \newStaff <<
+diff --git c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/part-titling.ily w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/part-titling.ily
+index a7baf2dc0b..a2fecfe004 100644
+--- c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/part-titling.ily
++++ w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/part-titling.ily
+@@ -9,9 +9,9 @@
+     \fill-line { \fromproperty #'toc:text }
+   }
+   tocActMarkup = \markup \large \italic \column {
+-    \vskip #1
++    \combine \null \vspace #1
+     \fontsize #2 \fill-line { \fromproperty #'toc:text }
+-    \vskip #1
++    \combine \null \vspace #1
+   }
+ }
+ 
+@@ -19,20 +19,20 @@
+ %%% Actes, scènes
+ #(define-markup-command (act layout props arg) (markup?)
+    (interpret-markup layout props
+-                     (markup #:column (#:vskip 3
+-                                               #:pad-markup 3 #:fill-line (#:fontsize 5 arg)))))
++                     (markup #:column (#:vspace 3
++                                                #:pad-markup 3 #:fill-line (#:fontsize 5 arg)))))
+ 
+ #(define-markup-command (scene layout props arg) (markup?)
+    (interpret-markup layout props
+-                     (markup #:column (#:vskip 1
+-                                               #:fill-line (#:fontsize 3 arg)
+-                                               #:vskip 1))))
++                     (markup #:column (#:vspace 1
++                                                #:fill-line (#:fontsize 3 arg)
++                                                #:vspace 1))))
+ 
+ #(define-markup-command (sceneDescription layout props arg) (markup?)
+    (interpret-markup layout props
+                      (markup #:column (#:fill-line (#:override '(line-width . 80)
+                                                                #:fontsize 2 arg)
+-                                                   #:vskip 1))))
++                                                   #:vspace 1))))
+ 
+ #(define-markup-command (titre layout props arg) (markup?)
+    (interpret-markup layout props
+diff --git c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/titling.ily w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/titling.ily
+index 1c2ce544e7..e0f8f734cf 100644
+--- c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/titling.ily
++++ w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/titling.ily
+@@ -9,9 +9,9 @@
+     \fill-line { \fromproperty #'toc:text }
+   }
+   tocActMarkup = \markup \large \italic \column {
+-    \vskip #1
++    \combine \null \vspace #1
+     \fontsize #2 \fill-line { \fromproperty #'toc:text }
+-    \vskip #1
++    \combine \null \vspace #1
+   }
+ }
+ 
+@@ -19,20 +19,20 @@
+ %%% Actes, scènes
+ #(define-markup-command (act layout props arg) (markup?)
+    (interpret-markup layout props
+-                     (markup #:column (#:vskip 3
+-                                               #:pad-markup 3 #:fill-line (#:fontsize 6 arg)))))
++                     (markup #:column (#:vspace 3
++                                                #:pad-markup 3 #:fill-line (#:fontsize 6 arg)))))
+ 
+ #(define-markup-command (scene layout props arg) (markup?)
+    (interpret-markup layout props
+-                     (markup #:column (#:vskip 1
+-                                               #:fill-line (#:fontsize 4 arg)
+-                                               #:vskip 1))))
++                     (markup #:column (#:vspace 1
++                                                #:fill-line (#:fontsize 4 arg)
++                                                #:vspace 1))))
+ 
+ #(define-markup-command (sceneDescription layout props arg) (markup?)
+    (interpret-markup layout props
+                      (markup #:column (#:fill-line (#:override '(line-width . 80)
+                                                                #:fontsize 2 arg)
+-                                                   #:vskip 1))))
++                                                   #:vspace 1))))
+ 
+ #(define-markup-command (titre layout props arg) (markup?)
+    (interpret-markup layout props
+diff --git c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/common.ily w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/common.ily
+index 5de3e56db1..1492546203 100644
+--- c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/common.ily
++++ w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/common.ily
+@@ -18,6 +18,7 @@
+ 
+ \paper {
+   %% Page breaking
++  #(define page-breaking ly:minimal-breaking)
+   page-limit-inter-system-space = ##t
+   page-limit-inter-system-space-factor = 1.3
+ 
+@@ -118,22 +119,6 @@
+   }
+ }
+ 
+-\midi {
+-  \context {
+-    \Score
+-    \accepts "StaffGroupNoBar"
+-  }
+-  \context {
+-    \StaffGroup
+-    \name StaffGroupNoBar
+-    \accepts "StaffGroupNoBracket"
+-  }
+-  \context {
+-    \StaffGroup
+-    \name StaffGroupNoBracket
+-  }
+-}
+-
+ \header {
+   maintainer = "Nicolas Sceaux"
+   maintainerEmail = "nicolas.sceaux@free.fr"
+diff --git c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/marking-commands.ily w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/marking-commands.ily
+index 1050d0be99..ba46d1f039 100644
+--- c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/marking-commands.ily
++++ w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/marking-commands.ily
+@@ -80,7 +80,7 @@
+                      (markup #:override (cons 'line-width (* width-ratio (chain-assoc-get 'line-width props)))
+                              arg)))
+ 
+-#(define-markup-command (blank layout props) ()
++#(define-markup-command (empty layout props) ()
+    empty-stencil)
+ 
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+@@ -167,7 +167,7 @@ characterMark =
+                                maintainer))))
+ 
+ %% vertical space skip
+-#(define-markup-command (vskip layout props amount) (number?)
++#(define-markup-command (vspace layout props amount) (number?)
+    "This produces a invisible object taking vertical space."
+    (let ((amount (* amount 3.0)))
+      (if (> amount 0)
+diff --git c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/parts.ily w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/parts.ily
+index 93ebfb6dd5..27b074755c 100644
+--- c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/parts.ily
++++ w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/parts.ily
+@@ -93,27 +93,27 @@ partDoublePageBreak =
+ %%%
+ \paper {
+   bookTitleMarkup = \markup \when-property #'header:title \column {
+-  \vskip #6
++  \combine \null \vspace #6
+   \fill-line { \fontsize #8 \italic \fromproperty #'header:composer
+ }
+-\vskip #1
++\combine \null \vspace #1
+ \fill-line { \fontsize #8 \italic \fromproperty #'header:poet }
+-\vskip #6
++\combine \null \vspace #6
+ \fill-line { \fontsize #9 \fromproperty #'header:title }
+-\vskip #6
++\combine \null \vspace #6
+ \fill-line { \postscript "-20 0 moveto 40 0 rlineto stroke" }
+-\vskip #6
++\combine \null \vspace #6
+ \fill-line { \fontsize #4 \fromproperty #'header:opus }
+-\vskip #1
++\combine \null \vspace #1
+ \fill-line { \fontsize #4 \fromproperty #'header:date }
+-\vskip #6
++\combine \null \vspace #6
+ \fill-line { \fontsize #4 \fromproperty #'header:instrument }
+ \fill-line {
+   \when-property #'header:arrangement \column {
+-    \vskip #3
++    \combine \null \vspace #3
+     \fill-line { \fontsize #3 \fromproperty #'header:arrangement }
+   }
+ }
+ }
+-scoreTitleMarkup = \markup \blank
++scoreTitleMarkup = \markup \empty
+ }
+diff --git c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/titling-commands.ily w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/titling-commands.ily
+index 0562e5ff67..d638754cc6 100644
+--- c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/titling-commands.ily
++++ w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/titling-commands.ily
+@@ -87,9 +87,9 @@
+ %%%
+ \paper {
+   tocTitleMarkup = \markup \column {
+-    \vskip #2
++    \combine \null \vspace #2
+     \fontsize #6 \fill-line { \line { TABLE DES MATIÈRES } }
+-    \vskip #2
++    \combine \null \vspace #2
+   }
+   tocPieceMarkup = \markup \fill-line {
+     \line-width-ratio #0.7 \fill-line {
+@@ -150,26 +150,26 @@
+ %%%
+ \paper {
+   bookTitleMarkup = \markup \when-property #'header:title \column {
+-  \vskip #8
++  \combine \null \vspace #8
+   \fill-line { \fontsize #10 \italic \fromproperty #'header:composer
+ }
+-\vskip #1
++\combine \null \vspace #1
+ \fill-line { \fontsize #10 \italic \fromproperty #'header:poet }
+-\vskip #8
++\combine \null \vspace #8
+ \fill-line { \fontsize #12 \fromproperty #'header:title }
+-\vskip #8
++\combine \null \vspace #8
+ \fill-line { \postscript "-20 0 moveto 40 0 rlineto stroke" }
+-\vskip #8
++\combine \null \vspace #8
+ \fill-line { \fontsize #5 \fromproperty #'header:opus }
+-\vskip #1
++\combine \null \vspace #1
+ \fill-line { \fontsize #5 \fromproperty #'header:date }
+-\vskip #1
++\combine \null \vspace #1
+ \fill-line {
+   \when-property #'header:arrangement \column {
+-    \vskip #5
++    \combine \null \vspace #5
+     \fill-line { \fontsize #3 \fromproperty #'header:arrangement }
+   }
+ }
+ }
+-scoreTitleMarkup = \markup \blank
++scoreTitleMarkup = \markup \empty
+ }
+diff --git c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/lwv71-score.ly w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/lwv71-score.ly
+index 7106c71e72..e08d6bf230 100644
+--- c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/lwv71-score.ly
++++ w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/lwv71-score.ly
+@@ -41,7 +41,7 @@
+ \pageBreak
+ \markuplist \override-lines #'(baseline-skip . 2) \column-lines {
+   \act \line { Au Roi }
+-  \vskip #2
++  \vspace #2
+   \huge Sire,
+   \override-lines #'(baseline-skip . 1) \justified-lines {
+     De toutes les tragédies que j'ai mises en musique voici celle dont le public

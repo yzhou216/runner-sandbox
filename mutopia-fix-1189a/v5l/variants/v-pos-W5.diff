@@ -1,0 +1,62 @@
+diff --git c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/common.ily w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/common.ily
+index 5de3e56db1..59fe9aecb8 100644
+--- c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/common.ily
++++ w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/common.ily
+@@ -118,22 +118,6 @@
+   }
+ }
+ 
+-\midi {
+-  \context {
+-    \Score
+-    \accepts "StaffGroupNoBar"
+-  }
+-  \context {
+-    \StaffGroup
+-    \name StaffGroupNoBar
+-    \accepts "StaffGroupNoBracket"
+-  }
+-  \context {
+-    \StaffGroup
+-    \name StaffGroupNoBracket
+-  }
+-}
+-
+ \header {
+   maintainer = "Nicolas Sceaux"
+   maintainerEmail = "nicolas.sceaux@free.fr"
+diff --git c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/marking-commands.ily w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/marking-commands.ily
+index 1050d0be99..0413ff3f87 100644
+--- c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/marking-commands.ily
++++ w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/marking-commands.ily
+@@ -80,7 +80,7 @@
+                      (markup #:override (cons 'line-width (* width-ratio (chain-assoc-get 'line-width props)))
+                              arg)))
+ 
+-#(define-markup-command (blank layout props) ()
++#(define-markup-command (empty layout props) ()
+    empty-stencil)
+ 
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+diff --git c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/parts.ily w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/parts.ily
+index 93ebfb6dd5..820e601f36 100644
+--- c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/parts.ily
++++ w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/parts.ily
+@@ -115,5 +115,5 @@ partDoublePageBreak =
+   }
+ }
+ }
+-scoreTitleMarkup = \markup \blank
++scoreTitleMarkup = \markup \empty
+ }
+diff --git c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/titling-commands.ily w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/titling-commands.ily
+index 0562e5ff67..2d90b4e17b 100644
+--- c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/titling-commands.ily
++++ w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/titling-commands.ily
+@@ -171,5 +171,5 @@
+   }
+ }
+ }
+-scoreTitleMarkup = \markup \blank
++scoreTitleMarkup = \markup \empty
+ }

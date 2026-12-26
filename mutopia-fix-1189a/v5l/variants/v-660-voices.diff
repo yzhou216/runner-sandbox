@@ -1,0 +1,34 @@
+diff --git i/ftp/BachJS/BWV660/bwv660/bwv660.ly w/ftp/BachJS/BWV660/bwv660/bwv660.ly
+index 3b13cee901..042d39b80a 100644
+--- i/ftp/BachJS/BWV660/bwv660/bwv660.ly
++++ w/ftp/BachJS/BWV660/bwv660/bwv660.ly
+@@ -122,10 +122,10 @@ left = {
+     g16 \tieNeutral b' a g f e d cis d d' b g f d' e, \tempo 4 = 54 cis'
+     %% Takt 15 ==================================================
+     <<
+-      \new Voice { \stemDown d,8 }
+-      \new Voice { \stemUp \once \override Stem #'length = #5 fis8 }
+-      \new Voice { \stemUp a8 }
+-      \new Voice { \stemUp d8 }
++      \new Voice { \voiceTwo d,8 }
++      \new Voice { \voiceOne \once \override Stem #'length = #5 fis8 }
++      \new Voice { \voiceOne a8 }
++      \new Voice { \voiceOne d8 }
+     >> \tempo 4 = 68 r r4 r8 g, g fis!
+     b4 a~ a8 g4 fis16 a
+     b,16 es d es a, d c d g,4 r
+@@ -160,10 +160,10 @@ left = {
+     c2~ c16 es d c b a g fis
+     g16 g' es c b g' \tempo 4 = 60 a, \tempo 4 = 48 fis'
+     <<
+-      \new Voice { \stemDown g,8 }
+-      \new Voice { \stemUp \once \override Stem #'length = #5 b8 }
+-      \new Voice { \stemUp d8 }
+-      \new Voice { \stemUp g8 }
++      \new Voice { \voiceTwo g,8 }
++      \new Voice { \voiceOne \once \override Stem #'length = #5 b8 }
++      \new Voice { \voiceOne d8 }
++      \new Voice { \voiceOne g8 }
+     >> r r4
+   }
+ }

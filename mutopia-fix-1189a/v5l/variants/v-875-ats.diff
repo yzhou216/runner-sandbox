@@ -1,0 +1,13 @@
+diff --git i/ftp/BachJS/BWV875/bwv875a/bwv875a.ly w/ftp/BachJS/BWV875/bwv875a/bwv875a.ly
+index bad923253f..91308afd26 100644
+--- i/ftp/BachJS/BWV875/bwv875a/bwv875a.ly
++++ w/ftp/BachJS/BWV875/bwv875a/bwv875a.ly
+@@ -187,7 +187,7 @@ left =  {
+ }
+ 
+ \paper {
+-  between-system-padding = 2\mm ragged-last-bottom = ##f after-title-space = 1\mm between-title-space = 0.2\mm  print-page-number = ##t
++  between-system-padding = 2\mm ragged-last-bottom = ##f between-title-space = 0.2\mm  print-page-number = ##t
+ }
+ \score {
+   \new PianoStaff  <<

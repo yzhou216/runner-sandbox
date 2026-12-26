@@ -1,0 +1,162 @@
+diff --git c/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/definitions.ily i/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/definitions.ily
+index e66c5a259f..97195e1237 100644
+--- c/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/definitions.ily
++++ i/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/common/definitions.ily
+@@ -67,6 +67,15 @@ modTie =
+   #}
+   )
+ 
++modStem =
++#(define-music-function
++  (parser location ystem)
++  (number?)
++  #{
++    \once \override Stem.Y-offset = #ystem
++  #}
++  )
++
+ singleStaff =
+ #(define-music-function
+   (parser location instNameMarkup notes)
+diff --git c/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily i/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily
+index 08bc4ff999..656db9f60a 100644
+--- c/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily
++++ i/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily
+@@ -1080,7 +1080,7 @@ continuoMusic = \relative d' {
+ 
+ trebKeybA = \relative fis'' {
+   \clef treble \global
+-  \tuplet 3/2 { fis16[ e d_~ } <d fis a>8] r4 r | % 2
++  \tuplet 3/2 { fis16[ e d_~ } \modStem #1 <d fis a>8] r4 r | % 2
+   \tuplet 3/2 { fis16[ e d } <fis a d>8] r4 r | % 3
+   a,8 <fis b>16 <g cis> d' e fis d g fis e d | % 4
+   e16 gis a8 a,[ \tuplet 3/2 8 {
+@@ -1092,14 +1092,14 @@ trebKeybA = \relative fis'' {
+   <cis a'>8] d16 cis b a fis' d e8 | % 6
+   \tuplet 3/2 { e16 d \modTie cis_~ }
+   \tuplet 3/2 8 { <cis g'> fis e fis e d e d cis d cis b e d cis } | % 7
+-  \tuplet 3/2 { d16[ cis b_~ } <b d fis>8] r4 r | % 8
++  \tuplet 3/2 { d16[ cis b_~ } \modStem #2 <b d fis>8] r4 r | % 8
+   \tuplet 3/2 { <a c>16[ b a } <d a'>8] \tuplet 3/2 { g,16 a b }
+   \tuplet 3/2 8 { a16 b cis b cis d a b cis } | % 9
+   \tuplet 3/2 { b16[ a g } g'8] s4 s | % 10
+-  \tuplet 3/2 { <a, cis>16[ b \modTie a_~ }
+-  <a cis e a>8] <a cis>16 <b d> <cis e> <d fis>
++  \tuplet 3/2 { \modStem #1 <a, cis>16[ b \modTie a_~ }
++  \modStem #1 <a cis e a>8] <a cis>16 <b d> <cis e> <d fis>
+   \tuplet 3/2 8 { g16 fis e~ e fis g } | % 11
+-  \tuplet 3/2 { fis16[ e d~ } <d a'>8]
++  \tuplet 3/2 { fis16[ e d~ } \modStem #2 <d a'>8]
+   g16 fis e d e cis d8 | % 12
+   d8[ \tuplet 3/2 8 {
+     fis,16 e \modTie d_~]
+@@ -1111,7 +1111,7 @@ trebKeybA = \relative fis'' {
+   \tuplet 3/2 { g16[ fis e } e'8] r4 r | % 15
+   \tuplet 3/2 { fis,16[ e d } d'8] r4 r | % 16
+   \tuplet 3/2 { cis,16[ b a } g'8] r4 r | % 17
+-  \tuplet 3/2 { fis16[ e \modTie d_~ } <d fis a>8] r4 r | % 18
++  \tuplet 3/2 { fis16[ e \modTie d_~ } \modStem #2 <d fis a>8] r4 r | % 18
+   \tuplet 3/2 { fis16[ e d } <fis d'>8] r4 r | % 19
+   a,8 b16 cis d e fis e g fis e d | % 20
+   e16 gis a8 a,[ \tuplet 3/2 8 {
+@@ -1134,15 +1134,15 @@ trebKeybA = \relative fis'' {
+   \tuplet 3/2 { gis16[ fis eis } <gis b>8] r4
+   r8 \tuplet 3/2 { b,16 a gis } | % 28
+   \tuplet 3/2 { a16[ gis fis_~ }
+-  <fis a cis fis>8] r4 r | % 29
++  \modStem #1 <fis a cis fis>8] r4 r | % 29
+   \tuplet 3/2 { g16[ fis e } e'8] r4 r8 \tuplet 3/2 { e,16 fis g } | % 30
+   \tuplet 3/2 { fis16[ e d } d'8] d,16 e fis gis
+   \tuplet 3/2 { a[ gis fis_~ }
+-  <fis b>8] | % 31
++  \modStem #1.5 <fis b>8] | % 31
+   \tuplet 3/2 { gis16[ fis \modTie e_~ }
+-  <e gis b d>8] gis16 a b cis
++  \modStem #1 <e gis b d>8] gis16 a b cis
+   \tuplet 3/2 { d16[ cis b_~ }
+-  <b e>8] | % 32
++  \modStem #1.5 <b e>8] | % 32
+   \tuplet 3/2 { cis16[ b a } a'8] d,16 cis b a b gis a8 | % 33
+   a8[ \tuplet 3/2 8 {
+     cis,16 b \modTie a_~]
+@@ -1155,17 +1155,17 @@ trebKeybA = \relative fis'' {
+   <gis e'>8] r4 r | % 35
+   \tuplet 3/2 8 { b16 a gis_~ <gis d'> cis b}
+   \tuplet 3/2 8 { cis16 b a b a gis a gis fis b a gis } | % 36
+-  \tuplet 3/2 { a16[ gis fis_~ }
++  \tuplet 3/2 { a16[ gis fis_~ } \modStem #1
+   <fis a cis>8] r4 r | % 37
+   \tuplet 3/2 { g16[ fis e } e'8]
+   \tuplet 3/2 8 { d,16 e fis e fis g fis g a e fis g } | % 38
+   \tuplet 3/2 { fis16[ e d } d'8] d,16 e fis gis
+   \tuplet 3/2 { a16[ gis fis_~ }
+-  <fis b>8] | % 39
+-  \tuplet 3/2 { gis16[ fis \modTie e_~ }
++  \modStem #1.5 <fis b>8] | % 39
++  \tuplet 3/2 { gis16[ fis \modTie e_~ } \modStem #1
+   <e gis b d>8] gis16 a b cis \tuplet 3/2 { d16[ cis b_~ }
+-  <b e>8] | % 40
+-  \tuplet 3/2 { cis16[ b a~ }
++  \modStem #1.5 <b e>8] | % 40
++  \tuplet 3/2 { cis16[ b a~ } \modStem #2
+   <a e'>8] d16 cis b a b gis a8 | % 41
+   a8[ \tuplet 3/2 { cis,16 b \modTie a_~] }
+   \tuplet 3/2 { <a e'>16 d \modTie cis_~ }
+@@ -1176,7 +1176,7 @@ trebKeybA = \relative fis'' {
+ 
+     <cis a'>16[ gis' fis
+   } e8] \oneVoice r4 r \voiceOne | % 43
+-  \tuplet 3/2 { e16[ d \modTie cis_~ } \oneVoice <cis fis>8]
++  \tuplet 3/2 { e16[ d \modTie cis_~ } \oneVoice \modStem #1.5 <cis fis>8]
+   b16 ais gis fis e' cis d8 | % 44
+   \voiceOne \tuplet 3/2 { d16[ cis b } <fis' b>8] e16 dis cis b a' fis g8 | % 45
+   <b, e g>8 <b dis fis> <b e g> <a, dis fis> <b e g> <b e> | % 46
+@@ -1188,12 +1188,12 @@ trebKeybA = \relative fis'' {
+   \tuplet 3/2 { cis'16[ b \modTie ais_~ }
+   <ais fis'>8] b16 ais gis fis fis' d e8 | % 52
+   d8 cis d ais b b | % 53
+-  \tuplet 3/2 { b16[ a g~ } <g b e>8] r4 r8 b8 | % 54
++  \tuplet 3/2 { b16[ a g_~ } <g b e>8] r4 r8 b8 | % 54
+   g'4 cis,8 d e a, | % 55
+-  \tuplet 3/2 { a16[ g fis~ } <fis a d>8] r4 r | % 56
++  \tuplet 3/2 { a16[ g fis_~ } <fis a d>8] r4 r | % 56
+   r16 b16 cis d e fis g ais \tuplet 3/2 { b16 ais gis } cis16 gis | % 57
+   \tuplet 3/2 { ais16[ b cis } <ais, cis fis>8] ais16 b cis d
+-  \tuplet 3/2 { e16[ d \modTie cis_~ } <cis fis>8] | % 58
++  \tuplet 3/2 { e16[ d \modTie cis_~ } \modStem #1.5 <cis fis>8] | % 58
+   \tuplet 3/2 { d16[ cis b } <fis' b>8] e16 d cis b cis ais b8 | % 59
+   b8[ \tuplet 3/2 8 {
+     d,16 cis b_~]
+@@ -1216,10 +1216,10 @@ trebKeybA = \relative fis'' {
+   \tuplet 3/2 8 { fis,16 gis a gis a b a b cis gis a b } | % 72
+   \tuplet 3/2 { a16[ gis fis } cis'8] b16 cis dis eis
+   \tuplet 3/2 { fis16[ eis dis_~ }
+-  <dis gis>8] | % 73
++  \modStem #1.5 <dis gis>8] | % 73
+   \tuplet 3/2 { eis16[ dis cis } <eis gis b>8] eis,16 fis gis a
+   \tuplet 3/2 { b16[ a gis_~ }
+-  <gis cis>8] | % 74
++  \modStem #1.5 <gis cis>8] | % 74
+   \tuplet 3/2 { a16[ gis fis } <cis' fis>8] b16 a gis fis gis eis fis8 | % 75
+   fis8[ \tuplet 3/2 { a16 gis fis_~] }
+   \tuplet 3/2 8 { <fis cis'>16 b a } fis'16 cis
+@@ -1249,16 +1249,16 @@ trebKeybA = \relative fis'' {
+   \tuplet 3/2 { <b gis'>16[ fis' e } a8] r4 r | % 95
+   <a, cis>4 r4 r8 <cis e>8 | % 96
+   <a e'>8 a16 b cis d a' fis \tuplet 3/2 { g16 fis e } a16 e | % 97
+-  \tuplet 3/2 { fis16[ e d_~ } <d a'>8] g16 fis e d e cis d8 | % 98
++  \tuplet 3/2 { fis16[ e d_~ } \modStem #1.5 <d a'>8] g16 fis e d e cis d8 | % 98
+   d8[ \tuplet 3/2 { fis16 e \modTie d_~] }
+   \tuplet 3/2 { <d a'>16 g fis } d'16 a \tuplet 3/2 { fis16 e d_~ }
+-  <d a'>16 c | % 99
++  \modStem #2 <d a'>16 c | % 99
+   \tuplet 3/2 { b16 a g } g'16 b, \tuplet 3/2 { a16 g fis } fis'16 a,
+   \tuplet 3/2 { g16 fis e } e'16 g, | % 100
+   \tuplet 3/2 { fis16 e d } d'16 fis,
+   \tuplet 3/2 8 { e16 d cis b' a g a g fis c' b a } | % 101
+   \tuplet 3/2 8 { b16 a g e' d cis d cis b a' g fis g fis e b' a g } | % 102
+-  \tuplet 3/2 { a16 g fis_~ } <fis b d>16 a
++  \tuplet 3/2 { a16 g fis_~ } \modStem #1.5 <fis b d>16 a
+   <d, g> <cis fis> <b e> <a d> e' cis <a d>8 | % 103
+   <a d>4 \oneVoice r4 r
+ }

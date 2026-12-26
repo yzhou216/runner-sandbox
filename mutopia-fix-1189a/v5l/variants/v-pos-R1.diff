@@ -1,0 +1,66 @@
+diff --git c/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly w/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly
+index 4ca4df2686..81819c9abd 100644
+--- c/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly
++++ w/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly
+@@ -252,7 +252,7 @@ LHgraceA = {
+ }
+ 
+ LHgraceB = {
+-  \graceStyle
++  \graceStyle \once \override Slur.positions = #'(0 . 0)
+   \absolute \scaleDurations 1/3 { \oD d,16\p[^( a, fis] }
+   \noGraceStyle
+ }
+@@ -284,7 +284,8 @@ RHtwo = \relative c {
+ }
+ 
+ RH = \relative c'' {
+-  \grace { s4*2/3 }
++  % invisible bar to cope with left hand grace note, see start of left hand portion
++  \partial 16 \afterGrace s16 { s4*2/3 } \bar ""
+ 
+   R1 |
+   r4 fis2(-- -\tweak X-offset -4 ^\mf e4^\> |
+@@ -428,9 +429,10 @@ LHone = \relative c' {
+   \temporary \omit DynamicText
+   <>\pp
+ 
+-  \relative c, {
+-    \grace { \scaleDurations 2/3 { fis8[( cis'8] } }
+-  }
++  % staff or voice starting with grace note has been b0rked for ages
++  \partial 16 \relative c, {
++    \afterGrace s16 { \scaleDurations 2/3 { fis8[( cis'8] } }
++  } \bar ""
+ 
+   \oH a16\< fis' b, fis'\mp)
+   \temporary \omit Hairpin
+@@ -493,6 +495,7 @@ LHone = \relative c' {
+ }
+ 
+ LHtwo = \relative c {
++  \partial 16 s16 |
+   fis8 gis a4 a a |
+   ais ais ais ais |
+   b b b b |
+@@ -734,7 +737,7 @@ LH = {
+ 
+ Dynamics = {
+   \tempo \markup \huge "Largo." 4 = 58
+-  \grace { s4*2/3 }
++  \partial 16 s16 |
+   % bar 1-10
+   \set Score.tempoHideNote = ##t
+   \override Score.MetronomeMark.font-size = 1
+@@ -813,9 +816,9 @@ Dynamics = {
+   \context PianoStaff \with {
+     \accidentalStyle PianoStaff.piano
+   } <<
+-    \new Staff { \ct \key fis \minor \time 4/4 \RH }
++    \new Staff << \ct \key fis \minor \time 4/4 \RH >>
+     \new Dynamics << \Dynamics >>
+-    \new Staff { \cb   \key fis \minor \time 4/4 \LH }
++    \new Staff << \cb   \key fis \minor \time 4/4 \LH >>
+   >>
+   \layout {
+     \context {

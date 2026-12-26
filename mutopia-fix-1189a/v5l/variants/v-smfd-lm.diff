@@ -1,0 +1,10 @@
+--- a/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/common/common.ily
++++ b/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/common/common.ily
+@@ -71,7 +71,6 @@
+   \include "common/titling.ily"
+ 
+   page-top-space = #(* 5 mm)
+-  left-margin = 15\mm
+   right-margin = 15\mm
+   #(define line-width (- paper-width (* 30 mm)))
+ 

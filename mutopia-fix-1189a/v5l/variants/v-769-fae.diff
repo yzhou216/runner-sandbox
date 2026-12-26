@@ -1,0 +1,24 @@
+diff --git i/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly w/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly
+index cd031627d9..f4eddfa6b8 100644
+--- i/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly
++++ w/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly
+@@ -313,7 +313,6 @@ altthree = {
+     %% Takt 10 ==================================================
+     d16 f8 e16 \appoggiatura e f8._\mordent g16 \tieDown \appoggiatura f e8 e\rest g16\rest c h a
+     % avoid slurs clashing into each other in bar 13
+-    \overrideProperty #"PianoStaff.NonMusicalPaperColumn" #'line-break-system-details #'((fixed-alignment-extra-space . 3))
+     g16 f a g f32[( e d16) e32( d c16]) h16 d g8~ g16[ f e32 f d16]
+     c8. d32 e d16 c d8~ d16 g, c h c e8 d16
+     d16 f8 e16 \appoggiatura f e d \appoggiatura e d c c h \appoggiatura c h a \slurDown gis( a) a( h)
+diff --git i/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly w/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly
+index 073298346c..dc2a322f2a 100644
+--- i/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly
++++ w/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly
+@@ -313,7 +313,6 @@ altthree = {
+     %% Takt 10 ==================================================
+     d16 f8 e16 \appoggiatura e f8._\mordent g16 \tieDown \appoggiatura f e8 e\rest g16\rest c h a
+     % avoid slurs clashing into each other in bar 13
+-    \overrideProperty #"PianoStaff.NonMusicalPaperColumn" #'line-break-system-details #'((fixed-alignment-extra-space . 3))
+     g16 f a g f32[( e d16) e32( d c16]) h16 d g8~ g16[ f e32 f d16]
+     c8. d32 e d16 c d8~ d16 g, c h c e8 d16
+     d16 f8 e16 \appoggiatura f e d \appoggiatura e d c c h \appoggiatura c h a \slurDown gis( a) a( h)

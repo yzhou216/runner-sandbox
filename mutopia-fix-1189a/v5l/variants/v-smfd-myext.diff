@@ -1,0 +1,10 @@
+--- a/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/common/common.ily
++++ b/ftp/CouperinF/SalvumMeFacDeus/SalvumMeFacDeus-lys/common/common.ily
+@@ -33,7 +33,6 @@
+   }
+   \context {
+     \Staff
+-    \override VerticalAxisGroup #'minimum-Y-extent = #'(-4 . 4)
+   }
+ }
+ 

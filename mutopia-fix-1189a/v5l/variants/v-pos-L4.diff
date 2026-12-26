@@ -1,0 +1,669 @@
+diff --git c/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/acte1.ily w/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/acte1.ily
+index 74968704b1..bdeeb4922d 100644
+--- c/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/acte1.ily
++++ w/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/acte1.ily
+@@ -1,5 +1,6 @@
+ 
+ %%%%%%%%%%%%% Act Premier %%%%%%%%%%%%%%%
++\pageBreakHack
+ \markup \column {
+   \act "ACTE PREMIER."
+   \scene "SCENE PREMIÈRE."
+@@ -177,7 +178,7 @@
+     Monsieur Jourdain, deux laquais, Maître de musique,
+     Maître à danser, violons, musique et danseurs.
+   }
+-  \vskip #1
++  \combine \null \vspace #1
+   \personnage "Monsieur Jourdain."
+   \texte \justify {
+     Hé bien, messieurs ? Qu'est-ce ? Me ferez-vous voir
+diff --git c/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/acte2-scenes-1-3.ily w/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/acte2-scenes-1-3.ily
+index 97281c0bb9..f84332dd37 100644
+--- c/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/acte2-scenes-1-3.ily
++++ w/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/acte2-scenes-1-3.ily
+@@ -1,11 +1,12 @@
+ %%%%%%%%%%%%% Act II %%%%%%%%%%%%%%%
++\pageBreakHack
+ \markup \column {
+   \act "ACTE II"
+   \scene "SCENE PREMIÈRE."
+   \scenePersonnages \justify {
+     Monsieur Jourdain, Maître de musique, Maître à danser, Laquais.
+   }
+-  \vskip #1
++  \combine \null \vspace #1
+   \personnage "Monsieur Jourdain."
+   \texte \justify {
+     Voilà qui n' est point sot, et ces gens-là se trémoussent
+@@ -210,7 +211,7 @@
+     Maître à danser, Monsieur Jourdain,
+     deux laquais.
+   }
+-  \vskip #1
++  \combine \null \vspace #1
+   \personnage "Maître d'armes"
+   \didascalie "après lui avoir mis le fleuret à la main."
+   \texte \justify {
+@@ -453,7 +454,7 @@
+     Maître à dancer, Maître d'armes,
+     Monsieur Jourdain, Laquais.
+   }
+-  \vskip #1
++  \combine \null \vspace #1
+   \personnage "Monsieur Jourdain."
+   \texte \justify {
+     Holà, monsieur le philosophe, vous arrivez tout à
+diff --git c/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/acte2-scenes-4-5.ily w/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/acte2-scenes-4-5.ily
+index d1c7111266..f463a89da9 100644
+--- c/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/acte2-scenes-4-5.ily
++++ w/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/acte2-scenes-4-5.ily
+@@ -4,7 +4,7 @@
+   \scenePersonnages \justify {
+     Maître de philosophie, Monsieur Jourdain.
+   }
+-  \vskip #1
++  \combine \null \vspace #1
+   \personnage "Maître de philosophie"
+   \didascalie \justify { En raccommodant son collet. }
+   \texte \justify {
+@@ -642,7 +642,7 @@
+     Maître tailleur, Garçon tailleur portant l'habit de M. Jourdain,
+     Monsieur Jourdain, Laquais.
+   }
+-  \vskip #1
++  \combine \null \vspace #1
+   \personnage "Monsieur Jourdain."
+   \texte \justify {
+     Ah vous voilà ! Je m'allais mettre en colère contre
+diff --git c/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/acte3-scenes-01-03.ily w/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/acte3-scenes-01-03.ily
+index 802aa47a61..4cd290ee44 100644
+--- c/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/acte3-scenes-01-03.ily
++++ w/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/acte3-scenes-01-03.ily
+@@ -1,11 +1,12 @@
+ %%%%%%%%%%%%% Act II %%%%%%%%%%%%%%%
++\pageBreakHack
+ \markup \column {
+   \act "ACTE III"
+   \scene "SCENE PREMIÈRE."
+   \scenePersonnages \justify {
+     Monsieur Jourdain, Laquais.
+   }
+-  \vskip #1
++  \combine \null \vspace #1
+   \personnage "Monsieur Jourdain."
+   \texte \justify {
+     Suivez-moi, que j'aille un peu montrer mon habit
+@@ -35,7 +36,7 @@
+   \scenePersonnages \justify {
+     Nicole, Monsieur Jourdain, Laquais.
+   }
+-  \vskip #1
++  \combine \null \vspace #1
+   \personnage "Monsieur Jourdain."
+   \texte \justify {
+     Nicole !
+@@ -300,7 +301,7 @@
+   \scenePersonnages \justify {
+     Madame Jourdain, Monsieur Jourdain, Nicole, laquais.
+   }
+-  \vskip #1
++  \combine \null \vspace #1
+   \personnage "Madame Jourdain."
+   \texte \justify {
+     Ah, ah ! Voici une nouvelle histoire. Qu'est-ce que
+diff --git c/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/acte3-scenes-04-06.ily w/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/acte3-scenes-04-06.ily
+index e9ac9f6bf2..c4f9f4ff3f 100644
+--- c/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/acte3-scenes-04-06.ily
++++ w/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/acte3-scenes-04-06.ily
+@@ -4,7 +4,7 @@
+   \scenePersonnages \justify {
+     Dorante, Monsieur Jourdain, Madame Jourdain, Nicole.
+   }
+-  \vskip #1
++  \combine \null \vspace #1
+   \personnage "Dorante."
+   \texte \justify {
+     Mon cher ami, Monsieur Jourdain, comment vous
+@@ -481,7 +481,7 @@
+   \scenePersonnages \justify {
+     Dorante, Madame Jourdain, Nicole.
+   }
+-  \vskip #1
++  \combine \null \vspace #1
+   \personnage "Dorante."
+   \texte \justify {
+     Vous me semblez toute mélancolique : qu'avez-vous,
+@@ -566,7 +566,7 @@
+   \scenePersonnages \justify {
+     Monsieur Jourdain, Madame Jourdain, Dorante, Nicole.
+   }
+-  \vskip #1
++  \combine \null \vspace #1
+   \personnage "Monsieur Jourdain."
+   \texte \justify {
+     Voilà deux cents louis bien comptés.
+diff --git c/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/acte3-scenes-07-10.ily w/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/acte3-scenes-07-10.ily
+index 255f43c69e..68f64ddcbf 100644
+--- c/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/acte3-scenes-07-10.ily
++++ w/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/acte3-scenes-07-10.ily
+@@ -4,7 +4,7 @@
+   \scenePersonnages \justify {
+     Madame Jourdain, Nicole.
+   }
+-  \vskip #1
++  \combine \null \vspace #1
+   \personnage "Nicole."
+   \texte \justify {
+     Ma foi ! Madame, la curiosité m'a coûté quelque
+@@ -57,7 +57,7 @@
+   \scenePersonnages \justify {
+     Cléonte, Covielle, Nicole.
+   }
+-  \vskip #1
++  \combine \null \vspace #1
+   \personnage "Nicole."
+   \texte \justify {
+     Ah ! Vous voilà tout à propos. Je suis une ambassadrice
+@@ -125,7 +125,7 @@
+   \scenePersonnages \justify {
+     Cléonte, Covielle.
+   }
+-  \vskip #1
++  \combine \null \vspace #1
+   \personnage "Cléonte."
+   \texte \justify {
+     Quoi ? Traiter un amant de la sorte, et un amant le
+@@ -469,7 +469,7 @@
+   \scenePersonnages \justify {
+     Cléonte, Lucile, Covielle, Nicole.
+   }
+-  \vskip #1
++  \combine \null \vspace #1
+   \personnage "Nicole."
+   \texte \justify {
+     Pour moi, j'en ai été toute scandalisée.
+diff --git c/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/acte3-scenes-11-16.ily w/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/acte3-scenes-11-16.ily
+index b997c4795d..123c9498ac 100644
+--- c/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/acte3-scenes-11-16.ily
++++ w/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/acte3-scenes-11-16.ily
+@@ -4,7 +4,7 @@
+   \scenePersonnages \justify {
+     Madame Jourdain, Cléonte, Lucile, Covielle, Nicole.
+   }
+-  \vskip #1
++  \combine \null \vspace #1
+   \personnage "Madame Jourdain."
+   \texte \justify {
+     Je suis bien aise de vous voir, Cléonte, et vous voilà
+@@ -28,7 +28,7 @@
+     Monsieur Jourdain, Madame Jourdain, Cléonte,
+     Lucile, Covielle, Nicole.
+   }
+-  \vskip #1
++  \combine \null \vspace #1
+   \personnage "Cléonte."
+   \texte \justify {
+     Monsieur, je n'ai voulu prendre personne pour vous
+@@ -232,7 +232,7 @@
+   \scenePersonnages \justify {
+     Cléonte, Covielle.
+   }
+-  \vskip #1
++  \combine \null \vspace #1
+   \personnage "Covielle."
+   \texte \justify {
+     Vous avez fait de belles affaires avec vos beaux
+@@ -334,7 +334,7 @@
+   \scenePersonnages \justify {
+     Monsieur Jourdain, Laquais.
+   }
+-  \vskip #1
++  \combine \null \vspace #1
+   \personnage "Monsieur Jourdain."
+   \texte \justify {
+     Que diable est-ce là ! Ils n'ont rien que les grands
+@@ -366,7 +366,7 @@
+   \scenePersonnages \justify {
+     Dorimène, Dorante, Laquais.
+   }
+-  \vskip #1
++  \combine \null \vspace #1
+   \personnage "Laquais."
+   \texte \justify {
+     Monsieur dit comme cela qu'il va venir ici tout à
+@@ -479,7 +479,7 @@
+   \scenePersonnages \justify {
+     Monsieur Jourdain, Dorimène, Dorante, Laquais.
+   }
+-  \vskip #1
++  \combine \null \vspace #1
+   \personnage "Monsieur Jourdain"
+   \didascalie \justify {
+     après avoir fait deux révérences, se trouvant
+diff --git c/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/acte4-scenes-1-2.ily w/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/acte4-scenes-1-2.ily
+index 177ec993bc..4147dc440d 100644
+--- c/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/acte4-scenes-1-2.ily
++++ w/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/acte4-scenes-1-2.ily
+@@ -1,4 +1,5 @@
+ %%%%%%%%%%%%% Act IV %%%%%%%%%%%%%%%
++\pageBreakHack
+ \markup \column {
+   \act "ACTE IV"
+   \scene "SCENE PREMIÈRE."
+@@ -6,7 +7,7 @@
+     Dorante, Dorimène, Monsieur Jourdain, Deux musiciens,
+     une musicienne, laquais.
+   }
+-  \vskip #1
++  \combine \null \vspace #1
+   \personnage "Dorimène."
+   \texte \justify {
+     Comment, Dorante ? Voilà un repas tout à fait
+@@ -222,7 +223,7 @@
+     Madame Jourdain, Monsieur Jourdain, Dorimène, Dorante,
+     Musiciens, Musicienne, Laquais.
+   }
+-  \vskip #1
++  \combine \null \vspace #1
+   \personnage "Madame Jourdain."
+   \texte \justify {
+     Ah, ah ! Je trouve ici bonne compagnie, et je vois bien
+diff --git c/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/acte4-scenes-3-5.ily w/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/acte4-scenes-3-5.ily
+index 86dccfb07d..9555c5a9b9 100644
+--- c/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/acte4-scenes-3-5.ily
++++ w/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/acte4-scenes-3-5.ily
+@@ -4,7 +4,7 @@
+   \scenePersonnages \justify {
+     Covielle déguisé, Monsieur Jourdain, Laquais.
+   }
+-  \vskip #1
++  \combine \null \vspace #1
+   \personnage "Covielle."
+   \texte \justify {
+     Monsieur, je ne sais pas si j'ai l'honneur d'être connu
+@@ -431,7 +431,7 @@
+     Cléonte en Turc, avec trois pages portant sa veste,
+     Monsieur Jourdain, Covielle déguisé.
+   }
+-  \vskip #1
++  \combine \null \vspace #1
+   \personnage "Cléonte."
+   \texte \justify {
+     Ambousahim oqui boraf, iordina salamalequi.
+@@ -517,7 +517,7 @@
+   \scenePersonnages \justify {
+     Dorante, Covielle.
+   }
+-  \vskip #1
++  \combine \null \vspace #1
+   \personnage "Covielle."
+   \texte \justify {
+     Ha, ha, ha. Ma foi ! Cela est tout à fait drôle. Quelle
+diff --git c/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/acte5-scenes-1-4.ily w/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/acte5-scenes-1-4.ily
+index 8a236f91b1..3ddaf56553 100644
+--- c/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/acte5-scenes-1-4.ily
++++ w/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/acte5-scenes-1-4.ily
+@@ -1,11 +1,12 @@
+ %%%%%%%%%%%%% Act V %%%%%%%%%%%%%%%
++\pageBreakHack
+ \markup \column {
+   \act "ACTE V"
+   \scene "SCENE PREMIÈRE.."
+   \scenePersonnages \justify {
+     MadameJourdain, Monsieur Jourdain.
+   }
+-  \vskip #1
++  \combine \null \vspace #1
+   \personnage "Madame Jourdain."
+   \texte \justify {
+     Ah mon Dieu ! Miséricorde ! Qu'est-ce que c'est donc
+@@ -197,7 +198,7 @@
+   \scenePersonnages \justify {
+     Dorante, Dorimène.
+   }
+-  \vskip #1
++  \combine \null \vspace #1
+   \personnage "Dorante."
+   \texte \justify {
+     Oui, madame, vous verrez la plus plaisante chose
+@@ -274,7 +275,7 @@
+   \scenePersonnages \justify {
+     Monsieur Jourdain, Dorante, Dorimène.
+   }
+-  \vskip #1
++  \combine \null \vspace #1
+   \personnage "Dorante."
+   \texte \justify {
+     Monsieur, nous venons rendre hommage, madame
+@@ -360,7 +361,7 @@
+   \scenePersonnages \justify {
+     Cléonte, Covielle, Monsieur Jourdain, etc.
+   }
+-  \vskip #1
++  \combine \null \vspace #1
+   \personnage "Dorante."
+   \texte \justify {
+     Monsieur, nous venons faire la révérence à votre altesse,
+diff --git c/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/acte5-scenes-5-6.ily w/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/acte5-scenes-5-6.ily
+index ff5d30ab40..41b09b430f 100644
+--- c/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/acte5-scenes-5-6.ily
++++ w/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/acte5-scenes-5-6.ily
+@@ -4,7 +4,7 @@
+   \scenePersonnages \justify {
+     Lucile, Monsieur Jourdain, Dorante, Dorimène, etc.
+   }
+-  \vskip #1
++  \combine \null \vspace #1
+   \personnage "Monsieur Jourdain."
+   \texte \justify {
+     Venez, ma fille, approchez-vous, et venez donner
+@@ -90,7 +90,7 @@
+   \scenePersonnages \justify {
+     Madame Jourdain, Monsieur Jourdain, Cléonte, etc.
+   }
+-  \vskip #1
++  \combine \null \vspace #1
+   \personnage "Madame Jourdain."
+   \texte \justify {
+     Comment donc ? Qu'est-ce que c'est que ceci ? On
+@@ -486,7 +486,7 @@
+     Monsieur, je vous remercie. Si l'on en peut voir un
+     plus fou, je l'irai dire à Rome.
+   }
+-  \vskip #1
++  \combine \null \vspace #1
+   \didascalie \justify {
+     la comédie finit par un petit ballet qui avait été préparé.
+   }
+diff --git c/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/ballet-des-nations.ily w/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/ballet-des-nations.ily
+index fcda5a3500..38eb3b793a 100644
+--- c/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/ballet-des-nations.ily
++++ w/ftp/LullyJB/LWV43/lwv43/lwv43-lys/LWV43/ballet-des-nations.ily
+@@ -1,3 +1,4 @@
++\pageBreakHack
+ \markup \column {
+   \act "Ballet des Nations"
+ }
+diff --git c/ftp/LullyJB/LWV43/lwv43/lwv43-lys/common/common.ily w/ftp/LullyJB/LWV43/lwv43/lwv43-lys/common/common.ily
+index e3cd7e6b75..ba2e245f4d 100644
+--- c/ftp/LullyJB/LWV43/lwv43/lwv43-lys/common/common.ily
++++ w/ftp/LullyJB/LWV43/lwv43/lwv43-lys/common/common.ily
+@@ -38,21 +38,9 @@
+     \Staff
+     \consists "Mark_engraver"
+   }
+-}
+-
+-\midi {
+   \context {
+-    \Score
+-    \accepts "StaffGroupNoBar"
+-  }
+-  \context {
+-    \StaffGroup
+-    \name StaffGroupNoBar
+-    \accepts "StaffGroupNoBracket"
+-  }
+-  \context {
+-    \StaffGroup
+-    \name StaffGroupNoBracket
++    \Lyrics
++    minimumVerticalExtent = #'(-0 . 0)
+   }
+ }
+ 
+@@ -70,6 +58,7 @@
+ 
+   obsolete-between-system-space = 12 \mm  system-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space)  score-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space)
+ 
++  ragged-bottom = ##t
+   ragged-last-bottom = ##t
+   annotate-spacing = #(*write-tweaks*)
+   \include "common/titling.ily"
+diff --git c/ftp/LullyJB/LWV43/lwv43/lwv43-lys/common/functions.ily w/ftp/LullyJB/LWV43/lwv43/lwv43-lys/common/functions.ily
+index 4cd9ef37da..cc92db02d0 100644
+--- c/ftp/LullyJB/LWV43/lwv43/lwv43-lys/common/functions.ily
++++ w/ftp/LullyJB/LWV43/lwv43/lwv43-lys/common/functions.ily
+@@ -321,7 +321,7 @@ newStaffWithLyrics =
+        (ly:make-stencil '()  '(1 . -1) '(1 . -1))))
+ 
+ %% vertical space skip
+-#(define-markup-command (vskip layout props amount) (number?)
++#(define-markup-command (vspace layout props amount) (number?)
+    "This produces a invisible object taking vertical space."
+    (let ((amount (* amount 3.0)))
+      (if (> amount 0)
+@@ -332,9 +332,9 @@ newStaffWithLyrics =
+ 
+ #(define-markup-command (verTitre layout props arg) (markup?)
+    (interpret-markup layout props
+-                     (markup #:column (#:vskip 1
+-                                               #:fill-line (#:null #:fontsize 4 arg #:null)
+-                                               #:vskip 0.5))))
++                     (markup #:column (#:vspace 1
++                                                #:fill-line (#:null #:fontsize 4 arg #:null)
++                                                #:vspace 0.5))))
+ 
+ #(define-markup-command (ver layout props markp) (markup?)
+    (interpret-markup layout props
+@@ -369,26 +369,26 @@ newStaffWithLyrics =
+ %% Actes, scènes
+ #(define-markup-command (act layout props arg) (markup?)
+    (interpret-markup layout props
+-                     (markup #:column (#:vskip 3
+-                                               #:fill-line (#:fontsize 6 arg)))))
++                     (markup #:column (#:vspace 3
++                                                #:fill-line (#:fontsize 6 arg)))))
+ 
+ #(define-markup-command (scene layout props arg) (markup?)
+    (interpret-markup layout props
+-                     (markup #:column (#:vskip 1
+-                                               #:fill-line (#:fontsize 4 arg)
+-                                               #:vskip 1))))
++                     (markup #:column (#:vspace 1
++                                                #:fill-line (#:fontsize 4 arg)
++                                                #:vspace 1))))
+ 
+ #(define-markup-command (scenePersonnages layout props arg) (markup?)
+    (interpret-markup layout props
+                      (markup #:column (#:fill-line (#:override '(linewidth . 50)
+                                                                #:italic #:fontsize 2 arg)
+-                                                   #:vskip 1))))
++                                                   #:vspace 1))))
+ 
+ #(define-markup-command (titre layout props arg) (markup?)
+    (interpret-markup layout props
+-                     (markup #:column (#:vskip 1
+-                                               #:fill-line (#:italic #:fontsize 3 arg)
+-                                               #:vskip 1))))
++                     (markup #:column (#:vspace 1
++                                                #:fill-line (#:italic #:fontsize 3 arg)
++                                                #:vspace 1))))
+ 
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ %% Page breaks
+@@ -418,6 +418,53 @@ pageBreakNextLetter =
+      (*page-break-next* #f)
+      break))
+ 
++%% hack to add page breaks between scores or markups
++
++#(define (page-break-hack parser)
++   (ly:parser-parse-string (ly:parser-clone) "
++\\score {
++  { 
++    \\noPageBreak
++    \\overrideProperty #\"Score.NonMusicalPaperColumn\"
++    #'line-break-system-details
++    #'((Y-extent . (0 . 0)) (refpoint-Y-extent . (0 . 0))
++       (next-padding . 0) (next-space . 0.1))
++    s4 \\bar \"\"
++    \\pageBreak
++    \\overrideProperty #\"Score.NonMusicalPaperColumn\"
++    #'line-break-system-details
++    #'((Y-extent . (0 . 0)) (refpoint-Y-extent . (0 . 0))
++       (next-padding . 0) (next-space . 0.1))
++    s4 }
++  \\layout {
++    \\context {
++      \\Staff
++      \\remove Time_signature_engraver
++      \\remove Key_engraver
++      \\remove Clef_engraver
++      \\remove Staff_symbol_engraver
++    }
++  }
++}
++"))
++
++pageBreakHack =
++#(define-music-function () ()
++   (page-break-hack (*parser*))
++   (make-music 'SequentialMusic 'void #t))
++
++pageBreakHackAFour =
++#(define-music-function () ()
++   (if (not (*use-letter-paper*))
++       (page-break-hack (*parser*)))
++   (make-music 'SequentialMusic 'void #t))
++
++pageBreakHackLetter =
++#(define-music-function () ()
++   (if (*use-letter-paper*)
++       (page-break-hack (*parser*)))
++   (make-music 'SequentialMusic 'void #t))
++
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ %% Custos note heads
+ custosNote =
+diff --git c/ftp/LullyJB/LWV43/lwv43/lwv43-lys/common/titling.ily w/ftp/LullyJB/LWV43/lwv43/lwv43-lys/common/titling.ily
+index 18e49b98a3..ad3e44cd48 100644
+--- c/ftp/LullyJB/LWV43/lwv43/lwv43-lys/common/titling.ily
++++ w/ftp/LullyJB/LWV43/lwv43/lwv43-lys/common/titling.ily
+@@ -3,27 +3,37 @@ balletBookTitleMarkup = \markup \column {
+   %% Compositeur, libretiste
+   \fill-line {
+     \when-property #'header:composer \column {
++      \combine \null \vspace #6
+       \fill-line { \fontsize #10 \italic \fromproperty #'header:composer }
++      \combine \null \vspace #1
+       \when-property #'header:poet \fill-line {
+         \fontsize #10 \italic \fromproperty #'header:poet
+       }
++      \combine \null \vspace #5
+     }
+   }
+   %% Titre
+   \fill-line {
+     \when-property #'header:title \column {
++      \combine \null \vspace #3
+       \fill-line { \fontsize #12 \fromproperty #'header:title }
+       \when-property #'header:subtitle \column {
++        \combine \null \vspace #4
+         \fill-line { \fontsize #8 \fromproperty #'header:subtitle }
+       }
++      \combine \null \vspace #10
+       \fill-line { " " \postscript "-20 0 moveto 40 0 rlineto stroke" " " }
++      \combine \null \vspace #3
+     }
+   }
+   %% Opus, date
+   \fill-line {
+     \when-property #'header:opus \column {
++      \combine \null \vspace #1
+       \fill-line { \fontsize #5 \fromproperty #'header:opus }
++      \combine \null \vspace #1
+       \fill-line { \fontsize #5 \fromproperty #'header:date }
++      \combine \null \vspace #1
+     }
+   }
+ }
+@@ -32,14 +42,14 @@ balletScoreTitleMarkup = \markup \override #'(baseline-skip . 3) \column {
+   %% Partie
+   \fill-line {
+     \when-property #'header:partie \column {
+-      \vskip #1
++      \combine \null \vspace #1
+       \fill-line { \fontsize #6 \fromproperty #'header:partie }
+-      \vskip #1
++      \combine \null \vspace #1
+       \fill-line {
+         \when-property #'header:partieTitre
+         \column {
+           \fill-line { \italic \fontsize #3 \fromproperty #'header:partieTitre }
+-          \vskip #1
++          \combine \null \vspace #1
+         }
+       }
+       \fill-line {
+@@ -53,14 +63,14 @@ balletScoreTitleMarkup = \markup \override #'(baseline-skip . 3) \column {
+   %% Entree
+   \fill-line {
+     \when-property #'header:entree \column {
+-      \vskip #1
++      \combine \null \vspace #1
+       \fill-line { \fontsize #4 \fromproperty #'header:entree }
+-      \vskip #1
++      \combine \null \vspace #1
+       \fill-line {
+         \when-property #'header:entreeTitre
+         \italic \column {
+           \fill-line { \fontsize #3 \fromproperty #'header:entreeTitre }
+-          \vskip #1
++          \combine \null \vspace #1
+         }
+       }
+       \fill-line {
+@@ -75,14 +85,14 @@ balletScoreTitleMarkup = \markup \override #'(baseline-skip . 3) \column {
+   %% Simple titre
+   \fill-line {
+     \when-property #'header:titre \column {
+-      \vskip #1
++      \combine \null \vspace #1
+       \fill-line { \fontsize #3 \fromproperty #'header:titre }
+     }
+   }
+   %% Simple titre, plus petit
+   \fill-line {
+     \when-property #'header:petitTitre \column {
+-      \vskip #1
++      \combine \null \vspace #1
+       \fill-line { \fontsize #2 \fromproperty #'header:petitTitre }
+     }
+   }
+diff --git c/ftp/LullyJB/LWV43/lwv43/lwv43-lys/lwv43.ly w/ftp/LullyJB/LWV43/lwv43/lwv43-lys/lwv43.ly
+index 01b90c34c3..1be3ba14e2 100644
+--- c/ftp/LullyJB/LWV43/lwv43/lwv43-lys/lwv43.ly
++++ w/ftp/LullyJB/LWV43/lwv43/lwv43-lys/lwv43.ly
+@@ -37,11 +37,16 @@
+ 
+ \currentOpus #"LWV43"
+ 
++\pageBreakHack
++\pageBreakHack
++
+ \markup \fill-line {
+   \null
+   \center-column {
+     \null
++    \combine \null \vspace #17
+     \fontsize #6 \fill-line { \null ACTEURS. \null }
++    \combine \null \vspace #3
+     \fill-line {
+       \null
+       \override #'(linewidth . 50) \column {
+@@ -67,11 +72,13 @@
+       }
+       \null
+     }
++    \combine \null \vspace #2
+     \italic \fill-line {\null \line { La scène est à Paris. } \null }
+   }
+   \null
+ }
+ 
++\pageBreakHack
+ \pageBreakNext
+ \includeScore "AAouverture"
+ \include "LWV43/acte1.ily"

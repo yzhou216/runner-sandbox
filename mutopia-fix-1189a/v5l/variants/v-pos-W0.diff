@@ -1,0 +1,1313 @@
+diff --git c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BBAarmideHidraot/score.ily w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BBAarmideHidraot/score.ily
+index 08a2db2025..b95af88e52 100644
+--- c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BBAarmideHidraot/score.ily
++++ w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/BBAarmideHidraot/score.ily
+@@ -9,6 +9,12 @@
+     >>
+     \newStaffWithLyrics <<
+       %%\override Score.VerticalAxisGroup.remove-first = ##t
++      {
++        s1*5 s1*2 s2. s1*4 s2. s1*4 s2.*2 s1 s2.*3 s1*6 s2.
++        \set Staff . voltaOnThisStaff = ##t
++        s2.*10
++        \set Staff . voltaOnThisStaff = ##f
++      }
+       \characterName \markup "Armide"
+       \set Staff . shortInstrumentName = "A."
+       \global \basDessus \includeNotes "armide"
+diff --git c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/DBAarmidePheniceSidonie/score.ily w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/DBAarmidePheniceSidonie/score.ily
+index f91b991b3f..e95438ada2 100644
+--- c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/DBAarmidePheniceSidonie/score.ily
++++ w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/DBAarmidePheniceSidonie/score.ily
+@@ -9,6 +9,11 @@
+       \characterName \markup "Sidonie"
+       \set Staff . shortInstrumentName = "S."
+       \global \basDessus \includeNotes "sidonie"
++      {
++        s1*10 s2. s1 s2. s1 s2.*15 s1*7 s2. s1*14 s1.*34 s1*4
++        \set Staff.voltaOnThisStaff = ##t s1*3
++        \set Staff.voltaOnThisStaff = ##f
++      }
+     >> \includeLyrics "paroles-sidonie"
+     \newStaffWithLyrics <<
+       \characterName \markup "Armide"
+diff --git c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FABarmideRenaud/score.ily w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FABarmideRenaud/score.ily
+index 0599fa9edf..ed8acffc8a 100644
+--- c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FABarmideRenaud/score.ily
++++ w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FABarmideRenaud/score.ily
+@@ -9,6 +9,13 @@
+       \characterName \markup Renaud
+       \set Staff . shortInstrumentName = "R."
+       \global \voixHauteContre \includeNotes "renaud"
++      {
++        s1*4 s2. s1 s2. s1*6 s2.*3 s1*4 s2. s1 s1 s2. s1*2 s2.*4 s1
++        s2. s1 s2.*16 s2.*11
++        \set Staff . voltaOnThisStaff = ##t
++        s2.*4
++        \set Staff . voltaOnThisStaff = ##f
++      }
+ 
+     >> \includeLyrics "paroles-renaud"
+     \newStaff <<
+diff --git c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/part-titling.ily w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/part-titling.ily
+index a7baf2dc0b..a2fecfe004 100644
+--- c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/part-titling.ily
++++ w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/part-titling.ily
+@@ -9,9 +9,9 @@
+     \fill-line { \fromproperty #'toc:text }
+   }
+   tocActMarkup = \markup \large \italic \column {
+-    \vskip #1
++    \combine \null \vspace #1
+     \fontsize #2 \fill-line { \fromproperty #'toc:text }
+-    \vskip #1
++    \combine \null \vspace #1
+   }
+ }
+ 
+@@ -19,20 +19,20 @@
+ %%% Actes, scènes
+ #(define-markup-command (act layout props arg) (markup?)
+    (interpret-markup layout props
+-                     (markup #:column (#:vskip 3
+-                                               #:pad-markup 3 #:fill-line (#:fontsize 5 arg)))))
++                     (markup #:column (#:vspace 3
++                                                #:pad-markup 3 #:fill-line (#:fontsize 5 arg)))))
+ 
+ #(define-markup-command (scene layout props arg) (markup?)
+    (interpret-markup layout props
+-                     (markup #:column (#:vskip 1
+-                                               #:fill-line (#:fontsize 3 arg)
+-                                               #:vskip 1))))
++                     (markup #:column (#:vspace 1
++                                                #:fill-line (#:fontsize 3 arg)
++                                                #:vspace 1))))
+ 
+ #(define-markup-command (sceneDescription layout props arg) (markup?)
+    (interpret-markup layout props
+                      (markup #:column (#:fill-line (#:override '(line-width . 80)
+                                                                #:fontsize 2 arg)
+-                                                   #:vskip 1))))
++                                                   #:vspace 1))))
+ 
+ #(define-markup-command (titre layout props arg) (markup?)
+    (interpret-markup layout props
+diff --git c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/titling.ily w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/titling.ily
+index 1c2ce544e7..e0f8f734cf 100644
+--- c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/titling.ily
++++ w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/titling.ily
+@@ -9,9 +9,9 @@
+     \fill-line { \fromproperty #'toc:text }
+   }
+   tocActMarkup = \markup \large \italic \column {
+-    \vskip #1
++    \combine \null \vspace #1
+     \fontsize #2 \fill-line { \fromproperty #'toc:text }
+-    \vskip #1
++    \combine \null \vspace #1
+   }
+ }
+ 
+@@ -19,20 +19,20 @@
+ %%% Actes, scènes
+ #(define-markup-command (act layout props arg) (markup?)
+    (interpret-markup layout props
+-                     (markup #:column (#:vskip 3
+-                                               #:pad-markup 3 #:fill-line (#:fontsize 6 arg)))))
++                     (markup #:column (#:vspace 3
++                                                #:pad-markup 3 #:fill-line (#:fontsize 6 arg)))))
+ 
+ #(define-markup-command (scene layout props arg) (markup?)
+    (interpret-markup layout props
+-                     (markup #:column (#:vskip 1
+-                                               #:fill-line (#:fontsize 4 arg)
+-                                               #:vskip 1))))
++                     (markup #:column (#:vspace 1
++                                                #:fill-line (#:fontsize 4 arg)
++                                                #:vspace 1))))
+ 
+ #(define-markup-command (sceneDescription layout props arg) (markup?)
+    (interpret-markup layout props
+                      (markup #:column (#:fill-line (#:override '(line-width . 80)
+                                                                #:fontsize 2 arg)
+-                                                   #:vskip 1))))
++                                                   #:vspace 1))))
+ 
+ #(define-markup-command (titre layout props arg) (markup?)
+    (interpret-markup layout props
+diff --git c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/common.ily w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/common.ily
+index 5de3e56db1..1492546203 100644
+--- c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/common.ily
++++ w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/common.ily
+@@ -18,6 +18,7 @@
+ 
+ \paper {
+   %% Page breaking
++  #(define page-breaking ly:minimal-breaking)
+   page-limit-inter-system-space = ##t
+   page-limit-inter-system-space-factor = 1.3
+ 
+@@ -118,22 +119,6 @@
+   }
+ }
+ 
+-\midi {
+-  \context {
+-    \Score
+-    \accepts "StaffGroupNoBar"
+-  }
+-  \context {
+-    \StaffGroup
+-    \name StaffGroupNoBar
+-    \accepts "StaffGroupNoBracket"
+-  }
+-  \context {
+-    \StaffGroup
+-    \name StaffGroupNoBracket
+-  }
+-}
+-
+ \header {
+   maintainer = "Nicolas Sceaux"
+   maintainerEmail = "nicolas.sceaux@free.fr"
+diff --git c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/marking-commands.ily w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/marking-commands.ily
+index 1050d0be99..ba46d1f039 100644
+--- c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/marking-commands.ily
++++ w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/marking-commands.ily
+@@ -80,7 +80,7 @@
+                      (markup #:override (cons 'line-width (* width-ratio (chain-assoc-get 'line-width props)))
+                              arg)))
+ 
+-#(define-markup-command (blank layout props) ()
++#(define-markup-command (empty layout props) ()
+    empty-stencil)
+ 
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+@@ -167,7 +167,7 @@ characterMark =
+                                maintainer))))
+ 
+ %% vertical space skip
+-#(define-markup-command (vskip layout props amount) (number?)
++#(define-markup-command (vspace layout props amount) (number?)
+    "This produces a invisible object taking vertical space."
+    (let ((amount (* amount 3.0)))
+      (if (> amount 0)
+diff --git c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/misc-commands.ily w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/misc-commands.ily
+index 069cc8ad6a..28fe5eafcd 100644
+--- c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/misc-commands.ily
++++ w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/misc-commands.ily
+@@ -61,12 +61,30 @@ firstAndSecondTime =
+ %%%
+ smallNotes =
+ #(define-music-function (music) (ly:music?)
+-   (let ((note-count 0))
++   (let ((first-chord-already-found #f)
++         (last-chord #f)
++         (start-beam (make-music 'BeamEvent
++                                 'span-direction -1))
++         (end-beam (make-music 'BeamEvent
++                               'span-direction 1))
++         (note-count 0))
++     ;; Add [ beaming directive to the first chord
+      (music-map (lambda (event)
+-                  (if (eqv? (ly:music-property event 'name) 'NoteEvent)
+-                      (set! note-count (1+ note-count)))
++                  (cond ((eqv? (ly:music-property event 'name) 'EventChord)
++                         (cond ((not first-chord-already-found)
++                                ;; the first ChordEvent: add start beam
++                                (set! first-chord-already-found #t)
++                                (set! (ly:music-property event 'elements)
++                                      (cons start-beam
++                                            (ly:music-property event 'elements))))
++                               (else (set! last-chord event))))
++                        ((eqv? (ly:music-property event 'name) 'NoteEvent)
++                         (set! note-count (1+ note-count))))
+                   event)
+                 music)
++     ;; Add ] beaming directive to the last chord
++     (set! (ly:music-property last-chord 'elements)
++           (cons end-beam (ly:music-property last-chord 'elements)))
+      ;; If there are 3 notes, add a *2/3 duration factor
+      (if (= note-count 3)
+          (music-map (lambda (event)
+diff --git c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/parts.ily w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/parts.ily
+index 93ebfb6dd5..27b074755c 100644
+--- c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/parts.ily
++++ w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/parts.ily
+@@ -93,27 +93,27 @@ partDoublePageBreak =
+ %%%
+ \paper {
+   bookTitleMarkup = \markup \when-property #'header:title \column {
+-  \vskip #6
++  \combine \null \vspace #6
+   \fill-line { \fontsize #8 \italic \fromproperty #'header:composer
+ }
+-\vskip #1
++\combine \null \vspace #1
+ \fill-line { \fontsize #8 \italic \fromproperty #'header:poet }
+-\vskip #6
++\combine \null \vspace #6
+ \fill-line { \fontsize #9 \fromproperty #'header:title }
+-\vskip #6
++\combine \null \vspace #6
+ \fill-line { \postscript "-20 0 moveto 40 0 rlineto stroke" }
+-\vskip #6
++\combine \null \vspace #6
+ \fill-line { \fontsize #4 \fromproperty #'header:opus }
+-\vskip #1
++\combine \null \vspace #1
+ \fill-line { \fontsize #4 \fromproperty #'header:date }
+-\vskip #6
++\combine \null \vspace #6
+ \fill-line { \fontsize #4 \fromproperty #'header:instrument }
+ \fill-line {
+   \when-property #'header:arrangement \column {
+-    \vskip #3
++    \combine \null \vspace #3
+     \fill-line { \fontsize #3 \fromproperty #'header:arrangement }
+   }
+ }
+ }
+-scoreTitleMarkup = \markup \blank
++scoreTitleMarkup = \markup \empty
+ }
+diff --git c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/titling-commands.ily w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/titling-commands.ily
+index 0562e5ff67..d638754cc6 100644
+--- c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/titling-commands.ily
++++ w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/common/titling-commands.ily
+@@ -87,9 +87,9 @@
+ %%%
+ \paper {
+   tocTitleMarkup = \markup \column {
+-    \vskip #2
++    \combine \null \vspace #2
+     \fontsize #6 \fill-line { \line { TABLE DES MATIÈRES } }
+-    \vskip #2
++    \combine \null \vspace #2
+   }
+   tocPieceMarkup = \markup \fill-line {
+     \line-width-ratio #0.7 \fill-line {
+@@ -150,26 +150,26 @@
+ %%%
+ \paper {
+   bookTitleMarkup = \markup \when-property #'header:title \column {
+-  \vskip #8
++  \combine \null \vspace #8
+   \fill-line { \fontsize #10 \italic \fromproperty #'header:composer
+ }
+-\vskip #1
++\combine \null \vspace #1
+ \fill-line { \fontsize #10 \italic \fromproperty #'header:poet }
+-\vskip #8
++\combine \null \vspace #8
+ \fill-line { \fontsize #12 \fromproperty #'header:title }
+-\vskip #8
++\combine \null \vspace #8
+ \fill-line { \postscript "-20 0 moveto 40 0 rlineto stroke" }
+-\vskip #8
++\combine \null \vspace #8
+ \fill-line { \fontsize #5 \fromproperty #'header:opus }
+-\vskip #1
++\combine \null \vspace #1
+ \fill-line { \fontsize #5 \fromproperty #'header:date }
+-\vskip #1
++\combine \null \vspace #1
+ \fill-line {
+   \when-property #'header:arrangement \column {
+-    \vskip #5
++    \combine \null \vspace #5
+     \fill-line { \fontsize #3 \fromproperty #'header:arrangement }
+   }
+ }
+ }
+-scoreTitleMarkup = \markup \blank
++scoreTitleMarkup = \markup \empty
+ }
+diff --git c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/lwv71-basse-continue.ly w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/lwv71-basse-continue.ly
+deleted file mode 100644
+index 5691d28e8d..0000000000
+--- c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/lwv71-basse-continue.ly
++++ /dev/null
+@@ -1,7 +0,0 @@
+-\version "2.26.0"
+-
+-% Part basse-continue with modern clefs, as -dpart=basse-continue -dmodern-clefs of the
+-% Makefile set
+-#(ly:add-option 'part 'basse-continue "Part to engrave")
+-#(ly:add-option 'modern-clefs #t "Use modern clefs")
+-\include "lwv71-part.ly"
+diff --git c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/lwv71-basse.ly w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/lwv71-basse.ly
+deleted file mode 100644
+index 8acc77aaba..0000000000
+--- c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/lwv71-basse.ly
++++ /dev/null
+@@ -1,7 +0,0 @@
+-\version "2.26.0"
+-
+-% Part basse with modern clefs, as -dpart=basse -dmodern-clefs of the
+-% Makefile set
+-#(ly:add-option 'part 'basse "Part to engrave")
+-#(ly:add-option 'modern-clefs #t "Use modern clefs")
+-\include "lwv71-part.ly"
+diff --git c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/lwv71-dessus1.ly w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/lwv71-dessus1.ly
+deleted file mode 100644
+index 824a7c0752..0000000000
+--- c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/lwv71-dessus1.ly
++++ /dev/null
+@@ -1,7 +0,0 @@
+-\version "2.26.0"
+-
+-% Part dessus1 with modern clefs, as -dpart=dessus1 -dmodern-clefs of the
+-% Makefile set
+-#(ly:add-option 'part 'dessus1 "Part to engrave")
+-#(ly:add-option 'modern-clefs #t "Use modern clefs")
+-\include "lwv71-part.ly"
+diff --git c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/lwv71-dessus2.ly w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/lwv71-dessus2.ly
+deleted file mode 100644
+index a5aa5221fa..0000000000
+--- c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/lwv71-dessus2.ly
++++ /dev/null
+@@ -1,7 +0,0 @@
+-\version "2.26.0"
+-
+-% Part dessus2 with modern clefs, as -dpart=dessus2 -dmodern-clefs of the
+-% Makefile set
+-#(ly:add-option 'part 'dessus2 "Part to engrave")
+-#(ly:add-option 'modern-clefs #t "Use modern clefs")
+-\include "lwv71-part.ly"
+diff --git c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/lwv71-haute-contre.ly w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/lwv71-haute-contre.ly
+deleted file mode 100644
+index b39171802b..0000000000
+--- c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/lwv71-haute-contre.ly
++++ /dev/null
+@@ -1,7 +0,0 @@
+-\version "2.26.0"
+-
+-% Part haute-contre with modern clefs, as -dpart=haute-contre -dmodern-clefs of the
+-% Makefile set
+-#(ly:add-option 'part 'haute-contre "Part to engrave")
+-#(ly:add-option 'modern-clefs #t "Use modern clefs")
+-\include "lwv71-part.ly"
+diff --git c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/lwv71-new-clefs.ly w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/lwv71-new-clefs.ly
+deleted file mode 100644
+index 744a24249f..0000000000
+--- c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/lwv71-new-clefs.ly
++++ /dev/null
+@@ -1,5 +0,0 @@
+-\version "2.26.0"
+-
+-% Score with modern clefs, as -dmodern-clefs of the Makefile set
+-#(ly:add-option 'modern-clefs #t "Use modern clefs")
+-\include "lwv71-score.ly"
+diff --git c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/lwv71-quinte.ly w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/lwv71-quinte.ly
+deleted file mode 100644
+index 121581be65..0000000000
+--- c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/lwv71-quinte.ly
++++ /dev/null
+@@ -1,7 +0,0 @@
+-\version "2.26.0"
+-
+-% Part quinte with modern clefs, as -dpart=quinte -dmodern-clefs of the
+-% Makefile set
+-#(ly:add-option 'part 'quinte "Part to engrave")
+-#(ly:add-option 'modern-clefs #t "Use modern clefs")
+-\include "lwv71-part.ly"
+diff --git c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/lwv71-score.ly w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/lwv71-score.ly
+deleted file mode 100644
+index 7106c71e72..0000000000
+--- c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/lwv71-score.ly
++++ /dev/null
+@@ -1,436 +0,0 @@
+-\header {
+-  copyrightYear = "2006"
+-  title = "Armide"
+-  composer = "Jean Baptiste Lully"
+-  poet = "Philippe Quinault"
+-  opus = "LWV 71"
+-  date = "1686"
+-  notes = \markup \column {
+-    \line { Documents originaux :}
+-    \hspace #1
+-    \wordwrap {
+-      \italic Armide, tragédie lyrique mise en musique par Monsieur de Lully.
+-      Christophe Ballard, Paris, 1686.
+-      \with-url "http://www.library.unt.edu/music/lully/Armide.pdf"
+-      \tiny \typewriter "http://www.library.unt.edu"
+-    }
+-  }
+-}
+-
+-\include "common/common.ily"
+-\include "LWV71/titling.ily"
+-\currentOpus "LWV71" "Armide"
+-%{
+-#(define-public (include-score parser name)
+-  (collect-music-for-book
+-   (make-music 'Music
+-    'page-marker #t
+-    'page-label (string->symbol name)))
+-  (add-toplevel-markup parser (markup #:box #:line ("Score" name)))
+-  (make-music 'Music 'void #t))
+-%}
+-%%% Title page
+-\markup \null
+-
+-%%% 2nd page: notes
+-\pageBreak
+-\markup \null
+-
+-%% Préface
+-%{
+-\pageBreak
+-\markuplist \override-lines #'(baseline-skip . 2) \column-lines {
+-  \act \line { Au Roi }
+-  \vskip #2
+-  \huge Sire,
+-  \override-lines #'(baseline-skip . 1) \justified-lines {
+-    De toutes les tragédies que j'ai mises en musique voici celle dont le public
+-    a témoigné être le plus "satisfait :" c'est un spectacle où l'on court en
+-    foule, et jusqu'ici on n'en a point vu qui ait reçu plus "d'applaudissements ;"
+-    cependant, c'est de tous les ouvrages que j'ai faits celui que j'estime le
+-    moins heureux, puisqu'il n'a pas encore eu l'avantage de paraître devant
+-    Votre Majesté. Vos ordres, Sire, m'ont engagé d'y travailler avec soin et
+-    avec "empressement :" un mal dangeureux dont j'ai été surpris n'a pas été
+-    capable d'interrompre mon travail, et le désir ardent que j'avais de
+-    l'achever dans le temps que Votre Majesté le souhaitait, m'a fait oublier
+-    le péril où j'étais exposé, et m'a touché plus vivement que les plus
+-    violentes douleurs que j'ai souffertes. Mais que me sert-il, Sire, d'avoir
+-    fait tant d'efforts pour me hâter de Vous offrir ces nouveaux "concerts ?"
+-    Votre Majesté ne s'est pas trouvée en état de les entendre, et Elle n'en
+-    a voulu prendre d'autre plaisir que celui de les faire servir au
+-    divertissement de Ses peuples. J'avouerai que les louanges de tout Paris
+-    ne me siffisent "pas ;" ce n'est qu'à Vous, Sire, que je veux consacrer
+-    toutes les productions de mon "génie ;" je ne puis aspirer à un moindre
+-    prix qu'à la gloire de Vous plaire, et sans l'approbation de Votre Majesté,
+-    je compte pour rien celle de tout le reste du mondre. Permettez, Sire, que
+-    dans l'impatience où je suis de vous offrir cet opera, je vous le présente
+-    sur le papier en attendant qu'il me soit permis de vous le faire voir sur
+-    le théâtre, et souffrez que je me serve de cette occasion pour renouveler
+-    la protestation d'être toute ma vie avec un zêle très ardent et un très
+-    profond respect, Sire, de Votre Majesté.
+-  }
+-}
+-%}
+-
+-%%% Table of contents
+-\pageBreak
+-\markuplist \table-of-contents
+-
+-%%% Prologue
+-\prologue "Prologue"
+-\piece "AAAouverture" "Ouverture"
+-\air "AABgloireSagesse" \markup { La Gloire, la Sagesse : \italic { Tout doit céder dans l'univers à l'auguste Héros } }
+-\cosmeticPageBreak #'all
+-\air "AACchoeur" \markup { Chœur : \italic { Chantons la douceur de ses lois. } }
+-\cosmeticPageBreak #'all
+-\air "AADgloireSagesse" \markup { La Gloire, la Sagesse : \italic { D'une égale tendresse, nous aimons le même vainqueur. } }
+-\cosmeticPageBreak #'all
+-\air "AAEchoeur" \markup { Chœur : \italic { Dès qu'on le voit paraître, de quel cœur n'est-il point le maître ? } }
+-\cosmeticPageBreak #'all
+-\piece "AAFentree" "Entrée"
+-\piece "AAGmenuet" "Menuet"
+-\piece "AAHrondeau" "Rondeau"
+-\piece "AAIprelude" "Prélude"
+-\air "AAJgloireSagesse" \markup { La Gloire, la Sagesse : \italic { Suivons notre Héros, que rien ne nous sépare. } }
+-\air "AAKchoeur" \markup { Chœur : \italic { Que l'éclat de son nom s'étende au bout du monde. } }
+-\cosmeticPageBreak #'all
+-\piece "AALentree" "Entrée"
+-\includeScore "AAMmenuet"
+-\piece "AANmenuet" "Menuet"
+-\air "AAOdeuxVoix" \markup \italic { Que dans le temple de Mémoire son nom soit pour jamais gravé. }
+-\pieceNoToc "AAPchoeur" "CHŒUR"
+-\actEnd \markup { FIN DU PROLOGUE }
+-
+-%% Acte premier
+-%% scene I
+-\act "Acte Premier" "Scène Première" \markup \smallCaps { Armide, Phenice, Sidonie }
+-\air "BAAritournelle" \markup Ritournelle
+-\air "BABarmidePheniceSidonie" \markup { Armide, Phénice, Sidonie }
+-\includeScore "BACarmideSidonie"
+-%% scene II
+-\scene "Scène II" \markup \wordwrap-center {
+-  \smallCaps Hidraot, suite d'Hidraot,
+-  \smallCaps Armide, \smallCaps Phenice,
+-  \smallCaps Sidonie
+-}
+-\air "BBAarmideHidraot" \markup { Armide, Hidraot }
+-%% scene III
+-\scene "Scène III" \markup \null
+-\air "BCAritournelle" \markup Ritournelle
+-\air "BCBhidraot" \markup { Hidraot, chœur : \italic { Armide est encor plus aimable Qu'elle n'est redoutable. } }
+-\pieceNoToc "BCCchoeur" "CHŒUR"
+-\piece "BCDrondeau" "Rondeau"
+-\air "BCEphenice" \markup { Phénice, chœur : \italic { Suivons Armide, et chantons sa victoire. } }
+-\pieceNoToc "BCFchoeur" "CHŒUR EN RONDEAU"
+-\includeScore "BCGphenice"
+-\markup \titre \line {
+-  On reprend deux fois le chœur du rondeau
+-  page \page-ref #'BCFchoeur "00" "?" \hspace #-1 .
+-}
+-\includeScore "BCHphenice"
+-\markup \titre \wordwrap-center {
+-  On reprend encore deux fois le même chœur du rondeau
+-  page \page-ref #'BCFchoeur "00" "?"
+-  et l'on joue la première sarabande
+-  page \page-ref #'BCDrondeau "00" "?" \hspace #-1 .
+-  Et ensuite la sarabande en bémol
+-  page \page-ref #'BCIsarabande "00" "?" \hspace #-1 .
+-}
+-\piece "BCIsarabande" "Sarabande"
+-\air "BCJsidonie" \markup { Sidonie, chœur : \italic { Que la douceur d'un triomphe est extrême. } }
+-\pieceNoToc "BCKchoeur" "CHŒUR EN RONDEAU"
+-\includeScore "BCLsidonie"
+-\markup \titre \line {
+-  On reprend deux fois le chœur en rondeau
+-  page \page-ref #'BCKchoeur "00" "?" \hspace #-1 .
+-}
+-\includeScore "BCMsidonie"
+-\markup \titre \wordwrap-center {
+-  On reprend encore deux fois le chœur ci-dessus
+-  \page-ref #'BCKchoeur "00" "?" \hspace #-1 .
+-  Et ensuite la sarabande en bémol
+-  \page-ref #'BCIsarabande "00" "?" \hspace #-1 .
+-}
+-%% scene IV
+-\scene "Scène IV" \markup { \smallCaps Aronte, et les acteurs de la scène précédente. }
+-\air "BDAarmideHidraotAronte" \markup { Aronte, Armide, Hidraot : \italic { Ô Ciel, ô disgrâce cruelle ! } }
+-\air "BDBarmideHidraot" \markup { Armide, Hidraot, chœur : \italic { Poursuivons jusqu'au trépas. } }
+-\pieceNoToc "BDCchoeur" "CHŒUR"
+-\markup \titre \fill-line {
+-  \line \vcenter {
+-    "ENTR'ACTE"
+-    \score {
+-      \dessus { mi''4 mi''8 do''8 sol''4. sol''8 | sol''1 | }
+-      \layout { indent= \noindent ragged-right = ##t }
+-    }
+-    \line { page \page-ref #'BCAritournelle "00" "?" \hspace #-1 . }
+-  }
+-}
+-\actEnd \markup { FIN DU PREMIER ACTE }
+-
+-%% Acte second
+-%% scene I
+-\act "Acte Second" "Scène Première" \markup \column {
+-  \fill-line { "Le théâtre change et représente une île agréable." }
+-  \fill-line { \line \smallCaps { Artemidore, Renaud. } }
+-}
+-\air "CAArenaudArtemidore" \markup { Artemidore, Renaud }
+-%% scene II
+-\scene "Scène II" \markup \smallCaps { Hidraot, Armide }
+-\air "CBAarmideHidraot" \markup { Armide, Hidraot }
+-\includeScore "CBBarmideHidraot"
+-%% scene III
+-\scene "Scène III" \markup { \smallCaps Renaud, seul. }
+-\air "CCArenaud" \markup Renaud
+-%% scene IV
+-\scene "Scène IV" \markup \column {
+-  \fill-line { "Une nymphe des eaux." }
+-  \fill-line { "Troupe de bergers et bergères héroïques." }
+-}
+-\air "CDAnymphe" \markup { Une Nymphe : \italic { Ah, temps heureux où l'on sait plaire. } }
+-\pieceNoToc "CDBprelude" "PRÉLUDE"
+-\airTitre "CDCchoeur" \markup { CHŒUR DE BERGERS ET BERGÈRES HÉROÏQUES }
+-\markup { Chœur : \italic { Ah ! quelle erreur, quelle folie ! } }
+-\piece "CDDair" "Premier Air"
+-\piece "CDEair" "Second Air"
+-\air "CDFbergere" \markup { Une bergère héroïque : \italic { On s'étonnerait moins que la saison nouvelle } }
+-\markup \titre \wordwrap-center {
+-  On reprend le second air en bémol page \page-ref #'CDEair "000" "?" \hspace #-1 .
+-  Et après le premier en bécarre page \page-ref #'CDDair "000" "?" \hspace #-1 .
+-  puis la Bergère chante ce qui suit sur la finale de l'air.
+-}
+-\air "CDGbergere" \markup { Une bergère héroïque : \italic { Laissons au tendre amour la jeunesse en partage. } }
+-\markup \titre \column {
+-  \wordwrap-center {
+-    On reprend le petit chœur \italic { Ah ! quelle erreur ! } etc
+-    page \page-ref #'CDCchoeur "000" "?" \hspace #-1 .
+-  }
+-  \fill-line {
+-    \score {
+-      \basse {
+-        \key sol \major
+-        \time 4/4
+-        sol,2_"Fin du chœur" sol4 ~ sol16 la16 sol16 fad16 |
+-        mi1 | \custosNote mi4
+-      }
+-      \layout {
+-        indent= \noindent
+-        ragged-right = ##t
+-      }
+-    }
+-  }
+-}
+-%% scene V
+-\scene "Scène V" \markup {
+-  \smallCaps Armide, \smallCaps Renaud endormi.
+-}
+-\air "CEAritournelle" \markup Ritournelle
+-\air "CEBarmide" \markup { Armide : \italic { Enfin, il est en ma puissance. } }
+-\air "CECritournelle" \markup Ritournelle
+-\air "CEDarmide" \markup { Armide : \italic { Venez seconder mes désir. } }
+-\noPageBreak
+-\markup \titre \column {
+-  \fill-line {
+-    \line \vcenter {
+-      ENTR'ACTE
+-      \score {
+-        \dessus {
+-          la''4. mi''8 do''4 la'4 |
+-          fa''4. fa''8 fa''4. sol''8 |
+-          \custosNote mi''4
+-        }
+-        \layout {
+-          indent= \noindent
+-          ragged-right = ##t
+-        }
+-      }
+-      etc,
+-    }
+-  }
+-  \fill-line {
+-    \line { comme au Prologue page \page-ref #'AAFentree "000" "?" \hspace #-1 . }
+-  }
+-}
+-\actEnd \markup { "FIN DU SECOND ACTE" }
+-
+-%% Acte troisième
+-%% scene I
+-\act "Acte Troisième" "Scène Première" \markup \column {
+-  \fill-line { \line { Le théâtre change et représente un désert. } }
+-  \fill-line { \line { \smallCaps Armide, seule. } }
+-}
+-\air "DAAarmide" \markup { Armide : \italic { Ah, si la liberté doit m'être ravie. } }
+-%% scene II
+-\scene "Scène II" \markup \smallCaps { Armide, Phenice, Sidonie }
+-\air "DBAarmidePheniceSidonie" \markup { Armide, Phénice, Sidonie : \italic { Que ne peut point votre art. } }
+-%% scene III
+-\scene "Scène III" \markup { \smallCaps Armide, seule. }
+-\air "DCAarmide" \markup { Armide : \italic { Venez, Haine implacable. } }
+-%% scene IV
+-\scene "Scène IV" \markup \wordwrap-center { \smallCaps Armide, \smallCaps { La Haine, } Suite de la Haine. }
+-\air "DDAhaine" \markup { La Haine, chœur : \italic { Plus on connait l'Amour et plus on le déteste. } }
+-\pieceNoToc "DDBchoeur" "CHŒUR"
+-\air "DDCritournelle" \markup Ritournelle
+-\air "DDDhaine" \markup { La Haine, chœur : \italic { Amour, sors pour jamais d'un cœur qui te chasse. } }
+-\includeScore "DDEchoeur"
+-\piece "DDFair" "Air"
+-\score {
+-  \basse {
+-    \time 2/2
+-    fa,2_"Fin de l'entrée" ~ fa,8 sol,8 fa,8 mi,8 |
+-    \custosNote re,4
+-  }
+-  \layout {
+-    indent= \noindent
+-    ragged-right = ##t
+-  }
+-}
+-\air "DDGarmideHaine" \markup { La Haine, Armide }
+-\noPageBreak
+-\markup \titre \fill-line {
+-  \line \vcenter {
+-    ENTR'ACTE
+-    \score {
+-      \dessus {
+-        \key fa \major
+-        \time 6/4
+-        \partial 4
+-        do''4 |
+-        fa'4 sol'4 la'4 sib'4 sol'4 do''4 |
+-        \custosNote la'4
+-      }
+-      \layout {
+-        indent= \noindent
+-        ragged-right = ##t
+-      }
+-    }
+-    \line { page \page-ref #'DDFair "000" "?" \hspace #-1 . }
+-  }
+-}
+-\actEnd \markup { FIN DU TROISIÈME ACTE }
+-
+-%% Acte quatrième
+-%% scene I
+-\act "Acte Quatrième" "Scène Première" \markup \smallCaps { Ubalde, Le Chevalier Danois }
+-\air "EAAprelude" \markup Prélude
+-\air "EABubaldeChevalier" \markup { Ubalde, le Chevalier danois : \italic { Nous ne trouvons partout que des gouffres ouverts. } }
+-\air "EACubalde" \markup { Ubalde : \italic { Celui qui nous envoie a prévu ce danger. } }
+-\markup \titre \wordwrap-center {
+-  On reprend le prélude du commencement du quatrième acte
+-  page \page-ref #'EAAprelude "000" "?" \hspace #-1 .
+-}
+-\air "EADchevalier" \markup { Le Chevalier danois : \italic { Allons chercher Renaud. } }
+-\air "EAEubaldeChevalier" \markup { Ubalde, le Chevalier danois : \italic { Redoublons nos soins. } }
+-\piece "EAFair" "Air"
+-%% scene II
+-\scene "Scène II" \markup { \smallCaps Lucinde, \smallCaps Ubalde, et \smallCaps { Le Chevalier Danois } }
+-\air "EBAlucinde" \markup { Lucinde, chœur : \italic { Voici la charmante retraite de la félicité parfaite. } }
+-\cosmeticPageBreak #'all
+-\pieceNoToc "EBBchoeur" "CHŒUR"
+-\cosmeticPageBreak #'all
+-\piece "EBCgavotte" "Gavotte"
+-\piece "EBDcanaries" "Canaries"
+-\air "EBElucindeChevalierUbalde" \markup { Lucinde, le Chevalier danois, Ubalde }
+-\cosmeticPageBreak #'all
+-\airTitre "EBFchoeur" \markup CHŒUR \markup { Chœur : \italic { Jamais dans ces beaux lieux notre attente n'est vaine. } }
+-\markup \titre \wordwrap-center {
+-  On reprend l'air \italic { Voici la charmante retraite }
+-  page \page-ref #'EBAlucinde "000" "?" \hspace #-1 .
+-}
+-\cosmeticPageBreak #'all
+-\air "EBGlucindeChevalierUbalde" \markup { Lucinde, le Chevalier danois, Ubalde }
+-%% scene III
+-\scene "Scène III" \markup \smallCaps { Ubalde, Le Chevalier Danois }
+-\piece "ECAprelude" "Prélude"
+-\air "ECBubaldeChevalier" \markup { Le Chevalier danois, Ubalde }
+-%% scene IV
+-\scene "Scène IV" \markup { \smallCaps Melisse, \smallCaps Ubalde, et \smallCaps { Le Chevalier Danois } }
+-\air "EDAmelisseUbaldeChevalier" \markup { Mélisse, Ubalde, le Chevalier danois }
+-\markup \titre \line \vcenter {
+-  PRÉLUDE
+-  \score {
+-    \dessus {
+-      \key do \major
+-      \time 2/2
+-      r8 sol''8 sol''8 fa''8 mi''8 sol''8 mi''8 fa''8
+-    }
+-    \layout {
+-      indent= \noindent
+-      ragged-right = ##t
+-    }
+-  }
+-  \line { etc page \page-ref #'ECAprelude "000" "?" \hspace #-1 . }
+-}
+-\air "EDBubaldeChevalier" \markup { Le Chevalier danois, Ubalde }
+-\markup \titre \line \vcenter {
+-  ENTR'ACTE
+-  \score {
+-    \dessus {
+-      \key do \major
+-      \time 6/4
+-      \partial 1
+-      sol''4 mi''4 fa''4 sol''4 |
+-      do''4 re''4 mi''4 fa''4 fa''4 mi''4 |
+-      \custosNote re''4
+-    }
+-    \layout {
+-      indent= \noindent
+-      ragged-right = ##t
+-    }
+-  }
+-  \line { page \page-ref #'EAFair "000" "?" \hspace #-1 . }
+-}
+-\actEnd \markup { FIN DU QUATRIÈME ACTE }
+-
+-%% Acte cinquième
+-%% scene I
+-\act "Acte Cinquième" "Scène Première" \markup \column {
+-  \fill-line { \line { Le théâtre change et représente le palais enchanté d'Armide. } }
+-  \fill-line { \line \smallCaps { Renaud, Armide. } }
+-}
+-\pieceNoToc "FAAritournelle" "Ritournelle"
+-\air "FABarmideRenaud" \markup { Armide, Renaud }
+-%% scene II (?)
+-\scene "Scène II" \markup \null
+-\piece "FBApassacaille" "Passacaille"
+-\air "FBBamant" \markup { Un amant fortuné, chœur : \italic { Les plaisirs ont choisi pour asile. } }
+-\cosmeticPageBreak #'all
+-\includeScore "FBCchoeur"
+-\cosmeticPageBreak #'all
+-\air "FBDritournelle" \markup Ritournelle
+-\includeScore "FBEritournelle"
+-\air "FBFamant" \markup { Un amant fortuné, chœur : \italic { C'est l'amour qui retient dans ses chaînes. } }
+-\cosmeticPageBreak #'all
+-\includeScore "FBGchoeur"
+-\cosmeticPageBreak #'all
+-\air "FBHritournelle" \markup Ritournelle
+-\includeScore "FBIritournelle"
+-\air "FBJamant" \markup { Un amant fortuné, chœur : \italic { Jeunes cœurs, tout vous est favorable. } }
+-\cosmeticPageBreak #'all
+-\includeScore "FBKchoeur"
+-\markup \titre \wordwrap-center {
+-  On reprend le premier récit et le premier couplet du chœur
+-  de la passacaille page \page-ref #'FBBamant "000" "?"
+-  jusques à ce mot \italic fin. Puis on joue la passacaille de violons
+-  page \page-ref #'FBApassacaille "000" "?" \hspace #-1 ,
+-  et on reprend encore le premier récit et le premier couplet du chœur.
+-}
+-\cosmeticPageBreak #'all
+-\air "FBLrenaud" \markup { Renaud : \italic { Allez, éloignez-vous de moi doux plaisirs. } }
+-%% scene III
+-\scene "Scène III" \markup \smallCaps { Renaud, Ubalde, le Chevalier Danois. }
+-\air "FCAprelude" \markup Prélude
+-\air "FCBrenaudUbaldeChevalier" \markup { Renaud, le Chevalier Danois, Ubalde }
+-%% scene IV
+-\scene "Scène IV" \markup \smallCaps { Armide, Renaud, Ubalde, le Chevalier Danois. }
+-\air "FDAarmideRenaudUbladeChevalier" \markup { Armide, Renaud, le Chevalier Danois, Ubalde }
+-%% scene V
+-\scene "Scène V" \markup { \smallCaps Armide, seule. }
+-\air "FEAarmide" \markup { Armide : \italic { Le perfide Renaud me fuit. } }
+-\air "FEBarmide" \markup { Armide : \italic { Traitre, attends, je le tiens, je tiens son cœur perfide. } }
+-\markup \titre \wordwrap-center {
+-  On reprend  le prélude ci-devant page \page-ref #'FCAprelude "000" "?"
+-  et on le joue très vite, et après on prend celui qui suit.
+-}
+-\air "FECritournelle" \markup Ritournelle
+-\actEnd \markup { FIN DU CINQUIÈME ET DERNIER ACTE. }
+diff --git c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/lwv71-taille.ly w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/lwv71-taille.ly
+deleted file mode 100644
+index 6cf127741c..0000000000
+--- c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/lwv71-taille.ly
++++ /dev/null
+@@ -1,7 +0,0 @@
+-\version "2.26.0"
+-
+-% Part taille with modern clefs, as -dpart=taille -dmodern-clefs of the
+-% Makefile set
+-#(ly:add-option 'part 'taille "Part to engrave")
+-#(ly:add-option 'modern-clefs #t "Use modern clefs")
+-\include "lwv71-part.ly"
+diff --git c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/lwv71.ly w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/lwv71.ly
+index c322fe5e83..e08d6bf230 100644
+--- c/ftp/LullyJB/LWV71/lwv71/lwv71-lys/lwv71.ly
++++ w/ftp/LullyJB/LWV71/lwv71/lwv71-lys/lwv71.ly
+@@ -1,4 +1,436 @@
+-\version "2.26.0"
++\header {
++  copyrightYear = "2006"
++  title = "Armide"
++  composer = "Jean Baptiste Lully"
++  poet = "Philippe Quinault"
++  opus = "LWV 71"
++  date = "1686"
++  notes = \markup \column {
++    \line { Documents originaux :}
++    \hspace #1
++    \wordwrap {
++      \italic Armide, tragédie lyrique mise en musique par Monsieur de Lully.
++      Christophe Ballard, Paris, 1686.
++      \with-url "http://www.library.unt.edu/music/lully/Armide.pdf"
++      \tiny \typewriter "http://www.library.unt.edu"
++    }
++  }
++}
+ 
+-% Score with the original clefs
+-\include "lwv71-score.ly"
++\include "common/common.ily"
++\include "LWV71/titling.ily"
++\currentOpus "LWV71" "Armide"
++%{
++#(define-public (include-score parser name)
++  (collect-music-for-book
++   (make-music 'Music
++    'page-marker #t
++    'page-label (string->symbol name)))
++  (add-toplevel-markup parser (markup #:box #:line ("Score" name)))
++  (make-music 'Music 'void #t))
++%}
++%%% Title page
++\markup \null
++
++%%% 2nd page: notes
++\pageBreak
++\markup \null
++
++%% Préface
++%{
++\pageBreak
++\markuplist \override-lines #'(baseline-skip . 2) \column-lines {
++  \act \line { Au Roi }
++  \vspace #2
++  \huge Sire,
++  \override-lines #'(baseline-skip . 1) \justified-lines {
++    De toutes les tragédies que j'ai mises en musique voici celle dont le public
++    a témoigné être le plus "satisfait :" c'est un spectacle où l'on court en
++    foule, et jusqu'ici on n'en a point vu qui ait reçu plus "d'applaudissements ;"
++    cependant, c'est de tous les ouvrages que j'ai faits celui que j'estime le
++    moins heureux, puisqu'il n'a pas encore eu l'avantage de paraître devant
++    Votre Majesté. Vos ordres, Sire, m'ont engagé d'y travailler avec soin et
++    avec "empressement :" un mal dangeureux dont j'ai été surpris n'a pas été
++    capable d'interrompre mon travail, et le désir ardent que j'avais de
++    l'achever dans le temps que Votre Majesté le souhaitait, m'a fait oublier
++    le péril où j'étais exposé, et m'a touché plus vivement que les plus
++    violentes douleurs que j'ai souffertes. Mais que me sert-il, Sire, d'avoir
++    fait tant d'efforts pour me hâter de Vous offrir ces nouveaux "concerts ?"
++    Votre Majesté ne s'est pas trouvée en état de les entendre, et Elle n'en
++    a voulu prendre d'autre plaisir que celui de les faire servir au
++    divertissement de Ses peuples. J'avouerai que les louanges de tout Paris
++    ne me siffisent "pas ;" ce n'est qu'à Vous, Sire, que je veux consacrer
++    toutes les productions de mon "génie ;" je ne puis aspirer à un moindre
++    prix qu'à la gloire de Vous plaire, et sans l'approbation de Votre Majesté,
++    je compte pour rien celle de tout le reste du mondre. Permettez, Sire, que
++    dans l'impatience où je suis de vous offrir cet opera, je vous le présente
++    sur le papier en attendant qu'il me soit permis de vous le faire voir sur
++    le théâtre, et souffrez que je me serve de cette occasion pour renouveler
++    la protestation d'être toute ma vie avec un zêle très ardent et un très
++    profond respect, Sire, de Votre Majesté.
++  }
++}
++%}
++
++%%% Table of contents
++\pageBreak
++\markuplist \table-of-contents
++
++%%% Prologue
++\prologue "Prologue"
++\piece "AAAouverture" "Ouverture"
++\air "AABgloireSagesse" \markup { La Gloire, la Sagesse : \italic { Tout doit céder dans l'univers à l'auguste Héros } }
++\cosmeticPageBreak #'all
++\air "AACchoeur" \markup { Chœur : \italic { Chantons la douceur de ses lois. } }
++\cosmeticPageBreak #'all
++\air "AADgloireSagesse" \markup { La Gloire, la Sagesse : \italic { D'une égale tendresse, nous aimons le même vainqueur. } }
++\cosmeticPageBreak #'all
++\air "AAEchoeur" \markup { Chœur : \italic { Dès qu'on le voit paraître, de quel cœur n'est-il point le maître ? } }
++\cosmeticPageBreak #'all
++\piece "AAFentree" "Entrée"
++\piece "AAGmenuet" "Menuet"
++\piece "AAHrondeau" "Rondeau"
++\piece "AAIprelude" "Prélude"
++\air "AAJgloireSagesse" \markup { La Gloire, la Sagesse : \italic { Suivons notre Héros, que rien ne nous sépare. } }
++\air "AAKchoeur" \markup { Chœur : \italic { Que l'éclat de son nom s'étende au bout du monde. } }
++\cosmeticPageBreak #'all
++\piece "AALentree" "Entrée"
++\includeScore "AAMmenuet"
++\piece "AANmenuet" "Menuet"
++\air "AAOdeuxVoix" \markup \italic { Que dans le temple de Mémoire son nom soit pour jamais gravé. }
++\pieceNoToc "AAPchoeur" "CHŒUR"
++\actEnd \markup { FIN DU PROLOGUE }
++
++%% Acte premier
++%% scene I
++\act "Acte Premier" "Scène Première" \markup \smallCaps { Armide, Phenice, Sidonie }
++\air "BAAritournelle" \markup Ritournelle
++\air "BABarmidePheniceSidonie" \markup { Armide, Phénice, Sidonie }
++\includeScore "BACarmideSidonie"
++%% scene II
++\scene "Scène II" \markup \wordwrap-center {
++  \smallCaps Hidraot, suite d'Hidraot,
++  \smallCaps Armide, \smallCaps Phenice,
++  \smallCaps Sidonie
++}
++\air "BBAarmideHidraot" \markup { Armide, Hidraot }
++%% scene III
++\scene "Scène III" \markup \null
++\air "BCAritournelle" \markup Ritournelle
++\air "BCBhidraot" \markup { Hidraot, chœur : \italic { Armide est encor plus aimable Qu'elle n'est redoutable. } }
++\pieceNoToc "BCCchoeur" "CHŒUR"
++\piece "BCDrondeau" "Rondeau"
++\air "BCEphenice" \markup { Phénice, chœur : \italic { Suivons Armide, et chantons sa victoire. } }
++\pieceNoToc "BCFchoeur" "CHŒUR EN RONDEAU"
++\includeScore "BCGphenice"
++\markup \titre \line {
++  On reprend deux fois le chœur du rondeau
++  page \page-ref #'BCFchoeur "00" "?" \hspace #-1 .
++}
++\includeScore "BCHphenice"
++\markup \titre \wordwrap-center {
++  On reprend encore deux fois le même chœur du rondeau
++  page \page-ref #'BCFchoeur "00" "?"
++  et l'on joue la première sarabande
++  page \page-ref #'BCDrondeau "00" "?" \hspace #-1 .
++  Et ensuite la sarabande en bémol
++  page \page-ref #'BCIsarabande "00" "?" \hspace #-1 .
++}
++\piece "BCIsarabande" "Sarabande"
++\air "BCJsidonie" \markup { Sidonie, chœur : \italic { Que la douceur d'un triomphe est extrême. } }
++\pieceNoToc "BCKchoeur" "CHŒUR EN RONDEAU"
++\includeScore "BCLsidonie"
++\markup \titre \line {
++  On reprend deux fois le chœur en rondeau
++  page \page-ref #'BCKchoeur "00" "?" \hspace #-1 .
++}
++\includeScore "BCMsidonie"
++\markup \titre \wordwrap-center {
++  On reprend encore deux fois le chœur ci-dessus
++  \page-ref #'BCKchoeur "00" "?" \hspace #-1 .
++  Et ensuite la sarabande en bémol
++  \page-ref #'BCIsarabande "00" "?" \hspace #-1 .
++}
++%% scene IV
++\scene "Scène IV" \markup { \smallCaps Aronte, et les acteurs de la scène précédente. }
++\air "BDAarmideHidraotAronte" \markup { Aronte, Armide, Hidraot : \italic { Ô Ciel, ô disgrâce cruelle ! } }
++\air "BDBarmideHidraot" \markup { Armide, Hidraot, chœur : \italic { Poursuivons jusqu'au trépas. } }
++\pieceNoToc "BDCchoeur" "CHŒUR"
++\markup \titre \fill-line {
++  \line \vcenter {
++    "ENTR'ACTE"
++    \score {
++      \dessus { mi''4 mi''8 do''8 sol''4. sol''8 | sol''1 | }
++      \layout { indent= \noindent ragged-right = ##t }
++    }
++    \line { page \page-ref #'BCAritournelle "00" "?" \hspace #-1 . }
++  }
++}
++\actEnd \markup { FIN DU PREMIER ACTE }
++
++%% Acte second
++%% scene I
++\act "Acte Second" "Scène Première" \markup \column {
++  \fill-line { "Le théâtre change et représente une île agréable." }
++  \fill-line { \line \smallCaps { Artemidore, Renaud. } }
++}
++\air "CAArenaudArtemidore" \markup { Artemidore, Renaud }
++%% scene II
++\scene "Scène II" \markup \smallCaps { Hidraot, Armide }
++\air "CBAarmideHidraot" \markup { Armide, Hidraot }
++\includeScore "CBBarmideHidraot"
++%% scene III
++\scene "Scène III" \markup { \smallCaps Renaud, seul. }
++\air "CCArenaud" \markup Renaud
++%% scene IV
++\scene "Scène IV" \markup \column {
++  \fill-line { "Une nymphe des eaux." }
++  \fill-line { "Troupe de bergers et bergères héroïques." }
++}
++\air "CDAnymphe" \markup { Une Nymphe : \italic { Ah, temps heureux où l'on sait plaire. } }
++\pieceNoToc "CDBprelude" "PRÉLUDE"
++\airTitre "CDCchoeur" \markup { CHŒUR DE BERGERS ET BERGÈRES HÉROÏQUES }
++\markup { Chœur : \italic { Ah ! quelle erreur, quelle folie ! } }
++\piece "CDDair" "Premier Air"
++\piece "CDEair" "Second Air"
++\air "CDFbergere" \markup { Une bergère héroïque : \italic { On s'étonnerait moins que la saison nouvelle } }
++\markup \titre \wordwrap-center {
++  On reprend le second air en bémol page \page-ref #'CDEair "000" "?" \hspace #-1 .
++  Et après le premier en bécarre page \page-ref #'CDDair "000" "?" \hspace #-1 .
++  puis la Bergère chante ce qui suit sur la finale de l'air.
++}
++\air "CDGbergere" \markup { Une bergère héroïque : \italic { Laissons au tendre amour la jeunesse en partage. } }
++\markup \titre \column {
++  \wordwrap-center {
++    On reprend le petit chœur \italic { Ah ! quelle erreur ! } etc
++    page \page-ref #'CDCchoeur "000" "?" \hspace #-1 .
++  }
++  \fill-line {
++    \score {
++      \basse {
++        \key sol \major
++        \time 4/4
++        sol,2_"Fin du chœur" sol4 ~ sol16 la16 sol16 fad16 |
++        mi1 | \custosNote mi4
++      }
++      \layout {
++        indent= \noindent
++        ragged-right = ##t
++      }
++    }
++  }
++}
++%% scene V
++\scene "Scène V" \markup {
++  \smallCaps Armide, \smallCaps Renaud endormi.
++}
++\air "CEAritournelle" \markup Ritournelle
++\air "CEBarmide" \markup { Armide : \italic { Enfin, il est en ma puissance. } }
++\air "CECritournelle" \markup Ritournelle
++\air "CEDarmide" \markup { Armide : \italic { Venez seconder mes désir. } }
++\noPageBreak
++\markup \titre \column {
++  \fill-line {
++    \line \vcenter {
++      ENTR'ACTE
++      \score {
++        \dessus {
++          la''4. mi''8 do''4 la'4 |
++          fa''4. fa''8 fa''4. sol''8 |
++          \custosNote mi''4
++        }
++        \layout {
++          indent= \noindent
++          ragged-right = ##t
++        }
++      }
++      etc,
++    }
++  }
++  \fill-line {
++    \line { comme au Prologue page \page-ref #'AAFentree "000" "?" \hspace #-1 . }
++  }
++}
++\actEnd \markup { "FIN DU SECOND ACTE" }
++
++%% Acte troisième
++%% scene I
++\act "Acte Troisième" "Scène Première" \markup \column {
++  \fill-line { \line { Le théâtre change et représente un désert. } }
++  \fill-line { \line { \smallCaps Armide, seule. } }
++}
++\air "DAAarmide" \markup { Armide : \italic { Ah, si la liberté doit m'être ravie. } }
++%% scene II
++\scene "Scène II" \markup \smallCaps { Armide, Phenice, Sidonie }
++\air "DBAarmidePheniceSidonie" \markup { Armide, Phénice, Sidonie : \italic { Que ne peut point votre art. } }
++%% scene III
++\scene "Scène III" \markup { \smallCaps Armide, seule. }
++\air "DCAarmide" \markup { Armide : \italic { Venez, Haine implacable. } }
++%% scene IV
++\scene "Scène IV" \markup \wordwrap-center { \smallCaps Armide, \smallCaps { La Haine, } Suite de la Haine. }
++\air "DDAhaine" \markup { La Haine, chœur : \italic { Plus on connait l'Amour et plus on le déteste. } }
++\pieceNoToc "DDBchoeur" "CHŒUR"
++\air "DDCritournelle" \markup Ritournelle
++\air "DDDhaine" \markup { La Haine, chœur : \italic { Amour, sors pour jamais d'un cœur qui te chasse. } }
++\includeScore "DDEchoeur"
++\piece "DDFair" "Air"
++\score {
++  \basse {
++    \time 2/2
++    fa,2_"Fin de l'entrée" ~ fa,8 sol,8 fa,8 mi,8 |
++    \custosNote re,4
++  }
++  \layout {
++    indent= \noindent
++    ragged-right = ##t
++  }
++}
++\air "DDGarmideHaine" \markup { La Haine, Armide }
++\noPageBreak
++\markup \titre \fill-line {
++  \line \vcenter {
++    ENTR'ACTE
++    \score {
++      \dessus {
++        \key fa \major
++        \time 6/4
++        \partial 4
++        do''4 |
++        fa'4 sol'4 la'4 sib'4 sol'4 do''4 |
++        \custosNote la'4
++      }
++      \layout {
++        indent= \noindent
++        ragged-right = ##t
++      }
++    }
++    \line { page \page-ref #'DDFair "000" "?" \hspace #-1 . }
++  }
++}
++\actEnd \markup { FIN DU TROISIÈME ACTE }
++
++%% Acte quatrième
++%% scene I
++\act "Acte Quatrième" "Scène Première" \markup \smallCaps { Ubalde, Le Chevalier Danois }
++\air "EAAprelude" \markup Prélude
++\air "EABubaldeChevalier" \markup { Ubalde, le Chevalier danois : \italic { Nous ne trouvons partout que des gouffres ouverts. } }
++\air "EACubalde" \markup { Ubalde : \italic { Celui qui nous envoie a prévu ce danger. } }
++\markup \titre \wordwrap-center {
++  On reprend le prélude du commencement du quatrième acte
++  page \page-ref #'EAAprelude "000" "?" \hspace #-1 .
++}
++\air "EADchevalier" \markup { Le Chevalier danois : \italic { Allons chercher Renaud. } }
++\air "EAEubaldeChevalier" \markup { Ubalde, le Chevalier danois : \italic { Redoublons nos soins. } }
++\piece "EAFair" "Air"
++%% scene II
++\scene "Scène II" \markup { \smallCaps Lucinde, \smallCaps Ubalde, et \smallCaps { Le Chevalier Danois } }
++\air "EBAlucinde" \markup { Lucinde, chœur : \italic { Voici la charmante retraite de la félicité parfaite. } }
++\cosmeticPageBreak #'all
++\pieceNoToc "EBBchoeur" "CHŒUR"
++\cosmeticPageBreak #'all
++\piece "EBCgavotte" "Gavotte"
++\piece "EBDcanaries" "Canaries"
++\air "EBElucindeChevalierUbalde" \markup { Lucinde, le Chevalier danois, Ubalde }
++\cosmeticPageBreak #'all
++\airTitre "EBFchoeur" \markup CHŒUR \markup { Chœur : \italic { Jamais dans ces beaux lieux notre attente n'est vaine. } }
++\markup \titre \wordwrap-center {
++  On reprend l'air \italic { Voici la charmante retraite }
++  page \page-ref #'EBAlucinde "000" "?" \hspace #-1 .
++}
++\cosmeticPageBreak #'all
++\air "EBGlucindeChevalierUbalde" \markup { Lucinde, le Chevalier danois, Ubalde }
++%% scene III
++\scene "Scène III" \markup \smallCaps { Ubalde, Le Chevalier Danois }
++\piece "ECAprelude" "Prélude"
++\air "ECBubaldeChevalier" \markup { Le Chevalier danois, Ubalde }
++%% scene IV
++\scene "Scène IV" \markup { \smallCaps Melisse, \smallCaps Ubalde, et \smallCaps { Le Chevalier Danois } }
++\air "EDAmelisseUbaldeChevalier" \markup { Mélisse, Ubalde, le Chevalier danois }
++\markup \titre \line \vcenter {
++  PRÉLUDE
++  \score {
++    \dessus {
++      \key do \major
++      \time 2/2
++      r8 sol''8 sol''8 fa''8 mi''8 sol''8 mi''8 fa''8
++    }
++    \layout {
++      indent= \noindent
++      ragged-right = ##t
++    }
++  }
++  \line { etc page \page-ref #'ECAprelude "000" "?" \hspace #-1 . }
++}
++\air "EDBubaldeChevalier" \markup { Le Chevalier danois, Ubalde }
++\markup \titre \line \vcenter {
++  ENTR'ACTE
++  \score {
++    \dessus {
++      \key do \major
++      \time 6/4
++      \partial 1
++      sol''4 mi''4 fa''4 sol''4 |
++      do''4 re''4 mi''4 fa''4 fa''4 mi''4 |
++      \custosNote re''4
++    }
++    \layout {
++      indent= \noindent
++      ragged-right = ##t
++    }
++  }
++  \line { page \page-ref #'EAFair "000" "?" \hspace #-1 . }
++}
++\actEnd \markup { FIN DU QUATRIÈME ACTE }
++
++%% Acte cinquième
++%% scene I
++\act "Acte Cinquième" "Scène Première" \markup \column {
++  \fill-line { \line { Le théâtre change et représente le palais enchanté d'Armide. } }
++  \fill-line { \line \smallCaps { Renaud, Armide. } }
++}
++\pieceNoToc "FAAritournelle" "Ritournelle"
++\air "FABarmideRenaud" \markup { Armide, Renaud }
++%% scene II (?)
++\scene "Scène II" \markup \null
++\piece "FBApassacaille" "Passacaille"
++\air "FBBamant" \markup { Un amant fortuné, chœur : \italic { Les plaisirs ont choisi pour asile. } }
++\cosmeticPageBreak #'all
++\includeScore "FBCchoeur"
++\cosmeticPageBreak #'all
++\air "FBDritournelle" \markup Ritournelle
++\includeScore "FBEritournelle"
++\air "FBFamant" \markup { Un amant fortuné, chœur : \italic { C'est l'amour qui retient dans ses chaînes. } }
++\cosmeticPageBreak #'all
++\includeScore "FBGchoeur"
++\cosmeticPageBreak #'all
++\air "FBHritournelle" \markup Ritournelle
++\includeScore "FBIritournelle"
++\air "FBJamant" \markup { Un amant fortuné, chœur : \italic { Jeunes cœurs, tout vous est favorable. } }
++\cosmeticPageBreak #'all
++\includeScore "FBKchoeur"
++\markup \titre \wordwrap-center {
++  On reprend le premier récit et le premier couplet du chœur
++  de la passacaille page \page-ref #'FBBamant "000" "?"
++  jusques à ce mot \italic fin. Puis on joue la passacaille de violons
++  page \page-ref #'FBApassacaille "000" "?" \hspace #-1 ,
++  et on reprend encore le premier récit et le premier couplet du chœur.
++}
++\cosmeticPageBreak #'all
++\air "FBLrenaud" \markup { Renaud : \italic { Allez, éloignez-vous de moi doux plaisirs. } }
++%% scene III
++\scene "Scène III" \markup \smallCaps { Renaud, Ubalde, le Chevalier Danois. }
++\air "FCAprelude" \markup Prélude
++\air "FCBrenaudUbaldeChevalier" \markup { Renaud, le Chevalier Danois, Ubalde }
++%% scene IV
++\scene "Scène IV" \markup \smallCaps { Armide, Renaud, Ubalde, le Chevalier Danois. }
++\air "FDAarmideRenaudUbladeChevalier" \markup { Armide, Renaud, le Chevalier Danois, Ubalde }
++%% scene V
++\scene "Scène V" \markup { \smallCaps Armide, seule. }
++\air "FEAarmide" \markup { Armide : \italic { Le perfide Renaud me fuit. } }
++\air "FEBarmide" \markup { Armide : \italic { Traitre, attends, je le tiens, je tiens son cœur perfide. } }
++\markup \titre \wordwrap-center {
++  On reprend  le prélude ci-devant page \page-ref #'FCAprelude "000" "?"
++  et on le joue très vite, et après on prend celui qui suit.
++}
++\air "FECritournelle" \markup Ritournelle
++\actEnd \markup { FIN DU CINQUIÈME ET DERNIER ACTE. }

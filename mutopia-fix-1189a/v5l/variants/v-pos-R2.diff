@@ -1,0 +1,13 @@
+diff --git c/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly w/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly
+index 4ca4df2686..171360d774 100644
+--- c/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly
++++ w/ftp/RachmaninoffS/O23/rach-prelude23-01/rach-prelude23-01.ly
+@@ -252,7 +252,7 @@ LHgraceA = {
+ }
+ 
+ LHgraceB = {
+-  \graceStyle
++  \graceStyle \once \override Slur.positions = #'(0 . 0)
+   \absolute \scaleDurations 1/3 { \oD d,16\p[^( a, fis] }
+   \noGraceStyle
+ }

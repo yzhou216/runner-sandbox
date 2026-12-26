@@ -1,0 +1,12 @@
+diff --git i/ftp/BachJS/BWV542/bwv542/bwv542.ly w/ftp/BachJS/BWV542/bwv542/bwv542.ly
+index 466c90d533..3aeeafcda6 100644
+--- i/ftp/BachJS/BWV542/bwv542/bwv542.ly
++++ w/ftp/BachJS/BWV542/bwv542/bwv542.ly
+@@ -32,7 +32,6 @@
+   ragged-last-bottom = ##f
+ }
+ 
+-#(set-default-paper-size "a4" 'landscape)
+ diffdot           = { \override Staff.NoteCollision #'merge-differently-dotted = ##t }
+ forceshift        = { \once \override NoteColumn #'force-hshift = #1 }
+ halsdown          = { \voiceTwo }

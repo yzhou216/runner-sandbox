@@ -1,0 +1,16 @@
+diff --git c/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily i/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily
+index 08bc4ff999..6a71da32f1 100644
+--- c/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily
++++ i/ftp/BachJS/BWV36b/bwv0036b/bwv0036b-lys/parts/bwv0036b_01.ily
+@@ -1188,9 +1188,9 @@ trebKeybA = \relative fis'' {
+   \tuplet 3/2 { cis'16[ b \modTie ais_~ }
+   <ais fis'>8] b16 ais gis fis fis' d e8 | % 52
+   d8 cis d ais b b | % 53
+-  \tuplet 3/2 { b16[ a g~ } <g b e>8] r4 r8 b8 | % 54
++  \tuplet 3/2 { b16[ a g_~ } <g b e>8] r4 r8 b8 | % 54
+   g'4 cis,8 d e a, | % 55
+-  \tuplet 3/2 { a16[ g fis~ } <fis a d>8] r4 r | % 56
++  \tuplet 3/2 { a16[ g fis_~ } <fis a d>8] r4 r | % 56
+   r16 b16 cis d e fis g ais \tuplet 3/2 { b16 ais gis } cis16 gis | % 57
+   \tuplet 3/2 { ais16[ b cis } <ais, cis fis>8] ais16 b cis d
+   \tuplet 3/2 { e16[ d \modTie cis_~ } <cis fis>8] | % 58

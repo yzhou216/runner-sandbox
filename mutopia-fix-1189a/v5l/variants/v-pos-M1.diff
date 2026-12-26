@@ -1,0 +1,86 @@
+diff --git c/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/book-titling.ily w/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/book-titling.ily
+index ccd67a1ffb..b36cadb62f 100644
+--- c/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/book-titling.ily
++++ w/ftp/PorporaN/Semiramide_riconosciuta/Semiramide_riconosciuta-lys/book-titling.ily
+@@ -74,7 +74,7 @@ Example:
+ %%% Utility markups
+ 
+ %% vertical space skip
+-#(define-markup-command (vskip layout props amount) (number?)
++#(define-markup-command (vspace layout props amount) (number?)
+    "This produces a invisible object taking vertical space."
+    (let ((amount (* amount 3.0)))
+      (if (> amount 0)
+@@ -172,21 +172,21 @@ Example:
+ %%%
+ \paper {
+   bookTitleMarkup = \markup \when-property #'header:title \column {
+-  \vskip #6
++  \combine \null \vspace #6
+   \fill-line { \fontsize #8 \italic \fromproperty #'header:composer
+ }
+-\vskip #1
++\combine \null \vspace #1
+ \fill-line { \fontsize #8 \italic \fromproperty #'header:poet }
+-\vskip #6
++\combine \null \vspace #6
+ \fill-line { \fontsize #10 \fromproperty #'header:title }
+-\vskip #6
++\combine \null \vspace #6
+ \fill-line { \postscript "-20 0 moveto 40 0 rlineto stroke" }
+-\vskip #6
++\combine \null \vspace #6
+ \fill-line { \fontsize #5 \fromproperty #'header:date }
+-\vskip #1
++\combine \null \vspace #1
+ \fill-line {
+   \when-property #'header:arrangement \column {
+-    \vskip #5
++    \combine \null \vspace #5
+     \fill-line { \fontsize #3 \fromproperty #'header:arrangement }
+   }
+ }
+@@ -206,9 +206,9 @@ scoreTitleMarkup = \markup \null
+                                         default))))
+ \paper {
+   tocTitleMarkup = \markup \column {
+-    \vskip #2
++    \combine \null \vspace #2
+     \fontsize #6 \fill-line { \paper-prop #'tocTitle "TABLE OF CONTENTS" }
+-    \vskip #2
++    \combine \null \vspace #2
+   }
+   tocPieceMarkup = \markup \fill-line {
+     \line-width-ratio #0.7 \fill-line {
+@@ -220,9 +220,9 @@ scoreTitleMarkup = \markup \null
+     \fill-line { \fromproperty #'toc:text }
+   }
+   tocChapterMarkup = \markup \large \italic \column {
+-    \vskip #1
++    \combine \null \vspace #1
+     \fontsize #2 \fill-line { \fromproperty #'toc:text }
+-    \vskip #1
++    \combine \null \vspace #1
+   }
+ }
+ 
+@@ -368,14 +368,14 @@ scoreTitleMarkup = \markup \null
+ 
+ #(define-markup-command (chapter-title layout props title) (markup?)
+    (interpret-markup layout props
+-                     (markup #:column (#:vskip 3
+-                                               #:pad-markup 3 #:fill-line (#:fontsize 5 title)))))
++                     (markup #:column (#:vspace 3
++                                                #:pad-markup 3 #:fill-line (#:fontsize 5 title)))))
+ 
+ #(define-markup-command (section-title layout props title) (markup?)
+    (interpret-markup layout props
+-                     (markup #:column (#:vskip 1
+-                                               #:fill-line (#:fontsize 3 title)
+-                                               #:vskip 1))))
++                     (markup #:column (#:vspace 1
++                                                #:fill-line (#:fontsize 3 title)
++                                                #:vspace 1))))
+ 
+ #(define-markup-command (piece-title layout props title) (markup?)
+    (interpret-markup layout props
