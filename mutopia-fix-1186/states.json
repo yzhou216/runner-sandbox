@@ -4435,5 +4435,68 @@
   "parent": "magnetic-2-69ab8ba",
   "patch": "patches/bk16-mag-k1.patch",
   "head": false
+ },
+ {
+  "state": "v16-dvs-base",
+  "sha": "5e06df9f64a3612653f0a49a1145484961cdfe0f",
+  "piece": "DvorakA/O70/DvorakSYMPH7",
+  "kind": "variant",
+  "parent": "DvorakSYMPH7-112-5e06df9",
+  "patch": "patches/v16-dvs-base.patch",
+  "head": false
+ },
+ {
+  "state": "v16-dvs-local",
+  "sha": "5e06df9f64a3612653f0a49a1145484961cdfe0f",
+  "piece": "DvorakA/O70/DvorakSYMPH7",
+  "kind": "variant",
+  "parent": "v16-dvs-base",
+  "patch": "patches/v16-dvs-local.patch",
+  "head": false
+ },
+ {
+  "state": "v16-dvs-pmag",
+  "sha": "5e06df9f64a3612653f0a49a1145484961cdfe0f",
+  "piece": "DvorakA/O70/DvorakSYMPH7",
+  "kind": "variant",
+  "parent": "v16-dvs-base",
+  "patch": "patches/v16-dvs-pmag.patch",
+  "head": false
+ },
+ {
+  "state": "v16-dvs-pit",
+  "sha": "5e06df9f64a3612653f0a49a1145484961cdfe0f",
+  "piece": "DvorakA/O70/DvorakSYMPH7",
+  "kind": "variant",
+  "parent": "v16-dvs-base",
+  "patch": "patches/v16-dvs-pit.patch",
+  "head": false
+ },
+ {
+  "state": "v16-dvs-pboth",
+  "sha": "5e06df9f64a3612653f0a49a1145484961cdfe0f",
+  "piece": "DvorakA/O70/DvorakSYMPH7",
+  "kind": "variant",
+  "parent": "v16-dvs-base",
+  "patch": "patches/v16-dvs-pboth.patch",
+  "head": false
+ },
+ {
+  "state": "v16-dvs-ppt",
+  "sha": "5e06df9f64a3612653f0a49a1145484961cdfe0f",
+  "piece": "DvorakA/O70/DvorakSYMPH7",
+  "kind": "variant",
+  "parent": "v16-dvs-base",
+  "patch": "patches/v16-dvs-ppt.patch",
+  "head": false
+ },
+ {
+  "state": "v16-dvs-bpp",
+  "sha": "5e06df9f64a3612653f0a49a1145484961cdfe0f",
+  "piece": "DvorakA/O70/DvorakSYMPH7",
+  "kind": "variant",
+  "parent": "v16-dvs-base",
+  "patch": "patches/v16-dvs-bpp.patch",
+  "head": false
  }
 ]
