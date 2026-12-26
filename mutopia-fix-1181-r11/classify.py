@@ -11,7 +11,13 @@ or flag, ledger lines and the note heads and stems they belong to, the
 note heads of one stem, unisons that LilyPond merges (same extent), slur
 ends at the stem of a bound note, bar lines and span bars, and the
 system start delimiters.  Digits and string numbers whose centre lies inside a
-staff may cross its lines; ties may touch their own note heads.  Every other contact is a collision, with no area
+staff may cross its inner lines; one that reaches an outer line counts from
+inside as from outside.  Ties may touch their own note heads.  Two note
+heads a second apart that stand side by side, as on the two sides of a stem,
+are normal, and so are ties, slurs, and other spanners (hairpins, text
+spanner dashes, pedal brackets, trill and ottava lines) that cross bar lines
+or span bars; the text of a text spanner is not, and a contact of a text
+spanner taller than 0.8 points is taken as its text.  Every other contact is a collision, with no area
 threshold.  Slurs, phrasing slurs, and ties are classes of their own.
 
 Writes OUTDIR/collisions.tsv (one line per collision), counts.tsv (per
@@ -42,6 +48,10 @@ CROSS_OK = {"Stem", "Beam", "Slur", "PhrasingSlur", "Tie", "VoiceFollower", "Gli
 DIGITS = {"Fingering", "StringNumber", "TupletNumber", "StrokeFinger"}
 SYSTEM_START = {"SystemStartBar", "SystemStartBrace", "SystemStartBracket", "SystemStartSquare"}
 CURVES = {"Slur", "PhrasingSlur", "Tie", "LaissezVibrerTie", "RepeatTie"}
+SPANNERS = CURVES | {"Hairpin", "DynamicTextSpanner", "TextSpanner", "TrillSpanner",
+                     "OttavaBracket", "PianoPedalBracket", "Glissando", "VoiceFollower",
+                     "TupletBracket", "LigatureBracket", "HorizontalBracket", "VoltaBracket",
+                     "BassFigureContinuation", "LyricExtender", "DurationLine"}
 
 
 def grob(fields):
@@ -51,7 +61,7 @@ def grob(fields):
                 ext=(x0, y0, x1, y1))
 
 
-def verdict(a, b):
+def verdict(a, b, box=None):
     na, nb = a["name"], b["name"]
     pair = {na, nb}
     if na == "Page" and nb == "Page":
@@ -65,6 +75,10 @@ def verdict(a, b):
             # outside, is a collision
             cy = (other["ext"][1] + other["ext"][3]) / 2
             if staff["ext"][1] <= cy <= staff["ext"][3]:
+                # Inside the staff, a digit may cross the inner lines only
+                tol = (staff["ext"][3] - staff["ext"][1]) / 16
+                if box and (box[1] <= staff["ext"][1] + tol or box[3] >= staff["ext"][3] - tol):
+                    return None
                 return "normal:digits-in-staff"
             return None
         if on in STAFF_OK and (on in CROSS_OK or other["vag"] == staff["vag"]):
@@ -97,9 +111,20 @@ def verdict(a, b):
             overlap = min(a["ext"][3], b["ext"][3]) - max(a["ext"][1], b["ext"][1])
             if overlap < 0.25 * h:
                 return "normal:column-third"
+        # Heads a second apart side by side, as on the two sides of a stem
+        h = min(a["ext"][3] - a["ext"][1], b["ext"][3] - b["ext"][1])
+        w = min(a["ext"][2] - a["ext"][0], b["ext"][2] - b["ext"][0])
+        dy = abs((a["ext"][1] + a["ext"][3]) / 2 - (b["ext"][1] + b["ext"][3]) / 2)
+        ox = min(a["ext"][2], b["ext"][2]) - max(a["ext"][0], b["ext"][0])
+        if 0.3 * h <= dy <= 0.7 * h and ox < 0.35 * w:
+            return "normal:second"
         return None
-    if pair & CURVES and pair & {"BarLine", "SpanBar"} and len(pair) == 2:
-        return "noted:curve-crosses-bar-line"
+    if pair & SPANNERS and pair & {"BarLine", "SpanBar"} and len(pair) == 2:
+        # The text of a text spanner is not a line: only a contact no taller
+        # than a dash (0.8 points) is the line crossing the bar line
+        if pair & {"DynamicTextSpanner", "TextSpanner"} and box and box[3] - box[1] > 0.8:
+            return None
+        return "normal:spanner-crosses-bar-line"
     if na == nb and na in ("Dots", "Stem", "Flag", "Rest", "Accidental") and all(abs(p - q) < 0.05 for p, q in zip(a["ext"], b["ext"])):
         return "normal:merged"
     if pair == {"Tie", "NoteHead"}:
@@ -141,7 +166,7 @@ def main():
                     a, b = grob(r[9:21]), grob(r[21:33])
                     if a["name"] > b["name"]:
                         a, b = b, a
-                    v = verdict(a, b)
+                    v = verdict(a, b, [float(x) for x in box])
                     pdf = label
                     counts[(pdf, a["name"], b["name"], v or "collision")] += 1
                     if v is None:
