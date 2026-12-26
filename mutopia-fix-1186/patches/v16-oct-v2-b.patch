@@ -1,0 +1,13 @@
+diff --git i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/violin2_1.ly w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/violin2_1.ly
+index c86c228a36..4802a5e4dc 100644
+--- i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/violin2_1.ly
++++ w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/violin2_1.ly
+@@ -180,7 +180,7 @@ SecondViolinFirstMovement =
+     r f-.( f-. f-.) |
+     r e-.( e-. e-.) |
+     r4 f\dim-.( r f-.) |
+-    r2 b,(\!_\markup{\dynamic {pp} \bold\italic\whiteout "con espress."} |
++    r2 b,(\!_\markup{\dynamic {pp} \italic\whiteout "con espress."} |
+     r c) |
+     R1*9 |
+     r4 ees,\p( f g |

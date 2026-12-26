@@ -4309,5 +4309,131 @@
   "parent": "pg-dvc-base",
   "patch": "patches/pg-dvc-nobr.patch",
   "head": false
+ },
+ {
+  "state": "v16-dan-hs03",
+  "sha": "255615314ee21ac07a3d4cf4d406f4c990cc6a8f",
+  "piece": "DandrieuJ/Dandrieu_Offertoire",
+  "kind": "variant",
+  "parent": "Dandrieu_Offertoire-2-2556153",
+  "patch": "patches/v16-dan-hs03.patch",
+  "head": false
+ },
+ {
+  "state": "v16-oct-v2-d",
+  "sha": "6f9aad1940a420023c16923bca8bcef98230cb01",
+  "piece": "Mendelssohn-BartholdyF/O20/MendelssohnOctet",
+  "kind": "variant",
+  "parent": "MendelssohnOctet-9-6f9aad1",
+  "patch": "patches/v16-oct-v2-d.patch",
+  "head": false
+ },
+ {
+  "state": "v16-oct-v2-b",
+  "sha": "6f9aad1940a420023c16923bca8bcef98230cb01",
+  "piece": "Mendelssohn-BartholdyF/O20/MendelssohnOctet",
+  "kind": "variant",
+  "parent": "MendelssohnOctet-9-6f9aad1",
+  "patch": "patches/v16-oct-v2-b.patch",
+  "head": false
+ },
+ {
+  "state": "v16-oct-v2-i",
+  "sha": "6f9aad1940a420023c16923bca8bcef98230cb01",
+  "piece": "Mendelssohn-BartholdyF/O20/MendelssohnOctet",
+  "kind": "variant",
+  "parent": "MendelssohnOctet-9-6f9aad1",
+  "patch": "patches/v16-oct-v2-i.patch",
+  "head": false
+ },
+ {
+  "state": "v16-oct-v2-bi",
+  "sha": "6f9aad1940a420023c16923bca8bcef98230cb01",
+  "piece": "Mendelssohn-BartholdyF/O20/MendelssohnOctet",
+  "kind": "variant",
+  "parent": "MendelssohnOctet-9-6f9aad1",
+  "patch": "patches/v16-oct-v2-bi.patch",
+  "head": false
+ },
+ {
+  "state": "v16-oct-v1-d",
+  "sha": "6f9aad1940a420023c16923bca8bcef98230cb01",
+  "piece": "Mendelssohn-BartholdyF/O20/MendelssohnOctet",
+  "kind": "variant",
+  "parent": "MendelssohnOctet-9-6f9aad1",
+  "patch": "patches/v16-oct-v1-d.patch",
+  "head": false
+ },
+ {
+  "state": "v16-oct-v1-b",
+  "sha": "6f9aad1940a420023c16923bca8bcef98230cb01",
+  "piece": "Mendelssohn-BartholdyF/O20/MendelssohnOctet",
+  "kind": "variant",
+  "parent": "MendelssohnOctet-9-6f9aad1",
+  "patch": "patches/v16-oct-v1-b.patch",
+  "head": false
+ },
+ {
+  "state": "v16-oct-v1-i",
+  "sha": "6f9aad1940a420023c16923bca8bcef98230cb01",
+  "piece": "Mendelssohn-BartholdyF/O20/MendelssohnOctet",
+  "kind": "variant",
+  "parent": "MendelssohnOctet-9-6f9aad1",
+  "patch": "patches/v16-oct-v1-i.patch",
+  "head": false
+ },
+ {
+  "state": "v16-oct-v1-bi",
+  "sha": "6f9aad1940a420023c16923bca8bcef98230cb01",
+  "piece": "Mendelssohn-BartholdyF/O20/MendelssohnOctet",
+  "kind": "variant",
+  "parent": "MendelssohnOctet-9-6f9aad1",
+  "patch": "patches/v16-oct-v1-bi.patch",
+  "head": false
+ },
+ {
+  "state": "v16-oct-c2-b",
+  "sha": "6f9aad1940a420023c16923bca8bcef98230cb01",
+  "piece": "Mendelssohn-BartholdyF/O20/MendelssohnOctet",
+  "kind": "variant",
+  "parent": "MendelssohnOctet-9-6f9aad1",
+  "patch": "patches/v16-oct-c2-b.patch",
+  "head": false
+ },
+ {
+  "state": "v16-oct-c2-i",
+  "sha": "6f9aad1940a420023c16923bca8bcef98230cb01",
+  "piece": "Mendelssohn-BartholdyF/O20/MendelssohnOctet",
+  "kind": "variant",
+  "parent": "MendelssohnOctet-9-6f9aad1",
+  "patch": "patches/v16-oct-c2-i.patch",
+  "head": false
+ },
+ {
+  "state": "v16-oct-c2-bi",
+  "sha": "6f9aad1940a420023c16923bca8bcef98230cb01",
+  "piece": "Mendelssohn-BartholdyF/O20/MendelssohnOctet",
+  "kind": "variant",
+  "parent": "MendelssohnOctet-9-6f9aad1",
+  "patch": "patches/v16-oct-c2-bi.patch",
+  "head": false
+ },
+ {
+  "state": "bk16-vd-tie",
+  "sha": "fafafd8f26cce2e2989209d4142ce88e48bb4701",
+  "piece": "DuyseFv/vanduyse4",
+  "kind": "variant",
+  "parent": "vanduyse4-3-fafafd8",
+  "patch": "patches/bk16-vd-tie.patch",
+  "head": false
+ },
+ {
+  "state": "bk16-mag-k1",
+  "sha": "69ab8ba4006d481f2263e84b79957df88d280462",
+  "piece": "JoplinS/magnetic",
+  "kind": "variant",
+  "parent": "magnetic-2-69ab8ba",
+  "patch": "patches/bk16-mag-k1.patch",
+  "head": false
  }
 ]

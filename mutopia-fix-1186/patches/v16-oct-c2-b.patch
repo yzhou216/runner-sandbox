@@ -1,0 +1,13 @@
+diff --git i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/cello2_2.ly w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/cello2_2.ly
+index 28564928bc..5c70f55231 100644
+--- i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/cello2_2.ly
++++ w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/cello2_2.ly
+@@ -96,7 +96,7 @@ SecondCelloSecondMovement =
+     g4( c8) r4 r8 |
+     r4 r8 c,8. c16-.( f-. f-.) |
+     c8. c16-.( f-. f-.) f4.~ |
+-    f r4 g8(^\markup{\bold\italic\whiteout "sul C."}_\markup{\bold\italic "dolce"} |
++    f r4 g8(^\markup{\italic\whiteout "sul C."}_\markup{\bold\italic "dolce"} |
+     aes d, e f4 g8) |
+     aes( d, e f4 g8) |
+     aes( f g aes f aes16 f) |
