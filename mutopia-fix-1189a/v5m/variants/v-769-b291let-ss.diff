@@ -1,0 +1,33 @@
+diff --git a/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly b/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly
+index 71b382fef5..95ae9ba682 100644
+--- a/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly
++++ b/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-a4.ly
+@@ -38,7 +38,6 @@
+ #(set-default-paper-size "letter" 'landscape)
+ %}
+ 
+-#(set-global-staff-size 18)
+ halsdown = { \voiceTwo }
+ halsneutral = { \oneVoice }
+ halsup = { \voiceOne }mmrestdown = { \once \override MultiMeasureRest #'staff-position = #-2 }
+diff --git a/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly b/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly
+index 749943c192..9db09e10e0 100644
+--- a/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly
++++ b/ftp/BachJS/BWV769/bwv769/bwv769-lys/bwv769-let.ly
+@@ -38,7 +38,6 @@
+ % Settings for Letter paper format
+ #(set-default-paper-size "letter" 'landscape)
+ 
+-#(set-global-staff-size 18)
+ halsdown = { \voiceTwo }
+ halsneutral = { \oneVoice }
+ halsup = { \voiceOne }mmrestdown = { \once \override MultiMeasureRest #'staff-position = #-2 }
+@@ -288,7 +287,7 @@ sopranthree = {
+     g2 h\rest
+     \mmrestup R1
+     f'2\rest c
+-    h2 a \break
++    h2 a
+     g2 a
+     %% Takt 25 ==================================================
+     f4 e d2

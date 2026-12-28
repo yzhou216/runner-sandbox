@@ -1,0 +1,167 @@
+[
+ {
+  "state": "m769-60",
+  "idx": 60,
+  "sha": "2e960808736d4484f1a8b1aee714aa33ad476ba8",
+  "piece": "BachJS/BWV769/bwv769",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": "",
+  "nowhite": ""
+ },
+ {
+  "state": "m769-61",
+  "idx": 61,
+  "sha": "b7e0202fd1bfd986e985d0725a018625b6e36e99",
+  "piece": "BachJS/BWV769/bwv769",
+  "kind": "commit",
+  "parent": "m769-60",
+  "patch": "",
+  "head": "",
+  "nowhite": ""
+ },
+ {
+  "state": "m769-h",
+  "idx": 62,
+  "sha": "727b176212eb25f06a2f87903744d309cb913328",
+  "piece": "BachJS/BWV769/bwv769",
+  "kind": "head",
+  "parent": "m769-61",
+  "patch": "",
+  "head": "6e3d153a229c2eaa880542ac0bcc3adfc0c51b58",
+  "nowhite": ""
+ },
+ {
+  "state": "v-769s-b291",
+  "idx": 61,
+  "sha": "b7e0202fd1bfd986e985d0725a018625b6e36e99",
+  "piece": "BachJS/BWV769/bwv769",
+  "kind": "variant",
+  "parent": "m769-61",
+  "patch": "variants/v-769s-b291.diff",
+  "head": "",
+  "nowhite": ""
+ },
+ {
+  "state": "v-769s-b316",
+  "idx": 61,
+  "sha": "b7e0202fd1bfd986e985d0725a018625b6e36e99",
+  "piece": "BachJS/BWV769/bwv769",
+  "kind": "variant",
+  "parent": "m769-61",
+  "patch": "variants/v-769s-b316.diff",
+  "head": "",
+  "nowhite": ""
+ },
+ {
+  "state": "v-769s-paper",
+  "idx": 61,
+  "sha": "b7e0202fd1bfd986e985d0725a018625b6e36e99",
+  "piece": "BachJS/BWV769/bwv769",
+  "kind": "variant",
+  "parent": "m769-61",
+  "patch": "variants/v-769s-paper.diff",
+  "head": "",
+  "nowhite": ""
+ },
+ {
+  "state": "v-769s-ind1",
+  "idx": 61,
+  "sha": "b7e0202fd1bfd986e985d0725a018625b6e36e99",
+  "piece": "BachJS/BWV769/bwv769",
+  "kind": "variant",
+  "parent": "m769-61",
+  "patch": "variants/v-769s-ind1.diff",
+  "head": "",
+  "nowhite": ""
+ },
+ {
+  "state": "v-769s-ind2",
+  "idx": 61,
+  "sha": "b7e0202fd1bfd986e985d0725a018625b6e36e99",
+  "piece": "BachJS/BWV769/bwv769",
+  "kind": "variant",
+  "parent": "m769-61",
+  "patch": "variants/v-769s-ind2.diff",
+  "head": "",
+  "nowhite": ""
+ },
+ {
+  "state": "v-769s-ind3",
+  "idx": 61,
+  "sha": "b7e0202fd1bfd986e985d0725a018625b6e36e99",
+  "piece": "BachJS/BWV769/bwv769",
+  "kind": "variant",
+  "parent": "m769-61",
+  "patch": "variants/v-769s-ind3.diff",
+  "head": "",
+  "nowhite": ""
+ },
+ {
+  "state": "v-769s-ind4",
+  "idx": 61,
+  "sha": "b7e0202fd1bfd986e985d0725a018625b6e36e99",
+  "piece": "BachJS/BWV769/bwv769",
+  "kind": "variant",
+  "parent": "m769-61",
+  "patch": "variants/v-769s-ind4.diff",
+  "head": "",
+  "nowhite": ""
+ },
+ {
+  "state": "v-769-b291let",
+  "idx": 60,
+  "sha": "2e960808736d4484f1a8b1aee714aa33ad476ba8",
+  "piece": "BachJS/BWV769/bwv769",
+  "kind": "variant",
+  "parent": "m769-60",
+  "patch": "variants/v-769-b291let.diff",
+  "head": "",
+  "nowhite": ""
+ },
+ {
+  "state": "v-769-b291let-ss",
+  "idx": 60,
+  "sha": "2e960808736d4484f1a8b1aee714aa33ad476ba8",
+  "piece": "BachJS/BWV769/bwv769",
+  "kind": "variant",
+  "parent": "v-769-b291let",
+  "patch": "variants/v-769-b291let-ss.diff",
+  "head": "",
+  "nowhite": ""
+ },
+ {
+  "state": "m848-69",
+  "idx": 69,
+  "sha": "bc337213b88704a4775681a9faa6db84c68fac55",
+  "piece": "BachJS/BWV848/bwv848a",
+  "kind": "commit",
+  "parent": "",
+  "patch": "",
+  "head": "",
+  "nowhite": ""
+ },
+ {
+  "state": "m848-70",
+  "idx": 70,
+  "sha": "e542ec39a00b288e668ed8027c07af79e35ffa3c",
+  "piece": "BachJS/BWV848/bwv848a",
+  "kind": "commit",
+  "parent": "m848-69",
+  "patch": "",
+  "head": "",
+  "nowhite": ""
+ },
+ {
+  "state": "m848-h",
+  "idx": 71,
+  "sha": "3d678976534693ec17e0aa7d7ec56049a608ad50",
+  "piece": "BachJS/BWV848/bwv848a",
+  "kind": "head",
+  "parent": "m848-70",
+  "patch": "",
+  "head": "6e3d153a229c2eaa880542ac0bcc3adfc0c51b58",
+  "nowhite": ""
+ }
+]
