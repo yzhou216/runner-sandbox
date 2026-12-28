@@ -3,10 +3,12 @@
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 # Copies artifacts of the runs that mutopia-fix-1191-collect/runs.txt lists,
-# one run ID per line followed by artifact name patterns, into
+# one run per line followed by artifact name patterns, into
 # mutopia-fix-1191-collect/results/RUN/NAME/ of this branch, so that they
-# can be fetched with git.  Of a pdf-NAME artifact it keeps only the
-# uncolored PDFs (allpdf/ of pdfs.tar).
+# can be fetched with git.  A run is a run ID, or sha:COMMIT for the run of
+# the push of COMMIT to mutopia/2026-12-24-fix-1191, which the job waits
+# for.  Runs already in results/ are skipped.  Of a pdf-NAME artifact it
+# keeps only the uncolored PDFs (allpdf/ of pdfs.tar).
 name: mutopia fix 1191 collect
 on: push
 permissions:
@@ -21,7 +23,7 @@ defaults:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v7
       - name: Download the artifacts
@@ -32,9 +34,24 @@ jobs:
           dir=mutopia-fix-1191-collect
           while read -r run patterns; do
             [[ -n $run ]] || continue
+            if [[ $run == sha:* ]]; then
+              sha=${run#sha:}
+              run=
+              for _ in $(seq 60); do
+                run=$(gh run list --repo "$GITHUB_REPOSITORY" --branch mutopia/2026-12-24-fix-1191 \
+                  --commit "$sha" --json databaseId --jq '.[0].databaseId // empty' </dev/null)
+                [[ -n $run ]] && break
+                sleep 30
+              done
+              [[ -n $run ]] || exit 1
+              while [[ $(gh run view "$run" --repo "$GITHUB_REPOSITORY" --json status --jq .status </dev/null) != completed ]]; do
+                sleep 60
+              done
+            fi
+            [[ -e $dir/results/$run ]] && continue
             for pattern in $patterns; do
               mkdir -p dl
-              gh run download "$run" --repo "$GITHUB_REPOSITORY" --dir dl --pattern "$pattern"
+              gh run download "$run" --repo "$GITHUB_REPOSITORY" --dir dl --pattern "$pattern" </dev/null
               for d in dl/*/; do
                 name=$(basename "$d")
                 out=$dir/results/$run/$name
