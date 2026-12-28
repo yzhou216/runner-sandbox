@@ -3,9 +3,10 @@
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 
 # Copies the report artifacts (report-*) of the runs that
-# mutopia-fix-1186-collect/runs.txt lists, one run ID per line, into
-# mutopia-fix-1186-collect/results/RUN/ARTIFACT.tar.gz of this branch, so
-# that they can be fetched with git.  Artifacts named in have.txt are
+# mutopia-fix-1186-collect/runs.txt lists, one run ID per line, and of the
+# latest run of each branch that branches.txt lists, once it completes,
+# into mutopia-fix-1186-collect/results/RUN/ARTIFACT.tar.gz of this branch,
+# so that they can be fetched with git.  Artifacts named in have.txt are
 # skipped; the PDF, ZIP, and MIDI files of a report are left out.
 name: mutopia fix 1186 collect
 on: push
@@ -21,7 +22,7 @@ defaults:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 340
     steps:
       - uses: actions/checkout@v7
       - name: Download the report artifacts
@@ -29,6 +30,16 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           dir=$PWD/mutopia-fix-1186-collect
+          touch "$dir/branches.txt"
+          while IFS= read -r branch; do
+            [[ -n $branch ]] || continue
+            run=$(gh run list --repo "$GITHUB_REPOSITORY" --branch "$branch" --workflow 'mutopia fix 1186' \
+              --limit 1 --json databaseId --jq '.[0].databaseId')
+            until [[ $(gh run view "$run" --repo "$GITHUB_REPOSITORY" --json status --jq .status) == completed ]]; do
+              sleep 300
+            done
+            grep --quiet --line-regexp --fixed-strings -- "$run" "$dir/runs.txt" || echo "$run" >>"$dir/runs.txt"
+          done <"$dir/branches.txt"
           while IFS= read -r run; do
             [[ -n $run && ! -d $dir/results/$run ]] || continue
             mkdir -p "$dir/results/$run"
@@ -52,7 +63,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add mutopia-fix-1186-collect/results
+          git add mutopia-fix-1186-collect/results mutopia-fix-1186-collect/runs.txt
           if ! git diff --cached --quiet; then
             git commit --quiet --message='mutopia-fix-1186-collect: add the reports [skip ci]'
             git push origin "HEAD:$GITHUB_REF"
