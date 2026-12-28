@@ -16,7 +16,10 @@
 # and the line of each source.  Each contact also names the source of the
 # note head nearest to it (headsrc), by which contacts are matched between
 # two engravings, and a curve is a tie, slur, or phrasing slur after the
-# text at its source.
+# text at its source.  A slur, phrasing slur, or grace-note slur that ends
+# at a stem and touches it within SLUR_STEM_TIP staff spaces of its tip is
+# left out of contacts.tsv and listed in slurstem.tsv, with every other
+# curve on a stem, which counts.
 import sys
 import os
 import io
@@ -125,6 +128,29 @@ def curve_kind(src):
     return "curve"
 
 
+def slur_kind(src):
+    """Kind of a curve from its source, with a direction prefix such as ^(
+    or _( read through, and the automatic slur of a grace note"""
+    if src != "-" and re.search(r"(^|/)grace-init\.ly:", src):
+        return "grace"
+    k = curve_kind(src)
+    if k != "curve" or LYDIR is None or src == "-":
+        return k
+    path, line, col = src.rsplit(":", 2)[0], int(src.rsplit(":", 2)[1]), int(src.rsplit(":", 2)[2])
+    ls = LINES.get(path) or []
+    if not 0 < line <= len(ls):
+        return k
+    t = ls[line - 1][col:col + 3]
+    if t[:1] in "^_-" and t[1:2] == "(":
+        return "slur"
+    if t[:1] in "^_-" and t[1:3] == "\\(":
+        return "phslur"
+    return k
+
+
+SLUR_STEM_TIP = 1.0
+
+
 def turned(page):
     """True when the page has more long vertical lines than horizontal."""
     h = v = 0
@@ -170,6 +196,10 @@ def main():
     print("key\tpage\twidth\theight\trender_md5\tobjects\tstaves\tsystems\tink_x0\tink_y0\tink_x1\tink_y1\toutside", file=pcsv)
     scsv = open(os.path.join(out, "systems.tsv"), "w")
     print("key\tpage\tsystem\tstaves\tx0\tx1\ttop\tbottom\tss\tink_x1", file=scsv)
+    # Slurs that end at a stem and touch it near its tip, which LilyPond
+    # attaches there, and so are left out of contacts.tsv (01:40Z)
+    tcsv = open(os.path.join(out, "slurstem.tsv"), "w")
+    print("key\tpage\tkind\tend\ttip_ss\tbboxCurve\tbboxStem\tsrcCurve\tsrcStem\tcounted", file=tcsv)
     print("key\tpage\tsystem\tkind\tindex\tgap_ss\tss\ty_upper\ty_lower\tobjects_between", file=gcsv)
     print("key\ttpq\ttrack\tchannel\tnote\ton\toff\tvelocity", file=mcsv)
     for key, data in members(piecedir):
@@ -243,6 +273,18 @@ def main():
                     a, b = c["a"], c["b"]
                     sa, sb = source(a["geom"].bounds, links), source(b["geom"].bounds, links)
                     ca, cb = a["cls"], b["cls"]
+                    if {ca, cb} == {"curve", "stem"}:
+                        cv, sm = (a, b) if ca == "curve" else (b, a)
+                        scv = sa if ca == "curve" else sb
+                        sk = slur_kind(scv)
+                        end = geom.curve_end(cv, c["center"])
+                        tip = geom.stem_tip_distance(sm, c["center"], heads, staves, ss)
+                        normal = end and sk in ("slur", "phslur", "grace") and tip <= SLUR_STEM_TIP
+                        fb0 = lambda g: ",".join(f"{v:.2f}" for v in g.bounds)
+                        print(key, pno, sk, int(end), f"{tip:.3f}", fb0(cv["geom"]), fb0(sm["geom"]), scv,
+                              sb if ca == "curve" else sa, int(not normal), sep="\t", file=tcsv)
+                        if normal:
+                            continue
                     if ca == "curve":
                         ca = curve_kind(sa)
                     if cb == "curve":
@@ -256,7 +298,7 @@ def main():
                           *(f"{v:.2f}" for v in c["reg"]), fb(a["geom"]), fb(b["geom"]),
                           sa, sb, text(sa), text(sb), hs, sep="\t", file=ccsv)
             doc.close()
-    for f in (fcsv, pcsv, ccsv, gcsv, mcsv, scsv):
+    for f in (fcsv, pcsv, ccsv, gcsv, mcsv, scsv, tcsv):
         f.close()
 
 

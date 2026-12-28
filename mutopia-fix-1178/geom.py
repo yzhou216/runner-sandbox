@@ -644,12 +644,8 @@ def natural(a, b, contact, shared_stem=False, region=None, staves=None):
         near = lambda bb: min(dist(x, y) for x in (bb[0], bb[2]) for y in (bb[1], bb[3])) < 1.0
         if near(ea) and near(eb):
             return True
-    if {ca, cb} == {"curve", "stem"}:
-        # A slur or tie that ends at a stem
-        c = a if ca == "curve" else b
-        bx0, _, bx1, _ = c["geom"].bounds
-        if min(abs(contact[0] - bx0), abs(contact[0] - bx1)) < 3.0:
-            return True
+    # A curve on a stem is left to measure.py, which knows from the source
+    # whether the curve is a slur or a tie (slur_at_stem_tip)
     if {ca, cb} == {"clef", "text"}:
         # The number of a transposing clef
         t = a if ca == "text" else b
@@ -667,6 +663,31 @@ def natural(a, b, contact, shared_stem=False, region=None, staves=None):
         if not outer_line(f, s, region, staves):
             return True
     return False
+
+
+def curve_end(c, contact):
+    """True when CONTACT lies within 3 pt of the left or right end of curve C"""
+    bx0, _, bx1, _ = c["geom"].bounds
+    return min(abs(contact[0] - bx0), abs(contact[0] - bx1)) < 3.0
+
+
+def stem_tip_distance(stem, contact, heads, staves, ss):
+    """Distance in staff spaces from CONTACT to the tip of STEM, the end away
+    from the note heads that the stem reaches; both ends count as tips when
+    no note head touches the stem"""
+    sx0, sy0, sx1, sy1 = stem["geom"].bounds
+    cx, cy = contact
+    st = staff_for(cx, cy, staves, 3 * ss) if staves else None
+    s = st["ss"] if st else ss
+    ends = [sy0, sy1]
+    near = [h for h in heads if h["geom"].bounds[0] - 0.5 <= sx1 and sx0 <= h["geom"].bounds[2] + 0.5
+            and h["geom"].bounds[1] - 0.5 <= sy1 and sy0 <= h["geom"].bounds[3] + 0.5]
+    if near:
+        hy = [(h["geom"].bounds[1] + h["geom"].bounds[3]) / 2 for h in near]
+        d0 = min(abs(y - sy0) for y in hy)
+        d1 = min(abs(y - sy1) for y in hy)
+        ends = [sy1] if d0 < d1 else [sy0]
+    return min(abs(cy - e) for e in ends) / s
 
 
 def contacts(objs, tol, staves=None):

@@ -8,13 +8,17 @@
 # mutopia-fix-1178-b.yml and states of that run, as STATE|PIECE.  The job
 # downloads the pdfs-STATE artifact of each state, measures it with the
 # current measure.py and extra10.py, and uploads the reports of the batch.
+# The collect job then gathers the reports of every batch, and the report
+# artifacts of the runs in COLLECT_RUNS, without PDF, zip, and MIDI files,
+# into one commit on the orphan branch COLLECT_BRANCH, which can be fetched
+# without the GitHub API.
 name: mutopia fix 1178 remeasure
 on:
   push:
     paths:
       - mutopia-fix-1178/remeasure.json
 permissions:
-  contents: read
+  contents: write
   actions: read
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -22,6 +26,8 @@ concurrency:
 env:
   PYENV: (builtins.getFlake "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
   SESSION: sandbox/mutopia-fix-1178
+  COLLECT_BRANCH: mutopia/2026-12-28-fix-1178-collect
+  COLLECT_RUNS: 51872534917 51873324426
 defaults:
   run:
     shell: bash
@@ -89,3 +95,40 @@ jobs:
           name: remeasure-${{ matrix.batch }}
           path: remeasure.tar
           retention-days: 30
+  collect:
+    needs: measure
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Gather the reports
+        run: |
+          mkdir -p dl collect/remeasure collect/runs
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --pattern 'remeasure-*' --dir dl/remeasure
+          for d in dl/remeasure/*/; do
+            b=$(basename "$d")
+            mkdir -p "collect/remeasure/${b#remeasure-}"
+            tar --extract --file="$d/remeasure.tar" --directory="collect/remeasure/${b#remeasure-}"
+          done
+          for run in $COLLECT_RUNS; do
+            gh run download "$run" --repo "$GITHUB_REPOSITORY" --pattern 'report-*' --dir "dl/$run"
+            for d in "dl/$run"/*/; do
+              st=$(basename "$d")
+              st=${st#report-}
+              mkdir -p "collect/runs/$run/$st"
+              tar --extract --file="$d/report.tar" --directory="collect/runs/$run/$st" --strip-components=1
+            done
+          done
+          find collect -type f \( -name '*.pdf' -o -name '*.zip' -o -name '*.mid' -o -name '*.midi' -o -size +40M \) -print -delete
+          du --summarize --human-readable collect collect/*
+      - name: Commit to the collect branch
+        run: |
+          cd collect
+          git init --quiet --initial-branch=collect
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --all
+          git commit --quiet --message="mutopia-fix-1178: reports of remeasure run $GITHUB_RUN_ID [skip ci]"
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/$COLLECT_BRANCH"
