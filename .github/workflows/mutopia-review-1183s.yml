@@ -1,0 +1,175 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+# Fresh review of MutopiaProject/MutopiaProject#1183 (treewide/entries) at
+# 0244431b4, commit by commit.  measure.py, geom.py, links.py, and annot.py
+# come from mutopia/2026-12-25-review-1178e, with a fine re-measurement of
+# near misses and the MIDI meta events added.  Each engrave job engraves,
+# with the build of each state, LilyPond 2.26.0 of its flake, and
+# point-and-click turned on, the states of one piece from
+# mutopia-review-1183s/states.json, A4 and letter.  The fmt job runs nix fmt
+# at each commit and lint-commits over the range.  The publish job pushes
+# the reports, without PDFs and MIDI files, to the branch
+# mutopia/2026-12-26-review-1183s-out.
+name: mutopia review 1183s
+on:
+  push:
+    paths:
+      - mutopia-review-1183s/run.txt
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PROJECT: MutopiaProject/MutopiaProject
+  HEAD_SHA: 0244431b43b269b67ef49490ef1161d2d8d76aee
+  BASE_SHA: 1b772e632c
+  PYENV: (builtins.getFlake "github:NixOS/nixpkgs/9166c1c574e359658c018c4a8a852ded7e553a18").legacyPackages.x86_64-linux.python3.withPackages (p:[p.pymupdf p.fonttools p.shapely p.pillow p.mido p.numpy])
+  SESSION: sandbox/mutopia-review-1183s
+defaults:
+  run:
+    shell: bash
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: m
+        run: |
+          only=$(cat mutopia-review-1183s/only.txt 2>/dev/null || true)
+          # shellcheck disable=SC2016
+          jq --compact-output --arg only "$only" \
+            'if $only == "" then . else map(select(.job as $s | $only | split(" ") | index($s))) end' \
+            mutopia-review-1183s/states.json >states.run.json
+          jq length states.run.json
+          printf 'matrix=%s\n' "$(cat states.run.json)" >>"$GITHUB_OUTPUT"
+  engrave:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      JOB: ${{ matrix.job }}
+      PIECE: ${{ matrix.piece }}
+      STATES: ${{ matrix.states }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.HEAD_SHA }}
+          fetch-depth: 200
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Engrave and measure the states
+        working-directory: mutopia
+        run: |
+          git merge-base --is-ancestor "$BASE_SHA" "$HEAD_SHA"
+          printf '%s\n' "$STATES" >../states.txt
+          cat ../states.txt
+          nix shell --impure --expr "$PYENV" --command true
+          # shellcheck disable=SC2016
+          nix develop --command bash -c 'lilypond --version | head -n 1; bash "../$SESSION/engrave-states.sh" "$(realpath "../$SESSION")" "$(realpath ../)/out" "$PIECE" ../states.txt'
+      - if: always()
+        run: tar --create --file=report.tar --exclude=dist.tar out
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: report-${{ matrix.job }}
+          path: report.tar
+          retention-days: 30
+      - if: always()
+        run: tar --create --file=pdfs.tar out
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pdfs-${{ matrix.job }}
+          path: pdfs.tar
+          retention-days: 14
+  fmt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT }}
+          ref: ${{ env.HEAD_SHA }}
+          fetch-depth: 200
+          path: mutopia
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Run lint-commits over the range
+        working-directory: mutopia
+        run: |
+          nix run .#lint-commits -- "$(git rev-parse "$BASE_SHA")" "$HEAD_SHA" 2>&1 | tee ../lint.txt
+          echo "exit ${PIPESTATUS[0]}" | tee --append ../lint.txt
+      - name: Run nix fmt at each commit
+        if: always()
+        working-directory: mutopia
+        run: |
+          mapfile -t commits < <(git rev-list --reverse "$BASE_SHA..$HEAD_SHA")
+          echo "${#commits[@]} commits"
+          bash "../$SESSION/fmtcheck.sh" ../fmt "${commits[@]}" | tee ../fmt.txt
+      - if: always()
+        run: tar --create --file=fmt.tar fmt fmt.txt lint.txt
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: fmt
+          path: fmt.tar
+          retention-days: 30
+  publish:
+    needs: [engrave, fmt]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: report-*
+          path: rep
+      - uses: actions/download-artifact@v7
+        with:
+          name: fmt
+          path: fmtart
+        continue-on-error: true
+      - name: Push the reports to the out branch
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN: ${{ github.run_id }}
+        run: |
+          mkdir -p pub
+          for d in rep/*/; do
+            j=$(basename "$d")
+            mkdir -p "pub/$j"
+            tar --extract --file="$d/report.tar" --directory="pub/$j" --exclude='*.pdf' --exclude='*.mid' --exclude='links.tsv.gz'
+          done
+          [[ ! -f fmtart/fmt.tar ]] || tar --extract --file=fmtart/fmt.tar --directory=pub
+          echo "$RUN" >pub/run.txt
+          du -sh pub
+          cd pub
+          git init --quiet --initial-branch=out
+          git config user.name sandbox
+          git config user.email sandbox@users.noreply.github.com
+          git add -A
+          git commit --quiet -m "reports of run $RUN [skip ci]"
+          git push --force "https://x-access-token:$TOKEN@github.com/$REPO.git" "out:refs/heads/mutopia/2026-12-26-review-1183s-out-$RUN"
