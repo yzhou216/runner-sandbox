@@ -1,0 +1,52 @@
+/home/runner/work/_temp/nix-shell.Yz2R67/tmp.o3nOuWCrb1/ly/k130/k130-lys/violin1-i.ly:44:18: error: unknown command: `\deprecatedcresc'
+    | \LowerText 
+                 \deprecatedcresc a4:16 bes8: c: d: e: f: g:
+/home/runner/work/_temp/nix-shell.Yz2R67/tmp.o3nOuWCrb1/ly/k130/k130-lys/violin1-i.ly:44:18: error: string outside of text script or \lyricmode
+    | \LowerText 
+                 \deprecatedcresc a4:16 bes8: c: d: e: f: g:
+/home/runner/work/_temp/nix-shell.Yz2R67/tmp.o3nOuWCrb1/ly/k130/k130-lys/violin2-i.ly:29:7: error: unknown command: `\deprecatedcresc'
+    | 
+      \deprecatedcresc f'4: g8: a: bes:\f c: d: e:
+/home/runner/work/_temp/nix-shell.Yz2R67/tmp.o3nOuWCrb1/ly/k130/k130-lys/violin2-i.ly:29:7: error: string outside of text script or \lyricmode
+    | 
+      \deprecatedcresc f'4: g8: a: bes:\f c: d: e:
+/home/runner/work/_temp/nix-shell.Yz2R67/tmp.o3nOuWCrb1/ly/k130/k130-lys/violin1-iii.ly:65:14: error: unknown command: `\deprecatedcresc'
+    | c8( b) 
+             \deprecatedcresc c( b) c( b)
+/home/runner/work/_temp/nix-shell.Yz2R67/tmp.o3nOuWCrb1/ly/k130/k130-lys/violin1-iii.ly:65:14: error: string outside of text script or \lyricmode
+    | c8( b) 
+             \deprecatedcresc c( b) c( b)
+/home/runner/work/_temp/nix-shell.Yz2R67/tmp.o3nOuWCrb1/ly/k130/k130-lys/violin2-iii.ly:61:15: error: unknown command: `\deprecatedcresc'
+    | es8( d) 
+              \deprecatedcresc es( d) es( d)
+/home/runner/work/_temp/nix-shell.Yz2R67/tmp.o3nOuWCrb1/ly/k130/k130-lys/violin2-iii.ly:61:15: error: string outside of text script or \lyricmode
+    | es8( d) 
+              \deprecatedcresc es( d) es( d)
+/home/runner/work/_temp/nix-shell.Yz2R67/tmp.o3nOuWCrb1/ly/k130/k130-lys/violin2-i.ly:30:5: warning: bar check failed at: 1/8
+    
+    | f2: f:
+/home/runner/work/_temp/nix-shell.Yz2R67/tmp.o3nOuWCrb1/ly/k130/k130-lys/violin2-i.ly:30:5: warning: bar check failed at: 1/8
+    
+    | f2: f:
+/home/runner/work/_temp/nix-shell.Yz2R67/tmp.o3nOuWCrb1/ly/k130/k130-lys/horn2-i.ly:45:12: warning: cannot end slur
+    | e8( g
+           ) g-. g-. g4 r
+/home/runner/work/_temp/nix-shell.Yz2R67/tmp.o3nOuWCrb1/ly/k130/k130-lys/horn4-i.ly:65:14: warning: cannot end slur
+    | g,8( d'
+             ) d-. d-. d4 r
+/home/runner/work/_temp/nix-shell.Yz2R67/tmp.o3nOuWCrb1/ly/k130/k130-lys/horn4-i.ly:69:14: warning: cannot end slur
+    | g,8( d'
+             ) d-. d-. d4 r
+/home/runner/work/_temp/nix-shell.Yz2R67/tmp.o3nOuWCrb1/ly/k130/k130-lys/flute2-ii.ly:28:31: warning: already have a beam
+    | a8 c a \tuplet 3/2 { g16
+                              [( bes d)] } f,8[ e] f4 r8
+/home/runner/work/_temp/nix-shell.Yz2R67/tmp.o3nOuWCrb1/ly/k130/k130-lys/flute2-ii.ly:28:32: warning: already have slur
+    | a8 c a \tuplet 3/2 { g16[
+                               ( bes d)] } f,8[ e] f4 r8
+/home/runner/work/_temp/nix-shell.Yz2R67/tmp.o3nOuWCrb1/ly/k130/k130-lys/violin1-iii.ly:66:5: warning: bar check failed at: 1/8
+    
+    | c4\f e, d\trill
+/home/runner/work/_temp/nix-shell.Yz2R67/tmp.o3nOuWCrb1/ly/k130/k130-lys/violin1-iii.ly:66:5: warning: bar check failed at: 1/8
+    
+    | c4\f e, d\trill
+fatal error: failed files: "k130-score.ly"
