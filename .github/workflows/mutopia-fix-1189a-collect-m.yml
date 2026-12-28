@@ -14,7 +14,7 @@ permissions:
   actions: read
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 defaults:
   run:
     shell: bash
@@ -32,7 +32,7 @@ jobs:
           sha=$(cat collect/head.txt)
           while :; do
             run=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$sha&per_page=5" \
-              --jq '.workflow_runs[] | select(.path | endswith("-v5m.yml")) | "\(.id) \(.status) \(.conclusion)"' | head -n 1)
+              --jq '.workflow_runs[] | select(.path | contains("-v5m.yml")) | "\(.id) \(.status) \(.conclusion)"' | head -n 1)
             echo "$(date -u +%TZ) $run"
             read -r id status conclusion <<<"$run"
             [[ $status == completed ]] && break
