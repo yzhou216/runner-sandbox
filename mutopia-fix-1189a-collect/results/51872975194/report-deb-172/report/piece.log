@@ -1,0 +1,15 @@
+
+Not smart enough to convert subdivideBeams.
+
+Context property 'subdivideBeams' used to rely on the value of
+'baseMoment' for the minimum subdivision interval.  Now, separate
+properties 'minimumBeamSubdivisionInterval',
+'maximumBeamSubdivisionInterval', and 'respectIncompleteBeams'
+specifically control beam subdivision intervals, whereas 'baseMoment' no
+longer has an effect.  The value of 'baseMoment' may implicitly change
+whenever a time signature changes or is first set, so preserving past
+behavior requires setting 'minimumBeamSubdivisionInterval' to the same
+value of 'baseMoment', even at each implicit setting of 'baseMoment',
+and setting 'respectIncompleteBeams' to true.
+Please refer to the manual for details, and update manually.
+fatal error: cannot find file './debussy-L117-prels-lys/scroll-btm.eps' (load path: '/home/runner/work/_temp/nix-shell.6GfC4z/tmp.2lt3FId1e0/ly/debussy-L117-prels/debussy-L117-prels-lys:/nix/store/p5a1wj2hpx7bnrmam9ixvf3zhcpilx47-lilypond-2.26.0/share/lilypond/2.26.0/ly:/nix/store/p5a1wj2hpx7bnrmam9ixvf3zhcpilx47-lilypond-2.26.0/share/lilypond/2.26.0/ps:/nix/store/p5a1wj2hpx7bnrmam9ixvf3zhcpilx47-lilypond-2.26.0/share/lilypond/2.26.0/scm:/nix/store/p5a1wj2hpx7bnrmam9ixvf3zhcpilx47-lilypond-2.26.0/share/lilypond/2.26.0/fonts/otf/:/nix/store/p5a1wj2hpx7bnrmam9ixvf3zhcpilx47-lilypond-2.26.0/share/lilypond/2.26.0/fonts/svg/:/home/runner/work/runner-sandbox/runner-sandbox/mutopia/../sandbox/mutopia-fix-1189a/v5l:', cwd: '/home/runner/work/_temp/nix-shell.6GfC4z/tmp.2lt3FId1e0/a4')

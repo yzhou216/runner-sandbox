@@ -1,0 +1,49 @@
+
+Not smart enough to convert override-auto-beam-setting.
+    Autobeam settings are now overriden with \overrideBeamSettings.
+Please refer to the manual for details, and update manually.
+
+Not smart enough to convert override-auto-beam-setting.
+    Autobeam settings are now reverted with \revertBeamSettings.
+Please refer to the manual for details, and update manually.
+
+Not smart enough to convert head-separation.
+Adjust settings for top-system-spacing instead.
+Please refer to the manual for details, and update manually.
+
+Not smart enough to convert foot-separation.
+Adjust settings for last-bottom-spacing instead.
+Please refer to the manual for details, and update manually.
+/home/runner/work/_temp/nix-shell.bPxIfd/tmp.dW6WoApxgY/ly/bwv682/bwv682.ly:50:4: error: Guile signaled an error for the expression beginning here
+  #
+   (revert-auto-beam-setting '(end 1 32 3 4) 1 8)
+Unbound variable: revert-auto-beam-setting
+/home/runner/work/_temp/nix-shell.bPxIfd/tmp.dW6WoApxgY/ly/bwv682/bwv682.ly:51:4: error: Guile signaled an error for the expression beginning here
+  #
+   (revert-auto-beam-setting '(end 1 32 3 4) 3 8)
+Unbound variable: revert-auto-beam-setting
+/home/runner/work/_temp/nix-shell.bPxIfd/tmp.dW6WoApxgY/ly/bwv682/bwv682.ly:52:4: error: Guile signaled an error for the expression beginning here
+  #
+   (revert-auto-beam-setting '(end 1 32 3 4) 5 8)
+Unbound variable: revert-auto-beam-setting
+/home/runner/work/_temp/nix-shell.bPxIfd/tmp.dW6WoApxgY/ly/bwv682/bwv682.ly:53:4: error: Guile signaled an error for the expression beginning here
+  #
+   (override-auto-beam-setting '(end 1 24 3 4) 1 8)
+Unbound variable: override-auto-beam-setting
+/home/runner/work/_temp/nix-shell.bPxIfd/tmp.dW6WoApxgY/ly/bwv682/bwv682.ly:54:4: error: Guile signaled an error for the expression beginning here
+  #
+   (override-auto-beam-setting '(end 1 24 3 4) 2 8)
+Unbound variable: override-auto-beam-setting
+/home/runner/work/_temp/nix-shell.bPxIfd/tmp.dW6WoApxgY/ly/bwv682/bwv682.ly:55:4: error: Guile signaled an error for the expression beginning here
+  #
+   (override-auto-beam-setting '(end 1 24 3 4) 3 8)
+Unbound variable: override-auto-beam-setting
+/home/runner/work/_temp/nix-shell.bPxIfd/tmp.dW6WoApxgY/ly/bwv682/bwv682.ly:56:4: error: Guile signaled an error for the expression beginning here
+  #
+   (override-auto-beam-setting '(end 1 24 3 4) 4 8)
+Unbound variable: override-auto-beam-setting
+/home/runner/work/_temp/nix-shell.bPxIfd/tmp.dW6WoApxgY/ly/bwv682/bwv682.ly:57:4: error: Guile signaled an error for the expression beginning here
+  #
+   (override-auto-beam-setting '(end 1 24 3 4) 5 8)
+Unbound variable: override-auto-beam-setting
+fatal error: failed files: "bwv682.ly"

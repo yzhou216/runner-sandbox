@@ -1,0 +1,44 @@
+
+Not smart enough to convert VerticalAlignment #'forced-distance.
+Use the `alignment-offsets' sub-property of
+NonMusicalPaperColumn #'line-break-system-details
+to set fixed distances between staves.
+/home/runner/work/_temp/nix-shell.wP3KBo/tmp.JMY5M5Vcn2/ly/bwv582/bwv582.ly:445:21: warning: cannot resolve rest collision: rest direction not set
+    h4 c \staffdown 
+                    as8\rest as~
+/home/runner/work/_temp/nix-shell.wP3KBo/tmp.JMY5M5Vcn2/ly/bwv582/bwv582.ly:545:9: warning: no viable initial configuration found: may not find good beam slope
+    c4~ 
+        c16 \staffdown b! as g f as g f
+/home/runner/work/_temp/nix-shell.wP3KBo/tmp.JMY5M5Vcn2/ly/bwv582/bwv582.ly:559:23: warning: cannot resolve rest collision: rest direction not set
+    s4 c16 es h8\rest 
+                      h8\rest \voiceOne \shiftOn g \shiftOff     % V 16
+/home/runner/work/_temp/nix-shell.wP3KBo/tmp.JMY5M5Vcn2/ly/bwv582/bwv582.ly:892:23: warning: no viable initial configuration found: may not find good beam slope
+      g16 f es es d c 
+                      c \staffdown b! as as g f f es d d c h
+/home/runner/work/_temp/nix-shell.wP3KBo/tmp.JMY5M5Vcn2/ly/bwv582/bwv582.ly:1220:14: warning: cannot resolve rest collision: rest direction not set
+    a'4\rest 
+             c\rest c
+/home/runner/work/_temp/nix-shell.wP3KBo/tmp.JMY5M5Vcn2/ly/bwv582/bwv582.ly:1221:5: warning: cannot resolve rest collision: rest direction not set
+    
+    g'4\rest d,16\rest as' g as~as4
+/home/runner/work/_temp/nix-shell.wP3KBo/tmp.JMY5M5Vcn2/ly/bwv582/bwv582.ly:1068:25: warning: cannot resolve rest collision: rest direction not set
+    f'4\rest \clef bass 
+                        c,4\rest e8\rest c16\rest \voiceOne h
+/home/runner/work/_temp/nix-shell.wP3KBo/tmp.JMY5M5Vcn2/ly/bwv582/bwv582.ly:445:21: warning: cannot resolve rest collision: rest direction not set
+    h4 c \staffdown 
+                    as8\rest as~
+/home/runner/work/_temp/nix-shell.wP3KBo/tmp.JMY5M5Vcn2/ly/bwv582/bwv582.ly:867:28: warning: cannot resolve rest collision: rest direction not set
+    c8\rest \stu es16 g s4 
+                           g,8\rest \halsdown c
+/home/runner/work/_temp/nix-shell.wP3KBo/tmp.JMY5M5Vcn2/ly/bwv582/bwv582.ly:892:23: warning: no viable initial configuration found: may not find good beam slope
+      g16 f es es d c 
+                      c \staffdown b! as as g f f es d d c h
+/home/runner/work/_temp/nix-shell.wP3KBo/tmp.JMY5M5Vcn2/ly/bwv582/bwv582.ly:1220:14: warning: cannot resolve rest collision: rest direction not set
+    a'4\rest 
+             c\rest c
+/home/runner/work/_temp/nix-shell.wP3KBo/tmp.JMY5M5Vcn2/ly/bwv582/bwv582.ly:1221:5: warning: cannot resolve rest collision: rest direction not set
+    
+    g'4\rest d,16\rest as' g as~as4
+/home/runner/work/_temp/nix-shell.wP3KBo/tmp.JMY5M5Vcn2/ly/bwv582/bwv582.ly:1068:25: warning: cannot resolve rest collision: rest direction not set
+    f'4\rest \clef bass 
+                        c,4\rest e8\rest c16\rest \voiceOne h
