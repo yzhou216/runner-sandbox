@@ -1,0 +1,249 @@
+=== m769-60 (commit) 2e9608087 BachJS/BWV769/bwv769
+status: ok
+warning lines: 44
+  8 x warning: MIDI channel wrapped around
+  8 x warning: remapping modulo 16
+  8 x bwv769-a4.ly:L:C: warning: cannot find context to change to: Staff = right
+  8 x bwv769-let.ly:L:C: warning: cannot find context to change to: Staff = right
+  4 x bwv769-a4.ly:L:C: warning: cannot find context to change to: Staff = left
+  4 x bwv769-let.ly:L:C: warning: cannot find context to change to: Staff = left
+  2 x bwv769-a4.ly:L:C: warning: cannot resolve rest collision: rest direction not set
+  2 x bwv769-let.ly:L:C: warning: cannot resolve rest collision: rest direction not set
+contacts: 156 (accxcurve 1, beamxcurve 2, curvexcurve 2, curvexflag 70, curvexhead 25, curvexstem 36, diagxstaff 4, flagxflag 4, flagxhead 4, headxhead 8)
+
+=== m769-61 (commit) b7e0202fd BachJS/BWV769/bwv769
+status: ok
+warning lines: 44
+parent m769-60: status ok
+files: 11 same, 10 differ, only parent [], only state []
+  differs: bwv769-a4-pdfs.zip
+  differs: bwv769-a4-pdfs.zip/bwv769-a4.pdf
+  differs: bwv769-a4-pdfs.zip/bwv769-let.pdf
+  differs: bwv769-let-pdfs.zip
+  differs: bwv769-let-pdfs.zip/bwv769-a4.pdf
+  differs: bwv769-let-pdfs.zip/bwv769-let.pdf
+  differs: bwv769-lys.zip
+  differs: bwv769-lys.zip/bwv769/bwv769-lys/bwv769-a4.ly
+  differs: bwv769-lys.zip/bwv769/bwv769-lys/bwv769-let.ly
+  differs: bwv769-preview.png
+  pages bwv769-a4-pdfs.zip/bwv769-a4.pdf: 15 -> 19, changed [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+  pages bwv769-a4-pdfs.zip/bwv769-let.pdf: 15 -> 19, changed [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+  pages bwv769-let-pdfs.zip/bwv769-a4.pdf: 15 -> 19, changed [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+  pages bwv769-let-pdfs.zip/bwv769-let.pdf: 15 -> 19, changed [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+contacts: 156 -> 156; only parent 156 (accxcurve 1, beamxcurve 2, curvexcurve 2, curvexflag 70, curvexhead 25, curvexstem 36, diagxstaff 4, flagxflag 4, flagxhead 4, headxhead 8); only state 156 (curvexcurve 4, curvexflag 66, curvexhead 24, curvexstem 42, diagxstaff 4, flagxflag 4, flagxhead 4, headxhead 8)
+
+=== m769-h (head) 727b17621 BachJS/BWV769/bwv769
+status: ok
+warning lines: 44
+parent m769-61: status ok
+files: 12 same, 9 differ, only parent [], only state []
+  differs: bwv769-a4-pdfs.zip
+  differs: bwv769-a4-pdfs.zip/bwv769-a4.pdf
+  differs: bwv769-a4-pdfs.zip/bwv769-let.pdf
+  differs: bwv769-let-pdfs.zip
+  differs: bwv769-let-pdfs.zip/bwv769-a4.pdf
+  differs: bwv769-let-pdfs.zip/bwv769-let.pdf
+  differs: bwv769-lys.zip
+  differs: bwv769-lys.zip/bwv769/bwv769-lys/bwv769-a4.ly
+  differs: bwv769-lys.zip/bwv769/bwv769-lys/bwv769-let.ly
+contacts: 156 -> 156; only parent 0 (); only state 0 ()
+
+=== v-769s-b291 (variant) b7e0202fd BachJS/BWV769/bwv769 patch variants/v-769s-b291.diff
+status: ok
+warning lines: 44
+parent m769-61: status ok
+files: 12 same, 9 differ, only parent [], only state []
+  differs: bwv769-a4-pdfs.zip
+  differs: bwv769-a4-pdfs.zip/bwv769-a4.pdf
+  differs: bwv769-a4-pdfs.zip/bwv769-let.pdf
+  differs: bwv769-let-pdfs.zip
+  differs: bwv769-let-pdfs.zip/bwv769-a4.pdf
+  differs: bwv769-let-pdfs.zip/bwv769-let.pdf
+  differs: bwv769-lys.zip
+  differs: bwv769-lys.zip/bwv769/bwv769-lys/bwv769-a4.ly
+  differs: bwv769-lys.zip/bwv769/bwv769-lys/bwv769-let.ly
+  pages bwv769-a4-pdfs.zip/bwv769-let.pdf: 19 -> 19, changed [3, 4, 5, 6, 7, 8]
+  pages bwv769-let-pdfs.zip/bwv769-let.pdf: 19 -> 19, changed [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+contacts: 156 -> 156; only parent 67 (curvexcurve 2, curvexflag 32, curvexhead 12, curvexstem 16, diagxstaff 1, flagxflag 1, flagxhead 1, headxhead 2); only state 67 (curvexcurve 2, curvexflag 32, curvexhead 12, curvexstem 16, diagxstaff 1, flagxflag 1, flagxhead 1, headxhead 2)
+
+=== v-769s-b316 (variant) b7e0202fd BachJS/BWV769/bwv769 patch variants/v-769s-b316.diff
+status: ok
+warning lines: 44
+parent m769-61: status ok
+files: 13 same, 8 differ, only parent [], only state []
+  differs: bwv769-a4-pdfs.zip
+  differs: bwv769-a4-pdfs.zip/bwv769-a4.pdf
+  differs: bwv769-a4-pdfs.zip/bwv769-let.pdf
+  differs: bwv769-let-pdfs.zip
+  differs: bwv769-let-pdfs.zip/bwv769-a4.pdf
+  differs: bwv769-let-pdfs.zip/bwv769-let.pdf
+  differs: bwv769-lys.zip
+  differs: bwv769-lys.zip/bwv769/bwv769-lys/bwv769-a4.ly
+contacts: 156 -> 156; only parent 0 (); only state 0 ()
+
+=== v-769s-paper (variant) b7e0202fd BachJS/BWV769/bwv769 patch variants/v-769s-paper.diff
+status: ok
+warning lines: 44
+parent m769-61: status ok
+files: 12 same, 9 differ, only parent [], only state []
+  differs: bwv769-a4-pdfs.zip
+  differs: bwv769-a4-pdfs.zip/bwv769-a4.pdf
+  differs: bwv769-a4-pdfs.zip/bwv769-let.pdf
+  differs: bwv769-let-pdfs.zip
+  differs: bwv769-let-pdfs.zip/bwv769-a4.pdf
+  differs: bwv769-let-pdfs.zip/bwv769-let.pdf
+  differs: bwv769-lys.zip
+  differs: bwv769-lys.zip/bwv769/bwv769-lys/bwv769-a4.ly
+  differs: bwv769-preview.png
+  pages bwv769-a4-pdfs.zip/bwv769-a4.pdf: 19 -> 16, changed [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  pages bwv769-let-pdfs.zip/bwv769-a4.pdf: 19 -> 17, changed [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+contacts: 156 -> 154; only parent 80 (curvexcurve 2, curvexflag 34, curvexhead 12, curvexstem 22, diagxstaff 2, flagxflag 2, flagxhead 2, headxhead 4); only state 78 (accxcurve 2, curvexcurve 2, curvexflag 32, curvexhead 12, curvexstem 20, diagxstaff 2, flagxflag 2, flagxhead 2, headxhead 4)
+
+=== v-769s-ind1 (variant) b7e0202fd BachJS/BWV769/bwv769 patch variants/v-769s-ind1.diff
+status: ok
+warning lines: 44
+parent m769-61: status ok
+files: 11 same, 10 differ, only parent [], only state []
+  differs: bwv769-a4-pdfs.zip
+  differs: bwv769-a4-pdfs.zip/bwv769-a4.pdf
+  differs: bwv769-a4-pdfs.zip/bwv769-let.pdf
+  differs: bwv769-let-pdfs.zip
+  differs: bwv769-let-pdfs.zip/bwv769-a4.pdf
+  differs: bwv769-let-pdfs.zip/bwv769-let.pdf
+  differs: bwv769-lys.zip
+  differs: bwv769-lys.zip/bwv769/bwv769-lys/bwv769-a4.ly
+  differs: bwv769-lys.zip/bwv769/bwv769-lys/bwv769-let.ly
+  differs: bwv769-preview.png
+  pages bwv769-a4-pdfs.zip/bwv769-a4.pdf: 19 -> 19, changed [3]
+  pages bwv769-a4-pdfs.zip/bwv769-let.pdf: 19 -> 19, changed [3]
+  pages bwv769-let-pdfs.zip/bwv769-a4.pdf: 19 -> 19, changed [3]
+  pages bwv769-let-pdfs.zip/bwv769-let.pdf: 19 -> 19, changed [3]
+contacts: 156 -> 156; only parent 0 (); only state 0 ()
+
+=== v-769s-ind2 (variant) b7e0202fd BachJS/BWV769/bwv769 patch variants/v-769s-ind2.diff
+status: ok
+warning lines: 44
+parent m769-61: status ok
+files: 11 same, 10 differ, only parent [], only state []
+  differs: bwv769-a4-pdfs.zip
+  differs: bwv769-a4-pdfs.zip/bwv769-a4.pdf
+  differs: bwv769-a4-pdfs.zip/bwv769-let.pdf
+  differs: bwv769-let-pdfs.zip
+  differs: bwv769-let-pdfs.zip/bwv769-a4.pdf
+  differs: bwv769-let-pdfs.zip/bwv769-let.pdf
+  differs: bwv769-lys.zip
+  differs: bwv769-lys.zip/bwv769/bwv769-lys/bwv769-a4.ly
+  differs: bwv769-lys.zip/bwv769/bwv769-lys/bwv769-let.ly
+  differs: bwv769-preview.png
+  pages bwv769-a4-pdfs.zip/bwv769-a4.pdf: 19 -> 19, changed [5]
+  pages bwv769-a4-pdfs.zip/bwv769-let.pdf: 19 -> 19, changed [5, 6, 7]
+  pages bwv769-let-pdfs.zip/bwv769-a4.pdf: 19 -> 19, changed [5]
+  pages bwv769-let-pdfs.zip/bwv769-let.pdf: 19 -> 19, changed [5]
+contacts: 156 -> 156; only parent 15 (curvexflag 15); only state 15 (curvexflag 15)
+
+=== v-769s-ind3 (variant) b7e0202fd BachJS/BWV769/bwv769 patch variants/v-769s-ind3.diff
+status: ok
+warning lines: 44
+parent m769-61: status ok
+files: 11 same, 10 differ, only parent [], only state []
+  differs: bwv769-a4-pdfs.zip
+  differs: bwv769-a4-pdfs.zip/bwv769-a4.pdf
+  differs: bwv769-a4-pdfs.zip/bwv769-let.pdf
+  differs: bwv769-let-pdfs.zip
+  differs: bwv769-let-pdfs.zip/bwv769-a4.pdf
+  differs: bwv769-let-pdfs.zip/bwv769-let.pdf
+  differs: bwv769-lys.zip
+  differs: bwv769-lys.zip/bwv769/bwv769-lys/bwv769-a4.ly
+  differs: bwv769-lys.zip/bwv769/bwv769-lys/bwv769-let.ly
+  differs: bwv769-preview.png
+  pages bwv769-a4-pdfs.zip/bwv769-a4.pdf: 19 -> 19, changed [8]
+  pages bwv769-a4-pdfs.zip/bwv769-let.pdf: 19 -> 19, changed [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+  pages bwv769-let-pdfs.zip/bwv769-a4.pdf: 19 -> 19, changed [8]
+  pages bwv769-let-pdfs.zip/bwv769-let.pdf: 19 -> 19, changed [8, 9, 10, 11, 12]
+contacts: 156 -> 156; only parent 10 (curvexstem 4, diagxstaff 1, flagxflag 1, flagxhead 2, headxhead 2); only state 10 (curvexstem 4, diagxstaff 1, flagxflag 1, flagxhead 2, headxhead 2)
+
+=== v-769s-ind4 (variant) b7e0202fd BachJS/BWV769/bwv769 patch variants/v-769s-ind4.diff
+status: ok
+warning lines: 44
+parent m769-61: status ok
+files: 11 same, 10 differ, only parent [], only state []
+  differs: bwv769-a4-pdfs.zip
+  differs: bwv769-a4-pdfs.zip/bwv769-a4.pdf
+  differs: bwv769-a4-pdfs.zip/bwv769-let.pdf
+  differs: bwv769-let-pdfs.zip
+  differs: bwv769-let-pdfs.zip/bwv769-a4.pdf
+  differs: bwv769-let-pdfs.zip/bwv769-let.pdf
+  differs: bwv769-lys.zip
+  differs: bwv769-lys.zip/bwv769/bwv769-lys/bwv769-a4.ly
+  differs: bwv769-lys.zip/bwv769/bwv769-lys/bwv769-let.ly
+  differs: bwv769-preview.png
+  pages bwv769-a4-pdfs.zip/bwv769-a4.pdf: 19 -> 19, changed [14]
+  pages bwv769-a4-pdfs.zip/bwv769-let.pdf: 19 -> 19, changed [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+  pages bwv769-let-pdfs.zip/bwv769-a4.pdf: 19 -> 19, changed [14]
+  pages bwv769-let-pdfs.zip/bwv769-let.pdf: 19 -> 19, changed [15]
+contacts: 156 -> 156; only parent 38 (curvexcurve 1, curvexflag 16, curvexhead 6, curvexstem 10, diagxstaff 1, flagxflag 1, flagxhead 1, headxhead 2); only state 38 (curvexcurve 1, curvexflag 16, curvexhead 6, curvexstem 10, diagxstaff 1, flagxflag 1, flagxhead 1, headxhead 2)
+
+=== v-769-b291let (variant) 2e9608087 BachJS/BWV769/bwv769 patch variants/v-769-b291let.diff
+status: ok
+warning lines: 44
+parent m769-60: status ok
+files: 13 same, 8 differ, only parent [], only state []
+  differs: bwv769-a4-pdfs.zip
+  differs: bwv769-a4-pdfs.zip/bwv769-a4.pdf
+  differs: bwv769-a4-pdfs.zip/bwv769-let.pdf
+  differs: bwv769-let-pdfs.zip
+  differs: bwv769-let-pdfs.zip/bwv769-a4.pdf
+  differs: bwv769-let-pdfs.zip/bwv769-let.pdf
+  differs: bwv769-lys.zip
+  differs: bwv769-lys.zip/bwv769/bwv769-lys/bwv769-let.ly
+contacts: 156 -> 156; only parent 0 (); only state 0 ()
+
+=== v-769-b291let-ss (variant) 2e9608087 BachJS/BWV769/bwv769 patch variants/v-769-b291let-ss.diff
+status: ok
+warning lines: 44
+parent v-769-b291let: status ok
+files: 11 same, 10 differ, only parent [], only state []
+  differs: bwv769-a4-pdfs.zip
+  differs: bwv769-a4-pdfs.zip/bwv769-a4.pdf
+  differs: bwv769-a4-pdfs.zip/bwv769-let.pdf
+  differs: bwv769-let-pdfs.zip
+  differs: bwv769-let-pdfs.zip/bwv769-a4.pdf
+  differs: bwv769-let-pdfs.zip/bwv769-let.pdf
+  differs: bwv769-lys.zip
+  differs: bwv769-lys.zip/bwv769/bwv769-lys/bwv769-a4.ly
+  differs: bwv769-lys.zip/bwv769/bwv769-lys/bwv769-let.ly
+  differs: bwv769-preview.png
+  pages bwv769-a4-pdfs.zip/bwv769-a4.pdf: 15 -> 19, changed [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+  pages bwv769-a4-pdfs.zip/bwv769-let.pdf: 15 -> 19, changed [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+  pages bwv769-let-pdfs.zip/bwv769-a4.pdf: 15 -> 19, changed [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+  pages bwv769-let-pdfs.zip/bwv769-let.pdf: 15 -> 19, changed [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+contacts: 156 -> 156; only parent 156 (accxcurve 1, beamxcurve 2, curvexcurve 2, curvexflag 70, curvexhead 25, curvexstem 36, diagxstaff 4, flagxflag 4, flagxhead 4, headxhead 8); only state 156 (curvexcurve 4, curvexflag 66, curvexhead 24, curvexstem 42, diagxstaff 4, flagxflag 4, flagxhead 4, headxhead 8)
+
+=== m848-69 (commit) bc337213b BachJS/BWV848/bwv848a
+status: ok
+warning lines: 0
+contacts: 2 (flagxrest 2)
+
+=== m848-70 (commit) e542ec39a BachJS/BWV848/bwv848a
+status: ok
+warning lines: 0
+parent m848-69: status ok
+files: 1 same, 4 differ, only parent [], only state []
+  differs: bwv848a-a4.pdf
+  differs: bwv848a-let.pdf
+  differs: bwv848a-preview.png
+  differs: bwv848a.ly
+  pages bwv848a-a4.pdf: 2 -> 3, changed [1, 2]
+  pages bwv848a-let.pdf: 2 -> 3, changed [1, 2]
+contacts: 2 -> 0; only parent 2 (flagxrest 2); only state 0 ()
+
+=== m848-h (head) 3d6789765 BachJS/BWV848/bwv848a
+status: ok
+warning lines: 0
+parent m848-70: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: bwv848a-a4.pdf
+  differs: bwv848a-let.pdf
+  differs: bwv848a.ly
+contacts: 0 -> 0; only parent 0 (); only state 0 ()
+
