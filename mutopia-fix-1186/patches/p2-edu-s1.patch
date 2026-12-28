@@ -1,0 +1,113 @@
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Clarinette1.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Clarinette1.ly
+index b3af02356c..048f8812a5 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Clarinette1.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Clarinette1.ly
+@@ -5,7 +5,6 @@
+ #(set-global-staff-size 20)
+ 
+ \paper{
+-  #(define page-breaking ly:page-turn-breaking)
+   top-margin = 5\mm
+   bottom-margin = 5\mm
+   before-title-space = 5\mm
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Flute2.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Flute2.ly
+index f97e385f52..187091905a 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Flute2.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Flute2.ly
+@@ -5,7 +5,6 @@
+ #(set-global-staff-size 20)
+ 
+ \paper{
+-  #(define page-breaking ly:page-turn-breaking)
+   top-margin = 5\mm
+   bottom-margin = 5\mm
+   before-title-space = 5\mm
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Hautbois2.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Hautbois2.ly
+index 6945ce8762..8a93a22921 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Hautbois2.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Hautbois2.ly
+@@ -5,7 +5,6 @@
+ #(set-global-staff-size 20)
+ 
+ \paper{
+-  #(define page-breaking ly:page-turn-breaking)
+   top-margin = 5\mm
+   bottom-margin = 5\mm
+   before-title-space = 5\mm
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Mus/A.ily w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Mus/A.ily
+index 6af0063684..202d7fcd3b 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Mus/A.ily
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Mus/A.ily
+@@ -168,7 +168,7 @@
+   %
+   %
+   %
+-  \tag #'partie \pageBreak \mark #4 r8 <d, fis>\p <d fis> r r <d fis> <d fis> r
++  \mark #4 r8 <d, fis>\p <d fis> r r <d fis> <d fis> r
+   r <cis' e> <cis e> <cis e> <cis e> r r4
+   r8 fis, fis r r <g cis> <g cis> r
+   r fis fis fis cis' r r4
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Mus/Bn1.ily w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Mus/Bn1.ily
+index c076a17985..ea5e34be50 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Mus/Bn1.ily
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Mus/Bn1.ily
+@@ -168,7 +168,7 @@
+   %
+   %
+   %
+-  \tag #'partie \pageBreak \mark #4 R1 * 2
++  \mark #4 R1 * 2
+   %
+   r2 r4 r8 ais16( b)
+   bis4.(->\f cis8) fis, r r4
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Mus/Cb.ily w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Mus/Cb.ily
+index 3121b5474c..4985caa27f 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Mus/Cb.ily
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Mus/Cb.ily
+@@ -168,7 +168,7 @@
+   %
+   %
+   %
+-  \tag #'partie \pageBreak \mark #4 d8\pizz r r4 d8 r r4
++  \mark #4 d8\pizz r r4 d8 r r4
+   cis8 r r4 r2
+   d8 r r4 e8 r r4
+   fis8 r r4 r2
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Mus/Fl1.ily w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Mus/Fl1.ily
+index ae53921e2f..9cc578180f 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Mus/Fl1.ily
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Mus/Fl1.ily
+@@ -133,7 +133,7 @@
+   %
+   %
+   %
+-  \tag #'partie \pageBreak << \tag #'partie << {\set fontSize = #-4 \transpose c c \relative c'' {a8^"Hautbois" b cis4. e,8 fis gis} \unset fontSize} \\ R1>>  \tag #'score R1 >>
++  << \tag #'partie << {\set fontSize = #-4 \transpose c c \relative c'' {a8^"Hautbois" b cis4. e,8 fis gis} \unset fontSize} \\ R1>>  \tag #'score R1 >>
+   r8 e' dis e fis e dis e
+   d! cis bis cis b a gis a
+   b cis d4. e,8 gis a
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Mus/Vc.ily w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Mus/Vc.ily
+index 906c11a8fe..b580912ce4 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Mus/Vc.ily
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Mus/Vc.ily
+@@ -168,7 +168,7 @@
+   %
+   %
+   %
+-  \tag #'partie \pageBreak \mark #4 d8\pizz r r4 d8 r r4
++  \mark #4 d8\pizz r r4 d8 r r4
+   cis8 r r4 r2
+   d8 r r4 e8 r r4
+   fis8 r r4 r2
+diff --git i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Violon1.ly w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Violon1.ly
+index 97a8830870..b041adbe4f 100644
+--- i/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Violon1.ly
++++ w/ftp/RossiniG/Eduardo_e_Cristina/Eduardo_e_Cristina-lys/Violon1.ly
+@@ -5,7 +5,6 @@
+ #(set-global-staff-size 20)
+ 
+ \paper{
+-  #(define page-breaking ly:page-turn-breaking)
+   top-margin = 5\mm
+   bottom-margin = 5\mm
+   before-title-space = 5\mm

@@ -1,0 +1,62 @@
+diff --git i/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Alto.ly w/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Alto.ly
+index 1c9811da5b..27d04d2f56 100644
+--- i/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Alto.ly
++++ w/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Alto.ly
+@@ -5,7 +5,6 @@
+ #(set-global-staff-size 19)
+ 
+ \paper{
+-  #(define page-breaking ly:page-turn-breaking)
+   top-margin = 3.0
+   bottom-margin = 3.0
+   before-title-space = 5.0
+diff --git i/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Score-1.ly w/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Score-1.ly
+index f2dfca1d3b..d0aec2bc3d 100644
+--- i/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Score-1.ly
++++ w/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Score-1.ly
+@@ -6,8 +6,6 @@
+ 
+ \paper{
+   #(define page-breaking ly:minimal-breaking)
+-  top-margin = 5\mm
+-  bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+   oddFooterMarkup = \markup \column {
+diff --git i/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Score-3.ly w/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Score-3.ly
+index c697a38d81..cbd6747b20 100644
+--- i/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Score-3.ly
++++ w/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Score-3.ly
+@@ -6,8 +6,6 @@
+ 
+ \paper{
+   #(define page-breaking ly:minimal-breaking)
+-  top-margin = 5\mm
+-  bottom-margin = 5\mm
+   before-title-space = 5\mm
+   head-separation = 5\mm
+   oddFooterMarkup = \markup \column {
+diff --git i/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Violon1.ly w/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Violon1.ly
+index c7c0bae517..8e7934beea 100644
+--- i/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Violon1.ly
++++ w/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Violon1.ly
+@@ -5,7 +5,6 @@
+ #(set-global-staff-size 19)
+ 
+ \paper{
+-  #(define page-breaking ly:page-turn-breaking)
+   top-margin = 3.0
+   bottom-margin = 3.0
+   before-title-space = 5.0
+diff --git i/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Violon2.ly w/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Violon2.ly
+index 21006e1268..5b23952c0a 100644
+--- i/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Violon2.ly
++++ w/ftp/MozartWA/KV622/MozartK622/MozartK622-lys/Violon2.ly
+@@ -5,7 +5,6 @@
+ #(set-global-staff-size 19)
+ 
+ \paper{
+-  #(define page-breaking ly:page-turn-breaking)
+   top-margin = 3.0
+   bottom-margin = 3.0
+   before-title-space = 5.0

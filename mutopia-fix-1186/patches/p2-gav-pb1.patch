@@ -1,0 +1,21 @@
+diff --git i/ftp/MartiniGB/Gavotte/Gavotte.ly w/ftp/MartiniGB/Gavotte/Gavotte.ly
+index 077c214010..0bddbcc9e7 100644
+--- i/ftp/MartiniGB/Gavotte/Gavotte.ly
++++ w/ftp/MartiniGB/Gavotte/Gavotte.ly
+@@ -20,7 +20,6 @@
+ 
+ \paper{
+   left-margin = 1.5\cm
+-  top-margin = 0.5\cm
+   ragged-last-bottom = true
+ }
+ 
+@@ -138,7 +137,7 @@ violin = \relative do'' {
+   re(sol) si,8(la)si-. do-.
+   re2\< sol4\!\f^\markup {\italic "ritard."} fad8 mi
+   re4 do8 si do4\trill si8 la
+-  sol2\fermata \bar "|." \pageBreak
++  sol2\fermata \bar "|."
+ }
+ 
+ right = \relative do'' {

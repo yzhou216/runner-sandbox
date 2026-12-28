@@ -1,0 +1,13 @@
+diff --git i/ftp/BrownCJ/lullaby/lullaby.ly w/ftp/BrownCJ/lullaby/lullaby.ly
+index fb919ceaa7..92b1249e82 100644
+--- i/ftp/BrownCJ/lullaby/lullaby.ly
++++ w/ftp/BrownCJ/lullaby/lullaby.ly
+@@ -118,7 +118,7 @@ theSubtitle=\markup { Inspired by the Mongolian folksong \italic { Grassland Ode
+     copyright = \markup { $(ly:wide-char->utf-8 #xA9) "Chris Brown, 18 Dec 2008.  Licensed under Creative Commons Attribution 3.0." }
+   }
+   \paper {
+-    page-limit-inter-system-space=##t ragged-bottom=##t ragged-last-bottom=##t
++    page-limit-inter-system-space=##t ragged-last-bottom=##t
+   } \score {
+     <<
+       \new Staff <<

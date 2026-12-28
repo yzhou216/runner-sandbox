@@ -1,0 +1,12 @@
+diff --git i/ftp/BeethovenLv/O81b/beethoven_sextet/beethoven_sextet-lys/part.ly w/ftp/BeethovenLv/O81b/beethoven_sextet/beethoven_sextet-lys/part.ly
+index a85c5cc3c3..c829c35f0d 100644
+--- i/ftp/BeethovenLv/O81b/beethoven_sextet/beethoven_sextet-lys/part.ly
++++ w/ftp/BeethovenLv/O81b/beethoven_sextet/beethoven_sextet-lys/part.ly
+@@ -31,7 +31,6 @@
+       \override Score.NonMusicalPaperColumn.keep-inside-line = ##t
+       \set Score.skipBars = ##t
+       << \notesII \tempoMark "Adagio">>
+-      \pageBreak
+     }
+   }
+ 

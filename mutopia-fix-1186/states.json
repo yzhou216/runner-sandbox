@@ -4498,5 +4498,761 @@
   "parent": "v16-dvs-base",
   "patch": "patches/v16-dvs-bpp.patch",
   "head": false
+ },
+ {
+  "state": "p2-edu-s1",
+  "sha": "d1dde565f47232d5f73a656090b026866c7fc8cf",
+  "piece": "RossiniG/Eduardo_e_Cristina",
+  "kind": "variant",
+  "parent": "Eduardo_e_Cristina-2-d1dde56",
+  "patch": "patches/p2-edu-s1.patch",
+  "head": false
+ },
+ {
+  "state": "p2-edu-pbk",
+  "sha": "d1dde565f47232d5f73a656090b026866c7fc8cf",
+  "piece": "RossiniG/Eduardo_e_Cristina",
+  "kind": "variant",
+  "parent": "p2-edu-s1",
+  "patch": "patches/p2-edu-pbk.patch",
+  "head": false
+ },
+ {
+  "state": "p2-edu-tm",
+  "sha": "d1dde565f47232d5f73a656090b026866c7fc8cf",
+  "piece": "RossiniG/Eduardo_e_Cristina",
+  "kind": "variant",
+  "parent": "p2-edu-s1",
+  "patch": "patches/p2-edu-tm.patch",
+  "head": false
+ },
+ {
+  "state": "p2-edu-bm",
+  "sha": "d1dde565f47232d5f73a656090b026866c7fc8cf",
+  "piece": "RossiniG/Eduardo_e_Cristina",
+  "kind": "variant",
+  "parent": "p2-edu-s1",
+  "patch": "patches/p2-edu-bm.patch",
+  "head": false
+ },
+ {
+  "state": "p2-edu-bts",
+  "sha": "d1dde565f47232d5f73a656090b026866c7fc8cf",
+  "piece": "RossiniG/Eduardo_e_Cristina",
+  "kind": "variant",
+  "parent": "p2-edu-s1",
+  "patch": "patches/p2-edu-bts.patch",
+  "head": false
+ },
+ {
+  "state": "p2-edu-rlb",
+  "sha": "d1dde565f47232d5f73a656090b026866c7fc8cf",
+  "piece": "RossiniG/Eduardo_e_Cristina",
+  "kind": "variant",
+  "parent": "p2-edu-s1",
+  "patch": "patches/p2-edu-rlb.patch",
+  "head": false
+ },
+ {
+  "state": "p2-edu-pb",
+  "sha": "d1dde565f47232d5f73a656090b026866c7fc8cf",
+  "piece": "RossiniG/Eduardo_e_Cristina",
+  "kind": "variant",
+  "parent": "p2-edu-s1",
+  "patch": "patches/p2-edu-pb.patch",
+  "head": false
+ },
+ {
+  "state": "p2-dan-s1",
+  "sha": "255615314ee21ac07a3d4cf4d406f4c990cc6a8f",
+  "piece": "DandrieuJ/Dandrieu_Offertoire",
+  "kind": "variant",
+  "parent": "Dandrieu_Offertoire-2-2556153",
+  "patch": "patches/p2-dan-s1.patch",
+  "head": false
+ },
+ {
+  "state": "p2-dan-br42",
+  "sha": "255615314ee21ac07a3d4cf4d406f4c990cc6a8f",
+  "piece": "DandrieuJ/Dandrieu_Offertoire",
+  "kind": "variant",
+  "parent": "p2-dan-s1",
+  "patch": "patches/p2-dan-br42.patch",
+  "head": false
+ },
+ {
+  "state": "p2-dan-br65",
+  "sha": "255615314ee21ac07a3d4cf4d406f4c990cc6a8f",
+  "piece": "DandrieuJ/Dandrieu_Offertoire",
+  "kind": "variant",
+  "parent": "p2-dan-s1",
+  "patch": "patches/p2-dan-br65.patch",
+  "head": false
+ },
+ {
+  "state": "p2-dan-pb71",
+  "sha": "255615314ee21ac07a3d4cf4d406f4c990cc6a8f",
+  "piece": "DandrieuJ/Dandrieu_Offertoire",
+  "kind": "variant",
+  "parent": "p2-dan-s1",
+  "patch": "patches/p2-dan-pb71.patch",
+  "head": false
+ },
+ {
+  "state": "p2-dan-ind",
+  "sha": "255615314ee21ac07a3d4cf4d406f4c990cc6a8f",
+  "piece": "DandrieuJ/Dandrieu_Offertoire",
+  "kind": "variant",
+  "parent": "p2-dan-s1",
+  "patch": "patches/p2-dan-ind.patch",
+  "head": false
+ },
+ {
+  "state": "p2-beet-s1",
+  "sha": "2263742d6696e5e4bd0c7b85e2bf9c7f8c825b02",
+  "piece": "BeethovenLv/O81b/beethoven_sextet",
+  "kind": "variant",
+  "parent": "beethoven_sextet-3-2263742",
+  "patch": "patches/p2-beet-s1.patch",
+  "head": false
+ },
+ {
+  "state": "p2-beet-pb1",
+  "sha": "2263742d6696e5e4bd0c7b85e2bf9c7f8c825b02",
+  "piece": "BeethovenLv/O81b/beethoven_sextet",
+  "kind": "variant",
+  "parent": "p2-beet-s1",
+  "patch": "patches/p2-beet-pb1.patch",
+  "head": false
+ },
+ {
+  "state": "p2-beet-rlb",
+  "sha": "2263742d6696e5e4bd0c7b85e2bf9c7f8c825b02",
+  "piece": "BeethovenLv/O81b/beethoven_sextet",
+  "kind": "variant",
+  "parent": "p2-beet-s1",
+  "patch": "patches/p2-beet-rlb.patch",
+  "head": false
+ },
+ {
+  "state": "p2-el-s1",
+  "sha": "bf00eb4cacba30af7b8f428d1a31f4d6403c2915",
+  "piece": "Mendelssohn-BartholdyF/O70/elias_32",
+  "kind": "variant",
+  "parent": "elias_32-1-bf00eb4",
+  "patch": "patches/p2-el-s1.patch",
+  "head": false
+ },
+ {
+  "state": "p2-el-rb",
+  "sha": "bf00eb4cacba30af7b8f428d1a31f4d6403c2915",
+  "piece": "Mendelssohn-BartholdyF/O70/elias_32",
+  "kind": "variant",
+  "parent": "p2-el-s1",
+  "patch": "patches/p2-el-rb.patch",
+  "head": false
+ },
+ {
+  "state": "p2-el-lw",
+  "sha": "bf00eb4cacba30af7b8f428d1a31f4d6403c2915",
+  "piece": "Mendelssohn-BartholdyF/O70/elias_32",
+  "kind": "variant",
+  "parent": "p2-el-s1",
+  "patch": "patches/p2-el-lw.patch",
+  "head": false
+ },
+ {
+  "state": "p2-el-ind",
+  "sha": "bf00eb4cacba30af7b8f428d1a31f4d6403c2915",
+  "piece": "Mendelssohn-BartholdyF/O70/elias_32",
+  "kind": "variant",
+  "parent": "p2-el-s1",
+  "patch": "patches/p2-el-ind.patch",
+  "head": false
+ },
+ {
+  "state": "p2-fs3-s1",
+  "sha": "5a397915bec2e89ed4526c475b7b450c26534069",
+  "piece": "BachJS/BWV814/french-suite-3",
+  "kind": "variant",
+  "parent": "french-suite-3-3-5a39791",
+  "patch": "patches/p2-fs3-s1.patch",
+  "head": false
+ },
+ {
+  "state": "p2-fs3-lw",
+  "sha": "5a397915bec2e89ed4526c475b7b450c26534069",
+  "piece": "BachJS/BWV814/french-suite-3",
+  "kind": "variant",
+  "parent": "p2-fs3-s1",
+  "patch": "patches/p2-fs3-lw.patch",
+  "head": false
+ },
+ {
+  "state": "p2-fs3-tm",
+  "sha": "5a397915bec2e89ed4526c475b7b450c26534069",
+  "piece": "BachJS/BWV814/french-suite-3",
+  "kind": "variant",
+  "parent": "p2-fs3-s1",
+  "patch": "patches/p2-fs3-tm.patch",
+  "head": false
+ },
+ {
+  "state": "p2-fs3-bm",
+  "sha": "5a397915bec2e89ed4526c475b7b450c26534069",
+  "piece": "BachJS/BWV814/french-suite-3",
+  "kind": "variant",
+  "parent": "p2-fs3-s1",
+  "patch": "patches/p2-fs3-bm.patch",
+  "head": false
+ },
+ {
+  "state": "p2-fs3-lbs",
+  "sha": "5a397915bec2e89ed4526c475b7b450c26534069",
+  "piece": "BachJS/BWV814/french-suite-3",
+  "kind": "variant",
+  "parent": "p2-fs3-s1",
+  "patch": "patches/p2-fs3-lbs.patch",
+  "head": false
+ },
+ {
+  "state": "p2-fs3-rlb",
+  "sha": "5a397915bec2e89ed4526c475b7b450c26534069",
+  "piece": "BachJS/BWV814/french-suite-3",
+  "kind": "variant",
+  "parent": "p2-fs3-s1",
+  "patch": "patches/p2-fs3-rlb.patch",
+  "head": false
+ },
+ {
+  "state": "p2-gav-s1",
+  "sha": "f68ef984bdf2621e3c9adff41756cb64a0c0ef25",
+  "piece": "MartiniGB/Gavotte",
+  "kind": "variant",
+  "parent": "Gavotte-3-f68ef98",
+  "patch": "patches/p2-gav-s1.patch",
+  "head": false
+ },
+ {
+  "state": "p2-gav-lm",
+  "sha": "f68ef984bdf2621e3c9adff41756cb64a0c0ef25",
+  "piece": "MartiniGB/Gavotte",
+  "kind": "variant",
+  "parent": "p2-gav-s1",
+  "patch": "patches/p2-gav-lm.patch",
+  "head": false
+ },
+ {
+  "state": "p2-gav-rlb",
+  "sha": "f68ef984bdf2621e3c9adff41756cb64a0c0ef25",
+  "piece": "MartiniGB/Gavotte",
+  "kind": "variant",
+  "parent": "p2-gav-s1",
+  "patch": "patches/p2-gav-rlb.patch",
+  "head": false
+ },
+ {
+  "state": "p2-gav-size",
+  "sha": "f68ef984bdf2621e3c9adff41756cb64a0c0ef25",
+  "piece": "MartiniGB/Gavotte",
+  "kind": "variant",
+  "parent": "p2-gav-s1",
+  "patch": "patches/p2-gav-size.patch",
+  "head": false
+ },
+ {
+  "state": "p2-gav-pb1",
+  "sha": "f68ef984bdf2621e3c9adff41756cb64a0c0ef25",
+  "piece": "MartiniGB/Gavotte",
+  "kind": "variant",
+  "parent": "p2-gav-s1",
+  "patch": "patches/p2-gav-pb1.patch",
+  "head": false
+ },
+ {
+  "state": "p2-gav-pb2",
+  "sha": "f68ef984bdf2621e3c9adff41756cb64a0c0ef25",
+  "piece": "MartiniGB/Gavotte",
+  "kind": "variant",
+  "parent": "p2-gav-s1",
+  "patch": "patches/p2-gav-pb2.patch",
+  "head": false
+ },
+ {
+  "state": "p2-gav-pb3",
+  "sha": "f68ef984bdf2621e3c9adff41756cb64a0c0ef25",
+  "piece": "MartiniGB/Gavotte",
+  "kind": "variant",
+  "parent": "p2-gav-s1",
+  "patch": "patches/p2-gav-pb3.patch",
+  "head": false
+ },
+ {
+  "state": "p2-jps-s1",
+  "sha": "60ac035d1f81e1d51b05202c48e30b62d05b35bb",
+  "piece": "SousaJP/JPSFotF",
+  "kind": "variant",
+  "parent": "JPSFotF-4-60ac035",
+  "patch": "patches/p2-jps-s1.patch",
+  "head": false
+ },
+ {
+  "state": "p2-lul-s1",
+  "sha": "0b6818a7abf46b87981f79f72cf705a64f8b645f",
+  "piece": "BrownCJ/lullaby",
+  "kind": "variant",
+  "parent": "lullaby-1-0b6818a",
+  "patch": "patches/p2-lul-s1.patch",
+  "head": false
+ },
+ {
+  "state": "p2-lul-plis1",
+  "sha": "0b6818a7abf46b87981f79f72cf705a64f8b645f",
+  "piece": "BrownCJ/lullaby",
+  "kind": "variant",
+  "parent": "p2-lul-s1",
+  "patch": "patches/p2-lul-plis1.patch",
+  "head": false
+ },
+ {
+  "state": "p2-lul-rlb1",
+  "sha": "0b6818a7abf46b87981f79f72cf705a64f8b645f",
+  "piece": "BrownCJ/lullaby",
+  "kind": "variant",
+  "parent": "p2-lul-s1",
+  "patch": "patches/p2-lul-rlb1.patch",
+  "head": false
+ },
+ {
+  "state": "p2-lul-size",
+  "sha": "0b6818a7abf46b87981f79f72cf705a64f8b645f",
+  "piece": "BrownCJ/lullaby",
+  "kind": "variant",
+  "parent": "p2-lul-s1",
+  "patch": "patches/p2-lul-size.patch",
+  "head": false
+ },
+ {
+  "state": "p2-lul-rb0",
+  "sha": "0b6818a7abf46b87981f79f72cf705a64f8b645f",
+  "piece": "BrownCJ/lullaby",
+  "kind": "variant",
+  "parent": "p2-lul-s1",
+  "patch": "patches/p2-lul-rb0.patch",
+  "head": false
+ },
+ {
+  "state": "p2-lul-rb2",
+  "sha": "0b6818a7abf46b87981f79f72cf705a64f8b645f",
+  "piece": "BrownCJ/lullaby",
+  "kind": "variant",
+  "parent": "p2-lul-s1",
+  "patch": "patches/p2-lul-rb2.patch",
+  "head": false
+ },
+ {
+  "state": "p2-lul-plis0",
+  "sha": "0b6818a7abf46b87981f79f72cf705a64f8b645f",
+  "piece": "BrownCJ/lullaby",
+  "kind": "variant",
+  "parent": "p2-lul-s1",
+  "patch": "patches/p2-lul-plis0.patch",
+  "head": false
+ },
+ {
+  "state": "p2-lul-plis2",
+  "sha": "0b6818a7abf46b87981f79f72cf705a64f8b645f",
+  "piece": "BrownCJ/lullaby",
+  "kind": "variant",
+  "parent": "p2-lul-s1",
+  "patch": "patches/p2-lul-plis2.patch",
+  "head": false
+ },
+ {
+  "state": "p1-oct-va1",
+  "sha": "6f9aad1940a420023c16923bca8bcef98230cb01",
+  "piece": "Mendelssohn-BartholdyF/O20/MendelssohnOctet",
+  "kind": "variant",
+  "parent": "MendelssohnOctet-9-6f9aad1",
+  "patch": "patches/p1-oct-va1.patch",
+  "head": false
+ },
+ {
+  "state": "p1-oct-va2",
+  "sha": "6f9aad1940a420023c16923bca8bcef98230cb01",
+  "piece": "Mendelssohn-BartholdyF/O20/MendelssohnOctet",
+  "kind": "variant",
+  "parent": "MendelssohnOctet-9-6f9aad1",
+  "patch": "patches/p1-oct-va2.patch",
+  "head": false
+ },
+ {
+  "state": "p1-oct-va3",
+  "sha": "6f9aad1940a420023c16923bca8bcef98230cb01",
+  "piece": "Mendelssohn-BartholdyF/O20/MendelssohnOctet",
+  "kind": "variant",
+  "parent": "MendelssohnOctet-9-6f9aad1",
+  "patch": "patches/p1-oct-va3.patch",
+  "head": false
+ },
+ {
+  "state": "p1-oct-va4",
+  "sha": "6f9aad1940a420023c16923bca8bcef98230cb01",
+  "piece": "Mendelssohn-BartholdyF/O20/MendelssohnOctet",
+  "kind": "variant",
+  "parent": "MendelssohnOctet-9-6f9aad1",
+  "patch": "patches/p1-oct-va4.patch",
+  "head": false
+ },
+ {
+  "state": "p1-oct-va5",
+  "sha": "6f9aad1940a420023c16923bca8bcef98230cb01",
+  "piece": "Mendelssohn-BartholdyF/O20/MendelssohnOctet",
+  "kind": "variant",
+  "parent": "MendelssohnOctet-9-6f9aad1",
+  "patch": "patches/p1-oct-va5.patch",
+  "head": false
+ },
+ {
+  "state": "p1-oct-vc1",
+  "sha": "6f9aad1940a420023c16923bca8bcef98230cb01",
+  "piece": "Mendelssohn-BartholdyF/O20/MendelssohnOctet",
+  "kind": "variant",
+  "parent": "MendelssohnOctet-9-6f9aad1",
+  "patch": "patches/p1-oct-vc1.patch",
+  "head": false
+ },
+ {
+  "state": "p1-oct-vc2",
+  "sha": "6f9aad1940a420023c16923bca8bcef98230cb01",
+  "piece": "Mendelssohn-BartholdyF/O20/MendelssohnOctet",
+  "kind": "variant",
+  "parent": "MendelssohnOctet-9-6f9aad1",
+  "patch": "patches/p1-oct-vc2.patch",
+  "head": false
+ },
+ {
+  "state": "p1-oct-vc3",
+  "sha": "6f9aad1940a420023c16923bca8bcef98230cb01",
+  "piece": "Mendelssohn-BartholdyF/O20/MendelssohnOctet",
+  "kind": "variant",
+  "parent": "MendelssohnOctet-9-6f9aad1",
+  "patch": "patches/p1-oct-vc3.patch",
+  "head": false
+ },
+ {
+  "state": "p1-oct-vc4",
+  "sha": "6f9aad1940a420023c16923bca8bcef98230cb01",
+  "piece": "Mendelssohn-BartholdyF/O20/MendelssohnOctet",
+  "kind": "variant",
+  "parent": "MendelssohnOctet-9-6f9aad1",
+  "patch": "patches/p1-oct-vc4.patch",
+  "head": false
+ },
+ {
+  "state": "p1-oct-vc5",
+  "sha": "6f9aad1940a420023c16923bca8bcef98230cb01",
+  "piece": "Mendelssohn-BartholdyF/O20/MendelssohnOctet",
+  "kind": "variant",
+  "parent": "MendelssohnOctet-9-6f9aad1",
+  "patch": "patches/p1-oct-vc5.patch",
+  "head": false
+ },
+ {
+  "state": "p2-k-s1",
+  "sha": "c307bb2a0d6d2d7b76e6cce36846450599611787",
+  "piece": "MozartWA/KV622/MozartK622",
+  "kind": "variant",
+  "parent": "MozartK622-7-c307bb2",
+  "patch": "patches/p2-k-s1.patch",
+  "head": false
+ },
+ {
+  "state": "p2-k-sbm",
+  "sha": "c307bb2a0d6d2d7b76e6cce36846450599611787",
+  "piece": "MozartWA/KV622/MozartK622",
+  "kind": "variant",
+  "parent": "p2-k-s1",
+  "patch": "patches/p2-k-sbm.patch",
+  "head": false
+ },
+ {
+  "state": "p2-k-smb",
+  "sha": "c307bb2a0d6d2d7b76e6cce36846450599611787",
+  "piece": "MozartWA/KV622/MozartK622",
+  "kind": "variant",
+  "parent": "p2-k-s1",
+  "patch": "patches/p2-k-smb.patch",
+  "head": false
+ },
+ {
+  "state": "p2-k-sbts",
+  "sha": "c307bb2a0d6d2d7b76e6cce36846450599611787",
+  "piece": "MozartWA/KV622/MozartK622",
+  "kind": "variant",
+  "parent": "p2-k-s1",
+  "patch": "patches/p2-k-sbts.patch",
+  "head": false
+ },
+ {
+  "state": "p2-k-srlb",
+  "sha": "c307bb2a0d6d2d7b76e6cce36846450599611787",
+  "piece": "MozartWA/KV622/MozartK622",
+  "kind": "variant",
+  "parent": "p2-k-s1",
+  "patch": "patches/p2-k-srlb.patch",
+  "head": false
+ },
+ {
+  "state": "p2-k-srb",
+  "sha": "c307bb2a0d6d2d7b76e6cce36846450599611787",
+  "piece": "MozartWA/KV622/MozartK622",
+  "kind": "variant",
+  "parent": "p2-k-s1",
+  "patch": "patches/p2-k-srb.patch",
+  "head": false
+ },
+ {
+  "state": "p2-k-ssize",
+  "sha": "c307bb2a0d6d2d7b76e6cce36846450599611787",
+  "piece": "MozartWA/KV622/MozartK622",
+  "kind": "variant",
+  "parent": "p2-k-s1",
+  "patch": "patches/p2-k-ssize.patch",
+  "head": false
+ },
+ {
+  "state": "p2-k-ptm",
+  "sha": "c307bb2a0d6d2d7b76e6cce36846450599611787",
+  "piece": "MozartWA/KV622/MozartK622",
+  "kind": "variant",
+  "parent": "p2-k-s1",
+  "patch": "patches/p2-k-ptm.patch",
+  "head": false
+ },
+ {
+  "state": "p2-k-pbm",
+  "sha": "c307bb2a0d6d2d7b76e6cce36846450599611787",
+  "piece": "MozartWA/KV622/MozartK622",
+  "kind": "variant",
+  "parent": "p2-k-s1",
+  "patch": "patches/p2-k-pbm.patch",
+  "head": false
+ },
+ {
+  "state": "p2-k-pbts",
+  "sha": "c307bb2a0d6d2d7b76e6cce36846450599611787",
+  "piece": "MozartWA/KV622/MozartK622",
+  "kind": "variant",
+  "parent": "p2-k-s1",
+  "patch": "patches/p2-k-pbts.patch",
+  "head": false
+ },
+ {
+  "state": "p2-k-pats",
+  "sha": "c307bb2a0d6d2d7b76e6cce36846450599611787",
+  "piece": "MozartWA/KV622/MozartK622",
+  "kind": "variant",
+  "parent": "p2-k-s1",
+  "patch": "patches/p2-k-pats.patch",
+  "head": false
+ },
+ {
+  "state": "p2-k-prlb",
+  "sha": "c307bb2a0d6d2d7b76e6cce36846450599611787",
+  "piece": "MozartWA/KV622/MozartK622",
+  "kind": "variant",
+  "parent": "p2-k-s1",
+  "patch": "patches/p2-k-prlb.patch",
+  "head": false
+ },
+ {
+  "state": "p2-k-psize",
+  "sha": "c307bb2a0d6d2d7b76e6cce36846450599611787",
+  "piece": "MozartWA/KV622/MozartK622",
+  "kind": "variant",
+  "parent": "p2-k-s1",
+  "patch": "patches/p2-k-psize.patch",
+  "head": false
+ },
+ {
+  "state": "p2-k-pb",
+  "sha": "c307bb2a0d6d2d7b76e6cce36846450599611787",
+  "piece": "MozartWA/KV622/MozartK622",
+  "kind": "variant",
+  "parent": "p2-k-s1",
+  "patch": "patches/p2-k-pb.patch",
+  "head": false
+ },
+ {
+  "state": "p2-d8994-s1",
+  "sha": "4f0f31d370215e192f02a09af9354e403998a6c6",
+  "piece": "SchubertF/D899/SchubertF-D899-4-Impromptu",
+  "kind": "variant",
+  "parent": "SchubertF-D899-4-Impromptu-6-4f0f31d",
+  "patch": "patches/p2-d8994-s1.patch",
+  "head": false
+ },
+ {
+  "state": "p2-dv-s1",
+  "sha": "5e06df9f64a3612653f0a49a1145484961cdfe0f",
+  "piece": "DvorakA/O70/DvorakSYMPH7",
+  "kind": "variant",
+  "parent": "DvorakSYMPH7-112-5e06df9",
+  "patch": "patches/p2-dv-s1.patch",
+  "head": false
+ },
+ {
+  "state": "p2-dv-pit",
+  "sha": "5e06df9f64a3612653f0a49a1145484961cdfe0f",
+  "piece": "DvorakA/O70/DvorakSYMPH7",
+  "kind": "variant",
+  "parent": "p2-dv-s1",
+  "patch": "patches/p2-dv-pit.patch",
+  "head": false
+ },
+ {
+  "state": "p2-dv-tiny",
+  "sha": "5e06df9f64a3612653f0a49a1145484961cdfe0f",
+  "piece": "DvorakA/O70/DvorakSYMPH7",
+  "kind": "variant",
+  "parent": "p2-dv-s1",
+  "patch": "patches/p2-dv-tiny.patch",
+  "head": false
+ },
+ {
+  "state": "p2-dv-lowtiny",
+  "sha": "5e06df9f64a3612653f0a49a1145484961cdfe0f",
+  "piece": "DvorakA/O70/DvorakSYMPH7",
+  "kind": "variant",
+  "parent": "p2-dv-s1",
+  "patch": "patches/p2-dv-lowtiny.patch",
+  "head": false
+ },
+ {
+  "state": "p2-dv-vcit",
+  "sha": "5e06df9f64a3612653f0a49a1145484961cdfe0f",
+  "piece": "DvorakA/O70/DvorakSYMPH7",
+  "kind": "variant",
+  "parent": "p2-dv-s1",
+  "patch": "patches/p2-dv-vcit.patch",
+  "head": false
+ },
+ {
+  "state": "p2-dv-vcdirit",
+  "sha": "5e06df9f64a3612653f0a49a1145484961cdfe0f",
+  "piece": "DvorakA/O70/DvorakSYMPH7",
+  "kind": "variant",
+  "parent": "p2-dv-s1",
+  "patch": "patches/p2-dv-vcdirit.patch",
+  "head": false
+ },
+ {
+  "state": "p2-dvp-s1",
+  "sha": "5e06df9f64a3612653f0a49a1145484961cdfe0f",
+  "piece": "DvorakA/O70/DvorakSYMPH7",
+  "kind": "variant",
+  "parent": "DvorakSYMPH7-112-5e06df9",
+  "patch": "patches/p2-dvp-s1.patch",
+  "head": false
+ },
+ {
+  "state": "p2-dvp-im",
+  "sha": "5e06df9f64a3612653f0a49a1145484961cdfe0f",
+  "piece": "DvorakA/O70/DvorakSYMPH7",
+  "kind": "variant",
+  "parent": "p2-dvp-s1",
+  "patch": "patches/p2-dvp-im.patch",
+  "head": false
+ },
+ {
+  "state": "p2-dvp-om",
+  "sha": "5e06df9f64a3612653f0a49a1145484961cdfe0f",
+  "piece": "DvorakA/O70/DvorakSYMPH7",
+  "kind": "variant",
+  "parent": "p2-dvp-s1",
+  "patch": "patches/p2-dvp-om.patch",
+  "head": false
+ },
+ {
+  "state": "p2-dvp-tm",
+  "sha": "5e06df9f64a3612653f0a49a1145484961cdfe0f",
+  "piece": "DvorakA/O70/DvorakSYMPH7",
+  "kind": "variant",
+  "parent": "p2-dvp-s1",
+  "patch": "patches/p2-dvp-tm.patch",
+  "head": false
+ },
+ {
+  "state": "p2-dvp-bm",
+  "sha": "5e06df9f64a3612653f0a49a1145484961cdfe0f",
+  "piece": "DvorakA/O70/DvorakSYMPH7",
+  "kind": "variant",
+  "parent": "p2-dvp-s1",
+  "patch": "patches/p2-dvp-bm.patch",
+  "head": false
+ },
+ {
+  "state": "p2-dvp-ind",
+  "sha": "5e06df9f64a3612653f0a49a1145484961cdfe0f",
+  "piece": "DvorakA/O70/DvorakSYMPH7",
+  "kind": "variant",
+  "parent": "p2-dvp-s1",
+  "patch": "patches/p2-dvp-ind.patch",
+  "head": false
+ },
+ {
+  "state": "p2-dvp-sind",
+  "sha": "5e06df9f64a3612653f0a49a1145484961cdfe0f",
+  "piece": "DvorakA/O70/DvorakSYMPH7",
+  "kind": "variant",
+  "parent": "p2-dvp-s1",
+  "patch": "patches/p2-dvp-sind.patch",
+  "head": false
+ },
+ {
+  "state": "p2-dvp-lbs",
+  "sha": "5e06df9f64a3612653f0a49a1145484961cdfe0f",
+  "piece": "DvorakA/O70/DvorakSYMPH7",
+  "kind": "variant",
+  "parent": "p2-dvp-s1",
+  "patch": "patches/p2-dvp-lbs.patch",
+  "head": false
+ },
+ {
+  "state": "p2-dvp-rlb",
+  "sha": "5e06df9f64a3612653f0a49a1145484961cdfe0f",
+  "piece": "DvorakA/O70/DvorakSYMPH7",
+  "kind": "variant",
+  "parent": "p2-dvp-s1",
+  "patch": "patches/p2-dvp-rlb.patch",
+  "head": false
+ },
+ {
+  "state": "p2-dvp-2s",
+  "sha": "5e06df9f64a3612653f0a49a1145484961cdfe0f",
+  "piece": "DvorakA/O70/DvorakSYMPH7",
+  "kind": "variant",
+  "parent": "p2-dvp-s1",
+  "patch": "patches/p2-dvp-2s.patch",
+  "head": false
+ },
+ {
+  "state": "p2-dvp-lsize",
+  "sha": "5e06df9f64a3612653f0a49a1145484961cdfe0f",
+  "piece": "DvorakA/O70/DvorakSYMPH7",
+  "kind": "variant",
+  "parent": "p2-dvp-s1",
+  "patch": "patches/p2-dvp-lsize.patch",
+  "head": false
+ },
+ {
+  "state": "p2-dvp-nobr",
+  "sha": "5e06df9f64a3612653f0a49a1145484961cdfe0f",
+  "piece": "DvorakA/O70/DvorakSYMPH7",
+  "kind": "variant",
+  "parent": "p2-dvp-s1",
+  "patch": "patches/p2-dvp-nobr.patch",
+  "head": false
  }
 ]

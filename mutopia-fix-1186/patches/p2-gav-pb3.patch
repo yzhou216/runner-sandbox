@@ -1,0 +1,21 @@
+diff --git i/ftp/MartiniGB/Gavotte/Gavotte.ly w/ftp/MartiniGB/Gavotte/Gavotte.ly
+index 077c214010..c002db30e7 100644
+--- i/ftp/MartiniGB/Gavotte/Gavotte.ly
++++ w/ftp/MartiniGB/Gavotte/Gavotte.ly
+@@ -20,7 +20,6 @@
+ 
+ \paper{
+   left-margin = 1.5\cm
+-  top-margin = 0.5\cm
+   ragged-last-bottom = true
+ }
+ 
+@@ -334,7 +333,7 @@ left = \relative do' {
+   sol2 sol'
+   sol, si8_3(la)si-. do-.
+   \stemDown re4 re4 re, re'
+-  sol,2_\fermata \bar "|." \pageBreak
++  sol,2_\fermata \bar "|."
+ }
+ 
+ violinPart = \new Staff \with {

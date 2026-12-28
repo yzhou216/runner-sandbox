@@ -1,0 +1,13 @@
+diff --git i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/viola1_1.ly w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/viola1_1.ly
+index 056cfc8e7f..ffcef18f6c 100644
+--- i/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/viola1_1.ly
++++ w/ftp/Mendelssohn-BartholdyF/O20/MendelssohnOctet/MendelssohnOctet-lys/viola1_1.ly
+@@ -342,7 +342,7 @@ FirstViolaFirstMovement =
+ FirstViolaFirstMovementTiming =
+ {
+   s1^\markup {" " \raise #4.0 \bold\huge "Allegro moderato ma con fuoco"} |
+-  s1*180 \pageBreak
++  s1*180
+   s1*59
+   s1^\markup{" " \raise #2.0 \bold\huge "poco rit."} |
+   s1*3 |
