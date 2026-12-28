@@ -1,0 +1,76 @@
+=== r12-ml-0 (variant) d11a72507 BeethovenLv/O27/moonlight
+status: ok
+warning lines: 190
+  54 x moonlight1-a4.ly:L:C: warning: cannot add text scripts to individual note heads
+  54 x moonlight1-let.ly:L:C: warning: cannot add text scripts to individual note heads
+  12 x moonlight3-a4.ly:L:C: warning: no viable initial configuration found: may not find good beam slope
+  10 x moonlight1-let.ly:L:C: warning: no viable initial configuration found: may not find good beam slope
+  10 x moonlight3-let.ly:L:C: warning: no viable initial configuration found: may not find good beam slope
+  8 x moonlight1-a4.ly:L:C: warning: no viable initial configuration found: may not find good beam slope
+  8 x moonlight3-a4.ly:L:C: warning: weird stem size, check for narrow beams
+  8 x moonlight3-let.ly:L:C: warning: weird stem size, check for narrow beams
+  4 x moonlight3-a4.ly:L:C: warning: cannot add text scripts to individual note heads
+  4 x moonlight3-a4.ly:L:C: warning: this Voice needs a \voiceXx or \shiftXx setting
+  4 x moonlight3-a4.ly:L:C: warning: cannot resolve rest collision: rest direction not set
+  4 x programming error: Going back in MIDI time.
+  4 x moonlight3-let.ly:L:C: warning: this Voice needs a \voiceXx or \shiftXx setting
+  4 x moonlight3-let.ly:L:C: warning: cannot resolve rest collision: rest direction not set
+  2 x moonlight3-let.ly:L:C: warning: cannot add text scripts to individual note heads
+contacts: 1452 (accxbeam 40, accxcurve 64, accxfing 8, accxledger 36, accxtext 2, barxfing 8, barxtext 4, beamxbeam 10, beamxclef 4, beamxcurve 126, beamxfing 32, beamxflag 24, beamxhead 140, beamxledger 40, curvexcurve 8, curvexfing 38, curvexflag 16, curvexhead 84, curvexledger 54, curvexother 4, curvexstem 244, dynxfing 4, fingxhead 38, fingxledger 6, fingxstaff 358, fingxstem 32, flagxledger 12, staffxtext 16)
+
+=== r13j-ml1-pscp (variant) 54eb97391 BeethovenLv/O27/moonlight
+status: ok
+warning lines: 190
+parent r12-ml-0: status ok
+files: 12 same, 17 differ, only parent [], only state []
+  differs: moonlight-a4-pdfs.zip
+  differs: moonlight-a4-pdfs.zip/moonlight1-a4.pdf
+  differs: moonlight-a4-pdfs.zip/moonlight1-let.pdf
+  differs: moonlight-a4-pdfs.zip/moonlight2-a4.pdf
+  differs: moonlight-a4-pdfs.zip/moonlight2-let.pdf
+  differs: moonlight-a4-pdfs.zip/moonlight3-a4.pdf
+  differs: moonlight-a4-pdfs.zip/moonlight3-let.pdf
+  differs: moonlight-let-pdfs.zip
+  differs: moonlight-let-pdfs.zip/moonlight1-a4.pdf
+  differs: moonlight-let-pdfs.zip/moonlight1-let.pdf
+  differs: moonlight-let-pdfs.zip/moonlight2-a4.pdf
+  differs: moonlight-let-pdfs.zip/moonlight2-let.pdf
+  differs: moonlight-let-pdfs.zip/moonlight3-a4.pdf
+  differs: moonlight-let-pdfs.zip/moonlight3-let.pdf
+  differs: moonlight-lys.zip
+  differs: moonlight-lys.zip/moonlight/moonlight-lys/moonlight1-a4.ly
+  differs: moonlight-lys.zip/moonlight/moonlight-lys/moonlight1-let.ly
+  pages moonlight-a4-pdfs.zip/moonlight1-a4.pdf: 5 -> 5, changed [3]
+  pages moonlight-a4-pdfs.zip/moonlight1-let.pdf: 5 -> 5, changed [3]
+  pages moonlight-let-pdfs.zip/moonlight1-a4.pdf: 5 -> 5, changed [3]
+  pages moonlight-let-pdfs.zip/moonlight1-let.pdf: 5 -> 5, changed [3]
+contacts: 1452 -> 1438; only parent 54 (accxcurve 4, barxfing 5, beamxcurve 18, beamxfing 4, curvexfing 4, curvexstem 11, fingxstaff 8); only state 40 (barxfing 5, beamxcurve 8, beamxfing 4, curvexfing 12, curvexstem 3, fingxstaff 8)
+
+=== r13j-ml3-ties (variant) 81a7aa526 BeethovenLv/O27/moonlight
+status: ok
+warning lines: 190
+parent r12-ml-0: status ok
+files: 12 same, 17 differ, only parent [], only state []
+  differs: moonlight-a4-pdfs.zip
+  differs: moonlight-a4-pdfs.zip/moonlight1-a4.pdf
+  differs: moonlight-a4-pdfs.zip/moonlight1-let.pdf
+  differs: moonlight-a4-pdfs.zip/moonlight2-a4.pdf
+  differs: moonlight-a4-pdfs.zip/moonlight2-let.pdf
+  differs: moonlight-a4-pdfs.zip/moonlight3-a4.pdf
+  differs: moonlight-a4-pdfs.zip/moonlight3-let.pdf
+  differs: moonlight-let-pdfs.zip
+  differs: moonlight-let-pdfs.zip/moonlight1-a4.pdf
+  differs: moonlight-let-pdfs.zip/moonlight1-let.pdf
+  differs: moonlight-let-pdfs.zip/moonlight2-a4.pdf
+  differs: moonlight-let-pdfs.zip/moonlight2-let.pdf
+  differs: moonlight-let-pdfs.zip/moonlight3-a4.pdf
+  differs: moonlight-let-pdfs.zip/moonlight3-let.pdf
+  differs: moonlight-lys.zip
+  differs: moonlight-lys.zip/moonlight/moonlight-lys/moonlight3-a4.ly
+  differs: moonlight-lys.zip/moonlight/moonlight-lys/moonlight3-let.ly
+  pages moonlight-a4-pdfs.zip/moonlight3-a4.pdf: 16 -> 16, changed [13]
+  pages moonlight-a4-pdfs.zip/moonlight3-let.pdf: 17 -> 17, changed [13]
+  pages moonlight-let-pdfs.zip/moonlight3-a4.pdf: 16 -> 16, changed [13]
+  pages moonlight-let-pdfs.zip/moonlight3-let.pdf: 17 -> 17, changed [13]
+contacts: 1452 -> 1564; only parent 92 (accxcurve 16, beamxcurve 4, curvexhead 20, curvexledger 8, curvexstem 44); only state 204 (accxcurve 28, curvexflag 28, curvexhead 80, curvexledger 24, curvexstem 44)
+

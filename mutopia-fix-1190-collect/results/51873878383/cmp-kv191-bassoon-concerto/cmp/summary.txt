@@ -1,0 +1,71 @@
+=== r15-kv191-bassoon-concerto-0 (variant) 812d67b66 MozartWA/KV191/kv191-bassoon-concerto
+status: ok
+warning lines: 38
+  13 x warning: ragged-bottom was specified, but page must be compressed
+  4 x oboe1.ly:L:C: warning: conflict with event: `ad-hoc-mark-event'
+  4 x viola1.ly:L:C: warning: discarding event: `ad-hoc-mark-event'
+  3 x warning: page 10 has been compressed
+  3 x warning: page 38 has been compressed
+  2 x warning: page 22 has been compressed
+  1 x warning: page 8 has been compressed
+  1 x warning: page 9 has been compressed
+  1 x warning: page 17 has been compressed
+  1 x warning: page 21 has been compressed
+  1 x warning: page 36 has been compressed
+  1 x warning: page 37 has been compressed
+  1 x warning: compressing over-full page by 0.3 staff-spaces
+  1 x warning: compressing over-full page by 1.0 staff-spaces
+  1 x warning: page 18 has been compressed
+contacts: 1375 (accxcurve 178, arpxhead 83, arpxstem 21, beamxdyn 96, beamxscript 8, brtipxtext 14, curvexledger 8, diagxstaff 188, diagxstem 376, dynxstem 96, fingxother 4, flagxledger 34, headxhead 8, headxscript 4, scriptxstaff 4, scriptxstem 4, staffxtext 104, stemxtext 2, textxtext 143)
+
+=== r15-kv191-bassoon-concerto-1 (variant) 482a76c30 MozartWA/KV191/kv191-bassoon-concerto
+status: ok
+warning lines: 38
+parent r15-kv191-bassoon-concerto-0: status ok
+files: 39 same, 36 differ, only parent [], only state []
+  differs: kv191-bassoon-concerto-a4-pdfs.zip
+  differs: kv191-bassoon-concerto-a4-pdfs.zip/bass-a4.pdf
+  differs: kv191-bassoon-concerto-a4-pdfs.zip/bass-letter.pdf
+  differs: kv191-bassoon-concerto-a4-pdfs.zip/bassoon-a4.pdf
+  differs: kv191-bassoon-concerto-a4-pdfs.zip/bassoon-letter.pdf
+  differs: kv191-bassoon-concerto-a4-pdfs.zip/horn-a4.pdf
+  differs: kv191-bassoon-concerto-a4-pdfs.zip/horn-letter.pdf
+  differs: kv191-bassoon-concerto-a4-pdfs.zip/oboe-a4.pdf
+  differs: kv191-bassoon-concerto-a4-pdfs.zip/oboe-letter.pdf
+  differs: kv191-bassoon-concerto-a4-pdfs.zip/score-a4.pdf
+  differs: kv191-bassoon-concerto-a4-pdfs.zip/score-letter.pdf
+  differs: kv191-bassoon-concerto-a4-pdfs.zip/viola-a4.pdf
+  differs: kv191-bassoon-concerto-a4-pdfs.zip/viola-letter.pdf
+  differs: kv191-bassoon-concerto-a4-pdfs.zip/violinI-a4.pdf
+  differs: kv191-bassoon-concerto-a4-pdfs.zip/violinI-letter.pdf
+  differs: kv191-bassoon-concerto-a4-pdfs.zip/violinII-a4.pdf
+  differs: kv191-bassoon-concerto-a4-pdfs.zip/violinII-letter.pdf
+  differs: kv191-bassoon-concerto-let-pdfs.zip
+  differs: kv191-bassoon-concerto-let-pdfs.zip/bass-a4.pdf
+  differs: kv191-bassoon-concerto-let-pdfs.zip/bass-letter.pdf
+  differs: kv191-bassoon-concerto-let-pdfs.zip/bassoon-a4.pdf
+  differs: kv191-bassoon-concerto-let-pdfs.zip/bassoon-letter.pdf
+  differs: kv191-bassoon-concerto-let-pdfs.zip/horn-a4.pdf
+  differs: kv191-bassoon-concerto-let-pdfs.zip/horn-letter.pdf
+  differs: kv191-bassoon-concerto-let-pdfs.zip/oboe-a4.pdf
+  differs: kv191-bassoon-concerto-let-pdfs.zip/oboe-letter.pdf
+  differs: kv191-bassoon-concerto-let-pdfs.zip/score-a4.pdf
+  differs: kv191-bassoon-concerto-let-pdfs.zip/score-letter.pdf
+  differs: kv191-bassoon-concerto-let-pdfs.zip/viola-a4.pdf
+  differs: kv191-bassoon-concerto-let-pdfs.zip/viola-letter.pdf
+  differs: kv191-bassoon-concerto-let-pdfs.zip/violinI-a4.pdf
+  differs: kv191-bassoon-concerto-let-pdfs.zip/violinI-letter.pdf
+  differs: kv191-bassoon-concerto-let-pdfs.zip/violinII-a4.pdf
+  differs: kv191-bassoon-concerto-let-pdfs.zip/violinII-letter.pdf
+  differs: kv191-bassoon-concerto-lys.zip
+  differs: kv191-bassoon-concerto-lys.zip/kv191-bassoon-concerto/kv191-bassoon-concerto-lys/bassoon1.ly
+  pages kv191-bassoon-concerto-a4-pdfs.zip/bassoon-a4.pdf: 6 -> 6, changed [1]
+  pages kv191-bassoon-concerto-a4-pdfs.zip/bassoon-letter.pdf: 6 -> 6, changed [1]
+  pages kv191-bassoon-concerto-a4-pdfs.zip/score-a4.pdf: 46 -> 46, changed [10]
+  pages kv191-bassoon-concerto-a4-pdfs.zip/score-letter.pdf: 47 -> 47, changed [10]
+  pages kv191-bassoon-concerto-let-pdfs.zip/bassoon-a4.pdf: 6 -> 6, changed [1]
+  pages kv191-bassoon-concerto-let-pdfs.zip/bassoon-letter.pdf: 6 -> 6, changed [1]
+  pages kv191-bassoon-concerto-let-pdfs.zip/score-a4.pdf: 47 -> 47, changed [10]
+  pages kv191-bassoon-concerto-let-pdfs.zip/score-letter.pdf: 47 -> 47, changed [10]
+contacts: 1375 -> 1259; only parent 116 (arpxhead 83, arpxstem 21, headxscript 4, scriptxstaff 4, scriptxstem 4); only state 0 ()
+

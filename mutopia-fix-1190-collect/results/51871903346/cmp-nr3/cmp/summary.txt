@@ -1,0 +1,20 @@
+=== r14-nr3-0 (variant) 09b25a90e Mendelssohn-BartholdyF/O37/nr3
+status: ok
+warning lines: 30
+  18 x nr3.ly:L:C: warning: no viable initial configuration found: may not find good beam slope
+  12 x nr3.ly:L:C: warning: cannot resolve rest collision: rest direction not set
+contacts: 92 (accxbeam 4, accxcurve 14, accxrest 2, beamxbeam 8, beamxhead 18, curvexcurve 2, curvexhead 20, curvexledger 2, curvexstem 10, headxhead 4, scriptxstaff 8)
+
+=== r14h-nr3-so (variant) 5ba65840b Mendelssohn-BartholdyF/O37/nr3
+status: ok
+warning lines: 48
+parent r14-nr3-0: status ok
+  warning 0 -> 18: nr3.ly:L:C: warning: this Voice needs a \voiceXx or \shiftXx setting
+files: 4 same, 3 differ, only parent [], only state []
+  differs: nr3-a4.pdf
+  differs: nr3-let.pdf
+  differs: nr3.ly
+  pages nr3-a4.pdf: 9 -> 9, changed [2, 5]
+  pages nr3-let.pdf: 9 -> 9, changed [2, 5]
+contacts: 92 -> 92; only parent 23 (beamxbeam 4, beamxhead 4, curvexhead 8, curvexledger 1, curvexstem 4, headxhead 2); only state 23 (beamxbeam 4, beamxhead 4, curvexhead 8, curvexledger 3, curvexstem 4)
+

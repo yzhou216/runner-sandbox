@@ -1,0 +1,18 @@
+=== r12-659-0 (variant) ecac92184 BachJS/BWV659/bwv659
+status: ok
+warning lines: 68
+  68 x bwv659.ly:L:C: warning: cannot resolve rest collision: rest direction not set
+contacts: 30 (accxcurve 6, curvexflag 2, curvexhead 2, curvexstem 10, headxhead 4, scriptxstaff 4, scriptxstem 2)
+
+=== r13x-1125-04 (variant) 1cc7faac8 BachJS/BWV659/bwv659
+status: ok
+warning lines: 68
+parent r12-659-0: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: bwv659-a4.pdf
+  differs: bwv659-let.pdf
+  differs: bwv659.ly
+  pages bwv659-a4.pdf: 3 -> 3, changed [1]
+  pages bwv659-let.pdf: 3 -> 3, changed [1]
+contacts: 30 -> 28; only parent 2 (accxcurve 2); only state 0 ()
+

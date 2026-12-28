@@ -1,0 +1,180 @@
+=== r15-k379-0 (variant) 7a9507678 MozartWA/KV379/k379
+status: ok
+warning lines: 24
+  8 x k379-piano-3.ly:L:C: warning: already have slur
+  8 x programming error: Going back in MIDI time.
+  4 x k379-piano-3.ly:L:C: warning: no viable initial configuration found: may not find good beam slope
+  4 x k379-violin-1.ly:L:C: warning: already have slur
+contacts: 469 (accxcurve 88, accxledger 12, barxdyn 5, barxtext 4, beamxfing 5, clefxtext 2, curvexcurve 27, curvexfing 1, curvexhead 11, curvexstem 8, curvextext 2, diagxstaff 4, diagxstem 8, dotxflag 2, dynxhline 2, dynxtext 4, fingxother 24, fingxrest 8, fingxstaff 13, headxhead 4, headxscript 8, staffxtext 201, stemxstem 4, stemxtext 4, textxtext 18)
+
+=== r15-k379-1 (variant) fa1ad6e77 MozartWA/KV379/k379
+status: ok
+warning lines: 24
+parent r15-k379-0: status ok
+files: 28 same, 10 differ, only parent [], only state []
+  differs: k379-a4-pdfs.zip
+  differs: k379-a4-pdfs.zip/k379-piano.pdf
+  differs: k379-a4-pdfs.zip/k379-score.pdf
+  differs: k379-a4-pdfs.zip/k379-violin.pdf
+  differs: k379-let-pdfs.zip
+  differs: k379-let-pdfs.zip/k379-piano.pdf
+  differs: k379-let-pdfs.zip/k379-score.pdf
+  differs: k379-let-pdfs.zip/k379-violin.pdf
+  differs: k379-lys.zip
+  differs: k379-lys.zip/k379/k379-lys/k379-piano-1.ly
+  pages k379-a4-pdfs.zip/k379-piano.pdf: 14 -> 14, changed [2]
+  pages k379-a4-pdfs.zip/k379-score.pdf: 16 -> 16, changed [2]
+  pages k379-let-pdfs.zip/k379-piano.pdf: 13 -> 13, changed [2]
+  pages k379-let-pdfs.zip/k379-score.pdf: 18 -> 18, changed [2]
+contacts: 469 -> 465; only parent 4 (accxcurve 4); only state 0 ()
+
+=== r15-k379-2 (variant) a03cb69f8 MozartWA/KV379/k379
+status: ok
+warning lines: 24
+parent r15-k379-1: status ok
+files: 28 same, 10 differ, only parent [], only state []
+  differs: k379-a4-pdfs.zip
+  differs: k379-a4-pdfs.zip/k379-piano.pdf
+  differs: k379-a4-pdfs.zip/k379-score.pdf
+  differs: k379-a4-pdfs.zip/k379-violin.pdf
+  differs: k379-let-pdfs.zip
+  differs: k379-let-pdfs.zip/k379-piano.pdf
+  differs: k379-let-pdfs.zip/k379-score.pdf
+  differs: k379-let-pdfs.zip/k379-violin.pdf
+  differs: k379-lys.zip
+  differs: k379-lys.zip/k379/k379-lys/k379-piano-2.ly
+  pages k379-a4-pdfs.zip/k379-piano.pdf: 14 -> 14, changed [6]
+  pages k379-a4-pdfs.zip/k379-score.pdf: 16 -> 16, changed [7]
+  pages k379-let-pdfs.zip/k379-piano.pdf: 13 -> 13, changed [5]
+  pages k379-let-pdfs.zip/k379-score.pdf: 18 -> 18, changed [7]
+contacts: 465 -> 459; only parent 8 (accxcurve 6, accxledger 2); only state 2 (accxledger 2)
+
+=== r15-k379-3 (variant) 6e0c20e07 MozartWA/KV379/k379
+status: ok
+warning lines: 24
+parent r15-k379-2: status ok
+files: 28 same, 10 differ, only parent [], only state []
+  differs: k379-a4-pdfs.zip
+  differs: k379-a4-pdfs.zip/k379-piano.pdf
+  differs: k379-a4-pdfs.zip/k379-score.pdf
+  differs: k379-a4-pdfs.zip/k379-violin.pdf
+  differs: k379-let-pdfs.zip
+  differs: k379-let-pdfs.zip/k379-piano.pdf
+  differs: k379-let-pdfs.zip/k379-score.pdf
+  differs: k379-let-pdfs.zip/k379-violin.pdf
+  differs: k379-lys.zip
+  differs: k379-lys.zip/k379/k379-lys/k379-piano-2.ly
+  pages k379-a4-pdfs.zip/k379-piano.pdf: 14 -> 14, changed [6]
+  pages k379-a4-pdfs.zip/k379-score.pdf: 16 -> 16, changed [7]
+  pages k379-let-pdfs.zip/k379-piano.pdf: 13 -> 13, changed [6]
+  pages k379-let-pdfs.zip/k379-score.pdf: 18 -> 18, changed [8]
+contacts: 459 -> 455; only parent 4 (accxcurve 4); only state 0 ()
+
+=== r15-k379-4 (variant) 4bf60e73d MozartWA/KV379/k379
+status: ok
+warning lines: 24
+parent r15-k379-3: status ok
+files: 28 same, 10 differ, only parent [], only state []
+  differs: k379-a4-pdfs.zip
+  differs: k379-a4-pdfs.zip/k379-piano.pdf
+  differs: k379-a4-pdfs.zip/k379-score.pdf
+  differs: k379-a4-pdfs.zip/k379-violin.pdf
+  differs: k379-let-pdfs.zip
+  differs: k379-let-pdfs.zip/k379-piano.pdf
+  differs: k379-let-pdfs.zip/k379-score.pdf
+  differs: k379-let-pdfs.zip/k379-violin.pdf
+  differs: k379-lys.zip
+  differs: k379-lys.zip/k379/k379-lys/k379-piano-3.ly
+  pages k379-a4-pdfs.zip/k379-piano.pdf: 14 -> 14, changed [12]
+  pages k379-a4-pdfs.zip/k379-score.pdf: 16 -> 16, changed [14]
+  pages k379-let-pdfs.zip/k379-piano.pdf: 13 -> 13, changed [12]
+  pages k379-let-pdfs.zip/k379-score.pdf: 18 -> 18, changed [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+contacts: 455 -> 455; only parent 111 (accxcurve 23, accxledger 3, barxdyn 1, barxtext 1, beamxfing 1, curvexcurve 7, curvexfing 1, curvexhead 3, curvexstem 2, fingxother 6, fingxrest 2, fingxstaff 3, headxhead 1, headxscript 2, staffxtext 49, stemxstem 1, textxtext 5); only state 111 (accxcurve 20, accxledger 3, barxdyn 2, barxtext 1, beamxfing 2, curvexcurve 7, curvexfing 1, curvexhead 3, curvexstem 2, fingxother 6, fingxrest 2, fingxstaff 4, headxhead 1, headxscript 2, staffxtext 49, stemxstem 1, textxtext 5)
+
+=== r15-k379-5 (variant) c90c7c240 MozartWA/KV379/k379
+status: ok
+warning lines: 24
+parent r15-k379-4: status ok
+files: 28 same, 10 differ, only parent [], only state []
+  differs: k379-a4-pdfs.zip
+  differs: k379-a4-pdfs.zip/k379-piano.pdf
+  differs: k379-a4-pdfs.zip/k379-score.pdf
+  differs: k379-a4-pdfs.zip/k379-violin.pdf
+  differs: k379-let-pdfs.zip
+  differs: k379-let-pdfs.zip/k379-piano.pdf
+  differs: k379-let-pdfs.zip/k379-score.pdf
+  differs: k379-let-pdfs.zip/k379-violin.pdf
+  differs: k379-lys.zip
+  differs: k379-lys.zip/k379/k379-lys/k379-markings-3.ly
+  pages k379-a4-pdfs.zip/k379-piano.pdf: 14 -> 14, changed [10]
+  pages k379-a4-pdfs.zip/k379-score.pdf: 16 -> 16, changed [11]
+  pages k379-a4-pdfs.zip/k379-violin.pdf: 4 -> 4, changed [3, 4]
+  pages k379-let-pdfs.zip/k379-piano.pdf: 13 -> 13, changed [9]
+  pages k379-let-pdfs.zip/k379-score.pdf: 18 -> 18, changed [13]
+  pages k379-let-pdfs.zip/k379-violin.pdf: 4 -> 4, changed [3, 4]
+contacts: 455 -> 469; only parent 59 (accxcurve 5, clefxtext 2, curvexcurve 4, curvexhead 1, curvextext 2, dotxflag 2, dynxtext 4, staffxtext 32, textxtext 7); only state 73 (accxcurve 5, barxtext 6, beamxtext 5, clefxtext 1, curvexcurve 4, curvexhead 1, curvextext 2, dotxflag 2, dynxtext 6, staffxtext 32, stemxtext 2, textxtext 7)
+
+=== r15-k379-6 (variant) 2c497f0c2 MozartWA/KV379/k379
+status: ok
+warning lines: 28
+parent r15-k379-5: status ok
+  warning 0 -> 4: k379-piano-1.ly:L:C: warning: this Voice needs a \voiceXx or \shiftXx setting
+files: 28 same, 10 differ, only parent [], only state []
+  differs: k379-a4-pdfs.zip
+  differs: k379-a4-pdfs.zip/k379-piano.pdf
+  differs: k379-a4-pdfs.zip/k379-score.pdf
+  differs: k379-a4-pdfs.zip/k379-violin.pdf
+  differs: k379-let-pdfs.zip
+  differs: k379-let-pdfs.zip/k379-piano.pdf
+  differs: k379-let-pdfs.zip/k379-score.pdf
+  differs: k379-let-pdfs.zip/k379-violin.pdf
+  differs: k379-lys.zip
+  differs: k379-lys.zip/k379/k379-lys/k379-piano-1.ly
+  pages k379-a4-pdfs.zip/k379-piano.pdf: 14 -> 14, changed [2]
+  pages k379-a4-pdfs.zip/k379-score.pdf: 16 -> 16, changed [2]
+  pages k379-let-pdfs.zip/k379-piano.pdf: 13 -> 13, changed [2]
+  pages k379-let-pdfs.zip/k379-score.pdf: 18 -> 18, changed [3]
+contacts: 469 -> 469; only parent 10 (beamxfing 2, headxscript 8); only state 10 (beamxfing 2, headxscript 8)
+
+=== r15-k379-7 (variant) 3fb401a40 MozartWA/KV379/k379
+status: ok
+warning lines: 28
+parent r15-k379-6: status ok
+files: 28 same, 10 differ, only parent [], only state []
+  differs: k379-a4-pdfs.zip
+  differs: k379-a4-pdfs.zip/k379-piano.pdf
+  differs: k379-a4-pdfs.zip/k379-score.pdf
+  differs: k379-a4-pdfs.zip/k379-violin.pdf
+  differs: k379-let-pdfs.zip
+  differs: k379-let-pdfs.zip/k379-piano.pdf
+  differs: k379-let-pdfs.zip/k379-score.pdf
+  differs: k379-let-pdfs.zip/k379-violin.pdf
+  differs: k379-lys.zip
+  differs: k379-lys.zip/k379/k379-lys/k379-piano-1.ly
+  pages k379-a4-pdfs.zip/k379-piano.pdf: 14 -> 13, changed [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+  pages k379-a4-pdfs.zip/k379-score.pdf: 16 -> 16, changed [1]
+  pages k379-let-pdfs.zip/k379-piano.pdf: 13 -> 13, changed [1]
+  pages k379-let-pdfs.zip/k379-score.pdf: 18 -> 18, changed [1]
+contacts: 469 -> 464; only parent 86 (accxcurve 8, accxledger 3, barxdyn 1, barxtext 4, beamxfing 1, beamxtext 1, curvexcurve 1, curvexhead 8, curvexstem 2, fingxother 6, fingxrest 2, fingxstaff 3, headxhead 1, headxscript 2, staffxtext 36, stemxstem 4, stemxtext 3); only state 81 (accxcurve 9, accxledger 3, barxdyn 1, barxtext 4, beamxtext 1, curvexcurve 1, curvexhead 8, curvexstem 2, fingxother 6, fingxrest 2, fingxstaff 2, headxhead 1, headxscript 2, staffxtext 36, stemxtext 3)
+
+=== r15-k379-8 (variant) d8499acb4 MozartWA/KV379/k379
+status: ok
+warning lines: 28
+parent r15-k379-7: status ok
+files: 28 same, 10 differ, only parent [], only state []
+  differs: k379-a4-pdfs.zip
+  differs: k379-a4-pdfs.zip/k379-piano.pdf
+  differs: k379-a4-pdfs.zip/k379-score.pdf
+  differs: k379-a4-pdfs.zip/k379-violin.pdf
+  differs: k379-let-pdfs.zip
+  differs: k379-let-pdfs.zip/k379-piano.pdf
+  differs: k379-let-pdfs.zip/k379-score.pdf
+  differs: k379-let-pdfs.zip/k379-violin.pdf
+  differs: k379-lys.zip
+  differs: k379-lys.zip/k379/k379-lys/k379-violin-3.ly
+  pages k379-a4-pdfs.zip/k379-score.pdf: 16 -> 16, changed [9]
+  pages k379-a4-pdfs.zip/k379-violin.pdf: 4 -> 4, changed [3]
+  pages k379-let-pdfs.zip/k379-score.pdf: 18 -> 18, changed [10]
+  pages k379-let-pdfs.zip/k379-violin.pdf: 4 -> 4, changed [3]
+contacts: 464 -> 462; only parent 2 (dynxhline 2); only state 0 ()
+

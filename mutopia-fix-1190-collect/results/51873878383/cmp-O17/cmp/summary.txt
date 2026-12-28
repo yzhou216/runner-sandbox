@@ -1,0 +1,30 @@
+=== r15-O17-0 (variant) 9cb7e407f BeethovenLv/O17
+status: ok
+warning lines: 17
+  8 x PianoMvtIII.ily:L:C: warning: already have slur
+  4 x defs.ily:L:C: warning: conflict with event: `ad-hoc-mark-event'
+  4 x defs.ily:L:C: warning: discarding event: `ad-hoc-mark-event'
+  1 x PianoMvtI.ily:L:C: warning: no viable initial configuration found: may not find good beam slope
+contacts: 3109 (accxcurve 78, accxledger 20, barxdyn 32, barxtext 16, beamxrest 8, curvexdiag 8, curvexledger 4, curvextext 4, diagxledger 1224, diagxstaff 907, hlinexstaff 144, staffxtext 664)
+
+=== r15-O17-1 (variant) beffad647 BeethovenLv/O17
+status: ok
+warning lines: 17
+parent r15-O17-0: status ok
+files: 14 same, 10 differ, only parent [], only state []
+  differs: O17-a4-pdfs.zip
+  differs: O17-a4-pdfs.zip/Horn.pdf
+  differs: O17-a4-pdfs.zip/Piano.pdf
+  differs: O17-a4-pdfs.zip/PianoAlone.pdf
+  differs: O17-let-pdfs.zip
+  differs: O17-let-pdfs.zip/Horn.pdf
+  differs: O17-let-pdfs.zip/Piano.pdf
+  differs: O17-let-pdfs.zip/PianoAlone.pdf
+  differs: O17-lys.zip
+  differs: O17-lys.zip/O17/BeethovenHornSonata-lys/PianoMvtII.ily
+  pages O17-a4-pdfs.zip/Piano.pdf: 29 -> 29, changed [18]
+  pages O17-a4-pdfs.zip/PianoAlone.pdf: 22 -> 22, changed [14]
+  pages O17-let-pdfs.zip/Piano.pdf: 31 -> 31, changed [19]
+  pages O17-let-pdfs.zip/PianoAlone.pdf: 22 -> 22, changed [14]
+contacts: 3109 -> 3101; only parent 8 (beamxrest 8); only state 0 ()
+

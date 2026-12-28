@@ -1,0 +1,45 @@
+=== r15-recuerdos-0 (variant) a524eedae TarregaF/recuerdos
+status: ok
+warning lines: 0
+contacts: 248 (beamxcurve 8, beamxfing 16, curvexfing 4, fingxstaff 220)
+
+=== r15-recuerdos-1 (variant) f05ecfc3e TarregaF/recuerdos
+status: ok
+warning lines: 0
+parent r15-recuerdos-0: status ok
+files: 4 same, 9 differ, only parent [], only state []
+  differs: recuerdos-a4-pdfs.zip
+  differs: recuerdos-a4-pdfs.zip/recuerdos-a4.pdf
+  differs: recuerdos-a4-pdfs.zip/recuerdos-let.pdf
+  differs: recuerdos-let-pdfs.zip
+  differs: recuerdos-let-pdfs.zip/recuerdos-a4.pdf
+  differs: recuerdos-let-pdfs.zip/recuerdos-let.pdf
+  differs: recuerdos-lys.zip
+  differs: recuerdos-lys.zip/recuerdos/recuerdos-lys/recuerdos-a4.ly
+  differs: recuerdos-lys.zip/recuerdos/recuerdos-lys/recuerdos-let.ly
+  pages recuerdos-a4-pdfs.zip/recuerdos-a4.pdf: 4 -> 4, changed [1, 2, 3]
+  pages recuerdos-a4-pdfs.zip/recuerdos-let.pdf: 4 -> 4, changed [1, 2, 3]
+  pages recuerdos-let-pdfs.zip/recuerdos-a4.pdf: 4 -> 4, changed [1, 2, 3]
+  pages recuerdos-let-pdfs.zip/recuerdos-let.pdf: 4 -> 4, changed [1, 2, 3]
+contacts: 248 -> 244; only parent 56 (beamxcurve 4, beamxfing 4, curvexfing 4, fingxstaff 44); only state 52 (beamxcurve 4, beamxfing 4, fingxstaff 44)
+
+=== r15-recuerdos-2 (variant) 80aca59ca TarregaF/recuerdos
+status: ok
+warning lines: 0
+parent r15-recuerdos-1: status ok
+files: 4 same, 9 differ, only parent [], only state []
+  differs: recuerdos-a4-pdfs.zip
+  differs: recuerdos-a4-pdfs.zip/recuerdos-a4.pdf
+  differs: recuerdos-a4-pdfs.zip/recuerdos-let.pdf
+  differs: recuerdos-let-pdfs.zip
+  differs: recuerdos-let-pdfs.zip/recuerdos-a4.pdf
+  differs: recuerdos-let-pdfs.zip/recuerdos-let.pdf
+  differs: recuerdos-lys.zip
+  differs: recuerdos-lys.zip/recuerdos/recuerdos-lys/recuerdos-a4.ly
+  differs: recuerdos-lys.zip/recuerdos/recuerdos-lys/recuerdos-let.ly
+  pages recuerdos-a4-pdfs.zip/recuerdos-a4.pdf: 4 -> 4, changed [4]
+  pages recuerdos-a4-pdfs.zip/recuerdos-let.pdf: 4 -> 4, changed [4]
+  pages recuerdos-let-pdfs.zip/recuerdos-a4.pdf: 4 -> 4, changed [4]
+  pages recuerdos-let-pdfs.zip/recuerdos-let.pdf: 4 -> 4, changed [4]
+contacts: 244 -> 236; only parent 8 (beamxcurve 4, beamxfing 4); only state 0 ()
+

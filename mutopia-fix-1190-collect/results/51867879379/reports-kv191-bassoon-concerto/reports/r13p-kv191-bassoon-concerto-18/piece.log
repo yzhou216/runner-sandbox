@@ -1,0 +1,86 @@
+### run paper=a4 file=bass-a4.ly
+### run paper=letter file=bass-a4.ly
+### run paper=a4 file=bass-letter.ly
+### run paper=letter file=bass-letter.ly
+### run paper=a4 file=bassoon-a4.ly
+### run paper=letter file=bassoon-a4.ly
+### run paper=a4 file=bassoon-letter.ly
+### run paper=letter file=bassoon-letter.ly
+### run paper=a4 file=horn-a4.ly
+### run paper=letter file=horn-a4.ly
+### run paper=a4 file=horn-letter.ly
+### run paper=letter file=horn-letter.ly
+### run paper=a4 file=oboe-a4.ly
+### run paper=letter file=oboe-a4.ly
+### run paper=a4 file=oboe-letter.ly
+### run paper=letter file=oboe-letter.ly
+### run paper=a4 file=score-a4.ly
+/home/runner/work/_temp/nix-shell.rZc9pB/tmp.44jSWALIRo/ly/kv191-bassoon-concerto/kv191-bassoon-concerto-lys/oboe1.ly:59:73: warning: conflict with event: `ad-hoc-mark-event'
+  <bes bes,> r4 <bes bes,> <bes bes,> <bes bes,> <bes d,> <bes bes,> r4 
+                                                                        \solo R1*15
+/home/runner/work/_temp/nix-shell.rZc9pB/tmp.44jSWALIRo/ly/kv191-bassoon-concerto/kv191-bassoon-concerto-lys/viola1.ly:40:105: warning: discarding event: `ad-hoc-mark-event'
+  bes8\f c16 d ees f g a bes c d a bes c d a bes bes, c d ees f g a bes c d a bes c d a bes4 bes bes, r 
+                                                                                                        \tutti
+warning: ragged-bottom was specified, but page must be compressed
+warning: page 8 has been compressed
+warning: ragged-bottom was specified, but page must be compressed
+warning: page 9 has been compressed
+warning: ragged-bottom was specified, but page must be compressed
+warning: page 17 has been compressed
+warning: ragged-bottom was specified, but page must be compressed
+warning: page 21 has been compressed
+warning: ragged-bottom was specified, but page must be compressed
+warning: page 36 has been compressed
+warning: ragged-bottom was specified, but page must be compressed
+warning: page 37 has been compressed
+### run paper=letter file=score-a4.ly
+/home/runner/work/_temp/nix-shell.rZc9pB/tmp.44jSWALIRo/ly/kv191-bassoon-concerto/kv191-bassoon-concerto-lys/oboe1.ly:59:73: warning: conflict with event: `ad-hoc-mark-event'
+  <bes bes,> r4 <bes bes,> <bes bes,> <bes bes,> <bes d,> <bes bes,> r4 
+                                                                        \solo R1*15
+/home/runner/work/_temp/nix-shell.rZc9pB/tmp.44jSWALIRo/ly/kv191-bassoon-concerto/kv191-bassoon-concerto-lys/viola1.ly:40:105: warning: discarding event: `ad-hoc-mark-event'
+  bes8\f c16 d ees f g a bes c d a bes c d a bes bes, c d ees f g a bes c d a bes c d a bes4 bes bes, r 
+                                                                                                        \tutti
+warning: ragged-bottom was specified, but page must be compressed
+warning: page 10 has been compressed
+warning: ragged-bottom was specified, but page must be compressed
+warning: page 22 has been compressed
+warning: ragged-bottom was specified, but page must be compressed
+warning: page 38 has been compressed
+### run paper=a4 file=score-letter.ly
+/home/runner/work/_temp/nix-shell.rZc9pB/tmp.44jSWALIRo/ly/kv191-bassoon-concerto/kv191-bassoon-concerto-lys/oboe1.ly:59:73: warning: conflict with event: `ad-hoc-mark-event'
+  <bes bes,> r4 <bes bes,> <bes bes,> <bes bes,> <bes d,> <bes bes,> r4 
+                                                                        \solo R1*15
+/home/runner/work/_temp/nix-shell.rZc9pB/tmp.44jSWALIRo/ly/kv191-bassoon-concerto/kv191-bassoon-concerto-lys/viola1.ly:40:105: warning: discarding event: `ad-hoc-mark-event'
+  bes8\f c16 d ees f g a bes c d a bes c d a bes bes, c d ees f g a bes c d a bes c d a bes4 bes bes, r 
+                                                                                                        \tutti
+warning: compressing over-full page by 0.3 staff-spaces
+warning: page 10 has been compressed
+warning: ragged-bottom was specified, but page must be compressed
+warning: page 22 has been compressed
+warning: ragged-bottom was specified, but page must be compressed
+warning: page 38 has been compressed
+### run paper=letter file=score-letter.ly
+/home/runner/work/_temp/nix-shell.rZc9pB/tmp.44jSWALIRo/ly/kv191-bassoon-concerto/kv191-bassoon-concerto-lys/oboe1.ly:59:73: warning: conflict with event: `ad-hoc-mark-event'
+  <bes bes,> r4 <bes bes,> <bes bes,> <bes bes,> <bes d,> <bes bes,> r4 
+                                                                        \solo R1*15
+/home/runner/work/_temp/nix-shell.rZc9pB/tmp.44jSWALIRo/ly/kv191-bassoon-concerto/kv191-bassoon-concerto-lys/viola1.ly:40:105: warning: discarding event: `ad-hoc-mark-event'
+  bes8\f c16 d ees f g a bes c d a bes c d a bes bes, c d ees f g a bes c d a bes c d a bes4 bes bes, r 
+                                                                                                        \tutti
+warning: compressing over-full page by 1.0 staff-spaces
+warning: page 10 has been compressed
+warning: ragged-bottom was specified, but page must be compressed
+warning: page 18 has been compressed
+warning: ragged-bottom was specified, but page must be compressed
+warning: page 38 has been compressed
+### run paper=a4 file=viola-a4.ly
+### run paper=letter file=viola-a4.ly
+### run paper=a4 file=viola-letter.ly
+### run paper=letter file=viola-letter.ly
+### run paper=a4 file=violinI-a4.ly
+### run paper=letter file=violinI-a4.ly
+### run paper=a4 file=violinI-letter.ly
+### run paper=letter file=violinI-letter.ly
+### run paper=a4 file=violinII-a4.ly
+### run paper=letter file=violinII-a4.ly
+### run paper=a4 file=violinII-letter.ly
+### run paper=letter file=violinII-letter.ly

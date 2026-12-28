@@ -1,0 +1,17 @@
+=== r14-bwv662-0 (variant) 80840e2b9 BachJS/BWV662/bwv662
+status: ok
+warning lines: 20
+  20 x bwv662.ly:L:C: warning: cannot resolve rest collision: rest direction not set
+contacts: 14 (accxcurve 4, accxscript 2, flagxhead 2, headxhead 2, restxstem 2, scriptxscript 2)
+
+=== r14h-662-so (variant) af4dd74bf BachJS/BWV662/bwv662
+status: ok
+warning lines: 26
+parent r14-bwv662-0: status ok
+  warning 0 -> 6: bwv662.ly:L:C: warning: this Voice needs a \voiceXx or \shiftXx setting
+files: 2 same, 3 differ, only parent [], only state []
+  differs: bwv662-a4.pdf
+  differs: bwv662-let.pdf
+  differs: bwv662.ly
+contacts: 14 -> 14; only parent 0 (); only state 0 ()
+

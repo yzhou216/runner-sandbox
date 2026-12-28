@@ -1,0 +1,75 @@
+=== r14-bwv544-0 (variant) 48be93870 BachJS/BWV544/bwv544
+status: ok
+warning lines: 202
+  196 x bwv544.ly:L:C: warning: cannot resolve rest collision: rest direction not set
+  4 x bwv544.ly:L:C: warning: no viable initial configuration found: may not find good beam slope
+  2 x bwv544.ly:L:C: warning: this Voice needs a \voiceXx or \shiftXx setting
+contacts: 165 (accxcurve 16, beamxbeam 21, beamxcurve 4, beamxflag 6, beamxhead 2, beamxledger 2, beamxrest 28, curvexflag 2, curvexhead 30, curvexstem 18, flagxflag 4, flagxhead 4, flagxledger 2, headxhead 18, restxstem 8)
+
+=== r14h-544-sz1 (variant) b81138c33 BachJS/BWV544/bwv544
+status: ok
+warning lines: 212
+parent r14-bwv544-0: status ok
+  warning 2 -> 12: bwv544.ly:L:C: warning: this Voice needs a \voiceXx or \shiftXx setting
+files: 3 same, 4 differ, only parent [], only state []
+  differs: bwv544-a4.pdf
+  differs: bwv544-let.pdf
+  differs: bwv544-preview.png
+  differs: bwv544.ly
+  pages bwv544-a4.pdf: 16 -> 16, changed [1, 2]
+  pages bwv544-let.pdf: 16 -> 16, changed [1, 2]
+contacts: 165 -> 165; only parent 2 (accxcurve 2); only state 2 (accxcurve 2)
+
+=== r14h-544-sz2 (variant) 64eda5429 BachJS/BWV544/bwv544
+status: ok
+warning lines: 212
+parent r14-bwv544-0: status ok
+  warning 2 -> 12: bwv544.ly:L:C: warning: this Voice needs a \voiceXx or \shiftXx setting
+files: 3 same, 4 differ, only parent [], only state []
+  differs: bwv544-a4.pdf
+  differs: bwv544-let.pdf
+  differs: bwv544-preview.png
+  differs: bwv544.ly
+  pages bwv544-a4.pdf: 16 -> 16, changed [1, 2, 5]
+  pages bwv544-let.pdf: 16 -> 16, changed [1, 2, 5]
+contacts: 165 -> 165; only parent 30 (accxcurve 4, beamxbeam 6, beamxcurve 2, curvexhead 6, curvexstem 4, headxhead 8); only state 30 (accxcurve 4, beamxbeam 6, beamxcurve 2, beamxhead 2, curvexhead 6, curvexstem 4, headxhead 6)
+
+=== r14h-544-alt1 (variant) 248989d1d BachJS/BWV544/bwv544
+status: ok
+warning lines: 236
+parent r14-bwv544-0: status ok
+  warning 2 -> 36: bwv544.ly:L:C: warning: this Voice needs a \voiceXx or \shiftXx setting
+files: 4 same, 3 differ, only parent [], only state []
+  differs: bwv544-a4.pdf
+  differs: bwv544-let.pdf
+  differs: bwv544.ly
+  pages bwv544-a4.pdf: 16 -> 16, changed [2, 8]
+  pages bwv544-let.pdf: 16 -> 16, changed [2, 8]
+contacts: 165 -> 168; only parent 46 (beamxbeam 6, beamxflag 4, beamxhead 2, beamxledger 2, beamxrest 18, curvexhead 4, flagxledger 2, restxstem 8); only state 49 (beamxbeam 3, beamxflag 4, beamxhead 2, beamxledger 2, beamxrest 18, curvexhead 4, curvexstem 6, flagxledger 2, restxstem 8)
+
+=== r14h-544-alt3 (variant) ac41a2cb8 BachJS/BWV544/bwv544
+status: ok
+warning lines: 286
+parent r14-bwv544-0: status ok
+  warning 2 -> 86: bwv544.ly:L:C: warning: this Voice needs a \voiceXx or \shiftXx setting
+files: 4 same, 3 differ, only parent [], only state []
+  differs: bwv544-a4.pdf
+  differs: bwv544-let.pdf
+  differs: bwv544.ly
+  pages bwv544-a4.pdf: 16 -> 16, changed [2, 8]
+  pages bwv544-let.pdf: 16 -> 16, changed [2, 8]
+contacts: 165 -> 166; only parent 44 (beamxbeam 6, beamxflag 4, beamxhead 2, beamxledger 2, beamxrest 16, curvexhead 4, flagxledger 2, restxstem 8); only state 45 (beamxbeam 1, beamxflag 4, beamxhead 2, beamxledger 2, beamxrest 16, curvexhead 4, curvexstem 6, flagxledger 2, restxstem 8)
+
+=== r14h-544-ten (variant) 44ddb5135 BachJS/BWV544/bwv544
+status: ok
+warning lines: 208
+parent r14-bwv544-0: status ok
+  warning 2 -> 8: bwv544.ly:L:C: warning: this Voice needs a \voiceXx or \shiftXx setting
+files: 4 same, 3 differ, only parent [], only state []
+  differs: bwv544-a4.pdf
+  differs: bwv544-let.pdf
+  differs: bwv544.ly
+  pages bwv544-a4.pdf: 16 -> 16, changed [7, 9]
+  pages bwv544-let.pdf: 16 -> 16, changed [7, 9]
+contacts: 165 -> 155; only parent 24 (beamxbeam 2, beamxcurve 2, curvexhead 4, flagxflag 4, flagxhead 2, headxhead 10); only state 14 (beamxbeam 2, beamxcurve 2, curvexhead 4, flagxhead 2, headxhead 4)
+

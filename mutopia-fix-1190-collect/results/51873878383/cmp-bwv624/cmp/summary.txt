@@ -1,0 +1,17 @@
+=== r15-bwv624-0 (variant) a0df0e370 BachJS/BWV624/bwv624
+status: ok
+warning lines: 0
+contacts: 6 (accxcurve 2, scriptxstaff 4)
+
+=== r15-bwv624-1 (variant) 315527cb2 BachJS/BWV624/bwv624
+status: ok
+warning lines: 0
+parent r15-bwv624-0: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: bwv624-a4.pdf
+  differs: bwv624-let.pdf
+  differs: bwv624.ly
+  pages bwv624-a4.pdf: 2 -> 2, changed [2]
+  pages bwv624-let.pdf: 2 -> 2, changed [2]
+contacts: 6 -> 2; only parent 4 (scriptxstaff 4); only state 0 ()
+

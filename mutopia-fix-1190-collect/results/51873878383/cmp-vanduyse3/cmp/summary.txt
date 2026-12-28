@@ -1,0 +1,19 @@
+=== r15-vanduyse3-0 (variant) 215ef83f4 DuyseFv/vanduyse3
+status: ok
+warning lines: 20
+  12 x vanduyse3.ly:L:C: warning: already have phrasing slur
+  8 x vanduyse3.ly:L:C: warning: cannot end phrasing slur
+contacts: 97 (barxtext 1, beamxcurve 3, curvexcurve 2, curvexstem 9, scriptxstaff 82)
+
+=== r15-vanduyse3-1 (variant) ff217a5e2 DuyseFv/vanduyse3
+status: ok
+warning lines: 20
+parent r15-vanduyse3-0: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: vanduyse3-a4.pdf
+  differs: vanduyse3-let.pdf
+  differs: vanduyse3.ly
+  pages vanduyse3-a4.pdf: 3 -> 3, changed [1]
+  pages vanduyse3-let.pdf: 4 -> 4, changed [2]
+contacts: 97 -> 97; only parent 1 (barxtext 1); only state 1 (barxtext 1)
+

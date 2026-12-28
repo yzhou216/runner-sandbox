@@ -1,0 +1,17 @@
+=== r14-bwv617-0 (variant) 5f205aa84 BachJS/BWV617/bwv617
+status: ok
+warning lines: 32
+  32 x bwv617.ly:L:C: warning: cannot resolve rest collision: rest direction not set
+contacts: 6 (curvexflag 2, curvexstem 2, curvextext 2)
+
+=== r14h-617-so (variant) a031c193c BachJS/BWV617/bwv617
+status: ok
+warning lines: 38
+parent r14-bwv617-0: status ok
+  warning 0 -> 6: bwv617.ly:L:C: warning: this Voice needs a \voiceXx or \shiftXx setting
+files: 2 same, 3 differ, only parent [], only state []
+  differs: bwv617-a4.pdf
+  differs: bwv617-let.pdf
+  differs: bwv617.ly
+contacts: 6 -> 6; only parent 0 (); only state 0 ()
+

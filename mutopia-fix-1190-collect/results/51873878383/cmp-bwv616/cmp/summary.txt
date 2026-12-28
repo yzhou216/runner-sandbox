@@ -1,0 +1,18 @@
+=== r15-bwv616-0 (variant) b195529b1 BachJS/BWV616/bwv616
+status: ok
+warning lines: 4
+  4 x bwv616.ly:L:C: warning: no viable initial configuration found: may not find good beam slope
+contacts: 28 (accxcurve 8, curvexhead 14, curvexstem 6)
+
+=== r15-bwv616-1 (variant) 632ce11c0 BachJS/BWV616/bwv616
+status: ok
+warning lines: 4
+parent r15-bwv616-0: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: bwv616-a4.pdf
+  differs: bwv616-let.pdf
+  differs: bwv616.ly
+  pages bwv616-a4.pdf: 2 -> 2, changed [2]
+  pages bwv616-let.pdf: 2 -> 2, changed [2]
+contacts: 28 -> 26; only parent 18 (accxcurve 8, curvexhead 8, curvexstem 2); only state 16 (accxcurve 6, curvexhead 8, curvexstem 2)
+

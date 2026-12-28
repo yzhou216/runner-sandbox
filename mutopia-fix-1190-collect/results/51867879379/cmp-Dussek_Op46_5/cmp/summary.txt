@@ -1,0 +1,19 @@
+=== r13-Dussek_Op46_5-0 (variant) 6bc83079a DussekJL/O46/Dussek_Op46_5
+status: ok
+warning lines: 2
+  2 x programming error: Going back in MIDI time.
+contacts: 2 (accxledger 2)
+
+=== r13p-Dussek_Op46_5-1 (variant) d79eb86c0 DussekJL/O46/Dussek_Op46_5
+status: ok
+warning lines: 2
+parent r13-Dussek_Op46_5-0: status ok
+files: 3 same, 4 differ, only parent [], only state []
+  differs: Dussek_Op46_5-a4.pdf
+  differs: Dussek_Op46_5-let.pdf
+  differs: Dussek_Op46_5-preview.png
+  differs: Dussek_Op46_5.ly
+  pages Dussek_Op46_5-a4.pdf: 4 -> 4, changed [1, 2, 3, 4]
+  pages Dussek_Op46_5-let.pdf: 4 -> 4, changed [1, 2, 3, 4]
+contacts: 2 -> 2; only parent 2 (accxledger 2); only state 2 (accxledger 2)
+

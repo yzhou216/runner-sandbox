@@ -1,0 +1,146 @@
+### run paper=a4 file=nr3.ly
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:226:27: warning: this Voice needs a \voiceXx or \shiftXx setting
+    <d a>4 f \forceshift <
+                          b g>2~
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:119:5: warning: this Voice needs a \voiceXx or \shiftXx setting
+    
+    d2~ d8 f e d
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:119:9: warning: this Voice needs a \voiceXx or \shiftXx setting
+    d2~ 
+        d8 f e d
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:570:5: warning: this Voice needs a \voiceXx or \shiftXx setting
+    
+    a4 f \staffdown \neutral d2
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:570:8: warning: this Voice needs a \voiceXx or \shiftXx setting
+    a4 
+       f \staffdown \neutral d2
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:219:23: warning: this Voice needs a \voiceXx or \shiftXx setting
+    \halsup a8 d\rest 
+                      cis4 d e
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:219:28: warning: this Voice needs a \voiceXx or \shiftXx setting
+    \halsup a8 d\rest cis4 
+                           d e
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:225:13: warning: this Voice needs a \voiceXx or \shiftXx setting
+    \halsup 
+            d4 f e <cis a~>
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:225:18: warning: this Voice needs a \voiceXx or \shiftXx setting
+    \halsup d4 f 
+                 e <cis a~>
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:310:35: warning: no viable initial configuration found: may not find good beam slope
+      \triolen \showTripletNumber 
+                                  c8 a g \stemUp f g a c, a' g f g a
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:223:5: warning: no viable initial configuration found: may not find good beam slope
+    
+    e16 d e f \neutral g a b a g f e d cis! d e f
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:418:14: warning: no viable initial configuration found: may not find good beam slope
+    e8 g b a 
+             g e \staffdown \stemNeutral cis b
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:426:5: warning: no viable initial configuration found: may not find good beam slope
+    
+    a8 cis \staffup \stemDown d e f g gis a
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:558:14: warning: no viable initial configuration found: may not find good beam slope
+    c8 h a h 
+             c \staffup \halsdown d e fis
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:600:24: warning: no viable initial configuration found: may not find good beam slope
+      b8 cis d e d cis 
+                       fis d a \staffup \halsdown a' fis d
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:207:13: warning: no viable initial configuration found: may not find good beam slope
+    \stemUp 
+            a16 fis es d \stemDown es \staffdown \stemUp c a g fis g a b c \staffup \stemDown d e fis!
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:207:64: warning: no viable initial configuration found: may not find good beam slope
+    \stemUp a16 fis es d \stemDown es \staffdown \stemUp c a g 
+                                                               fis g a b c \staffup \stemDown d e fis!
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:658:5: warning: no viable initial configuration found: may not find good beam slope
+    
+    d16 c! \staffdown \stemUp b a \neutral g f e d cis e d cis a' es d c
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:1100:20: warning: cannot resolve rest collision: rest direction not set
+    <b g>4 e,\rest 
+                   e\rest g'
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:1100:20: warning: cannot resolve rest collision: rest direction not set
+    <b g>4 e,\rest 
+                   e\rest g'
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:1102:13: warning: cannot resolve rest collision: rest direction not set
+    e2\rest 
+            e4\rest f'
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:1102:13: warning: cannot resolve rest collision: rest direction not set
+    e2\rest 
+            e4\rest f'
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:1119:10: warning: cannot resolve rest collision: rest direction not set
+    cis4 
+         e,\rest a2
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:1119:10: warning: cannot resolve rest collision: rest direction not set
+    cis4 
+         e,\rest a2
+### run paper=letter file=nr3.ly
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:226:27: warning: this Voice needs a \voiceXx or \shiftXx setting
+    <d a>4 f \forceshift <
+                          b g>2~
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:119:5: warning: this Voice needs a \voiceXx or \shiftXx setting
+    
+    d2~ d8 f e d
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:119:9: warning: this Voice needs a \voiceXx or \shiftXx setting
+    d2~ 
+        d8 f e d
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:570:5: warning: this Voice needs a \voiceXx or \shiftXx setting
+    
+    a4 f \staffdown \neutral d2
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:570:8: warning: this Voice needs a \voiceXx or \shiftXx setting
+    a4 
+       f \staffdown \neutral d2
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:219:23: warning: this Voice needs a \voiceXx or \shiftXx setting
+    \halsup a8 d\rest 
+                      cis4 d e
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:219:28: warning: this Voice needs a \voiceXx or \shiftXx setting
+    \halsup a8 d\rest cis4 
+                           d e
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:225:13: warning: this Voice needs a \voiceXx or \shiftXx setting
+    \halsup 
+            d4 f e <cis a~>
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:225:18: warning: this Voice needs a \voiceXx or \shiftXx setting
+    \halsup d4 f 
+                 e <cis a~>
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:310:35: warning: no viable initial configuration found: may not find good beam slope
+      \triolen \showTripletNumber 
+                                  c8 a g \stemUp f g a c, a' g f g a
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:223:5: warning: no viable initial configuration found: may not find good beam slope
+    
+    e16 d e f \neutral g a b a g f e d cis! d e f
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:418:14: warning: no viable initial configuration found: may not find good beam slope
+    e8 g b a 
+             g e \staffdown \stemNeutral cis b
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:426:5: warning: no viable initial configuration found: may not find good beam slope
+    
+    a8 cis \staffup \stemDown d e f g gis a
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:558:14: warning: no viable initial configuration found: may not find good beam slope
+    c8 h a h 
+             c \staffup \halsdown d e fis
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:600:24: warning: no viable initial configuration found: may not find good beam slope
+      b8 cis d e d cis 
+                       fis d a \staffup \halsdown a' fis d
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:207:13: warning: no viable initial configuration found: may not find good beam slope
+    \stemUp 
+            a16 fis es d \stemDown es \staffdown \stemUp c a g fis g a b c \staffup \stemDown d e fis!
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:207:64: warning: no viable initial configuration found: may not find good beam slope
+    \stemUp a16 fis es d \stemDown es \staffdown \stemUp c a g 
+                                                               fis g a b c \staffup \stemDown d e fis!
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:658:5: warning: no viable initial configuration found: may not find good beam slope
+    
+    d16 c! \staffdown \stemUp b a \neutral g f e d cis e d cis a' es d c
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:1100:20: warning: cannot resolve rest collision: rest direction not set
+    <b g>4 e,\rest 
+                   e\rest g'
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:1100:20: warning: cannot resolve rest collision: rest direction not set
+    <b g>4 e,\rest 
+                   e\rest g'
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:1102:13: warning: cannot resolve rest collision: rest direction not set
+    e2\rest 
+            e4\rest f'
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:1102:13: warning: cannot resolve rest collision: rest direction not set
+    e2\rest 
+            e4\rest f'
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:1119:10: warning: cannot resolve rest collision: rest direction not set
+    cis4 
+         e,\rest a2
+/home/runner/work/_temp/nix-shell.NF94qD/tmp.l3NHTbMmnX/ly/nr3/nr3.ly:1119:10: warning: cannot resolve rest collision: rest direction not set
+    cis4 
+         e,\rest a2

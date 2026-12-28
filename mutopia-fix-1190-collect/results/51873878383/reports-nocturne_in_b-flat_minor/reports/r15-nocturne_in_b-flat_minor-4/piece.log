@@ -1,0 +1,16 @@
+### run paper=a4 file=nocturne_in_b-flat_minor.ly
+warning: compressing over-full page by 11.2 staff-spaces
+warning: page 1 has been compressed
+warning: compressing over-full page by 7.7 staff-spaces
+warning: page 4 has been compressed
+/home/runner/work/_temp/nix-shell.29eX8x/tmp.v7MBph255l/ly/nocturne_in_b-flat_minor/nocturne_in_b-flat_minor.ly:235:16: warning: no viable initial configuration found: may not find good beam slope
+    \stemDown <
+               a ces>->_\markup{\italic dimin.} <ges a>-> <ees ges>-> <ces ees>-> \change Staff = "down"
+### run paper=letter file=nocturne_in_b-flat_minor.ly
+warning: compressing over-full page by 2.8 staff-spaces
+warning: page 3 has been compressed
+warning: compressing over-full page by 3.0 staff-spaces
+warning: page 5 has been compressed
+/home/runner/work/_temp/nix-shell.29eX8x/tmp.v7MBph255l/ly/nocturne_in_b-flat_minor/nocturne_in_b-flat_minor.ly:235:16: warning: no viable initial configuration found: may not find good beam slope
+    \stemDown <
+               a ces>->_\markup{\italic dimin.} <ges a>-> <ees ges>-> <ces ees>-> \change Staff = "down"

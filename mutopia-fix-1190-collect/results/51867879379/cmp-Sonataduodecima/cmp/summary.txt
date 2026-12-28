@@ -1,0 +1,219 @@
+=== r13-Sonataduodecima-0 (variant) 9c4adde41 SchmelzerJH/Sonataduodecima
+status: ok
+warning lines: 12
+  6 x warning: ragged-bottom was specified, but page must be compressed
+  1 x warning: page 3 has been compressed
+  1 x warning: page 4 has been compressed
+  1 x warning: page 5 has been compressed
+  1 x warning: page 6 has been compressed
+  1 x warning: page 7 has been compressed
+  1 x warning: page 9 has been compressed
+contacts: 360 (beamxcurve 114, bracexbrtip 122, brtipxtext 14, curvexcurve 38, diagxstaff 24, diagxstem 48)
+
+=== r13p-Sonataduodecima-1 (variant) 30482eb1a SchmelzerJH/Sonataduodecima
+status: ok
+warning lines: 12
+parent r13-Sonataduodecima-0: status ok
+files: 17 same, 9 differ, only parent [], only state []
+  differs: Sonataduodecima-a4-pdfs.zip
+  differs: Sonataduodecima-a4-pdfs.zip/Sonataduodecima_Parts.pdf
+  differs: Sonataduodecima-a4-pdfs.zip/Sonataduodecima_Score.pdf
+  differs: Sonataduodecima-let-pdfs.zip
+  differs: Sonataduodecima-let-pdfs.zip/Sonataduodecima_Parts.pdf
+  differs: Sonataduodecima-let-pdfs.zip/Sonataduodecima_Score.pdf
+  differs: Sonataduodecima-lys.zip
+  differs: Sonataduodecima-lys.zip/Sonataduodecima/Sonataduodecima-lys/Sonataduodecima_Parts.ly
+  differs: Sonataduodecima-preview.png
+  pages Sonataduodecima-a4-pdfs.zip/Sonataduodecima_Parts.pdf: 9 -> 13, changed [1, 2, 3, 4, 5, 6, 7, 8, 9]
+  pages Sonataduodecima-let-pdfs.zip/Sonataduodecima_Parts.pdf: 9 -> 15, changed [1, 2, 3, 4, 5, 6, 7, 8, 9]
+contacts: 360 -> 400; only parent 72 (diagxstaff 24, diagxstem 48); only state 112 (beamxcurve 30, curvexcurve 10, diagxstaff 24, diagxstem 48)
+
+=== r13p-Sonataduodecima-2 (variant) 2751d9316 SchmelzerJH/Sonataduodecima
+status: ok
+warning lines: 0
+parent r13-Sonataduodecima-0: status ok
+  warning 1 -> 0: warning: page 3 has been compressed
+  warning 1 -> 0: warning: page 4 has been compressed
+  warning 1 -> 0: warning: page 5 has been compressed
+  warning 1 -> 0: warning: page 6 has been compressed
+  warning 1 -> 0: warning: page 7 has been compressed
+  warning 1 -> 0: warning: page 9 has been compressed
+  warning 6 -> 0: warning: ragged-bottom was specified, but page must be compressed
+files: 18 same, 8 differ, only parent [], only state []
+  differs: Sonataduodecima-a4-pdfs.zip
+  differs: Sonataduodecima-a4-pdfs.zip/Sonataduodecima_Parts.pdf
+  differs: Sonataduodecima-a4-pdfs.zip/Sonataduodecima_Score.pdf
+  differs: Sonataduodecima-let-pdfs.zip
+  differs: Sonataduodecima-let-pdfs.zip/Sonataduodecima_Parts.pdf
+  differs: Sonataduodecima-let-pdfs.zip/Sonataduodecima_Score.pdf
+  differs: Sonataduodecima-lys.zip
+  differs: Sonataduodecima-lys.zip/Sonataduodecima/Sonataduodecima-lys/Sonataduodecima_Score.ly
+  pages Sonataduodecima-a4-pdfs.zip/Sonataduodecima_Score.pdf: 10 -> 10, changed [2, 4, 5, 6, 7, 8, 9, 10]
+  pages Sonataduodecima-let-pdfs.zip/Sonataduodecima_Score.pdf: 12 -> 12, changed [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+contacts: 360 -> 362; only parent 112 (bracexbrtip 99, brtipxtext 13); only state 114 (bracexbrtip 109, brtipxtext 5)
+
+=== r13p-Sonataduodecima-3 (variant) b180c7769 SchmelzerJH/Sonataduodecima
+status: ok
+warning lines: 12
+parent r13-Sonataduodecima-0: status ok
+files: 18 same, 8 differ, only parent [], only state []
+  differs: Sonataduodecima-a4-pdfs.zip
+  differs: Sonataduodecima-a4-pdfs.zip/Sonataduodecima_Parts.pdf
+  differs: Sonataduodecima-a4-pdfs.zip/Sonataduodecima_Score.pdf
+  differs: Sonataduodecima-let-pdfs.zip
+  differs: Sonataduodecima-let-pdfs.zip/Sonataduodecima_Parts.pdf
+  differs: Sonataduodecima-let-pdfs.zip/Sonataduodecima_Score.pdf
+  differs: Sonataduodecima-lys.zip
+  differs: Sonataduodecima-lys.zip/Sonataduodecima/Sonataduodecima-lys/common.ily
+contacts: 360 -> 360; only parent 0 (); only state 0 ()
+
+=== r13p-Sonataduodecima-4 (variant) 1e12ce5b5 SchmelzerJH/Sonataduodecima
+status: ok
+warning lines: 12
+parent r13-Sonataduodecima-0: status ok
+files: 18 same, 8 differ, only parent [], only state []
+  differs: Sonataduodecima-a4-pdfs.zip
+  differs: Sonataduodecima-a4-pdfs.zip/Sonataduodecima_Parts.pdf
+  differs: Sonataduodecima-a4-pdfs.zip/Sonataduodecima_Score.pdf
+  differs: Sonataduodecima-let-pdfs.zip
+  differs: Sonataduodecima-let-pdfs.zip/Sonataduodecima_Parts.pdf
+  differs: Sonataduodecima-let-pdfs.zip/Sonataduodecima_Score.pdf
+  differs: Sonataduodecima-lys.zip
+  differs: Sonataduodecima-lys.zip/Sonataduodecima/Sonataduodecima-lys/sonata_xii.ily
+contacts: 360 -> 360; only parent 0 (); only state 0 ()
+
+=== r13p-Sonataduodecima-5 (variant) 29af119bb SchmelzerJH/Sonataduodecima
+status: ok
+warning lines: 58
+parent r13-Sonataduodecima-0: status ok
+  warning 0 -> 2: warning: page 10 has been compressed
+  warning 0 -> 2: warning: page 11 has been compressed
+  warning 0 -> 2: warning: page 12 has been compressed
+  warning 0 -> 2: warning: page 13 has been compressed
+  warning 0 -> 2: warning: page 14 has been compressed
+  warning 0 -> 2: warning: page 15 has been compressed
+  warning 0 -> 2: warning: page 16 has been compressed
+  warning 0 -> 1: warning: page 2 has been compressed
+  warning 1 -> 2: warning: page 3 has been compressed
+  warning 1 -> 2: warning: page 4 has been compressed
+  warning 1 -> 2: warning: page 5 has been compressed
+  warning 1 -> 2: warning: page 6 has been compressed
+  warning 1 -> 2: warning: page 7 has been compressed
+  warning 0 -> 2: warning: page 8 has been compressed
+  warning 1 -> 2: warning: page 9 has been compressed
+  warning 6 -> 29: warning: ragged-bottom was specified, but page must be compressed
+files: 18 same, 8 differ, only parent [], only state []
+  differs: Sonataduodecima-a4-pdfs.zip
+  differs: Sonataduodecima-a4-pdfs.zip/Sonataduodecima_Parts.pdf
+  differs: Sonataduodecima-a4-pdfs.zip/Sonataduodecima_Score.pdf
+  differs: Sonataduodecima-let-pdfs.zip
+  differs: Sonataduodecima-let-pdfs.zip/Sonataduodecima_Parts.pdf
+  differs: Sonataduodecima-let-pdfs.zip/Sonataduodecima_Score.pdf
+  differs: Sonataduodecima-lys.zip
+  differs: Sonataduodecima-lys.zip/Sonataduodecima/Sonataduodecima-lys/style.ily
+  pages Sonataduodecima-a4-pdfs.zip/Sonataduodecima_Score.pdf: 10 -> 16, changed [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  pages Sonataduodecima-let-pdfs.zip/Sonataduodecima_Score.pdf: 12 -> 16, changed [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+contacts: 360 -> 474; only parent 216 (beamxcurve 60, bracexbrtip 122, brtipxtext 14, curvexcurve 20); only state 330 (beamxcurve 90, bracexbrtip 191, brtipxtext 19, curvexcurve 30)
+
+=== r13p-Sonataduodecima-6 (variant) bda9a7150 SchmelzerJH/Sonataduodecima
+status: ok
+warning lines: 12
+parent r13-Sonataduodecima-0: status ok
+files: 18 same, 8 differ, only parent [], only state []
+  differs: Sonataduodecima-a4-pdfs.zip
+  differs: Sonataduodecima-a4-pdfs.zip/Sonataduodecima_Parts.pdf
+  differs: Sonataduodecima-a4-pdfs.zip/Sonataduodecima_Score.pdf
+  differs: Sonataduodecima-let-pdfs.zip
+  differs: Sonataduodecima-let-pdfs.zip/Sonataduodecima_Parts.pdf
+  differs: Sonataduodecima-let-pdfs.zip/Sonataduodecima_Score.pdf
+  differs: Sonataduodecima-lys.zip
+  differs: Sonataduodecima-lys.zip/Sonataduodecima/Sonataduodecima-lys/style.ily
+contacts: 360 -> 360; only parent 0 (); only state 0 ()
+
+=== r13p-Sonataduodecima-7 (variant) edea9b290 SchmelzerJH/Sonataduodecima
+status: ok
+warning lines: 12
+parent r13-Sonataduodecima-0: status ok
+files: 18 same, 8 differ, only parent [], only state []
+  differs: Sonataduodecima-a4-pdfs.zip
+  differs: Sonataduodecima-a4-pdfs.zip/Sonataduodecima_Parts.pdf
+  differs: Sonataduodecima-a4-pdfs.zip/Sonataduodecima_Score.pdf
+  differs: Sonataduodecima-let-pdfs.zip
+  differs: Sonataduodecima-let-pdfs.zip/Sonataduodecima_Parts.pdf
+  differs: Sonataduodecima-let-pdfs.zip/Sonataduodecima_Score.pdf
+  differs: Sonataduodecima-lys.zip
+  differs: Sonataduodecima-lys.zip/Sonataduodecima/Sonataduodecima-lys/style.ily
+contacts: 360 -> 360; only parent 0 (); only state 0 ()
+
+=== r13p-Sonataduodecima-8 (variant) 9935aabd5 SchmelzerJH/Sonataduodecima
+status: ok
+warning lines: 12
+parent r13-Sonataduodecima-0: status ok
+files: 18 same, 8 differ, only parent [], only state []
+  differs: Sonataduodecima-a4-pdfs.zip
+  differs: Sonataduodecima-a4-pdfs.zip/Sonataduodecima_Parts.pdf
+  differs: Sonataduodecima-a4-pdfs.zip/Sonataduodecima_Score.pdf
+  differs: Sonataduodecima-let-pdfs.zip
+  differs: Sonataduodecima-let-pdfs.zip/Sonataduodecima_Parts.pdf
+  differs: Sonataduodecima-let-pdfs.zip/Sonataduodecima_Score.pdf
+  differs: Sonataduodecima-lys.zip
+  differs: Sonataduodecima-lys.zip/Sonataduodecima/Sonataduodecima-lys/style.ily
+contacts: 360 -> 360; only parent 0 (); only state 0 ()
+
+=== r13p-Sonataduodecima-9 (variant) bdeb76048 SchmelzerJH/Sonataduodecima
+status: failed
+warning lines: 2
+parent r13-Sonataduodecima-0: status ok
+  warning 0 -> 1: init.ly:L:C: error: Guile signaled an error for the expression beginning here
+  warning 0 -> 1: style.ily:L:C: error: Guile signaled an error for the expression beginning here
+  warning 1 -> 0: warning: page 3 has been compressed
+  warning 1 -> 0: warning: page 4 has been compressed
+  warning 1 -> 0: warning: page 5 has been compressed
+  warning 1 -> 0: warning: page 6 has been compressed
+  warning 1 -> 0: warning: page 7 has been compressed
+  warning 1 -> 0: warning: page 9 has been compressed
+  warning 6 -> 0: warning: ragged-bottom was specified, but page must be compressed
+files: 0 same, 0 differ, only parent ['Sonataduodecima-a4-pdfs.zip', 'Sonataduodecima-a4-pdfs.zip/Sonataduodecima_Parts.pdf', 'Sonataduodecima-a4-pdfs.zip/Sonataduodecima_Score.pdf', 'Sonataduodecima-let-pdfs.zip', 'Sonataduodecima-let-pdfs.zip/Sonataduodecima_Parts.pdf', 'Sonataduodecima-let-pdfs.zip/Sonataduodecima_Score.pdf', 'Sonataduodecima-lys.zip', 'Sonataduodecima-lys.zip/Sonataduodecima/Sonataduodecima-lys/Sonataduodecima_Parts.ly', 'Sonataduodecima-lys.zip/Sonataduodecima/Sonataduodecima-lys/Sonataduodecima_Score.ly', 'Sonataduodecima-lys.zip/Sonataduodecima/Sonataduodecima-lys/by-sa.eps', 'Sonataduodecima-lys.zip/Sonataduodecima/Sonataduodecima-lys/common.ily', 'Sonataduodecima-lys.zip/Sonataduodecima/Sonataduodecima-lys/sonata_xii.ily', 'Sonataduodecima-lys.zip/Sonataduodecima/Sonataduodecima-lys/sonata_xii/layout.ily', 'Sonataduodecima-lys.zip/Sonataduodecima/Sonataduodecima-lys/sonata_xii/n_bc.ily', 'Sonataduodecima-lys.zip/Sonataduodecima/Sonataduodecima-lys/sonata_xii/n_cn1.ily', 'Sonataduodecima-lys.zip/Sonataduodecima/Sonataduodecima-lys/sonata_xii/n_cn2.ily', 'Sonataduodecima-lys.zip/Sonataduodecima/Sonataduodecima-lys/sonata_xii/n_fig.ily', 'Sonataduodecima-lys.zip/Sonataduodecima/Sonataduodecima-lys/sonata_xii/n_tb1.ily', 'Sonataduodecima-lys.zip/Sonataduodecima/Sonataduodecima-lys/sonata_xii/n_tb2.ily', 'Sonataduodecima-lys.zip/Sonataduodecima/Sonataduodecima-lys/sonata_xii/n_tb3.ily', 'Sonataduodecima-lys.zip/Sonataduodecima/Sonataduodecima-lys/sonata_xii/n_tr1.ily', 'Sonataduodecima-lys.zip/Sonataduodecima/Sonataduodecima-lys/sonata_xii/n_tr2.ily', 'Sonataduodecima-lys.zip/Sonataduodecima/Sonataduodecima-lys/style.ily', 'Sonataduodecima-lys.zip/Sonataduodecima/Sonataduodecima-lys/titling.ily', 'Sonataduodecima-preview.png', 'Sonataduodecima.mid'], only state []
+  pages Sonataduodecima-a4-pdfs.zip/Sonataduodecima_Parts.pdf: 9 -> 0, changed []
+  pages Sonataduodecima-a4-pdfs.zip/Sonataduodecima_Score.pdf: 10 -> 0, changed []
+  pages Sonataduodecima-let-pdfs.zip/Sonataduodecima_Parts.pdf: 9 -> 0, changed []
+  pages Sonataduodecima-let-pdfs.zip/Sonataduodecima_Score.pdf: 12 -> 0, changed []
+  midi Sonataduodecima.mid: notes 2515 -> 0, onset/pitch diff 2515, full diff 2515
+contacts: 360 -> 0; only parent 360 (beamxcurve 114, bracexbrtip 122, brtipxtext 14, curvexcurve 38, diagxstaff 24, diagxstem 48); only state 0 ()
+
+=== r13p-Sonataduodecima-10 (variant) 136ed7d53 SchmelzerJH/Sonataduodecima
+status: failed
+warning lines: 2
+parent r13-Sonataduodecima-0: status ok
+  warning 0 -> 1: init.ly:L:C: error: Guile signaled an error for the expression beginning here
+  warning 0 -> 1: style.ily:L:C: error: Guile signaled an error for the expression beginning here
+  warning 1 -> 0: warning: page 3 has been compressed
+  warning 1 -> 0: warning: page 4 has been compressed
+  warning 1 -> 0: warning: page 5 has been compressed
+  warning 1 -> 0: warning: page 6 has been compressed
+  warning 1 -> 0: warning: page 7 has been compressed
+  warning 1 -> 0: warning: page 9 has been compressed
+  warning 6 -> 0: warning: ragged-bottom was specified, but page must be compressed
+files: 0 same, 0 differ, only parent ['Sonataduodecima-a4-pdfs.zip', 'Sonataduodecima-a4-pdfs.zip/Sonataduodecima_Parts.pdf', 'Sonataduodecima-a4-pdfs.zip/Sonataduodecima_Score.pdf', 'Sonataduodecima-let-pdfs.zip', 'Sonataduodecima-let-pdfs.zip/Sonataduodecima_Parts.pdf', 'Sonataduodecima-let-pdfs.zip/Sonataduodecima_Score.pdf', 'Sonataduodecima-lys.zip', 'Sonataduodecima-lys.zip/Sonataduodecima/Sonataduodecima-lys/Sonataduodecima_Parts.ly', 'Sonataduodecima-lys.zip/Sonataduodecima/Sonataduodecima-lys/Sonataduodecima_Score.ly', 'Sonataduodecima-lys.zip/Sonataduodecima/Sonataduodecima-lys/by-sa.eps', 'Sonataduodecima-lys.zip/Sonataduodecima/Sonataduodecima-lys/common.ily', 'Sonataduodecima-lys.zip/Sonataduodecima/Sonataduodecima-lys/sonata_xii.ily', 'Sonataduodecima-lys.zip/Sonataduodecima/Sonataduodecima-lys/sonata_xii/layout.ily', 'Sonataduodecima-lys.zip/Sonataduodecima/Sonataduodecima-lys/sonata_xii/n_bc.ily', 'Sonataduodecima-lys.zip/Sonataduodecima/Sonataduodecima-lys/sonata_xii/n_cn1.ily', 'Sonataduodecima-lys.zip/Sonataduodecima/Sonataduodecima-lys/sonata_xii/n_cn2.ily', 'Sonataduodecima-lys.zip/Sonataduodecima/Sonataduodecima-lys/sonata_xii/n_fig.ily', 'Sonataduodecima-lys.zip/Sonataduodecima/Sonataduodecima-lys/sonata_xii/n_tb1.ily', 'Sonataduodecima-lys.zip/Sonataduodecima/Sonataduodecima-lys/sonata_xii/n_tb2.ily', 'Sonataduodecima-lys.zip/Sonataduodecima/Sonataduodecima-lys/sonata_xii/n_tb3.ily', 'Sonataduodecima-lys.zip/Sonataduodecima/Sonataduodecima-lys/sonata_xii/n_tr1.ily', 'Sonataduodecima-lys.zip/Sonataduodecima/Sonataduodecima-lys/sonata_xii/n_tr2.ily', 'Sonataduodecima-lys.zip/Sonataduodecima/Sonataduodecima-lys/style.ily', 'Sonataduodecima-lys.zip/Sonataduodecima/Sonataduodecima-lys/titling.ily', 'Sonataduodecima-preview.png', 'Sonataduodecima.mid'], only state []
+  pages Sonataduodecima-a4-pdfs.zip/Sonataduodecima_Parts.pdf: 9 -> 0, changed []
+  pages Sonataduodecima-a4-pdfs.zip/Sonataduodecima_Score.pdf: 10 -> 0, changed []
+  pages Sonataduodecima-let-pdfs.zip/Sonataduodecima_Parts.pdf: 9 -> 0, changed []
+  pages Sonataduodecima-let-pdfs.zip/Sonataduodecima_Score.pdf: 12 -> 0, changed []
+  midi Sonataduodecima.mid: notes 2515 -> 0, onset/pitch diff 2515, full diff 2515
+contacts: 360 -> 0; only parent 360 (beamxcurve 114, bracexbrtip 122, brtipxtext 14, curvexcurve 38, diagxstaff 24, diagxstem 48); only state 0 ()
+
+=== r13p-Sonataduodecima-11 (variant) f20141e32 SchmelzerJH/Sonataduodecima
+status: ok
+warning lines: 12
+parent r13-Sonataduodecima-0: status ok
+files: 18 same, 8 differ, only parent [], only state []
+  differs: Sonataduodecima-a4-pdfs.zip
+  differs: Sonataduodecima-a4-pdfs.zip/Sonataduodecima_Parts.pdf
+  differs: Sonataduodecima-a4-pdfs.zip/Sonataduodecima_Score.pdf
+  differs: Sonataduodecima-let-pdfs.zip
+  differs: Sonataduodecima-let-pdfs.zip/Sonataduodecima_Parts.pdf
+  differs: Sonataduodecima-let-pdfs.zip/Sonataduodecima_Score.pdf
+  differs: Sonataduodecima-lys.zip
+  differs: Sonataduodecima-lys.zip/Sonataduodecima/Sonataduodecima-lys/style.ily
+contacts: 360 -> 360; only parent 0 (); only state 0 ()
+

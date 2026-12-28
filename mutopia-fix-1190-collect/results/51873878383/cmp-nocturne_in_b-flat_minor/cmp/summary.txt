@@ -1,0 +1,66 @@
+=== r15-nocturne_in_b-flat_minor-0 (variant) b3db3b65e ChopinFF/O9/nocturne_in_b-flat_minor
+status: ok
+warning lines: 8
+  1 x warning: compressing over-full page by 11.2 staff-spaces
+  1 x warning: page 1 has been compressed
+  1 x warning: compressing over-full page by 9.3 staff-spaces
+  1 x warning: page 4 has been compressed
+  1 x warning: compressing over-full page by 2.8 staff-spaces
+  1 x warning: page 3 has been compressed
+  1 x warning: compressing over-full page by 4.5 staff-spaces
+  1 x warning: page 5 has been compressed
+contacts: 208 (accxcurve 87, barxdyn 9, barxtext 4, curvexcurve 4, curvexdiag 2, curvexflag 2, curvexhead 2, curvexledger 6, curvexstem 10, curvextext 1, diagxhead 1, diagxstaff 4, diagxtext 26, dynxpedal 2, dynxtext 1, pedalxtext 11, staffxtext 30, stemxtext 6)
+
+=== r15-nocturne_in_b-flat_minor-1 (variant) 23fdea1b7 ChopinFF/O9/nocturne_in_b-flat_minor
+status: ok
+warning lines: 8
+parent r15-nocturne_in_b-flat_minor-0: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: nocturne_in_b-flat_minor-a4.pdf
+  differs: nocturne_in_b-flat_minor-let.pdf
+  differs: nocturne_in_b-flat_minor.ly
+  pages nocturne_in_b-flat_minor-a4.pdf: 5 -> 5, changed [2]
+  pages nocturne_in_b-flat_minor-let.pdf: 6 -> 6, changed [2]
+contacts: 208 -> 206; only parent 14 (accxcurve 12, barxdyn 2); only state 12 (accxcurve 10, barxdyn 2)
+
+=== r15-nocturne_in_b-flat_minor-2 (variant) 028a741d4 ChopinFF/O9/nocturne_in_b-flat_minor
+status: ok
+warning lines: 8
+parent r15-nocturne_in_b-flat_minor-1: status ok
+  warning 0 -> 1: warning: compressing over-full page by 3.0 staff-spaces
+  warning 1 -> 0: warning: compressing over-full page by 4.5 staff-spaces
+  warning 0 -> 1: warning: compressing over-full page by 7.7 staff-spaces
+  warning 1 -> 0: warning: compressing over-full page by 9.3 staff-spaces
+files: 2 same, 3 differ, only parent [], only state []
+  differs: nocturne_in_b-flat_minor-a4.pdf
+  differs: nocturne_in_b-flat_minor-let.pdf
+  differs: nocturne_in_b-flat_minor.ly
+  pages nocturne_in_b-flat_minor-a4.pdf: 5 -> 5, changed [4]
+  pages nocturne_in_b-flat_minor-let.pdf: 6 -> 6, changed [5]
+contacts: 206 -> 208; only parent 34 (accxcurve 6, barxdyn 1, barxtext 1, curvexflag 1, curvexstem 3, diagxstaff 4, dynxpedal 2, dynxtext 1, pedalxtext 11, staffxtext 4); only state 36 (accxcurve 6, barxdyn 1, barxtext 1, curvexflag 1, curvexstem 3, diagxstaff 4, dynxpedal 2, staffxtext 16, stemxtext 2)
+
+=== r15-nocturne_in_b-flat_minor-3 (variant) 519650398 ChopinFF/O9/nocturne_in_b-flat_minor
+status: ok
+warning lines: 10
+parent r15-nocturne_in_b-flat_minor-2: status ok
+  warning 0 -> 2: nocturne_in_b-flat_minor.ly:L:C: warning: no viable initial configuration found: may not find good beam slope
+files: 2 same, 3 differ, only parent [], only state []
+  differs: nocturne_in_b-flat_minor-a4.pdf
+  differs: nocturne_in_b-flat_minor-let.pdf
+  differs: nocturne_in_b-flat_minor.ly
+  pages nocturne_in_b-flat_minor-a4.pdf: 5 -> 5, changed [5]
+  pages nocturne_in_b-flat_minor-let.pdf: 6 -> 6, changed [6]
+contacts: 208 -> 206; only parent 2 (barxtext 2); only state 0 ()
+
+=== r15-nocturne_in_b-flat_minor-4 (variant) 4844bfdf8 ChopinFF/O9/nocturne_in_b-flat_minor
+status: ok
+warning lines: 10
+parent r15-nocturne_in_b-flat_minor-3: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: nocturne_in_b-flat_minor-a4.pdf
+  differs: nocturne_in_b-flat_minor-let.pdf
+  differs: nocturne_in_b-flat_minor.ly
+  pages nocturne_in_b-flat_minor-a4.pdf: 5 -> 5, changed [1]
+  pages nocturne_in_b-flat_minor-let.pdf: 6 -> 6, changed [1]
+contacts: 206 -> 203; only parent 3 (curvexdiag 2, diagxhead 1); only state 0 ()
+

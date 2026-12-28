@@ -1,0 +1,17 @@
+=== r14-bwv659-0 (variant) c6700ebd0 BachJS/BWV659/bwv659
+status: ok
+warning lines: 68
+  68 x bwv659.ly:L:C: warning: cannot resolve rest collision: rest direction not set
+contacts: 28 (accxcurve 4, curvexflag 2, curvexhead 2, curvexstem 10, headxhead 4, scriptxstaff 4, scriptxstem 2)
+
+=== r14h-659-so (variant) e0ef782ab BachJS/BWV659/bwv659
+status: ok
+warning lines: 72
+parent r14-bwv659-0: status ok
+  warning 0 -> 4: bwv659.ly:L:C: warning: this Voice needs a \voiceXx or \shiftXx setting
+files: 2 same, 3 differ, only parent [], only state []
+  differs: bwv659-a4.pdf
+  differs: bwv659-let.pdf
+  differs: bwv659.ly
+contacts: 28 -> 28; only parent 0 (); only state 0 ()
+

@@ -1,0 +1,31 @@
+=== r15-nr3-0 (variant) 0b956f773 Mendelssohn-BartholdyF/O37/nr3
+status: ok
+warning lines: 30
+  18 x nr3.ly:L:C: warning: no viable initial configuration found: may not find good beam slope
+  12 x nr3.ly:L:C: warning: cannot resolve rest collision: rest direction not set
+contacts: 74 (accxbeam 4, accxcurve 8, accxrest 2, beamxbeam 8, beamxhead 18, curvexhead 10, curvexledger 2, curvexstem 8, headxhead 6, scriptxstaff 8)
+
+=== r15-nr3-1 (variant) 4d362a410 Mendelssohn-BartholdyF/O37/nr3
+status: ok
+warning lines: 30
+parent r15-nr3-0: status ok
+files: 4 same, 3 differ, only parent [], only state []
+  differs: nr3-a4.pdf
+  differs: nr3-let.pdf
+  differs: nr3.ly
+  pages nr3-a4.pdf: 9 -> 9, changed [6]
+  pages nr3-let.pdf: 9 -> 9, changed [6]
+contacts: 74 -> 96; only parent 2 (accxcurve 2); only state 24 (accxcurve 8, curvexcurve 2, curvexhead 10, curvexstem 4)
+
+=== r15-nr3-2 (variant) 4dc6b8ac9 Mendelssohn-BartholdyF/O37/nr3
+status: ok
+warning lines: 30
+parent r15-nr3-1: status ok
+files: 4 same, 3 differ, only parent [], only state []
+  differs: nr3-a4.pdf
+  differs: nr3-let.pdf
+  differs: nr3.ly
+  pages nr3-a4.pdf: 9 -> 9, changed [2]
+  pages nr3-let.pdf: 9 -> 9, changed [2]
+contacts: 96 -> 92; only parent 6 (curvexstem 4, headxhead 2); only state 2 (curvexstem 2)
+

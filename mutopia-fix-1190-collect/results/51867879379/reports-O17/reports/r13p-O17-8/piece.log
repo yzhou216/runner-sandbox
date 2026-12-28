@@ -1,0 +1,57 @@
+### run paper=a4 file=Horn.ly
+### run paper=letter file=Horn.ly
+### run paper=a4 file=Piano.ly
+/home/runner/work/_temp/nix-shell.DczEEr/tmp.JrmJShRMNo/ly/O17/BeethovenHornSonata-lys/PianoMvtIII.ily:90:10: warning: already have slur
+  d <d a>
+         ( <e cis g> <f d f,>) |
+/home/runner/work/_temp/nix-shell.DczEEr/tmp.JrmJShRMNo/ly/O17/BeethovenHornSonata-lys/PianoMvtIII.ily:185:19: warning: already have slur
+  \tuplet 6/4 {c16
+                  ( cis d dis e f} \tuplet 6/4 {fis g aes a bes b}
+/home/runner/work/_temp/nix-shell.DczEEr/tmp.JrmJShRMNo/ly/O17/BeethovenHornSonata-lys/defs.ily:77:3: warning: conflict with event: `ad-hoc-mark-event'
+  
+  \mark \markup{Attaca Subito il Rondo}
+/home/runner/work/_temp/nix-shell.DczEEr/tmp.JrmJShRMNo/ly/O17/BeethovenHornSonata-lys/defs.ily:83:3: warning: discarding event: `ad-hoc-mark-event'
+  
+  \tempoMark "Rondo Allegro moderato"
+/home/runner/work/_temp/nix-shell.DczEEr/tmp.JrmJShRMNo/ly/O17/BeethovenHornSonata-lys/PianoMvtI.ily:162:30: warning: no viable initial configuration found: may not find good beam slope
+  g8 c16 g e c g e r8 c'16 g 
+                             e c \change Staff="LH" g e | \change Staff="RH"
+### run paper=letter file=Piano.ly
+/home/runner/work/_temp/nix-shell.DczEEr/tmp.JrmJShRMNo/ly/O17/BeethovenHornSonata-lys/PianoMvtIII.ily:90:10: warning: already have slur
+  d <d a>
+         ( <e cis g> <f d f,>) |
+/home/runner/work/_temp/nix-shell.DczEEr/tmp.JrmJShRMNo/ly/O17/BeethovenHornSonata-lys/PianoMvtIII.ily:185:19: warning: already have slur
+  \tuplet 6/4 {c16
+                  ( cis d dis e f} \tuplet 6/4 {fis g aes a bes b}
+/home/runner/work/_temp/nix-shell.DczEEr/tmp.JrmJShRMNo/ly/O17/BeethovenHornSonata-lys/defs.ily:77:3: warning: conflict with event: `ad-hoc-mark-event'
+  
+  \mark \markup{Attaca Subito il Rondo}
+/home/runner/work/_temp/nix-shell.DczEEr/tmp.JrmJShRMNo/ly/O17/BeethovenHornSonata-lys/defs.ily:83:3: warning: discarding event: `ad-hoc-mark-event'
+  
+  \tempoMark "Rondo Allegro moderato"
+### run paper=a4 file=PianoAlone.ly
+/home/runner/work/_temp/nix-shell.DczEEr/tmp.JrmJShRMNo/ly/O17/BeethovenHornSonata-lys/PianoMvtIII.ily:90:10: warning: already have slur
+  d <d a>
+         ( <e cis g> <f d f,>) |
+/home/runner/work/_temp/nix-shell.DczEEr/tmp.JrmJShRMNo/ly/O17/BeethovenHornSonata-lys/PianoMvtIII.ily:185:19: warning: already have slur
+  \tuplet 6/4 {c16
+                  ( cis d dis e f} \tuplet 6/4 {fis g aes a bes b}
+/home/runner/work/_temp/nix-shell.DczEEr/tmp.JrmJShRMNo/ly/O17/BeethovenHornSonata-lys/defs.ily:77:3: warning: conflict with event: `ad-hoc-mark-event'
+  
+  \mark \markup{Attaca Subito il Rondo}
+/home/runner/work/_temp/nix-shell.DczEEr/tmp.JrmJShRMNo/ly/O17/BeethovenHornSonata-lys/defs.ily:83:3: warning: discarding event: `ad-hoc-mark-event'
+  
+  \tempoMark "Rondo Allegro moderato"
+### run paper=letter file=PianoAlone.ly
+/home/runner/work/_temp/nix-shell.DczEEr/tmp.JrmJShRMNo/ly/O17/BeethovenHornSonata-lys/PianoMvtIII.ily:90:10: warning: already have slur
+  d <d a>
+         ( <e cis g> <f d f,>) |
+/home/runner/work/_temp/nix-shell.DczEEr/tmp.JrmJShRMNo/ly/O17/BeethovenHornSonata-lys/PianoMvtIII.ily:185:19: warning: already have slur
+  \tuplet 6/4 {c16
+                  ( cis d dis e f} \tuplet 6/4 {fis g aes a bes b}
+/home/runner/work/_temp/nix-shell.DczEEr/tmp.JrmJShRMNo/ly/O17/BeethovenHornSonata-lys/defs.ily:77:3: warning: conflict with event: `ad-hoc-mark-event'
+  
+  \mark \markup{Attaca Subito il Rondo}
+/home/runner/work/_temp/nix-shell.DczEEr/tmp.JrmJShRMNo/ly/O17/BeethovenHornSonata-lys/defs.ily:83:3: warning: discarding event: `ad-hoc-mark-event'
+  
+  \tempoMark "Rondo Allegro moderato"

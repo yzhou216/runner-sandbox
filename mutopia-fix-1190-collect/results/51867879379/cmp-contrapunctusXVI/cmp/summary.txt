@@ -1,0 +1,21 @@
+=== r13-contrapunctusXVI-0 (variant) 7b2fb0a93 BachJS/BWV1080/contrapunctusXVI
+status: ok
+warning lines: 0
+contacts: 292 (staffxtext 292)
+
+=== r13p-contrapunctusXVI-1 (variant) 9007b792b BachJS/BWV1080/contrapunctusXVI
+status: ok
+warning lines: 2
+parent r13-contrapunctusXVI-0: status ok
+  warning 0 -> 1: warning: compressing over-full page by 0.9 staff-spaces
+  warning 0 -> 1: warning: page 1 has been compressed
+files: 6 same, 5 differ, only parent [], only state []
+  differs: contrapunctusXVI-a4.pdf
+  differs: contrapunctusXVI-let.pdf
+  differs: contrapunctusXVI-lys.zip
+  differs: contrapunctusXVI-lys.zip/contrapunctusXVI/contrapunctusXVI-lys/score.ly
+  differs: contrapunctusXVI-preview.png
+  pages contrapunctusXVI-a4.pdf: 6 -> 8, changed [1, 2, 3, 4, 5, 6]
+  pages contrapunctusXVI-let.pdf: 6 -> 10, changed [1, 2, 3, 4, 5, 6]
+contacts: 292 -> 292; only parent 292 (staffxtext 292); only state 292 (staffxtext 292)
+

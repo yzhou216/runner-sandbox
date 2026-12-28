@@ -1,0 +1,31 @@
+=== r15-bwv675-0 (variant) f94f5690f BachJS/BWV675/bwv675
+status: ok
+warning lines: 8
+  4 x bwv675.ly:L:C: warning: conflict with event: `ad-hoc-mark-event'
+  4 x bwv675.ly:L:C: warning: discarding event: `ad-hoc-mark-event'
+contacts: 76 (accxcurve 2, beamxcurve 2, curvexhead 10, curvexstem 8, headxrest 10, restxrest 2, staffxtext 42)
+
+=== r15-bwv675-1 (variant) 7a4140f8d BachJS/BWV675/bwv675
+status: ok
+warning lines: 8
+parent r15-bwv675-0: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: bwv675-a4.pdf
+  differs: bwv675-let.pdf
+  differs: bwv675.ly
+  pages bwv675-a4.pdf: 3 -> 3, changed [2]
+  pages bwv675-let.pdf: 3 -> 3, changed [2]
+contacts: 76 -> 76; only parent 10 (beamxcurve 2, curvexstem 8); only state 10 (beamxcurve 2, curvexstem 8)
+
+=== r15-bwv675-2 (variant) 0f9bae6df BachJS/BWV675/bwv675
+status: ok
+warning lines: 8
+parent r15-bwv675-1: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: bwv675-a4.pdf
+  differs: bwv675-let.pdf
+  differs: bwv675.ly
+  pages bwv675-a4.pdf: 3 -> 3, changed [3]
+  pages bwv675-let.pdf: 3 -> 3, changed [3]
+contacts: 76 -> 78; only parent 2 (headxrest 2); only state 4 (headxrest 2, restxstem 2)
+

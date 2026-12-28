@@ -1,0 +1,455 @@
+=== r12-s3-0 (variant) 88740f67e BeethovenLv/O55/BeethovenSymphony3
+status: ok
+warning lines: 44
+  8 x Oboe1MvtIV.ily:L:C: warning: already have slur
+  4 x BassMvtII.ily:L:C: warning: already have slur
+  4 x CelloMvtII.ily:L:C: warning: already have slur
+  4 x Clarinet1MvtIII.ily:L:C: warning: already have slur
+  4 x Clarinet2MvtIII.ily:L:C: warning: already have slur
+  4 x Flute1MvtII.ily:L:C: warning: unterminated decrescendo
+  4 x Flute1MvtIV.ily:L:C: warning: already have slur
+  4 x Violin1MvtIII.ily:L:C: warning: already have slur
+  4 x Violin2MvtIII.ily:L:C: warning: already have slur
+  1 x warning: compressing over-full page by 8.7 staff-spaces
+  1 x warning: page 7 has been compressed
+  1 x warning: compressing over-full page by 0.3 staff-spaces
+  1 x warning: page 19 has been compressed
+contacts: 7394 (accxbeam 25, accxcurve 1023, accxledger 48, accxrest 4, barxdyn 115, barxledger 8, barxtext 276, beamxcurve 2, beamxrest 2, curvexcurve 30, curvexdiag 1, curvexflag 2, curvexhline 7, curvexledger 280, curvexstem 1, curvextext 15, diagxhline 3, diagxledger 1178, diagxstaff 1349, diagxstem 1620, dynxtext 79, fingxother 8, flagxhead 26, flagxledger 30, flagxscript 2, headxrest 34, hlinexstaff 40, otherxother 2, restxstem 20, scriptxscript 10, scriptxstem 2, staffxtext 1151, stemxtext 1)
+
+=== r13p-BeethovenSymphony3-1 (variant) 0be8cdcf9 BeethovenLv/O55/BeethovenSymphony3
+status: ok
+warning lines: 46
+parent r12-s3-0: status ok
+  warning 0 -> 1: warning: compressing over-full page by 0.1 staff-spaces
+  warning 0 -> 1: warning: page 65 has been compressed
+files: 108 same, 50 differ, only parent [], only state []
+  differs: BeethovenSymphony3-a4-pdfs.zip
+  differs: BeethovenSymphony3-a4-pdfs.zip/Bass.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Bassoon1.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Bassoon2.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Cello.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Clarinet1.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Clarinet2.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Flute1.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Flute2.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Horn1.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Horn2.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Horn3.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Oboe1.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Oboe2.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/ScoreMvtI.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/ScoreMvtII.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/ScoreMvtIII.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/ScoreMvtIV.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Timpani.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Trumpet1.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Trumpet2.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Viola.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Violin1.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Violin2.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip
+  differs: BeethovenSymphony3-let-pdfs.zip/Bass.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Bassoon1.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Bassoon2.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Cello.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Clarinet1.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Clarinet2.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Flute1.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Flute2.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Horn1.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Horn2.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Horn3.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Oboe1.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Oboe2.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/ScoreMvtI.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/ScoreMvtII.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/ScoreMvtIII.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/ScoreMvtIV.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Timpani.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Trumpet1.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Trumpet2.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Viola.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Violin1.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Violin2.pdf
+  differs: BeethovenSymphony3-lys.zip
+  differs: BeethovenSymphony3-lys.zip/BeethovenSymphony3/BeethovenSymphony3-lys/Horn1MvtI.ily
+  pages BeethovenSymphony3-a4-pdfs.zip/ScoreMvtI.pdf: 71 -> 70, changed [39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70]
+  pages BeethovenSymphony3-let-pdfs.zip/ScoreMvtI.pdf: 71 -> 71, changed [38, 39, 42, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71]
+contacts: 7394 -> 7373; only parent 206 (accxbeam 2, accxcurve 36, barxdyn 40, barxtext 68, curvexledger 40, dynxtext 16, flagxhead 2, headxrest 2); only state 185 (accxbeam 2, accxcurve 40, barxdyn 37, barxtext 45, beamxhead 2, curvexledger 38, dynxtext 12, flagxhead 2, headxrest 5, restxstem 2)
+
+=== r13p-BeethovenSymphony3-2 (variant) d76e09a08 BeethovenLv/O55/BeethovenSymphony3
+status: ok
+warning lines: 48
+parent r12-s3-0: status ok
+  warning 0 -> 2: Horn1MvtI.ily:L:C: warning: unterminated tie
+  warning 0 -> 1: warning: compressing over-full page by 0.1 staff-spaces
+  warning 0 -> 1: warning: page 65 has been compressed
+files: 108 same, 50 differ, only parent [], only state []
+  differs: BeethovenSymphony3-a4-pdfs.zip
+  differs: BeethovenSymphony3-a4-pdfs.zip/Bass.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Bassoon1.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Bassoon2.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Cello.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Clarinet1.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Clarinet2.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Flute1.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Flute2.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Horn1.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Horn2.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Horn3.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Oboe1.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Oboe2.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/ScoreMvtI.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/ScoreMvtII.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/ScoreMvtIII.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/ScoreMvtIV.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Timpani.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Trumpet1.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Trumpet2.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Viola.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Violin1.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Violin2.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip
+  differs: BeethovenSymphony3-let-pdfs.zip/Bass.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Bassoon1.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Bassoon2.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Cello.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Clarinet1.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Clarinet2.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Flute1.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Flute2.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Horn1.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Horn2.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Horn3.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Oboe1.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Oboe2.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/ScoreMvtI.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/ScoreMvtII.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/ScoreMvtIII.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/ScoreMvtIV.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Timpani.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Trumpet1.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Trumpet2.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Viola.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Violin1.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Violin2.pdf
+  differs: BeethovenSymphony3-lys.zip
+  differs: BeethovenSymphony3-lys.zip/BeethovenSymphony3/BeethovenSymphony3-lys/Horn1MvtI.ily
+  pages BeethovenSymphony3-a4-pdfs.zip/ScoreMvtI.pdf: 71 -> 70, changed [39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70]
+  pages BeethovenSymphony3-let-pdfs.zip/ScoreMvtI.pdf: 71 -> 71, changed [38, 39, 42, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71]
+contacts: 7394 -> 7373; only parent 206 (accxbeam 2, accxcurve 36, barxdyn 40, barxtext 68, curvexledger 40, dynxtext 16, flagxhead 2, headxrest 2); only state 185 (accxbeam 2, accxcurve 40, barxdyn 37, barxtext 45, beamxhead 2, curvexledger 38, dynxtext 12, flagxhead 2, headxrest 5, restxstem 2)
+
+=== r13p-BeethovenSymphony3-3 (variant) a1adaf0d6 BeethovenLv/O55/BeethovenSymphony3
+status: ok
+warning lines: 52
+parent r12-s3-0: status ok
+  warning 0 -> 2: Horn1MvtIII.ily:L:C: warning: bar check failed at: 1/2
+  warning 0 -> 4: programming error: Multi measure rest seems misplaced.
+  warning 0 -> 2: programming error: Trying to interpret a non-markup object: ()
+files: 108 same, 50 differ, only parent [], only state []
+  differs: BeethovenSymphony3-a4-pdfs.zip
+  differs: BeethovenSymphony3-a4-pdfs.zip/Bass.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Bassoon1.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Bassoon2.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Cello.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Clarinet1.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Clarinet2.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Flute1.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Flute2.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Horn1.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Horn2.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Horn3.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Oboe1.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Oboe2.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/ScoreMvtI.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/ScoreMvtII.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/ScoreMvtIII.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/ScoreMvtIV.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Timpani.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Trumpet1.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Trumpet2.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Viola.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Violin1.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Violin2.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip
+  differs: BeethovenSymphony3-let-pdfs.zip/Bass.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Bassoon1.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Bassoon2.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Cello.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Clarinet1.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Clarinet2.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Flute1.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Flute2.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Horn1.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Horn2.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Horn3.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Oboe1.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Oboe2.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/ScoreMvtI.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/ScoreMvtII.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/ScoreMvtIII.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/ScoreMvtIV.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Timpani.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Trumpet1.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Trumpet2.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Viola.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Violin1.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Violin2.pdf
+  differs: BeethovenSymphony3-lys.zip
+  differs: BeethovenSymphony3-lys.zip/BeethovenSymphony3/BeethovenSymphony3-lys/Horn1MvtIII.ily
+  pages BeethovenSymphony3-a4-pdfs.zip/ScoreMvtIII.pdf: 25 -> 25, changed [21, 22, 23, 24, 25]
+  pages BeethovenSymphony3-let-pdfs.zip/ScoreMvtIII.pdf: 27 -> 27, changed [23, 24, 25, 26, 27]
+contacts: 7394 -> 7401; only parent 5 (barxtext 3, scriptxscript 2); only state 12 (barxtext 4, restxrest 6, restxstem 2)
+
+=== r13p-BeethovenSymphony3-4 (variant) 04f721bd0 BeethovenLv/O55/BeethovenSymphony3
+status: ok
+warning lines: 44
+parent r12-s3-0: status ok
+  warning 1 -> 0: warning: compressing over-full page by 0.3 staff-spaces
+  warning 0 -> 1: warning: compressing over-full page by 1.9 staff-spaces
+  warning 1 -> 0: warning: page 19 has been compressed
+  warning 0 -> 1: warning: page 6 has been compressed
+files: 108 same, 50 differ, only parent [], only state []
+  differs: BeethovenSymphony3-a4-pdfs.zip
+  differs: BeethovenSymphony3-a4-pdfs.zip/Bass.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Bassoon1.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Bassoon2.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Cello.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Clarinet1.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Clarinet2.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Flute1.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Flute2.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Horn1.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Horn2.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Horn3.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Oboe1.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Oboe2.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/ScoreMvtI.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/ScoreMvtII.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/ScoreMvtIII.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/ScoreMvtIV.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Timpani.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Trumpet1.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Trumpet2.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Viola.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Violin1.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Violin2.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip
+  differs: BeethovenSymphony3-let-pdfs.zip/Bass.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Bassoon1.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Bassoon2.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Cello.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Clarinet1.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Clarinet2.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Flute1.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Flute2.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Horn1.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Horn2.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Horn3.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Oboe1.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Oboe2.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/ScoreMvtI.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/ScoreMvtII.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/ScoreMvtIII.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/ScoreMvtIV.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Timpani.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Trumpet1.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Trumpet2.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Viola.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Violin1.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Violin2.pdf
+  differs: BeethovenSymphony3-lys.zip
+  differs: BeethovenSymphony3-lys.zip/BeethovenSymphony3/BeethovenSymphony3-lys/Part.ily
+  pages BeethovenSymphony3-a4-pdfs.zip/Bass.pdf: 15 -> 16, changed [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+  pages BeethovenSymphony3-a4-pdfs.zip/Bassoon1.pdf: 12 -> 12, changed [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  pages BeethovenSymphony3-a4-pdfs.zip/Bassoon2.pdf: 10 -> 10, changed [4, 5, 6, 7, 8, 9, 10]
+  pages BeethovenSymphony3-a4-pdfs.zip/Cello.pdf: 17 -> 17, changed [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+  pages BeethovenSymphony3-a4-pdfs.zip/Clarinet1.pdf: 10 -> 10, changed [10]
+  pages BeethovenSymphony3-a4-pdfs.zip/Clarinet2.pdf: 9 -> 9, changed [1, 2, 3, 4, 5, 6, 7, 8, 9]
+  pages BeethovenSymphony3-a4-pdfs.zip/Flute1.pdf: 12 -> 12, changed [3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  pages BeethovenSymphony3-a4-pdfs.zip/Flute2.pdf: 9 -> 9, changed [3, 4, 5, 6, 7, 8, 9]
+  pages BeethovenSymphony3-a4-pdfs.zip/Horn1.pdf: 8 -> 8, changed [1, 2, 3, 4, 5, 6, 7, 8]
+  pages BeethovenSymphony3-a4-pdfs.zip/Horn2.pdf: 10 -> 10, changed [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  pages BeethovenSymphony3-a4-pdfs.zip/Horn3.pdf: 7 -> 7, changed [7]
+  pages BeethovenSymphony3-a4-pdfs.zip/Oboe1.pdf: 11 -> 11, changed [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+  pages BeethovenSymphony3-a4-pdfs.zip/Oboe2.pdf: 9 -> 9, changed [2, 3, 4, 5, 6, 7, 8, 9]
+  pages BeethovenSymphony3-a4-pdfs.zip/Timpani.pdf: 6 -> 6, changed [3, 4, 5, 6]
+  pages BeethovenSymphony3-a4-pdfs.zip/Trumpet2.pdf: 6 -> 6, changed [1, 2, 3, 4, 5, 6]
+  pages BeethovenSymphony3-a4-pdfs.zip/Viola.pdf: 17 -> 18, changed [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+  pages BeethovenSymphony3-a4-pdfs.zip/Violin1.pdf: 18 -> 19, changed [10, 11, 12, 13, 14, 15, 16, 17, 18]
+  pages BeethovenSymphony3-a4-pdfs.zip/Violin2.pdf: 19 -> 19, changed [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+  pages BeethovenSymphony3-let-pdfs.zip/Bass.pdf: 16 -> 16, changed [10, 11, 12, 13, 14, 15, 16]
+  pages BeethovenSymphony3-let-pdfs.zip/Bassoon1.pdf: 12 -> 13, changed [8, 9, 10, 11, 12]
+  pages BeethovenSymphony3-let-pdfs.zip/Bassoon2.pdf: 10 -> 10, changed [10]
+  pages BeethovenSymphony3-let-pdfs.zip/Cello.pdf: 17 -> 18, changed [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+  pages BeethovenSymphony3-let-pdfs.zip/Clarinet1.pdf: 11 -> 11, changed [2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+  pages BeethovenSymphony3-let-pdfs.zip/Clarinet2.pdf: 9 -> 10, changed [3, 4, 5, 6, 7, 8, 9]
+  pages BeethovenSymphony3-let-pdfs.zip/Flute1.pdf: 12 -> 12, changed [12]
+  pages BeethovenSymphony3-let-pdfs.zip/Flute2.pdf: 9 -> 9, changed [4, 5, 6, 7, 8, 9]
+  pages BeethovenSymphony3-let-pdfs.zip/Horn1.pdf: 8 -> 9, changed [4, 5, 6, 7, 8]
+  pages BeethovenSymphony3-let-pdfs.zip/Horn2.pdf: 10 -> 10, changed [10]
+  pages BeethovenSymphony3-let-pdfs.zip/Horn3.pdf: 8 -> 8, changed [1, 2, 3, 4, 5, 6, 7, 8]
+  pages BeethovenSymphony3-let-pdfs.zip/Oboe1.pdf: 12 -> 12, changed [4, 5, 6, 7, 8, 9, 10, 11, 12]
+  pages BeethovenSymphony3-let-pdfs.zip/Oboe2.pdf: 9 -> 9, changed [9]
+  pages BeethovenSymphony3-let-pdfs.zip/Timpani.pdf: 6 -> 7, changed [3, 4, 5, 6]
+  pages BeethovenSymphony3-let-pdfs.zip/Trumpet1.pdf: 5 -> 6, changed [3, 4, 5]
+  pages BeethovenSymphony3-let-pdfs.zip/Trumpet2.pdf: 6 -> 6, changed [1, 2, 3, 4, 5, 6]
+  pages BeethovenSymphony3-let-pdfs.zip/Viola.pdf: 18 -> 18, changed [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+  pages BeethovenSymphony3-let-pdfs.zip/Violin1.pdf: 19 -> 19, changed [18, 19]
+  pages BeethovenSymphony3-let-pdfs.zip/Violin2.pdf: 20 -> 20, changed [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+contacts: 7394 -> 7383; only parent 3843 (accxbeam 9, accxcurve 367, accxledger 3, curvexcurve 11, curvexledger 4, curvexstem 1, diagxhline 3, diagxledger 889, diagxstaff 930, diagxstem 1022, dynxtext 38, fingxother 6, flagxledger 25, hlinexstaff 7, otherxother 2, staffxtext 525, stemxtext 1); only state 3832 (accxbeam 9, accxcurve 367, accxledger 3, curvexcurve 11, curvexledger 4, curvexstem 1, diagxhline 3, diagxledger 878, diagxstaff 930, diagxstem 1022, dynxtext 38, fingxother 6, flagxledger 25, hlinexstaff 7, otherxother 2, staffxtext 525, stemxtext 1)
+
+=== r13p-BeethovenSymphony3-7 (variant) 7374d4c9c BeethovenLv/O55/BeethovenSymphony3
+status: ok
+warning lines: 70
+parent r12-s3-0: status ok
+  warning 0 -> 1: warning: compressing over-full page by 1.8 staff-spaces
+  warning 0 -> 1: warning: compressing over-full page by 12.0 staff-spaces
+  warning 0 -> 1: warning: compressing over-full page by 15.6 staff-spaces
+  warning 0 -> 1: warning: compressing over-full page by 15.8 staff-spaces
+  warning 0 -> 1: warning: compressing over-full page by 16.6 staff-spaces
+  warning 0 -> 1: warning: compressing over-full page by 25.1 staff-spaces
+  warning 0 -> 1: warning: compressing over-full page by 35.1 staff-spaces
+  warning 0 -> 1: warning: compressing over-full page by 4.2 staff-spaces
+  warning 0 -> 1: warning: compressing over-full page by 5.6 staff-spaces
+  warning 0 -> 1: warning: compressing over-full page by 6.6 staff-spaces
+  warning 0 -> 1: warning: compressing over-full page by 7.0 staff-spaces
+  warning 0 -> 1: warning: compressing over-full page by 7.9 staff-spaces
+  warning 0 -> 1: warning: compressing over-full page by 9.4 staff-spaces
+  warning 0 -> 1: warning: page 10 has been compressed
+  warning 0 -> 1: warning: page 11 has been compressed
+  warning 0 -> 2: warning: page 15 has been compressed
+  warning 0 -> 1: warning: page 16 has been compressed
+  warning 0 -> 1: warning: page 32 has been compressed
+  warning 0 -> 2: warning: page 35 has been compressed
+  warning 0 -> 2: warning: page 40 has been compressed
+  warning 0 -> 2: warning: page 42 has been compressed
+  warning 1 -> 2: warning: page 7 has been compressed
+files: 108 same, 50 differ, only parent [], only state []
+  differs: BeethovenSymphony3-a4-pdfs.zip
+  differs: BeethovenSymphony3-a4-pdfs.zip/Bass.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Bassoon1.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Bassoon2.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Cello.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Clarinet1.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Clarinet2.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Flute1.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Flute2.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Horn1.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Horn2.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Horn3.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Oboe1.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Oboe2.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/ScoreMvtI.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/ScoreMvtII.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/ScoreMvtIII.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/ScoreMvtIV.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Timpani.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Trumpet1.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Trumpet2.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Viola.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Violin1.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Violin2.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip
+  differs: BeethovenSymphony3-let-pdfs.zip/Bass.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Bassoon1.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Bassoon2.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Cello.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Clarinet1.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Clarinet2.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Flute1.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Flute2.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Horn1.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Horn2.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Horn3.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Oboe1.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Oboe2.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/ScoreMvtI.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/ScoreMvtII.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/ScoreMvtIII.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/ScoreMvtIV.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Timpani.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Trumpet1.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Trumpet2.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Viola.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Violin1.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Violin2.pdf
+  differs: BeethovenSymphony3-lys.zip
+  differs: BeethovenSymphony3-lys.zip/BeethovenSymphony3/BeethovenSymphony3-lys/ScoreMvtIII.ly
+  pages BeethovenSymphony3-a4-pdfs.zip/ScoreMvtIII.pdf: 25 -> 42, changed [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]
+  pages BeethovenSymphony3-let-pdfs.zip/ScoreMvtIII.pdf: 27 -> 42, changed [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]
+contacts: 7394 -> 7611; only parent 143 (accxcurve 8, accxledger 4, barxdyn 25, barxtext 84, headxrest 8, restxstem 4, scriptxscript 10); only state 360 (accxcurve 10, barxdyn 26, barxtext 79, beamxtext 5, curvexscript 2, dynxdyn 56, dynxhead 11, dynxhline 14, dynxledger 8, dynxscript 4, dynxstaff 64, dynxstem 22, dynxtext 6, headxrest 8, hlinextext 5, restxstem 4, scriptxscript 10, scriptxstaff 1, staffxtext 15, stemxtext 10)
+
+=== r13p-BeethovenSymphony3-9 (variant) 05b501fe4 BeethovenLv/O55/BeethovenSymphony3
+status: ok
+warning lines: 44
+parent r12-s3-0: status ok
+files: 108 same, 50 differ, only parent [], only state []
+  differs: BeethovenSymphony3-a4-pdfs.zip
+  differs: BeethovenSymphony3-a4-pdfs.zip/Bass.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Bassoon1.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Bassoon2.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Cello.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Clarinet1.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Clarinet2.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Flute1.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Flute2.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Horn1.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Horn2.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Horn3.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Oboe1.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Oboe2.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/ScoreMvtI.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/ScoreMvtII.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/ScoreMvtIII.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/ScoreMvtIV.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Timpani.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Trumpet1.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Trumpet2.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Viola.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Violin1.pdf
+  differs: BeethovenSymphony3-a4-pdfs.zip/Violin2.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip
+  differs: BeethovenSymphony3-let-pdfs.zip/Bass.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Bassoon1.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Bassoon2.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Cello.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Clarinet1.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Clarinet2.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Flute1.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Flute2.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Horn1.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Horn2.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Horn3.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Oboe1.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Oboe2.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/ScoreMvtI.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/ScoreMvtII.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/ScoreMvtIII.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/ScoreMvtIV.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Timpani.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Trumpet1.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Trumpet2.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Viola.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Violin1.pdf
+  differs: BeethovenSymphony3-let-pdfs.zip/Violin2.pdf
+  differs: BeethovenSymphony3-lys.zip
+  differs: BeethovenSymphony3-lys.zip/BeethovenSymphony3/BeethovenSymphony3-lys/defs.ily
+  pages BeethovenSymphony3-a4-pdfs.zip/Cello.pdf: 17 -> 17, changed [16]
+  pages BeethovenSymphony3-a4-pdfs.zip/Flute2.pdf: 9 -> 9, changed [9]
+  pages BeethovenSymphony3-a4-pdfs.zip/Oboe2.pdf: 9 -> 9, changed [9]
+  pages BeethovenSymphony3-a4-pdfs.zip/ScoreMvtIV.pdf: 54 -> 54, changed [34, 35, 36]
+  pages BeethovenSymphony3-a4-pdfs.zip/Timpani.pdf: 6 -> 6, changed [5, 6]
+  pages BeethovenSymphony3-a4-pdfs.zip/Violin1.pdf: 18 -> 18, changed [16, 17]
+  pages BeethovenSymphony3-let-pdfs.zip/Bassoon1.pdf: 12 -> 12, changed [6, 7, 11, 12]
+  pages BeethovenSymphony3-let-pdfs.zip/Cello.pdf: 17 -> 17, changed [16]
+  pages BeethovenSymphony3-let-pdfs.zip/Clarinet1.pdf: 11 -> 11, changed [10, 11]
+  pages BeethovenSymphony3-let-pdfs.zip/Flute1.pdf: 12 -> 12, changed [11]
+  pages BeethovenSymphony3-let-pdfs.zip/Flute2.pdf: 9 -> 9, changed [8, 9]
+  pages BeethovenSymphony3-let-pdfs.zip/Oboe2.pdf: 9 -> 9, changed [9]
+  pages BeethovenSymphony3-let-pdfs.zip/ScoreMvtIV.pdf: 54 -> 54, changed [34, 35, 36]
+  pages BeethovenSymphony3-let-pdfs.zip/Timpani.pdf: 6 -> 6, changed [6]
+  pages BeethovenSymphony3-let-pdfs.zip/Viola.pdf: 18 -> 18, changed [1, 2, 3, 4, 5, 6, 7, 14, 15, 16, 17]
+  pages BeethovenSymphony3-let-pdfs.zip/Violin1.pdf: 19 -> 19, changed [18]
+contacts: 7394 -> 7413; only parent 293 (accxcurve 43, curvexledger 8, diagxledger 38, diagxstaff 60, diagxstem 54, dynxtext 4, flagxhead 2, flagxledger 4, hlinexstaff 6, restxstem 4, staffxtext 70); only state 312 (accxcurve 43, curvexledger 8, diagxledger 55, diagxstaff 62, diagxstem 54, dynxtext 4, flagxhead 2, flagxledger 4, hlinexstaff 6, restxstem 4, staffxtext 70)
+

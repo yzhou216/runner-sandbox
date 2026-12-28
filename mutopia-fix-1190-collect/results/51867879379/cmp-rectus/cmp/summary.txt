@@ -1,0 +1,31 @@
+=== r13-rectus-0 (variant) 2141a4a6f BachJS/BWV1080/rectus
+status: ok
+warning lines: 0
+contacts: 172 (staffxtext 172)
+
+=== r13p-rectus-1 (variant) df5a09e9e BachJS/BWV1080/rectus
+status: ok
+warning lines: 0
+parent r13-rectus-0: status ok
+files: 1 same, 4 differ, only parent [], only state []
+  differs: rectus-a4.pdf
+  differs: rectus-let.pdf
+  differs: rectus-preview.png
+  differs: rectus.ly
+  pages rectus-a4.pdf: 2 -> 5, changed [1, 2]
+  pages rectus-let.pdf: 2 -> 5, changed [1, 2]
+contacts: 172 -> 172; only parent 172 (staffxtext 172); only state 172 (staffxtext 172)
+
+=== r13p-rectus-2 (variant) e0a020641 BachJS/BWV1080/rectus
+status: ok
+warning lines: 0
+parent r13-rectus-0: status ok
+files: 1 same, 4 differ, only parent [], only state []
+  differs: rectus-a4.pdf
+  differs: rectus-let.pdf
+  differs: rectus-preview.png
+  differs: rectus.ly
+  pages rectus-a4.pdf: 2 -> 2, changed [1, 2]
+  pages rectus-let.pdf: 2 -> 2, changed [1, 2]
+contacts: 172 -> 172; only parent 168 (staffxtext 168); only state 168 (staffxtext 168)
+

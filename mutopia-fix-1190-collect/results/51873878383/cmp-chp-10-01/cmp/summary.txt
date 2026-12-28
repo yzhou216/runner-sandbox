@@ -1,0 +1,74 @@
+=== r15-chp-10-01-0 (variant) bce189554 ChopinFF/O10/chp-10-01
+status: ok
+warning lines: 24
+  8 x programming error: cyclic dependency: calculation-in-progress encountered for VerticalAxisGroup.adjacent-pure-heights
+  2 x chp-10-01-a4.ly:L:C: programming error: cyclic dependency: calculation-in-progress encountered for Beam.direction
+  2 x chp-10-01-a4.ly:L:C: programming error: cyclic dependency: calculation-in-progress encountered for Stem.direction
+  2 x chp-10-01-a4.ly:L:C: warning: direction of grob Stem must be UP or DOWN; using UP
+  2 x chp-10-01-let.ly:L:C: programming error: cyclic dependency: calculation-in-progress encountered for Beam.direction
+  2 x chp-10-01-let.ly:L:C: programming error: cyclic dependency: calculation-in-progress encountered for Stem.direction
+  2 x chp-10-01-let.ly:L:C: warning: direction of grob Stem must be UP or DOWN; using UP
+  2 x warning: compressing over-full page by 2.5 staff-spaces
+  2 x warning: page 3 has been compressed
+contacts: 396 (accxcurve 16, accxdashed 4, accxdiag 2, accxledger 24, accxpedal 4, barxpedal 2, beamxcurve 2, beamxdiag 2, beamxhead 2, beamxledger 4, beamxpedal 12, curvexfing 8, curvexhead 36, curvexledger 16, curvexpedal 14, curvexstem 44, curvextext 2, dashedxhead 4, dashedxledger 2, dashedxpedal 8, dashedxstaff 2, diagxhead 2, diagxstaff 4, diagxstem 24, fingxhead 2, fingxledger 8, fingxother 4, fingxpedal 24, fingxstaff 58, headxhead 2, headxpedal 8, headxstem 4, ledgerxpedal 6, pedalxrest 2, pedalxstaff 14, pedalxstem 14, pedalxtext 8, staffxtext 2)
+
+=== r15-chp-10-01-1 (variant) 9785103a3 ChopinFF/O10/chp-10-01
+status: ok
+warning lines: 24
+parent r15-chp-10-01-0: status ok
+files: 4 same, 9 differ, only parent [], only state []
+  differs: chp-10-01-a4-pdfs.zip
+  differs: chp-10-01-a4-pdfs.zip/chp-10-01-a4.pdf
+  differs: chp-10-01-a4-pdfs.zip/chp-10-01-let.pdf
+  differs: chp-10-01-let-pdfs.zip
+  differs: chp-10-01-let-pdfs.zip/chp-10-01-a4.pdf
+  differs: chp-10-01-let-pdfs.zip/chp-10-01-let.pdf
+  differs: chp-10-01-lys.zip
+  differs: chp-10-01-lys.zip/chp-10-01/chp-10-01-lys/chp-10-01-a4.ly
+  differs: chp-10-01-lys.zip/chp-10-01/chp-10-01-lys/chp-10-01-let.ly
+  pages chp-10-01-a4-pdfs.zip/chp-10-01-a4.pdf: 7 -> 7, changed [7]
+  pages chp-10-01-a4-pdfs.zip/chp-10-01-let.pdf: 8 -> 8, changed [8]
+  pages chp-10-01-let-pdfs.zip/chp-10-01-a4.pdf: 7 -> 7, changed [7]
+  pages chp-10-01-let-pdfs.zip/chp-10-01-let.pdf: 8 -> 8, changed [8]
+contacts: 396 -> 392; only parent 8 (accxcurve 4, beamxcurve 2, dashedxstaff 2); only state 4 (beamxcurve 2, dashedxstaff 2)
+
+=== r15-chp-10-01-2 (variant) b892d0c5c ChopinFF/O10/chp-10-01
+status: ok
+warning lines: 24
+parent r15-chp-10-01-1: status ok
+files: 4 same, 9 differ, only parent [], only state []
+  differs: chp-10-01-a4-pdfs.zip
+  differs: chp-10-01-a4-pdfs.zip/chp-10-01-a4.pdf
+  differs: chp-10-01-a4-pdfs.zip/chp-10-01-let.pdf
+  differs: chp-10-01-let-pdfs.zip
+  differs: chp-10-01-let-pdfs.zip/chp-10-01-a4.pdf
+  differs: chp-10-01-let-pdfs.zip/chp-10-01-let.pdf
+  differs: chp-10-01-lys.zip
+  differs: chp-10-01-lys.zip/chp-10-01/chp-10-01-lys/chp-10-01-a4.ly
+  differs: chp-10-01-lys.zip/chp-10-01/chp-10-01-lys/chp-10-01-let.ly
+  pages chp-10-01-a4-pdfs.zip/chp-10-01-a4.pdf: 7 -> 7, changed [2]
+  pages chp-10-01-a4-pdfs.zip/chp-10-01-let.pdf: 8 -> 8, changed [2]
+  pages chp-10-01-let-pdfs.zip/chp-10-01-a4.pdf: 7 -> 7, changed [2]
+  pages chp-10-01-let-pdfs.zip/chp-10-01-let.pdf: 8 -> 8, changed [2]
+contacts: 392 -> 388; only parent 4 (accxledger 4); only state 0 ()
+
+=== r15-chp-10-01-3 (variant) 77ba695d5 ChopinFF/O10/chp-10-01
+status: ok
+warning lines: 24
+parent r15-chp-10-01-2: status ok
+files: 4 same, 9 differ, only parent [], only state []
+  differs: chp-10-01-a4-pdfs.zip
+  differs: chp-10-01-a4-pdfs.zip/chp-10-01-a4.pdf
+  differs: chp-10-01-a4-pdfs.zip/chp-10-01-let.pdf
+  differs: chp-10-01-let-pdfs.zip
+  differs: chp-10-01-let-pdfs.zip/chp-10-01-a4.pdf
+  differs: chp-10-01-let-pdfs.zip/chp-10-01-let.pdf
+  differs: chp-10-01-lys.zip
+  differs: chp-10-01-lys.zip/chp-10-01/chp-10-01-lys/chp-10-01-a4.ly
+  differs: chp-10-01-lys.zip/chp-10-01/chp-10-01-lys/chp-10-01-let.ly
+  pages chp-10-01-a4-pdfs.zip/chp-10-01-a4.pdf: 7 -> 7, changed [6]
+  pages chp-10-01-a4-pdfs.zip/chp-10-01-let.pdf: 8 -> 8, changed [7]
+  pages chp-10-01-let-pdfs.zip/chp-10-01-a4.pdf: 7 -> 7, changed [6]
+  pages chp-10-01-let-pdfs.zip/chp-10-01-let.pdf: 8 -> 8, changed [7]
+contacts: 388 -> 378; only parent 18 (accxledger 10, beamxpedal 4, curvexhead 2, curvexledger 2); only state 8 (accxledger 2, beamxpedal 2, curvexhead 2, curvexledger 2)
+

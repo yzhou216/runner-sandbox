@@ -1,0 +1,82 @@
+=== r15-Tschaikowsky-op37.1-0 (variant) 807580962 TchaikovskyPI/O37/Tschaikowsky-op37.1
+status: ok
+warning lines: 114
+  44 x Tschaikowsky-op37.1.ly:L:C: warning: adding note head to incompatible stem (type = 1/16)
+  44 x Tschaikowsky-op37.1.ly:L:C: warning: maybe input should specify polyphonic voices
+  26 x Tschaikowsky-op37.1.ly:L:C: warning: no viable initial configuration found: may not find good beam slope
+contacts: 192 (accxbeam 2, accxcurve 37, arpxhead 4, arpxstem 4, barxdyn 5, barxtext 5, beamxdiag 3, beamxtext 5, curvexcurve 6, curvexdot 2, curvexdyn 2, curvexhead 8, curvexledger 2, curvexstem 2, curvextext 6, diagxstem 8, dynxstem 3, flagxledger 8, headxhead 48, headxstem 4, hlinexstaff 2, hlinexstem 16, staffxtext 2, stemxtext 8)
+
+=== r15-Tschaikowsky-op37.1-1 (variant) 86810c587 TchaikovskyPI/O37/Tschaikowsky-op37.1
+status: ok
+warning lines: 112
+parent r15-Tschaikowsky-op37.1-0: status ok
+  warning 26 -> 24: Tschaikowsky-op37.1.ly:L:C: warning: no viable initial configuration found: may not find good beam slope
+files: 2 same, 3 differ, only parent [], only state []
+  differs: Tschaikowsky-op37.1-a4.pdf
+  differs: Tschaikowsky-op37.1-let.pdf
+  differs: Tschaikowsky-op37.1.ly
+  pages Tschaikowsky-op37.1-a4.pdf: 5 -> 5, changed [3]
+  pages Tschaikowsky-op37.1-let.pdf: 5 -> 5, changed [3]
+contacts: 192 -> 191; only parent 67 (accxcurve 6, arpxhead 2, arpxstem 4, beamxtext 2, flagxledger 5, headxhead 25, headxstem 4, hlinexstaff 2, hlinexstem 16, stemxtext 1); only state 66 (accxcurve 6, arpxhead 2, arpxstem 4, beamxtext 2, curvexcurve 2, flagxledger 5, headxhead 25, headxstem 4, hlinexstaff 2, hlinexstem 13, stemxtext 1)
+
+=== r15-Tschaikowsky-op37.1-2 (variant) f72ca3dc8 TchaikovskyPI/O37/Tschaikowsky-op37.1
+status: ok
+warning lines: 112
+parent r15-Tschaikowsky-op37.1-1: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: Tschaikowsky-op37.1-a4.pdf
+  differs: Tschaikowsky-op37.1-let.pdf
+  differs: Tschaikowsky-op37.1.ly
+  pages Tschaikowsky-op37.1-a4.pdf: 5 -> 5, changed [2]
+  pages Tschaikowsky-op37.1-let.pdf: 5 -> 5, changed [3]
+contacts: 191 -> 197; only parent 48 (accxcurve 8, arpxhead 4, arpxstem 2, barxdyn 2, beamxtext 1, curvexcurve 1, curvexhead 1, flagxledger 7, headxhead 19, headxstem 2, stemxtext 1); only state 54 (accxbeam 2, accxcurve 7, arpxhead 4, arpxstem 2, barxdyn 2, beamxtext 1, curvexcurve 1, curvexhead 1, curvextext 2, flagxledger 5, headxhead 19, headxstem 2, hlinexstem 3, staffxtext 2, stemxtext 1)
+
+=== r15-Tschaikowsky-op37.1-3 (variant) 7e7548154 TchaikovskyPI/O37/Tschaikowsky-op37.1
+status: ok
+warning lines: 112
+parent r15-Tschaikowsky-op37.1-2: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: Tschaikowsky-op37.1-a4.pdf
+  differs: Tschaikowsky-op37.1-let.pdf
+  differs: Tschaikowsky-op37.1.ly
+  pages Tschaikowsky-op37.1-a4.pdf: 5 -> 5, changed [2]
+  pages Tschaikowsky-op37.1-let.pdf: 5 -> 5, changed [1, 2, 3, 4, 5]
+contacts: 197 -> 198; only parent 100 (accxbeam 2, accxcurve 18, arpxhead 4, arpxstem 4, barxtext 2, beamxdiag 1, beamxtext 2, curvexcurve 4, curvexdot 1, curvexdyn 1, curvexhead 3, curvexledger 1, curvexstem 1, curvextext 4, diagxstem 4, dynxstem 2, flagxledger 5, headxhead 24, headxstem 2, hlinexstaff 1, hlinexstem 8, staffxtext 2, stemxtext 4); only state 101 (accxbeam 1, accxcurve 21, arpxhead 4, arpxstem 4, barxdyn 5, barxtext 1, beamxdiag 2, beamxtext 2, clefxcurve 1, curvexcurve 4, curvexdot 1, curvexhead 5, curvexstem 2, curvextext 2, diagxstem 4, flagxledger 3, headxhead 24, headxstem 2, hlinexstaff 1, hlinexstem 5, staffxtext 4, stemxtext 3)
+
+=== r15-Tschaikowsky-op37.1-4 (variant) 72105dd0e TchaikovskyPI/O37/Tschaikowsky-op37.1
+status: ok
+warning lines: 112
+parent r15-Tschaikowsky-op37.1-3: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: Tschaikowsky-op37.1-a4.pdf
+  differs: Tschaikowsky-op37.1-let.pdf
+  differs: Tschaikowsky-op37.1.ly
+  pages Tschaikowsky-op37.1-a4.pdf: 5 -> 5, changed [2]
+  pages Tschaikowsky-op37.1-let.pdf: 5 -> 5, changed [2]
+contacts: 198 -> 197; only parent 4 (flagxledger 2, staffxtext 2); only state 3 (curvextext 1, staffxtext 2)
+
+=== r15-Tschaikowsky-op37.1-5 (variant) d0d64f883 TchaikovskyPI/O37/Tschaikowsky-op37.1
+status: ok
+warning lines: 114
+parent r15-Tschaikowsky-op37.1-4: status ok
+  warning 24 -> 26: Tschaikowsky-op37.1.ly:L:C: warning: no viable initial configuration found: may not find good beam slope
+files: 2 same, 3 differ, only parent [], only state []
+  differs: Tschaikowsky-op37.1-a4.pdf
+  differs: Tschaikowsky-op37.1-let.pdf
+  differs: Tschaikowsky-op37.1.ly
+  pages Tschaikowsky-op37.1-a4.pdf: 5 -> 5, changed [3]
+  pages Tschaikowsky-op37.1-let.pdf: 5 -> 5, changed [3]
+contacts: 197 -> 197; only parent 76 (accxcurve 7, arpxhead 4, arpxstem 4, barxdyn 2, beamxtext 3, curvexcurve 2, curvexhead 1, flagxledger 2, headxhead 30, headxstem 4, hlinexstaff 2, hlinexstem 13, stemxtext 2); only state 76 (accxcurve 6, arpxhead 4, arpxstem 4, barxdyn 2, beamxtext 3, curvexcurve 2, curvexhead 1, headxhead 30, headxstem 4, hlinexstaff 2, hlinexstem 16, stemxtext 2)
+
+=== r15-Tschaikowsky-op37.1-6 (variant) d21452eff TchaikovskyPI/O37/Tschaikowsky-op37.1
+status: ok
+warning lines: 114
+parent r15-Tschaikowsky-op37.1-5: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: Tschaikowsky-op37.1-a4.pdf
+  differs: Tschaikowsky-op37.1-let.pdf
+  differs: Tschaikowsky-op37.1.ly
+  pages Tschaikowsky-op37.1-a4.pdf: 5 -> 5, changed [3]
+  pages Tschaikowsky-op37.1-let.pdf: 5 -> 5, changed [3]
+contacts: 197 -> 189; only parent 13 (accxcurve 1, headxhead 8, headxstem 4); only state 5 (accxcurve 1, headxhead 4)
+

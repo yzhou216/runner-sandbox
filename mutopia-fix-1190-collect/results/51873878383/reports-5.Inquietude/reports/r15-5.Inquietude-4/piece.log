@@ -1,0 +1,8 @@
+### run paper=a4 file=5.Inquietude.ly
+/home/runner/work/_temp/nix-shell.cwqRNl/tmp.LIGN0hinOl/ly/5.Inquietude/5.Inquietude.ly:145:43: warning: no viable initial configuration found: may not find good beam slope
+    \manualBeam #0 #-2.5 a e cis a e cis a
+                                          [ e cis a)
+### run paper=letter file=5.Inquietude.ly
+/home/runner/work/_temp/nix-shell.cwqRNl/tmp.LIGN0hinOl/ly/5.Inquietude/5.Inquietude.ly:421:7: warning: no viable initial configuration found: may not find good beam slope
+      
+      ais' \staffUp \stemDown cis bis cis dis cis \staffDown \stemUp b! gis eis cis b gis |

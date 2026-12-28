@@ -1,0 +1,18 @@
+=== r13-Dussek_Op46_1-0 (variant) 7091dc833 DussekJL/O46/Dussek_Op46_1
+status: ok
+warning lines: 0
+contacts: 102 (diagxledger 42, scriptxstaff 6, staffxtext 54)
+
+=== r13p-Dussek_Op46_1-1 (variant) 6530489fb DussekJL/O46/Dussek_Op46_1
+status: ok
+warning lines: 0
+parent r13-Dussek_Op46_1-0: status ok
+files: 6 same, 4 differ, only parent [], only state []
+  differs: Dussek_Op46_1-a4.pdf
+  differs: Dussek_Op46_1-let.pdf
+  differs: Dussek_Op46_1-preview.png
+  differs: Dussek_Op46_1.ly
+  pages Dussek_Op46_1-a4.pdf: 5 -> 6, changed [1, 2, 3, 4, 5]
+  pages Dussek_Op46_1-let.pdf: 6 -> 6, changed [1, 2, 3, 4, 5, 6]
+contacts: 102 -> 94; only parent 101 (diagxledger 42, scriptxstaff 5, staffxtext 54); only state 93 (diagxledger 34, scriptxstaff 5, staffxtext 54)
+

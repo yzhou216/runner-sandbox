@@ -1,0 +1,31 @@
+=== r12-c5-0 (variant) 5c0246628 ChopinFF/O10/chp-10-05
+status: ok
+warning lines: 16
+  4 x chp-10-05-a4.ly:L:C: warning: already have slur
+  4 x chp-10-05-let.ly:L:C: warning: already have slur
+  2 x chp-10-05-a4.ly:L:C: warning: no viable initial configuration found: may not find good beam slope
+  2 x chp-10-05-a4.ly:L:C: warning: weird stem size, check for narrow beams
+  2 x chp-10-05-let.ly:L:C: warning: no viable initial configuration found: may not find good beam slope
+  2 x chp-10-05-let.ly:L:C: warning: weird stem size, check for narrow beams
+contacts: 1276 (accxcurve 8, accxpedal 8, beamxhead 8, beamxledger 4, curvexfing 6, curvexflag 2, curvexledger 4, curvexpedal 8, curvexstem 4, dashedxpedal 2, diagxledger 300, diagxstaff 48, fingxledger 40, fingxother 20, fingxscript 8, fingxstaff 792, ledgerxscript 4, otherxscript 4, pedalxtext 2, scriptxstem 4)
+
+=== r13x-1125-11 (variant) 1e6a0f07f ChopinFF/O10/chp-10-05
+status: ok
+warning lines: 16
+parent r12-c5-0: status ok
+files: 4 same, 9 differ, only parent [], only state []
+  differs: chp-10-05-a4-pdfs.zip
+  differs: chp-10-05-a4-pdfs.zip/chp-10-05-a4.pdf
+  differs: chp-10-05-a4-pdfs.zip/chp-10-05-let.pdf
+  differs: chp-10-05-let-pdfs.zip
+  differs: chp-10-05-let-pdfs.zip/chp-10-05-a4.pdf
+  differs: chp-10-05-let-pdfs.zip/chp-10-05-let.pdf
+  differs: chp-10-05-lys.zip
+  differs: chp-10-05-lys.zip/chp-10-05/chp-10-05-lys/chp-10-05-a4.ly
+  differs: chp-10-05-lys.zip/chp-10-05/chp-10-05-lys/chp-10-05-let.ly
+  pages chp-10-05-a4-pdfs.zip/chp-10-05-a4.pdf: 6 -> 6, changed [3, 5]
+  pages chp-10-05-a4-pdfs.zip/chp-10-05-let.pdf: 6 -> 6, changed [3, 5]
+  pages chp-10-05-let-pdfs.zip/chp-10-05-a4.pdf: 6 -> 6, changed [3, 5]
+  pages chp-10-05-let-pdfs.zip/chp-10-05-let.pdf: 6 -> 6, changed [3, 5]
+contacts: 1276 -> 1272; only parent 8 (fingxstaff 8); only state 4 (fingxstaff 4)
+

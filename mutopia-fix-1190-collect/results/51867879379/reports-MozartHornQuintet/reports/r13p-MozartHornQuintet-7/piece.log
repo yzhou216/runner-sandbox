@@ -1,0 +1,36 @@
+### run paper=a4 file=cello.ly
+### run paper=letter file=cello.ly
+### run paper=a4 file=horn.ly
+### run paper=letter file=horn.ly
+### run paper=a4 file=score.ly
+/home/runner/work/_temp/nix-shell.LXTqLg/tmp.7WYNMfHY3z/ly/MozartHornQuintet/MozartHornQuintet-lys/violin_notes.ily:201:10: warning: already have slur
+  f8 r e'
+         ( |
+/home/runner/work/_temp/nix-shell.LXTqLg/tmp.7WYNMfHY3z/ly/MozartHornQuintet/MozartHornQuintet-lys/viola2_notes.ily:286:5: warning: already have slur
+  c8
+    ( bes aes4) |
+### run paper=letter file=score.ly
+/home/runner/work/_temp/nix-shell.LXTqLg/tmp.7WYNMfHY3z/ly/MozartHornQuintet/MozartHornQuintet-lys/violin_notes.ily:201:10: warning: already have slur
+  f8 r e'
+         ( |
+/home/runner/work/_temp/nix-shell.LXTqLg/tmp.7WYNMfHY3z/ly/MozartHornQuintet/MozartHornQuintet-lys/viola2_notes.ily:286:5: warning: already have slur
+  c8
+    ( bes aes4) |
+### run paper=a4 file=viola1.ly
+### run paper=letter file=viola1.ly
+### run paper=a4 file=viola2.ly
+/home/runner/work/_temp/nix-shell.LXTqLg/tmp.7WYNMfHY3z/ly/MozartHornQuintet/MozartHornQuintet-lys/viola2_notes.ily:286:5: warning: already have slur
+  c8
+    ( bes aes4) |
+### run paper=letter file=viola2.ly
+/home/runner/work/_temp/nix-shell.LXTqLg/tmp.7WYNMfHY3z/ly/MozartHornQuintet/MozartHornQuintet-lys/viola2_notes.ily:286:5: warning: already have slur
+  c8
+    ( bes aes4) |
+### run paper=a4 file=violin.ly
+/home/runner/work/_temp/nix-shell.LXTqLg/tmp.7WYNMfHY3z/ly/MozartHornQuintet/MozartHornQuintet-lys/violin_notes.ily:201:10: warning: already have slur
+  f8 r e'
+         ( |
+### run paper=letter file=violin.ly
+/home/runner/work/_temp/nix-shell.LXTqLg/tmp.7WYNMfHY3z/ly/MozartHornQuintet/MozartHornQuintet-lys/violin_notes.ily:201:10: warning: already have slur
+  f8 r e'
+         ( |

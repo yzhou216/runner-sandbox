@@ -1,0 +1,20 @@
+=== r14-moonlight-0 (variant) 055fec106 BeethovenLv/O27/moonlight
+status: ok
+warning lines: 184
+  54 x moonlight1-a4.ly:L:C: warning: cannot add text scripts to individual note heads
+  54 x moonlight1-let.ly:L:C: warning: cannot add text scripts to individual note heads
+  10 x moonlight1-let.ly:L:C: warning: no viable initial configuration found: may not find good beam slope
+  10 x moonlight3-a4.ly:L:C: warning: weird stem size, check for narrow beams
+  10 x moonlight3-let.ly:L:C: warning: weird stem size, check for narrow beams
+  8 x moonlight1-a4.ly:L:C: warning: no viable initial configuration found: may not find good beam slope
+  6 x moonlight3-a4.ly:L:C: warning: no viable initial configuration found: may not find good beam slope
+  6 x moonlight3-let.ly:L:C: warning: no viable initial configuration found: may not find good beam slope
+  4 x moonlight3-a4.ly:L:C: warning: cannot add text scripts to individual note heads
+  4 x moonlight3-a4.ly:L:C: warning: this Voice needs a \voiceXx or \shiftXx setting
+  4 x moonlight3-a4.ly:L:C: warning: cannot resolve rest collision: rest direction not set
+  4 x programming error: Going back in MIDI time.
+  4 x moonlight3-let.ly:L:C: warning: this Voice needs a \voiceXx or \shiftXx setting
+  4 x moonlight3-let.ly:L:C: warning: cannot resolve rest collision: rest direction not set
+  2 x moonlight3-let.ly:L:C: warning: cannot add text scripts to individual note heads
+contacts: 1102 (accxbeam 8, accxcurve 76, accxfing 8, accxledger 36, accxtext 2, barxtext 4, beamxbeam 4, beamxcurve 70, beamxfing 4, beamxflag 24, beamxhead 104, beamxledger 28, curvexcurve 2, curvexfing 8, curvexflag 14, curvexhead 76, curvexledger 56, curvexother 4, curvexstem 168, dynxfing 4, fingxhead 12, fingxledger 8, fingxstaff 324, fingxstem 28, flagxledger 14, staffxtext 16)
+

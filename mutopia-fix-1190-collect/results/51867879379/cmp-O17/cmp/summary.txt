@@ -1,0 +1,125 @@
+=== r13-O17-0 (variant) c85c71c99 BeethovenLv/O17
+status: ok
+warning lines: 17
+  8 x PianoMvtIII.ily:L:C: warning: already have slur
+  4 x defs.ily:L:C: warning: conflict with event: `ad-hoc-mark-event'
+  4 x defs.ily:L:C: warning: discarding event: `ad-hoc-mark-event'
+  1 x PianoMvtI.ily:L:C: warning: no viable initial configuration found: may not find good beam slope
+contacts: 3109 (accxcurve 78, accxledger 20, barxdyn 32, barxtext 16, beamxrest 8, curvexdiag 8, curvexledger 4, curvextext 4, diagxledger 1224, diagxstaff 907, hlinexstaff 144, staffxtext 664)
+
+=== r13p-O17-1 (variant) c4a5c0d52 BeethovenLv/O17
+status: ok
+warning lines: 17
+parent r13-O17-0: status ok
+files: 14 same, 10 differ, only parent [], only state []
+  differs: O17-a4-pdfs.zip
+  differs: O17-a4-pdfs.zip/Horn.pdf
+  differs: O17-a4-pdfs.zip/Piano.pdf
+  differs: O17-a4-pdfs.zip/PianoAlone.pdf
+  differs: O17-let-pdfs.zip
+  differs: O17-let-pdfs.zip/Horn.pdf
+  differs: O17-let-pdfs.zip/Piano.pdf
+  differs: O17-let-pdfs.zip/PianoAlone.pdf
+  differs: O17-lys.zip
+  differs: O17-lys.zip/O17/BeethovenHornSonata-lys/Horn.ly
+  pages O17-a4-pdfs.zip/Horn.pdf: 4 -> 4, changed [3, 4]
+  pages O17-let-pdfs.zip/Horn.pdf: 4 -> 4, changed [4]
+contacts: 3109 -> 3054; only parent 101 (accxcurve 1, diagxledger 100); only state 46 (accxcurve 1, diagxledger 45)
+
+=== r13p-O17-2 (variant) f421e1c21 BeethovenLv/O17
+status: ok
+warning lines: 17
+parent r13-O17-0: status ok
+files: 14 same, 10 differ, only parent [], only state []
+  differs: O17-a4-pdfs.zip
+  differs: O17-a4-pdfs.zip/Horn.pdf
+  differs: O17-a4-pdfs.zip/Piano.pdf
+  differs: O17-a4-pdfs.zip/PianoAlone.pdf
+  differs: O17-let-pdfs.zip
+  differs: O17-let-pdfs.zip/Horn.pdf
+  differs: O17-let-pdfs.zip/Piano.pdf
+  differs: O17-let-pdfs.zip/PianoAlone.pdf
+  differs: O17-lys.zip
+  differs: O17-lys.zip/O17/BeethovenHornSonata-lys/Piano.ly
+  pages O17-a4-pdfs.zip/Piano.pdf: 29 -> 29, changed [18, 19, 20, 21, 22, 23, 24, 25, 26, 27]
+  pages O17-let-pdfs.zip/Piano.pdf: 31 -> 31, changed [18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+contacts: 3109 -> 3090; only parent 1257 (accxcurve 24, barxdyn 4, barxtext 5, beamxrest 2, curvexledger 2, curvextext 2, diagxledger 525, diagxstaff 375, hlinexstaff 62, staffxtext 256); only state 1238 (accxcurve 22, barxdyn 5, barxtext 6, beamxrest 2, curvexledger 2, curvextext 2, diagxledger 506, diagxstaff 375, hlinexstaff 62, staffxtext 256)
+
+=== r13p-O17-3 (variant) 93d849b3b BeethovenLv/O17
+status: ok
+warning lines: 17
+parent r13-O17-0: status ok
+files: 14 same, 10 differ, only parent [], only state []
+  differs: O17-a4-pdfs.zip
+  differs: O17-a4-pdfs.zip/Horn.pdf
+  differs: O17-a4-pdfs.zip/Piano.pdf
+  differs: O17-a4-pdfs.zip/PianoAlone.pdf
+  differs: O17-let-pdfs.zip
+  differs: O17-let-pdfs.zip/Horn.pdf
+  differs: O17-let-pdfs.zip/Piano.pdf
+  differs: O17-let-pdfs.zip/PianoAlone.pdf
+  differs: O17-lys.zip
+  differs: O17-lys.zip/O17/BeethovenHornSonata-lys/Piano.ly
+  pages O17-a4-pdfs.zip/Piano.pdf: 29 -> 29, changed [18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+  pages O17-let-pdfs.zip/Piano.pdf: 31 -> 31, changed [30, 31]
+contacts: 3109 -> 3106; only parent 772 (accxcurve 14, barxdyn 6, barxtext 1, curvexdiag 4, curvexledger 1, curvextext 1, diagxledger 324, diagxstaff 231, hlinexstaff 40, staffxtext 150); only state 769 (accxcurve 13, barxdyn 6, barxtext 1, curvexdiag 4, curvexledger 1, curvextext 1, diagxledger 322, diagxstaff 231, hlinexstaff 40, staffxtext 150)
+
+=== r13p-O17-7 (variant) a8a46c078 BeethovenLv/O17
+status: ok
+warning lines: 17
+parent r13-O17-0: status ok
+files: 14 same, 10 differ, only parent [], only state []
+  differs: O17-a4-pdfs.zip
+  differs: O17-a4-pdfs.zip/Horn.pdf
+  differs: O17-a4-pdfs.zip/Piano.pdf
+  differs: O17-a4-pdfs.zip/PianoAlone.pdf
+  differs: O17-let-pdfs.zip
+  differs: O17-let-pdfs.zip/Horn.pdf
+  differs: O17-let-pdfs.zip/Piano.pdf
+  differs: O17-let-pdfs.zip/PianoAlone.pdf
+  differs: O17-lys.zip
+  differs: O17-lys.zip/O17/BeethovenHornSonata-lys/PianoAlone.ly
+  pages O17-a4-pdfs.zip/PianoAlone.pdf: 22 -> 23, changed [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]
+  pages O17-let-pdfs.zip/PianoAlone.pdf: 22 -> 23, changed [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]
+contacts: 3109 -> 3124; only parent 1476 (accxcurve 31, accxledger 10, barxdyn 16, barxtext 7, beamxrest 4, curvexdiag 4, curvexledger 2, curvextext 2, diagxledger 542, diagxstaff 454, hlinexstaff 72, staffxtext 332); only state 1491 (accxcurve 31, accxledger 10, barxdyn 17, barxtext 7, beamxrest 4, curvexdiag 4, curvexledger 2, curvextext 2, diagxledger 556, diagxstaff 454, hlinexstaff 72, staffxtext 332)
+
+=== r13p-O17-8 (variant) df51d0c10 BeethovenLv/O17
+status: ok
+warning lines: 17
+parent r13-O17-0: status ok
+files: 14 same, 10 differ, only parent [], only state []
+  differs: O17-a4-pdfs.zip
+  differs: O17-a4-pdfs.zip/Horn.pdf
+  differs: O17-a4-pdfs.zip/Piano.pdf
+  differs: O17-a4-pdfs.zip/PianoAlone.pdf
+  differs: O17-let-pdfs.zip
+  differs: O17-let-pdfs.zip/Horn.pdf
+  differs: O17-let-pdfs.zip/Piano.pdf
+  differs: O17-let-pdfs.zip/PianoAlone.pdf
+  differs: O17-lys.zip
+  differs: O17-lys.zip/O17/BeethovenHornSonata-lys/PianoAlone.ly
+  pages O17-a4-pdfs.zip/PianoAlone.pdf: 22 -> 22, changed [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 18, 19, 20, 21, 22]
+  pages O17-let-pdfs.zip/PianoAlone.pdf: 22 -> 22, changed [20, 21, 22]
+contacts: 3109 -> 3183; only parent 985 (accxcurve 13, accxledger 5, barxdyn 11, barxtext 3, beamxrest 2, curvexdiag 4, curvexledger 2, curvextext 1, diagxledger 344, diagxstaff 319, hlinexstaff 56, staffxtext 225); only state 1059 (accxcurve 13, accxledger 5, barxdyn 10, barxtext 4, beamxrest 2, curvexdiag 4, curvexledger 2, curvextext 1, diagxledger 418, diagxstaff 319, hlinexstaff 56, staffxtext 225)
+
+=== r13x-1125-07 (variant) 636f7246d BeethovenLv/O17
+status: ok
+warning lines: 17
+parent r13-O17-0: status ok
+files: 14 same, 10 differ, only parent [], only state []
+  differs: O17-a4-pdfs.zip
+  differs: O17-a4-pdfs.zip/Horn.pdf
+  differs: O17-a4-pdfs.zip/Piano.pdf
+  differs: O17-a4-pdfs.zip/PianoAlone.pdf
+  differs: O17-let-pdfs.zip
+  differs: O17-let-pdfs.zip/Horn.pdf
+  differs: O17-let-pdfs.zip/Piano.pdf
+  differs: O17-let-pdfs.zip/PianoAlone.pdf
+  differs: O17-lys.zip
+  differs: O17-lys.zip/O17/BeethovenHornSonata-lys/PianoMvtII.ily
+  pages O17-a4-pdfs.zip/Piano.pdf: 29 -> 29, changed [18]
+  pages O17-a4-pdfs.zip/PianoAlone.pdf: 22 -> 22, changed [14]
+  pages O17-let-pdfs.zip/Piano.pdf: 31 -> 31, changed [19]
+  pages O17-let-pdfs.zip/PianoAlone.pdf: 22 -> 22, changed [14]
+contacts: 3109 -> 3101; only parent 8 (beamxrest 8); only state 0 ()
+

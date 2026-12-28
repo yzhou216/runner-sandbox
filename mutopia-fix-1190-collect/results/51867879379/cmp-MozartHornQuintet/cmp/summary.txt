@@ -1,0 +1,186 @@
+=== r13-MozartHornQuintet-0 (variant) a751a03c2 MozartWA/KV407/MozartHornQuintet
+status: ok
+warning lines: 8
+  4 x violin_notes.ily:L:C: warning: already have slur
+  4 x viola2_notes.ily:L:C: warning: already have slur
+contacts: 197 (accxcurve 121, curvexcurve 46, curvexdyn 3, curvexledger 4, diagxledger 5, diagxstaff 2, diagxstem 4, flagxscript 4, staffxtext 8)
+
+=== r13p-MozartHornQuintet-1 (variant) b9475eefd MozartWA/KV407/MozartHornQuintet
+status: ok
+warning lines: 8
+parent r13-MozartHornQuintet-0: status ok
+files: 15 same, 16 differ, only parent [], only state []
+  differs: MozartHornQuintet-a4-pdfs.zip
+  differs: MozartHornQuintet-a4-pdfs.zip/cello.pdf
+  differs: MozartHornQuintet-a4-pdfs.zip/horn.pdf
+  differs: MozartHornQuintet-a4-pdfs.zip/score.pdf
+  differs: MozartHornQuintet-a4-pdfs.zip/viola1.pdf
+  differs: MozartHornQuintet-a4-pdfs.zip/viola2.pdf
+  differs: MozartHornQuintet-a4-pdfs.zip/violin.pdf
+  differs: MozartHornQuintet-let-pdfs.zip
+  differs: MozartHornQuintet-let-pdfs.zip/cello.pdf
+  differs: MozartHornQuintet-let-pdfs.zip/horn.pdf
+  differs: MozartHornQuintet-let-pdfs.zip/score.pdf
+  differs: MozartHornQuintet-let-pdfs.zip/viola1.pdf
+  differs: MozartHornQuintet-let-pdfs.zip/viola2.pdf
+  differs: MozartHornQuintet-let-pdfs.zip/violin.pdf
+  differs: MozartHornQuintet-lys.zip
+  differs: MozartHornQuintet-lys.zip/MozartHornQuintet/MozartHornQuintet-lys/part.ily
+  pages MozartHornQuintet-a4-pdfs.zip/cello.pdf: 4 -> 4, changed [1, 2, 3, 4]
+  pages MozartHornQuintet-a4-pdfs.zip/horn.pdf: 4 -> 5, changed [2, 3, 4]
+  pages MozartHornQuintet-a4-pdfs.zip/viola1.pdf: 4 -> 5, changed [1, 2, 3, 4]
+  pages MozartHornQuintet-a4-pdfs.zip/viola2.pdf: 4 -> 5, changed [1, 2, 3, 4]
+  pages MozartHornQuintet-a4-pdfs.zip/violin.pdf: 5 -> 5, changed [1, 2, 3, 4, 5]
+  pages MozartHornQuintet-let-pdfs.zip/cello.pdf: 4 -> 4, changed [1, 2, 3, 4]
+  pages MozartHornQuintet-let-pdfs.zip/horn.pdf: 4 -> 5, changed [1, 2, 3, 4]
+  pages MozartHornQuintet-let-pdfs.zip/viola1.pdf: 4 -> 5, changed [1, 2, 3, 4]
+  pages MozartHornQuintet-let-pdfs.zip/viola2.pdf: 4 -> 5, changed [2, 3, 4]
+  pages MozartHornQuintet-let-pdfs.zip/violin.pdf: 5 -> 5, changed [5]
+contacts: 197 -> 195; only parent 95 (accxcurve 62, curvexcurve 18, curvexledger 2, diagxledger 2, diagxstaff 2, diagxstem 4, flagxscript 1, staffxtext 4); only state 93 (accxcurve 62, curvexcurve 18, curvexledger 2, diagxstaff 2, diagxstem 4, flagxscript 1, staffxtext 4)
+
+=== r13p-MozartHornQuintet-2 (variant) f38a1d7dc MozartWA/KV407/MozartHornQuintet
+status: ok
+warning lines: 8
+parent r13-MozartHornQuintet-0: status ok
+files: 15 same, 16 differ, only parent [], only state []
+  differs: MozartHornQuintet-a4-pdfs.zip
+  differs: MozartHornQuintet-a4-pdfs.zip/cello.pdf
+  differs: MozartHornQuintet-a4-pdfs.zip/horn.pdf
+  differs: MozartHornQuintet-a4-pdfs.zip/score.pdf
+  differs: MozartHornQuintet-a4-pdfs.zip/viola1.pdf
+  differs: MozartHornQuintet-a4-pdfs.zip/viola2.pdf
+  differs: MozartHornQuintet-a4-pdfs.zip/violin.pdf
+  differs: MozartHornQuintet-let-pdfs.zip
+  differs: MozartHornQuintet-let-pdfs.zip/cello.pdf
+  differs: MozartHornQuintet-let-pdfs.zip/horn.pdf
+  differs: MozartHornQuintet-let-pdfs.zip/score.pdf
+  differs: MozartHornQuintet-let-pdfs.zip/viola1.pdf
+  differs: MozartHornQuintet-let-pdfs.zip/viola2.pdf
+  differs: MozartHornQuintet-let-pdfs.zip/violin.pdf
+  differs: MozartHornQuintet-lys.zip
+  differs: MozartHornQuintet-lys.zip/MozartHornQuintet/MozartHornQuintet-lys/score.ly
+  pages MozartHornQuintet-a4-pdfs.zip/score.pdf: 20 -> 20, changed [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+  pages MozartHornQuintet-let-pdfs.zip/score.pdf: 22 -> 22, changed [13, 14, 15, 16, 17, 18, 19, 20, 21, 22]
+contacts: 197 -> 206; only parent 64 (accxcurve 32, curvexcurve 23, curvexdyn 2, curvexledger 1, diagxledger 1, flagxscript 1, staffxtext 4); only state 73 (accxcurve 40, curvexcurve 23, curvexdyn 1, curvexhead 1, curvexledger 1, diagxledger 1, flagxscript 1, scriptxstaff 1, staffxtext 4)
+
+=== r13p-MozartHornQuintet-3 (variant) 0d50bf023 MozartWA/KV407/MozartHornQuintet
+status: ok
+warning lines: 8
+parent r13-MozartHornQuintet-0: status ok
+files: 15 same, 16 differ, only parent [], only state []
+  differs: MozartHornQuintet-a4-pdfs.zip
+  differs: MozartHornQuintet-a4-pdfs.zip/cello.pdf
+  differs: MozartHornQuintet-a4-pdfs.zip/horn.pdf
+  differs: MozartHornQuintet-a4-pdfs.zip/score.pdf
+  differs: MozartHornQuintet-a4-pdfs.zip/viola1.pdf
+  differs: MozartHornQuintet-a4-pdfs.zip/viola2.pdf
+  differs: MozartHornQuintet-a4-pdfs.zip/violin.pdf
+  differs: MozartHornQuintet-let-pdfs.zip
+  differs: MozartHornQuintet-let-pdfs.zip/cello.pdf
+  differs: MozartHornQuintet-let-pdfs.zip/horn.pdf
+  differs: MozartHornQuintet-let-pdfs.zip/score.pdf
+  differs: MozartHornQuintet-let-pdfs.zip/viola1.pdf
+  differs: MozartHornQuintet-let-pdfs.zip/viola2.pdf
+  differs: MozartHornQuintet-let-pdfs.zip/violin.pdf
+  differs: MozartHornQuintet-lys.zip
+  differs: MozartHornQuintet-lys.zip/MozartHornQuintet/MozartHornQuintet-lys/score.ly
+  pages MozartHornQuintet-a4-pdfs.zip/score.pdf: 20 -> 20, changed [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+  pages MozartHornQuintet-let-pdfs.zip/score.pdf: 22 -> 22, changed [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]
+contacts: 197 -> 200; only parent 77 (accxcurve 42, curvexcurve 26, curvexdyn 3, curvexledger 1, diagxledger 1, flagxscript 2, staffxtext 2); only state 80 (accxcurve 45, curvexcurve 26, curvexledger 1, diagxledger 4, flagxscript 2, staffxtext 2)
+
+=== r13p-MozartHornQuintet-4 (variant) b34a23c7e MozartWA/KV407/MozartHornQuintet
+status: ok
+warning lines: 8
+parent r13-MozartHornQuintet-0: status ok
+files: 15 same, 16 differ, only parent [], only state []
+  differs: MozartHornQuintet-a4-pdfs.zip
+  differs: MozartHornQuintet-a4-pdfs.zip/cello.pdf
+  differs: MozartHornQuintet-a4-pdfs.zip/horn.pdf
+  differs: MozartHornQuintet-a4-pdfs.zip/score.pdf
+  differs: MozartHornQuintet-a4-pdfs.zip/viola1.pdf
+  differs: MozartHornQuintet-a4-pdfs.zip/viola2.pdf
+  differs: MozartHornQuintet-a4-pdfs.zip/violin.pdf
+  differs: MozartHornQuintet-let-pdfs.zip
+  differs: MozartHornQuintet-let-pdfs.zip/cello.pdf
+  differs: MozartHornQuintet-let-pdfs.zip/horn.pdf
+  differs: MozartHornQuintet-let-pdfs.zip/score.pdf
+  differs: MozartHornQuintet-let-pdfs.zip/viola1.pdf
+  differs: MozartHornQuintet-let-pdfs.zip/viola2.pdf
+  differs: MozartHornQuintet-let-pdfs.zip/violin.pdf
+  differs: MozartHornQuintet-lys.zip
+  differs: MozartHornQuintet-lys.zip/MozartHornQuintet/MozartHornQuintet-lys/score.ly
+  pages MozartHornQuintet-a4-pdfs.zip/score.pdf: 20 -> 21, changed [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+  pages MozartHornQuintet-let-pdfs.zip/score.pdf: 22 -> 22, changed [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]
+contacts: 197 -> 209; only parent 85 (accxcurve 48, curvexcurve 25, curvexdyn 3, curvexledger 2, diagxledger 1, flagxscript 2, staffxtext 4); only state 97 (accxcurve 60, curvexcurve 25, curvexflag 1, curvexhead 1, curvexledger 2, diagxledger 2, flagxscript 2, staffxtext 4)
+
+=== r13p-MozartHornQuintet-5 (variant) 507c01709 MozartWA/KV407/MozartHornQuintet
+status: ok
+warning lines: 8
+parent r13-MozartHornQuintet-0: status ok
+files: 15 same, 16 differ, only parent [], only state []
+  differs: MozartHornQuintet-a4-pdfs.zip
+  differs: MozartHornQuintet-a4-pdfs.zip/cello.pdf
+  differs: MozartHornQuintet-a4-pdfs.zip/horn.pdf
+  differs: MozartHornQuintet-a4-pdfs.zip/score.pdf
+  differs: MozartHornQuintet-a4-pdfs.zip/viola1.pdf
+  differs: MozartHornQuintet-a4-pdfs.zip/viola2.pdf
+  differs: MozartHornQuintet-a4-pdfs.zip/violin.pdf
+  differs: MozartHornQuintet-let-pdfs.zip
+  differs: MozartHornQuintet-let-pdfs.zip/cello.pdf
+  differs: MozartHornQuintet-let-pdfs.zip/horn.pdf
+  differs: MozartHornQuintet-let-pdfs.zip/score.pdf
+  differs: MozartHornQuintet-let-pdfs.zip/viola1.pdf
+  differs: MozartHornQuintet-let-pdfs.zip/viola2.pdf
+  differs: MozartHornQuintet-let-pdfs.zip/violin.pdf
+  differs: MozartHornQuintet-lys.zip
+  differs: MozartHornQuintet-lys.zip/MozartHornQuintet/MozartHornQuintet-lys/score.ly
+contacts: 197 -> 197; only parent 0 (); only state 0 ()
+
+=== r13p-MozartHornQuintet-6 (variant) 4fa622164 MozartWA/KV407/MozartHornQuintet
+status: ok
+warning lines: 8
+parent r13-MozartHornQuintet-0: status ok
+files: 15 same, 16 differ, only parent [], only state []
+  differs: MozartHornQuintet-a4-pdfs.zip
+  differs: MozartHornQuintet-a4-pdfs.zip/cello.pdf
+  differs: MozartHornQuintet-a4-pdfs.zip/horn.pdf
+  differs: MozartHornQuintet-a4-pdfs.zip/score.pdf
+  differs: MozartHornQuintet-a4-pdfs.zip/viola1.pdf
+  differs: MozartHornQuintet-a4-pdfs.zip/viola2.pdf
+  differs: MozartHornQuintet-a4-pdfs.zip/violin.pdf
+  differs: MozartHornQuintet-let-pdfs.zip
+  differs: MozartHornQuintet-let-pdfs.zip/cello.pdf
+  differs: MozartHornQuintet-let-pdfs.zip/horn.pdf
+  differs: MozartHornQuintet-let-pdfs.zip/score.pdf
+  differs: MozartHornQuintet-let-pdfs.zip/viola1.pdf
+  differs: MozartHornQuintet-let-pdfs.zip/viola2.pdf
+  differs: MozartHornQuintet-let-pdfs.zip/violin.pdf
+  differs: MozartHornQuintet-lys.zip
+  differs: MozartHornQuintet-lys.zip/MozartHornQuintet/MozartHornQuintet-lys/score.ly
+contacts: 197 -> 197; only parent 0 (); only state 0 ()
+
+=== r13p-MozartHornQuintet-7 (variant) b68f1af1b MozartWA/KV407/MozartHornQuintet
+status: ok
+warning lines: 8
+parent r13-MozartHornQuintet-0: status ok
+files: 15 same, 16 differ, only parent [], only state []
+  differs: MozartHornQuintet-a4-pdfs.zip
+  differs: MozartHornQuintet-a4-pdfs.zip/cello.pdf
+  differs: MozartHornQuintet-a4-pdfs.zip/horn.pdf
+  differs: MozartHornQuintet-a4-pdfs.zip/score.pdf
+  differs: MozartHornQuintet-a4-pdfs.zip/viola1.pdf
+  differs: MozartHornQuintet-a4-pdfs.zip/viola2.pdf
+  differs: MozartHornQuintet-a4-pdfs.zip/violin.pdf
+  differs: MozartHornQuintet-let-pdfs.zip
+  differs: MozartHornQuintet-let-pdfs.zip/cello.pdf
+  differs: MozartHornQuintet-let-pdfs.zip/horn.pdf
+  differs: MozartHornQuintet-let-pdfs.zip/score.pdf
+  differs: MozartHornQuintet-let-pdfs.zip/viola1.pdf
+  differs: MozartHornQuintet-let-pdfs.zip/viola2.pdf
+  differs: MozartHornQuintet-let-pdfs.zip/violin.pdf
+  differs: MozartHornQuintet-lys.zip
+  differs: MozartHornQuintet-lys.zip/MozartHornQuintet/MozartHornQuintet-lys/score.ly
+  pages MozartHornQuintet-a4-pdfs.zip/score.pdf: 20 -> 31, changed [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+  pages MozartHornQuintet-let-pdfs.zip/score.pdf: 22 -> 31, changed [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]
+contacts: 197 -> 192; only parent 90 (accxcurve 52, curvexcurve 26, curvexdyn 3, curvexledger 2, diagxledger 1, flagxscript 2, staffxtext 4); only state 85 (accxcurve 61, barxledger 2, curvexcurve 10, curvexledger 2, diagxledger 3, flagxscript 2, scriptxstaff 1, staffxtext 4)
+

@@ -1,0 +1,31 @@
+=== r15-bwv618-0 (variant) 490ce1f7d BachJS/BWV618/bwv618
+status: ok
+warning lines: 2
+  2 x bwv618.ly:L:C: warning: cannot end slur
+contacts: 20 (accxcurve 18, accxcustos 2)
+
+=== r15-bwv618-1 (variant) 60fd20dfd BachJS/BWV618/bwv618
+status: ok
+warning lines: 2
+parent r15-bwv618-0: status ok
+files: 1 same, 4 differ, only parent [], only state []
+  differs: bwv618-a4.pdf
+  differs: bwv618-let.pdf
+  differs: bwv618-preview.png
+  differs: bwv618.ly
+  pages bwv618-a4.pdf: 3 -> 3, changed [1]
+  pages bwv618-let.pdf: 3 -> 3, changed [1]
+contacts: 20 -> 18; only parent 2 (accxcurve 2); only state 0 ()
+
+=== r15-bwv618-2 (variant) 312223195 BachJS/BWV618/bwv618
+status: ok
+warning lines: 2
+parent r15-bwv618-1: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: bwv618-a4.pdf
+  differs: bwv618-let.pdf
+  differs: bwv618.ly
+  pages bwv618-a4.pdf: 3 -> 3, changed [2]
+  pages bwv618-let.pdf: 3 -> 3, changed [2]
+contacts: 18 -> 16; only parent 2 (accxcurve 2); only state 0 ()
+

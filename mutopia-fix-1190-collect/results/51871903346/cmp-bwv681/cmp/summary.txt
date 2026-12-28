@@ -1,0 +1,29 @@
+=== r14-bwv681-0 (variant) 7f64146a7 BachJS/BWV681/bwv681
+status: ok
+warning lines: 32
+  30 x bwv681.ly:L:C: warning: cannot resolve rest collision: rest direction not set
+  2 x bwv681.ly:L:C: warning: this Voice needs a \voiceXx or \shiftXx setting
+contacts: 10 (headxhead 8, restxscript 2)
+
+=== r14h-681-so73 (variant) 1788de215 BachJS/BWV681/bwv681
+status: ok
+warning lines: 34
+parent r14-bwv681-0: status ok
+  warning 2 -> 4: bwv681.ly:L:C: warning: this Voice needs a \voiceXx or \shiftXx setting
+files: 2 same, 3 differ, only parent [], only state []
+  differs: bwv681-a4.pdf
+  differs: bwv681-let.pdf
+  differs: bwv681.ly
+contacts: 10 -> 10; only parent 0 (); only state 0 ()
+
+=== r14h-681-so131 (variant) 8d856d8dc BachJS/BWV681/bwv681
+status: ok
+warning lines: 36
+parent r14-bwv681-0: status ok
+  warning 2 -> 6: bwv681.ly:L:C: warning: this Voice needs a \voiceXx or \shiftXx setting
+files: 2 same, 3 differ, only parent [], only state []
+  differs: bwv681-a4.pdf
+  differs: bwv681-let.pdf
+  differs: bwv681.ly
+contacts: 10 -> 10; only parent 0 (); only state 0 ()
+

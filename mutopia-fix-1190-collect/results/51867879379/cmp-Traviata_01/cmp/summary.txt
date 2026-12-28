@@ -1,0 +1,40 @@
+=== r12-tra-0 (variant) 90e4249b3 VerdiG/Traviata_01
+status: ok
+warning lines: 0
+contacts: 84 (accxcurve 18, accxledger 4, barxtext 5, curvexhead 6, curvexledger 20, curvexpedal 4, curvexstem 1, fingxhead 8, fingxledger 2, fingxstaff 10, fingxstem 2, flagxledger 4)
+
+=== r13p-Traviata_01-1 (variant) 020f67b9f VerdiG/Traviata_01
+status: ok
+warning lines: 0
+parent r12-tra-0: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: Traviata_01-a4.pdf
+  differs: Traviata_01-let.pdf
+  differs: Traviata_01.ly
+  pages Traviata_01-a4.pdf: 7 -> 7, changed [1, 2, 3, 4, 5, 6, 7]
+contacts: 84 -> 87; only parent 40 (accxcurve 9, accxledger 2, barxtext 3, curvexhead 1, curvexledger 10, curvexpedal 2, fingxhead 4, fingxledger 1, fingxstaff 5, fingxstem 1, flagxledger 2); only state 43 (accxcurve 8, accxledger 2, barxtext 2, curvexhead 5, curvexledger 10, curvexpedal 2, curvexstem 1, fingxhead 4, fingxledger 1, fingxstaff 5, fingxstem 1, flagxledger 2)
+
+=== r13p-Traviata_01-2 (variant) 48e875ee3 VerdiG/Traviata_01
+status: ok
+warning lines: 0
+parent r12-tra-0: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: Traviata_01-a4.pdf
+  differs: Traviata_01-let.pdf
+  differs: Traviata_01.ly
+  pages Traviata_01-a4.pdf: 7 -> 7, changed [6, 7]
+  pages Traviata_01-let.pdf: 7 -> 8, changed [4, 5, 6, 7]
+contacts: 84 -> 79; only parent 37 (accxcurve 3, curvexhead 5, curvexledger 12, curvexpedal 4, curvexstem 1, fingxhead 2, fingxledger 2, fingxstaff 4, flagxledger 4); only state 32 (accxcurve 3, curvexhead 1, curvexledger 12, curvexpedal 4, fingxhead 2, fingxledger 2, fingxstaff 4, flagxledger 4)
+
+=== r13x-1125-19 (variant) 30761227e VerdiG/Traviata_01
+status: ok
+warning lines: 0
+parent r12-tra-0: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: Traviata_01-a4.pdf
+  differs: Traviata_01-let.pdf
+  differs: Traviata_01.ly
+  pages Traviata_01-a4.pdf: 7 -> 7, changed [5]
+  pages Traviata_01-let.pdf: 7 -> 7, changed [4, 5, 6, 7]
+contacts: 84 -> 82; only parent 28 (accxcurve 4, curvexhead 5, curvexledger 6, curvexpedal 2, curvexstem 1, fingxhead 4, fingxledger 1, fingxstaff 3, flagxledger 2); only state 26 (accxcurve 2, curvexhead 4, curvexledger 6, curvexpedal 2, curvexstem 1, fingxhead 3, fingxledger 1, fingxstaff 4, flagxledger 3)
+

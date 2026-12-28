@@ -1,0 +1,54 @@
+=== r15-bwv687-0 (variant) 9d3b47697 BachJS/BWV687/bwv687
+status: ok
+warning lines: 40
+  40 x bwv687.ly:L:C: warning: cannot resolve rest collision: rest direction not set
+contacts: 36 (beamxcurve 8, curvexflag 2, curvexrest 2, curvexstem 20, flagxhead 2, flagxledger 2)
+
+=== r15-bwv687-1 (variant) 11bba2642 BachJS/BWV687/bwv687
+status: ok
+warning lines: 40
+parent r15-bwv687-0: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: bwv687-a4.pdf
+  differs: bwv687-let.pdf
+  differs: bwv687.ly
+  pages bwv687-a4.pdf: 3 -> 3, changed [1]
+  pages bwv687-let.pdf: 3 -> 3, changed [1]
+contacts: 36 -> 36; only parent 0 (); only state 0 ()
+
+=== r15-bwv687-2 (variant) abcea00e6 BachJS/BWV687/bwv687
+status: ok
+warning lines: 40
+parent r15-bwv687-1: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: bwv687-a4.pdf
+  differs: bwv687-let.pdf
+  differs: bwv687.ly
+  pages bwv687-a4.pdf: 3 -> 3, changed [2, 3]
+  pages bwv687-let.pdf: 3 -> 3, changed [2, 3]
+contacts: 36 -> 36; only parent 0 (); only state 0 ()
+
+=== r15-bwv687-3 (variant) 8eb40a2f4 BachJS/BWV687/bwv687
+status: ok
+warning lines: 40
+parent r15-bwv687-2: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: bwv687-a4.pdf
+  differs: bwv687-let.pdf
+  differs: bwv687.ly
+  pages bwv687-a4.pdf: 3 -> 3, changed [2, 3]
+  pages bwv687-let.pdf: 3 -> 3, changed [2]
+contacts: 36 -> 36; only parent 0 (); only state 0 ()
+
+=== r15-bwv687-4 (variant) b28846b8e BachJS/BWV687/bwv687
+status: ok
+warning lines: 40
+parent r15-bwv687-3: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: bwv687-a4.pdf
+  differs: bwv687-let.pdf
+  differs: bwv687.ly
+  pages bwv687-a4.pdf: 3 -> 3, changed [3]
+  pages bwv687-let.pdf: 3 -> 3, changed [3]
+contacts: 36 -> 36; only parent 0 (); only state 0 ()
+

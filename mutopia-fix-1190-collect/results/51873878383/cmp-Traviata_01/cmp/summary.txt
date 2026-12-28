@@ -1,0 +1,77 @@
+=== r15-Traviata_01-0 (variant) 1cd246db1 VerdiG/Traviata_01
+status: ok
+warning lines: 0
+contacts: 84 (accxcurve 18, accxledger 4, barxtext 5, curvexhead 6, curvexledger 20, curvexpedal 4, curvexstem 1, fingxhead 8, fingxledger 2, fingxstaff 10, fingxstem 2, flagxledger 4)
+
+=== r15-Traviata_01-1 (variant) 2dabb286c VerdiG/Traviata_01
+status: ok
+warning lines: 0
+parent r15-Traviata_01-0: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: Traviata_01-a4.pdf
+  differs: Traviata_01-let.pdf
+  differs: Traviata_01.ly
+  pages Traviata_01-a4.pdf: 7 -> 7, changed [5]
+  pages Traviata_01-let.pdf: 7 -> 7, changed [4, 5, 6, 7]
+contacts: 84 -> 82; only parent 28 (accxcurve 4, curvexhead 5, curvexledger 6, curvexpedal 2, curvexstem 1, fingxhead 4, fingxledger 1, fingxstaff 3, flagxledger 2); only state 26 (accxcurve 2, curvexhead 4, curvexledger 6, curvexpedal 2, curvexstem 1, fingxhead 3, fingxledger 1, fingxstaff 4, flagxledger 3)
+
+=== r15-Traviata_01-2 (variant) 8760ea6b7 VerdiG/Traviata_01
+status: ok
+warning lines: 0
+parent r15-Traviata_01-1: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: Traviata_01-a4.pdf
+  differs: Traviata_01-let.pdf
+  differs: Traviata_01.ly
+  pages Traviata_01-a4.pdf: 7 -> 7, changed [3]
+  pages Traviata_01-let.pdf: 7 -> 7, changed [3]
+contacts: 82 -> 74; only parent 8 (fingxhead 4, fingxstaff 4); only state 0 ()
+
+=== r15-Traviata_01-3 (variant) eae6713c0 VerdiG/Traviata_01
+status: ok
+warning lines: 0
+parent r15-Traviata_01-2: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: Traviata_01-a4.pdf
+  differs: Traviata_01-let.pdf
+  differs: Traviata_01.ly
+  pages Traviata_01-a4.pdf: 7 -> 7, changed [5]
+  pages Traviata_01-let.pdf: 7 -> 7, changed [5]
+contacts: 74 -> 72; only parent 2 (fingxhead 1, fingxstaff 1); only state 0 ()
+
+=== r15-Traviata_01-4 (variant) 3ca313e7b VerdiG/Traviata_01
+status: ok
+warning lines: 0
+parent r15-Traviata_01-3: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: Traviata_01-a4.pdf
+  differs: Traviata_01-let.pdf
+  differs: Traviata_01.ly
+  pages Traviata_01-a4.pdf: 7 -> 7, changed [5]
+  pages Traviata_01-let.pdf: 7 -> 7, changed [5]
+contacts: 72 -> 70; only parent 2 (fingxhead 2); only state 0 ()
+
+=== r15-Traviata_01-5 (variant) 8b2e84991 VerdiG/Traviata_01
+status: ok
+warning lines: 0
+parent r15-Traviata_01-4: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: Traviata_01-a4.pdf
+  differs: Traviata_01-let.pdf
+  differs: Traviata_01.ly
+  pages Traviata_01-a4.pdf: 7 -> 7, changed [7]
+  pages Traviata_01-let.pdf: 7 -> 7, changed [7]
+contacts: 70 -> 68; only parent 2 (curvexpedal 2); only state 0 ()
+
+=== r15-Traviata_01-6 (variant) c48476e58 VerdiG/Traviata_01
+status: ok
+warning lines: 0
+parent r15-Traviata_01-5: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: Traviata_01-a4.pdf
+  differs: Traviata_01-let.pdf
+  differs: Traviata_01.ly
+  pages Traviata_01-a4.pdf: 7 -> 7, changed [7]
+  pages Traviata_01-let.pdf: 7 -> 7, changed [7]
+contacts: 68 -> 66; only parent 2 (curvexpedal 2); only state 0 ()
+

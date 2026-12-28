@@ -1,0 +1,9 @@
+### run paper=a4 file=GloriaInExcelsisDeo_Parts.ly
+/home/runner/work/_temp/nix-shell.CzsckT/tmp.mRMMZp3LuH/ly/GloriaInExcelsisDeo/GloriaInExcelsisDeo-lys/style.ily:13:17: error: Guile signaled an error for the expression beginning here
+  line-width = #
+                (- paper-width (+ left-margin right-margin))
+Unbound variable: left-margin
+/nix/store/p5a1wj2hpx7bnrmam9ixvf3zhcpilx47-lilypond-2.26.0/share/lilypond/2.26.0/ly/init.ly:66:2: error: Guile signaled an error for the expression beginning here
+#
+ (let ((book-handler (if (defined? 'default-toplevel-book-handler)
+Wrong type (expecting real number): #<unspecified>

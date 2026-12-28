@@ -1,0 +1,18 @@
+=== r13-Dussek_Op46_4-0 (variant) 99067576e DussekJL/O46/Dussek_Op46_4
+status: ok
+warning lines: 0
+contacts: 10 (accxcurve 2, curvexhead 8)
+
+=== r13p-Dussek_Op46_4-1 (variant) 3ee6d2937 DussekJL/O46/Dussek_Op46_4
+status: ok
+warning lines: 0
+parent r13-Dussek_Op46_4-0: status ok
+files: 3 same, 4 differ, only parent [], only state []
+  differs: Dussek_Op46_4-a4.pdf
+  differs: Dussek_Op46_4-let.pdf
+  differs: Dussek_Op46_4-preview.png
+  differs: Dussek_Op46_4.ly
+  pages Dussek_Op46_4-a4.pdf: 4 -> 4, changed [1, 2, 3, 4]
+  pages Dussek_Op46_4-let.pdf: 4 -> 4, changed [1, 2, 3, 4]
+contacts: 10 -> 13; only parent 10 (accxcurve 2, curvexhead 8); only state 13 (accxcurve 2, curvexhead 8, curvexstem 3)
+

@@ -1,0 +1,71 @@
+### run paper=a4 file=french-suite-5-allemande.ly
+/home/runner/work/_temp/nix-shell.MnTuaV/tmp.zWFI3TvHgY/ly/french-suite-5/french-suite-5-lys/french-suite-5-allemande.ly:114:16: warning: this Voice needs a \voiceXx or \shiftXx setting
+    s8 a8~ a4~ 
+               a4..
+/home/runner/work/_temp/nix-shell.MnTuaV/tmp.zWFI3TvHgY/ly/french-suite-5/french-suite-5-lys/french-suite-5-allemande.ly:84:5: warning: no viable initial configuration found: may not find good beam slope
+    
+    g16 b \StaffUp  d g~ g g fis e r d fis g~ g4~
+/home/runner/work/_temp/nix-shell.MnTuaV/tmp.zWFI3TvHgY/ly/french-suite-5/french-suite-5-lys/french-suite-5-allemande.ly:161:10: warning: no viable initial configuration found: may not find good beam slope
+    b b~ 
+         b8. \stemDown b16 e cis d b
+### run paper=letter file=french-suite-5-allemande.ly
+/home/runner/work/_temp/nix-shell.MnTuaV/tmp.zWFI3TvHgY/ly/french-suite-5/french-suite-5-lys/french-suite-5-allemande.ly:114:16: warning: this Voice needs a \voiceXx or \shiftXx setting
+    s8 a8~ a4~ 
+               a4..
+/home/runner/work/_temp/nix-shell.MnTuaV/tmp.zWFI3TvHgY/ly/french-suite-5/french-suite-5-lys/french-suite-5-allemande.ly:84:5: warning: no viable initial configuration found: may not find good beam slope
+    
+    g16 b \StaffUp  d g~ g g fis e r d fis g~ g4~
+/home/runner/work/_temp/nix-shell.MnTuaV/tmp.zWFI3TvHgY/ly/french-suite-5/french-suite-5-lys/french-suite-5-allemande.ly:161:10: warning: no viable initial configuration found: may not find good beam slope
+    b b~ 
+         b8. \stemDown b16 e cis d b
+### run paper=a4 file=french-suite-5-bourree.ly
+### run paper=letter file=french-suite-5-bourree.ly
+### run paper=a4 file=french-suite-5-courante.ly
+/home/runner/work/_temp/nix-shell.MnTuaV/tmp.zWFI3TvHgY/ly/french-suite-5/french-suite-5-lys/french-suite-5-courante.ly:102:28: warning: no viable initial configuration found: may not find good beam slope
+    \voiceTwo r16 g, fis e 
+                           d \StaffDown c b a g b fis a
+### run paper=letter file=french-suite-5-courante.ly
+/home/runner/work/_temp/nix-shell.MnTuaV/tmp.zWFI3TvHgY/ly/french-suite-5/french-suite-5-lys/french-suite-5-courante.ly:102:28: warning: no viable initial configuration found: may not find good beam slope
+    \voiceTwo r16 g, fis e 
+                           d \StaffDown c b a g b fis a
+/home/runner/work/_temp/nix-shell.MnTuaV/tmp.zWFI3TvHgY/ly/french-suite-5/french-suite-5-lys/french-suite-5-courante.ly:110:10: warning: no viable initial configuration found: may not find good beam slope
+    fis4 
+         fis8 a \StaffUp \voiceTwo d8.
+### run paper=a4 file=french-suite-5-gavotte.ly
+### run paper=letter file=french-suite-5-gavotte.ly
+### run paper=a4 file=french-suite-5-gigue.ly
+/home/runner/work/_temp/nix-shell.MnTuaV/tmp.zWFI3TvHgY/ly/french-suite-5/french-suite-5-lys/french-suite-5-gigue.ly:97:11: warning: unterminated tie
+    <<{d8.
+          ~}{s16 a8~}>> <d a>
+/home/runner/work/_temp/nix-shell.MnTuaV/tmp.zWFI3TvHgY/ly/french-suite-5/french-suite-5-lys/french-suite-5-gigue.ly:129:11: warning: unterminated tie
+    <<{g8.
+          ~}{s16 d8~}>> <g d>8
+/home/runner/work/_temp/nix-shell.MnTuaV/tmp.zWFI3TvHgY/ly/french-suite-5/french-suite-5-lys/french-suite-5-gigue.ly:213:5: warning: no viable initial configuration found: may not find good beam slope
+    
+    cis \StaffUp \voiceTwo e a \VoiceIIIDown \oneVoice r8 a,,16 d fis cis d fis a,
+### run paper=letter file=french-suite-5-gigue.ly
+/home/runner/work/_temp/nix-shell.MnTuaV/tmp.zWFI3TvHgY/ly/french-suite-5/french-suite-5-lys/french-suite-5-gigue.ly:97:11: warning: unterminated tie
+    <<{d8.
+          ~}{s16 a8~}>> <d a>
+/home/runner/work/_temp/nix-shell.MnTuaV/tmp.zWFI3TvHgY/ly/french-suite-5/french-suite-5-lys/french-suite-5-gigue.ly:129:11: warning: unterminated tie
+    <<{g8.
+          ~}{s16 d8~}>> <g d>8
+/home/runner/work/_temp/nix-shell.MnTuaV/tmp.zWFI3TvHgY/ly/french-suite-5/french-suite-5-lys/french-suite-5-gigue.ly:213:5: warning: no viable initial configuration found: may not find good beam slope
+    
+    cis \StaffUp \voiceTwo e a \VoiceIIIDown \oneVoice r8 a,,16 d fis cis d fis a,
+### run paper=a4 file=french-suite-5-loure.ly
+/home/runner/work/_temp/nix-shell.MnTuaV/tmp.zWFI3TvHgY/ly/french-suite-5/french-suite-5-lys/french-suite-5-loure.ly:141:5: warning: this Voice needs a \voiceXx or \shiftXx setting
+    
+    d4.~
+/home/runner/work/_temp/nix-shell.MnTuaV/tmp.zWFI3TvHgY/ly/french-suite-5/french-suite-5-lys/french-suite-5-loure.ly:116:5: warning: this Voice needs a \voiceXx or \shiftXx setting
+    
+    b4 ~
+### run paper=letter file=french-suite-5-loure.ly
+/home/runner/work/_temp/nix-shell.MnTuaV/tmp.zWFI3TvHgY/ly/french-suite-5/french-suite-5-lys/french-suite-5-loure.ly:141:5: warning: this Voice needs a \voiceXx or \shiftXx setting
+    
+    d4.~
+/home/runner/work/_temp/nix-shell.MnTuaV/tmp.zWFI3TvHgY/ly/french-suite-5/french-suite-5-lys/french-suite-5-loure.ly:116:5: warning: this Voice needs a \voiceXx or \shiftXx setting
+    
+    b4 ~
+### run paper=a4 file=french-suite-5-sarabande.ly
+### run paper=letter file=french-suite-5-sarabande.ly

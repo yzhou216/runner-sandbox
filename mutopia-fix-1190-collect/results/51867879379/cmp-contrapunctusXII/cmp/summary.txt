@@ -1,0 +1,18 @@
+=== r13-contrapunctusXII-0 (variant) e2298e55f BachJS/BWV1080/contrapunctusXII
+status: ok
+warning lines: 0
+contacts: 7 (accxcurve 4, curvexstem 2, flagxledger 1)
+
+=== r13p-contrapunctusXII-1 (variant) 660aff941 BachJS/BWV1080/contrapunctusXII
+status: ok
+warning lines: 0
+parent r13-contrapunctusXII-0: status ok
+files: 1 same, 4 differ, only parent [], only state []
+  differs: contrapunctusXII-a4.pdf
+  differs: contrapunctusXII-let.pdf
+  differs: contrapunctusXII-preview.png
+  differs: contrapunctusXII.ly
+  pages contrapunctusXII-a4.pdf: 4 -> 4, changed [1, 2, 3, 4]
+  pages contrapunctusXII-let.pdf: 4 -> 4, changed [1, 2, 3, 4]
+contacts: 7 -> 7; only parent 7 (accxcurve 4, curvexstem 2, flagxledger 1); only state 7 (accxcurve 5, curvexstem 2)
+

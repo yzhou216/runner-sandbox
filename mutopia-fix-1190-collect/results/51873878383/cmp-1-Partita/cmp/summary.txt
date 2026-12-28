@@ -1,0 +1,35 @@
+=== r15-1-Partita-0 (variant) b001e976b BachJS/BWV825/1-Partita
+status: ok
+warning lines: 12
+  12 x 13hub.ly:L:C: warning: no viable initial configuration found: may not find good beam slope
+contacts: 66 (barxledger 8, curvexledger 16, curvexstem 4, diagxledger 10, flagxledger 12, headxhead 16)
+
+=== r15-1-Partita-1 (variant) a40a3afec BachJS/BWV825/1-Partita
+status: ok
+warning lines: 12
+parent r15-1-Partita-0: status ok
+files: 27 same, 18 differ, only parent [], only state []
+  differs: 1-Partita-a4-pdfs.zip
+  differs: 1-Partita-a4-pdfs.zip/10title-hub.pdf
+  differs: 1-Partita-a4-pdfs.zip/11title-hub.pdf
+  differs: 1-Partita-a4-pdfs.zip/12title-hub.pdf
+  differs: 1-Partita-a4-pdfs.zip/13title-hub.pdf
+  differs: 1-Partita-a4-pdfs.zip/14title-hub.pdf
+  differs: 1-Partita-a4-pdfs.zip/15title-hub.pdf
+  differs: 1-Partita-a4-pdfs.zip/16title-hub.pdf
+  differs: 1-Partita-let-pdfs.zip
+  differs: 1-Partita-let-pdfs.zip/10title-hub.pdf
+  differs: 1-Partita-let-pdfs.zip/11title-hub.pdf
+  differs: 1-Partita-let-pdfs.zip/12title-hub.pdf
+  differs: 1-Partita-let-pdfs.zip/13title-hub.pdf
+  differs: 1-Partita-let-pdfs.zip/14title-hub.pdf
+  differs: 1-Partita-let-pdfs.zip/15title-hub.pdf
+  differs: 1-Partita-let-pdfs.zip/16title-hub.pdf
+  differs: 1-Partita-lys.zip
+  differs: 1-Partita-lys.zip/1-Partita/1-Partita-lys/15hub.ly
+  pages 1-Partita-a4-pdfs.zip/10title-hub.pdf: 12 -> 12, changed [11]
+  pages 1-Partita-a4-pdfs.zip/15title-hub.pdf: 2 -> 2, changed [2]
+  pages 1-Partita-let-pdfs.zip/10title-hub.pdf: 12 -> 12, changed [11]
+  pages 1-Partita-let-pdfs.zip/15title-hub.pdf: 2 -> 2, changed [2]
+contacts: 66 -> 70; only parent 4 (curvexstem 4); only state 8 (curvexhead 4, curvexstem 4)
+

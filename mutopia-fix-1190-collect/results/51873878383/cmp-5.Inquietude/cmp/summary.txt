@@ -1,0 +1,66 @@
+=== r15-5.Inquietude-0 (variant) 1a1bcc84b Mendelssohn-BartholdyF/O19/5.Inquietude
+status: ok
+warning lines: 2
+  2 x 5.Inquietude.ly:L:C: warning: no viable initial configuration found: may not find good beam slope
+contacts: 81 (accxcurve 42, accxdot 2, barxdyn 2, curvexcurve 3, curvexhead 2, curvexledger 4, diagxhead 8, dotxhead 8, flagxhead 2, headxhead 8)
+
+=== r15-5.Inquietude-1 (variant) 1492c7671 Mendelssohn-BartholdyF/O19/5.Inquietude
+status: ok
+warning lines: 2
+parent r15-5.Inquietude-0: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: 5.Inquietude-a4.pdf
+  differs: 5.Inquietude-let.pdf
+  differs: 5.Inquietude.ly
+  pages 5.Inquietude-a4.pdf: 5 -> 5, changed [3]
+  pages 5.Inquietude-let.pdf: 6 -> 6, changed [4]
+contacts: 81 -> 79; only parent 4 (accxcurve 4); only state 2 (accxcurve 2)
+
+=== r15-5.Inquietude-2 (variant) cde4e8251 Mendelssohn-BartholdyF/O19/5.Inquietude
+status: ok
+warning lines: 2
+parent r15-5.Inquietude-1: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: 5.Inquietude-a4.pdf
+  differs: 5.Inquietude-let.pdf
+  differs: 5.Inquietude.ly
+  pages 5.Inquietude-a4.pdf: 5 -> 5, changed [4]
+  pages 5.Inquietude-let.pdf: 6 -> 6, changed [5]
+contacts: 79 -> 77; only parent 2 (accxcurve 2); only state 0 ()
+
+=== r15-5.Inquietude-3 (variant) f4a8e97e1 Mendelssohn-BartholdyF/O19/5.Inquietude
+status: ok
+warning lines: 2
+parent r15-5.Inquietude-2: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: 5.Inquietude-a4.pdf
+  differs: 5.Inquietude-let.pdf
+  differs: 5.Inquietude.ly
+  pages 5.Inquietude-a4.pdf: 5 -> 5, changed [4]
+  pages 5.Inquietude-let.pdf: 6 -> 6, changed [4]
+contacts: 77 -> 75; only parent 2 (accxcurve 2); only state 0 ()
+
+=== r15-5.Inquietude-4 (variant) 1a88aa4fb Mendelssohn-BartholdyF/O19/5.Inquietude
+status: ok
+warning lines: 2
+parent r15-5.Inquietude-3: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: 5.Inquietude-a4.pdf
+  differs: 5.Inquietude-let.pdf
+  differs: 5.Inquietude.ly
+  pages 5.Inquietude-a4.pdf: 5 -> 5, changed [4]
+  pages 5.Inquietude-let.pdf: 6 -> 6, changed [4]
+contacts: 75 -> 75; only parent 4 (dotxhead 4); only state 4 (dotxhead 4)
+
+=== r15-5.Inquietude-5 (variant) 0212b87d0 Mendelssohn-BartholdyF/O19/5.Inquietude
+status: ok
+warning lines: 2
+parent r15-5.Inquietude-4: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: 5.Inquietude-a4.pdf
+  differs: 5.Inquietude-let.pdf
+  differs: 5.Inquietude.ly
+  pages 5.Inquietude-a4.pdf: 5 -> 5, changed [4]
+  pages 5.Inquietude-let.pdf: 6 -> 6, changed [4]
+contacts: 75 -> 73; only parent 6 (accxdot 2, dotxhead 4); only state 4 (dotxhead 4)
+

@@ -1,0 +1,256 @@
+=== r12-478-0 (variant) 50520aa7a MozartWA/KV478/k478
+status: ok
+warning lines: 16
+  4 x k478-piano-2.ly:L:C: warning: already have slur
+  4 x k478-piano-2.ly:L:C: warning: no viable initial configuration found: may not find good beam slope
+  4 x k478-viola-2.ly:L:C: warning: already have slur
+  4 x k478-viola-3.ly:L:C: warning: already have slur
+contacts: 1095 (accxbeam 9, accxcurve 289, accxledger 4, barxdyn 1, barxledger 1, beamxbeam 4, beamxdyn 14, beamxhead 12, beamxscript 1, beamxtext 140, curvexcurve 14, curvexdyn 5, curvexflag 1, curvexhead 4, curvexledger 25, curvexrest 1, curvexscript 4, curvexstem 7, curvextext 1, diagxstaff 6, diagxstem 12, dynxstaff 18, dynxstem 4, dynxtext 2, headxhead 8, headxrest 4, headxtext 18, restxstem 4, restxtext 1, scriptxstaff 2, scriptxstem 1, staffxtext 426, stemxtext 35, textxtext 17)
+
+=== r13p-k478-1 (variant) 1ff412f05 MozartWA/KV478/k478
+status: ok
+warning lines: 16
+parent r12-478-0: status ok
+files: 41 same, 14 differ, only parent [], only state []
+  differs: k478-a4-pdfs.zip
+  differs: k478-a4-pdfs.zip/k478-cello.pdf
+  differs: k478-a4-pdfs.zip/k478-piano.pdf
+  differs: k478-a4-pdfs.zip/k478-score.pdf
+  differs: k478-a4-pdfs.zip/k478-viola.pdf
+  differs: k478-a4-pdfs.zip/k478-violin.pdf
+  differs: k478-let-pdfs.zip
+  differs: k478-let-pdfs.zip/k478-cello.pdf
+  differs: k478-let-pdfs.zip/k478-piano.pdf
+  differs: k478-let-pdfs.zip/k478-score.pdf
+  differs: k478-let-pdfs.zip/k478-viola.pdf
+  differs: k478-let-pdfs.zip/k478-violin.pdf
+  differs: k478-lys.zip
+  differs: k478-lys.zip/k478/k478-lys/k478-cello-1.ly
+  pages k478-a4-pdfs.zip/k478-cello.pdf: 6 -> 6, changed [1, 2, 3, 4, 5, 6]
+  pages k478-let-pdfs.zip/k478-cello.pdf: 7 -> 7, changed [1, 2]
+contacts: 1095 -> 1095; only parent 26 (accxcurve 22, curvexcurve 1, diagxstaff 1, diagxstem 2); only state 26 (accxcurve 22, curvexcurve 1, diagxstaff 1, diagxstem 2)
+
+=== r13p-k478-2 (variant) 8ed1db7d3 MozartWA/KV478/k478
+status: ok
+warning lines: 16
+parent r12-478-0: status ok
+files: 40 same, 15 differ, only parent [], only state []
+  differs: k478-a4-pdfs.zip
+  differs: k478-a4-pdfs.zip/k478-cello.pdf
+  differs: k478-a4-pdfs.zip/k478-piano.pdf
+  differs: k478-a4-pdfs.zip/k478-score.pdf
+  differs: k478-a4-pdfs.zip/k478-viola.pdf
+  differs: k478-a4-pdfs.zip/k478-violin.pdf
+  differs: k478-let-pdfs.zip
+  differs: k478-let-pdfs.zip/k478-cello.pdf
+  differs: k478-let-pdfs.zip/k478-piano.pdf
+  differs: k478-let-pdfs.zip/k478-score.pdf
+  differs: k478-let-pdfs.zip/k478-viola.pdf
+  differs: k478-let-pdfs.zip/k478-violin.pdf
+  differs: k478-lys.zip
+  differs: k478-lys.zip/k478/k478-lys/k478-cello.ly
+  differs: k478-preview.png
+  pages k478-a4-pdfs.zip/k478-cello.pdf: 6 -> 7, changed [1, 2, 3, 4, 5, 6]
+  pages k478-let-pdfs.zip/k478-cello.pdf: 7 -> 7, changed [1, 2, 3, 4, 5, 6, 7]
+contacts: 1095 -> 1092; only parent 43 (accxcurve 35, curvexcurve 2, diagxstaff 2, diagxstem 4); only state 40 (accxcurve 32, curvexcurve 2, diagxstaff 2, diagxstem 4)
+
+=== r13p-k478-3 (variant) b6251492b MozartWA/KV478/k478
+status: ok
+warning lines: 16
+parent r12-478-0: status ok
+files: 41 same, 14 differ, only parent [], only state []
+  differs: k478-a4-pdfs.zip
+  differs: k478-a4-pdfs.zip/k478-cello.pdf
+  differs: k478-a4-pdfs.zip/k478-piano.pdf
+  differs: k478-a4-pdfs.zip/k478-score.pdf
+  differs: k478-a4-pdfs.zip/k478-viola.pdf
+  differs: k478-a4-pdfs.zip/k478-violin.pdf
+  differs: k478-let-pdfs.zip
+  differs: k478-let-pdfs.zip/k478-cello.pdf
+  differs: k478-let-pdfs.zip/k478-piano.pdf
+  differs: k478-let-pdfs.zip/k478-score.pdf
+  differs: k478-let-pdfs.zip/k478-viola.pdf
+  differs: k478-let-pdfs.zip/k478-violin.pdf
+  differs: k478-lys.zip
+  differs: k478-lys.zip/k478/k478-lys/k478-piano-1.ly
+  pages k478-a4-pdfs.zip/k478-piano.pdf: 20 -> 20, changed [2, 3, 4]
+  pages k478-let-pdfs.zip/k478-piano.pdf: 20 -> 20, changed [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+contacts: 1095 -> 1078; only parent 238 (accxbeam 2, accxcurve 26, accxledger 2, barxdyn 1, barxledger 1, beamxbeam 1, beamxdyn 2, beamxhead 3, beamxtext 40, curvexcurve 2, curvexledger 8, dynxstaff 6, dynxstem 1, dynxtext 1, headxhead 2, headxrest 1, headxtext 9, restxstem 1, staffxtext 115, stemxtext 10, textxtext 4); only state 221 (accxbeam 2, accxcurve 24, accxledger 1, barxledger 1, beamxbeam 1, beamxdyn 2, beamxhead 3, beamxtext 39, curvexcurve 2, curvexledger 8, dynxstaff 6, dynxstem 1, dynxtext 2, headxhead 2, headxrest 1, headxtext 7, restxstem 1, staffxtext 106, stemxtext 8, textxtext 4)
+
+=== r13p-k478-4 (variant) 809287680 MozartWA/KV478/k478
+status: ok
+warning lines: 16
+parent r12-478-0: status ok
+files: 41 same, 14 differ, only parent [], only state []
+  differs: k478-a4-pdfs.zip
+  differs: k478-a4-pdfs.zip/k478-cello.pdf
+  differs: k478-a4-pdfs.zip/k478-piano.pdf
+  differs: k478-a4-pdfs.zip/k478-score.pdf
+  differs: k478-a4-pdfs.zip/k478-viola.pdf
+  differs: k478-a4-pdfs.zip/k478-violin.pdf
+  differs: k478-let-pdfs.zip
+  differs: k478-let-pdfs.zip/k478-cello.pdf
+  differs: k478-let-pdfs.zip/k478-piano.pdf
+  differs: k478-let-pdfs.zip/k478-score.pdf
+  differs: k478-let-pdfs.zip/k478-viola.pdf
+  differs: k478-let-pdfs.zip/k478-violin.pdf
+  differs: k478-lys.zip
+  differs: k478-lys.zip/k478/k478-lys/k478-piano.ly
+  pages k478-a4-pdfs.zip/k478-piano.pdf: 20 -> 23, changed [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+  pages k478-let-pdfs.zip/k478-piano.pdf: 20 -> 24, changed [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+contacts: 1095 -> 1101; only parent 448 (accxbeam 4, accxcurve 50, accxledger 2, barxdyn 1, barxledger 1, beamxbeam 2, beamxdyn 6, beamxhead 6, beamxtext 70, curvexcurve 2, curvexhead 4, curvexledger 13, curvexrest 1, curvexstem 4, curvextext 1, dynxstaff 11, dynxstem 2, dynxtext 1, headxhead 4, headxrest 2, headxtext 15, restxstem 2, restxtext 1, staffxtext 218, stemxtext 17, textxtext 8); only state 454 (accxbeam 4, accxcurve 54, barxdyn 1, barxledger 8, beamxbeam 2, beamxdyn 8, beamxhead 6, beamxtext 78, curvexcurve 2, curvexledger 11, dynxstaff 11, dynxstem 2, dynxtext 2, headxhead 4, headxrest 2, headxtext 17, restxstem 2, restxtext 2, staffxtext 209, stemxtext 23, textxtext 6)
+
+=== r13p-k478-5 (variant) a48d2014a MozartWA/KV478/k478
+status: ok
+warning lines: 16
+parent r12-478-0: status ok
+files: 41 same, 14 differ, only parent [], only state []
+  differs: k478-a4-pdfs.zip
+  differs: k478-a4-pdfs.zip/k478-cello.pdf
+  differs: k478-a4-pdfs.zip/k478-piano.pdf
+  differs: k478-a4-pdfs.zip/k478-score.pdf
+  differs: k478-a4-pdfs.zip/k478-viola.pdf
+  differs: k478-a4-pdfs.zip/k478-violin.pdf
+  differs: k478-let-pdfs.zip
+  differs: k478-let-pdfs.zip/k478-cello.pdf
+  differs: k478-let-pdfs.zip/k478-piano.pdf
+  differs: k478-let-pdfs.zip/k478-score.pdf
+  differs: k478-let-pdfs.zip/k478-viola.pdf
+  differs: k478-let-pdfs.zip/k478-violin.pdf
+  differs: k478-lys.zip
+  differs: k478-lys.zip/k478/k478-lys/k478-score.ly
+  pages k478-a4-pdfs.zip/k478-score.pdf: 53 -> 69, changed [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53]
+  pages k478-let-pdfs.zip/k478-score.pdf: 54 -> 69, changed [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54]
+contacts: 1095 -> 1106; only parent 512 (accxbeam 5, accxcurve 133, accxledger 2, beamxbeam 2, beamxdyn 8, beamxhead 6, beamxtext 70, curvexcurve 10, curvexdyn 3, curvexledger 12, curvexscript 2, curvexstem 2, dynxstaff 7, dynxstem 2, dynxtext 1, headxhead 4, headxrest 2, headxtext 3, restxstem 2, scriptxstaff 1, staffxtext 208, stemxtext 18, textxtext 9); only state 523 (accxbeam 4, accxcurve 128, beamxbeam 2, beamxdyn 8, beamxhead 6, beamxtext 79, curvexcurve 10, curvexdyn 2, curvexledger 12, curvexscript 2, curvexstem 1, dynxstaff 12, dynxstem 2, dynxtext 3, headxhead 4, headxrest 2, headxtext 14, restxstem 2, staffxtext 206, stemxtext 17, textxtext 7)
+
+=== r13p-k478-6 (variant) 2596a09f0 MozartWA/KV478/k478
+status: ok
+warning lines: 16
+parent r12-478-0: status ok
+files: 41 same, 14 differ, only parent [], only state []
+  differs: k478-a4-pdfs.zip
+  differs: k478-a4-pdfs.zip/k478-cello.pdf
+  differs: k478-a4-pdfs.zip/k478-piano.pdf
+  differs: k478-a4-pdfs.zip/k478-score.pdf
+  differs: k478-a4-pdfs.zip/k478-viola.pdf
+  differs: k478-a4-pdfs.zip/k478-violin.pdf
+  differs: k478-let-pdfs.zip
+  differs: k478-let-pdfs.zip/k478-cello.pdf
+  differs: k478-let-pdfs.zip/k478-piano.pdf
+  differs: k478-let-pdfs.zip/k478-score.pdf
+  differs: k478-let-pdfs.zip/k478-viola.pdf
+  differs: k478-let-pdfs.zip/k478-violin.pdf
+  differs: k478-lys.zip
+  differs: k478-lys.zip/k478/k478-lys/k478-viola-1.ly
+  pages k478-a4-pdfs.zip/k478-viola.pdf: 7 -> 7, changed [2]
+  pages k478-let-pdfs.zip/k478-viola.pdf: 7 -> 7, changed [2, 3, 4, 5, 6, 7]
+contacts: 1095 -> 1093; only parent 20 (accxcurve 12, curvexdyn 2, curvexflag 1, curvexscript 2, diagxstaff 1, diagxstem 2); only state 18 (accxcurve 11, curvexdyn 2, curvexscript 2, diagxstaff 1, diagxstem 2)
+
+=== r13p-k478-7 (variant) ccad39036 MozartWA/KV478/k478
+status: ok
+warning lines: 16
+parent r12-478-0: status ok
+files: 41 same, 14 differ, only parent [], only state []
+  differs: k478-a4-pdfs.zip
+  differs: k478-a4-pdfs.zip/k478-cello.pdf
+  differs: k478-a4-pdfs.zip/k478-piano.pdf
+  differs: k478-a4-pdfs.zip/k478-score.pdf
+  differs: k478-a4-pdfs.zip/k478-viola.pdf
+  differs: k478-a4-pdfs.zip/k478-violin.pdf
+  differs: k478-let-pdfs.zip
+  differs: k478-let-pdfs.zip/k478-cello.pdf
+  differs: k478-let-pdfs.zip/k478-piano.pdf
+  differs: k478-let-pdfs.zip/k478-score.pdf
+  differs: k478-let-pdfs.zip/k478-viola.pdf
+  differs: k478-let-pdfs.zip/k478-violin.pdf
+  differs: k478-lys.zip
+  differs: k478-lys.zip/k478/k478-lys/k478-viola.ly
+  pages k478-a4-pdfs.zip/k478-viola.pdf: 7 -> 8, changed [1, 2, 3, 4, 5, 6, 7]
+  pages k478-let-pdfs.zip/k478-viola.pdf: 7 -> 8, changed [1, 2, 3, 4, 5, 6, 7]
+contacts: 1095 -> 1095; only parent 41 (accxcurve 30, curvexdyn 2, curvexflag 1, curvexscript 2, diagxstaff 2, diagxstem 4); only state 41 (accxcurve 31, curvexdyn 2, curvexscript 2, diagxstaff 2, diagxstem 4)
+
+=== r13p-k478-8 (variant) 683a886ba MozartWA/KV478/k478
+status: ok
+warning lines: 16
+parent r12-478-0: status ok
+files: 41 same, 14 differ, only parent [], only state []
+  differs: k478-a4-pdfs.zip
+  differs: k478-a4-pdfs.zip/k478-cello.pdf
+  differs: k478-a4-pdfs.zip/k478-piano.pdf
+  differs: k478-a4-pdfs.zip/k478-score.pdf
+  differs: k478-a4-pdfs.zip/k478-viola.pdf
+  differs: k478-a4-pdfs.zip/k478-violin.pdf
+  differs: k478-let-pdfs.zip
+  differs: k478-let-pdfs.zip/k478-cello.pdf
+  differs: k478-let-pdfs.zip/k478-piano.pdf
+  differs: k478-let-pdfs.zip/k478-score.pdf
+  differs: k478-let-pdfs.zip/k478-viola.pdf
+  differs: k478-let-pdfs.zip/k478-violin.pdf
+  differs: k478-lys.zip
+  differs: k478-lys.zip/k478/k478-lys/k478-violin-1.ly
+  pages k478-a4-pdfs.zip/k478-violin.pdf: 8 -> 8, changed [1, 2, 3, 4, 5, 6, 7, 8]
+  pages k478-let-pdfs.zip/k478-violin.pdf: 8 -> 8, changed [1, 2]
+contacts: 1095 -> 1096; only parent 29 (accxcurve 25, curvexstem 1, diagxstaff 1, diagxstem 2); only state 30 (accxcurve 25, beamxscript 1, diagxstaff 1, diagxstem 2, scriptxstem 1)
+
+=== r13p-k478-9 (variant) b03f33bbd MozartWA/KV478/k478
+status: ok
+warning lines: 16
+parent r12-478-0: status ok
+files: 41 same, 14 differ, only parent [], only state []
+  differs: k478-a4-pdfs.zip
+  differs: k478-a4-pdfs.zip/k478-cello.pdf
+  differs: k478-a4-pdfs.zip/k478-piano.pdf
+  differs: k478-a4-pdfs.zip/k478-score.pdf
+  differs: k478-a4-pdfs.zip/k478-viola.pdf
+  differs: k478-a4-pdfs.zip/k478-violin.pdf
+  differs: k478-let-pdfs.zip
+  differs: k478-let-pdfs.zip/k478-cello.pdf
+  differs: k478-let-pdfs.zip/k478-piano.pdf
+  differs: k478-let-pdfs.zip/k478-score.pdf
+  differs: k478-let-pdfs.zip/k478-viola.pdf
+  differs: k478-let-pdfs.zip/k478-violin.pdf
+  differs: k478-lys.zip
+  differs: k478-lys.zip/k478/k478-lys/k478-violin.ly
+  pages k478-a4-pdfs.zip/k478-violin.pdf: 8 -> 10, changed [1, 2, 3, 4, 5, 6, 7, 8]
+  pages k478-let-pdfs.zip/k478-violin.pdf: 8 -> 10, changed [1, 2, 3, 4, 5, 6, 7, 8]
+contacts: 1095 -> 1100; only parent 51 (accxcurve 41, beamxscript 1, curvexstem 1, diagxstaff 2, diagxstem 4, scriptxstaff 1, scriptxstem 1); only state 56 (accxcurve 39, beamxscript 2, curvexdyn 2, diagxstaff 2, diagxstem 4, scriptxstaff 1, scriptxstem 2, scriptxtext 4)
+
+=== r13x-1125-18 (variant) 4d2e449c5 MozartWA/KV478/k478
+status: ok
+warning lines: 16
+parent r12-478-0: status ok
+files: 33 same, 22 differ, only parent [], only state []
+  differs: k478-a4-pdfs.zip
+  differs: k478-a4-pdfs.zip/k478-cello.pdf
+  differs: k478-a4-pdfs.zip/k478-piano.pdf
+  differs: k478-a4-pdfs.zip/k478-score.pdf
+  differs: k478-a4-pdfs.zip/k478-viola.pdf
+  differs: k478-a4-pdfs.zip/k478-violin.pdf
+  differs: k478-let-pdfs.zip
+  differs: k478-let-pdfs.zip/k478-cello.pdf
+  differs: k478-let-pdfs.zip/k478-piano.pdf
+  differs: k478-let-pdfs.zip/k478-score.pdf
+  differs: k478-let-pdfs.zip/k478-viola.pdf
+  differs: k478-let-pdfs.zip/k478-violin.pdf
+  differs: k478-lys.zip
+  differs: k478-lys.zip/k478/k478-lys/k478-cello-1.ly
+  differs: k478-lys.zip/k478/k478-lys/k478-cello-2.ly
+  differs: k478-lys.zip/k478/k478-lys/k478-cello-3.ly
+  differs: k478-lys.zip/k478/k478-lys/k478-piano-1.ly
+  differs: k478-lys.zip/k478/k478-lys/k478-piano-3.ly
+  differs: k478-lys.zip/k478/k478-lys/k478-viola-2.ly
+  differs: k478-lys.zip/k478/k478-lys/k478-violin-1.ly
+  differs: k478-lys.zip/k478/k478-lys/k478-violin-3.ly
+  differs: k478-preview.png
+  pages k478-a4-pdfs.zip/k478-cello.pdf: 6 -> 6, changed [2, 3, 5]
+  pages k478-a4-pdfs.zip/k478-piano.pdf: 20 -> 20, changed [7, 16, 18]
+  pages k478-a4-pdfs.zip/k478-score.pdf: 53 -> 53, changed [15, 20, 21, 22, 27, 38, 44, 45, 47, 48, 49]
+  pages k478-a4-pdfs.zip/k478-viola.pdf: 7 -> 7, changed [3]
+  pages k478-a4-pdfs.zip/k478-violin.pdf: 8 -> 8, changed [3, 6, 7, 8]
+  pages k478-let-pdfs.zip/k478-cello.pdf: 7 -> 7, changed [2, 3, 5]
+  pages k478-let-pdfs.zip/k478-piano.pdf: 20 -> 20, changed [7, 16, 17]
+  pages k478-let-pdfs.zip/k478-score.pdf: 54 -> 54, changed [15, 21, 22, 23, 28, 39, 45, 48, 50]
+  pages k478-let-pdfs.zip/k478-viola.pdf: 7 -> 7, changed [4]
+  pages k478-let-pdfs.zip/k478-violin.pdf: 8 -> 8, changed [3, 6, 7, 8]
+contacts: 1095 -> 1063; only parent 53 (accxbeam 1, accxcurve 38, beamxdyn 4, beamxtext 1, diagxstaff 1, diagxstem 2, dynxstaff 2, dynxstem 1, scriptxstaff 2, staffxtext 1); only state 21 (accxcurve 7, beamxdyn 4, beamxtext 1, diagxstaff 1, diagxstem 2, dynxstaff 2, dynxstem 1, scriptxstaff 2, staffxtext 1)
+

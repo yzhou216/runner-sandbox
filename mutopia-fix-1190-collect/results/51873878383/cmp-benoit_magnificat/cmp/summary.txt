@@ -1,0 +1,17 @@
+=== r15-benoit_magnificat-0 (variant) 01c4622d3 BenoitP/benoit_magnificat
+status: ok
+warning lines: 0
+contacts: 6 (barxdyn 4, headxtext 2)
+
+=== r15-benoit_magnificat-1 (variant) ea8265622 BenoitP/benoit_magnificat
+status: ok
+warning lines: 0
+parent r15-benoit_magnificat-0: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: benoit_magnificat-a4.pdf
+  differs: benoit_magnificat-let.pdf
+  differs: benoit_magnificat.ly
+  pages benoit_magnificat-a4.pdf: 3 -> 3, changed [2, 3]
+  pages benoit_magnificat-let.pdf: 3 -> 3, changed [2, 3]
+contacts: 6 -> 8; only parent 3 (barxdyn 1, headxtext 2); only state 5 (barxdyn 1, headxtext 2, ledgerxtext 2)
+

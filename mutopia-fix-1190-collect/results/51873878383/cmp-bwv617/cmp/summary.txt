@@ -1,0 +1,30 @@
+=== r15-bwv617-0 (variant) 417bc3632 BachJS/BWV617/bwv617
+status: ok
+warning lines: 32
+  32 x bwv617.ly:L:C: warning: cannot resolve rest collision: rest direction not set
+contacts: 14 (curvextext 6, flagxflag 2, flagxhead 2, flagxtext 2, headxhead 2)
+
+=== r15-bwv617-1 (variant) ea475d655 BachJS/BWV617/bwv617
+status: ok
+warning lines: 32
+parent r15-bwv617-0: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: bwv617-a4.pdf
+  differs: bwv617-let.pdf
+  differs: bwv617.ly
+  pages bwv617-a4.pdf: 3 -> 3, changed [3]
+  pages bwv617-let.pdf: 3 -> 3, changed [3]
+contacts: 14 -> 6; only parent 8 (flagxflag 2, flagxhead 2, flagxtext 2, headxhead 2); only state 0 ()
+
+=== r15-bwv617-2 (variant) f298c521a BachJS/BWV617/bwv617
+status: ok
+warning lines: 32
+parent r15-bwv617-1: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: bwv617-a4.pdf
+  differs: bwv617-let.pdf
+  differs: bwv617.ly
+  pages bwv617-a4.pdf: 3 -> 3, changed [3]
+  pages bwv617-let.pdf: 3 -> 3, changed [3]
+contacts: 6 -> 6; only parent 6 (curvextext 6); only state 6 (curvexflag 2, curvexstem 2, curvextext 2)
+

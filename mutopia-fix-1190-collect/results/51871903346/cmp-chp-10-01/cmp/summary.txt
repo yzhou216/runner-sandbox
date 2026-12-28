@@ -1,0 +1,39 @@
+=== r14-chp-10-01-0 (variant) 2dca6bb27 ChopinFF/O10/chp-10-01
+status: ok
+warning lines: 24
+  8 x programming error: cyclic dependency: calculation-in-progress encountered for VerticalAxisGroup.adjacent-pure-heights
+  2 x chp-10-01-a4.ly:L:C: programming error: cyclic dependency: calculation-in-progress encountered for Beam.direction
+  2 x chp-10-01-a4.ly:L:C: programming error: cyclic dependency: calculation-in-progress encountered for Stem.direction
+  2 x chp-10-01-a4.ly:L:C: warning: direction of grob Stem must be UP or DOWN; using UP
+  2 x chp-10-01-let.ly:L:C: programming error: cyclic dependency: calculation-in-progress encountered for Beam.direction
+  2 x chp-10-01-let.ly:L:C: programming error: cyclic dependency: calculation-in-progress encountered for Stem.direction
+  2 x chp-10-01-let.ly:L:C: warning: direction of grob Stem must be UP or DOWN; using UP
+  2 x warning: compressing over-full page by 2.5 staff-spaces
+  2 x warning: page 3 has been compressed
+contacts: 378 (accxcurve 12, accxdashed 4, accxdiag 2, accxledger 12, accxpedal 4, barxpedal 2, beamxcurve 2, beamxdiag 2, beamxhead 2, beamxledger 4, beamxpedal 10, curvexfing 8, curvexhead 36, curvexledger 16, curvexpedal 14, curvexstem 44, curvextext 2, dashedxhead 4, dashedxledger 2, dashedxpedal 8, dashedxstaff 2, diagxhead 2, diagxstaff 4, diagxstem 24, fingxhead 2, fingxledger 8, fingxother 4, fingxpedal 24, fingxstaff 58, headxhead 2, headxpedal 8, headxstem 4, ledgerxpedal 6, pedalxrest 2, pedalxstaff 14, pedalxstem 14, pedalxtext 8, staffxtext 2)
+
+=== r14h-chp1-fh (variant) c1d0686be ChopinFF/O10/chp-10-01
+status: failed
+warning lines: 3
+parent r14-chp-10-01-0: status ok
+  warning 0 -> 1: chp-10-01-a4.ly:L:C: error: errors found, ignoring music expression
+  warning 0 -> 1: chp-10-01-a4.ly:L:C: error: syntax error, unexpected SCM_TOKEN
+  warning 2 -> 0: chp-10-01-a4.ly:L:C: programming error: cyclic dependency: calculation-in-progress encountered for Beam.direction
+  warning 2 -> 0: chp-10-01-a4.ly:L:C: programming error: cyclic dependency: calculation-in-progress encountered for Stem.direction
+  warning 2 -> 0: chp-10-01-a4.ly:L:C: warning: direction of grob Stem must be UP or DOWN; using UP
+  warning 2 -> 0: chp-10-01-let.ly:L:C: programming error: cyclic dependency: calculation-in-progress encountered for Beam.direction
+  warning 2 -> 0: chp-10-01-let.ly:L:C: programming error: cyclic dependency: calculation-in-progress encountered for Stem.direction
+  warning 2 -> 0: chp-10-01-let.ly:L:C: warning: direction of grob Stem must be UP or DOWN; using UP
+  warning 0 -> 1: fatal error: failed files: "chp-10-01-a4.ly"
+  warning 8 -> 0: programming error: cyclic dependency: calculation-in-progress encountered for VerticalAxisGroup.adjacent-pure-heights
+  warning 2 -> 0: warning: compressing over-full page by 2.5 staff-spaces
+  warning 2 -> 0: warning: page 3 has been compressed
+files: 0 same, 0 differ, only parent ['chp-10-01-a4-pdfs.zip', 'chp-10-01-a4-pdfs.zip/chp-10-01-a4.pdf', 'chp-10-01-a4-pdfs.zip/chp-10-01-let.pdf', 'chp-10-01-let-pdfs.zip', 'chp-10-01-let-pdfs.zip/chp-10-01-a4.pdf', 'chp-10-01-let-pdfs.zip/chp-10-01-let.pdf', 'chp-10-01-lys.zip', 'chp-10-01-lys.zip/chp-10-01/chp-10-01-lys/chp-10-01-a4.ly', 'chp-10-01-lys.zip/chp-10-01/chp-10-01-lys/chp-10-01-let.ly', 'chp-10-01-mids.zip', 'chp-10-01-mids.zip/chp-10-01-a4.mid', 'chp-10-01-mids.zip/chp-10-01-let.mid', 'chp-10-01-preview.png'], only state []
+  pages chp-10-01-a4-pdfs.zip/chp-10-01-a4.pdf: 7 -> 0, changed []
+  pages chp-10-01-a4-pdfs.zip/chp-10-01-let.pdf: 8 -> 0, changed []
+  pages chp-10-01-let-pdfs.zip/chp-10-01-a4.pdf: 7 -> 0, changed []
+  pages chp-10-01-let-pdfs.zip/chp-10-01-let.pdf: 8 -> 0, changed []
+  midi chp-10-01-mids.zip/chp-10-01-a4.mid: notes 1337 -> 0, onset/pitch diff 1337, full diff 1337
+  midi chp-10-01-mids.zip/chp-10-01-let.mid: notes 1337 -> 0, onset/pitch diff 1337, full diff 1337
+contacts: 378 -> 0; only parent 378 (accxcurve 12, accxdashed 4, accxdiag 2, accxledger 12, accxpedal 4, barxpedal 2, beamxcurve 2, beamxdiag 2, beamxhead 2, beamxledger 4, beamxpedal 10, curvexfing 8, curvexhead 36, curvexledger 16, curvexpedal 14, curvexstem 44, curvextext 2, dashedxhead 4, dashedxledger 2, dashedxpedal 8, dashedxstaff 2, diagxhead 2, diagxstaff 4, diagxstem 24, fingxhead 2, fingxledger 8, fingxother 4, fingxpedal 24, fingxstaff 58, headxhead 2, headxpedal 8, headxstem 4, ledgerxpedal 6, pedalxrest 2, pedalxstaff 14, pedalxstem 14, pedalxtext 8, staffxtext 2); only state 0 ()
+

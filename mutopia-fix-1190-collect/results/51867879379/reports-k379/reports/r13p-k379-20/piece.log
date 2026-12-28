@@ -1,0 +1,70 @@
+### run paper=a4 file=k379-piano.ly
+/home/runner/work/_temp/nix-shell.OEu1v2/tmp.DFkIWcgxwE/ly/k379/k379-lys/k379-piano-3.ly:349:35: warning: already have slur
+    | << { r16 fis,( g4. | g16 fis
+                                  ( g4) } \\ { c,4._4 c8 | b4. } >>
+/home/runner/work/_temp/nix-shell.OEu1v2/tmp.DFkIWcgxwE/ly/k379/k379-lys/k379-piano-3.ly:200:10: warning: already have slur
+    | fis
+         (-3 a g fis e) e(^\turnSharp^\markup { \finger "4321" } g) b-. b16(^4 d,!8) cis16-.-2
+programming error: Going back in MIDI time.
+continuing, cross fingers
+programming error: Going back in MIDI time.
+continuing, cross fingers
+/home/runner/work/_temp/nix-shell.OEu1v2/tmp.DFkIWcgxwE/ly/k379/k379-lys/k379-piano-3.ly:148:31: warning: no viable initial configuration found: may not find good beam slope
+    | r \change Staff = lower 
+                              g,(-1 b g \change Staff = upper d' b g' d b' g d' b g'8)
+### run paper=letter file=k379-piano.ly
+/home/runner/work/_temp/nix-shell.OEu1v2/tmp.DFkIWcgxwE/ly/k379/k379-lys/k379-piano-3.ly:349:35: warning: already have slur
+    | << { r16 fis,( g4. | g16 fis
+                                  ( g4) } \\ { c,4._4 c8 | b4. } >>
+/home/runner/work/_temp/nix-shell.OEu1v2/tmp.DFkIWcgxwE/ly/k379/k379-lys/k379-piano-3.ly:200:10: warning: already have slur
+    | fis
+         (-3 a g fis e) e(^\turnSharp^\markup { \finger "4321" } g) b-. b16(^4 d,!8) cis16-.-2
+programming error: Going back in MIDI time.
+continuing, cross fingers
+programming error: Going back in MIDI time.
+continuing, cross fingers
+/home/runner/work/_temp/nix-shell.OEu1v2/tmp.DFkIWcgxwE/ly/k379/k379-lys/k379-piano-3.ly:148:31: warning: no viable initial configuration found: may not find good beam slope
+    | r \change Staff = lower 
+                              g,(-1 b g \change Staff = upper d' b g' d b' g d' b g'8)
+### run paper=a4 file=k379-score.ly
+/home/runner/work/_temp/nix-shell.OEu1v2/tmp.DFkIWcgxwE/ly/k379/k379-lys/k379-violin-1.ly:41:42: warning: already have slur
+  | d4)(-\markup { \italic "cresc." } d16
+                                         ( c' b d,)
+/home/runner/work/_temp/nix-shell.OEu1v2/tmp.DFkIWcgxwE/ly/k379/k379-lys/k379-piano-3.ly:349:35: warning: already have slur
+    | << { r16 fis,( g4. | g16 fis
+                                  ( g4) } \\ { c,4._4 c8 | b4. } >>
+/home/runner/work/_temp/nix-shell.OEu1v2/tmp.DFkIWcgxwE/ly/k379/k379-lys/k379-piano-3.ly:200:10: warning: already have slur
+    | fis
+         (-3 a g fis e) e(^\turnSharp^\markup { \finger "4321" } g) b-. b16(^4 d,!8) cis16-.-2
+programming error: Going back in MIDI time.
+continuing, cross fingers
+programming error: Going back in MIDI time.
+continuing, cross fingers
+/home/runner/work/_temp/nix-shell.OEu1v2/tmp.DFkIWcgxwE/ly/k379/k379-lys/k379-piano-3.ly:148:31: warning: no viable initial configuration found: may not find good beam slope
+    | r \change Staff = lower 
+                              g,(-1 b g \change Staff = upper d' b g' d b' g d' b g'8)
+### run paper=letter file=k379-score.ly
+/home/runner/work/_temp/nix-shell.OEu1v2/tmp.DFkIWcgxwE/ly/k379/k379-lys/k379-violin-1.ly:41:42: warning: already have slur
+  | d4)(-\markup { \italic "cresc." } d16
+                                         ( c' b d,)
+/home/runner/work/_temp/nix-shell.OEu1v2/tmp.DFkIWcgxwE/ly/k379/k379-lys/k379-piano-3.ly:349:35: warning: already have slur
+    | << { r16 fis,( g4. | g16 fis
+                                  ( g4) } \\ { c,4._4 c8 | b4. } >>
+/home/runner/work/_temp/nix-shell.OEu1v2/tmp.DFkIWcgxwE/ly/k379/k379-lys/k379-piano-3.ly:200:10: warning: already have slur
+    | fis
+         (-3 a g fis e) e(^\turnSharp^\markup { \finger "4321" } g) b-. b16(^4 d,!8) cis16-.-2
+programming error: Going back in MIDI time.
+continuing, cross fingers
+programming error: Going back in MIDI time.
+continuing, cross fingers
+/home/runner/work/_temp/nix-shell.OEu1v2/tmp.DFkIWcgxwE/ly/k379/k379-lys/k379-piano-3.ly:148:31: warning: no viable initial configuration found: may not find good beam slope
+    | r \change Staff = lower 
+                              g,(-1 b g \change Staff = upper d' b g' d b' g d' b g'8)
+### run paper=a4 file=k379-violin.ly
+/home/runner/work/_temp/nix-shell.OEu1v2/tmp.DFkIWcgxwE/ly/k379/k379-lys/k379-violin-1.ly:41:42: warning: already have slur
+  | d4)(-\markup { \italic "cresc." } d16
+                                         ( c' b d,)
+### run paper=letter file=k379-violin.ly
+/home/runner/work/_temp/nix-shell.OEu1v2/tmp.DFkIWcgxwE/ly/k379/k379-lys/k379-violin-1.ly:41:42: warning: already have slur
+  | d4)(-\markup { \italic "cresc." } d16
+                                         ( c' b d,)

@@ -1,0 +1,18 @@
+=== r14-5.Inquietude-0 (variant) ece896b79 Mendelssohn-BartholdyF/O19/5.Inquietude
+status: ok
+warning lines: 2
+  2 x 5.Inquietude.ly:L:C: warning: no viable initial configuration found: may not find good beam slope
+contacts: 73 (accxcurve 36, barxdyn 2, curvexcurve 3, curvexhead 2, curvexledger 4, diagxhead 8, dotxhead 8, flagxhead 2, headxhead 8)
+
+=== r14h-Inq-ns (variant) 1aaea8600 Mendelssohn-BartholdyF/O19/5.Inquietude
+status: ok
+warning lines: 2
+parent r14-5.Inquietude-0: status ok
+files: 2 same, 3 differ, only parent [], only state []
+  differs: 5.Inquietude-a4.pdf
+  differs: 5.Inquietude-let.pdf
+  differs: 5.Inquietude.ly
+  pages 5.Inquietude-a4.pdf: 5 -> 5, changed [4]
+  pages 5.Inquietude-let.pdf: 6 -> 6, changed [4]
+contacts: 73 -> 57; only parent 16 (dotxhead 8, headxhead 8); only state 0 ()
+

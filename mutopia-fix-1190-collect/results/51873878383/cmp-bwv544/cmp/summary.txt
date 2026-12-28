@@ -1,0 +1,129 @@
+=== r15-bwv544-0 (variant) 5b4f536e6 BachJS/BWV544/bwv544
+status: ok
+warning lines: 202
+  196 x bwv544.ly:L:C: warning: cannot resolve rest collision: rest direction not set
+  4 x bwv544.ly:L:C: warning: no viable initial configuration found: may not find good beam slope
+  2 x bwv544.ly:L:C: warning: this Voice needs a \voiceXx or \shiftXx setting
+contacts: 150 (accxcurve 24, beamxbeam 20, beamxcurve 4, beamxflag 6, beamxhead 2, beamxledger 2, beamxrest 28, curvexflag 2, curvexhead 18, curvexstem 6, flagxflag 4, flagxhead 4, flagxledger 2, headxhead 18, headxrest 2, restxstem 8)
+
+=== r15-bwv544-1 (variant) 9d468177b BachJS/BWV544/bwv544
+status: ok
+warning lines: 202
+parent r15-bwv544-0: status ok
+files: 4 same, 3 differ, only parent [], only state []
+  differs: bwv544-a4.pdf
+  differs: bwv544-let.pdf
+  differs: bwv544.ly
+  pages bwv544-a4.pdf: 16 -> 16, changed [2]
+  pages bwv544-let.pdf: 16 -> 16, changed [2]
+contacts: 150 -> 149; only parent 10 (accxcurve 2, beamxbeam 4, curvexhead 4); only state 9 (beamxbeam 5, curvexhead 4)
+
+=== r15-bwv544-2 (variant) 021c4d19c BachJS/BWV544/bwv544
+status: ok
+warning lines: 202
+parent r15-bwv544-1: status ok
+files: 4 same, 3 differ, only parent [], only state []
+  differs: bwv544-a4.pdf
+  differs: bwv544-let.pdf
+  differs: bwv544.ly
+  pages bwv544-a4.pdf: 16 -> 16, changed [9]
+  pages bwv544-let.pdf: 16 -> 16, changed [9]
+contacts: 149 -> 147; only parent 6 (accxcurve 2, curvexhead 4); only state 4 (curvexhead 4)
+
+=== r15-bwv544-3 (variant) 213454f4a BachJS/BWV544/bwv544
+status: ok
+warning lines: 202
+parent r15-bwv544-2: status ok
+files: 4 same, 3 differ, only parent [], only state []
+  differs: bwv544-a4.pdf
+  differs: bwv544-let.pdf
+  differs: bwv544.ly
+  pages bwv544-a4.pdf: 16 -> 16, changed [5]
+  pages bwv544-let.pdf: 16 -> 16, changed [5]
+contacts: 147 -> 143; only parent 8 (accxcurve 6, headxhead 2); only state 4 (accxcurve 2, headxhead 2)
+
+=== r15-bwv544-4 (variant) 209e0ca2d BachJS/BWV544/bwv544
+status: ok
+warning lines: 202
+parent r15-bwv544-3: status ok
+files: 3 same, 4 differ, only parent [], only state []
+  differs: bwv544-a4.pdf
+  differs: bwv544-let.pdf
+  differs: bwv544-preview.png
+  differs: bwv544.ly
+  pages bwv544-a4.pdf: 16 -> 16, changed [1]
+  pages bwv544-let.pdf: 16 -> 16, changed [1]
+contacts: 143 -> 141; only parent 4 (accxcurve 4); only state 2 (accxcurve 2)
+
+=== r15-bwv544-5 (variant) a6749dbe7 BachJS/BWV544/bwv544
+status: ok
+warning lines: 202
+parent r15-bwv544-4: status ok
+files: 4 same, 3 differ, only parent [], only state []
+  differs: bwv544-a4.pdf
+  differs: bwv544-let.pdf
+  differs: bwv544.ly
+  pages bwv544-a4.pdf: 16 -> 16, changed [5]
+  pages bwv544-let.pdf: 16 -> 16, changed [5]
+contacts: 141 -> 145; only parent 2 (beamxcurve 2); only state 6 (beamxcurve 2, curvexstem 4)
+
+=== r15-bwv544-6 (variant) c42e304c5 BachJS/BWV544/bwv544
+status: ok
+warning lines: 202
+parent r15-bwv544-5: status ok
+files: 4 same, 3 differ, only parent [], only state []
+  differs: bwv544-a4.pdf
+  differs: bwv544-let.pdf
+  differs: bwv544.ly
+  pages bwv544-a4.pdf: 16 -> 16, changed [9]
+  pages bwv544-let.pdf: 16 -> 16, changed [9]
+contacts: 145 -> 163; only parent 0 (); only state 18 (accxcurve 4, curvexhead 6, curvexstem 8)
+
+=== r15-bwv544-7 (variant) 29ecaf82d BachJS/BWV544/bwv544
+status: ok
+warning lines: 202
+parent r15-bwv544-6: status ok
+files: 4 same, 3 differ, only parent [], only state []
+  differs: bwv544-a4.pdf
+  differs: bwv544-let.pdf
+  differs: bwv544.ly
+  pages bwv544-a4.pdf: 16 -> 16, changed [16]
+  pages bwv544-let.pdf: 16 -> 16, changed [16]
+contacts: 163 -> 169; only parent 6 (curvexflag 2, curvexstem 4); only state 12 (accxcurve 2, curvexflag 2, curvexhead 4, curvexstem 4)
+
+=== r15-bwv544-8 (variant) d7a1ec351 BachJS/BWV544/bwv544
+status: ok
+warning lines: 202
+parent r15-bwv544-7: status ok
+files: 4 same, 3 differ, only parent [], only state []
+  differs: bwv544-a4.pdf
+  differs: bwv544-let.pdf
+  differs: bwv544.ly
+  pages bwv544-a4.pdf: 16 -> 16, changed [5]
+  pages bwv544-let.pdf: 16 -> 16, changed [5]
+contacts: 169 -> 167; only parent 4 (accxcurve 2, curvexhead 2); only state 2 (curvexhead 2)
+
+=== r15-bwv544-9 (variant) 9183d4459 BachJS/BWV544/bwv544
+status: ok
+warning lines: 202
+parent r15-bwv544-8: status ok
+files: 4 same, 3 differ, only parent [], only state []
+  differs: bwv544-a4.pdf
+  differs: bwv544-let.pdf
+  differs: bwv544.ly
+  pages bwv544-a4.pdf: 16 -> 16, changed [5]
+  pages bwv544-let.pdf: 16 -> 16, changed [5]
+contacts: 167 -> 167; only parent 2 (accxcurve 2); only state 2 (curvexhead 2)
+
+=== r15-bwv544-10 (variant) 2750e4339 BachJS/BWV544/bwv544
+status: ok
+warning lines: 202
+parent r15-bwv544-9: status ok
+files: 4 same, 3 differ, only parent [], only state []
+  differs: bwv544-a4.pdf
+  differs: bwv544-let.pdf
+  differs: bwv544.ly
+  pages bwv544-a4.pdf: 16 -> 16, changed [15]
+  pages bwv544-let.pdf: 16 -> 16, changed [15]
+contacts: 167 -> 165; only parent 2 (headxrest 2); only state 0 ()
+
