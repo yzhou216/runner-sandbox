@@ -47,11 +47,28 @@ jobs:
             mv -- "$out.manifest.txt" "$out/manifest.txt"
             du -sh "$out"/* || true
           done <"$dir/runs.txt"
+      - name: Download the large tables, gzipped
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          dir=mutopia-fix-1189a-collect
+          [[ -f $dir/big.txt ]] || exit 0
+          while read -r run name; do
+            [[ -n $run && ! -d $dir/big/$run/$name ]] || continue
+            out=$dir/big/$run/$name
+            mkdir -p "$out"
+            gh run download "$run" --repo "$GITHUB_REPOSITORY" --name "$name" --dir "$out"
+            tar --extract --file="$out/report.tar" --directory="$out" \
+              --wildcards 'report/classified.tsv' 'report/contacts.tsv'
+            rm -- "$out/report.tar"
+            gzip --best "$out"/report/*.tsv
+            du -sh "$out"/report/*
+          done <"$dir/big.txt"
       - name: Commit and push the results
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add mutopia-fix-1189a-collect/results
+          git add mutopia-fix-1189a-collect/results mutopia-fix-1189a-collect/big
           if ! git diff --cached --quiet; then
             git commit --quiet --message='mutopia-fix-1189a-collect: add the artifacts [skip ci]'
             git push origin "HEAD:$GITHUB_REF"
