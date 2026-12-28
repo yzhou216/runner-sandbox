@@ -191,9 +191,26 @@ mutopia/2026-12-24-review-1191.
   of the coordinator's 19:45Z, 20:10Z and 20:45Z notes.
   Cancelled after 3 of its 162 jobs, as the shared runners took about
   five minutes a job.
-- run Q (jobs r-*, o-h22, o-h56s, and the incipit jobs): the jobs of run
-  P less the `indent = \largeindent` settings of single scenes other
+- <https://github.com/yzhou216/runner-sandbox/actions/runs/51873404817>
+  (run Q, jobs r-*, o-h22, o-h56s, and the incipit jobs): the jobs of
+  run P less the `indent = \largeindent` settings of single scenes other
   than the 12 of the score whose first system lies on a compressed page
   after the removals before them (the tests of the parts follow for
   their scenes that start on a compressed page), and less the jobs that
-  repeat a state of another job.
+  repeat a state of another job.  All 78 jobs succeed.  After the LWV08
+  indent, the system spacing lowers LWV08 from 28 and 20 compressed
+  pages to 23 and 18.  The LWV22 margins and line width together raise
+  it.  In the LWV56 score after b55, b56, and b97, only the system
+  spacing lowers the count; the margins and line width together then
+  lower A4 from 13 to 10 and raise letter from 9 to 15.  In the LWV56
+  parts after the system spacing, the system padding, the staff size 18,
+  the `ragged-last` of the silence template, and the margins and line
+  width together each lower some part files.  The evidence came through
+  the orphan branch mutopia/2026-12-28-fix-1191-collect (run
+  <https://github.com/yzhou216/runner-sandbox/actions/runs/52317362961>),
+  as `gh` on the local machine was locked.
+- run R (jobs s5-*): r3-h2, the LWV56 parts settings after the system
+  spacing removed one at a time in commit order, each on the parent the
+  removals before it leave; the same shared settings in the score; the
+  LWV56 incipit padding after the removal of the other three incipit
+  overrides.

@@ -1,0 +1,12 @@
+diff --git i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/clef-key.ily w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/clef-key.ily
+index b90f7fa5fc..2f0bb961fc 100644
+--- i/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/clef-key.ily
++++ w/ftp/LullyJB/LWV56/lwv56/lwv56-lys/common/clef-key.ily
+@@ -51,7 +51,6 @@ staffStart =
+        (make-music 'Music)
+        #{
+          \set Staff.vocalName = ""
+-         \once \override Staff.InstrumentName.padding = #0
+          \once \override Staff.InstrumentName.stencil =
+          #(lambda (grob)
+             (let ((clef (ly:grob-property grob 'clef))
