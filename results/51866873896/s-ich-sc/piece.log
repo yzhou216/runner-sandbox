@@ -1,0 +1,2 @@
+lilypond: page-breaking.cc:1125: void Page_breaking::line_divisions_rec(vsize, const Line_division&, const Line_division&, Line_division*): Assertion `my_index == 0' failed.
+build-aux/engrave-piece.sh: line 450:  8683 Aborted                    (core dumped) SOURCE_DATE_EPOCH=$epoch TMPDIR=$work/tmp lilypond "${opts[@]}" "${catalog_opts[@]}" --output="$work/$tag/$output" "$file" < /dev/null
